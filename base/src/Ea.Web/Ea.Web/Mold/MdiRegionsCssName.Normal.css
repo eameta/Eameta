@@ -1,9 +1,0 @@
-﻿/*
-    区域容器
-*/
-.$ {
-    /* 滚动速度慢，效果不好，duration样式暂不支持
-    scroll-behavior: smooth;
-    scroll-duration: 0.5s;
-    */
-}
