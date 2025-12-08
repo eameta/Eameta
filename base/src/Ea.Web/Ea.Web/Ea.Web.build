@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<project name="Ea.Web" default="build" >
+
+   <include buildfile="${path::combine(base.dir, 'common-properties.inc')}" />
+
+   <target name="build" depends="initialize-build-directory, create-common-assemblyinfo">
+
+      <csc define = "${current.build.defines}"
+           target = "library"
+           keycontainer = "${build.keycontainer}"
+           keyfile = "${build.keyfile}"
+           delaysign = "${build.delaysign}"
+           debug = "${build.debug}"
+           optimize = "${build.optimize}"
+           unsafe = "true"
+           output = "${path::combine(build.dir, project::get-name() + '.dll')}"
+           doc = "${path::combine(build.dir, project::get-name() + '.xml')}">
+
+         <nowarn>
+            <warning number="1591" />
+            <warning number="1572" />
+            <warning number="1573" />
+            <warning number="0162" />
+            <warning number="0612" />
+         </nowarn>
+
+         <sources defaultexcludes="true">
+            <include name="**\*.cs" />
+            <include name="${CommonAssemblyInfo.cs}" />
+         </sources>
+
+         <resources dynamicprefix="true" prefix="${project::get-name()}">
+            <include name="**.resx" />
+            <include name="**.gif" />
+            <include name="**.png" />
+            <include name="**.jpg" />
+            <include name="**.css" />
+            <include name="**.js" />
+            <include name="**.swf" />
+            <include name="**.svg" />
+            <exclude name="bin/**" />
+            <exclude name="obj/**" />
+         </resources>
+
+         <references>
+            <include name="${path::combine(build.dir, 'log4net.dll')}" />
+            <include name="${path::combine(build.dir, 'Ea.Kernel.dll')}" />
+            <include name="${path::combine(build.dir, 'Ea.Data.dll')}" />
+            <include name="${path::combine(build.dir, 'Ea.Meta.dll')}" />
+            <include name="${path::combine(build.dir, 'Ea.Logging.dll')}" />
+         </references>
+
+      </csc>
+
+      <property name="tests.src.dir" value="${path::combine(directory::get-parent-directory(project::get-base-directory()), project::get-name() + '.Tests')}" />
+      <property name="test.target.dll" value="${path::combine(build.dir, project::get-name() + '.Tests.dll')}" />
+
+      <csc define = "${current.build.defines}"
+           target = "library"
+           keycontainer = "${build.keycontainer}"
+           keyfile = "${build.keyfile}"
+           delaysign = "${build.delaysign}"
+           debug = "${build.debug}"
+           optimize = "${build.optimize}"
+           output = "${test.target.dll}">
+
+         <sources defaultexcludes="true" basedir="${tests.src.dir}">
+            <include name="**\*.cs"   />
+         </sources>
+
+         <resources dynamicprefix="true" prefix="${project::get-name()}.Tests" basedir="${tests.src.dir}">
+            <include name="**.resx" />
+         </resources>
+
+         <references>
+            <include name="${path::combine(build.dir, 'nunit.framework.dll' )}" />
+            <include name="${path::combine(build.dir, 'log4net.dll')}" />
+            <include name="${path::combine(build.dir, 'Ea.Kernel.dll')}" />
+            <include name="${path::combine(build.dir, 'Ea.Data.dll')}" />
+            <include name="${path::combine(build.dir, 'Ea.Meta.dll')}" />
+            <include name="${path::combine(build.dir, project::get-name() + '.dll')}" />
+         </references>
+
+      </csc>
+
+      <call target="tests.run" if="${build.debug}" />
+
+   </target>
+
+</project>

@@ -1,0 +1,110 @@
+﻿using Ea.Data.Expressive;
+using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ea.Data
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("c1c97603-e53a-4042-a3c9-e49aa9977e67")] //0376c9c13ae54240a3c9e49aa9977e67
+    public sealed class JoinBentityRoot : JoinBentity
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        public override string Join
+        {
+            get { return null; }
+            set { }
+        }
+
+        /// <summary>
+        /// 用于批量查询（即禁用子级）
+        /// </summary>
+        [XmlIgnore]
+        public bool ForQuery
+        {
+            get => DisableChildren;
+        }
+
+        /// <summary>
+        /// 禁用子级
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool DisableChildren
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 获取所有字段
+        /// </summary>
+        /// <returns></returns>
+        public List<JoinBfield<Bfield>> GetBfields()
+        {
+            List<JoinBfield<Bfield>> list = new List<JoinBfield<Bfield>>();
+            AddFields(new JoinSequence(Bentity.Entity), list);
+            return list;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void AddOrRemoveChildren(IRunningContext runningContext)
+        {
+            if (DisableChildren)
+            {
+                return;
+            }
+
+            base.AddOrRemoveChildren(runningContext);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="joinFieldBits"></param>
+        public void AssignTo(IRunningContext runningContext, JoinFieldBits joinFieldBits)
+        {
+            AssignTo(runningContext, string.Empty, this, joinFieldBits);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="parentJoinPrefix"></param>
+        /// <param name="joinBentity"></param>
+        /// <param name="joinFieldBits"></param>
+        private static void AssignTo(IRunningContext runningContext, string parentJoinPrefix, JoinBentity joinBentity, JoinFieldBits joinFieldBits)
+        {
+            BentityBfields bentityBfields = joinBentity.Fields;
+            string joinPrefix = string.Concat(parentJoinPrefix, joinBentity.Join);
+            JoinEntityFieldBits joinEntityFieldBits = joinFieldBits.EnsureJoinEntity(runningContext.Service<IEntityService>().Configurator, joinPrefix);
+
+            foreach (Bfield bfield in joinBentity.Bentity.Fields)
+            {
+                if (bentityBfields.IsInclude(bfield.Name))
+                {
+                    joinEntityFieldBits.AddRange(bfield.EntityFields);
+                }
+            }
+
+            foreach (JoinBentity child in joinBentity.Joins)
+            {
+                AssignTo(runningContext, joinPrefix, child, joinFieldBits);
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+﻿.$ {
+}
+
+    .$ th, .$ td {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .$ > tbody > tr.active > td {
+        background-color: rgba(var(--bs-warning-rgb), 0.2);
+    }
+
+    .$ > tbody > tr.groupby-subtotal > td {
+        background-color: rgba(var(--bs-success-rgb), 0.04);
+        color: var(--bs-gray-600);
+    }
+
+    .$ td .a-modal:after {
+        padding: 0;
+        background: none;
+    }
+
+    .$ .groupby-total-title,
+    .$ .groupby-subtotal-title {
+        text-align:center;
+    }

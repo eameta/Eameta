@@ -1,0 +1,561 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Enum_Ea_Data_DatabaseType_MsSql" xml:space="preserve">
+    <value>SQL SERVER</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_MySql" xml:space="preserve">
+    <value>MySQL</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_OpenGauss" xml:space="preserve">
+    <value>OpenGauss</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_PostgreSql" xml:space="preserve">
+    <value>PostgreSQL</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_Sqlite" xml:space="preserve">
+    <value>SQLite</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Ex_Ea_Data_ConfigurationSectionHandler_ConfigurationError" xml:space="preserve">
+    <value>配置文件格式错误，无法正确获取Ea.Data配置节。</value>
+  </data>
+  <data name="Ex_Ea_Data_ConfigurationSectionHandler_NotFoundSection" xml:space="preserve">
+    <value>配置文件中找不到数据配置节。</value>
+  </data>
+  <data name="Ex_Ea_Data_DataIsland_NotFound" xml:space="preserve">
+    <value>数据岛上找不到标识为“{0}”的数据。</value>
+  </data>
+  <data name="Ex_Ea_Data_Edata_EntityIsNull" xml:space="preserve">
+    <value>数据{0}尚未绑定到实体模型。</value>
+  </data>
+  <data name="Ex_Ea_Data_Edata_GetFieldValueFail" xml:space="preserve">
+    <value>获取数据的实体字段{0}的值时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_CommitFailed" xml:space="preserve">
+    <value>提交数据库事务失败。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_RollbackFailed" xml:space="preserve">
+    <value>回滚数据库事务失败。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_TransactionHasDisposed" xml:space="preserve">
+    <value>无法执行动作，因为事务已被回收。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_TransactionIsNotBegun" xml:space="preserve">
+    <value>无法执行动作，因为事务尚未开始。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_ConnectionNullException" xml:space="preserve">
+    <value>尚未设置数据库连接。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_DaoNotAssigned" xml:space="preserve">
+    <value>查询接口尚未连接到数据库，不能执行当前操作。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_GenerateSourcePrefixOverflow" xml:space="preserve">
+    <value>生成Join子句的自动标识时，超过了最大循环数{0}。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_JoinCriteriaIsNull" xml:space="preserve">
+    <value>标识为“{0}”的连接子句没有对应的实体获取接口。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_JoinKeyIsExisted" xml:space="preserve">
+    <value>已存在标识为“{0}”的JOIN子句。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_NotFoundCriteriaBySourcePrefix" xml:space="preserve">
+    <value>找不到数据源前缀为“{0}”的数据源。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaLoader_NeedShortDataItem" xml:space="preserve">
+    <value>无法组装SQL语句，实体表“{0}”没有必须的短数据字段。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_DaoFactoryImpl_CloseFail" xml:space="preserve">
+    <value>关闭数据库连接时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_DaoFactoryImpl_OpenFail" xml:space="preserve">
+    <value>打开数据库连接时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_DaoImpl_RegisterTemporary_TableIsNotTemporary" xml:space="preserve">
+    <value>表“{0}”不是临时表。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_BuildSqlStringOfUpdateFromFieldCountNotEqual" xml:space="preserve">
+    <value>批量更新的目标字段数量({0})与查询提供的字段数量({1})不一致。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_DeleteFailed" xml:space="preserve">
+    <value>删除数据“{0}”时发生错误。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_NotSupportDeleteFromStatement1" xml:space="preserve">
+    <value>类型为{0}的数据库不支持DELETE...FROM...格式的SQL语法。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_NotSupportUpdateFromStatement" xml:space="preserve">
+    <value>类型为{0}的数据库不支持UPDATE...FROM...格式的SQL语法。</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_SelectList_NotFoundByAlias" xml:space="preserve">
+    <value>找不到别名为“{0}”的查询选区表达式项。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityConfigurator_NotFoundByName" xml:space="preserve">
+    <value>找不到名称为“{0}”的实体表。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityConfigurator_NotFoundBySn" xml:space="preserve">
+    <value>找不到编号为“{0}”的实体表。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityConfigurator_SnDuplicated" xml:space="preserve">
+    <value>实体表“{0}”的序号{1}与实体表“{2}”的序号重复。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityField_FailToRegularValue" xml:space="preserve">
+    <value>在实体表{0}的字段{1}上执行数据{2}规则动作时发生错误。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItemCollection_AddFailed" xml:space="preserve">
+    <value>为实体表{0}的{1}集合添加{2}实体项时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItemCollection_KeyExisted" xml:space="preserve">
+    <value>为实体表{0}的{1}集合添加{2}实体项时发生异常，已存在名称为{3}的实体项，不允许重复添加。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItemCollection_KeyNotFound" xml:space="preserve">
+    <value>在实体表{0}的{1}集合中找不到名为{2}的实体项。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItem_NameEmpty" xml:space="preserve">
+    <value>{0}实体项数据格式错误，实体项名称不允许为空。</value>
+  </data>
+  <data name="Ex_Ea_Data_Entity_FailOnInitializing" xml:space="preserve">
+    <value>初始化实体表“{0}”时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Data_Entity_InvalidName" xml:space="preserve">
+    <value>实体表名称“{0}”不符合命名规范。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_AbstractExpressionSqlAdapter_GetDataType_Error" xml:space="preserve">
+    <value>获取表达式“{0}”的数据类型时发生错误。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_AbstractExpressionSqlAdapter_GetTypedValues_Error" xml:space="preserve">
+    <value>获取表达式“{0}”的数据库SQL语句的参数时发生错误。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_AbstractExpressionSqlAdapter_ToSqlString_Error" xml:space="preserve">
+    <value>转换表达式“{0}”为数据库SQL语句时发生错误。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_EntityVariable_SourceNotExisted" xml:space="preserve">
+    <value>数据源“{0}”不存在。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_NotInitialized" xml:space="preserve">
+    <value>关系片段尚未初始化。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_RequireOwnerEntityName" xml:space="preserve">
+    <value>负向关联必须指定关系的拥有实体。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_SyntaxException" xml:space="preserve">
+    <value>关系片段“{0}”存在语法错误。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_SyntaxExceptionMessage" xml:space="preserve">
+    <value>关系片段“{0}”存在语法错误：{1}</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSequence_TrimFailed" xml:space="preserve">
+    <value>当前关系序列为空，无法再减少关系片段。</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_VariableName_InvalidFormat" xml:space="preserve">
+    <value>变量“{0}”格式异常。</value>
+  </data>
+  <data name="Ex_Ea_Data_Primitive_AbstractDataTypeSqlAdapter_NullSafeGetFail" xml:space="preserve">
+    <value>读取类型为{0}，且索引为{1}的值时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Data_SchemaUtil_ExecuteSqlStrings_Error" xml:space="preserve">
+    <value>执行以下SQL语句时发生错误：
+{0}</value>
+  </data>
+  <data name="Ex_Ea_Data_Schema_SchemaDatabaseDifference_ExecuteSqlStrings_Error" xml:space="preserve">
+    <value>执行以下SQL语句时发生错误：
+{0}</value>
+  </data>
+  <data name="Ex_Ea_Data_SqlCommand_SqlStringBuilder_FragmetNotSupport" xml:space="preserve">
+    <value>不支持类型为“{0}”的语句片段。</value>
+  </data>
+  <data name="Property_Ea_Data_DataConfiguration_EnableLog" xml:space="preserve">
+    <value>启用SQL日志</value>
+  </data>
+  <data name="Property_Ea_Data_DataConfiguration_LogThresholdMilliseconds" xml:space="preserve">
+    <value>SQL日志阈值(ms)</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_CommandTimeout" xml:space="preserve">
+    <value>命令超时时长(秒)</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_ConnectionTimeout" xml:space="preserve">
+    <value>连接超时时长(秒)</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Database" xml:space="preserve">
+    <value>数据库</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_DatabaseType" xml:space="preserve">
+    <value>数据库类型</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Others" xml:space="preserve">
+    <value>补充内容</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Port" xml:space="preserve">
+    <value>端口</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Server" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_UserId" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBiciteItem_TargetEntityName" xml:space="preserve">
+    <value>引用目标表</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_Items" xml:space="preserve">
+    <value>引用目标集</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_LocalIdFieldName" xml:space="preserve">
+    <value>引用标识字段</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_LocalTargetFieldName" xml:space="preserve">
+    <value>引用目标字段</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_TargetTags" xml:space="preserve">
+    <value>目标标签</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildEntity" xml:space="preserve">
+    <value>子表</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildEntityName" xml:space="preserve">
+    <value>子表</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildSicite" xml:space="preserve">
+    <value>子表引用字段</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildSiciteName" xml:space="preserve">
+    <value>子表引用字段</value>
+  </data>
+  <data name="Property_Ea_Data_EntityCite_SkipCitingCheck" xml:space="preserve">
+    <value>跳过引用检查</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Expression" xml:space="preserve">
+    <value>表达式</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Name" xml:space="preserve">
+    <value>字段名</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Unique" xml:space="preserve">
+    <value>唯一约束</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueCheckedAt" xml:space="preserve">
+    <value>约束检查时间</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueException" xml:space="preserve">
+    <value>约束异常</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueIsChecked" xml:space="preserve">
+    <value>约束检查</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueIsCreated" xml:space="preserve">
+    <value>约束已创建</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniquePartners" xml:space="preserve">
+    <value>唯一约束成员</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_CheckAt" xml:space="preserve">
+    <value>检查时间</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_EntityName" xml:space="preserve">
+    <value>所属表</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Fields" xml:space="preserve">
+    <value>索引字段集</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Includes" xml:space="preserve">
+    <value>包含字段集</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_IsChecked" xml:space="preserve">
+    <value>已检查</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Timeconsuming" xml:space="preserve">
+    <value>耗时</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIntCite_TargetEntityName" xml:space="preserve">
+    <value>引用目标字典表</value>
+  </data>
+  <data name="Property_Ea_Data_EntitySicite_LocalIdFieldName" xml:space="preserve">
+    <value>引用标识字段</value>
+  </data>
+  <data name="Property_Ea_Data_EntitySicite_TargetEntityName" xml:space="preserve">
+    <value>引用目标表</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_MaxLevel" xml:space="preserve">
+    <value>最大层数</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_Spread" xml:space="preserve">
+    <value>生成关系展开表</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_TreecodeSectionSize" xml:space="preserve">
+    <value>每层编码位数</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_DefaultOrders" xml:space="preserve">
+    <value>默认排序</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IdField" xml:space="preserve">
+    <value>主键字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IdFieldName" xml:space="preserve">
+    <value>主键字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberField" xml:space="preserve">
+    <value>流水号字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberFieldName" xml:space="preserve">
+    <value>流水号字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberRecycling" xml:space="preserve">
+    <value>流水号回收</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberRecycling_" xml:space="preserve">
+    <value>流水号回收会频繁查询数据库，数据量较大的表不建议启用</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Sn" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Tags" xml:space="preserve">
+    <value>所属标签</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_TokenField" xml:space="preserve">
+    <value>标志字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_TokenFieldName" xml:space="preserve">
+    <value>标志字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryCondition" xml:space="preserve">
+    <value>视图主表条件</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryEntityName" xml:space="preserve">
+    <value>视图主表</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_EntityJoin_JoinPrefix" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_IsNullExpression" xml:space="preserve">
+    <value>**IsNull**(*argument*)
+
+判断*argument*是否为*null*，可用于估值或用于SQL查询。
+返回值：*布尔*
+- argument *表达式* 待判断的值</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Entity_DataItemResource" xml:space="preserve">
+    <value>当前表</value>
+  </data>
+  <data name="Type_Ea_Data_DataConfiguration" xml:space="preserve">
+    <value>数据层配置</value>
+  </data>
+  <data name="Type_Ea_Data_DataConfigurationSection" xml:space="preserve">
+    <value>数据库连接配置</value>
+  </data>
+  <data name="Type_Ea_Data_DataStatus" xml:space="preserve">
+    <value>数据状态</value>
+  </data>
+  <data name="Type_Ea_Data_Edata" xml:space="preserve">
+    <value>表数据</value>
+  </data>
+  <data name="Type_Ea_Data_EdataTable" xml:space="preserve">
+    <value>表列数据</value>
+  </data>
+  <data name="Type_Ea_Data_Entity" xml:space="preserve">
+    <value>实体</value>
+  </data>
+  <data name="Type_Ea_Data_EntityIndex" xml:space="preserve">
+    <value>索引</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_EntityJoin" xml:space="preserve">
+    <value>表关联</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_EntityJoins" xml:space="preserve">
+    <value>表关联集</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_IEntityJoinsService" xml:space="preserve">
+    <value>表关联服务</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_IsNullExpression" xml:space="preserve">
+    <value>判空</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_JoinSequence" xml:space="preserve">
+    <value>连接关系</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_LikeExpression" xml:space="preserve">
+    <value>模糊匹配</value>
+  </data>
+  <data name="Type_Ea_Data_IEntityIndexService" xml:space="preserve">
+    <value>索引服务</value>
+  </data>
+  <data name="Type_Ea_Data_IEntityService" xml:space="preserve">
+    <value>实体服务</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdFieldName" xml:space="preserve">
+    <value>整数键字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdEmpty" xml:space="preserve">
+    <value>整数键空值</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdLowerLimit" xml:space="preserve">
+    <value>整数键下限</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdUpperLimit" xml:space="preserve">
+    <value>整数键上限</value>
+  </data>
+  <data name="Type_Ea_Data_EntitySicite" xml:space="preserve">
+    <value>引用单表</value>
+  </data>
+  <data name="Type_Ea_Data_EntityBicite" xml:space="preserve">
+    <value>引用多表</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_FilterSicite" xml:space="preserve">
+    <value>筛选项</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IsConstant" xml:space="preserve">
+    <value>只读常量</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ConstantIgnoreFieldNames" xml:space="preserve">
+    <value>只读例外字段</value>
+  </data>
+  <data name="Type_Ea_Data_EntityTag" xml:space="preserve">
+    <value>表标签</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_LocalName" xml:space="preserve">
+    <value>内部名</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_Parent" xml:space="preserve">
+    <value>父标签</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBiciteItem_FromTag" xml:space="preserve">
+    <value>来自标签</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_ForceMultiple" xml:space="preserve">
+    <value>多行输入</value>
+  </data>
+  <data name="Type_Ea_Data_IEntityTagService" xml:space="preserve">
+    <value>实体标签服务</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_IsAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Type_Ea_Data_EntityChild" xml:space="preserve">
+    <value>子实体</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_PhysicalName" xml:space="preserve">
+    <value>实际名</value>
+  </data>
+</root>

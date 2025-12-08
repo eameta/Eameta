@@ -1,0 +1,39 @@
+﻿using Ea.Background.Tasking;
+using Ea.Data.Command;
+using Ea.Data.Island;
+using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Ea.Data.Computing.FeatureExtract
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("1af09503-10ae-4835-955a-c0514cce37db")] //0395f01aae103548955ac0514cce37db
+    public sealed class FeatureExtractRecomputeBgTask : EdataBgTask
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="taskItem"></param>
+        protected override void DealWithItemImpl(IRunningContext runningContext, BgTaskItem taskItem)
+        {
+            IBentityComputingService service = runningContext.Service<IBentityComputingService>();
+            foreach (string targetDataKeyString in taskItem.Content.Split(Formatter.COMMA_CHAR))
+            {
+                DataKey targetDataKey = Plain.DeserializeDataKey(targetDataKeyString);
+                string targetEntityName = runningContext.Service<IEntityService>().Get(targetDataKey.EntitySn).Name;
+                foreach(FeatureExtractComputing computing in service.GetAllByEntity<FeatureExtractComputing>(targetEntityName))
+                {
+                    runningContext.Execute(new FeatureExtractComputingCommand(computing, targetDataKey));
+                }
+            }
+        }
+    }
+}

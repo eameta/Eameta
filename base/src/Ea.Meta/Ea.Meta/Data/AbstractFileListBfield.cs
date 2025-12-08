@@ -1,0 +1,149 @@
+﻿using Ea.FileStoring;
+using Ea.UI;
+using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+
+namespace Ea.Data
+{
+    /// <summary>
+    /// 附件列表基类
+    /// </summary>
+    public abstract class AbstractFileListBfield: AbstractInt32Bfield, IFileBfield
+    {
+        /// <summary>
+        /// 文件区（键值）
+        /// </summary>
+        [XmlIgnoreValue(0)]
+        public int FileDiskKey
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 文件区
+        /// </summary>
+        public FileDisk FileDisk
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override Grid12Colspan DefaultWidth => Grid12Colspan.Full;
+
+        /// <summary>
+        /// 外观风格
+        /// </summary>
+        public FileListAppearanceStyle AppearanceStyle
+        {
+            get;
+            set;
+        }
+
+        #region IFileBfield接口成员及方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public long GetSupportFileMaxSize(IRunningContext runningContext)
+        {
+            return ApplicationCustom.Get(runningContext).GetFileMaxSize();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public IEnumerable<string> GetSupportFileExtensions(IRunningContext runningContext)
+        {
+            return ApplicationCustom.Get(runningContext).GetFileTypes();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public bool CheckFileType(IRunningContext runningContext, string fileName)
+        {
+            string extension = Path.GetExtension(fileName);
+            return GetSupportFileExtensions(runningContext).Contains(extension);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileSize"></param>
+        /// <returns></returns>
+        public bool CheckFileSize(IRunningContext runningContext, long fileSize)
+        {
+            return fileSize <= GetSupportFileMaxSize(runningContext);
+        }
+
+        /// <summary>
+        /// 是否压缩图片
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public bool IsCompressImage(IRunningContext runningContext)
+        {
+            return false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public int GetImageWidthLimit(IRunningContext runningContext)
+        {
+            return 0;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public int GetImageHeightLimit(IRunningContext runningContext)
+        {
+            return 0;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 获取可接受的文件类型
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public virtual ICollection<string> GetAccept(IRunningContext runningContext)
+        {
+            return runningContext.Service<IBentitySpecService>().GetValid<FileIndexBentitySpec>().GetAccepts(runningContext);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="configurator"></param>
+        public override void Initialize(IRunningContext runningContext, BentityConfigurator configurator)
+        {
+            base.Initialize(runningContext, configurator);
+
+            FileDisk = FileDiskKey == 0 ? FileDisk.Default : runningContext.Service<IFileDiskService>().Get(FileDiskKey);
+        }
+    }
+}

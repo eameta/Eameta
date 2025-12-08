@@ -1,0 +1,70 @@
+﻿.$ {
+}
+
+table.$ > tbody, table.$ > tfoot {
+    border-top: 2px solid currentColor;
+}
+
+.$ th, .$ td {
+    white-space: nowrap;
+}
+
+.$ tbody.empty td:after {
+    content: "- 无 -"
+}
+
+.$ tbody.empty td {
+    height: 10.5rem;
+    text-align: center;
+    vertical-align: bottom;
+    color: #ccc;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoBAMAAACGZbiHAAAAJ1BMVEVHcEzz8/Xl6fHx8fPl6O/q7PDq7fHv8fbS2efm6vLw8vj29/rX3u2Ij8RMAAAACHRSTlMAXtd6wZ8p6kRz9pEAAASmSURBVGje7dlNbxtFHAbwtULN1a7pwhGWDbUdH1gMVL2BsytvnR4IjlFRL4Y2CMEtOESNT3UcZQ4+WUbWSFwwAYvpDSFF6l6Lokr7oZhdr519mbe1l9s8H+Cn/84zY++LosjIyMjIyMjIyMjIyMj8T8k90gsZk/m3XLcC9zM1v3noeig87mY35seuu0Dh9NOMzCc1d4VC+H4Ww+Y/ct0wCsebD3tYc2MohJ9vOOYj102icLLJ5rozcokonO6vv91dl4KuvbnuuC4DXasvf7uz0PSbyzuVXBRO1A3HJKFpNldwKkVQ+Esh3akUQsV+DPJfum4KdNq4FJj126taCnTcQsjimls7zpX45feqCKHxBzy04ThUNYHq6CVGZ+BDtvn9hUNXY+i0iRaxh8xTsAV2HLoaO6bVwMSjPmc1bw8ch65G0N7p0kRzwFqAd4JBKWoY1dBN/iqDAXUBboHzFw5DrSSXc3n91AXIW+qbjsNQK8nlDEatH5S/oKCKsuew1EpyOYO8qyjfUct3HJYaoA2UyB+M9n+Mos7LWhIdNxEh9POf7zvxPIyjkyrJRD9T0TecZGpRVD8lmuiSij4moOEVqJCWMwht9+ccYhorVGtSTfQnBf2BjDpaYL6q0k00o6B9ChrMqp0iVsib/5ZDjTerhtj5jbzz+3S14VY5JpqTf1K2XtBVronQZ5RbUTp6l4/+TqnqKRU1+Sitf+VtinnV4JqMW8t7ZPRvm7eo77H++h5T0Ba7+q/Ydz1E9Zl9wTK5dz75HQJasYcM8yf+ze92n4QO6OauwG1f5TihXkEb0Jqaa89FUKgnesIopalZGZwJodAkoOSmjgAA510hFDZi5WOU2JSGTXCmiqHTZrQnjBKampc9E5wXu0JoTPXQZFOzhQnOiqoYCsd74fI9tEW69MWk/FGXT/V7oZ48NNrUvAFCqCqIwslOFI00NbNBGOWOurq3m/RX5XtouKleGURRVRSFvf6yJw8NNWUCEEOLwijsRdBWcjlv0IIwujiwuHwfDZq6tAEBLYqjUMPoPwG6aEoHgIgWxFHY9Mv30QHh0n20xB81ik5bXvk+ipua2YCA1kvcUePPdXsPlmgrspNuUMMweLsq/gQ6rizRISDGm9TgjEp8VWADes7rhr8AarZovVQqsc/qOuhiAdQM0X+xiRegxBp1rUk9s8QYNTU69NC6v6+62U5q+Kqa3aSf+KOWPLWb7eUv9lUhO7TdDtgi7QH9Xlp0G19+269KpRaV/zodanXaHX9VDda/X/5BGtQz622scv77chVhdGB1Olhtt/n3E7lnguiw46dtiLxI3oqrxF9noHcs3xR8i3woMqluWQfYFBpz8fDHnXRgmgeWZbXTvEK/zZkUm6ZldlK9P8ePlMxJPdM091N/lrjPQDVTN81dVUmd0NH6NYZqmq6b632WCh2tCDrAppb+yhNHK4xeaJq2rSprZ3W0Qui1dqQZG30520qg13dPdjf9dHgYRUcnJ8eqsnGehtERPMrmI+/tG/R1Nh9Nl0fLR19PVCWz3PfR0XWmn7fx0SqDUWZXvjpa5VeqknVyhiIjIyMjIyMjIyMTyX+WHioIXL94HgAAAABJRU5ErkJggg==");
+}
+
+.$ > thead > tr > td.row-checkbox,
+.$ > tbody > tr > td.row-checkbox,
+.$ > thead > tr > td.row-radio,
+.$ > tbody > tr > td.row-radio,
+.$ > thead > tr > td.row-counter,
+.$ > tbody > tr > td.row-counter {
+    background-color: #f0f0f0;
+    text-align: center;
+    color: #999;
+    padding-left: 0.5rem;
+    width: 2.25rem;
+}
+
+    /* 同时存在两列时，调整两列之间的间隔 */
+    .$ > thead > tr > td.row-checkbox + .row-counter,
+    .$ > tbody > tr > td.row-checkbox + .row-counter,
+    .$ > thead > tr > td.row-radio + .row-counter,
+    .$ > tbody > tr > td.row-radio + .row-counter {
+        padding-left: 0.25rem;
+        width: 1.75rem;
+    }
+
+.$ > thead > tr:has(.row-counter) > .row-checkbox,
+.$ > tbody > tr:has(.row-counter) > .row-checkbox,
+.$ > thead > tr:has(.row-counter) > .row-radio,
+.$ > tbody > tr:has(.row-counter) > .row-radio {
+    padding-right: 0;
+    width: 1.75rem;
+}
+
+.configurable .$ {
+    table-layout: fixed;
+    width: auto;
+    min-width: 100%;
+}
+
+    .configurable .$ th, .configurable .$ td {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .configurable .$[ea-widths-adjustment] > thead > tr > td:hover {
+        background: linear-gradient(to left, #eee 1px, transparent 0);
+    }

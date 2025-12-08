@@ -1,0 +1,201 @@
+﻿using Ea.Data.Filling;
+using Ea.Data.Graphic;
+using Ea.Data.Island;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+
+namespace Ea.Data.Inner
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public sealed class BentityInnercomputingBundle
+    {
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private readonly Bentity bentity;
+        private readonly IList<IInnercomputing> intercomputings;
+        // 字段公式集合
+        private readonly IList<BfieldFormulaInnercomputing> formulae;
+        // 交互计算
+        private readonly IList<InterInnercomputing> interInnercomputings;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="bentity"></param>
+        /// <param name="intercomputings"></param>
+        internal BentityInnercomputingBundle(IRunningContext runningContext, Bentity bentity, ICollection<IInnercomputing> intercomputings)
+        {
+            this.bentity = bentity;
+
+            formulae = new List<BfieldFormulaInnercomputing>();
+            interInnercomputings = new List<InterInnercomputing>();
+            foreach (IInnercomputing intercomputing in intercomputings)
+            {
+                if (intercomputing is BfieldFormulaInnercomputing formulaIntercomputing)
+                {
+                    // 公式计算
+                    formulae.Add(formulaIntercomputing);
+                }
+                else if (intercomputing is InterInnercomputing interInnercomputing)
+                {
+                    // 交互计算
+                    interInnercomputings.Add(interInnercomputing);
+                }
+            }
+
+            // 进行依赖排序
+            this.intercomputings = SortByDependents(intercomputings).AsReadOnly();
+            formulae = SortByDependents(formulae).AsReadOnly();
+            interInnercomputings = SortByDependents(interInnercomputings).AsReadOnly();
+        }
+
+        #region 根据依赖关系排序
+
+        /// <summary>
+        /// 根据依赖关系排序
+        /// </summary>
+        /// <param name="enumerable"></param>
+        /// <returns></returns>
+        private static List<T> SortByDependents<T>(IEnumerable<T> enumerable) where T : IInnercomputing
+        {
+            Graph<string> graph = new Graph<string>();
+            Dictionary<string, List<Node<string>>> map = new Dictionary<string, List<Node<string>>>();
+            foreach (T item in enumerable)
+            {
+                Node<string> node = new Node<string>(item.Key, item);
+                graph.Nodes.Add(node);
+                foreach (string dependentFieldName in item.DependentFields.Bits.GetFieldNames())
+                {
+                    CUtil.EnsureList<string, Node<string>>(map, dependentFieldName).Add(node);
+                }
+            }
+
+            foreach (Node<string> node in graph.Nodes)
+            {
+                foreach (EntityField affectedField in ((T)node.Data).AffectedFields)
+                {
+                    List<Node<string>> affectedNodes;
+                    if (map.TryGetValue(affectedField.Name, out affectedNodes))
+                    {
+                        foreach (Node<string> affectedNode in affectedNodes)
+                        {
+                            graph.Arcs.Add(new Arc<string>(node.Key, affectedNode.Key));
+                        }
+                    }
+                }
+            }
+
+            List<T> results = new List<T>();
+            foreach (Node<string> node in graph.PopNonafferentsUntilNotFound())
+            {
+                results.Add((T)node.Data);
+            }
+            foreach (Node<string> node in graph.Nodes)
+            {
+                results.Add((T)node.Data);
+            }
+
+            return results;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Bentity Bentity
+        {
+            get { return bentity; }
+        }
+
+        /// <summary>
+        /// 表内计算（包括公式、表交互计算、聚合子表等）
+        /// </summary>
+        public IList<IInnercomputing> Intercomputings
+        {
+            get { return intercomputings; }
+        }
+
+        /// <summary>
+        /// 公式
+        /// </summary>
+        public IList<BfieldFormulaInnercomputing> Formulae
+        {
+            get => formulae;
+        }
+
+        /// <summary>
+        /// 表交互计算
+        /// </summary>
+        public IList<InterInnercomputing> InterInnercomputings
+        {
+            get => interInnercomputings;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="islandBatcher"></param>
+        /// <param name="start"></param>
+        /// <param name="updatedFields"></param>
+        /// <param name="isInteractive">是否交互中（编辑中）</param>
+        public void Execute(IRunningContext runningContext, DataIslandBatcher islandBatcher, Edata start, EntityFieldBits updatedFields, bool isInteractive)
+        {
+            Logger.Start($"{nameof(BentityInnercomputingBundle)} execute {start.DataKey}", nameof(BentityInnercomputingBundle));
+            try
+            {
+                foreach (IInnercomputing intercomputing in Intercomputings)
+                {
+                    // 交互后场景，屏蔽仅用于交互中的运算
+                    if (!isInteractive && intercomputing.InteractiveOnly)
+                    {
+                        continue;
+                    }
+
+                    if (updatedFields != null && !intercomputing.DependentFields.Bits.IsAnyAnd(updatedFields))
+                    {
+                        continue;
+                    }
+
+                    intercomputing.Execute(runningContext, islandBatcher, start, updatedFields);
+                }
+            }
+            finally
+            {
+                Logger.Stop();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        public void ExecuteFormulae(IRunningContext runningContext, Edata data)
+        {
+            foreach (BfieldFormulaInnercomputing intercomputing in Formulae)
+            {
+                intercomputing.ExecuteWithoutIsland(runningContext, data);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="fillingSettings"></param>
+        public void ExecuteIntercomputions(IRunningContext runningContext, Edata data, FillingSettings fillingSettings)
+        {
+            foreach (InterInnercomputing intercomputing in InterInnercomputings)
+            {
+                intercomputing.Execute(runningContext, data, fillingSettings);
+            }
+        }
+    }
+}

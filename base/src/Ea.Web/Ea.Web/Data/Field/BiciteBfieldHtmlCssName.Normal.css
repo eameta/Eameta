@@ -1,0 +1,16 @@
+﻿.$ {
+}
+
+    .$ > .entity-part {
+        color: var(--bs-tertiary-color);
+        margin-right: 0.125rem;
+    }
+    .$ > .entity-part:before {
+        content: "[";
+    }
+    .$ > .entity-part:after {
+        content: "]";
+    }
+
+.$ > .token-part {
+}

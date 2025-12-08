@@ -1,0 +1,171 @@
+﻿.$ {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+    /*
+    普通查询
+*/
+
+    .$ .query-simple {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 0.5rem;
+        /* 查询项长度 */
+        --query-item-width: 20rem;
+        /* 查询项标题长度 */
+        --query-item-label-width: 6rem;
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: calc(-1 * var(--bs-gutter-y));
+        margin-right: calc(-0.5 * var(--bs-gutter-x));
+        margin-left: calc(-0.5 * var(--bs-gutter-x));
+    }
+
+        .$ .query-simple > * {
+            max-width: 100%;
+            padding-right: calc(var(--bs-gutter-x) * 0.5);
+            padding-left: calc(var(--bs-gutter-x) * 0.5);
+            margin-top: var(--bs-gutter-y);
+        }
+
+        .$ .query-simple > .query-item {
+            --bs-gutter-x: 0.5rem;
+            flex: 0 0 auto;
+            width: var(--query-item-width);
+            display: flex;
+            flex-wrap: nowrap;
+            margin-right: calc(-0.5 * var(--bs-gutter-x));
+            margin-left: calc(-0.5 * var(--bs-gutter-x));
+        }
+
+            .$ .query-simple > .query-item.query-item-more {
+                display: none;
+            }
+            /* 设计时可见 */
+            .design .$ .query-simple > .query-item.query-item-more {
+                display: inherit;
+                background-color: var(--bs-warning-bg-subtle);
+            }
+            .design .$ .query-simple > .query-item.query-item-more:after {
+                content: "";
+                position: absolute;
+                width: 0.25rem;
+                height: 1.5rem;
+                background-color: var(--bs-warning);
+            }
+
+
+            .$ .query-simple > .query-item > * {
+                flex-shrink: 0;
+                width: 100%;
+                max-width: 100%;
+                padding-right: calc(var(--bs-gutter-x) * 0.5);
+                padding-left: calc(var(--bs-gutter-x) * 0.5);
+            }
+
+            .$ .query-simple > .query-item > .query-label {
+                text-align: right;
+                width: var(--query-item-label-width);
+                padding-top: calc(0.375rem + var(--bs-border-width));
+                padding-bottom: calc(0.375rem + var(--bs-border-width));
+            }
+
+            .$ .query-simple > .query-item > .query-body {
+                flex: 1 0 0%;
+            }
+
+        .$ .query-simple > .query-btns {
+            text-align: right;
+            width: var(--query-item-width);
+        }
+
+            .$ .query-simple > .query-btns > .btn {
+                margin-left: 1rem;
+            }
+
+                .$ .query-simple > .query-btns > .btn:first-child {
+                    margin-left: 0;
+                }
+
+            .$ .query-simple > .query-btns > .query-btn-reset {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .$ .query-simple > .query-btns > .query-btn-more {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .$ .query-simple > .query-btns > .query-btn-more:after {
+                display: inline-block;
+                content: "";
+                height: 1rem;
+                width: 1rem;
+                background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg id='i-chevron-bottom' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E    %3Cpath d='M30 12 L16 24 2 12'%3E%3C/path%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-size: 60%;
+                background-position: center bottom;
+            }
+
+        /* 展开更多条件时 */
+        .$ .query-simple.more > .query-item.query-item-more {
+            display: inherit;
+        }
+
+        .$ .query-simple.more > .query-btns > .query-btn-more:after {
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg id='i-chevron-top' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E    %3Cpath d='M30 20 L16 8 2 20'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+
+    /*
+    高级查询
+*/
+
+    .$ .query-full {
+        --bs-gutter-x: 0.5rem;
+        --bs-gutter-y: 0.5rem;
+        /* 查询项标题长度 */
+        --query-item-label-width: 8rem;
+    }
+
+        .$ .query-full > .query-item {
+            --bs-gutter-x: 0.5rem;
+            --bs-gutter-y: 0;
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: calc(-1 * var(--bs-gutter-y));
+            margin-right: calc(-0.5 * var(--bs-gutter-x));
+            margin-left: calc(-0.5 * var(--bs-gutter-x));
+            margin-bottom: 1rem
+        }
+
+            .$ .query-full > .query-item > * {
+                flex-shrink: 0;
+                width: 100%;
+                max-width: 100%;
+                padding-right: calc(var(--bs-gutter-x) * 0.5);
+                padding-left: calc(var(--bs-gutter-x) * 0.5);
+            }
+
+
+            .$ .query-full > .query-item > .query-label {
+                text-align: right;
+                width: var(--query-item-label-width);
+                padding-top: calc(0.375rem + var(--bs-border-width));
+                padding-bottom: calc(0.375rem + var(--bs-border-width));
+            }
+
+            .$ .query-full > .query-item > .query-body {
+                flex: 1 0 0%;
+            }
+
+        .$ .query-full > .query-btns {
+            text-align: center;
+        }
+
+            .$ .query-full > .query-btns > .btn {
+                margin-left: 1.5rem;
+            }
+
+                .$ .query-full > .query-btns > .btn:first-child {
+                    margin-left: 0;
+                }

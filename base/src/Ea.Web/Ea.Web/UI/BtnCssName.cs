@@ -1,0 +1,167 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Web.Css;
+
+namespace Ea.Web.UI
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [EnumCssTarget(HtmlTag.Button)]
+    [EnumCssTarget(HtmlTag.A)]
+    [EnumCssTarget(HtmlTag.Label)]
+    [EnumCssGroup]
+    [GuidAttribute("d2d57403-826c-4683-8135-94a635ee91c6")] //0374d5d26c828346813594a635ee91c6
+    public enum BtnCssName
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn")]
+        Btn,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Input)]
+        [EnumCssName(EnumCssType.Inbuilt, "btn-check")]
+        BtnCheck,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-lg")]
+        BtnLarge,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-sm")]
+        BtnSmall,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-mini")]
+        BtnMini,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-micro")]
+        BtnMicro,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-primary")]
+        BtnPrimary,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-secondary")]
+        BtnSecondary,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-success")]
+        BtnSuccess,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-danger")]
+        BtnDanger,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-warning")]
+        BtnWarning,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-info")]
+        BtnInfo,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-light")]
+        BtnLight,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-dark")]
+        BtnDark,
+        /// <summary>
+        /// 与form-control配合使用的按钮
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-form-control")]
+        BtnFormControl,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-primary")]
+        BtnOutlinePrimary,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-secondary")]
+        BtnOutlineSecondary,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-success")]
+        BtnOutlineSuccess,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-danger")]
+        BtnOutlineDanger,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-warning")]
+        BtnOutlineWarning,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-info")]
+        BtnOutlineInfo,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-light")]
+        BtnOutlineLight,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-outline-dark")]
+        BtnOutlineDark,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-inline")]
+        BtnInline,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-link")]
+        BtnLink,
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-close")]
+        BtnClose,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "btn-close-white")]
+        BtnCloseWhite,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Meta, "0397be77cbc5de47b5e4c01b273084cf", FixedName = "ea-btn-back")] // 77be9703-c5cb-47de-b5e4-c01b273084cf
+        BtnBack,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Meta, "039ba058014d744da113298c24a14ad5", FixedName = "ea-btn-reload")] // 58a09b03-4d01-4d74-a113-298c24a14ad5
+        BtnReload
+    }
+}

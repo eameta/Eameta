@@ -1,0 +1,72 @@
+﻿using Ea.Data;
+using Ea.Expressive;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ea.Authentication
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [GuidAttribute("950e9603-dc0b-44d7-81b0-b43660c7a687")] //03960e950bdcd74481b0b43660c7a687
+    public sealed class EnsureIdentityAction : Acting.Action
+    {
+        private ExpressionResource expressionResource;
+
+        /// <summary>
+        /// 登录账号主键表达式
+        /// </summary>
+        public Expression LoginableId
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public DataItemResource IdentityId
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override ExpressionResource ExpressionResource => expressionResource ?? base.ExpressionResource;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void Initialize(IRunningContext runningContext)
+        {
+            base.Initialize(runningContext);
+            IdentityId = DataItemResource.Create<Comb>(false, Id, nameof(IdentityId))
+                .AddDisplayName(runningContext.Resource.GetPropertyString<EnsureIdentityAction>(nameof(IdentityId)));
+            expressionResource = new ExpressionResource(base.ExpressionResource);
+            expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext, null, new string[] { nameof(IdentityId) }));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        protected override void ExecuteImpl(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            Comb loginableId = LoginableId.Evaluate<Comb>(runningContext, expressionContext);
+            IClient client = null;
+            Identity identity = runningContext.Service<IIdentityService>().EnsureByLoginable(runningContext, client, loginableId);
+
+            expressionContext = new ExpressionContext(expressionContext, ExpressionResource);
+            expressionContext.Parameters.Set(IdentityId.GlobalName, identity.Id);
+            ExecuteChildrenImpl(runningContext, expressionContext);
+        }
+    }
+}

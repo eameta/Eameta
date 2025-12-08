@@ -1,0 +1,92 @@
+﻿.$ {
+}
+
+    .$ .uploader > span {
+        overflow: hidden;
+        position: relative;
+    }
+
+        .$ .uploader > span input {
+            position: absolute;
+            font-size: 100px;
+            right: 0;
+            top: 0;
+            opacity: 0;
+            filter: alpha(opacity=0);
+            cursor: pointer
+        }
+
+        .$ .uploader > span:hover {
+            color: #444;
+            background: #eee;
+            border-color: #ccc;
+            text-decoration: none
+        }
+
+    .$ .uploader > a {
+        padding: 2px 8px;
+        height: 16px;
+        line-height: 16px;
+        position: relative;
+        cursor: pointer;
+        color: #888;
+        background: #fafafa;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        overflow: hidden;
+        display: inline-block;
+        margin-left: 16px;
+    }
+
+    .$ .list-view {
+    }
+
+        .$ .list-view .list-view-inner {
+            padding-top: 0.5rem;
+        }
+
+        .$ .list-view figure {
+            display: inline-block;
+            margin: 0 0.5rem 0.5rem 0;
+            position: relative;
+        }
+            .$ .list-view figure img, .$ .list-view figure svg {
+                border-radius: var(--bs-border-radius) !important;
+                max-width: 100%;
+                height: auto;
+                width: 4rem;
+                height: 4rem;
+                transition: all 0.3s;
+            }
+                .$ .list-view figure img:hover, .$ .list-view figure svg:hover {
+                    transform: scale(1.1);
+                }
+
+            .$ .list-view figure figcaption {
+                font-size: 0.7em;
+                width: 4rem;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                margin-top: 0.2rem;
+            }
+
+            .$ .list-view figure > .btn-close {
+                position: absolute !important;
+                top: 0;
+                left: 100%;
+                transform: translate(-50%, -50%);
+                border: var(--bs-border-width) var(--bs-border-style) var(--bs-secondary-color) !important;
+                border-radius: 50%;
+                background: transparent var(--bs-btn-close-bg) center/0.5em auto no-repeat;
+                padding:0;
+            }
+
+                .$ .list-view figure > .btn-close:hover {
+                    color: var(--bs-danger) !important;
+                    border-color: var(--bs-danger) !important;
+                    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23dc3545'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+                    background-color: var(--bs-danger-bg-subtle);
+                }
+
+

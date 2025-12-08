@@ -1,0 +1,11 @@
+﻿.$ {
+}
+
+    .$ figure {
+        width: 8rem;
+    }
+
+        .$ figure > img {
+            width: 8rem;
+            height: 8rem;
+        }

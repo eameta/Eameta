@@ -1,0 +1,89 @@
+﻿using Ea.Xml;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.AccessControl;
+
+namespace Ea.Web.UI;
+
+/// <summary>
+/// 
+/// </summary>
+[XmlEnumerable(typeof(TableIndividualityColumn))]
+public sealed class TableIndividualityColumnCollection: IEnumerable<TableIndividualityColumn>, IXmlEnumerable
+{
+    private readonly Dictionary<Comb, TableIndividualityColumn> dictionary = new Dictionary<Comb, TableIndividualityColumn>();
+    private readonly List<TableIndividualityColumn> list = new List<TableIndividualityColumn>();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="designId"></param>
+    /// <param name="column"></param>
+    /// <returns></returns>
+    public bool TryGet(Comb designId, out TableIndividualityColumn column)
+    {
+        return dictionary.TryGetValue(designId, out column);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="column"></param>
+    public void Add(TableIndividualityColumn column)
+    {
+        ArgumentValidation.CheckNull(nameof(column), column);
+        ArgumentValidation.CheckEmpty($"{nameof(column)}.{nameof(column.DesignId)}", column.DesignId);
+        dictionary.Add(column.DesignId, column);
+        list.Add(column);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="designId"></param>
+    /// <param name="width"></param>
+    public void SetWidth(Comb designId, int width)
+    {
+        ArgumentValidation.CheckEmpty(nameof(designId), designId);
+
+        if (dictionary.TryGetValue(designId, out TableIndividualityColumn column))
+        {
+            column.Width = width;
+        }
+        else
+        {
+            Add(new TableIndividualityColumn() { DesignId = designId, Width = width });
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="item"></param>
+    void IXmlEnumerable.Add(object item)
+    {
+        Add((TableIndividualityColumn)item);
+    }
+
+    #region IEnumerable
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator<TableIndividualityColumn> IEnumerable<TableIndividualityColumn>.GetEnumerator()
+    {
+        return list.GetEnumerator();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+    {
+        return list.GetEnumerator();
+    }
+
+    #endregion
+}

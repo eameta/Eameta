@@ -1,0 +1,15 @@
+﻿.$ {
+    padding: 0.18rem;
+    border: 1px solid #eee;
+    border-radius: 1em;
+    font-size: 0.75rem;
+    color: #999;
+}
+
+    .$ .group-title {
+        display: inline-block;
+        background-color: #f4f4f4;
+        border: 1px solid #eee;
+        border-radius: 1rem;
+        padding: 2px 6px;
+    }

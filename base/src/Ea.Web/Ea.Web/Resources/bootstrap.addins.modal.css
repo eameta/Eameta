@@ -1,0 +1,78 @@
+
+/* 基于iframe的modal对话框，无footer，小边距，无滚动条等 */
+.modal-iframe .modal-content {
+    height: 100%;
+    overflow: hidden;
+}
+
+.modal-iframe .modal-body {
+    padding: 0;
+    max-height: 10000px;
+    overflow-y: hidden;
+}
+
+.modal-body iframe {
+    position: absolute;
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.modal-iframe .modal-header {
+    padding: 0;
+    margin-left: auto;
+    border-bottom: 0;
+}
+    .modal-iframe .modal-header .modal-title {
+        display: none;
+    }
+    .modal-iframe .modal-header .modal-toolbar {
+        line-height: 1rem;
+    }
+        .modal-iframe .modal-header .modal-toolbar button {
+            padding: 0 0.5rem;
+            margin: 0;
+            line-height: 1rem;
+            font-size: 1rem;
+            border: 0;
+            background-color: transparent;
+            border-radius: initial;
+        }
+        .modal-iframe .modal-header .modal-toolbar button:hover {
+            background-color: var(--bs-gray-500);
+        }
+        .modal-iframe .modal-header .modal-toolbar button .icon,
+        .modal-iframe .modal-header .modal-toolbar button .icon svg {
+            display: block;
+        }
+
+        .modal-iframe .modal-header .modal-toolbar .btn-resize {
+            box-sizing: content-box;
+            width: 1em;
+            height: 1em;
+            color: #000;
+            background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M4 12 L4 4 12 4 M20 4 L28 4 28 12 M4 20 L4 28 12 28 M28 20 L28 28 20 28'%3e%3c/path%3e%3c/svg%3e") center/1em auto no-repeat;
+            background-size: 75% 75%;
+            opacity: 0.6;
+        }
+.modal-iframe .modal-full .modal-header .modal-toolbar .btn-resize {
+    background-size: 100% 100%;
+    background-image: url("data:image/svg+xml,%3csvg id='i-fullscreen-exit' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M5 11 L11 11 11 5 M21 5 L21 11 27 11 M5 21 L11 21 11 27 M27 21 L21 21 21 27'%3e%3c/path%3e%3c/svg%3e");
+    opacity: 0.6;
+}
+    .modal-iframe .modal-header .modal-toolbar .btn-close {
+        background-size: 60% 60%;
+    }
+        .modal-iframe .modal-header .modal-toolbar .btn-close:hover {
+            background-color: var(--bs-danger);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e");
+            color: var(--bs-light);
+        }
+
+.modal-full {
+    max-width: calc(100% - 0.6rem);
+    margin: 0.3rem auto 0 auto;
+    max-height: calc(100% - 0.6rem);
+    min-height: calc(100% - 0.6rem);
+}
+

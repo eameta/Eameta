@@ -1,0 +1,131 @@
+﻿using System;
+using System.Collections.Concurrent;
+using System.Globalization;
+using Ea.Concurrent;
+using Ea.Meta;
+
+namespace Ea.Globalization
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public sealed class MetaResourceCultureManager
+    {
+        private readonly CultureInfo culture;
+        private readonly int lcid;
+        private readonly ConcurrentDictionary<Type, ProviderResources> providers;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="culture"></param>
+        internal MetaResourceCultureManager(CultureInfo culture)
+        {
+            this.culture = culture;
+            lcid = culture.LCID;
+            providers = new ConcurrentDictionary<Type, ProviderResources>();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public CultureInfo Culture
+        {
+            get { return culture; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="primaryMetaModel"></param>
+        /// <returns></returns>
+        public MetaResource Ensure(IRunningContext runningContext, IPrimaryMetaModel primaryMetaModel)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(primaryMetaModel), primaryMetaModel);
+
+            IPrimaryMetaModelProvider provider = MetaUtil.GetModelManager(runningContext.Kernel).GetProvider(primaryMetaModel.GetType());
+            ProviderResources prs = providers.GetOrAdd(provider.RootType,
+                                                                  delegate
+                                                                      {
+                                                                          //
+                                                                          return new ProviderResources(runningContext, provider, lcid);
+                                                                      });
+            return prs.Ensure(runningContext, primaryMetaModel.MetaPath);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="primaryMetaModel"></param>
+        /// <param name="metaResource"></param>
+        /// <returns></returns>
+        public bool TryGet(IRunningContext runningContext, IPrimaryMetaModel primaryMetaModel, out MetaResource metaResource)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(primaryMetaModel), primaryMetaModel);
+
+
+            IPrimaryMetaModelProvider provider = MetaUtil.GetModelManager(runningContext.Kernel).GetProvider(primaryMetaModel.GetType());
+            ProviderResources prs = providers.GetOrAdd(provider.RootType,
+                                                                  delegate
+                                                                  {
+                                                                      //
+                                                                      return new ProviderResources(runningContext, provider, lcid);
+                                                                  });
+            return prs.TryGet(primaryMetaModel.MetaPath, out metaResource);
+        }
+
+        #region 内嵌类 - 提供器资源
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private sealed class ProviderResources
+        {
+            private readonly ConcurrentDictionary<string, MetaResource> dictionary = new ConcurrentDictionary<string, MetaResource>();
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="runningContext"></param>
+            /// <param name="provider"></param>
+            /// <param name="lcid"></param>
+            public ProviderResources(IRunningContext runningContext, IPrimaryMetaModelProvider provider, int lcid)
+            {
+                foreach (MetaItem metaItem in MetaUtil.GetResourcesEvery(runningContext, provider.RootPath, provider.MetaSearchDepth, provider.ExcludeSelf, lcid))
+                {
+                    MetaResource metaResource = new MetaResource(metaItem.StoreType, metaItem.Path);
+                    metaResource.LoadXml(metaItem.Content);
+                    dictionary[metaItem.Path] = metaResource;
+                }
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="path"></param>
+            /// <param name="metaResource"></param>
+            /// <returns></returns>
+            public bool TryGet(string path, out MetaResource metaResource)
+            {
+                return dictionary.TryGetValue(path, out metaResource);
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="runningContext"></param>
+            /// <param name="path"></param>
+            /// <returns></returns>
+            public MetaResource Ensure(IRunningContext runningContext, string path)
+            {
+                return dictionary.GetOrAdd(path, delegate { return new MetaResource(runningContext.Kernel.Properties.License.CurrentStoreType, path); });
+            }
+        }
+
+        #endregion
+    }
+}

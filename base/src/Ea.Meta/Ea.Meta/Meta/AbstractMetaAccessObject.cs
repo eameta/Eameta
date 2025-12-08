@@ -1,0 +1,1205 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Reflection;
+using Ea.Authentication;
+using Ea.Authorization;
+using Ea.Data;
+using Ea.Data.Expressive;
+using Ea.Expressive;
+using Ea.Logging;
+using Ea.Properties;
+
+namespace Ea.Meta
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    internal abstract class AbstractMetaAccessObject : IDisposable
+    {
+        internal const string ENTITY_XML_TEMPLATE =
+            @"<?xml version=""1.0"" encoding=""utf-8"" ?>
+<Entity Name=""{0}"" IdFieldName=""Id"" Sn=""{1}"" TokenFieldName=""Path"" Writable=""1"" type-id=""0374d6290e3cd34e82883fb4ffb41fe2"">
+    <Fields>
+        <Field Name=""Id"" DataType=""Comb""/>
+        <Field Name=""Path"" DataType=""String(500)"" />
+        <Field Name=""LCID"" DataType=""Int32""/>
+        <Field Name=""Content"" DataType=""String(2147483647)"" />
+        <Field Name=""Length"" DataType=""Int32"" />
+        <Field Name=""Hash"" DataType=""String(32)"" />
+        <Field Name=""Version"" DataType=""Int64"" />
+    </Fields>
+</Entity>
+";
+        private const string ENTITY_XML_TEMPLATE_HISTORY =
+    @"<?xml version=""1.0"" encoding=""utf-8"" ?>
+<Entity Name=""{0}_history"" IdFieldName=""Id"" Sn=""2"" TokenFieldName=""Path"" Writable=""1"" type-id=""0374d6290e3cd34e82883fb4ffb41fe2"">
+    <Fields>
+        <Field Name=""Id"" DataType=""Comb""/>
+        <Field Name=""MetaId"" DataType=""Comb""/>
+        <Field Name=""Path"" DataType=""String(500)"" />
+        <Field Name=""LCID"" DataType=""Int32""/>
+        <Field Name=""Content"" DataType=""String(2147483647)"" Nullable=""true"" />
+        <Field Name=""Length"" DataType=""Int32"" />
+        <Field Name=""Hash"" DataType=""String(32)"" />
+        <Field Name=""Version"" DataType=""Int64"" />
+    </Fields>
+</Entity>
+";
+        private const string ENTITY_XML_TEMPLATE_VERSION =
+    @"<?xml version=""1.0"" encoding=""utf-8"" ?>
+<Entity Name=""{0}_version"" IdFieldName=""Id"" Sn=""3"" TokenFieldName=""Comment"" Writable=""1"" type-id=""0374d6290e3cd34e82883fb4ffb41fe2"">
+    <Fields>
+        <Field Name=""Id"" DataType=""Comb""/>
+        <Field Name=""Version"" DataType=""Int64"" />
+        <Field Name=""Comment"" DataType=""String(140)"" />
+        <Field Name=""Author"" DataType=""String(30)"" />
+        <Field Name=""DateTime"" DataType=""DateTime"" />
+    </Fields>
+</Entity>
+";
+
+        // 单次加载数据量
+        private const int ONE_LOAD_MAX = 100;
+
+        private readonly MetaStoreType storeType;
+        private readonly string entityName;
+        private readonly string historyEntityName;
+        private readonly string versionEntityName;
+
+        private readonly EntityConfigurator entityConfigurator;
+        private readonly Entity entity;
+        private readonly IDao dao;
+        private bool isDisposed;
+        private readonly string cacheKey;
+        private readonly MetaCache emptyCache;
+        private readonly bool permitRead;
+        private readonly bool permitWrite;
+
+        // 一次事务内的动作为一个版本
+        private readonly long transactionVersion;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="configurationSection"></param>
+        /// <param name="storeType"></param>
+        /// <param name="entityName"></param>
+        protected AbstractMetaAccessObject(IRunningContext runningContext, DataConfigurationSection configurationSection, MetaStoreType storeType, string entityName)
+        {
+            this.storeType = storeType;
+            this.entityName = entityName;
+            historyEntityName = entityName + "_history";
+            versionEntityName = entityName + "_version";
+
+            cacheKey = String.Concat("MetaCache ", storeType);
+            emptyCache = new MetaCache(storeType);
+
+            entityConfigurator = CreateConfigurator(runningContext, configurationSection, entityName);
+            entity = entityConfigurator.Get(entityName);
+            dao = entityConfigurator.DaoFactory.OpenDao(runningContext, null, new DaoOptions(false));
+
+            //
+            permitRead = true;
+            permitWrite = true;
+
+            transactionVersion = DateTimeUtil.PreciseNow().Ticks;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="configurationSection"></param>
+        /// <param name="entityName"></param>
+        /// <returns></returns>
+        private static EntityConfigurator CreateConfigurator(IRunningContext runningContext, DataConfigurationSection configurationSection, string entityName)
+        {
+            Entity entity = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE, entityName, 1));
+            Entity entityAll = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE_HISTORY, entityName));
+            Entity entityVersion = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE_VERSION, entityName));
+            // 标记为元数据存储表，避免死循环
+            entity.IsMetaStorage = entityAll.IsMetaStorage = entityVersion.IsMetaStorage = true;
+            EntityConfigurator entityConfigurator = new EntityConfigurator(runningContext, configurationSection, new Entity[] { entity, entityAll, entityVersion }, false, false);
+            return entityConfigurator;
+        }
+
+        /// <summary>
+        /// 同步数据架构
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="configurationSection"></param>
+        /// <param name="entityName"></param>
+        protected static void SynchronizeSchema(IRunningContext runningContext, DataConfigurationSection configurationSection, string entityName)
+        {
+            EntityConfigurator entityConfigurator = CreateConfigurator(runningContext, configurationSection, entityName);
+            entityConfigurator.SynchronizeSchema(runningContext, null, false);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected MetaStoreType StoreType
+        {
+            get { return storeType; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string EntityName
+        {
+            get { return entityName; }
+        }
+
+        /// <summary>
+        /// 开始事务
+        /// </summary>
+        /// <param name="isolationLevel"></param>
+        /// <returns></returns>
+        public ITransaction BeginTransaction(IsolationLevel isolationLevel)
+        {
+            return new MetaAccessObjectTransaction(dao.BeginTransaction(dao.EntityConfigurator.DaoFactory.Driver.GetSupportableIsolationLevel(isolationLevel)), this);
+        }
+
+        #region 查询
+
+        /// <summary>
+        /// 查询符合条件的元数据
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <param name="searchDepth"></param>
+        /// <param name="excludeSelf"></param>
+        /// <param name="pagingInfo"></param>
+        /// <param name="lazyLoad"></param>
+        /// <returns></returns>
+        public ICollection<MetaItem> Select(string localPath, MetaSearchDepth searchDepth, bool excludeSelf, ref PagingInfo pagingInfo, bool lazyLoad)
+        {
+            try
+            {
+                LogContext.SetIsDebugIgnore(true);
+                return InnerSelect(localPath, excludeSelf, searchDepth, ref pagingInfo, lazyLoad);
+            }
+            catch (MetaDirtyException)
+            {
+                // 忽略元数据并发读取的异常，通过重新查询来修正错误
+                ReleaseCache();
+                return InnerSelect(localPath, excludeSelf, searchDepth, ref pagingInfo, lazyLoad);
+            }
+            finally
+            {
+                LogContext.SetIsDebugIgnore(false);
+            }
+        }
+
+        #region 获取日志
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pagingInfo"></param>
+        /// <returns></returns>
+        public ICollection<MetaLog> GetLogs(DateTime dateTimeMin, DateTime dateTimeMax, long versionMin, long versionMax, ref PagingInfo pagingInfo)
+        {
+            ICriteria criteria = dao.CreateCriteria(versionEntityName, false)
+                .AddOrder(Order.Desc(FIELD_VERSION_VERSION));
+            // 日期时间
+            if (dateTimeMin > DateTimeUtil.MinValue)
+            {
+                criteria.Add(VariableExpression.Ge(FIELD_VERSION_DATETIME, dateTimeMin));
+            }
+            if (dateTimeMax < DateTimeUtil.MaxValue)
+            {
+                criteria.Add(VariableExpression.Le(FIELD_VERSION_DATETIME, dateTimeMax));
+            }
+            // 版本
+            if (versionMin != long.MinValue)
+            {
+                criteria.Add(VariableExpression.Ge(FIELD_VERSION_VERSION, versionMin));
+            }
+            if (versionMax != long.MaxValue)
+            {
+                criteria.Add(VariableExpression.Le(FIELD_VERSION_VERSION, versionMax));
+            }
+
+            List<Edata> dataList = Inquiry.List(criteria, ref pagingInfo);
+            List<MetaLog> logs = new List<MetaLog>(dataList.Count);
+            foreach(Edata data in dataList)
+            {
+                logs.Add(new MetaLog(StoreType, 
+                    data.Id,
+                    data.GetInt64(FIELD_VERSION_VERSION),
+                    data.GetString(FIELD_VERSION_AUTHOR),
+                    data.GetDateTime(FIELD_VERSION_DATETIME),
+                    data.GetString(FIELD_VERSION_COMMENT)));
+            }
+            return logs;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="version"></param>
+        /// <returns></returns>
+        public MetaLog GetLog(long version)
+        {
+            ICriteria criteria = dao.CreateCriteria(versionEntityName, false)
+                .Add(VariableExpression.Eq(FIELD_VERSION_VERSION, version));
+
+            Edata data = criteria.UniqueResult();
+            return new MetaLog(StoreType,
+                    data.Id,
+                    data.GetInt64(FIELD_VERSION_VERSION),
+                    data.GetString(FIELD_VERSION_AUTHOR),
+                    data.GetDateTime(FIELD_VERSION_DATETIME),
+                    data.GetString(FIELD_VERSION_COMMENT));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="version"></param>
+        /// <returns></returns>
+        public ICollection<MetaItem> GetAllItemsByVersion(long version)
+        {
+            // 在历史版本中找
+            ICriteria historyCriteria = dao.CreateCriteria(historyEntityName, false)
+                .Add(VariableExpression.Eq(FIELD_VERSION, version))
+                .AddOrder(Order.Asc(FIELD_PATH));
+            List<MetaItem> items = new List<MetaItem>();
+            historyCriteria.List().ForEach(data => items.Add(ToMetaItem(data)));
+            items.Sort((item1, item2) => string.CompareOrdinal(item1.Path, item2.Path));
+            return items;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="metaId"></param>
+        /// <returns></returns>
+        public ICollection<MetaItem> GetAllItemsByMetaId(Comb metaId)
+        {
+            // 在历史版本中找
+            ICriteria historyCriteria = dao.CreateCriteria(historyEntityName, false)
+                .Add(VariableExpression.Eq(FIELD_HISTORY_METAID, metaId))
+                .AddOrder(Order.Desc(FIELD_VERSION));
+            List<MetaItem> items = new List<MetaItem>();
+            historyCriteria.List().ForEach(data => items.Add(ToMetaItem(data)));
+            items.Sort((item1, item2) => string.CompareOrdinal(item1.Path, item2.Path));
+            return items;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public MetaItem GetVersionedItem(Comb id)
+        {
+            ICriteria criteria = dao.CreateCriteria(historyEntityName, true)
+                .Add(VariableExpression.Eq(Entity.DEFAULT_FIELD_ID, id));
+            Edata data = criteria.UniqueResult();
+            MetaItem metaItem = ToMetaItem(data);
+            metaItem.SetContent(data.GetString(FIELD_CONTENT));
+            return metaItem;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        private MetaItem ToMetaItem(Edata data)
+        {
+            MetaItem metaItem = new MetaItem(StoreType,
+                data.GetString(FIELD_PATH),
+                data.EntityName == entityName ? data.GetComb(FIELD_ID): data.GetComb(FIELD_HISTORY_METAID),
+                data.GetInt32(FIELD_LCID),
+                null,
+                data.GetString(FIELD_HASH),
+                data.GetInt32(FIELD_LENGTH),
+                data.GetInt64(FIELD_VERSION));
+            if (data.EntityName == historyEntityName)
+            {
+                metaItem.HistoryId = data.Id;
+            }
+            return metaItem;
+        }
+
+        #endregion
+
+        #region 私有方法
+
+        /// <summary>
+        /// 查询符合条件的元数据
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <param name="excludeSelf"></param>
+        /// <param name="searchDepth"></param>
+        /// <param name="pagingInfo"></param>
+        /// <param name="lazyLoad"></param>
+        /// <returns></returns>
+        private ICollection<MetaItem> InnerSelect(string localPath, bool excludeSelf, MetaSearchDepth searchDepth, ref PagingInfo pagingInfo, bool lazyLoad)
+        {
+            return Cache.GetAll(localPath, excludeSelf, searchDepth, ref pagingInfo, lazyLoad ? (Action<IEnumerable<MetaItem>>) null : BatchLoad);
+        }
+
+        #endregion
+
+        #region 私有方法 - 批量加载元数据
+
+        /// <summary>
+        /// 批量载入元数据
+        /// </summary>
+        /// <param name="metaItems"></param>
+        private void BatchLoad(IEnumerable<MetaItem> metaItems)
+        {
+            Dictionary<string, MetaItem> pathMap = new Dictionary<string, MetaItem>();
+            Dictionary<Comb, MetaItem> idMap = new Dictionary<Comb, MetaItem>();
+            foreach (MetaItem metaItem in metaItems)
+            {
+                // 优先使用标识方式加载，标识为空时使用路径方式加载
+                if (metaItem.Id == Comb.Empty)
+                {
+                    pathMap.Add(metaItem.Path, metaItem);
+                }
+                else
+                {
+                    idMap.Add(metaItem.Id, metaItem);
+                }
+
+                // 每一百条启用一次查询，避免造成内存溢出的问题
+                if (pathMap.Count >= ONE_LOAD_MAX)
+                {
+                    LoadAll(pathMap);
+                    pathMap = new Dictionary<string, MetaItem>();
+                }
+
+                // 每一百条启用一次查询，避免造成内存溢出的问题
+                if (idMap.Count >= ONE_LOAD_MAX)
+                {
+                    LoadAll(idMap);
+                    idMap = new Dictionary<Comb, MetaItem>();
+                }
+            }
+
+            if (pathMap.Count > 0)
+            {
+                LoadAll(pathMap);
+            }
+            if (idMap.Count > 0)
+            {
+                LoadAll(idMap);
+            }
+        }
+
+        /// <summary>
+        /// 批量载入元数据
+        /// </summary>
+        /// <param name="metaItems"></param>
+        private void LoadAll(IDictionary<string, MetaItem> metaItems)
+        {
+            if (metaItems.Count == 0)
+            {
+                return;
+            }
+
+            ICriteria criteria = dao.CreateCriteria(EntityName, true).Add(VariableExpression.Eq(FIELD_LCID, 0));
+
+            Expression or = null;
+            foreach (string path in metaItems.Keys)
+            {
+                or = Expression.Or(or, VariableExpression.Eq(FIELD_PATH, path));
+            }
+            criteria.Add(or);
+
+            List<Edata> list = criteria.List();
+            if (list.Count != metaItems.Count)
+            {
+                // 避免待加载的数据悬空
+                throw new MetaDirtyException();
+            }
+
+            foreach (Edata data in list)
+            {
+                string path = data.GetString(FIELD_PATH);
+                metaItems[path].SetContent(data.GetString(FIELD_CONTENT), false);
+            }
+        }
+
+        /// <summary>
+        /// 批量载入元数据
+        /// </summary>
+        /// <param name="metaItems"></param>
+        private void LoadAll(IDictionary<Comb, MetaItem> metaItems)
+        {
+            if (metaItems.Count == 0)
+            {
+                return;
+            }
+
+            ICriteria criteria = dao.CreateCriteria(EntityName, true).Add(VariableExpression.Eq(FIELD_LCID, 0));
+
+            List<Expression> or = new List<Expression>();
+            foreach (Comb id in metaItems.Keys)
+            {
+                or.Add(VariableExpression.Eq(FIELD_ID, id));
+            }
+            criteria.Add(Expression.Or(or));
+
+            List<Edata> list = criteria.List();
+            if (list.Count != metaItems.Count)
+            {
+                // 避免待加载的数据悬空
+                throw new MetaDirtyException();
+            }
+
+            foreach (Edata data in list)
+            {
+                MetaItem metaItem = metaItems[data.DataKey.Id];
+                metaItem.SetContent(data.GetString(FIELD_CONTENT), false);
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 获取具有指定路径的元数据项（找不到时抛出异常）
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <param name="lazyLoad"></param>
+        /// <returns></returns>
+        public MetaItem Get(string localPath, bool lazyLoad)
+        {
+            ArgumentValidation.CheckEmpty(nameof(localPath), localPath);
+
+            try
+            {
+                LogContext.SetIsDebugIgnore(true);
+                return GetByCache(localPath, lazyLoad);
+            }
+            catch (MetaDirtyException)
+            {
+                // 忽略元数据并发使用的异常，通过重新查询来修正错误
+                ReleaseCache();
+                return GetByCache(localPath, lazyLoad);
+            }
+            finally
+            {
+                LogContext.SetIsDebugIgnore(false);
+            }
+        }
+
+        /// <summary>
+        /// 通过缓存载入元数据项（找不到时抛出异常）
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <param name="lazyLoad"></param>
+        private MetaItem GetByCache(string localPath, bool lazyLoad)
+        {
+            MetaItem metaItem = Cache.Get(localPath);
+            if (metaItem == null)
+            {
+                throw new MetaException(localPath);
+            }
+
+            if (!lazyLoad)
+            {
+                BatchLoad(new MetaItem[] {metaItem});
+            }
+            return metaItem;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="metaId"></param>
+        /// <returns></returns>
+        public MetaItem Get(Comb metaId)
+        {
+            Edata data = dao.Load(new DataKey(entity.Sn, metaId));
+            return ToMetaItem(data).SetContent(data.GetString(FIELD_CONTENT));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="metaId"></param>
+        /// <param name="version"></param>
+        /// <returns></returns>
+        public MetaItem GetPrevious(Comb metaId, long version)
+        {
+            ICriteria criteria = dao.CreateCriteria(historyEntityName, true)
+                .Add(VariableExpression.Eq(FIELD_HISTORY_METAID, metaId))
+                .Add(VariableExpression.Lt(FIELD_VERSION, version))
+                .AddOrder(Order.Desc(FIELD_VERSION));
+            Edata data = criteria.First();
+            return data == null ? null : ToMetaItem(data).SetContent(data.GetString(FIELD_CONTENT));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <param name="searchDepth"></param>
+        /// <param name="excludeSelf"></param>
+        /// <returns></returns>
+        public bool Contains(string localPath, MetaSearchDepth searchDepth, bool excludeSelf)
+        {
+            ArgumentValidation.CheckEmpty(nameof(localPath), localPath);
+            return Cache.Contains(localPath, searchDepth, excludeSelf);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <returns></returns>
+        public string GetFullHash(string localPath)
+        {
+            ArgumentValidation.CheckEmpty(nameof(localPath), localPath);
+            return Cache.GetFullHash(localPath);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public int GetTotal()
+        {
+            return Cache.GetTotal();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 轮询数据和资源（用于元数据导出）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="pagingInfo"></param>
+        /// <returns></returns>
+        public List<MetaItem> PollDataAndResource(IRunningContext runningContext,  ref PagingInfo pagingInfo)
+        {
+            ICriteria criteria = dao.CreateCriteria(EntityName, true)
+                .AddOrder(Order.Asc(FIELD_PATH))
+                .AddOrder(Order.Asc(FIELD_LCID));
+
+            List<MetaItem> metaItems = new List<MetaItem>();
+            foreach (Edata data in Inquiry.List(criteria, ref pagingInfo))
+            {
+                Comb id = data.Id;
+                string path = data.GetString(FIELD_PATH);
+                int lcid = data.GetInt32(FIELD_LCID);
+                string hash = data.GetString(FIELD_HASH);
+                int length = data.GetInt32(FIELD_LENGTH);
+                long version = data.GetInt64(FIELD_VERSION);
+                MetaItem metaItem = new MetaItem(StoreType, path, id, lcid, null, hash, length, version);
+                metaItem.Content = data.GetString(FIELD_CONTENT);
+                metaItems.Add(metaItem);
+            }
+            return metaItems;
+        }
+
+        #region 更改
+
+        /// <summary>
+        /// 设置元数据项（修改或新增）
+        /// </summary>
+        /// <param name="metaItem"></param>
+        public void Set(MetaItem metaItem)
+        {
+            ArgumentValidation.CheckNull(nameof(metaItem), metaItem);
+            Check(metaItem);
+            InnerSet(metaItem, false);
+        }
+
+        /// <summary>
+        /// 修改元数据项的路径
+        /// </summary>
+        /// <param name="oldPath"></param>
+        /// <param name="newPath"></param>
+        public void ChangePath(string oldPath, string newPath)
+        {
+            ArgumentValidation.CheckEmpty(nameof(oldPath), oldPath);
+            ArgumentValidation.CheckEmpty(nameof(newPath), newPath);
+
+            List<Edata> all = dao.CreateCriteria(EntityName)
+                .Add(VariableExpression.Eq(FIELD_PATH, oldPath))
+                .List();
+            if (all.Count == 0)
+            {
+                return;
+            }
+
+            try
+            {
+                foreach (Edata data in all)
+                {
+                    data[FIELD_PATH] = newPath;
+                    data[FIELD_VERSION] = transactionVersion;
+                    dao.Save(data);
+                    InnerSaveToHistory(data);
+                }
+            }
+            finally
+            {
+                ReleaseCache();
+            }
+        }
+
+        /// <summary>
+        /// 设置元数据项（修改或新增），仅用于直接维护元数据项时使用
+        /// </summary>
+        /// <param name="metaItem"></param>
+        /// <param name="ignoreReadOnly"></param>
+        internal void Set(MetaItem metaItem, bool ignoreReadOnly)
+        {
+            ArgumentValidation.CheckNull(nameof(metaItem), metaItem);
+            Check(metaItem);
+            InnerSet(metaItem, ignoreReadOnly);
+        }
+
+        /// <summary>
+        /// 设置元数据项（修改或新增）
+        /// </summary>
+        /// <param name="enumerable"></param>
+        public void BatchAdd(IEnumerable<MetaItem> enumerable)
+        {
+            ArgumentValidation.CheckNull(nameof(enumerable), enumerable);
+            InnerBatchAdd(enumerable, false);
+        }
+
+        /// <summary>
+        /// 设置元数据（修改或新增）
+        /// </summary>
+        /// <param name="enumerable"></param>
+        /// <param name="ignoreReadonly">是否忽略只读</param>
+        public void BatchAdd(IEnumerable<MetaItem> enumerable, bool ignoreReadonly)
+        {
+            ArgumentValidation.CheckNull(nameof(enumerable), enumerable);
+            InnerBatchAdd(enumerable, ignoreReadonly);
+        }
+
+        /// <summary>
+        /// 删除指定路径下的符合要求的所有元数据
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <param name="lcid"></param>
+        public void Remove(string localPath, int lcid)
+        {
+            ArgumentValidation.CheckNull(nameof(localPath), localPath);
+            InnerRemove(localPath, lcid, false);
+        }
+
+        /// <summary>
+        /// 删除指定路径下的符合要求的所有元数据，仅用于直接维护元数据时使用
+        /// </summary>
+        /// <param name="localPath"></param>
+        /// <param name="lcid"></param>
+        /// <param name="ignoreReadOnly"></param>
+        internal void Remove(string localPath, int lcid, bool ignoreReadOnly)
+        {
+            ArgumentValidation.CheckNull(nameof(localPath), localPath);
+            InnerRemove(localPath, lcid, ignoreReadOnly);
+        }
+
+        /// <summary>
+        /// 清空全部元数据
+        /// </summary>
+        public void ClearAll()
+        {
+            dao.ClearUp(EntityName);
+            ReleaseCache();
+        }
+
+        #endregion
+
+        #region 缓存
+
+        /// <summary>
+        /// 获取下一级路径，仅在支持缓存时可以调用
+        /// </summary>
+        /// <param name="current"></param>
+        /// <returns></returns>
+        public List<string> GetNextLevels(string current)
+        {
+            return Cache.GetNextLevels(current);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public long GetMaxVersion()
+        {
+            return Cache.GetMaxVersion();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public void ReleaseCache()
+        {
+            dao.RunningContext.Kernel.ObjectPool.Release(cacheKey);
+        }
+
+        /// <summary>
+        /// 缓存是否已存在（使用本方法可以避免在频繁更新数据时反复刷新缓存，影响更新速度）
+        /// </summary>
+        /// <returns></returns>
+        protected bool CacheExists()
+        {
+            return dao.RunningContext.Kernel.ObjectPool.Contains(cacheKey);
+        }
+
+        /// <summary>
+        /// 元数据项缓存
+        /// </summary>
+        protected MetaCache Cache
+        {
+            get
+            {
+                if (!PermitRead)
+                {
+                    return emptyCache;
+                }
+                return (MetaCache) dao.RunningContext.Kernel.ObjectPool.EnsureGet(cacheKey, CreateCache);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private MetaCache CreateCache()
+        {
+            List<MetaItem> items = new List<MetaItem>();
+            foreach (Edata data in dao.CreateCriteria(EntityName, false)
+                .AddOrder(Order.Asc(FIELD_PATH))
+                .AddOrder(Order.Asc(FIELD_LCID))
+                .List())
+            {
+                items.Add(new MetaItem(storeType, data.GetString(FIELD_PATH), data.Id, data.GetInt32(FIELD_LCID), null, data.GetString(FIELD_HASH), data.GetInt32(FIELD_LENGTH), data.GetInt64(FIELD_VERSION)));
+            }
+
+            return new MetaCache(StoreType).Initialize(items);
+        }
+
+        #endregion
+
+        #region 资源类方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="metaPath"></param>
+        /// <param name="searchDepth"></param>
+        /// <param name="excludeSelf"></param>
+        /// <param name="lcid"></param>
+        /// <returns></returns>
+        public List<MetaItem> GetResources(string metaPath, MetaSearchDepth searchDepth, bool excludeSelf, int lcid)
+        {
+            try
+            {
+                LogContext.SetIsDebugIgnore(true);
+                return InnerGetResources(metaPath, searchDepth, excludeSelf, lcid);
+            }
+            finally
+            {
+                LogContext.SetIsDebugIgnore(false);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="metaPath"></param>
+        /// <param name="searchDepth"></param>
+        /// <param name="excludeSelf"></param>
+        /// <param name="lcid"></param>
+        /// <returns></returns>
+        private List<MetaItem> InnerGetResources(string metaPath, MetaSearchDepth searchDepth, bool excludeSelf, int lcid)
+        {
+            ICriteria criteria = dao.CreateCriteria(EntityName, true)
+                .Add(VariableExpression.Eq(FIELD_LCID, lcid))
+                .AddOrder(Order.Asc(FIELD_PATH));
+            switch (searchDepth)
+            {
+                case MetaSearchDepth.Self:
+                    criteria.Add(VariableExpression.Eq(FIELD_PATH, metaPath));
+                    break;
+
+                default:
+                    if (excludeSelf)
+                    {
+                        criteria.Add(new LikeExpression(FIELD_PATH, LikeMatchMode.Start, metaPath + MetaUtil.PATH_SEPARATOR));
+                    }
+                    else
+                    {
+                        criteria.Add(Expression.Or(new LikeExpression(FIELD_PATH, LikeMatchMode.Start, metaPath + MetaUtil.PATH_SEPARATOR),
+                                                   VariableExpression.Eq(FIELD_PATH, metaPath)));
+                    }
+                    break;
+            }
+
+            List<Edata> dataList = criteria.List();
+            List<MetaItem> results = new List<MetaItem>(dataList.Count);
+            foreach (Edata data in dataList)
+            {
+                MetaItem metaItem = new MetaItem(StoreType, data.GetString(FIELD_PATH), lcid);
+                metaItem.Content = data.GetString(FIELD_CONTENT);
+                results.Add(metaItem);
+            }
+            return results;
+        }
+
+        #endregion
+
+        #region 帮助方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="metaItem"></param>
+        protected void Check(MetaItem metaItem)
+        {
+            if (String.IsNullOrEmpty(metaItem.Path))
+            {
+                throw new ArgumentNullException("metaItem.Path");
+            }
+            if (metaItem.StoreType != StoreType)
+            {
+                throw new ArgumentOutOfRangeException("metaItem.StoreType", metaItem.StoreType, String.Format(Resources.Ex_Ea_Meta_AbstractMetaAccessObject_StoreTypeNotMatch, metaItem.Path, metaItem.StoreType, StoreType));
+            }
+        }
+
+        /// <summary>
+        /// 是否允许读取（比如进行基础级设计时仅允许读取基础级元数据）
+        /// </summary>
+        protected bool PermitRead
+        {
+            get { return permitRead; }
+        }
+
+        /// <summary>
+        /// 是否允许写入（仅允许增删改当前的元数据项）
+        /// </summary>
+        protected bool PermitWrite
+        {
+            get { return permitWrite; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="forceWrite"></param>
+        /// <returns></returns>
+        private bool Writable(bool forceWrite)
+        {
+            return forceWrite || PermitWrite;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="enumerable"></param>
+        /// <param name="forceWrite"></param>
+        private void InnerBatchAdd(IEnumerable<MetaItem> enumerable, bool forceWrite)
+        {
+            if (!Writable(forceWrite))
+            {
+                return;
+            }
+
+            EdataTable dt = new EdataTable(entity);
+            foreach (MetaItem metaItem in enumerable)
+            {
+                Edata data = ToEdata(metaItem);
+                // 批量导入时，版本不变
+                data[FIELD_VERSION] = metaItem.Version;
+                data.Status = DataStatus.New;
+                dt.Add(data);
+            }
+
+            dao.Insert(dt);
+            ReleaseCache();
+        }
+
+        /// <summary>
+        /// 内部使用的新增或写入元数据
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="forceWrite"></param>
+        private void InnerSet(MetaItem item, bool forceWrite)
+        {
+            if (!Writable(forceWrite))
+            {
+                return;
+            }
+
+            // 先尝试使用修改，不成功时再使用新增
+
+            // 先尝试使用路径来更新
+            ICriteria updateCriteria = dao.CreateCriteria(EntityName, true)
+                .Add(VariableExpression.Eq(FIELD_PATH, item.Path))
+                .Add(VariableExpression.Eq(FIELD_LCID, item.Lcid));
+            int result = dao.Update(new string[] {FIELD_CONTENT, FIELD_LENGTH, FIELD_HASH, FIELD_VERSION},
+                                            updateCriteria.AddSelect(new StringExpression(item.Content))
+                                                .AddSelect(new Int32Expression(item.Length))
+                                                .AddSelect(new StringExpression(item.Hash))
+                                                .AddSelect(new Int64Expression(transactionVersion)));
+            if (result == 1)
+            {
+                InnerSaveToHistory(item);
+                // 修改的情况下只需要刷新缓存的Hash和版本，因为标识和路径都没有发生变化
+                Cache.Refresh(item, transactionVersion);
+                return;
+            }
+
+            if (result > 1)
+            {
+                throw new MetaException(String.Format(Resources.Ex_Ea_Meta_AbstractMetaAccessObject_UpdateUnexpected, item.Path, storeType, result));
+            }
+
+            // 影响记录数为零，则处理为新增
+            Edata data = ToEdata(item);
+            data.Status = DataStatus.New;
+            dao.Save(data);
+            InnerSaveToHistory(data);
+            if (item.Lcid == 0)
+            {
+                ReleaseCache();
+            }
+            else
+            {
+                // 新增资源文本，只需刷新已有缓存即可
+                Cache.Refresh(item, transactionVersion);
+            }
+        }
+
+        /// <summary>
+        /// 删除指定路径下的符合要求的所有元数据（包括附属资源）
+        /// </summary>
+        /// <param name="path"></param>
+        /// <param name="lcid"></param>
+        /// <param name="forceWrite"></param>
+        private void InnerRemove(string path, int lcid, bool forceWrite)
+        {
+            if (!Writable(forceWrite))
+            {
+                return;
+            }
+
+            ICriteria criteria = dao.CreateCriteria(EntityName).Add(VariableExpression.Eq(FIELD_PATH, path));
+            if (lcid != 0)
+            {
+                // 仅删除指定的文化区域资源
+                criteria.Add(VariableExpression.Eq(FIELD_LCID, lcid));
+            }
+
+            foreach(Edata data in criteria.List())
+            {
+                data.SetStatus(DataStatus.Deleting);
+                dao.Save(data);
+                InnerDeleteToHistory(data);
+            }
+
+            ReleaseCache();
+        }
+
+        #region 历史库
+
+        /// <summary>
+        /// 保存新增或修改到历史版本库中
+        /// </summary>
+        /// <param name="metaItem"></param>
+        private void InnerSaveToHistory(MetaItem metaItem)
+        {
+            InnerSaveToHistory(metaItem.Id, metaItem.Path, metaItem.Lcid, metaItem.Content, metaItem.Length, metaItem.Hash);
+        }
+
+        /// <summary>
+        /// 保存新增或修改到历史版本库中
+        /// </summary>
+        /// <param name="data"></param>
+        private void InnerSaveToHistory(Edata data)
+        {
+            if (data.Status == DataStatus.Deleting)
+            {
+                InnerSaveToHistory(data.Id, data.GetString(FIELD_PATH), data.GetInt32(FIELD_LCID), null, 0, null);
+            }
+            else
+            {
+                InnerSaveToHistory(data.Id, data.GetString(FIELD_PATH), data.GetInt32(FIELD_LCID), data.GetString(FIELD_CONTENT), data.GetInt32(FIELD_LENGTH), data.GetString(FIELD_HASH));
+            }
+        }
+
+        /// <summary>
+        /// 保存删除到历史版本库中
+        /// </summary>
+        /// <param name="data"></param>
+        private void InnerDeleteToHistory(Edata data)
+        {
+            InnerSaveToHistory(data.Id, data.GetString(FIELD_PATH), data.GetInt32(FIELD_LCID), null, 0, String.Empty);
+        }
+
+        /// <summary>
+        /// 保存新增或修改到历史版本库中
+        /// </summary>
+        /// <param name="dataId"></param>
+        /// <param name="path"></param>
+        /// <param name="lcid"></param>
+        /// <param name="content"></param>
+        /// <param name="length"></param>
+        /// <param name="hash"></param>
+        private void InnerSaveToHistory(Comb dataId, string path, int lcid, string content, int length, string hash)
+        {
+            // 更新内容是根据Path，因此Id可能为空，因此这里从缓冲中确保获取真正的MetaId
+            if (dataId.IsEmpty)
+            {
+                dataId = Get(path, true).Id;
+            }
+
+            ICriteria criteria = dao.CreateCriteria(historyEntityName, true)
+                .Add(VariableExpression.Eq(FIELD_HISTORY_METAID, dataId))
+                .Add(VariableExpression.Eq(FIELD_VERSION, transactionVersion));
+
+            Edata existedHistory = criteria.UniqueResult();
+            Edata history;
+            if (existedHistory == null)
+            {
+                // 不存在
+                history = new Edata(entityConfigurator.Get(historyEntityName));
+                history.SetId(Comb.NewComb());
+                history[FIELD_HISTORY_METAID] = dataId;
+                history[FIELD_PATH] = path;
+                history[FIELD_LCID] = lcid;
+                history[FIELD_CONTENT] = content;
+                history[FIELD_LENGTH] = length;
+                history[FIELD_HASH] = hash;
+                history[FIELD_VERSION] = transactionVersion;
+            }
+            else
+            {
+                // 已存在
+                history = existedHistory;
+                history[FIELD_PATH] = path;
+                history[FIELD_LCID] = lcid;
+                history[FIELD_CONTENT] = content;
+                history[FIELD_LENGTH] = length;
+                history[FIELD_HASH] = hash;
+            }
+
+            dao.Save(history);
+            EnsureRecorderVersion();
+        }
+
+        #endregion
+
+        #region 记录版本
+
+        private bool versionHasRecordered;
+
+        /// <summary>
+        /// 确保记录版本
+        /// </summary>
+        private void EnsureRecorderVersion()
+        {
+            if (versionHasRecordered)
+            {
+                return;
+            }
+
+            versionHasRecordered = true;
+
+            Edata data = new Edata(entityConfigurator.Get(versionEntityName));
+            data.SetId(Comb.NewComb());
+            data[FIELD_VERSION_VERSION] = transactionVersion;
+            if (!String.IsNullOrEmpty(dao.RunningContext.Comment))
+            {
+                data[FIELD_VERSION_COMMENT] = dao.RunningContext.Comment;
+            }
+            data[FIELD_VERSION_AUTHOR] = Principal.Current?.Identity?.LoginName;
+            data[FIELD_VERSION_DATETIME] = DateTimeUtil.Round(new DateTime(transactionVersion));
+            dao.Save(data);
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 转换 <see cref="MetaItem"/> 为 <see cref="Edata"/>
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        private Edata ToEdata(MetaItem item)
+        {
+            Edata data = new Edata(entityConfigurator.Get(entityName));
+            data.SetId(item.Id != Comb.Empty ? item.Id : Comb.NewComb());
+            data[FIELD_PATH] = item.Path;
+            data[FIELD_LCID] = item.Lcid;
+            data[FIELD_CONTENT] = item.Content;
+            data[FIELD_LENGTH] = item.Content.Length;
+            data[FIELD_HASH] = item.Hash;
+            data[FIELD_VERSION] = transactionVersion;
+            return data;
+        }
+
+        #endregion
+
+        #region 释放非托管资源
+
+        /// <summary>
+        /// 
+        /// </summary>
+        ~AbstractMetaAccessObject()
+        {
+            Dispose(false);
+        }
+
+        /// <summary>
+        /// 执行与释放或重置非托管资源相关的应用程序定义的任务。
+        /// </summary>
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="disposing"></param>
+        private void Dispose(bool disposing)
+        {
+            if (!isDisposed)
+            {
+                if (disposing)
+                {
+                    if (dao != null)
+                    {
+                        dao.Dispose();
+                    }
+                }
+                isDisposed = true;
+            }
+        }
+
+        #endregion
+
+        public const string FIELD_ID = "Id";
+        public const string FIELD_PATH = "Path";
+        public const string FIELD_LCID = "LCID";
+        public const string FIELD_CONTENT = "Content";
+        public const string FIELD_HASH = "Hash";
+        public const string FIELD_LENGTH = "Length";
+        public const string FIELD_VERSION = "Version";
+
+        public const string FIELD_HISTORY_METAID = "MetaId";
+
+        public const string FIELD_VERSION_VERSION = "Version";
+        public const string FIELD_VERSION_COMMENT = "Comment";
+        public const string FIELD_VERSION_AUTHOR = "Author";
+        public const string FIELD_VERSION_DATETIME = "DateTime";
+    }
+}

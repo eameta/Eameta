@@ -1,0 +1,43 @@
+﻿
+.$ .node{border-collapse: collapse; border-spacing:0;padding:0;}
+
+.$ .node-head-left,
+.$ .node-head-right {
+    width:50%;
+    border:2px solid #aaa;
+    padding: 0;
+    border-bottom:0;
+}
+.$ .node-head-left {border-left:0}
+.$ .node-head-right {border-right:0}
+.$ .node-head-left-first {
+    border-right:0;
+    border-top:0;
+}
+.$ .node-head-right-last {
+    border-left:0;
+    border-top:0;
+}
+.$ .node-head-right-first {
+    border-top-left-radius:6px;
+}
+.$ .node-head-left-last {
+    border-top-right-radius:6px;
+}
+
+.$ .node-body {text-align:center;padding:0;}
+
+.$ .node-bottom-left,
+.$ .node-bottom-right {
+    width:50%;
+    border:2px solid #aaa;
+    padding:0;
+    border-top: 0;
+    border-bottom: 0;
+}
+.$ .node-bottom-left {border-left:0;}
+.$ .node-bottom-right {border-right:0;}
+
+.$ .node-children-container {text-align:center;padding:0;}
+.$ .node-children {border-collapse: collapse; border-spacing:0;border:0;padding:0;}
+.$ .node-child {vertical-align:top;padding:0;}

@@ -1,0 +1,1045 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Reflection;
+using Ea.Data.Driver;
+using Ea.Data.Primitive;
+using Ea.Data.Properties;
+using Ea.Data.Schema;
+using Ea.Data.SqlCommand;
+using Ea.Expressive;
+
+namespace Ea.Data.Engine
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    internal sealed class EntityPersister
+    {
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private readonly AbstractDriver driver;
+        private readonly Entity entity;
+        private readonly SchemaTable schemaTable;
+        private readonly string tableName;
+        private readonly EntityField[] fields;
+        private readonly Dictionary<string, (IList<string>, string)> uniqueFields;
+        private readonly string[] fieldNames;
+        private readonly string[] columnNames;
+        private readonly string[] columnAliases;
+        private readonly bool[] nullables;
+        private readonly bool[] blobs;
+        private readonly bool[] updatables;
+        private readonly bool[] insertables;
+        private readonly bool hasIdentifier;
+        private readonly EntityField idField;
+        private readonly string idColumnName;
+
+        private readonly SqlString sqlStringOfDelete;
+        private readonly SqlString sqlStringOfInsert;
+        private readonly SqlString sqlStringOfUpdate;
+        private readonly SqlString sqlStringOfExists;
+        private readonly EntityLoader loader;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="driver"></param>
+        /// <param name="factory"></param>
+        /// <param name="entity"></param>
+        internal EntityPersister(AbstractDriver driver, DaoFactoryImpl factory, Entity entity)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(driver);
+            Debug.AssertIsNotNull(factory);
+            Debug.AssertIsNotNull(entity);
+#endif
+
+            this.driver = driver;
+            this.entity = entity;
+
+            schemaTable = new SchemaTable(entity.Name);
+
+            tableName = entity.Name;
+            fields = new EntityField[entity.Fields.Count];
+            fieldNames = new string[fields.Length];
+            columnNames = new string[fields.Length];
+            columnAliases = new string[fields.Length];
+            blobs = new bool[fields.Length];
+            nullables = new bool[fields.Length];
+            updatables = new bool[fields.Length];
+            insertables = new bool[fields.Length];
+            int index = 0;
+            uniqueFields = new ();
+            foreach (EntityField field in entity.Fields)
+            {
+                SchemaColumn column = new SchemaColumn(driver, field);
+                schemaTable.Columns.Add(column);
+
+                fields[index] = field;
+                if (field.Unique)
+                {
+                    uniqueFields.Add(field.GetUniqueName(), (field.GetUniqueFieldNames(), field.Name));
+                }
+                fieldNames[index] = field.Name;
+                columnNames[index] = field.Name;
+                columnAliases[index] = column.Alias(driver);
+                blobs[index] = column.IsBlob;
+                nullables[index] = field.Nullable;
+                updatables[index] = true;
+                insertables[index] = true;
+                index++;
+            }
+
+            hasIdentifier = entity.HasIdField;
+            if (hasIdentifier)
+            {
+                idField = entity.IdField;
+                idColumnName = idField.Name;
+                schemaTable.KeyColumnName = idColumnName;
+            }
+
+            sqlStringOfInsert = BuildSqlStringOfInsert();
+            sqlStringOfDelete = BuildSqlStringOfDelete();
+            sqlStringOfUpdate = BuildSqlStringOfUpdate(insertables);
+            sqlStringOfExists = BuildSqlStringOfContains();
+
+            loader = new EntityLoader(factory, this, idColumnName, idField != null ? idField.DataType : null);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public SchemaTable Table
+        {
+            get { return schemaTable; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public EntityField[] Fields
+        {
+            get { return fields; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string[] FieldNames
+        {
+            get { return fieldNames; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string[] ColumnNames
+        {
+            get { return columnNames; }
+        }
+
+        /// <summary>
+        /// 唯一约束字段
+        /// </summary>
+        public Dictionary<string, (IList<string>, string)> UniqueFields
+        {
+            get { return uniqueFields; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public bool[] Nullables
+        {
+            get { return nullables; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="field"></param>
+        /// <returns></returns>
+        public bool IsBlob(EntityField field)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(field);
+            Debug.Assert(field.Parent == entity);
+#endif
+            return blobs[field.Index];
+        }
+
+        #region 生成Sql语句
+
+        /// <summary>
+        /// 生成INSERT语句
+        /// </summary>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfInsert()
+        {
+            SqlStringOfInsertBuilder builder = new SqlStringOfInsertBuilder(tableName);
+
+            for (int i = 0; i < fields.Length; i++)
+            {
+                EntityField field = fields[i];
+                builder.AddColumn(columnNames[i], field.DataType);
+            }
+
+            return builder.ToSqlString();
+        }
+
+        /// <summary>
+        /// 生成 INSERT INTO ... SELECT 子句
+        /// </summary>
+        /// <param name="targetFieldNames"></param>
+        /// <param name="selectSqlString"></param>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfInsertSelect(IEnumerable<string> targetFieldNames, SqlString selectSqlString)
+        {
+            SqlStringOfInsertBuilder builder = new SqlStringOfInsertBuilder(tableName);
+
+            if (targetFieldNames != null)
+            {
+                foreach (string fieldName in targetFieldNames)
+                {
+                    EntityField field = entity.Fields[fieldName];
+                    builder.AddColumn(columnNames[field.Index], field.DataType);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < fields.Length; i++)
+                {
+                    EntityField field = fields[i];
+                    builder.AddColumn(columnNames[i], field.DataType);
+                }
+            }
+
+            return builder.ToSqlString(selectSqlString);
+        }
+
+        /// <summary>
+        /// 生成 UPDATE...FROM...语句（对于不支持对视图进行更新的情况，简化为简单方式）
+        /// </summary>
+        /// <param name="criteriaImpl"></param>
+        /// <param name="entityAlias"></param>
+        /// <param name="targetFieldNames"></param>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfUpdateFrom(CriteriaImpl criteriaImpl, string entityAlias, string[] targetFieldNames)
+        {
+            SqlStringOfUpdateBuilder builder = new SqlStringOfUpdateBuilder(tableName);
+
+            if (criteriaImpl.SelectList.Count != targetFieldNames.Length)
+            {
+                // 批量更新的目标字段数量与查询提供的字段数量不一致。
+                throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_BuildSqlStringOfUpdateFromFieldCountNotEqual, targetFieldNames.Length, criteriaImpl.SelectList.Count));
+            }
+
+            for (int i = 0; i < targetFieldNames.Length; i++)
+            {
+                int index = entity.Fields[targetFieldNames[i]].Index;
+                builder.AddColumn(columnNames[index], criteriaImpl.GetSqlOfSelect(i, new SqlOptions(!driver.IsSupportUpdateFrom)));
+            }
+
+            if (driver.IsSupportUpdateFrom)
+            {
+                // 数据库支持UPDATE...FROM...形式的SQL语句
+                //return builder.ToSqlString(criteriaImpl.GetSqlStringOfSelectWithoutFrom(), entityAlias);
+                return builder.ToSqlString(criteriaImpl.GetSqlStringOfList(false), entityAlias);
+            }
+
+            // 不支持复杂的针对视图（连接表）的更新
+            if (criteriaImpl.Joins.Count > 0)
+            {
+                // 存在多个子句时，必须按UPDATE...FROM...JOIN...的形式。
+                // 但当前数据库不支持这种格式的SQL语句。
+                throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_NotSupportUpdateFromStatement, driver.GetType().Name));
+            }
+
+            return builder.ToSqlString(criteriaImpl.GetSqlStringOfSelectWithoutFrom(), null);
+        }
+
+        /// <summary>
+        /// 生成 DELETE...FROM... 子句
+        /// </summary>
+        /// <param name="criteriaImpl"></param>
+        /// <param name="tableAlias"></param>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfDeleteFrom(CriteriaImpl criteriaImpl, string tableAlias)
+        {
+            SqlStringBuilder builder = new SqlStringBuilder();
+            if (driver.DeleteFromIsSupport)
+            {
+                if (driver.DeleteAliasIsSupport)
+                {
+                    builder.Add("DELETE ").Add(criteriaImpl.Alias).Add(criteriaImpl.GetSqlStringOfList(false));
+                }
+                else
+                {
+                    builder.Add("DELETE ").Add(criteriaImpl.GetSqlStringOfList(false));
+                }
+            }
+            else
+            {
+                // 不支持复杂的针对视图（连接表）的删除
+                if (criteriaImpl.Joins.Count > 0)
+                {
+                    throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_NotSupportUpdateFromStatement, driver.GetType().Name));
+                }
+                builder.Add("DELETE ").Add(criteriaImpl.GetSqlStringOfList(false, true));
+            }
+
+            return builder.ToSqlString();
+        }
+
+        /// <summary>
+        /// 简单的UPDATE语句
+        /// </summary>
+        /// <param name="includeFields"></param>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfUpdate(bool[] includeFields)
+        {
+            return CreateSqlStringOfUpdateBuilder(includeFields).ToSqlString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="includeFields"></param>
+        /// <returns></returns>
+        private SqlStringOfUpdateBuilder CreateSqlStringOfUpdateBuilder(bool[] includeFields)
+        {
+            SqlStringOfUpdateBuilder builder = new SqlStringOfUpdateBuilder(tableName);
+
+            if (HasIdentifier)
+            {
+                builder.SetIdentityColumn(idColumnName, idField.DataType);
+            }
+
+            for (int i = 0; i < fields.Length; i++)
+            {
+                if (includeFields[i])
+                {
+                    EntityField field = fields[i];
+                    builder.AddColumn(columnNames[i], field.DataType, field.IsUpdatingWithOffset, field.IsUpdatingWithCheckVersion);
+                }
+            }
+
+            return builder;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfDelete()
+        {
+            SqlStringOfDeleteBuilder builder = new SqlStringOfDeleteBuilder(tableName);
+
+            if (HasIdentifier)
+            {
+                builder.SetIdentityColumn(idColumnName, idField.DataType);
+            }
+            else
+            {
+                for (int i = 0; i < fields.Length; i++)
+                {
+                    builder.AddWhereFragment(columnNames[i], fields[i].DataType, "=");
+                }
+            }
+
+            return builder.ToSqlString();
+        }
+
+        /// <summary>
+        /// 生成判断数据是否存在的语句
+        /// </summary>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfContains()
+        {
+            SqlStringOfSimpleSelectBuilder builder = new SqlStringOfSimpleSelectBuilder(tableName)
+                .AddColumn(new SqlString("COUNT(1)"));
+
+            if (HasIdentifier)
+            {
+                builder.SetIdentityColumn(idColumnName, idField.DataType);
+            }
+            else
+            {
+                for (int i = 0; i < fields.Length; i++)
+                {
+                    builder.AddWhereFragment(columnNames[i], fields[i].DataType, "=");
+                }
+            }
+
+            return builder.ToSqlString();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Entity Entity
+        {
+            get { return entity; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public bool HasIdentifier
+        {
+            get { return hasIdentifier; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public EntityField IdField
+        {
+            get { return idField; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string IdColumnName
+        {
+            get { return idColumnName; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="alias"></param>
+        /// <param name="fieldName"></param>
+        /// <returns></returns>
+        public SqlString GetColumnName(string alias, string fieldName)
+        {
+            SchemaColumn column = Table.Columns[entity.Fields[fieldName].Index];
+            return string.IsNullOrEmpty(alias)
+                         ? new SqlString(new DbObjectName(driver, column.Name))
+                         : new SqlString(alias, SqlString.DOT, new DbObjectName(driver, column.Name));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="id"></param>
+        /// <param name="includeFields"></param>
+        /// <param name="values"></param>
+        /// <param name="command"></param>
+        /// <param name="originalValues"></param>
+        private int FillCommand(Kernel kernel, Comb id, bool[] includeFields, object[] values, IDbCommand command, object[] originalValues)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(command);
+#endif
+
+            DataTypeSqlAdapterManager dataTypeSqlAdapterManager = driver.DataTypes;
+            int index = 0;
+
+            if (values != null)
+            {
+                for (int i = 0; i < includeFields.Length; i++)
+                {
+                    if (includeFields[i])
+                    {
+                        EntityField field = fields[i];
+                        object value;
+                        if (field.IsUpdatingWithOffset && originalValues != null)
+                        {
+                            value = Eval.Subtract(kernel, values[i], originalValues[i]);
+                        }
+                        else
+                        {
+                            value = values[i];
+                        }
+                        dataTypeSqlAdapterManager.NullSafeSetParameter(field.DataType, command, index, value);
+                        index++;
+                    }
+                }
+            }
+
+            if (id != Comb.Empty)
+            {
+                dataTypeSqlAdapterManager.NullSafeSetParameter(idField.DataType, command, index, id);
+                index++;
+            }
+
+            // 版本检查条件
+            if (originalValues != null)
+            {
+                for (int i = 0; i < includeFields.Length; i++)
+                {
+                    if (includeFields[i] && fields[i].IsUpdatingWithCheckVersion)
+                    {
+                        dataTypeSqlAdapterManager.NullSafeSetParameter(fields[i].DataType, command, index, originalValues[i]);
+                        index++;
+                    }
+                }
+            }
+
+            return index;
+        }
+
+        #region 查询
+
+        #region 数据载入
+
+        /// <summary>
+        /// 载入数据实体
+        /// </summary>
+        /// <param name="id">数据标识</param>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <returns></returns>
+        public Edata Load(DaoImpl daoImpl, Comb id)
+        {
+            return loader.Load(daoImpl, id);
+        }
+
+        #region 数据载入子句的生成
+
+        /// <summary>
+        /// 得到 FROM 子句中的表名称片断
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="alias"></param>
+        /// <param name="viewCriteriaCreated"></param>
+        /// <returns></returns>
+        public SqlString FromTableFragment(DaoImpl daoImpl, string alias, Action<IDao, ICriteria> viewCriteriaCreated)
+        {
+            if (Entity.IsView)
+            {
+                CriteriaImpl inbuiltCriteria = GetViewCriteria(daoImpl, viewCriteriaCreated);
+                if (String.IsNullOrEmpty(alias))
+                {
+                    return new SqlString(SqlString.OpenParen)
+                        .Append(inbuiltCriteria.GetSqlStringOfList(true, false))
+                        .Append(SqlString.ClosedParen);
+                }
+                return new SqlString(SqlString.OpenParen)
+                    .Append(inbuiltCriteria.GetSqlStringOfList(true, false))
+                    .Append(SqlString.ClosedParen)
+                    .Append(SqlString.WHITESPACE)
+                    .Append(alias);
+            }
+
+            return String.IsNullOrEmpty(alias)
+                         ? new SqlString(new DbObjectName(driver, TableName))
+                         : new SqlString(new DbObjectName(driver, TableName), SqlString.WHITESPACE, alias);
+        }
+
+        /// <summary>
+        /// 创建视图的基本SQL语句
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="viewCriteriaCreated"></param>
+        /// <returns></returns>
+        internal CriteriaImpl GetViewCriteria(DaoImpl daoImpl, Action<IDao, ICriteria> viewCriteriaCreated)
+        {
+            if (!Entity.HasAggregation)
+            {
+                // 不含聚合时，直接按普通SELECT查询处理
+                ICriteria criteria = daoImpl.CreateCriteria(Entity.ViewPrimaryEntityName);
+                if (!Expression.IsNullOrEmpty(Entity.ViewPrimaryCondition))
+                {
+                    criteria.Add(Entity.ViewPrimaryCondition);
+                }
+                foreach (EntityField field in Entity.Fields)
+                {
+                    criteria.AddSelect(field.Expression, field.Name);
+                }
+
+                viewCriteriaCreated?.Invoke(daoImpl, criteria);
+                return (CriteriaImpl) criteria;
+            }
+
+            // 含有聚合时，需要特别处理，因为如果存在发散型子表查询，则数据就可能发生错误
+            // 所以需要使用带有DISTINCT的内嵌查询，然后对内嵌查询进行聚合
+
+            ICriteria inbuiltCriteria = daoImpl.CreateCriteria(Entity.ViewPrimaryEntityName).Distinct();
+            if (!Expression.IsNullOrEmpty(Entity.ViewPrimaryCondition))
+            {
+                inbuiltCriteria.Add(Entity.ViewPrimaryCondition);
+            }
+            // 1. 分析出视图实体项使用的所有原生实体项，并按显示名称建立别名和原生实体项表达式的映射
+            Dictionary<string, string> viewOriginalFieldAliasMap = new Dictionary<string, string>();
+            foreach (EntityField field in Entity.Fields)
+            {
+                foreach (VariableExpression variableExpression in VariableExpression.FindAll(field.Expression))
+                {
+                    if (!viewOriginalFieldAliasMap.ContainsKey(variableExpression.Name))
+                    {
+                        viewOriginalFieldAliasMap.Add(variableExpression.Name, inbuiltCriteria.GenerateSelectAlias());
+                    }
+                }
+            }
+
+            // 2. 将原生实体项作为内嵌查询的选择项
+            foreach (KeyValuePair<string, string> pair in viewOriginalFieldAliasMap)
+            {
+                inbuiltCriteria.AddSelect(new VariableExpression(pair.Key), pair.Value);
+            }
+            // 特别注意将原生实体的标识实体项加入，这样使用DISTINCT才正确
+            Entity viewPrimaryEntity = daoImpl.EntityConfigurator.Get(inbuiltCriteria.EntityName);
+            if (viewPrimaryEntity.HasIdField)
+            {
+                inbuiltCriteria.AddSelect(viewPrimaryEntity.IdField.ToExpression());
+            }
+
+            // 3. 对内嵌查询调用外部委托方法
+            viewCriteriaCreated?.Invoke(daoImpl, inbuiltCriteria);
+
+            // 4. 创建针对内嵌查询的聚合查询
+            ICriteria convergingCriteria = daoImpl.CreateCriteria((CriteriaImpl) inbuiltCriteria);
+            foreach (EntityField field in Entity.Fields)
+            {
+                Expression expression = field.Expression;
+                expression = expression.Replace(iterator =>
+                    {
+                        if (iterator is VariableExpression variableExpression)
+                        {
+                            return new VariableExpression(viewOriginalFieldAliasMap[variableExpression.Name]);
+                        }
+                        return iterator;
+                    });
+
+                if (field.HasAggregation)
+                {
+                    convergingCriteria.AddSelect(expression, field.Name);
+                }
+                else
+                {
+                    convergingCriteria.AddGroupBy(expression, field.Name);
+                }
+            }
+
+            ExpressionContext expressionContext = new(inbuiltCriteria.ExpressionContext, inbuiltCriteria.ExpressionContext.Resource);
+            expressionContext.VariableSources.Remove(String.Empty);
+            //expressionContext.Resource.RemoveVariable(String.Empty);
+            return (CriteriaImpl) convergingCriteria;
+        }
+
+        /// <summary>
+        /// 表名称
+        /// </summary>
+        public string TableName
+        {
+            get { return tableName; }
+        }
+
+        #endregion
+
+        #endregion
+
+        /// <summary>
+        /// 判断具有指定值的数据是否存在
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="id">数据标识</param>
+        /// <returns></returns>
+        public bool Contains(DaoImpl dao, Comb id)
+        {
+            try
+            {
+                IDbCommand command = dao.Batcher.PrepareCommand(sqlStringOfExists);
+                try
+                {
+                    Kernel kernel = dao.RunningContext.Kernel;
+
+                    FillCommand(kernel, id, null, null, command, null);
+
+                    Edata data;
+                    if (dao.Cache.Edata.TryGet(new DataKey(Entity.Sn, id), out data))
+                    {
+                        return true;
+                    }
+
+                    int count = Convert.ToInt32(dao.Batcher.ExecuteScalar(command));
+                    return count > 0;
+                }
+                finally
+                {
+                    dao.Batcher.CloseCommand(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to execute scalar with sql: {sqlStringOfExists}", ex);
+                throw new QueryException("Fail to execute scalar.", ex);
+            }
+        }
+
+        #endregion
+
+        #region 数据新增、删除、修改
+
+        #region 新增
+
+        /// <summary>
+        /// 插入数据实体
+        /// </summary>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <param name="values">进行操作的字段列表</param>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        public int Insert(DaoImpl daoImpl, object[] values, Edata data)
+        {
+            if (!Entity.Writable)
+            {
+                throw new NotSupportedException("实体不允许写入动作，不支持数据插入。");
+            }
+
+            IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlStringOfInsert);
+            FillCommand(daoImpl.RunningContext.Kernel, Comb.Empty, insertables, values, command, null);
+            try
+            {
+                return daoImpl.Batcher.ExecuteNonQuery(command);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to insert data to {Entity.Name} with sql: {sqlStringOfExists}", ex);
+                throw new QueryException($"Fail to insert data to {Entity.Name}.", ex);
+            }
+            finally
+            {
+                daoImpl.Batcher.CloseCommand(command);
+                daoImpl.Cache.RemoveByEdata(data);
+            }
+        }
+
+        /// <summary>
+        /// 插入所有查询结果
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="targetFieldNames"></param>
+        /// <param name="criteria"></param>
+        /// <returns></returns>
+        public int Insert(DaoImpl daoImpl, string[] targetFieldNames, CriteriaImpl criteria)
+        {
+            if (!Entity.Writable)
+            {
+                throw new NotSupportedException(String.Format("实体“{0}”不支持数据插入操作", Entity.Name));
+            }
+
+            SqlString sqlString = BuildSqlStringOfInsertSelect(targetFieldNames, criteria.GetSqlStringOfList(true));
+            IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+            criteria.AddParameters(command);
+            try
+            {
+                return daoImpl.Batcher.ExecuteNonQuery(command);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to insert data to {Entity.Name} with sql: {sqlString}", ex);
+                throw new QueryException($"Fail to insert data to {Entity.Name}.", ex);
+            }
+            finally
+            {
+                daoImpl.Batcher.CloseCommand(command);
+                daoImpl.Cache.RemoveByEntity(Entity.Sn);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="dt"></param>
+        public void BatchInsert(DaoImpl daoImpl, EdataTable dt)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(daoImpl);
+            Debug.AssertIsNotNull(dt);
+            Debug.Assert(dt.EntityName == Entity.Name);
+            Debug.Assert(Entity.Writable);
+#endif
+
+            if (dt.Count == 0)
+            {
+                return;
+            }
+
+            // 支持批量插入时，直接调用批量插入方法
+            if (daoImpl.Factory.Driver.IsSupportBulkCopy)
+            {
+                Logger.Start(dt.EntityName, "SqlExecute", "SqlExecute BulkCopy");
+                try
+                {
+                    daoImpl.Factory.Driver.BulkCopy(daoImpl, dt);
+                    daoImpl.Cache.RemoveByEntity(Entity.Sn);
+                }
+                finally
+                {
+                    Logger.Stop();
+                }
+                return;
+            }
+
+            // 如果参数过多，会报下面的错误：
+            // 传入的表格格式数据流(TDS)远程过程调用(RPC)协议流不正确。此 RPC 请求中提供了过多的参数。最多应为 2100。
+            // 所以这里先将数据分组，每次执行一个分组，避免出现参数过多的情况。
+            IEnumerable<EdataTable> groups = Split(dt);
+
+            foreach (EdataTable group in groups)
+            {
+                SqlStringBuilder sqlStringBuilder = new SqlStringBuilder();
+                for (int i = 0; i < group.Count; i++)
+                {
+                    if (i > 0)
+                    {
+                        sqlStringBuilder.Add(SqlString.Semicolon).Add(Environment.NewLine);
+                    }
+                    sqlStringBuilder.Add(sqlStringOfInsert);
+                }
+
+                IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlStringBuilder.ToSqlString());
+                string commandText = command.CommandText;
+                try
+                {
+                    FillCommand(group, insertables, command);
+                    daoImpl.Batcher.ExecuteNonQuery(command);
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error($"Fail to batch insert data to {Entity.Name} with sql: {commandText}", ex);
+                    throw new QueryException($"Fail to batch insert data to {Entity.Name}.", ex);
+                }
+                finally
+                {
+                    daoImpl.Batcher.CloseCommand(command);
+                    daoImpl.Cache.RemoveByEntity(Entity.Sn);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dt"></param>
+        /// <returns></returns>
+        private IEnumerable<EdataTable> Split(EdataTable dt)
+        {
+            // 如果参数过多，会报下面的错误：
+            // 传入的表格格式数据流(TDS)远程过程调用(RPC)协议流不正确。此 RPC 请求中提供了过多的参数。最多应为 2100。
+            // 所以这里先将数据分组，每次执行一个分组，避免出现参数过多的情况。
+            // 由于命令会增加一些参数，所以将参数上限定为2000
+            List<EdataTable> groups = new List<EdataTable>();
+            int groupMemberCount = 2000/Entity.Fields.Count;
+            EdataTable group = new EdataTable(dt.Entity);
+            foreach (Edata d in dt)
+            {
+                group.Add(d);
+                if (group.Count >= groupMemberCount)
+                {
+                    groups.Add(group);
+                    group = new EdataTable(dt.Entity);
+                }
+            }
+            if (group.Count > 0)
+            {
+                groups.Add(group);
+            }
+            return groups;
+        }
+
+        #endregion
+
+        #region 删除
+
+        /// <summary>
+        /// 删除数据
+        /// </summary>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <param name="id">数据标识</param>
+        /// <param name="values">标识字段</param>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        public int Delete(DaoImpl daoImpl, Comb id, object[] values, Edata data)
+        {
+            try
+            {
+                IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlStringOfDelete);
+
+                try
+                {
+                    FillCommand(daoImpl.RunningContext.Kernel, id, insertables, values, command, null);
+                    return daoImpl.Batcher.ExecuteNonQuery(command);
+                }
+                finally
+                {
+                    daoImpl.Batcher.CloseCommand(command);
+                    daoImpl.Cache.RemoveByEdata(data);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to delete data ({data.DataKey}) with sql: {sqlStringOfDelete}", ex);
+                throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_DeleteFailed, data.DataKey), ex);
+            }
+        }
+
+        /// <summary>
+        /// 删除所有符合条件的数据
+        /// </summary>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <param name="entityAlias">待删除表别名</param>
+        /// <param name="criteria">查询接口</param>
+        public int Delete(DaoImpl daoImpl, string entityAlias, CriteriaImpl criteria)
+        {
+            SqlString sqlString = BuildSqlStringOfDeleteFrom(criteria, entityAlias);
+
+            IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+            criteria.AddParameters(command);
+            try
+            {
+                return daoImpl.Batcher.ExecuteNonQuery(command);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to execute batch delete sql: {sqlString}", ex);
+                throw new QueryException("Fail to execute batch delete sql.", ex);
+            }
+            finally
+            {
+                daoImpl.Batcher.CloseCommand(command);
+                daoImpl.Cache.RemoveByEntity(Entity.Sn);
+            }
+        }
+
+        #endregion
+
+        #region 更新
+
+        /// <summary>
+        /// 更新指定的数据
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="id">标识列</param>
+        /// <param name="values">更新后字段值列表</param>
+        /// <param name="dirties">需要更新的字段</param>
+        /// <param name="data"></param>
+        public int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, Edata data)
+        {
+            bool[] currentDirties;
+            SqlString sqlString;
+
+            if (dirties != null)
+            {
+                currentDirties = dirties;
+                sqlString = BuildSqlStringOfUpdate(currentDirties);
+            }
+            else
+            {
+                currentDirties = updatables;
+                sqlString = sqlStringOfUpdate;
+            }
+
+            return Update(daoImpl, id, values, currentDirties, sqlString, data);
+        }
+
+        /// <summary>
+        /// 更新指定的数据
+        /// </summary>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <param name="id">标识列</param>
+        /// <param name="values">更新后字段值列表</param>
+        /// <param name="dirties">将要进行更新操作的字段列表</param>
+        /// <param name="sqlString">更新语句，<see cref="SqlString"/>。</param>
+        /// <param name="data"></param>
+        private int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, SqlString sqlString, Edata data)
+        {
+            try
+            {
+                IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+                object[] originalValues = null;
+                if (Entity.IsUpdatingWithCheckVersion)
+                {
+                    originalValues = data.GetOriginal().GetValues();
+                }
+                try
+                {
+                    FillCommand(daoImpl.RunningContext.Kernel, id, dirties, values, command, originalValues);
+                    return daoImpl.Batcher.ExecuteNonQuery(command);
+                }
+                finally
+                {
+                    daoImpl.Batcher.CloseCommand(command);
+                    daoImpl.Cache.RemoveByEdata(data);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to update data ({Entity.Name}.{id}) with sql: {sqlString}", ex);
+                throw new QueryException($"Fail to update data ({Entity.Name}.{id}).", ex);
+            }
+        }
+
+        /// <summary>
+        /// 使用查询结果批量更新所有指定字段
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="entityAlias"></param>
+        /// <param name="targetFieldNames"></param>
+        /// <param name="criteriaImpl"></param>
+        public int Update(DaoImpl daoImpl, string entityAlias, string[] targetFieldNames, CriteriaImpl criteriaImpl)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(daoImpl);
+            Debug.Assert(Entity.Writable);
+#endif
+
+            SqlString sqlString = BuildSqlStringOfUpdateFrom(criteriaImpl, entityAlias, targetFieldNames);
+            IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+            criteriaImpl.AddParameters(command);
+            try
+            {
+                return daoImpl.Batcher.ExecuteNonQuery(command);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to execute batch update sql: {sqlString}", ex);
+                throw new QueryException($"Fail to execute batch update sql.", ex);
+            }
+            finally
+            {
+                daoImpl.Batcher.CloseCommand(command);
+                daoImpl.Cache.RemoveByEntity(Entity.Sn);
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 对命令对象进行赋值
+        /// </summary>
+        /// <param name="dt"></param>
+        /// <param name="includeFields">需要进行处理的列表</param>
+        /// <param name="command">数据访问命令对象</param>
+        /// <returns></returns>
+        private int FillCommand(IEnumerable<Edata> dt, bool[] includeFields, IDbCommand command)
+        {
+            DataTypeSqlAdapterManager dataTypeSqlAdapterManager = driver.DataTypes;
+            int index = 0;
+
+            foreach (Edata d in dt)
+            {
+                for (int i = 0; i < Entity.Fields.Count; i++)
+                {
+                    if (includeFields[i])
+                    {
+                        dataTypeSqlAdapterManager.NullSafeSetParameter(fields[i].DataType, command, index, d[Entity.Fields[i].Name]);
+                        index++;
+                    }
+                }
+            }
+
+            return index;
+        }
+
+        #endregion
+    }
+}

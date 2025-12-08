@@ -1,0 +1,556 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Xml;
+using Ea.Authentication;
+using Ea.Web.Properties;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
+
+namespace Ea.Web
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public class Program
+    {
+        /// <summary>
+        /// 配置文件
+        /// </summary>
+        internal const string APP_CONFIG_NAME = "Ea.Web.dll.config";
+        /// <summary>
+        /// log4net配置文件
+        /// </summary>
+        internal const string LOG4NET_CONFIG_NAME = "log4net.config";
+        /// <summary>
+        /// 错误的配置文件，用于参考
+        /// </summary>
+        internal const string APP_ERROR_CONFIG_NAME = "Ea.Web.dll.config.error";
+        /// <summary>
+        /// 诊断进入白名单
+        /// </summary>
+        internal const string DIAGNOSIS_ACCESS_WHITELIST = "diagnosis-access-whitelist.txt";
+        /// <summary>
+        /// 诊断进入黑名单
+        /// </summary>
+        internal const string DIAGNOSIS_ACCESS_BLACKLIST = "diagnosis-access-blacklist.txt";
+        /// <summary>
+        /// 诊断码尝试次数文件（每天一个）
+        /// </summary>
+        internal const string DIAGNOSIS_CODE_TRY_COUNTER = "diagnosis-code-try-counter-{0}.txt";
+        private volatile static HashSet<string> diagnosisAccessWhitelist;
+        private volatile static HashSet<string> diagnosisAccessBlacklist;
+        /// <summary>
+        /// 切换至升级程序时给升级程序的信息（升级程序将读取该信息）
+        /// </summary>
+        private const string SWITCH_TO_UPDATE = "switch-to-update-task.txt";
+
+        private static string[] args;
+        private static IHost host;
+        private static string error;
+
+        private static readonly object runtimePackageUpdaterLocker = new object();
+        private static RuntimePackageUpdater runtimePackageUpdater;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="args"></param>
+        public static void Main(string[] args)
+        {
+            IConfigurationBuilder configurationBuilder = new ConfigurationBuilder()
+                .SetBasePath(Util.GetConfigDirectory())
+                .AddXmlFile(APP_CONFIG_NAME, optional: true, reloadOnChange: true);
+            ConfigurationAccessor.Initialize(configurationBuilder.Build());
+
+            Program.args = args;
+
+            try
+            {
+                error = null;
+                CheckConfig();
+                if (File.Exists(APP_ERROR_CONFIG_NAME))
+                {
+                    File.Delete(APP_ERROR_CONFIG_NAME);
+                }
+            }
+            catch (Exception ex)
+            {
+                // 先保存有错的配置文件
+                if (File.Exists(APP_CONFIG_NAME))
+                {
+                    File.WriteAllText(APP_ERROR_CONFIG_NAME, File.ReadAllText(APP_CONFIG_NAME));
+                }
+                // 加载默认配置，让应用正常启动
+                File.WriteAllText(APP_CONFIG_NAME, Resources.config_template);
+                error = EaException.MessageAndStack(ex);
+            }
+
+            host = CreateHostBuilder(args).Build();
+            host.Run();
+        }
+
+        /// <summary>
+        /// 进程启动时的错误信息
+        /// </summary>
+        internal static string Error
+        {
+            get => error;
+        }
+
+        /// <summary>
+        /// 关闭进程
+        /// </summary>
+        internal static void Stop()
+        {
+            if (host != null)
+            {
+                _ = Task.Run(async () =>
+                {
+                    await host.StopAsync();
+                });
+            }
+        }
+
+        /// <summary>
+        /// 获取运行库升级信息
+        /// </summary>
+        /// <returns></returns>
+        internal static RuntimePackageUpdater PeepUpdate()
+        {
+            return runtimePackageUpdater;
+        }
+
+        /// <summary>
+        /// 升级运行库
+        /// </summary>
+        /// <param name="beta"></param>
+        /// <param name="debug"></param>
+        /// <param name="version"></param>
+        internal static void Update(bool beta, bool debug, Version version)
+        {
+            lock (runtimePackageUpdaterLocker)
+            {
+                // 已处于升级中
+                if (runtimePackageUpdater != null && !runtimePackageUpdater.IsCompleted && !runtimePackageUpdater.HasError)
+                {
+                    return;
+                }
+
+                runtimePackageUpdater = new RuntimePackageUpdater(beta, debug, version);
+                runtimePackageUpdater.Start();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal static void SwitchToUpdate()
+        {
+            _ = Task.Run(async () =>
+            {
+                await SwitchToUpdateImpl();
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private static Task SwitchToUpdateImpl()
+        {
+            // 给升级程序的预留信息
+            File.WriteAllText(SWITCH_TO_UPDATE, PeepUpdate().DownloadUnzipDirectory);
+
+            const string FILE_NAME = "web.config";
+
+            XmlDocument xmlDoc = new XmlDocument();
+            xmlDoc.Load(FILE_NAME);
+
+            XmlElement aspNetCore = (XmlElement)xmlDoc.SelectSingleNode("configuration/location/system.webServer/aspNetCore");
+            if (aspNetCore == null)
+            {
+                return Task.CompletedTask;
+            }
+
+            XmlAttribute argumentsAttr = aspNetCore.Attributes["arguments"];
+            if (argumentsAttr == null)
+            {
+                argumentsAttr = xmlDoc.CreateAttribute("arguments");
+                aspNetCore.Attributes.Append(argumentsAttr);
+            }
+            argumentsAttr.Value = @".\Ea.Web.Update.dll";
+
+            xmlDoc.Save(FILE_NAME);
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="args"></param>
+        /// <returns></returns>
+        public static IHostBuilder CreateHostBuilder(string[] args)
+        {
+            return Host.CreateDefaultBuilder(args)
+                .ConfigureWebHostDefaults(webBuilder =>
+                {
+                    webBuilder.ConfigureKestrel(options =>
+                        {
+                            // 避免暴露服务器信息
+                            options.AddServerHeader = false;
+                            // 最小请求传输速率（默认是240bytes/秒），避免慢速连接攻击占用连接资源
+                            options.Limits.MinRequestBodyDataRate = new MinDataRate(bytesPerSecond: 1024, gracePeriod: TimeSpan.FromSeconds(10));
+                            // 增加最大并发连接数
+                            options.Limits.MaxConcurrentConnections = 50000;
+                            options.Limits.MaxConcurrentUpgradedConnections = 50000;
+                        })
+                        .UseStartup<Startup>();
+                });
+        }
+
+        #region 配置文件帮助类
+
+        /// <summary>
+        /// 检查当前配置文件
+        /// </summary>
+        private static void CheckConfig()
+        {
+            string filePath = Util.GetConfigFilePath();
+            if (!File.Exists(filePath))
+            {
+                throw new KernelErrorException("配置文件缺失！", KernelErrorType.Other);
+            }
+
+            XmlDocument xmlDoc = new XmlDocument();
+            xmlDoc.Load(filePath);
+
+            /*
+            var configuration = System.Configuration.ConfigurationManager.OpenExeConfiguration(Path.Combine(Util.GetConfigDirectory(), "Ea.Web.dll"));
+            configuration.GetSection("Ea");
+            configuration.GetSection("Ea.Data");
+            configuration.GetSection("Ea.FileStoring");
+            cofiguration.GetSection("Ea.Web");*/
+        }
+
+        /// <summary>
+        /// 检查给定的配置文件内容
+        /// </summary>
+        /// <param name="xml"></param>
+        internal static void CheckConfig(string xml)
+        {
+            XmlDocument xmlDoc = new XmlDocument();
+            xmlDoc.LoadXml(xml);
+            XmlElement root = xmlDoc.DocumentElement;
+
+            if (root == null)
+            {
+                throw new ValidatingException("配置文件格式异常：没有根节点！");
+            }
+
+            if (root.Name != "configuration")
+            {
+                throw new ValidatingException("配置文件格式异常：根节点不是期望的configuration！");
+            }
+
+            XmlElement configSections = (XmlElement)root.SelectSingleNode("configSections");
+            foreach(XmlElement configSection in configSections.SelectNodes("section"))
+            {
+                string name = configSection.GetAttribute("name");
+                XmlElement section = (XmlElement)root.SelectSingleNode(name);
+                if (section == null)
+                {
+                    throw new ValidatingException($"配置文件格式异常：缺少{name}配置节！");
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private static HashSet<string> DiagnosisAccessWhitelist
+        {
+            get
+            {
+                if (diagnosisAccessWhitelist == null)
+                {
+                    var hashSet = new HashSet<string>();
+
+                    // 长效
+                    foreach (DiagnosisAccess diagnosisAccess in GetAllDiagnosisAccesses())
+                    {
+                        hashSet.Add(diagnosisAccess.Ip.ToString());
+                    }
+
+                    if (File.Exists(DIAGNOSIS_ACCESS_WHITELIST))
+                    {
+                        string ips = File.ReadAllText(DIAGNOSIS_ACCESS_WHITELIST);
+                        if (!string.IsNullOrEmpty(ips))
+                        {
+                            foreach (string ip in ips.Split(','))
+                            {
+                                hashSet.Add(ip);
+                            }
+                        }
+                    }
+
+                    diagnosisAccessWhitelist = hashSet;
+                }
+                return diagnosisAccessWhitelist;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private static HashSet<string> DiagnosisAccessBlacklist
+        {
+            get
+            {
+                if (diagnosisAccessBlacklist == null)
+                {
+                    var hashSet = new HashSet<string>();
+
+                    if (File.Exists(DIAGNOSIS_ACCESS_BLACKLIST))
+                    {
+                        string ips = File.ReadAllText(DIAGNOSIS_ACCESS_BLACKLIST);
+                        if (!string.IsNullOrEmpty(ips))
+                        {
+                            foreach(string ip in ips.Split(','))
+                            {
+                                hashSet.Add(ip);
+                            }
+                        }
+                    }
+
+                    diagnosisAccessBlacklist = hashSet;
+                }
+                return diagnosisAccessBlacklist;
+            }
+        }
+
+
+        /// <summary>
+        /// 是否是诊断IP
+        /// </summary>
+        /// <param name="address"></param>
+        /// <returns></returns>
+        internal static bool IsDiagnosticians(IPAddress address)
+        {
+            if (address == null)
+            {
+                return false;
+            }
+            return DiagnosisAccessWhitelist.Contains(address.ToString());
+        }
+
+        /// <summary>
+        /// 加入指定IP地址到诊断IP中
+        /// </summary>
+        /// <param name="address"></param>
+        /// <param name="comment"></param>
+        internal static void AddDiagnosisAccess(IPAddress address, string comment)
+        {
+            string filePath = Util.GetConfigFilePath();
+            if (File.Exists(filePath))
+            {
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(filePath);
+
+                XmlElement authenticationElement = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME)
+                    .SelectSingleNode(nameof(EaConfigurationSection.Authentication));
+                IEnumerable<DiagnosisAccess> diagnosisAccesses = AuthenticationProperties.AddDiagnosisAccess(authenticationElement, address, comment);
+
+                // 保存到配置文件
+                File.WriteAllText(filePath, XmlUtil.Format(xmlDoc, 2));
+            }
+
+            // 同步保存到诊断IP文件，确保实时生效
+            List<string> ipsList = new List<string>();
+            if (File.Exists(DIAGNOSIS_ACCESS_WHITELIST))
+            {
+                string ips = File.ReadAllText(DIAGNOSIS_ACCESS_WHITELIST);
+                if (!string.IsNullOrEmpty(ips))
+                {
+                    ipsList.AddRange(ips.Split(','));
+                }
+            }
+            ipsList.Add(address.ToString());
+            File.WriteAllText(DIAGNOSIS_ACCESS_WHITELIST, CUtil.Join(CUtil.Unique(ipsList), ","));
+
+            diagnosisAccessWhitelist = null;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="address"></param>
+        internal static void DeleteDiagnosisAccess(IPAddress address)
+        {
+            string filePath = Util.GetConfigFilePath();
+            if (File.Exists(filePath))
+            {
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(filePath);
+
+                XmlElement authenticationElement = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME)
+                    .SelectSingleNode(nameof(EaConfigurationSection.Authentication));
+                AuthenticationProperties.DeleteDiagnosisAccess(authenticationElement, address);
+
+                // 保存到配置文件
+                File.WriteAllText(filePath, XmlUtil.Format(xmlDoc, 2));
+            }
+
+            // 同步保存到诊断IP文件，确保实时生效
+            if (File.Exists(DIAGNOSIS_ACCESS_WHITELIST))
+            {
+                string ips = File.ReadAllText(DIAGNOSIS_ACCESS_WHITELIST);
+                List<string> ipsList = new List<string>(ips.Split(','));
+                ipsList.Remove(address.ToString());
+                File.WriteAllText(DIAGNOSIS_ACCESS_WHITELIST, CUtil.Join(CUtil.Unique(ipsList), ","));
+            }
+
+            diagnosisAccessWhitelist = null;
+        }
+
+        /// <summary>
+        /// 获取config文件中的诊断白名单
+        /// </summary>
+        /// <returns></returns>
+        internal static IEnumerable<DiagnosisAccess> GetAllDiagnosisAccesses()
+        {
+            string filePath = Util.GetConfigFilePath();
+            if (File.Exists(filePath))
+            {
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(filePath);
+
+                XmlElement authenticationElement = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME)
+                    .SelectSingleNode(nameof(EaConfigurationSection.Authentication));
+                return AuthenticationProperties.GetAllDiagnosisAccesses(authenticationElement);
+            }
+            return new List<DiagnosisAccess>();
+        }
+
+        /// <summary>
+        /// 加入黑名单，并计数
+        /// </summary>
+        /// <param name="address"></param>
+        internal static void AddBlacklist(IPAddress address)
+        {
+            if (address == null)
+            {
+                return;
+            }
+
+            if (!File.Exists(DIAGNOSIS_ACCESS_BLACKLIST))
+            {
+                File.WriteAllText(DIAGNOSIS_ACCESS_BLACKLIST, address.ToString());
+                return;
+            }
+
+            if (ContainsInBlacklist(address))
+            {
+                return;
+            }
+
+            string addressString = address.ToString();
+            List<string> blacklist = new List<string>(DiagnosisAccessBlacklist);
+            blacklist.Add(addressString);
+            File.WriteAllText(DIAGNOSIS_ACCESS_BLACKLIST, CUtil.Join(blacklist, ","));
+
+            diagnosisAccessBlacklist = null;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="content"></param>
+        internal static void BatchModifyBlacklist(string content)
+        {
+            File.WriteAllText(DIAGNOSIS_ACCESS_BLACKLIST, content ?? String.Empty);
+            diagnosisAccessBlacklist = null;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="address"></param>
+        /// <returns></returns>
+        internal static bool ContainsInBlacklist(IPAddress address)
+        {
+            if (address == null)
+            {
+                return true;
+            }
+            return DiagnosisAccessBlacklist.Contains(address.ToString());
+        }
+
+        /// <summary>
+        /// 获取诊断码尝试次数
+        /// </summary>
+        /// <returns></returns>
+        internal static int GetDiagnosisCodeTryCount()
+        {
+            string fileName = string.Format(DIAGNOSIS_CODE_TRY_COUNTER, DateTime.Now.ToString("yyyyMMdd"));
+            int counter = 0;
+            try
+            {
+                if (File.Exists(fileName))
+                {
+                    counter = int.Parse(File.ReadAllText(fileName));
+                }
+            }
+            catch
+            {
+                counter = 0;
+            }
+
+            return Math.Max(0, counter);
+        }
+
+        /// <summary>
+        /// 累加诊断码尝试次数
+        /// </summary>
+        internal static void AddDiagnosisCodeTryCount()
+        {
+            string fileName = string.Format(DIAGNOSIS_CODE_TRY_COUNTER, DateTime.Now.ToString("yyyyMMdd"));
+            int counter = 0;
+            try
+            {
+                if (File.Exists(fileName))
+                {
+                    counter = int.Parse(File.ReadAllText(fileName));
+                }
+            }
+            catch
+            {
+                counter = 0;
+            }
+
+            counter = Math.Max(0, counter);
+            counter++;
+            File.WriteAllText(fileName, counter.ToString());
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 已加载插件Hash值
+        /// </summary>
+        public static string AddinsHash
+        {
+            get;
+            internal set;
+        }
+    }
+}

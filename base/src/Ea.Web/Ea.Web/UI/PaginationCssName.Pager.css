@@ -1,0 +1,20 @@
+﻿.$ {
+    margin-top: 0.25rem;
+}
+
+    .$ .page-link {
+        display: inline-block;
+    }
+
+        .$ .page-link:not([href]), .$ .page-link:not([href]):hover {
+            background-color: inherit;
+            color: var(--bs-secondary);
+        }
+
+    .$ .page-text .page-link {
+        color: #6c757d;
+        pointer-events: none;
+        cursor: auto;
+        background-color: #fff;
+        border-color: #dee2e6;
+    }

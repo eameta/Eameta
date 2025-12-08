@@ -1,0 +1,143 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Text;
+
+namespace Ea.Expressive
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public sealed class ExpressionDisplayTextPlain
+    {
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private readonly Dictionary<Type, IExpressionDisplayTextPlainAdapter> adapters = new Dictionary<Type, IExpressionDisplayTextPlainAdapter>();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        private ExpressionDisplayTextPlain(Kernel kernel)
+        {
+            foreach(IExpressionDisplayTextPlainAdapter adapter in kernel.Extension.CreateInstances<IExpressionDisplayTextPlainAdapter>())
+            {
+                adapters.Add(adapter.Type, adapter);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="displayTextType"></param>
+        /// <returns></returns>
+        private IExpressionDisplayTextPlainAdapter GetAdapter(Type displayTextType)
+        {
+            try
+            {
+                return adapters[displayTextType];
+            }
+            catch(KeyNotFoundException ex)
+            {
+                throw new ExpressiveException(string.Format("找不到类型为“{0}”的表达式显示文本对应的适配器。", displayTextType), ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="expression"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        /// <returns></returns>
+        public void Write(IRunningContext runningContext, ExpressionResource resource, Expression expression, StringBuilder writer, ExpressionDisplayOptions options)
+        {
+            ExpressionDisplayTextBuilder builder = new ExpressionDisplayTextBuilder();
+            expression.WriteDisplayText(builder, options);
+
+            foreach (ExpressionDisplayText displayText in builder)
+            {
+                IExpressionDisplayTextPlainAdapter adapter = GetAdapter(displayText.GetType());
+                adapter.Write(runningContext, resource, displayText, writer);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="expression"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        /// <returns></returns>
+        public void Write(IRunningContext runningContext, ExpressionResource resource, Expression expression, TextWriter writer, ExpressionDisplayOptions options)
+        {
+            ExpressionDisplayTextBuilder builder = new ExpressionDisplayTextBuilder();
+            expression.WriteDisplayText(builder, options);
+
+            StringBuilder stringBuilder = new StringBuilder();
+            foreach (ExpressionDisplayText displayText in builder)
+            {
+                IExpressionDisplayTextPlainAdapter adapter = GetAdapter(displayText.GetType());
+                adapter.Write(runningContext, resource, displayText, stringBuilder);
+            }
+            writer.Write(stringBuilder);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="expression"></param>
+        /// <param name="options"></param>
+        /// <returns></returns>
+        public static string Get(IRunningContext runningContext, ExpressionResource resource, Expression expression, ExpressionDisplayOptions options)
+        {
+            StringBuilder writer = new StringBuilder();
+            GetInstance(runningContext.Kernel).Write(runningContext, resource, expression, writer, options);
+            return writer.ToString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="orders"></param>
+        /// <param name="options"></param>
+        /// <returns></returns>
+        public static string Get(IRunningContext runningContext, ExpressionResource resource, OrderCollection orders, ExpressionDisplayOptions options)
+        {
+            StringBuilder writer = new StringBuilder();
+            ExpressionDisplayTextPlain plain = GetInstance(runningContext.Kernel);
+            foreach(Order order in orders)
+            {
+                plain.Write(runningContext, resource, order.Expression, writer, options);
+                writer.Append(Formatter.SPACE);
+                writer.Append(runningContext.Kernel.Resource.GetString(order.Direction));
+                writer.Append(Formatter.COMMA_SPACE);
+            }
+            if (writer.Length > 0)
+            {
+                writer.Length = writer.Length - Formatter.COMMA_SPACE.Length;
+            }
+            return writer.ToString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <returns></returns>
+        public static ExpressionDisplayTextPlain GetInstance(Kernel kernel)
+        {
+            ArgumentValidation.CheckNull(nameof(kernel), kernel);
+            return kernel.ObjectPool.GetSingleton<ExpressionDisplayTextPlain>(delegate { return new ExpressionDisplayTextPlain(kernel); });
+        }
+    }
+}

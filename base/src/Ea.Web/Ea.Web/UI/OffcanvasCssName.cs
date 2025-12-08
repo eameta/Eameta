@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Web.Css;
+
+namespace Ea.Web.UI
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [EnumCssGroup]
+    [GuidAttribute("5a7c8203-78cc-420d-9aa1-d52aee4dba45")] //03827c5acc780d429aa1d52aee4dba45
+    public enum OffcanvasCssName
+    {
+        /// <summary>
+        /// 侧拉（首层）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas")]
+        Offcanvas,
+        /// <summary>
+        /// 侧拉（顶部拉出）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-top")]
+        OffcanvasTop,
+        /// <summary>
+        /// 侧拉（右边拉出）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-end")]
+        OffcanvasEnd,
+        /// <summary>
+        /// 侧拉（底部拉出）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-bottom")]
+        OffcanvasBottom,
+        /// <summary>
+        /// 侧拉（左边拉出）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-start")]
+        OffcanvasStart,
+        /// <summary>
+        /// 侧拉头部
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-header")]
+        OffcanvasHeader,
+        /// <summary>
+        /// 侧拉标题
+        /// </summary>
+        [EnumCssTarget(HtmlTag.H1)]
+        [EnumCssTarget(HtmlTag.H2)]
+        [EnumCssTarget(HtmlTag.H3)]
+        [EnumCssTarget(HtmlTag.H4)]
+        [EnumCssTarget(HtmlTag.H5)]
+        [EnumCssTarget(HtmlTag.H6)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-title")]
+        OffcanvasTitle,
+        /// <summary>
+        /// 模态窗对话框头部
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-body")]
+        OffcanvasBody
+    }
+}

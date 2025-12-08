@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Expressive;
+
+namespace Ea.Data.Filling.Field
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [GuidAttribute("1a007903-0e48-4866-9006-c5f6b61e13b6")] //0379001a480e66489006c5f6b61e13b6
+    public sealed class IntIdBfieldToIntCiteBfield : AbstractBfieldFilling<IntIdBfield, IntCiteBfield>
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceBfield"></param>
+        /// <param name="targetBfield"></param>
+        /// <returns></returns>
+        protected override bool IsMatch(IRunningContext runningContext, IntIdBfield sourceBfield, IntCiteBfield targetBfield)
+        {
+            return targetBfield.EntityIntCite.TargetEntityName == sourceBfield.Parent.EntityName;
+        }
+
+        /// <summary>
+        /// 数据转换装填
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <param name="fillingItem"></param>
+        /// <param name="sourceBfield"></param>
+        /// <param name="sourceName"></param>
+        /// <param name="sourceData"></param>
+        /// <param name="targetBfield"></param>
+        /// <param name="targetName"></param>
+        /// <param name="targetData"></param>
+        protected override void Fill(IRunningContext runningContext, ExpressionContext expressionContext, BfieldToBfieldFillingItem fillingItem, IntIdBfield sourceBfield, string sourceName, Edata sourceData, IntCiteBfield targetBfield, string targetName, Edata targetData)
+        {
+            targetData[targetBfield.EntityIntCite.LocalIdFieldName] = sourceData.IntId;
+        }
+    }
+}

@@ -1,0 +1,351 @@
+using System;
+using System.Collections.Specialized;
+using System.Diagnostics;
+using System.IO;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using Ea.Authorization;
+using Ea.Web.Responsive;
+
+namespace Ea.Web.UI
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    internal sealed class Page : Control, INamingContainer, IHttpHandler
+    {
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private string title;
+        private NameValueCollection headMetaItems = new NameValueCollection();
+        private bool isPostBack;
+        // 是否正在回发事件（此时暂不锁定数据上下文）
+        private bool isRaisingPostBackEvent;
+        private IRunningContext _runningContext;
+        private HttpContext httpContext;
+        private Responder responder;
+        private ControlExceptionManager exceptionManager;
+        private ControlValidatingExceptionManager validatingExceptionManager;
+        // 模态窗口标志
+        private bool? modalFlag;
+
+        /// <summary>
+        /// 标题
+        /// </summary>
+        public string Title
+        {
+            get { return title ?? InternalResponder.GetPageTitle(RunningContext); }
+            set { title = value; }
+        }
+
+        /// <summary>
+        /// 副标题
+        /// </summary>
+        public string Subtitle
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public NameValueCollection HeadMetaItems
+        {
+            get => headMetaItems;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public new bool IsPostBack
+        {
+            get { return isPostBack; }
+        }
+
+        /// <summary>
+        /// 当前页面是否为模态窗口页面
+        /// </summary>
+        internal bool InternalModalFlag
+        {
+            get { return (modalFlag ??= GetModalFlag()).Value; }
+        }
+
+        /// <summary>
+        /// 当前页面是否为模态窗口页面
+        /// </summary>
+        /// <returns></returns>
+        private bool? GetModalFlag()
+        {
+            if (httpContext == null)
+            {
+                return false;
+            }
+
+            bool flag;
+            return httpContext.Request.Query.TryGet(SYS_PARAM_MODAL_FLAG, out flag) && flag;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal IRunningContext InternalRunningContext
+        {
+            get
+            {
+                if (_runningContext == null)
+                {
+                    // 响应者中创建页面但正式执行之前使用
+                    // 此时需要加载可设计布局等等，需要运行上下文的支持
+                    if (designingRunningContext != null)
+                    {
+                        return designingRunningContext;
+                    }
+
+                    StackTrace stackTrace = new StackTrace(true);
+                    Logger.Error(Util.Log(stackTrace, string.Empty, true));
+                    throw new EaException("RunningContext is unsetted.");
+                }
+                return _runningContext;
+            }
+        }
+
+        #region 数据岛
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal IDataIsland InternalDataIsland
+        {
+            get { return InternalRunningContext.GetDataIsland(); }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 当前响应者
+        /// </summary>
+        internal Responder InternalResponder
+        {
+            get { return responder; }
+            set { responder = value; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override HttpContext HttpContext
+        {
+            get { return httpContext; }
+        }
+
+        /// <summary>
+        /// 母板占位控件
+        /// </summary>
+        public MasterPagePlaceHolder MasterPagePlaceHolder
+        {
+            get;
+            internal set;
+        }
+
+        /// <summary>
+        /// 是否正在处理回发事件（此时暂不锁定数据上下文）
+        /// </summary>
+        internal bool IsRaisingPostBackEvent
+        {
+            get { return isRaisingPostBackEvent; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal ControlExceptionManager InternalExceptionManager
+        {
+            get { return exceptionManager ??= new ControlExceptionManager(); }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal ControlValidatingExceptionManager InternalValidatingExceptionManager
+        {
+            get { return validatingExceptionManager ??= new ControlValidatingExceptionManager(); }
+        }
+
+        #region IHttpHandler 成员
+
+        /// <summary>
+        /// 
+        /// </summary>
+        bool IHttpHandler.IsReusable
+        {
+            get { return false; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="httpContext"></param>
+        void IHttpHandler.ProcessRequest(IRunningContext runningContext, HttpContext httpContext)
+        {
+            Logger.Start($"{httpContext.Raw.Request.Method} {httpContext.Raw.Request.Path}", "Page");
+            try
+            {
+                _runningContext = runningContext;
+                Principal.SetCurrent(httpContext.User);
+                ProcessRequest(httpContext);
+            }
+            catch (ThreadAbortException)
+            {
+            }
+            finally
+            {
+                _runningContext = null;
+                Logger.Stop();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="context"></param>
+        private void ProcessRequest(HttpContext context)
+        {
+            httpContext = HttpContext.Current;
+
+            HttpRequest request = httpContext.Request;
+            
+            isPostBack = request.HasForm && request.RawForm.Count > 0;
+            ResponderExtension responderExtension = InternalResponder.GetExtension(RunningContext);
+
+            // 执行响应者上的流程
+            if (responderExtension.BeforeReadyActionSet != null && !responderExtension.BeforeReadyActionSet.IsEmpty)
+            {
+                ExpressionContext expressionContext = CreateExpressionContext();
+                RunningContext.Transact($"执行{GetString(GetType())}的{GetPropertyString<ResponderExtension>(nameof(ResponderExtension.BeforeReadyActionSet))}：{responderExtension.GetDesigningDisplayName(RunningContext)}。", trc => {
+                    responderExtension.BeforeReadyActionSet.Execute(trc, expressionContext);
+                });
+            }
+
+            // 控件生命期阶段（共4步）：
+            // [回发处理、]预备、呈现前(含数据绑定事件)、呈现
+            // 回发处理步骤仅在回发情况下有效。
+
+            // 恢复创建出所有回发数据的控件并触发回发事件
+            if (isPostBack)
+            {
+                Logger.Start("ResumeFormControlAndRaisePostBackEvent", "PostBackProcess");
+                try
+                {
+                    ResumeFormControlAndRaisePostBackEvent(request);
+                }
+                finally
+                {
+                    Logger.Stop();
+                }
+            }
+
+            // 递归进行预备处理，不能使用数据上下文
+            // 可以提前处理非上下文数据对控件的控制，比如：标签控件根据回发数据来确定当前显示标签，并可忽略其它不呈现的标签
+            ReadyRecursiveInternal();
+
+            // 递归进行呈现前处理，可以使用数据上下文
+            PreRenderRecursiveInternal();
+
+            // 递归进行呈现处理，可以使用数据上下文
+            string reloadPanelClientId = httpContext.Request.Query.NullableGetString(WebUtil.QUERY_PARAM_PPCI);
+            using (StreamWriter sw = new StreamWriter(context.Response.Body, Encoding.UTF8))
+            using (HtmlWriter writer = new HtmlWriter(sw, reloadPanelClientId))
+            {
+                RenderControl(writer);
+                writer.Flush();
+            }
+
+            if (string.IsNullOrEmpty(reloadPanelClientId))
+            {
+                context.Response.ContentType = "text/html; charset=utf-8";
+            }
+            else
+            {
+                context.Response.ContentType = "text/plain; charset=utf-8";
+            }
+        }
+
+        #region 恢复创建出所有回发数据的控件并触发回发事件
+
+        /// <summary>
+        /// 恢复创建出所有回发数据的控件并触发回发事件
+        /// </summary>
+        /// <param name="httpRequest"></param>
+        private void ResumeFormControlAndRaisePostBackEvent(HttpRequest httpRequest)
+        {
+            string eventString = null;
+
+            try
+            {
+                Logger.Start("ResumeFormControl", "PostBackProcess");
+
+                // 先尝试恢复每一个回发了值的控件
+                foreach (string key in httpRequest.Form.AllKeys)
+                {
+                    if (HtmlForm.EVENT_INPUT_NAME == key)
+                    {
+                        eventString = httpRequest.Form.GetString(key);
+                        continue;
+                    }
+
+                    FindControl(key);
+                }
+            }
+            finally
+            {
+                Logger.Stop();
+            }
+
+            // 分析出回发事件的控件及参数，并触发事件
+            if (String.IsNullOrEmpty(eventString))
+            {
+                return;
+            }
+
+            int separatorPosition = eventString.LastIndexOf('@');
+            if (separatorPosition < 0)
+            {
+                return;
+            }
+
+            try
+            {
+                Logger.Start("RaisePostBackEvent", "PostBackProcess");
+
+                string eventUniqueId = eventString.Substring(separatorPosition + 1);
+                string eventArgument = separatorPosition > 0 ? eventString.Substring(0, separatorPosition) : null;
+                Control eventControl = FindControl(eventUniqueId);
+                IPostBackEventHandler handler = eventControl as IPostBackEventHandler;
+                if (handler != null)
+                {
+                    // 在事件回发中可能会用到数据上下文，所以特别进行解锁
+                    isRaisingPostBackEvent = true;
+                    try
+                    {
+                        handler.RaisePostBackEvent(eventArgument);
+                    }
+                    finally
+                    {
+                        isRaisingPostBackEvent = false;
+                    }
+                }
+            }
+            finally
+            {
+                Logger.Stop();
+            }
+        }
+
+        #endregion
+
+        #endregion
+    }
+}

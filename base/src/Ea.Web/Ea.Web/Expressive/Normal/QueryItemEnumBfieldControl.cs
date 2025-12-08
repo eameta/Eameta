@@ -1,0 +1,79 @@
+﻿using Ea.Data;
+using Ea.Expressive;
+using Ea.Extensive;
+using Ea.Web.UI;
+using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
+
+namespace Ea.Web.Expressive.Normal
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("bf238303-fa50-40a5-b6a0-6b819af325f1")] //038323bf50faa540b6a06b819af325f1
+    [Product(typeof(EnumBfield))]
+    [ControlTag(ControlTag.Query)]
+    public sealed class QueryItemEnumBfieldControl : QueryItemBfieldControl
+    {
+        readonly HtmlSelect<int> select;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public QueryItemEnumBfieldControl()
+        {
+            Body.Add(select = new HtmlSelect<int>() { Multiple = true, DefaultCssNameEnable = false });
+            select.AddCss(BorderCssName.Border, BorderCssName.Rounded);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            if (!Inline)
+            {
+                select.AddCss(SizingCssName.W100);
+            }
+
+            EnumBfield bfield = QueryItemBfield.Bfield.As<EnumBfield>();
+            select.NonselectOptionText = GetString(UsualText.NotTakenBrackets);
+
+            foreach (object item in EnumUtil.GetValuesOrSingleValues(bfield.EnumType))
+            {
+                select.AddOption(GetString(item) ?? item.ToString(), (int)item);
+            }
+
+            Script.RegisterAfterJs(new JavascriptBuilder().JQuery(select).Append(".selectpicker();"));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override Expression GetCurrentCondition()
+        {
+            int[] values;
+            if (!select.TryGetPostBackValue(out values) || values.Length == 0)
+            {
+                return null;
+            }
+
+            if (values.Length == 1)
+            {
+                return new EqExpression(QueryItemBfield.Variables[0], ValueExpression.Create(values[0]));
+            }
+            else
+            {
+                return new InExpression(QueryItemBfield.Variables[0], values);
+            }
+        }
+    }
+}

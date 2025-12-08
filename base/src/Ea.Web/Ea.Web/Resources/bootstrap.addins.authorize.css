@@ -1,0 +1,64 @@
+/**
+    角色授权界面样式
+*/
+.ea-authorize-purviewpoint.active, .ea-authorize-purviewpoint-detail, .ea-authorize-operation.active, .ea-authorize-operation-detail {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.ea-authorize-purviewpoint.active, .ea-authorize-operation.active {
+    background-image: linear-gradient(to top, #f8f8f4, #ffe);
+    padding: 1px 6px;
+    border-bottom: 1px solid #f8f8f4;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    margin-bottom: -1px;
+}
+
+    .ea-authorize-purviewpoint.active.form-check .form-check-input, .ea-authorize-operation.active.form-check .form-check-input {
+        margin-left: 0;
+        margin-right: 0.5em;
+    }
+
+.ea-authorize-purviewpoint-detail, .ea-authorize-operation-detail {
+    background-color: #f8f8f4;
+    border-top-left-radius: 0;
+    padding: 0 0.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.ea-authorize-data-purview, .ea-authorize-purviewpoint-operations {
+    border-top: 1px dashed #ddd;
+    padding: 0.5rem 0;
+}
+
+    .ea-authorize-purviewpoint-detail > div:first-child, .ea-authorize-operation-detail > div:first-child, .ea-authorize-data-purview:first-child {
+        border: 0;
+    }
+
+.ea-authorize-bentity {
+    border: 0;
+    border-top: 1px dotted #666;
+}
+
+    .ea-authorize-bentity legend {
+        font-size: 1rem;
+        color: #666;
+        display: inline-block;
+        margin: 0 0 0.2rem 2rem;
+        padding: 0 0.3rem;
+        width: auto;
+    }
+
+        .ea-authorize-bentity legend .title button {
+            display: none;
+        }
+
+.ea-authorize-bfield > .form-check-label {
+    margin-right: 0.4rem;
+    color: #666;
+}
+
+.ea-authorize-bfield > .form-check-inline {
+    margin-right: 0.3rem;
+}

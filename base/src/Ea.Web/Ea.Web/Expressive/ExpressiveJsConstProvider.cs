@@ -1,0 +1,82 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Ea.Expressive;
+using Ea.Expressive.SystemParameters;
+using Ea.Json;
+using Ea.Web.Expressive.Patterned;
+using Ea.Web.Script;
+
+namespace Ea.Web.Expressive
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    sealed class ExpressiveJsConstProvider : AbstractJavascriptNameObjectProvider, IJavascriptAddinConstantProvider
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public override string[] Names
+        {
+            get { return new string[] { "Expressive" }; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="httpRequest"></param>
+        /// <returns></returns>
+        public JsonDictionary Create(IRunningContext runningContext, HttpRequest httpRequest)
+        {
+            Kernel kernel = runningContext.Kernel;
+            JsonDictionary dictionary = new JsonDictionary();
+
+            // 条件表达式信息获取页面
+            dictionary.Add("logicalBentityInfoUrl", UrlBuilder.Create<ConditionEditPage.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
+                // 排序表达式信息获取页面
+                .Add("ordersUrl", UrlBuilder.Create<OrdersEditPage.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
+                // 任意表达式信息获取
+                .Add("expressionBentityInfoUrl", UrlBuilder.Create<PropertyExpressionEdit.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
+                // 函数信息获取
+                .Add("functions", BuildFunctions(runningContext));
+            
+
+            return dictionary;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        private static JsonArray BuildFunctions(IRunningContext runningContext)
+        {
+            Kernel kernel = runningContext.Kernel;
+            JsonArray results = new JsonArray();
+            // 函数信息获取
+            FunctionCategory category = FunctionCategory.Usual;
+            JsonDictionary categoryJson = null;
+            foreach (FunctionInfo functionInfo in FunctionExpressionRegistry.Get(runningContext.Kernel).GetSortedInfos())
+            {
+                if (category != functionInfo.Category || categoryJson == null)
+                {
+                    category = functionInfo.Category;
+                    categoryJson = new JsonDictionary()
+                        .Add("displayName", kernel.Resource.GetString(category))
+                        .Add("name", category.ToString())
+                        .Add("funs", new JsonArray());
+                    results.Add(categoryJson);
+                }
+                categoryJson.Get<JsonArray>("funs")
+                    .Add(new JsonDictionary()
+                                .Add("token", functionInfo.Token)
+                                .Add("displayName", kernel.Resource.GetString(functionInfo.Type))
+                                .Add("result", kernel.Resource.GetString(functionInfo.ResultType) ?? functionInfo.ResultType.Name)
+                                .Add("detail", MarkdownUtil.ToRenderable(runningContext, kernel.Resource.GetDetail(functionInfo.Type), false)));
+            }
+            return results;
+        }
+    }
+}

@@ -1,0 +1,28 @@
+﻿.$ {
+}
+
+.$ > span {
+    white-space: nowrap;
+}
+
+    .$ .And, .$ .Or, .$ .Not {
+        margin: 0 0.1rem;
+        padding: 0 0.1rem;
+        border-radius: 5px;
+        font-size: 0.875em;
+    }
+
+    .$ .And {
+        color: var(--bs-primary);
+        background-color: var(--bs-primary-bg-subtle);
+    }
+
+    .$ .Or {
+        color: var(--bs-success);
+        background-color: var(--bs-success-bg-subtle);
+    }
+
+    .$ .Not {
+        color: var(--bs-danger);
+        background-color: var(--bs-danger-bg-subtle);
+    }

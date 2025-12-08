@@ -1,0 +1,91 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Extensive;
+
+namespace Ea.Web.Configuration
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [Product(typeof(WebConfiguration))]
+    [GuidAttribute("69e98603-5f3b-4f49-842d-88f8f1b226f1")] //0386e9693b5f494f842d88f8f1b226f1
+    sealed class WebConfigurationConfigure : AbstractConfigurationConfigure<WebConfiguration>
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="current"></param>
+        protected override void DataContextInitialize(DataContext parent, DataContext current)
+        {
+            base.DataContextInitialize(parent, current);
+            current.Set(current.Get<WebConfiguration>().Authentication);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="current"></param>
+        protected override void DataResourceInitialize(DataResource parent, DataResource current)
+        {
+            base.DataResourceInitialize(parent, current);
+            current.Add<WebConfigurationAuthentication>();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void CreateChildControls()
+        {
+            CreateHead(Controls, MdiHeadCssName.Default, true);
+
+            HtmlDiv body = CreateBody(Controls);
+            OneDimCellPanel cellPanel = OneDimCellPanel.CreateOneGroupForm();
+            body.Controls.Add(cellPanel);
+
+            cellPanel.CreateFormTitle(GetPropertyString<WebConfiguration>(nameof(WebConfiguration.DataIslandParamName)));
+            cellPanel.CreateFormContent(new PropertyStringInput<WebConfiguration>(nameof(WebConfiguration.DataIslandParamName))
+                .SetPlaceHolder($"默认值：{WebConfiguration.DATA_ISLAND_PARAM_NAME}"));
+
+            cellPanel.CreateFormTitle(GetPropertyString<WebConfiguration>(nameof(WebConfiguration.ExpectedHosts)));
+            cellPanel.CreateFormContent(new PropertyStringInput<WebConfiguration>(nameof(WebConfiguration.ExpectedHosts)),
+                new HtmlDiv().SetContent("用于防止Host欺骗，为空则不验证，以英文逗号分隔多个").AddCss(FormCssName.FormText));
+
+            // 身份认证
+            cellPanel.CreateFormGroup(GetString<WebConfigurationAuthentication>());
+
+            cellPanel.CreateFormTitle(GetPropertyString<WebConfigurationAuthentication>(nameof(WebConfigurationAuthentication.IdentityCookieName)));
+            cellPanel.CreateFormContent(new PropertyStringInput<WebConfigurationAuthentication>(nameof(WebConfigurationAuthentication.IdentityCookieName))
+                .SetPlaceHolder($"默认值：{WebConfigurationAuthentication.DEFAULT_COOKIE_NAME_SESSION}"));
+
+            cellPanel.CreateFormTitle(GetPropertyString<WebConfigurationAuthentication>(nameof(WebConfigurationAuthentication.IdentityQueryStringName)));
+            cellPanel.CreateFormContent(new PropertyStringInput<WebConfigurationAuthentication>(nameof(WebConfigurationAuthentication.IdentityQueryStringName))
+                .SetPlaceHolder($"默认值：{WebConfigurationAuthentication.DEFAULT_QUERY_PARAM_NAME_SESSION}"));
+
+            cellPanel.CreateFormTitle(GetPropertyString<WebConfigurationAuthentication>(nameof(WebConfigurationAuthentication.LoginNameCookieName)));
+            cellPanel.CreateFormContent(new PropertyStringInput<WebConfigurationAuthentication>(nameof(WebConfigurationAuthentication.LoginNameCookieName))
+                .SetPlaceHolder($"默认值：{WebConfigurationAuthentication.DEFAULT_COOKIE_NAME_LOGIN_NAME}"));
+
+            ButtonsBar bottom = CreateFoot(Controls);
+
+            HtmlButton.CreatePrimary(GetString(UsualText.Save))
+                .AddSubmit(Save)
+                .AppendTo(bottom.Right);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="args"></param>
+        private void Save(object sender, ButtonEventArgs args)
+        {
+            Collect();
+            WebConfiguration conf = DataContext.Get<WebConfiguration>();
+            Transact($"设置配置：{GetString<WebConfiguration>()}。", conf.Save);
+        }
+    }
+}

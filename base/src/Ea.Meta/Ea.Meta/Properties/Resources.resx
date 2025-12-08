@@ -1,0 +1,3299 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Enum_Ea_Data_BentityType_Digest" xml:space="preserve">
+    <value>摘要表</value>
+  </data>
+  <data name="Enum_Ea_Data_BentityType_IntId" xml:space="preserve">
+    <value>字典表</value>
+  </data>
+  <data name="Enum_Ea_Data_BentityType_Normal" xml:space="preserve">
+    <value>普通表</value>
+  </data>
+  <data name="Enum_Ea_Data_BentityType_Tree" xml:space="preserve">
+    <value>树形表</value>
+  </data>
+  <data name="Enum_Ea_Data_BentityType_View" xml:space="preserve">
+    <value>视图表</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_ChildCount" xml:space="preserve">
+    <value>子节点数</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_Id" xml:space="preserve">
+    <value>主键</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_IntId" xml:space="preserve">
+    <value>整数键</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_Level" xml:space="preserve">
+    <value>层级</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_Parent" xml:space="preserve">
+    <value>父节点</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_Treecode" xml:space="preserve">
+    <value>树编码</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_Operation" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Ex_Ea_Configuration_ConfigurationAccessObject_UpdateUnexpected" xml:space="preserve">
+    <value>修改路径为“{0}”的配置数据，相同路径的配置数据不唯一，共有{1}条配置数据。</value>
+  </data>
+  <data name="Ex_Ea_Data_AbstractCiteBfield_NullEntityCiteName" xml:space="preserve">
+    <value>字段({0})未指定实体引用模型名称。</value>
+  </data>
+  <data name="Ex_Ea_Data_AbstractFieldBfield_NullEntityFieldName" xml:space="preserve">
+    <value>字段({0})未指定实体字段名称。</value>
+  </data>
+  <data name="Ex_Ea_Data_BentityConfigurator_NotFoundByName" xml:space="preserve">
+    <value>找不到名称为“{0}”的表。</value>
+  </data>
+  <data name="Ex_Ea_Data_Bfield_InvalidName" xml:space="preserve">
+    <value>字段名称“{0}”不符合命名规范。</value>
+  </data>
+  <data name="Ex_Ea_Data_Filling_BentityFillingKeyPlainSerializer_BadFormat" xml:space="preserve">
+    <value>装填标识格式错误：{0}。</value>
+  </data>
+  <data name="Ex_Ea_Meta_AbstractMetaAccessObject_StoreTypeNotMatch" xml:space="preserve">
+    <value>路径为“{0}”的元数据的存储类型为“{1}”，不是期望的存储类型“{2}”。</value>
+  </data>
+  <data name="Ex_Ea_Meta_AbstractMetaAccessObject_UpdateUnexpected" xml:space="preserve">
+    <value>修改路径为“{0}”的（{1}）元数据，相同路径的元数据不唯一，共有{2}条元数据。</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritBentitySpec_FromBfield" xml:space="preserve">
+    <value>传递关系起始</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritBentitySpec_ToBfield" xml:space="preserve">
+    <value>传递关系目标</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractDateTimeBfield_EditingPrecise" xml:space="preserve">
+    <value>编辑精度</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractDateTimeBfield_FixedTime" xml:space="preserve">
+    <value>固定时间值</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFieldBfield_EntityFieldName" xml:space="preserve">
+    <value>实体字段名</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFieldBfield_InitialValue" xml:space="preserve">
+    <value>初始值</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractInt32Bfield_LowerLimit" xml:space="preserve">
+    <value>取值下限(含)</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractInt32Bfield_UpperLimit" xml:space="preserve">
+    <value>取值上限(含)</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractTextBfield_MinLength" xml:space="preserve">
+    <value>字符数下限</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_EntityName" xml:space="preserve">
+    <value>表名</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_Fields" xml:space="preserve">
+    <value>字段集</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_IsConstant" xml:space="preserve">
+    <value>常量</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_Module" xml:space="preserve">
+    <value>所属模块</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_Type" xml:space="preserve">
+    <value>表类型</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldFormula_Expression" xml:space="preserve">
+    <value>公式内容</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldFormula_Precondition" xml:space="preserve">
+    <value>公式先决条件</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_DisableEditingAdd" xml:space="preserve">
+    <value>禁止新增时编辑</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_DisableEditingModify" xml:space="preserve">
+    <value>禁止修改时编辑</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_EditingDynamicCondition" xml:space="preserve">
+    <value>可编辑性动态条件</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_EditingStaticCondition" xml:space="preserve">
+    <value>可编辑性静态条件</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_Name" xml:space="preserve">
+    <value>字段名</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_TextAlign" xml:space="preserve">
+    <value>水平对齐</value>
+  </data>
+  <data name="Property_Ea_Expressive_AbstractMetaParameter_Module" xml:space="preserve">
+    <value>所属模块</value>
+  </data>
+  <data name="Property_Ea_Expressive_AbstractMetaParameter_Name" xml:space="preserve">
+    <value>参数名</value>
+  </data>
+  <data name="Property_Ea_Organization_OrgBelonging_Entity" xml:space="preserve">
+    <value>归属关系表</value>
+  </data>
+  <data name="Property_Ea_Organization_OrgBelonging_From" xml:space="preserve">
+    <value>归属起始</value>
+  </data>
+  <data name="Property_Ea_Organization_OrgBelonging_To" xml:space="preserve">
+    <value>归属目标</value>
+  </data>
+  <data name="Property_Ea_Organization_OrgSpecification_EntityName" xml:space="preserve">
+    <value>归属关系存储表</value>
+  </data>
+  <data name="Property_Ea_Organization_OrgSpecification_FromCiteName" xml:space="preserve">
+    <value>归属关系起始字段</value>
+  </data>
+  <data name="Property_Ea_Organization_OrgSpecification_ToCiteName" xml:space="preserve">
+    <value>归属关系目标字段</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Bfield_DisableEditing" xml:space="preserve">
+    <value>禁止编辑</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Operational_AddOperation_DisplayName" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Operational_DeleteOperation_DisplayName" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Operational_ModifyOperation_DisplayName" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Operational_QueryOperation_DisplayName" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="TypeRes_Ea_Module_Unknow" xml:space="preserve">
+    <value>&lt;未知模块&gt;</value>
+  </data>
+  <data name="Type_Ea_Authentication_Configuration_AuthenticationConfiguration" xml:space="preserve">
+    <value>身份认证配置</value>
+  </data>
+  <data name="Type_Ea_Authentication_Configuration_DiagnosisAccessItem" xml:space="preserve">
+    <value>诊断进入项</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserEntityTag" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Type_Ea_Authentication_IdentityBentitySpec" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="Type_Ea_Authentication_LoginableBentitySpec" xml:space="preserve">
+    <value>登录账号</value>
+  </data>
+  <data name="Type_Ea_Authorization_RoleEntityTag" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Type_Ea_Data_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Type_Ea_Data_BiciteBfield" xml:space="preserve">
+    <value>引用多表</value>
+  </data>
+  <data name="Type_Ea_Data_BooleanBfield" xml:space="preserve">
+    <value>布尔</value>
+  </data>
+  <data name="Type_Ea_Data_Command_EdataAddCommand" xml:space="preserve">
+    <value>保存新增数据命令</value>
+  </data>
+  <data name="Type_Ea_Data_Command_EdataDeleteCommand" xml:space="preserve">
+    <value>删除数据命令</value>
+  </data>
+  <data name="Type_Ea_Data_Command_EdataInitialFillingCommand" xml:space="preserve">
+    <value>装填初始值命令</value>
+  </data>
+  <data name="Type_Ea_Data_Command_EdataModifyCommand" xml:space="preserve">
+    <value>保存修改数据命令</value>
+  </data>
+  <data name="Type_Ea_Data_CreateTimeBfield" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="Type_Ea_Data_CreatorBfield" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="Type_Ea_Data_DateTimeBfield" xml:space="preserve">
+    <value>日期时间</value>
+  </data>
+  <data name="Type_Ea_Data_DecimalBfield" xml:space="preserve">
+    <value>高精度数</value>
+  </data>
+  <data name="Type_Ea_Data_EnumBfield" xml:space="preserve">
+    <value>枚举</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_BiciteBfieldExpressionPattern" xml:space="preserve">
+    <value>等于/不等于</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_BooleanBfieldExpressionPattern" xml:space="preserve">
+    <value>等于/不等于</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_DateTimeBfieldExpressionPattern" xml:space="preserve">
+    <value>(不)等于/大小于</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_DecimalBfieldExpressionPattern" xml:space="preserve">
+    <value>(不)等于/大小于</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_IntCiteBfieldExpressionPattern" xml:space="preserve">
+    <value>等于/不等于</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_SiciteBfieldExpressionPattern" xml:space="preserve">
+    <value>等于/不等于</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_TextBfieldExpressionPattern" xml:space="preserve">
+    <value>(不)等于/匹配</value>
+  </data>
+  <data name="Type_Ea_Data_IdBfield" xml:space="preserve">
+    <value>主键</value>
+  </data>
+  <data name="Type_Ea_Data_Int32Bfield" xml:space="preserve">
+    <value>整数</value>
+  </data>
+  <data name="Type_Ea_Data_IntCiteBfield" xml:space="preserve">
+    <value>字典</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_SiciteBfieldIntercomputation" xml:space="preserve">
+    <value>引用表交互计算</value>
+  </data>
+  <data name="Type_Ea_Data_IntIdBfield" xml:space="preserve">
+    <value>整数键</value>
+  </data>
+  <data name="Type_Ea_Data_LongTextBfield" xml:space="preserve">
+    <value>长文本</value>
+  </data>
+  <data name="Type_Ea_Data_ModifierBfield" xml:space="preserve">
+    <value>最近修改人</value>
+  </data>
+  <data name="Type_Ea_Data_ModifyTimeBfield" xml:space="preserve">
+    <value>最近修改时间</value>
+  </data>
+  <data name="Type_Ea_Data_MoneyBfield" xml:space="preserve">
+    <value>金额</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_AddOperation" xml:space="preserve">
+    <value>新增操作</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_DeleteOperation" xml:space="preserve">
+    <value>删除操作</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_ModifyOperation" xml:space="preserve">
+    <value>修改操作</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_QueryOperation" xml:space="preserve">
+    <value>查询操作</value>
+  </data>
+  <data name="Type_Ea_Data_SiciteBfield" xml:space="preserve">
+    <value>引用单表</value>
+  </data>
+  <data name="Type_Ea_Data_TextBfield" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Type_Ea_Data_TimeBfield" xml:space="preserve">
+    <value>时刻</value>
+  </data>
+  <data name="Type_Ea_Expressive_MetaParameters_StringMetaParameter" xml:space="preserve">
+    <value>文本参数</value>
+  </data>
+  <data name="Type_Ea_Meta_MetaReadyStep" xml:space="preserve">
+    <value>元数据准备步骤</value>
+  </data>
+  <data name="Type_Ea_Meta_MetaStorageReadyStep" xml:space="preserve">
+    <value>元数据存储器准备步骤</value>
+  </data>
+  <data name="Type_Ea_Module" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="Type_Ea_Organization_OrgEntityTag" xml:space="preserve">
+    <value>组织成员</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_BfieldIntercomputationItem_AutoloadingCondition" xml:space="preserve">
+    <value>自动加载筛选条件</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_BfieldIntercomputationItem_FilterCondition" xml:space="preserve">
+    <value>筛选条件</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_BfieldIntercomputationItem_IsAutoloading" xml:space="preserve">
+    <value>是否自动加载</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_BfieldIntercomputationItem_Precondition" xml:space="preserve">
+    <value>先决条件</value>
+  </data>
+  <data name="Type_Ea_Data_Bfield" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_BfieldIntercomputation" xml:space="preserve">
+    <value>字段交互计算</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractAnyToBfieldFillingItem_TargetBfield" xml:space="preserve">
+    <value>目标字段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractAnyToBfieldFillingItem_TargetBfieldName" xml:space="preserve">
+    <value>目标字段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractBfieldToBfieldFillingItem_SourceBfield" xml:space="preserve">
+    <value>来源字段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractBfieldToBfieldFillingItem_SourceBfieldName" xml:space="preserve">
+    <value>来源字段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceEntityName" xml:space="preserve">
+    <value>来源数据表</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceCondition" xml:space="preserve">
+    <value>来源筛选条件</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceOrderRandom" xml:space="preserve">
+    <value>来源排序随机</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceOrders" xml:space="preserve">
+    <value>来源排序条件</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceJoinPrefix" xml:space="preserve">
+    <value>来源数据关系</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceSourcePrefix" xml:space="preserve">
+    <value>来源数据源</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceUpperLimit" xml:space="preserve">
+    <value>来源数上限</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_BentityFillingItem_Id" xml:space="preserve">
+    <value>唯一标识</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_BentityFillingItem_Parent" xml:space="preserve">
+    <value>所属装填</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_BentityFillingItem_Precondition" xml:space="preserve">
+    <value>先决条件</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_BfieldToBfieldFillingItem" xml:space="preserve">
+    <value>字段到字段装填项</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_BentityFilling_TargetBentity" xml:space="preserve">
+    <value>目标表</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Interactive_AbstractBentityIntercomputation_CurrentSourcePrefix" xml:space="preserve">
+    <value>交互运算当前表</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Interactive_SiciteBfieldIntercomputation_SourceSourcePrefix" xml:space="preserve">
+    <value>被引用表</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractBfieldToBfieldFillingItem_BfieldFilling" xml:space="preserve">
+    <value>装填方式</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractBfieldToBfieldFillingItem_BfieldFillingId" xml:space="preserve">
+    <value>装填方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_BiciteBfieldToBiciteBfield" xml:space="preserve">
+    <value>引用多表字段到引用多表字段方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_FieldBfieldToFieldBfield" xml:space="preserve">
+    <value>单字段到单字段方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_SiciteBfieldToSiciteBfield" xml:space="preserve">
+    <value>引用单表字段到引用单表字段方式</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldUsings_Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldUsings_Import" xml:space="preserve">
+    <value>导入导出</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldUsings_None" xml:space="preserve">
+    <value>&lt;无&gt;</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldUsings_Print" xml:space="preserve">
+    <value>打印</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldUsings_Query" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldUsings_Show" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_EnableQuery" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldCollection_Count" xml:space="preserve">
+    <value>字段数</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_Bentity" xml:space="preserve">
+    <value>所属表</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_EntityName" xml:space="preserve">
+    <value>所属表</value>
+  </data>
+  <data name="Property_Ea_Operational_Operation_Module" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="Property_Ea_Operational_Operation_ModuleId" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="Type_Ea_Data_PasswordBfield" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Type_Ea_Authorization_RoleInheritBentitySpec" xml:space="preserve">
+    <value>角色继承</value>
+  </data>
+  <data name="Type_Ea_Organization_OrgSpecification" xml:space="preserve">
+    <value>组织结构规格描述</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleBentitySpec" xml:space="preserve">
+    <value>用户角色</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_UserBfield" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_LoginNameBfield" xml:space="preserve">
+    <value>登录名</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_PasswordBfield" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleBentitySpec_RoleBfield" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleBentitySpec_UserBfield" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleTransference_Entity" xml:space="preserve">
+    <value>数据表</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleTransference_EntityName" xml:space="preserve">
+    <value>数据表</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleTransference_RoleCite" xml:space="preserve">
+    <value>角色字段</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleTransference_UserItem" xml:space="preserve">
+    <value>用户字段</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleTransference" xml:space="preserve">
+    <value>用户角色关系</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_ClientKeyBfield" xml:space="preserve">
+    <value>客户端特征</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_LoginableBfield" xml:space="preserve">
+    <value>登录账号</value>
+  </data>
+  <data name="Type_Ea_Data_ChildBfield" xml:space="preserve">
+    <value>子表</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractChildBfield_ChildBentity" xml:space="preserve">
+    <value>子表</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_Operation" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Type_Ea_Expressive_AbstractMetaParameter" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="Property_Ea_Operational_Operation_Precondition" xml:space="preserve">
+    <value>先决条件</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleRightBentitySpec_ContentBfield" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleRightBentitySpec_RoleBfield" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Property_Ea_Authorization_SystemRoleBentitySpec_EntitySnBfield" xml:space="preserve">
+    <value>用户类型</value>
+  </data>
+  <data name="Property_Ea_Authorization_SystemRoleBentitySpec_EnumBfield" xml:space="preserve">
+    <value>内置角色</value>
+  </data>
+  <data name="Type_Ea_Data_CombBfield" xml:space="preserve">
+    <value>键值</value>
+  </data>
+  <data name="Property_Ea_Data_EnumBfield_EnumType" xml:space="preserve">
+    <value>枚举类型</value>
+  </data>
+  <data name="Property_Ea_Data_EnumBfield_EnumTypeName" xml:space="preserve">
+    <value>枚举类型</value>
+  </data>
+  <data name="TypeRes_Ea_ModuleGroup_Unknow" xml:space="preserve">
+    <value>&lt;未知模块组&gt;</value>
+  </data>
+  <data name="Property_Ea_Module_Group" xml:space="preserve">
+    <value>模块组</value>
+  </data>
+  <data name="Property_Ea_Module_GroupId" xml:space="preserve">
+    <value>模块组</value>
+  </data>
+  <data name="Type_Ea_ModuleGroup" xml:space="preserve">
+    <value>模块组</value>
+  </data>
+  <data name="Enum_Ea_Authentication_UserStatus_Busy" xml:space="preserve">
+    <value>忙碌</value>
+  </data>
+  <data name="Enum_Ea_Authentication_UserStatus_Leave" xml:space="preserve">
+    <value>离开</value>
+  </data>
+  <data name="Enum_Ea_Authentication_UserStatus_Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="Enum_Ea_Authentication_UserStatus_Online" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="Type_Ea_Authentication_UserStatus" xml:space="preserve">
+    <value>登录状态</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_PasswordEncryption" xml:space="preserve">
+    <value>密码加密器</value>
+  </data>
+  <data name="Type_Ea_Authentication_DefaultPasswordEncryption" xml:space="preserve">
+    <value>默认密码加密器</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_LoginNamePasswordCredential_NotFoundLoginable" xml:space="preserve">
+    <value>登录名或密码错误！</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_LoginNamePasswordCredential_VerfiyPasswordFail" xml:space="preserve">
+    <value>登录名或密码错误！</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_DataTrigger" xml:space="preserve">
+    <value>触发器</value>
+  </data>
+  <data name="Type_Ea_Authentication_PasswordEncryptionAddingTrigger" xml:space="preserve">
+    <value>密码加密新增触发器</value>
+  </data>
+  <data name="Type_Ea_Authentication_PasswordEncryptionModifyingTrigger" xml:space="preserve">
+    <value>密码加密修改触发器</value>
+  </data>
+  <data name="Property_Ea_Data_Triggering_IDataTrigger_Stage" xml:space="preserve">
+    <value>触发时机</value>
+  </data>
+  <data name="Enum_Ea_Data_Triggering_DataTriggerStage_After" xml:space="preserve">
+    <value>执行后</value>
+  </data>
+  <data name="Enum_Ea_Data_Triggering_DataTriggerStage_Before" xml:space="preserve">
+    <value>执行前</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_IdentityCredential_NotFoundIdentity" xml:space="preserve">
+    <value>找不到会话，可能已退出系统。</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritItem_EntityName" xml:space="preserve">
+    <value>关系来源表</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritItem_From" xml:space="preserve">
+    <value>被继承者字段</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritItem_To" xml:space="preserve">
+    <value>继承者字段</value>
+  </data>
+  <data name="Type_Ea_Data_Listening_DataListening" xml:space="preserve">
+    <value>数据侦听器</value>
+  </data>
+  <data name="Property_Ea_Data_Triggering_IDataTrigger_EntityName" xml:space="preserve">
+    <value>侦听表</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_EntityName" xml:space="preserve">
+    <value>侦听表</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_Condition" xml:space="preserve">
+    <value>触发条件</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_Stage" xml:space="preserve">
+    <value>触发时机</value>
+  </data>
+  <data name="Property_Ea_Acting_BentityFillingAction_TargetSourcePrefix" xml:space="preserve">
+    <value>装填目标数据源</value>
+  </data>
+  <data name="Type_Ea_Acting_BentityFillingAction" xml:space="preserve">
+    <value>数据装填动作</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Listening_DataModifyTrigger_ListenedOriginalVariableSource" xml:space="preserve">
+    <value>被侦听数据(修改前)</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Listening_MetaDataTrigger_ListenedVariableSource" xml:space="preserve">
+    <value>被侦听数据</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_IsListenAllFields" xml:space="preserve">
+    <value>侦听全部字段</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_ListenFieldNames" xml:space="preserve">
+    <value>侦听字段集</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Listening_DataModifyingTrigger_IsListenAllFields_True" xml:space="preserve">
+    <value>侦听全部字段</value>
+  </data>
+  <data name="Property_Ea_Acting_EdataAddingAction_TargetEntityName" xml:space="preserve">
+    <value>新增目标表</value>
+  </data>
+  <data name="TypeRes_Ea_Acting_AbstractEdataAction_Target" xml:space="preserve">
+    <value>目标</value>
+  </data>
+  <data name="Type_Ea_Acting_EdataAddingAction" xml:space="preserve">
+    <value>数据新增动作</value>
+  </data>
+  <data name="Type_Ea_Acting_EdataDeletingAction" xml:space="preserve">
+    <value>数据删除动作</value>
+  </data>
+  <data name="Type_Ea_Acting_EdataModifyingAction" xml:space="preserve">
+    <value>数据修改动作</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_ExpressionToBfieldFillingItem" xml:space="preserve">
+    <value>表达式到字段装填项</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ExpressionToBfieldFillingItem_Expression" xml:space="preserve">
+    <value>来源数据</value>
+  </data>
+  <data name="Property_Ea_Acting_AbstractExistedEdataAction_EntityName" xml:space="preserve">
+    <value>直接数据表</value>
+  </data>
+  <data name="Property_Ea_Acting_AbstractExistedEdataAction_FilterCondition" xml:space="preserve">
+    <value>筛选条件</value>
+  </data>
+  <data name="Property_Ea_Acting_AbstractExistedEdataAction_JoinPrefix" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="Property_Ea_Acting_AbstractExistedEdataAction_SourcePrefix" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="Ex_Ea_Meta_Listening_DataTriggerService_NotFoundListeningByEntityName" xml:space="preserve">
+    <value>找不到表单“{0}”的侦听触发模型。</value>
+  </data>
+  <data name="Property_Ea_Acting_AbstractExistedEdataAction_TargetBentity" xml:space="preserve">
+    <value>目标数据表</value>
+  </data>
+  <data name="TypeRes_Ea_Acting_AbstractExistedEdataAction_DirectlyTarget" xml:space="preserve">
+    <value>直接指定目标表</value>
+  </data>
+  <data name="Enum_Ea_Data_CiteDeletingMode_Break" xml:space="preserve">
+    <value>断开关系</value>
+  </data>
+  <data name="Enum_Ea_Data_CiteDeletingMode_Cascading" xml:space="preserve">
+    <value>级联删除</value>
+  </data>
+  <data name="Enum_Ea_Data_CiteDeletingMode_Check" xml:space="preserve">
+    <value>检查关系</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractCiteBfield_DeletingMode" xml:space="preserve">
+    <value>删除处理方式</value>
+  </data>
+  <data name="Type_Ea_Data_CiteDeletingMode" xml:space="preserve">
+    <value>引用删除模式</value>
+  </data>
+  <data name="Ex_Ea_Data_Citing_CiteRequirement_CannotDeleting" xml:space="preserve">
+    <value>不能删除数据“{0}”（{1}），因为已被数据“{2}”({3})引用。</value>
+  </data>
+  <data name="Type_Ea_Data_Citing_DependantBreakTrigger" xml:space="preserve">
+    <value>断开依赖数据(引用本表且为断开关系的数据)</value>
+  </data>
+  <data name="Type_Ea_Data_Citing_DependantDeleteTrigger" xml:space="preserve">
+    <value>删除依赖数据(引用本表且为级联删除的数据)</value>
+  </data>
+  <data name="Type_Ea_Data_Int64Bfield" xml:space="preserve">
+    <value>长整数</value>
+  </data>
+  <data name="Type_Ea_FileStoring_FileIndexBentitySpec" xml:space="preserve">
+    <value>文件索引</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_HashBfield" xml:space="preserve">
+    <value>文件HASH</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_SizeBfield" xml:space="preserve">
+    <value>文件大小</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_BfieldBfield" xml:space="preserve">
+    <value>所属字段</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_ExtensionBfield" xml:space="preserve">
+    <value>扩展名</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_HashBfield" xml:space="preserve">
+    <value>文件Hash</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_HeightBfield" xml:space="preserve">
+    <value>高度</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_HostBfield" xml:space="preserve">
+    <value>所属数据</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_IndexBfield" xml:space="preserve">
+    <value>文件索引</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_MimeTypeBfield" xml:space="preserve">
+    <value>文件类型</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_NameBfield" xml:space="preserve">
+    <value>文件名</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_OrdinalBfield" xml:space="preserve">
+    <value>顺序数</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_SizeBfield" xml:space="preserve">
+    <value>文件大小</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_WidthBfield" xml:space="preserve">
+    <value>宽度</value>
+  </data>
+  <data name="Type_Ea_Data_FileStoring_BentityFileBentitySpec" xml:space="preserve">
+    <value>表文件</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Bfield" xml:space="preserve">
+    <value>所属字段</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Brief" xml:space="preserve">
+    <value>文件描述</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Extension" xml:space="preserve">
+    <value>文件扩展名</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Hash" xml:space="preserve">
+    <value>文件Hash</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Height" xml:space="preserve">
+    <value>高度</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Host" xml:space="preserve">
+    <value>所属数据</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_HostRoot" xml:space="preserve">
+    <value>所属根数据</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Index" xml:space="preserve">
+    <value>文件索引</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_MimeType" xml:space="preserve">
+    <value>文件类型</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Name" xml:space="preserve">
+    <value>文件名</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Ordinal" xml:space="preserve">
+    <value>顺序数</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Size" xml:space="preserve">
+    <value>文件大小</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Storage_BentityFileSpecification_Width" xml:space="preserve">
+    <value>宽度</value>
+  </data>
+  <data name="Type_Ea_Data_FileBfield" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorage" xml:space="preserve">
+    <value>本地存储器</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorageId" xml:space="preserve">
+    <value>本地存储器</value>
+  </data>
+  <data name="TypeRes_Ea_Storage_FileIndexSpecification_Hash" xml:space="preserve">
+    <value>文件Hash</value>
+  </data>
+  <data name="TypeRes_Ea_Storage_FileIndexSpecification_Size" xml:space="preserve">
+    <value>文件大小</value>
+  </data>
+  <data name="Type_Ea_FileStoring_LocalFileStorage" xml:space="preserve">
+    <value>本地文件存储器</value>
+  </data>
+  <data name="Type_Ea_Data_FileStoring_FileHostEntityTag" xml:space="preserve">
+    <value>可文件</value>
+  </data>
+  <data name="Type_Ea_Data_FileStoring_BentityFileAddingTrigger" xml:space="preserve">
+    <value>表文件新增保存前处理</value>
+  </data>
+  <data name="Type_Ea_Data_FileStoring_BentityFileModifyingTrigger" xml:space="preserve">
+    <value>表文件修改保存前处理</value>
+  </data>
+  <data name="Type_Ea_Data_FileListBfield" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_IsEmptiable" xml:space="preserve">
+    <value>允许空</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Computing_BentityComputing_SourceSourcePrefix" xml:space="preserve">
+    <value>表计算来源表</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetComputing" xml:space="preserve">
+    <value>数值偏移计算</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_IsSupportDeleting" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_IsSupportExisting" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_IsSupportNew" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_BentityComputing" xml:space="preserve">
+    <value>表间计算</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_Bfield" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_Module" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputing_SourceBentity" xml:space="preserve">
+    <value>来源表</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputing_SourceCondition" xml:space="preserve">
+    <value>来源条件</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputing_SourceEntityName" xml:space="preserve">
+    <value>来源表</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_DataListening" xml:space="preserve">
+    <value>侦听器</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputing_TargetBentity" xml:space="preserve">
+    <value>目标表</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputing_TargetEntityName" xml:space="preserve">
+    <value>目标表</value>
+  </data>
+  <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Abort" xml:space="preserve">
+    <value>中断</value>
+  </data>
+  <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Ignore" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_New" xml:space="preserve">
+    <value>自动添加</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_MissingTargetTreatment" xml:space="preserve">
+    <value>目标缺失处理</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceDateTimeBfieldName" xml:space="preserve">
+    <value>基准日期字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_Items" xml:space="preserve">
+    <value>偏移项</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_MatchItems" xml:space="preserve">
+    <value>匹配项</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Computing_BentityComputing_TargetSourcePrefix" xml:space="preserve">
+    <value>表计算目标表</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_IdentitySpecification_ClientKey" xml:space="preserve">
+    <value>客户端标识</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_IdentitySpecification_Loginable" xml:space="preserve">
+    <value>登录账号</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_LoginableSpecification_User" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_LoginableSpecification_LoginName" xml:space="preserve">
+    <value>登录名</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_LoginableSpecification_Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Type_Ea_Data_TelephoneBfield" xml:space="preserve">
+    <value>电话号码</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_DataPurviewRule" xml:space="preserve">
+    <value>范围</value>
+  </data>
+  <data name="Type_Ea_Authorization_Data_DataConditionRange" xml:space="preserve">
+    <value>条件数据范围</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_PurviewPoint" xml:space="preserve">
+    <value>权限点</value>
+  </data>
+  <data name="Enum_Ea_Data_BentityType_WithoutId" xml:space="preserve">
+    <value>无主键表</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_BentityOperation" xml:space="preserve">
+    <value>表操作</value>
+  </data>
+  <data name="Type_Ea_Operational_Operation" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Type_Ea_Data_EntitySnBfield" xml:space="preserve">
+    <value>表引用</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritItem_Entity" xml:space="preserve">
+    <value>关系来源表</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleTransference_RoleJoinSequence" xml:space="preserve">
+    <value>角色关联关系</value>
+  </data>
+  <data name="Property_Ea_Authorization_PurviewPoint_IsExclusive" xml:space="preserve">
+    <value>排它项</value>
+  </data>
+  <data name="TypeRes_Ea_Module_UnauthorizedMessage" xml:space="preserve">
+    <value>无{0}模块权限</value>
+  </data>
+  <data name="TypeRes_Ea_Operational_Operation_UnauthorizedMessage" xml:space="preserve">
+    <value>无操作权限</value>
+  </data>
+  <data name="TypeRes_Ea_Operational_Operation_NotMeetPreconditionMessage" xml:space="preserve">
+    <value>不满足操作的先决条件</value>
+  </data>
+  <data name="Type_Ea_Authorization_SystemRoleBentitySpec" xml:space="preserve">
+    <value>系统角色</value>
+  </data>
+  <data name="Type_Ea_Authorization_RoleRightBentitySpec" xml:space="preserve">
+    <value>角色权限</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_RoleInheritSpecification_From" xml:space="preserve">
+    <value>被继承者</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_RoleInheritSpecification_To" xml:space="preserve">
+    <value>继承者</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_SystemRoleSpecification_EntitySn" xml:space="preserve">
+    <value>表序号</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_SystemRoleSpecification_Enum" xml:space="preserve">
+    <value>系统角色</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_RoleRightSpecification_Content" xml:space="preserve">
+    <value>权限内容</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_RoleRightSpecification_Role" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_UserRoleSpecification_Role" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="TypeRes_Ea_Authorization_UserRoleSpecification_User" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Type_Ea_Data_IBentityService" xml:space="preserve">
+    <value>表服务</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_IBentityOperationSpecificationService" xml:space="preserve">
+    <value>表操作规格服务</value>
+  </data>
+  <data name="Type_Ea_IModuleService" xml:space="preserve">
+    <value>模块服务</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_IBentityIntercomputationService" xml:space="preserve">
+    <value>表通用交互计算服务</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_IBfieldIntercomputationService" xml:space="preserve">
+    <value>字段交互计算服务</value>
+  </data>
+  <data name="Type_Ea_Data_Triggering_IBentityTriggersSpecificationService" xml:space="preserve">
+    <value>表触发规格服务</value>
+  </data>
+  <data name="Type_Ea_Data_EmailBfield" xml:space="preserve">
+    <value>电子邮件地址</value>
+  </data>
+  <data name="Type_Ea_Data_Ip4Bfield" xml:space="preserve">
+    <value>IPv4地址</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumberBfield" xml:space="preserve">
+    <value>自动编号</value>
+  </data>
+  <data name="Type_Ea_Data_UrlBfield" xml:space="preserve">
+    <value>网址</value>
+  </data>
+  <data name="Property_Ea_Operational_Operation_PurviewPoint" xml:space="preserve">
+    <value>权限点</value>
+  </data>
+  <data name="Property_Ea_Operational_Operation_PurviewPointId" xml:space="preserve">
+    <value>权限点</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_DataRanges" xml:space="preserve">
+    <value>数据范围组</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFieldBfield_ChildAggregation" xml:space="preserve">
+    <value>子表聚合计算</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_Formula" xml:space="preserve">
+    <value>公式计算</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_Accepts" xml:space="preserve">
+    <value>文件类型限制</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_SizeLowerLimit" xml:space="preserve">
+    <value>文件大小下限</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_SizeUpperLimit" xml:space="preserve">
+    <value>文件大小上限</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_EnableRight" xml:space="preserve">
+    <value>启用独立授权</value>
+  </data>
+  <data name="Property_Ea_Data_BentitySpec_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_Dependent_DependentComputing" xml:space="preserve">
+    <value>依存计算</value>
+  </data>
+  <data name="Property_Ea_Module_IsAuthorizingFree" xml:space="preserve">
+    <value>免授权</value>
+  </data>
+  <data name="Type_Ea_Authorization_PurviewPoint" xml:space="preserve">
+    <value>权限点</value>
+  </data>
+  <data name="Property_Ea_Data_BooleanBfield_UsualMeaning" xml:space="preserve">
+    <value>常用含义</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberContextBentitySpec_AutoNumberBfield" xml:space="preserve">
+    <value>字段Id</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberContextBentitySpec_CountingBfield" xml:space="preserve">
+    <value>计数</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberContextBentitySpec_CountingReferenceBfield" xml:space="preserve">
+    <value>计数参考</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberContextBentitySpec_ReferenceTimeBfield" xml:space="preserve">
+    <value>参考时间</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberContextBentitySpec" xml:space="preserve">
+    <value>自动编号上下文</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNumericBfield_IsUpdatingWithOffset" xml:space="preserve">
+    <value>偏移式更新</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_IsUpdatingWithCheckVersion" xml:space="preserve">
+    <value>更新时检查版本</value>
+  </data>
+  <data name="Type_Ea_Data_MultiIntCiteBfield" xml:space="preserve">
+    <value>多选字典</value>
+  </data>
+  <data name="Property_Ea_Data_MultiIntCiteBfield_IntCiteBfield" xml:space="preserve">
+    <value>子表字典字段</value>
+  </data>
+  <data name="Property_Ea_Data_MultiIntCiteBfield_IntCiteBfieldName" xml:space="preserve">
+    <value>子表字典字段</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_AppearanceStyle" xml:space="preserve">
+    <value>外观风格</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_ImageDisplayHeight" xml:space="preserve">
+    <value>图片显示高度</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_ImageDisplayWidth" xml:space="preserve">
+    <value>图片显示宽度</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_ImageThumbDisplayHeight" xml:space="preserve">
+    <value>缩略图显示高度</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_ImageThumbDisplayWidth" xml:space="preserve">
+    <value>缩略图显示宽度</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_FileDisk" xml:space="preserve">
+    <value>文件区</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileBfield_FileDiskKey" xml:space="preserve">
+    <value>文件区</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileListBfield_FileDisk" xml:space="preserve">
+    <value>文件区</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractFileListBfield_FileDiskKey" xml:space="preserve">
+    <value>文件区</value>
+  </data>
+  <data name="Enum_Ea_Data_TextBfieldEncryptType_None" xml:space="preserve">
+    <value>不加密</value>
+  </data>
+  <data name="Enum_Ea_Data_TextBfieldEncryptType_Password" xml:space="preserve">
+    <value>不可逆密码</value>
+  </data>
+  <data name="Property_Ea_Data_TextBfield_EnableMask" xml:space="preserve">
+    <value>启用掩码风格</value>
+  </data>
+  <data name="Property_Ea_Data_TextBfield_EncryptType" xml:space="preserve">
+    <value>加密方式</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_GetIsInputable" xml:space="preserve">
+    <value>可输入</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_BfieldIntercomputationItem" xml:space="preserve">
+    <value>交互计算子项</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputing_EnableMultitarget" xml:space="preserve">
+    <value>允许多目标</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputing_TargetCondition" xml:space="preserve">
+    <value>目标条件</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetItem_OffsetDirection" xml:space="preserve">
+    <value>偏移方向</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetItem_OffsetExpression" xml:space="preserve">
+    <value>偏移值</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetItem_TargetBfield" xml:space="preserve">
+    <value>偏移目标字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetMatchItem_SourceBfield" xml:space="preserve">
+    <value>来源字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_NumericOffset_NumericOffsetMatchItem_TargetBfield" xml:space="preserve">
+    <value>目标字段</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetItem" xml:space="preserve">
+    <value>数值偏移项</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetMatchItem" xml:space="preserve">
+    <value>数值偏移匹配项</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_SameAsParentBfield" xml:space="preserve">
+    <value>同步主表字段</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_SameAsParentBfieldName" xml:space="preserve">
+    <value>同步主表字段</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_Dependent_DependentTarget" xml:space="preserve">
+    <value>依存目标模型</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_IBentityComputingService" xml:space="preserve">
+    <value>表间计算服务</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetTarget" xml:space="preserve">
+    <value>数值偏移目标模型</value>
+  </data>
+  <data name="Type_Ea_Data_Triggering_IDataTriggerService" xml:space="preserve">
+    <value>数据触发服务</value>
+  </data>
+  <data name="Type_Ea_IPurviewPointService" xml:space="preserve">
+    <value>权限点服务</value>
+  </data>
+  <data name="Type_Ea_Operational_IOperationService" xml:space="preserve">
+    <value>操作服务</value>
+  </data>
+  <data name="Type_Ea_Background_Tasking_BgTaskBentitySpec" xml:space="preserve">
+    <value>后台任务</value>
+  </data>
+  <data name="Type_Ea_Background_Tasking_BgTaskItemBentitySpec" xml:space="preserve">
+    <value>后台任务子项</value>
+  </data>
+  <data name="Type_Ea_Authentication_LoginableDataGlobalCorrector" xml:space="preserve">
+    <value>补全缺失账号</value>
+  </data>
+  <data name="Type_Ea_Data_TimeSpanBfield" xml:space="preserve">
+    <value>时长(秒)</value>
+  </data>
+  <data name="Ex_Ea_Data_BentityConfigurator_NotFoundBySn" xml:space="preserve">
+    <value>找不到序号为“{0}”的表。</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_Innercomputing" xml:space="preserve">
+    <value>表内计算</value>
+  </data>
+  <data name="Property_Ea_Authorization_SystemRoleBentitySpec_NameBfield" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Property_Ea_Authentication_AuthenticatingResult_LoginableId" xml:space="preserve">
+    <value>登录账号标识</value>
+  </data>
+  <data name="Property_Ea_Authentication_AuthenticatingResult_LoginableId_" xml:space="preserve">
+    <value>在Success=true时有值</value>
+  </data>
+  <data name="Property_Ea_Authentication_AuthenticatingResult_Reason" xml:space="preserve">
+    <value>失败原因</value>
+  </data>
+  <data name="Property_Ea_Authentication_AuthenticatingResult_Reason_" xml:space="preserve">
+    <value>在Success=false时有值</value>
+  </data>
+  <data name="Property_Ea_Authentication_AuthenticatingResult_Success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginNamePasswordCredential_LoginName" xml:space="preserve">
+    <value>登录名</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginNamePasswordCredential_PretreatedPassword" xml:space="preserve">
+    <value>密码（已预处理）</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginNamePasswordCredential_PretreatedPassword_" xml:space="preserve">
+    <value>通过HASH等算法预处理，避免明文传输密码</value>
+  </data>
+  <data name="Property_Ea_Data_IntIdToken_IntId" xml:space="preserve">
+    <value>整数键</value>
+  </data>
+  <data name="Property_Ea_Data_IntIdToken_Token" xml:space="preserve">
+    <value>标志</value>
+  </data>
+  <data name="Type_Ea_Authentication_AuthenticatingResult" xml:space="preserve">
+    <value>身份认证结果</value>
+  </data>
+  <data name="Type_Ea_Data_IntIdToken" xml:space="preserve">
+    <value>整数键及标志</value>
+  </data>
+  <data name="Property_Ea_Acting_EdataAddingAction_TargetBentity" xml:space="preserve">
+    <value>新增目标表</value>
+  </data>
+  <data name="Property_Ea_Dxl_Eql_Condition" xml:space="preserve">
+    <value>查询条件</value>
+  </data>
+  <data name="Property_Ea_Dxl_Eql_EnableTotal" xml:space="preserve">
+    <value>启用总计数</value>
+  </data>
+  <data name="Property_Ea_Dxl_Eql_Orders" xml:space="preserve">
+    <value>排序条件</value>
+  </data>
+  <data name="Property_Ea_Dxl_Eql_Precondition" xml:space="preserve">
+    <value>先决条件</value>
+  </data>
+  <data name="Property_Ea_Operational_Operation_IsApi" xml:space="preserve">
+    <value>支持API</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentUserIdParameter" xml:space="preserve">
+    <value>当前登录用户(Id)</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentUserKeyParameter" xml:space="preserve">
+    <value>当前登录用户(Key)</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentUserEsnParameter" xml:space="preserve">
+    <value>当前登录用户(表)</value>
+  </data>
+  <data name="Enum_Ea_Data_NonoperationInquiryMode_AllFields" xml:space="preserve">
+    <value>全部字段</value>
+  </data>
+  <data name="Enum_Ea_Data_NonoperationInquiryMode_Batch" xml:space="preserve">
+    <value>批量查询</value>
+  </data>
+  <data name="Enum_Ea_Data_NonoperationInquiryMode_Id" xml:space="preserve">
+    <value>主键</value>
+  </data>
+  <data name="Enum_Ea_Data_NonoperationInquiryMode_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Data_NonoperationInquiryMode_Token" xml:space="preserve">
+    <value>标志</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_NonoperationInquiry" xml:space="preserve">
+    <value>无操作查询</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_Readables" xml:space="preserve">
+    <value>可读字段</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_Writables" xml:space="preserve">
+    <value>可写字段</value>
+  </data>
+  <data name="Type_Ea_Dxl_EqlKeyPaging" xml:space="preserve">
+    <value>键值方式</value>
+  </data>
+  <data name="Type_Ea_Dxl_EqlNumberPaging" xml:space="preserve">
+    <value>页码方式</value>
+  </data>
+  <data name="Type_Ea_Dxl_EqlOffsetPaging" xml:space="preserve">
+    <value>偏移量方式</value>
+  </data>
+  <data name="Type_Ea_Authentication_IIdentityService" xml:space="preserve">
+    <value>会话服务</value>
+  </data>
+  <data name="Type_Ea_Authorization_Data_IDataRangeService" xml:space="preserve">
+    <value>数据范围服务</value>
+  </data>
+  <data name="Type_Ea_Authorization_IRightService" xml:space="preserve">
+    <value>权限服务</value>
+  </data>
+  <data name="Type_Ea_Authorization_ISystemRoleService" xml:space="preserve">
+    <value>系统角色服务</value>
+  </data>
+  <data name="Type_Ea_Authorization_IUserRoleService" xml:space="preserve">
+    <value>用户角色服务</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_IAutoNumberService" xml:space="preserve">
+    <value>自动编号服务</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Query_Normal_INormalQueryService" xml:space="preserve">
+    <value>常规查询服务</value>
+  </data>
+  <data name="Type_Ea_Data_IBentitySpecService" xml:space="preserve">
+    <value>表规格服务</value>
+  </data>
+  <data name="Type_Ea_Data_IBfieldInputableService" xml:space="preserve">
+    <value>字段可输入性服务</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_IInnercomputingService" xml:space="preserve">
+    <value>表内计算服务</value>
+  </data>
+  <data name="Type_Ea_Data_Listening_IDataListeningService" xml:space="preserve">
+    <value>数据侦听服务</value>
+  </data>
+  <data name="Type_Ea_Dxl_IDxlSampleService" xml:space="preserve">
+    <value>通用数据接口范例服务</value>
+  </data>
+  <data name="Type_Ea_Expressive_IMetaParameterService" xml:space="preserve">
+    <value>配置型参数服务</value>
+  </data>
+  <data name="Type_Ea_FileStoring_IMimeTypeMappingService" xml:space="preserve">
+    <value>媒体映射服务</value>
+  </data>
+  <data name="Type_Ea_IModuleGroupService" xml:space="preserve">
+    <value>模块组服务</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DiagnosisAccessItem_BeginIp" xml:space="preserve">
+    <value>起始IP</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DiagnosisAccessItem_EndIp" xml:space="preserve">
+    <value>结束IP</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_LoginableSpecializationItem_IsAdministrators" xml:space="preserve">
+    <value>是否管理员</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_LoginableSpecializationItem_IsDesigners" xml:space="preserve">
+    <value>是否设计者</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_LoginableSpecializationItem_LoginableId" xml:space="preserve">
+    <value>登录账号</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_LoginableSpecializationItem_PasswordLocked" xml:space="preserve">
+    <value>锁定密码</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_LoginableSpecializationItem_SessionSharing" xml:space="preserve">
+    <value>允许多会话</value>
+  </data>
+  <data name="Type_Ea_Authentication_Configuration_LoginableSpecializationItem" xml:space="preserve">
+    <value>特殊用户设置</value>
+  </data>
+  <data name="TypeRes_Ea_Acting_BentityFillingAction_Target" xml:space="preserve">
+    <value>待装填</value>
+  </data>
+  <data name="Type_Ea_Expressive_MetaParameters_BooleanMetaParameter" xml:space="preserve">
+    <value>布尔参数</value>
+  </data>
+  <data name="Type_Ea_Expressive_MetaParameters_CombMetaParameter" xml:space="preserve">
+    <value>数据键参数</value>
+  </data>
+  <data name="Type_Ea_Expressive_MetaParameters_DateTimeMetaParameter" xml:space="preserve">
+    <value>日期时间参数</value>
+  </data>
+  <data name="Type_Ea_Expressive_MetaParameters_DecimalMetaParameter" xml:space="preserve">
+    <value>高精度参数</value>
+  </data>
+  <data name="Type_Ea_Expressive_MetaParameters_Int32MetaParameter" xml:space="preserve">
+    <value>整数参数</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_ModuleGroup" xml:space="preserve">
+    <value>模块组</value>
+  </data>
+  <data name="Property_Ea_Expressive_MetaParameters_BooleanMetaParameter_Meaning" xml:space="preserve">
+    <value>布尔值含义</value>
+  </data>
+  <data name="Property_Ea_Expressive_MetaParameters_StringMetaParameter_Formatting" xml:space="preserve">
+    <value>文本格式</value>
+  </data>
+  <data name="Property_Ea_Expressive_MetaParameters_StringMetaParameter_IsMultiple" xml:space="preserve">
+    <value>是否多行文本</value>
+  </data>
+  <data name="Property_Ea_Expressive_MetaParameters_SiciteDataKeyMetaParameter_EntityName" xml:space="preserve">
+    <value>引用表</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_IdBfieldExpressionPattern" xml:space="preserve">
+    <value>等于/不等于</value>
+  </data>
+  <data name="Type_Ea_Expressive_MetaParameters_SiciteDataKeyMetaParameter" xml:space="preserve">
+    <value>引用单表数据标识参数</value>
+  </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_DiskBfield" xml:space="preserve">
+    <value>分区</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_DiskBfield" xml:space="preserve">
+    <value>分区</value>
+  </data>
+  <data name="TypeRes_Ea_FileStoring_FileDisk_Default" xml:space="preserve">
+    <value>&lt;默认区&gt;</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_ExtensionBfield" xml:space="preserve">
+    <value>扩展名</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_LoginableSpecializationItem_IsSuperAdministrators" xml:space="preserve">
+    <value>是否超级管理员</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileDisk_Key" xml:space="preserve">
+    <value>标识</value>
+  </data>
+  <data name="Type_Ea_FileStoring_FileDisk" xml:space="preserve">
+    <value>文件区</value>
+  </data>
+  <data name="Type_Ea_FileStoring_LocalFileDiskCustom" xml:space="preserve">
+    <value>本地文件存储</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileDiskCustom_IsHideExtension" xml:space="preserve">
+    <value>是否隐藏扩展名</value>
+  </data>
+  <data name="Property_Ea_FileStoring_LocalFileDiskCustom_BufferSize" xml:space="preserve">
+    <value>缓冲区大小</value>
+  </data>
+  <data name="Property_Ea_FileStoring_LocalFileDiskCustom_BufferSize_" xml:space="preserve">
+    <value>缓冲区应大于1024</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileDiskCustom_IsHideExtension_" xml:space="preserve">
+    <value>否 - 存储时使用文件扩展名；是 - 存储时不使用文件本身的扩展名，统一为.eafile</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_BfieldIntercomputationItem_EmptyBeforeFilling" xml:space="preserve">
+    <value>装填前清空</value>
+  </data>
+  <data name="Property_Ea_Acting_EdataAddingAction_Filling" xml:space="preserve">
+    <value>数据装填</value>
+  </data>
+  <data name="Property_Ea_Acting_EdataModifyingAction_Filling" xml:space="preserve">
+    <value>数据装填</value>
+  </data>
+  <data name="Type_Ea_Acting_RequestAction" xml:space="preserve">
+    <value>请求动作</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_JsonToBfieldFillingItem" xml:space="preserve">
+    <value>JSON到字段装填项</value>
+  </data>
+  <data name="Property_Ea_Acting_BentityFillingAction_Filling" xml:space="preserve">
+    <value>数据装填</value>
+  </data>
+  <data name="Type_Ea_Json_JsonBuildingArrayNode" xml:space="preserve">
+    <value>JSON数组</value>
+  </data>
+  <data name="Type_Ea_Json_JsonBuildingDictionaryNode" xml:space="preserve">
+    <value>JSON字典</value>
+  </data>
+  <data name="Type_Ea_Json_JsonBuildingValueNode" xml:space="preserve">
+    <value>JSON值</value>
+  </data>
+  <data name="Property_Ea_Json_JsonBuildingAction_JsonBuilding" xml:space="preserve">
+    <value>JSON组装</value>
+  </data>
+  <data name="Property_Ea_Json_JsonBuildingAction_TargetName" xml:space="preserve">
+    <value>写入目标</value>
+  </data>
+  <data name="Type_Ea_Json_JsonBuildingAction" xml:space="preserve">
+    <value>JSON写入动作</value>
+  </data>
+  <data name="Type_Ea_Data_IpBfield" xml:space="preserve">
+    <value>IP地址(文本)</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleSystemRoleMemberAddingTrigger" xml:space="preserve">
+    <value>表角色成员新增触发器</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleSystemRoleMemberDeletingTrigger" xml:space="preserve">
+    <value>表角色成员删除触发器</value>
+  </data>
+  <data name="Type_Ea_Authorization_RoleAddingTrigger" xml:space="preserve">
+    <value>新增角色的自身继承</value>
+  </data>
+  <data name="Type_Ea_Scheduling_Schedule" xml:space="preserve">
+    <value>调度任务</value>
+  </data>
+  <data name="Type_Ea_Authentication_IdentityPollingJobExecutor" xml:space="preserve">
+    <value>会话轮询</value>
+  </data>
+  <data name="Type_Ea_Scheduling_ScheduleIntervalTrigger" xml:space="preserve">
+    <value>间隔触发</value>
+  </data>
+  <data name="Type_Ea_Scheduling_ScheduleTime" xml:space="preserve">
+    <value>调度时间</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_AuthenticationConfiguration_DesignAccess" xml:space="preserve">
+    <value>设计进入</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_AuthenticationConfiguration_DiagnosisAccess" xml:space="preserve">
+    <value>诊断进入</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_AuthenticationConfiguration_LoginableSpecialization" xml:space="preserve">
+    <value>特殊用户设置</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DesignAccessItem_Comment" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DesignAccessItem_CreatingAt" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DiagnosisAccessItem_Comment" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DiagnosisAccessItem_CreatingAt" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="Type_Ea_Authentication_Configuration_DesignAccessItem" xml:space="preserve">
+    <value>设计进入项</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_BfieldNameOfRedundantSource" xml:space="preserve">
+    <value>冗余源表字段</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_BfieldOfRedundantSource" xml:space="preserve">
+    <value>冗余源表字段</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_IsRedundant" xml:space="preserve">
+    <value>是否冗余</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_RedundantSiciteBfield" xml:space="preserve">
+    <value>冗余关联</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_RedundantSiciteBfieldName" xml:space="preserve">
+    <value>冗余关联</value>
+  </data>
+  <data name="Property_Ea_Dxl_Eql_PrimaryCondition" xml:space="preserve">
+    <value>视图主表条件</value>
+  </data>
+  <data name="Type_Ea_Authorization_CheckAllSystemRolesExpression" xml:space="preserve">
+    <value>是否有全部系统角色</value>
+  </data>
+  <data name="Type_Ea_Authorization_CheckAnySystemRolesExpression" xml:space="preserve">
+    <value>是否有任一系统角色</value>
+  </data>
+  <data name="Type_Ea_Authorization_CheckModuleExpression" xml:space="preserve">
+    <value>检查模块权限</value>
+  </data>
+  <data name="Type_Ea_Operational_CheckOperationExpression" xml:space="preserve">
+    <value>检查操作权限</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_Condition" xml:space="preserve">
+    <value>数据条件</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_RecordCountRelationalExpressionPattern" xml:space="preserve">
+    <value>表单记录数关系</value>
+  </data>
+  <data name="Type_Ea_Data_Source_EdataSource" xml:space="preserve">
+    <value>表查询</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataSource_EntityName" xml:space="preserve">
+    <value>数据表</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataSource_IsRandomOrder" xml:space="preserve">
+    <value>采用随机排序</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataSource_Orders" xml:space="preserve">
+    <value>排序条件</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataSource_SourcePrefix" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="Property_Ea_Json_JsonBuildingNode_ExpressionProperty" xml:space="preserve">
+    <value>属性表达式</value>
+  </data>
+  <data name="Property_Ea_Json_JsonBuildingValueNode_ExpressionValue" xml:space="preserve">
+    <value>值表达式</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_DataNetType" xml:space="preserve">
+    <value>数据类型</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_DataType" xml:space="preserve">
+    <value>数据类型</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_InitialValue" xml:space="preserve">
+    <value>初始值</value>
+  </data>
+  <data name="Type_Ea_Data_Source_DirectValueSource" xml:space="preserve">
+    <value>直接值</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentIdentityEsnParameter" xml:space="preserve">
+    <value>当前会话(表)</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentIdentityIdParameter" xml:space="preserve">
+    <value>当前会话(Id)</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentIdentityKeyParameter" xml:space="preserve">
+    <value>当前会话(Key)</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentIpParameter" xml:space="preserve">
+    <value>当前IP</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentLoginableEsnParameter" xml:space="preserve">
+    <value>登录账号(表)</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentLoginableIdParameter" xml:space="preserve">
+    <value>登录账号(Id)</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentLoginableKeyParameter" xml:space="preserve">
+    <value>登录账号(Key)</value>
+  </data>
+  <data name="Type_Ea_Acting_FreeAction" xml:space="preserve">
+    <value>自由动作</value>
+  </data>
+  <data name="Property_Ea_Json_JsonBuildingNode_DataSources" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_TextToBfieldFillingItem" xml:space="preserve">
+    <value>文本组装到字段装填项</value>
+  </data>
+  <data name="Enum_Ea_Text_TextSpecialType_NewLine" xml:space="preserve">
+    <value>新行</value>
+  </data>
+  <data name="Enum_Ea_Text_TextSpecialType_Space" xml:space="preserve">
+    <value>空白</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_DataSources" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_MaxLength" xml:space="preserve">
+    <value>最大长度</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_PaddingText" xml:space="preserve">
+    <value>填充字符</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_PaddingType" xml:space="preserve">
+    <value>填充方式</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_Parent" xml:space="preserve">
+    <value>父节点</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_Prefix" xml:space="preserve">
+    <value>前缀</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_Suffix" xml:space="preserve">
+    <value>后缀</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingPlainNode_Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingSpecialNode_Count" xml:space="preserve">
+    <value>重复次数</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingSpecialNode_Type" xml:space="preserve">
+    <value>文本类型</value>
+  </data>
+  <data name="Type_Ea_Text_TextBuilding" xml:space="preserve">
+    <value>文本组装</value>
+  </data>
+  <data name="Type_Ea_Text_TextBuildingPlainNode" xml:space="preserve">
+    <value>纯文本片段</value>
+  </data>
+  <data name="Type_Ea_Text_TextBuildingSpecialNode" xml:space="preserve">
+    <value>特殊文本片段</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingBfieldNode_Bfield" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingBfieldNode_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingBfieldNode_SourcePrefix" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingExpressionNode_Expression" xml:space="preserve">
+    <value>表达式</value>
+  </data>
+  <data name="Type_Ea_Text_TextBuildingBfieldNode" xml:space="preserve">
+    <value>字段片段</value>
+  </data>
+  <data name="Type_Ea_Text_TextBuildingExpressionNode" xml:space="preserve">
+    <value>表达式片段</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_UserBfield" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Property_Ea_Authentication_IdentityHistoryBentitySpec_ReasonBfield" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Property_Ea_Authentication_IdentityHistoryBentitySpec_UserBfield" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Type_Ea_Authentication_IdentityHistoryBentitySpec" xml:space="preserve">
+    <value>会话历史</value>
+  </data>
+  <data name="Enum_Ea_Data_Computing_Extreme_ExtremumMissingTargetTreatment_Abort" xml:space="preserve">
+    <value>中断</value>
+  </data>
+  <data name="Enum_Ea_Data_Computing_Extreme_ExtremumMissingTargetTreatment_Ignore" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="Enum_Ea_Data_Computing_Extreme_ExtremumMissingTargetTreatment_New" xml:space="preserve">
+    <value>自动添加</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_Items" xml:space="preserve">
+    <value>极值项</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_MatchItems" xml:space="preserve">
+    <value>匹配项</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_MissingTargetTreatment" xml:space="preserve">
+    <value>目标缺失处理</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_SourceDateTimeBfieldName" xml:space="preserve">
+    <value>基准日期字段</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_Extreme_ExtremumComputing" xml:space="preserve">
+    <value>极值计算</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_Extreme_ExtremumItem" xml:space="preserve">
+    <value>极值项</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_Extreme_ExtremumMatchItem" xml:space="preserve">
+    <value>极值匹配项</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_Extreme_ExtremumTarget" xml:space="preserve">
+    <value>极值目标模型</value>
+  </data>
+  <data name="Type_Ea_Data_Grouping_GroupBy" xml:space="preserve">
+    <value>分组报表</value>
+  </data>
+  <data name="Type_Ea_Data_Grouping_IGroupByService" xml:space="preserve">
+    <value>分组报表服务</value>
+  </data>
+  <data name="Enum_Ea_Data_Grouping_SimpleConvergingType_Count" xml:space="preserve">
+    <value>计数</value>
+  </data>
+  <data name="Enum_Ea_Data_Grouping_SimpleConvergingType_CountAll" xml:space="preserve">
+    <value>总计数</value>
+  </data>
+  <data name="Enum_Ea_Data_Grouping_SimpleConvergingType_Sum" xml:space="preserve">
+    <value>合计</value>
+  </data>
+  <data name="Enum_Ea_Data_Grouping_SimpleConvergingType_SumAll" xml:space="preserve">
+    <value>总合计</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_Parent" xml:space="preserve">
+    <value>所属表</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_IInnercomputing_DependentFields" xml:space="preserve">
+    <value>依赖字段</value>
+  </data>
+  <data name="Type_Ea_Data_BfieldFormula" xml:space="preserve">
+    <value>字段公式</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_BfieldFormulaInnercomputing" xml:space="preserve">
+    <value>公式计算</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_CurrentUserNameParameter" xml:space="preserve">
+    <value>当前登录用户名</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByBfieldColumn_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByBfieldColumn_JoinPrefix" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByExpressionValue_Expression" xml:space="preserve">
+    <value>表达式</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupBy_Columns" xml:space="preserve">
+    <value>分组列集</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupBy_Values" xml:space="preserve">
+    <value>值列集</value>
+  </data>
+  <data name="Type_Ea_Data_Grouping_GroupByBfieldColumn" xml:space="preserve">
+    <value>字段分组列</value>
+  </data>
+  <data name="Type_Ea_Data_Grouping_GroupByColumn" xml:space="preserve">
+    <value>分组列</value>
+  </data>
+  <data name="Type_Ea_Data_Grouping_GroupByExpressionColumn" xml:space="preserve">
+    <value>表达式分组列</value>
+  </data>
+  <data name="Type_Ea_Data_Grouping_GroupByExpressionValue" xml:space="preserve">
+    <value>表达式值列</value>
+  </data>
+  <data name="Type_Ea_Data_Grouping_GroupByValue" xml:space="preserve">
+    <value>值列</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_GroupByOperation" xml:space="preserve">
+    <value>分组报表操作</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_IpBfield" xml:space="preserve">
+    <value>IP</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_LoginAtBfield" xml:space="preserve">
+    <value>登入时间</value>
+  </data>
+  <data name="Property_Ea_Authentication_IdentityHistoryBentitySpec_LogoutAtBfield" xml:space="preserve">
+    <value>登出时间</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByColumn_EnableSubtotal" xml:space="preserve">
+    <value>小计</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByValue_EnableDrill" xml:space="preserve">
+    <value>钻取</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByValue_EnableSubtotal" xml:space="preserve">
+    <value>小计</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByValue_EnableTotal" xml:space="preserve">
+    <value>总计</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByValue_FormatString" xml:space="preserve">
+    <value>格式化</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByValue_DrillCondition" xml:space="preserve">
+    <value>钻取补充条件</value>
+  </data>
+  <data name="Enum_Ea_UsualMetaModel_Query" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupByColumn_IsSubtotal" xml:space="preserve">
+    <value>小计</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_DateTimeBfieldAddExpressionPattern" xml:space="preserve">
+    <value>(不)等于/大小于(加和)</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_Int32BfieldExpressionPattern" xml:space="preserve">
+    <value>(不)等于/大小于</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_Int64BfieldExpressionPattern" xml:space="preserve">
+    <value>(不)等于/大小于</value>
+  </data>
+  <data name="Type_Ea_Data_MillisecondSpanBfield" xml:space="preserve">
+    <value>时长(毫秒)</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_CommentBfield" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_CurrentItemBfield" xml:space="preserve">
+    <value>当前项</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_EndBfield" xml:space="preserve">
+    <value>结束时间</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ErrorMsgBfield" xml:space="preserve">
+    <value>错误信息</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_FirstItemBfield" xml:space="preserve">
+    <value>首项</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_IgnoreItemErrorBfield" xml:space="preserve">
+    <value>忽略错误项</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_IsErrorBfield" xml:space="preserve">
+    <value>有错误</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemCompletedCountBfield" xml:space="preserve">
+    <value>完成项数</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemFailureCountBfield" xml:space="preserve">
+    <value>失败项数</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemTotalBfield" xml:space="preserve">
+    <value>项数</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareEndBfield" xml:space="preserve">
+    <value>准备结束时间</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareStartBfield" xml:space="preserve">
+    <value>准备开始时间</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_StartBfield" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ContentBfield" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_EndBfield" xml:space="preserve">
+    <value>结束时间</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ErrorMsgBfield" xml:space="preserve">
+    <value>错误信息</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsCompletedBfield" xml:space="preserve">
+    <value>是否结束</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsErrorBfield" xml:space="preserve">
+    <value>有错误</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_NextBfield" xml:space="preserve">
+    <value>下一项</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_OrdinalBfield" xml:space="preserve">
+    <value>序数</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_StartBfield" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TaskBfield" xml:space="preserve">
+    <value>所属任务</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TimeconsumingBfield" xml:space="preserve">
+    <value>耗时</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_EnableOrdering" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Normal_IBentityQueryService" xml:space="preserve">
+    <value>表查询服务</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Normal_QueryItem" xml:space="preserve">
+    <value>查询项</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Normal_QueryItemBfield" xml:space="preserve">
+    <value>字段查询项</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_EnableQueryShortcut" xml:space="preserve">
+    <value>快捷查询</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Normal_QueryItem_IsShortcut" xml:space="preserve">
+    <value>快捷</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Normal_QueryItem_IsNormal" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Enum_Ea_Data_NumericBfieldValidationType_Exclusive" xml:space="preserve">
+    <value>排除</value>
+  </data>
+  <data name="Enum_Ea_Data_NumericBfieldValidationType_Inclusive" xml:space="preserve">
+    <value>包含</value>
+  </data>
+  <data name="Enum_Ea_Data_NumericBfieldValidationType_None" xml:space="preserve">
+    <value>不验证</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_InitialValue" xml:space="preserve">
+    <value>初始值</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNumericBfield_IncludeLowerLimit" xml:space="preserve">
+    <value>包含下限</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNumericBfield_IncludeUpperLimit" xml:space="preserve">
+    <value>包含上限</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNumericBfield_LowerLimit" xml:space="preserve">
+    <value>下限</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNumericBfield_ValidationType" xml:space="preserve">
+    <value>验证方式</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldChildAggregation_ChildBentityBfield" xml:space="preserve">
+    <value>子表聚合字段</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldChildAggregation_ChildBentityBfieldName" xml:space="preserve">
+    <value>子表聚合字段</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldChildAggregation_ChildBfield" xml:space="preserve">
+    <value>子表字段</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldChildAggregation_ChildBfieldName" xml:space="preserve">
+    <value>子表字段</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldChildAggregation_ChildFilterCondition" xml:space="preserve">
+    <value>子表筛选条件</value>
+  </data>
+  <data name="Property_Ea_Data_BfieldChildAggregation_Method" xml:space="preserve">
+    <value>聚合方式</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_BfieldIntercomputation_Bfield" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_AutoNumberBfieldInnercomputing" xml:space="preserve">
+    <value>自动编号计算</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_BfieldRedundantInnercomputing" xml:space="preserve">
+    <value>冗余字段计算</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DesignAccessItem_BeginIp" xml:space="preserve">
+    <value>起始IP</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_DesignAccessItem_EndIp" xml:space="preserve">
+    <value>结束IP</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractTextBfield_DefaultRowCount" xml:space="preserve">
+    <value>默认行数</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractTextBfield_IsMultiple" xml:space="preserve">
+    <value>多行文本</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractTextBfield_Regex" xml:space="preserve">
+    <value>正则验证</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractTextBfield_RegexComment" xml:space="preserve">
+    <value>正则验证说明</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractLongTextBfield_Formatting" xml:space="preserve">
+    <value>文本格式</value>
+  </data>
+  <data name="Property_Ea_Authorization_SystemRoleBentitySpec_AuthorizableBfield" xml:space="preserve">
+    <value>可授权</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserStatus" xml:space="preserve">
+    <value>登录状态</value>
+  </data>
+  <data name="Type_Ea_Data_MultiSiciteBfield" xml:space="preserve">
+    <value>多选引用单表</value>
+  </data>
+  <data name="Property_Ea_Data_MultiSiciteBfield_SiciteBfield" xml:space="preserve">
+    <value>引用单表</value>
+  </data>
+  <data name="Property_Ea_Data_MultiSiciteBfield_SiciteBfieldName" xml:space="preserve">
+    <value>引用单表</value>
+  </data>
+  <data name="Type_Ea_Data_MultiBiciteBfield" xml:space="preserve">
+    <value>多选引用多表</value>
+  </data>
+  <data name="Property_Ea_Data_MultiBiciteBfield_BiciteBfield" xml:space="preserve">
+    <value>引用多表</value>
+  </data>
+  <data name="Property_Ea_Data_MultiBiciteBfield_BiciteBfieldName" xml:space="preserve">
+    <value>引用多表</value>
+  </data>
+  <data name="Property_Ea_Data_BooleanBfield_FalseColor" xml:space="preserve">
+    <value>假值颜色</value>
+  </data>
+  <data name="Property_Ea_Data_BooleanBfield_TrueColor" xml:space="preserve">
+    <value>真值颜色</value>
+  </data>
+  <data name="Property_Ea_Data_BooleanBfield_FalseText" xml:space="preserve">
+    <value>自定义假值含义</value>
+  </data>
+  <data name="Property_Ea_Data_BooleanBfield_TrueText" xml:space="preserve">
+    <value>自定义真值含义</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_ActiveAtBfield" xml:space="preserve">
+    <value>活动时间</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_AuthenticationConfiguration_SessionTimeout" xml:space="preserve">
+    <value>会话有效期</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_InitialValue4Boolean" xml:space="preserve">
+    <value>初始值(布尔)</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_QueryCondition" xml:space="preserve">
+    <value>查询条件</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_QueryEntityName" xml:space="preserve">
+    <value>查询表</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_QueryOrders" xml:space="preserve">
+    <value>排序条件</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_QueryValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_QueryValueIfNull" xml:space="preserve">
+    <value>空缺省值</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Normal_QueryItemBfield_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Normal_QueryItemBfield_JoinPrefix" xml:space="preserve">
+    <value>关系前缀</value>
+  </data>
+  <data name="Type_Ea_Authorization_RoleInheritItem" xml:space="preserve">
+    <value>角色关系项</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_ExistsExpressionPattern" xml:space="preserve">
+    <value>表单记录存在</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleCalculatingAction" xml:space="preserve">
+    <value>用户角色重算</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumberBfield_Pattern" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputingTarget_ComputingCount" xml:space="preserve">
+    <value>模型数</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputingTarget_TargetBentity" xml:space="preserve">
+    <value>目标表</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_BentityComputingTarget_TargetEntityName" xml:space="preserve">
+    <value>目标表</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentComputing_Filling" xml:space="preserve">
+    <value>装填</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfield" xml:space="preserve">
+    <value>目标线索字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldName" xml:space="preserve">
+    <value>目标线索字段</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_BfieldSameAsFromInnercomputing" xml:space="preserve">
+    <value>主子同步计算(主)</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_BfieldSameAsInnercomputing" xml:space="preserve">
+    <value>主子同步计算(子)</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_DataConditionRange_FilterCondition" xml:space="preserve">
+    <value>筛选条件</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_DataRange_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_LoginNameBfield" xml:space="preserve">
+    <value>登录名</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_IdentityBentitySpec_RunningDataItemResource" xml:space="preserve">
+    <value>当前会话</value>
+  </data>
+  <data name="Enum_Ea_Data_Validating_BentityValidatingMoment_After" xml:space="preserve">
+    <value>动作后</value>
+  </data>
+  <data name="Enum_Ea_Data_Validating_BentityValidatingMoment_Before" xml:space="preserve">
+    <value>动作前</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberCountingSegment_Length" xml:space="preserve">
+    <value>长度</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberExpressionSegment_Expression" xml:space="preserve">
+    <value>表达式</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberSegment_IsCountingReference" xml:space="preserve">
+    <value>计数参考</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberTextSegment_Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumberYearSegment_IsShort" xml:space="preserve">
+    <value>2位年份</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumber_Bfield" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumber_ReferenceTimeBfield" xml:space="preserve">
+    <value>参考时间字段</value>
+  </data>
+  <data name="Property_Ea_Data_AutoNumerical_AutoNumber_Segments" xml:space="preserve">
+    <value>片段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_PredefinedFilling_Filling" xml:space="preserve">
+    <value>装填内容</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_PredefinedFilling_SourceDeclaration" xml:space="preserve">
+    <value>源数据声明</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_PredefinedFilling_TargetBentity" xml:space="preserve">
+    <value>装填目标表</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_PredefinedFilling_TargetEntityName" xml:space="preserve">
+    <value>装填目标表</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_MessageBuilding" xml:space="preserve">
+    <value>消息文本</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_Scenes" xml:space="preserve">
+    <value>场景</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_ValidatingExpression" xml:space="preserve">
+    <value>验证条件</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumber" xml:space="preserve">
+    <value>自动编号规则</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberCountingSegment" xml:space="preserve">
+    <value>计数</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberDaySegment" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberExpressionSegment" xml:space="preserve">
+    <value>表达式</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberHourSegment" xml:space="preserve">
+    <value>小时</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberMinuteSegment" xml:space="preserve">
+    <value>分钟</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberMonthSegment" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberSecondSegment" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberSegment" xml:space="preserve">
+    <value>片段</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberTextSegment" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Type_Ea_Data_AutoNumerical_AutoNumberYearSegment" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_IdBfieldToBiciteBfield" xml:space="preserve">
+    <value>ID字段到引用多表字段方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_IdBfieldToSiciteBfield" xml:space="preserve">
+    <value>ID字段到引用表字段方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_IntCiteBfieldToIntCiteBfield" xml:space="preserve">
+    <value>字典字段到字典表字段方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_IntIdBfieldToIntCiteBfield" xml:space="preserve">
+    <value>整数键字段到字典表字段方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_PredefinedFilling" xml:space="preserve">
+    <value>预定义装填</value>
+  </data>
+  <data name="Type_Ea_Data_Validating_BentityValidation" xml:space="preserve">
+    <value>表验证</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_PredefinedFillingItem_PredefinedFillingId" xml:space="preserve">
+    <value>预定义装填</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_BentityFillingItem" xml:space="preserve">
+    <value>数据装填项</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_PredefinedFillingItem" xml:space="preserve">
+    <value>调用预定义装填项</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_PredefinedFillingItem_DataResourceMapping" xml:space="preserve">
+    <value>数据映射</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_ChildBfieldFillingItem" xml:space="preserve">
+    <value>子表装填项</value>
+  </data>
+  <data name="Enum_Ea_Data_Filling_ChildBfieldFillingMethod_Amd" xml:space="preserve">
+    <value>增改删</value>
+  </data>
+  <data name="Enum_Ea_Data_Filling_ChildBfieldFillingMethod_Modify" xml:space="preserve">
+    <value>仅修改</value>
+  </data>
+  <data name="Enum_Ea_Data_Filling_ChildBfieldFillingSameDealWith_DeleteAndAdd" xml:space="preserve">
+    <value>删除并新增(删旧增新)</value>
+  </data>
+  <data name="Enum_Ea_Data_Filling_ChildBfieldFillingSameDealWith_Modify" xml:space="preserve">
+    <value>改写(修改旧数据)</value>
+  </data>
+  <data name="Enum_Ea_Data_Filling_ChildBfieldFillingSameDealWith_Skip" xml:space="preserve">
+    <value>跳过(保留旧数据不变)</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_DataSources" xml:space="preserve">
+    <value>来源数据源</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_DifferentTargetIsReserved" xml:space="preserve">
+    <value>保留目标差异数据</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_DifferentTargetReservingCondition" xml:space="preserve">
+    <value>保留目标差异数据条件</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_Filling" xml:space="preserve">
+    <value>子表装填</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_Method" xml:space="preserve">
+    <value>装填方式</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_SameDealWith" xml:space="preserve">
+    <value>重合数据处理方式</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_TargetCountLimitExpression" xml:space="preserve">
+    <value>目标数量上限</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_TargetCondition" xml:space="preserve">
+    <value>目标筛选条件</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_TargetLineNumberBfield" xml:space="preserve">
+    <value>目标行次字段</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_AbstractGroupBySection_OrderDirection" xml:space="preserve">
+    <value>排序方向</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupBy_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Grouping_GroupBy_PurviewPoint" xml:space="preserve">
+    <value>权限点</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_Original" xml:space="preserve">
+    <value>修改前</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Interactive_IntCiteBfieldIntercomputation_SourceSourcePrefix" xml:space="preserve">
+    <value>被引用字典</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_IntCiteBfieldIntercomputation" xml:space="preserve">
+    <value>字典交互计算</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSet_ActionSet" xml:space="preserve">
+    <value>动作集</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSet_Module" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSet_SourceDeclaration" xml:space="preserve">
+    <value>源数据声明</value>
+  </data>
+  <data name="Property_Ea_Json_JsonBuildingNode_Initial" xml:space="preserve">
+    <value>初始内容</value>
+  </data>
+  <data name="Type_Ea_Acting_IPredefinedActionSetService" xml:space="preserve">
+    <value>预定义动作集服务</value>
+  </data>
+  <data name="Type_Ea_Acting_PredefinedActionSet" xml:space="preserve">
+    <value>预定义动作集</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_IPredefinedFillingService" xml:space="preserve">
+    <value>预定义装填服务</value>
+  </data>
+  <data name="Type_Ea_Data_Validating_IBentityValidationService" xml:space="preserve">
+    <value>表验证服务</value>
+  </data>
+  <data name="Type_Ea_FileStoring_IFileDiskService" xml:space="preserve">
+    <value>文件区服务</value>
+  </data>
+  <data name="Property_Ea_Acting_AbstractExistedEdataAction_IsRandomOrder" xml:space="preserve">
+    <value>随机排序</value>
+  </data>
+  <data name="Property_Ea_Acting_AbstractExistedEdataAction_Orders" xml:space="preserve">
+    <value>排序条件</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_PredefinedActionSet" xml:space="preserve">
+    <value>预定义动作集</value>
+  </data>
+  <data name="Type_Ea_Acting_PredefinedActionSetAction" xml:space="preserve">
+    <value>预定义动作集动作</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActionInvokingMoment_Immediately" xml:space="preserve">
+    <value>立即执行</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActionInvokingMoment_Sequence" xml:space="preserve">
+    <value>后继执行</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActionLimitType_Debounce" xml:space="preserve">
+    <value>防抖</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActionLimitType_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActionLimitType_Throttling" xml:space="preserve">
+    <value>限流</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_InvokingDelay" xml:space="preserve">
+    <value>执行延时</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_InvokingMoment" xml:space="preserve">
+    <value>运行时机</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_IsAsynchronous" xml:space="preserve">
+    <value>是否异步</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_IsTransaction" xml:space="preserve">
+    <value>采用事务</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_LimitDelay" xml:space="preserve">
+    <value>限制延时</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_LimitType" xml:space="preserve">
+    <value>限制方式</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_OnlyOne" xml:space="preserve">
+    <value>只执行一次</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_RunningIdentity" xml:space="preserve">
+    <value>运行时唯一标识</value>
+  </data>
+  <data name="Property_Ea_ApplicationCustom_InternetUrl" xml:space="preserve">
+    <value>互联网地址</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_GroupBfield" xml:space="preserve">
+    <value>分组字段</value>
+  </data>
+  <data name="Property_Ea_Json_JsonBuildingNode_Parent" xml:space="preserve">
+    <value>上级节点</value>
+  </data>
+  <data name="Type_Ea_ApplicationCustom" xml:space="preserve">
+    <value>全局设置</value>
+  </data>
+  <data name="Property_Ea_ApplicationCustom_PagingSize" xml:space="preserve">
+    <value>每页记录数</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_Target" xml:space="preserve">
+    <value>子表装填目标</value>
+  </data>
+  <data name="Property_Ea_Acting_MetaParameterValueAlterAction_IsClearing" xml:space="preserve">
+    <value>是否清除</value>
+  </data>
+  <data name="Property_Ea_Acting_MetaParameterValueAlterAction_ParameterId" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="Property_Ea_Acting_MetaParameterValueAlterAction_Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Type_Ea_Acting_MetaParameterValueAlterAction" xml:space="preserve">
+    <value>参数值变更动作</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_ExistsExpression" xml:space="preserve">
+    <value>表单记录是否存在</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_ContainsVariableExpressionPattern" xml:space="preserve">
+    <value>变量是否有值</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_RecordCountExpression" xml:space="preserve">
+    <value>表单记录数</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_DataResourceMapping" xml:space="preserve">
+    <value>数据映射</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_BuildExpression" xml:space="preserve">
+    <value>组装项</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_GroupEntityName" xml:space="preserve">
+    <value>分组表</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_GroupFilterCondition" xml:space="preserve">
+    <value>分组表条件</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_GroupJoinPrefix" xml:space="preserve">
+    <value>分组关联关系</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_GroupOrders" xml:space="preserve">
+    <value>分组表排序</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_GroupPrimaryCondition" xml:space="preserve">
+    <value>分组视图主表条件</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_GroupSourcePrefix" xml:space="preserve">
+    <value>分组数据源</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_ItemEntityName" xml:space="preserve">
+    <value>组内项表</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_ItemFilterCondition" xml:space="preserve">
+    <value>组内项表条件</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_ItemJoinPrefix" xml:space="preserve">
+    <value>组内项关联关系</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_ItemOrders" xml:space="preserve">
+    <value>组内项表排序</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_ItemPrimaryCondition" xml:space="preserve">
+    <value>组内项视图主表条件</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_ItemSourcePrefix" xml:space="preserve">
+    <value>组内项数据源</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataGroupBuildSource_Separator" xml:space="preserve">
+    <value>分隔符</value>
+  </data>
+  <data name="Type_Ea_Data_Source_EdataGroupBuildSource" xml:space="preserve">
+    <value>表分组组装</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractChildBfield_PriorityBfieldName" xml:space="preserve">
+    <value>优先级数字段</value>
+  </data>
+  <data name="Type_Ea_Data_DoubleBfield" xml:space="preserve">
+    <value>双精度数</value>
+  </data>
+  <data name="Type_Ea_Data_SingleBfield" xml:space="preserve">
+    <value>单精度数</value>
+  </data>
+  <data name="Enum_Ea_Authentication_LogoutReason_Logout" xml:space="preserve">
+    <value>主动登出</value>
+  </data>
+  <data name="Enum_Ea_Authentication_LogoutReason_LogoutForce" xml:space="preserve">
+    <value>强制登出</value>
+  </data>
+  <data name="Enum_Ea_Authentication_LogoutReason_SessionConflict" xml:space="preserve">
+    <value>会话冲突</value>
+  </data>
+  <data name="Enum_Ea_Authentication_LogoutReason_SessionTimeout" xml:space="preserve">
+    <value>会话过期</value>
+  </data>
+  <data name="Type_Ea_Scheduling_IScheduleService" xml:space="preserve">
+    <value>任务服务</value>
+  </data>
+  <data name="Type_Ea_Data_EntityPollingJobExecutor" xml:space="preserve">
+    <value>数据库轮询</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_BiciteBfieldToSiciteBfield" xml:space="preserve">
+    <value>引用多表字段到引用单表字段方式</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_Field_SiciteBfieldToBiciteBfield" xml:space="preserve">
+    <value>引用单表字段到引用多表字段方式</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_DifferentTargetIsReserved_false" xml:space="preserve">
+    <value>不保留</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_ChildBfieldFillingItem_DifferentTargetIsReserved_true" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataChoiceSource_ChoiceName" xml:space="preserve">
+    <value>选取数据名</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataChoiceSource_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Type_Ea_Data_IEdataChoice" xml:space="preserve">
+    <value>表数据选取</value>
+  </data>
+  <data name="Type_Ea_Data_Source_EdataChoiceSource" xml:space="preserve">
+    <value>表数据选取</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Normal_QueryItemBfield_TargetFilterCondition" xml:space="preserve">
+    <value>目标表筛选条件</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingBfieldNode_FormatString" xml:space="preserve">
+    <value>格式化文本</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingNode_Separator" xml:space="preserve">
+    <value>分隔符</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_InterInnercomputing" xml:space="preserve">
+    <value>表内交互计算</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_BfieldChildAggregationInnercomputing" xml:space="preserve">
+    <value>聚合子表计算</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_SameAsParentPrecondition" xml:space="preserve">
+    <value>同步主表先决条件</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_DeletingPrecondition" xml:space="preserve">
+    <value>删除先决条件</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_DependentFieldBits" xml:space="preserve">
+    <value>依赖字段</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_IInnercomputing_InteractiveOnly" xml:space="preserve">
+    <value>仅交互</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_InvokeFormulaeFillingItem" xml:space="preserve">
+    <value>调用公式计算装填项</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_InvokeIntercomputionsFillingItem" xml:space="preserve">
+    <value>调用交互计算装填项</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_BentityPurviewPoint_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_BentityPurviewPoint_DataRangeIds" xml:space="preserve">
+    <value>数据范围规则</value>
+  </data>
+  <data name="Property_Ea_Authorization_PurviewPoint_Module" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="Type_Ea_Authorization_Data_DataRange" xml:space="preserve">
+    <value>数据范围</value>
+  </data>
+  <data name="Type_Ea_Data_BentitySpec" xml:space="preserve">
+    <value>表规格</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_BentityComputing" xml:space="preserve">
+    <value>表间计算</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_BentityIntercomputation" xml:space="preserve">
+    <value>通用交互计算</value>
+  </data>
+  <data name="Type_Ea_Data_Operational_BentityOperationSpecification" xml:space="preserve">
+    <value>表操作规格</value>
+  </data>
+  <data name="Type_Ea_Data_Triggering_BentityTriggersSpecification" xml:space="preserve">
+    <value>表触发规格</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataSource_JoinPrefix" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="Property_Ea_Data_Source_EdataSource_Offset" xml:space="preserve">
+    <value>偏移量</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Normal_BentityQuery" xml:space="preserve">
+    <value>表查询</value>
+  </data>
+  <data name="Type_Ea_Data_Importable_ImportPlan" xml:space="preserve">
+    <value>数据导入模版</value>
+  </data>
+  <data name="Type_Ea_Dxl_DxlSample" xml:space="preserve">
+    <value>通用数据接口范例</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_PasswordStrength_MinimumNumericCharacters" xml:space="preserve">
+    <value>数字字符个数下限</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_PasswordStrength_MinimumSymbolCharacters" xml:space="preserve">
+    <value>特殊字符个数下限</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_PasswordStrength_PreferredPasswordLength" xml:space="preserve">
+    <value>最小长度限制</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_PasswordStrength_RequiresUpperAndLowerCaseCharacters" xml:space="preserve">
+    <value>同时包含大小写字母</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_PasswordStrength_ValidSymbolCharacters" xml:space="preserve">
+    <value>特殊字符范围</value>
+  </data>
+  <data name="Type_Ea_Authentication_Configuration_PasswordStrength" xml:space="preserve">
+    <value>密码强度要求</value>
+  </data>
+  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_SerializationBfield" xml:space="preserve">
+    <value>序列化内容</value>
+  </data>
+  <data name="Property_Ea_Acting_RequestAction_ExpectContinue" xml:space="preserve">
+    <value>Expect标头含Continue</value>
+  </data>
+  <data name="Property_Ea_Individual_IndividualityBentitySpec_ContentBfield" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Property_Ea_Individual_IndividualityBentitySpec_TargetBfield" xml:space="preserve">
+    <value>目标</value>
+  </data>
+  <data name="Property_Ea_Individual_IndividualityBentitySpec_TypeIdBfield" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Property_Ea_Individual_IndividualityBentitySpec_UserBfield" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Type_Ea_Individual_IndividualityBentitySpec" xml:space="preserve">
+    <value>个性化设置</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_Current" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="Enum_Ea_UsualBfield_Descendant" xml:space="preserve">
+    <value>自身及后代</value>
+  </data>
+  <data name="Enum_Ea_Data_BentityType_Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingBfieldNode_JoinPrefix" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="Property_Ea_Text_TextBuildingBfieldNode_JoinSequence" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="Property_Ea_ApplicationCustom_IsInquiringItemCount" xml:space="preserve">
+    <value>是否查询记录总数</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_FieldBfieldIsNullExpressionPattern" xml:space="preserve">
+    <value>是否空引用</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_UniqueMessage" xml:space="preserve">
+    <value>唯一约束提示文字</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleBentitySpec_IsDirectBfield" xml:space="preserve">
+    <value>直接</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserSystemRoleBentitySpec_SystemRoleBfield" xml:space="preserve">
+    <value>系统角色</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserSystemRoleBentitySpec_UserBfield" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserSystemRoleBentitySpec" xml:space="preserve">
+    <value>用户系统角色</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_MinimumNumericCharacters" xml:space="preserve">
+    <value>密码必须包含数字</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_MinimumNumericCharactersN" xml:space="preserve">
+    <value>密码至少包含{0}个数字</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_MinimumSymbolCharacters" xml:space="preserve">
+    <value>密码必须包含符号字符</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_MinimumSymbolCharactersN" xml:space="preserve">
+    <value>密码至少包含{0}个符号字符</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_PreferredPasswordLength" xml:space="preserve">
+    <value>密码长度不得小于{0}位</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_RequiresUpperAndLowerCaseCharacters" xml:space="preserve">
+    <value>密码必须同时包含大小写字母</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_ValidSymbolCharacters" xml:space="preserve">
+    <value>密码中的特殊符号字符不在范围内（允许范围：{0}）</value>
+  </data>
+  <data name="TypeRes_Ea_Authentication_Configuration_PasswordStrength_ValidSymbolCharacters1" xml:space="preserve">
+    <value>密码允许的特殊符号字符范围：{0}</value>
+  </data>
+  <data name="Type_Ea_Authorization_RoleInheritCalculatingAction" xml:space="preserve">
+    <value>角色继承重算</value>
+  </data>
+  <data name="Property_Ea_Data_Validating_BentityValidation_Enable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Property_Ea_Data_Listening_DataListening_Enable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Expressive_ExistsExpression_IsNot_false" xml:space="preserve">
+    <value>表单记录存在</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Expressive_ExistsExpression_IsNot_true" xml:space="preserve">
+    <value>表单记录不存在</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_EditOperation_Postfilling" xml:space="preserve">
+    <value>编辑后装填</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_EditOperation_Prefilling" xml:space="preserve">
+    <value>编辑前装填</value>
+  </data>
+  <data name="Ex_Ea_Authorization_Data_DataConditionRange_FilterConditionIsNull" xml:space="preserve">
+    <value>筛选条件不允许为空</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_DataRange_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Authorization_PurviewPoint_IsExclusiveContainer" xml:space="preserve">
+    <value>排它容器</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_EitherDataRange_DataRange" xml:space="preserve">
+    <value>数据范围</value>
+  </data>
+  <data name="Property_Ea_Authorization_Datal_EitherDataRange_FilterCondition" xml:space="preserve">
+    <value>数据条件</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_EitherDataRange_PreconditionPurviewPoint" xml:space="preserve">
+    <value>先决权限点</value>
+  </data>
+  <data name="Type_Ea_Authorization_Data_EitherDataRange" xml:space="preserve">
+    <value>任一数据范围项</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_ParentOperation" xml:space="preserve">
+    <value>主操作</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_PredefinedDataRanges_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_PredefinedDataRanges_DataRanges" xml:space="preserve">
+    <value>数据范围</value>
+  </data>
+  <data name="Property_Ea_Authorization_Data_PredefinedDataRanges_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_BentityOperation_PredefinedDataRanges" xml:space="preserve">
+    <value>预定义数据范围组</value>
+  </data>
+  <data name="Type_Ea_Authorization_CheckPurviewPointExpression" xml:space="preserve">
+    <value>检查权限点</value>
+  </data>
+  <data name="Type_Ea_Authorization_Data_PredefinedDataRanges" xml:space="preserve">
+    <value>预定义数据范围组</value>
+  </data>
+  <data name="Property_Ea_Operational_Operation_IsAuthorizable" xml:space="preserve">
+    <value>单独授权</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_RecordSumRelationalExpressionPattern" xml:space="preserve">
+    <value>表单字段合计关系</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_RecordSumExpression" xml:space="preserve">
+    <value>表单字段合计</value>
+  </data>
+  <data name="Property_Ea_Authorization_PurviewPoint_Parent" xml:space="preserve">
+    <value>父节点</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldCategory_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldCategory_Child" xml:space="preserve">
+    <value>子表</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldCategory_Cite" xml:space="preserve">
+    <value>引用</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldCategory_File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldCategory_Normal" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldCategory_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_DeleteFlagBfield" xml:space="preserve">
+    <value>标记删除字段</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_DeleteFlagBfieldName" xml:space="preserve">
+    <value>标记删除字段</value>
+  </data>
+  <data name="Property_Ea_Expressive_AbstractMetaParameter_IsUser" xml:space="preserve">
+    <value>用户型</value>
+  </data>
+  <data name="Property_Ea_Expressive_MetaParameterValue_Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_SsoIdBfield" xml:space="preserve">
+    <value>SSO标识</value>
+  </data>
+  <data name="Enum_Ea_Authentication_Sso_SsoInfoMatchMethod_LoginName" xml:space="preserve">
+    <value>登录名</value>
+  </data>
+  <data name="Enum_Ea_Authentication_Sso_SsoInfoMatchMethod_SsoId" xml:space="preserve">
+    <value>SSO标识</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoClientBentitySpec_DisabledBfield" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoClientBentitySpec_NameBfield" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoClientBentitySpec_SecretKeyBfield" xml:space="preserve">
+    <value>消息秘钥</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoClientBentitySpec_SignKeyBfield" xml:space="preserve">
+    <value>签名秘钥</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoClientBentitySpec_SignTypeBfield" xml:space="preserve">
+    <value>签名算法</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoCodeBentitySpec_ClientBfield" xml:space="preserve">
+    <value>客户端</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoCodeBentitySpec_ExpiryTimeBfield" xml:space="preserve">
+    <value>有效期</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoCodeBentitySpec_IdentityBfield" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoConnectionSettings_Available" xml:space="preserve">
+    <value>连接可用</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoConnectionSettings_ClientId" xml:space="preserve">
+    <value>客户端标识</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoConnectionSettings_MatchMethod" xml:space="preserve">
+    <value>登录账号匹配方式</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoConnectionSettings_SecretKey" xml:space="preserve">
+    <value>消息密钥</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoConnectionSettings_ServerAddress" xml:space="preserve">
+    <value>服务器地址</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoConnectionSettings_SignKey" xml:space="preserve">
+    <value>签名密钥</value>
+  </data>
+  <data name="Property_Ea_Authentication_Sso_SsoConnectionSettings_SignType" xml:space="preserve">
+    <value>签名算法</value>
+  </data>
+  <data name="Type_Ea_Authentication_Sso_SsoClientBentitySpec" xml:space="preserve">
+    <value>单点登录客户端</value>
+  </data>
+  <data name="Type_Ea_Authentication_Sso_SsoCodeBentitySpec" xml:space="preserve">
+    <value>单点登录码</value>
+  </data>
+  <data name="Type_Ea_Authentication_Sso_SsoConnectionSettings" xml:space="preserve">
+    <value>单点登录连接</value>
+  </data>
+  <data name="Property_Ea_Scheduling_Schedule_Times" xml:space="preserve">
+    <value>时间表</value>
+  </data>
+  <data name="Property_Ea_Scheduling_Schedule_ActionSet" xml:space="preserve">
+    <value>动作集</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleTime_Calendar" xml:space="preserve">
+    <value>日历</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleIntervalTrigger_Hours" xml:space="preserve">
+    <value>小时</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleIntervalTrigger_Minutes" xml:space="preserve">
+    <value>分钟</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleIntervalTrigger_Seconds" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleCronTrigger_Second" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="Type_Ea_Scheduling_ScheduleCronTrigger" xml:space="preserve">
+    <value>Cron触发器</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleCronTrigger_Minute" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleCronTrigger_Hour" xml:space="preserve">
+    <value>时</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleCronTrigger_DayOfMonth" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleCronTrigger_Month" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleCronTrigger_DayOfWeek" xml:space="preserve">
+    <value>星期</value>
+  </data>
+  <data name="Property_Ea_Scheduling_ScheduleCronTrigger_Year" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleUserAddTrigger" xml:space="preserve">
+    <value>用户角色来源新增触发器</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleUserModifyTrigger" xml:space="preserve">
+    <value>用户角色来源修改触发器</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleUserDeleteTrigger" xml:space="preserve">
+    <value>用户角色来源删除触发器</value>
+  </data>
+  <data name="Property_Ea_Deployment_ApplicationSpecification_InitialDataSet" xml:space="preserve">
+    <value>初始数据集</value>
+  </data>
+  <data name="Property_Ea_Deployment_ApplicationSpInitialDataSet_Includes" xml:space="preserve">
+    <value>直接包含初始数据表</value>
+  </data>
+  <data name="Property_Ea_Deployment_ApplicationSpInitialDataSet_Relateds" xml:space="preserve">
+    <value>连带包含初始数据表</value>
+  </data>
+  <data name="Type_Ea_Deployment_ApplicationSpInitialDataTable" xml:space="preserve">
+    <value>初始数据表</value>
+  </data>
+  <data name="Property_Ea_Deployment_ApplicationSpInitialDataTable_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Deployment_ApplicationSpInitialDataTable_ExcludeBfieldNames" xml:space="preserve">
+    <value>排除字段</value>
+  </data>
+  <data name="Property_Ea_Deployment_ApplicationSpRelatedDataTable_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Deployment_ApplicationSpRelatedDataTable_ByBfield" xml:space="preserve">
+    <value>引用来源字段</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_IBentityScalarService" xml:space="preserve">
+    <value>表标量服务</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_BentityScalar" xml:space="preserve">
+    <value>表标量</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_BentityScalar_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_BentityScalar_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_BentityScalar_Condition" xml:space="preserve">
+    <value>查询条件</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_BentityScalar_Orders" xml:space="preserve">
+    <value>排序条件</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_BentityScalar_Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_BentityScalarTrigger" xml:space="preserve">
+    <value>表标量刷新触发器</value>
+  </data>
+  <data name="Property_Ea_Authentication_AbstractIdentityBentitySpec_ValidTimeBfield" xml:space="preserve">
+    <value>有效期限</value>
+  </data>
+  <data name="Property_Ea_Authentication_Configuration_AuthenticationConfiguration_SessionInactiveTimeout" xml:space="preserve">
+    <value>会话闲置超时</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_PasswordTimeBfield" xml:space="preserve">
+    <value>密码时间</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_AbstractIntercomputation_DependentFields" xml:space="preserve">
+    <value>依赖字段</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_AbstractIntercomputation" xml:space="preserve">
+    <value>交互计算</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_TokenAllocatingIntercomputation" xml:space="preserve">
+    <value>令牌交互计算</value>
+  </data>
+  <data name="Property_Ea_Data_Interactive_AbstractIntercomputation_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_ParentBfield" xml:space="preserve">
+    <value>关联主表字段</value>
+  </data>
+  <data name="Enum_Ea_Data_CiteDeletingMode_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_PasswordPretreatSalt" xml:space="preserve">
+    <value>密码预处理盐</value>
+  </data>
+  <data name="Property_Ea_Authentication_LoginableBentitySpec_PasswordPretreatSalt_" xml:space="preserve">
+    <value>提示：只支持ASCII字符，且不得小于16个字符</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_BentityScalar_ListenFieldNames" xml:space="preserve">
+    <value>补充侦听字段</value>
+  </data>
+  <data name="Property_Ea_Data_Inner_BentityScalar_IsUser" xml:space="preserve">
+    <value>用户型</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_GetEntitySnExpression" xml:space="preserve">
+    <value>获取表序号</value>
+  </data>
+  <data name="Property_Ea_Data_Source_DirectValueSource_QueryOperation" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Type_Ea_Data_BentityRuntimeAccess" xml:space="preserve">
+    <value>数据读写权限</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing" xml:space="preserve">
+    <value>特征采集计算</value>
+  </data>
+  <data name="Type_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint" xml:space="preserve">
+    <value>特征采集点</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing_Points" xml:space="preserve">
+    <value>特征采集点</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing_TargetIdCiteBfield" xml:space="preserve">
+    <value>目标线索字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing_TargetIdCiteBfieldName" xml:space="preserve">
+    <value>目标线索字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint_Filling" xml:space="preserve">
+    <value>装填</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint_SourceJoinSequence" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint_SourceJoinPrefix" xml:space="preserve">
+    <value>关联关系</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint_Precondition" xml:space="preserve">
+    <value>先决条件</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint_JoinPrecondition" xml:space="preserve">
+    <value>关联先决条件</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_ConditionalJoinExpressionPattern" xml:space="preserve">
+    <value>条件关联</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_ParameterRelationalExpressionPattern" xml:space="preserve">
+    <value>参数关系</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_GetTokenExpression" xml:space="preserve">
+    <value>获取数据标志</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_GetFullTokenExpression" xml:space="preserve">
+    <value>获取数据全标志（即[表显示名]标志）</value>
+  </data>
+  <data name="Type_Ea_DesignCustom" xml:space="preserve">
+    <value>设计偏好</value>
+  </data>
+  <data name="Property_Ea_DesignCustom_SheetItemColspan" xml:space="preserve">
+    <value>表单项跨度</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractLongTextBfield_ImageListBfieldName" xml:space="preserve">
+    <value>图片字段</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractLongTextBfield_VideoListBfieldName" xml:space="preserve">
+    <value>视频字段</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_QueryOperation_Queryables" xml:space="preserve">
+    <value>可批量查字段</value>
+  </data>
+  <data name="Type_Ea_Dxl_Eml" xml:space="preserve">
+    <value>表数据操作语言</value>
+  </data>
+  <data name="Type_Ea_Dxl_Eql" xml:space="preserve">
+    <value>表数据查询语言</value>
+  </data>
+  <data name="Property_Ea_Dxl_Eml_Precondition" xml:space="preserve">
+    <value>先决条件</value>
+  </data>
+  <data name="Type_Ea_Data_Inner_LongTextBfieldLengthInnercomputing" xml:space="preserve">
+    <value>文本长度计算</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractLongTextBfield_LengthBfieldName" xml:space="preserve">
+    <value>长度字段</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractLongTextBfield_LengthBfield" xml:space="preserve">
+    <value>长度字段</value>
+  </data>
+  <data name="Type_Ea_Data_AbstractLongTextBfield" xml:space="preserve">
+    <value>长文本</value>
+  </data>
+  <data name="Property_Ea_Data_TextBfield_Formatting" xml:space="preserve">
+    <value>文本格式</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_GetFullTokenExpression" xml:space="preserve">
+    <value>**GetFullToken**(*dataKey*)
+
+获取数据全标志（即[表显示名]标志）
+- 返回值：*文本*
+- dataKey *数据全键*</value>
+  </data>
+  <data name="Property_Ea_Data_Operational_QueryOperation_DisableIdField" xml:space="preserve">
+    <value>禁用主键字段</value>
+  </data>
+  <data name="Type_Ea_Data_MultiTextBfield" xml:space="preserve">
+    <value>多选文本</value>
+  </data>
+  <data name="Property_Ea_Data_MultiTextBfield_TextBfieldName" xml:space="preserve">
+    <value>文本字段</value>
+  </data>
+  <data name="Property_Ea_Data_MultiTextBfield_TextBfield" xml:space="preserve">
+    <value>文本字段</value>
+  </data>
+  <data name="Type_Ea_Data_TextEnumBfield" xml:space="preserve">
+    <value>文本枚举</value>
+  </data>
+  <data name="Property_Ea_Data_TextEnumBfield_Items" xml:space="preserve">
+    <value>枚举项</value>
+  </data>
+  <data name="Type_Ea_Data_TextEnumItems" xml:space="preserve">
+    <value>文本枚举项集</value>
+  </data>
+  <data name="Property_Ea_Data_TextEnumItems_Items" xml:space="preserve">
+    <value>项集</value>
+  </data>
+  <data name="Property_Ea_Data_TextEnumItems_Items_" xml:space="preserve">
+    <value>输入内容后按回车键</value>
+  </data>
+  <data name="Property_Ea_Data_TextEnumBfield_TextEnumItems" xml:space="preserve">
+    <value>枚举项</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_IsConstant_" xml:space="preserve">
+    <value>数据随应用包导出并覆盖目标应用</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_Parent" xml:space="preserve">
+    <value>所属主表</value>
+  </data>
+  <data name="Property_Ea_Data_Bentity_IsChild" xml:space="preserve">
+    <value>子表</value>
+  </data>
+  <data name="Type_Ea_Individual_IIndividualityService" xml:space="preserve">
+    <value>个人习惯服务</value>
+  </data>
+  <data name="Type_Ea_Authorization_IPurviewPointService" xml:space="preserve">
+    <value>权限点服务</value>
+  </data>
+  <data name="Enum_Ea_Data_FileAppearanceStyle_Item" xml:space="preserve">
+    <value>条目</value>
+  </data>
+  <data name="Enum_Ea_Data_FileAppearanceStyle_Thumb" xml:space="preserve">
+    <value>缩略图</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractIntegerBfield_QueryType" xml:space="preserve">
+    <value>查询形式</value>
+  </data>
+  <data name="Enum_Ea_Data_Expressive_Normal_IntegerQueryType_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Enum_Ea_Data_Expressive_Normal_IntegerQueryType_Point" xml:space="preserve">
+    <value>单值</value>
+  </data>
+  <data name="Enum_Ea_Data_Expressive_Normal_IntegerQueryType_Range" xml:space="preserve">
+    <value>范围</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Normal_QueryItemBfield_IntegerQueryType" xml:space="preserve">
+    <value>整数查询形式</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_GetDataStatusExpression" xml:space="preserve">
+    <value>获取数据状态</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_GetDataExpression" xml:space="preserve">
+    <value>获取数据</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_GetDataStatusExpression" xml:space="preserve">
+    <value>**GetDataStatus**(*sourcePrefix*, *joinPrefix*)
+
+获取数据状态
+- 返回值：*文本* 
+ 1. ==New== 新增
+ 2. ==Existing== 存在
+ 3. ==Deleting== 删除
+- sourcePrefix *数据源*
+- joinPrefix *数据关系*</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_GetDataExpression" xml:space="preserve">
+    <value>**GetData**(*sourcePrefix*, *joinPrefix*)
+
+获取数据
+- 返回值：*Edata* 
+- sourcePrefix *数据源*
+- joinPrefix *数据关系*</value>
+  </data>
+  <data name="Type_Ea_Globalization_MultilingualPhrase" xml:space="preserve">
+    <value>多语言短语</value>
+  </data>
+  <data name="Property_Ea_Globalization_MultilingualPhrase_Module" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="Property_Ea_Globalization_MultilingualPhrase_IsMultipleLine" xml:space="preserve">
+    <value>多行</value>
+  </data>
+  <data name="Type_Ea_Globalization_MultilingualPhraseText" xml:space="preserve">
+    <value>多语言短语文本</value>
+  </data>
+</root>

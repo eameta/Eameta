@@ -1,0 +1,170 @@
+using System;
+using System.Collections.Generic;
+using Ea.Data;
+using Ea.Properties;
+
+namespace Ea.Expressive
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public sealed class VariableSourceAccessObject
+    {
+        private readonly ExpressionContext owner;
+        private readonly Dictionary<string, IVariableSource> dictionary = new Dictionary<string, IVariableSource>();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="owner"></param>
+        internal VariableSourceAccessObject(ExpressionContext owner)
+        {
+            this.owner = owner;
+        }
+
+        #region 获取指定名称的变量
+
+        /// <summary>
+        /// 获取指定名称的变量
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="runningContext"></param>
+        /// <param name="sourcePrefixOrAlias"></param>
+        /// <returns></returns>
+        public T Get<T>(IRunningContext runningContext, string sourcePrefixOrAlias) where T : IVariableSource
+        {
+            ArgumentValidation.CheckNull(nameof(sourcePrefixOrAlias), sourcePrefixOrAlias);
+
+            if (owner.Original != null)
+            {
+                DataItemResourceMapping dirm;
+                if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(sourcePrefixOrAlias, out dirm))
+                {
+                    return owner.Original.VariableSources.Get<T>(runningContext, dirm.GlobalName);
+                }
+                else
+                {
+                    return owner.Original.VariableSources.Get<T>(runningContext, sourcePrefixOrAlias);
+                }
+            }
+
+            // 将别名换成全局名
+            string sourcePrefix = owner.Resource.EnsureGetSourcePrefix(sourcePrefixOrAlias);
+
+            IVariableSource value;
+            if (dictionary.TryGetValue(sourcePrefix, out value))
+            {
+                return (T) value;
+            }
+
+            foreach (IExpressionContextProvider provider in owner.Providers)
+            {
+                if (provider.VariableSources != null && provider.VariableSources.TryGet(runningContext, sourcePrefix, out value))
+                {
+                    return (T) value;
+                }
+            }
+
+            if (owner.Parent != null)
+            {
+                return owner.Parent.VariableSources.Get<T>(runningContext, sourcePrefixOrAlias);
+            }
+
+            throw new ExpressiveException(Formatter.String(Resources.Ex_Ea_Expressive_VariableSourceAccessObject_NotFound, sourcePrefixOrAlias));
+        }
+
+        #endregion
+
+        #region 尝试获取指定名称的变量
+
+        /// <summary>
+        /// 尝试获取指定名称的变量
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourcePrefixOrAlias"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool TryGet(IRunningContext runningContext, string sourcePrefixOrAlias, out IVariableSource value)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(sourcePrefixOrAlias), sourcePrefixOrAlias);
+
+            if (owner.Original != null)
+            {
+                DataItemResourceMapping dirm;
+                if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(sourcePrefixOrAlias, out dirm))
+                {
+                    return owner.Original.VariableSources.TryGet(runningContext, dirm.GlobalName, out value);
+                }
+                else
+                {
+                    return owner.Original.VariableSources.TryGet(runningContext, sourcePrefixOrAlias, out value);
+                }
+            }
+
+            // 将别名换成全局名
+            string sourcePrefix = owner.Resource.EnsureGetSourcePrefix(sourcePrefixOrAlias);
+
+            if (dictionary.TryGetValue(sourcePrefix, out IVariableSource vs))
+            {
+                value = vs;
+                return true;
+            }
+
+            foreach (IExpressionContextProvider provider in owner.Providers)
+            {
+                if (provider.VariableSources != null && provider.VariableSources.TryGet(runningContext, sourcePrefix, out value))
+                {
+                    return true;
+                }
+            }
+
+            if (owner.Parent != null)
+            {
+                // 继续用全局名向下查询，因为再别名就不符合当前别名覆盖的原则
+                return owner.Parent.VariableSources.TryGet(runningContext, sourcePrefix, out value);
+            }
+
+            value = null;
+            return false;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 设置指定名称的变量
+        /// </summary>
+        /// <param name="sourcePrefixOrAlias"></param>
+        /// <param name="value"></param>
+        public void Set(string sourcePrefixOrAlias, IVariableSource value)
+        {
+            ArgumentValidation.CheckNull(nameof(sourcePrefixOrAlias), sourcePrefixOrAlias);
+            string sourcePrefix = owner.Resource.EnsureGetSourcePrefix(sourcePrefixOrAlias);
+            dictionary[sourcePrefix] = value;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sourcePrefixOrAlias"></param>
+        public void Remove(string sourcePrefixOrAlias)
+        {
+            ArgumentValidation.CheckNull(nameof(sourcePrefixOrAlias), sourcePrefixOrAlias);
+            string sourcePrefix = owner.Resource.EnsureGetSourcePrefix(sourcePrefixOrAlias);
+            dictionary.Remove(sourcePrefix);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="target"></param>
+        [Obsolete]
+        internal void CopyTo(VariableSourceAccessObject target)
+        {
+            foreach(KeyValuePair<string, IVariableSource> pair in dictionary)
+            {
+                target.dictionary.Add(pair.Key, pair.Value);
+            }
+        }
+    }
+}
