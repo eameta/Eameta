@@ -1,0 +1,124 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Data;
+using Ea.Data.Command;
+using Ea.Expressive;
+using Ea.Properties;
+using Ea.Xml;
+
+namespace Ea.Acting
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [UsualMetaModel]
+    [GuidAttribute("9dd77403-024e-49ba-9517-a23d3f1c209b")] //0374d79d4e02ba499517a23d3f1c209b
+    public sealed class EdataAddingAction : AbstractEdataAction, IMetaModelEasyExpressionResource
+    {
+        private EdataAddingActionFilling filling;
+
+        private string targetSourcePrefix;
+        private Bentity targetBentity;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string TargetEntityName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public EdataAddingActionFilling Filling
+        {
+            get { return filling ??= new() { Parent = this }; }
+            set
+            {
+                if (value != null)
+                {
+                    value.Parent = this;
+                }
+                filling = value;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override Bentity TargetBentity
+        {
+            get { return targetBentity; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string TargetSourcePrefix
+        {
+            get { return targetSourcePrefix ??= TargetDataItemResource.GlobalName; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void InitializeSelf(IRunningContext runningContext)
+        {
+            base.InitializeSelf(runningContext);
+            targetBentity = runningContext.Service<IBentityService>().Get(TargetEntityName);
+            if (Filling != null)
+            {
+                Filling.EnsureInitialized(runningContext);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        protected override void ExecuteImpl(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            Edata target = TargetBentity.CreateNew(runningContext, true);
+            if (Filling != null)
+            {
+                expressionContext = new ExpressionContext(expressionContext, ExpressionResource);
+                expressionContext.VariableSources.Set(TargetDataItemResource.GlobalName, target);
+                Filling.Fill(runningContext, expressionContext);
+            }
+            runningContext.Execute(new EdataAddCommand(target.DataKey));
+
+            ExecuteChildrenImpl(runningContext, expressionContext);
+        }
+
+        #region IMetaModelEasyExpressionResource 成员
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="globalName"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        bool IMetaModelEasyExpressionResource.TryGetDataItemResource(string globalName, out DataItemResource value)
+        {
+            return TargetDataItemResource.IsEquals(globalName, out value);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IEnumerator<DataItemResource> IMetaModelEasyExpressionResource.GetDataItemResourceEnumerator()
+        {
+            return TargetDataItemResource.CreateEnumerator();
+        }
+
+        #endregion
+    }
+}

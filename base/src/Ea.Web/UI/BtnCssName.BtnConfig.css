@@ -1,0 +1,15 @@
+﻿.$ {
+    height: 2rem;
+    width: 2rem;
+    border-radius: 50%;
+    border: 0;
+    background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23666' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E    %3Cpath d='M28 6 L4 6 M28 16 L4 16 M28 26 L4 26 M24 3 L24 9 M8 13 L8 19 M20 23 L20 29'%3E%3C/path%3E%3C/svg%3E") 50% no-repeat;
+    background-size: 60%;
+}
+    .$:hover {
+        background-color: var(--bs-secondary-bg);
+    }
+
+    .$.dropdown-toggle:after {
+        display: none;
+    }

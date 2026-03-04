@@ -1,0 +1,196 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Xml;
+using Ea.Json;
+using Ea.Properties;
+
+namespace Ea.Xml
+{
+    /// <summary>
+    /// 复杂属性，即拥有自己独立序列化的类型的数据
+    /// </summary>
+    public sealed class XmlComplexProperty : XmlProperty
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="xmlClass"></param>
+        /// <param name="propertyInfo"></param>
+        internal XmlComplexProperty(XmlClass xmlClass, PropertyInfo propertyInfo)
+            : base(xmlClass, propertyInfo, false)
+        {
+        }
+
+        #region 序列化
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="serializer"></param>
+        /// <param name="writer"></param>
+        /// <param name="instance"></param>
+        internal override void Serialize(Kernel kernel, XmlSerializer serializer, XmlWriter writer, object instance)
+        {
+            if (instance == null)
+            {
+                return;
+            }
+
+            IXmlSerializingListener listener = serializer.Listener;
+
+            XmlClass propertyXmlClass = serializer.RegisterInstanceInternal(instance);
+            if (listener != null && listener.IsInvokeCustomSerializing)
+            {
+                listener.CustomSerialize(kernel, serializer, propertyXmlClass, writer, Name, instance);
+            }
+            else
+            {
+                propertyXmlClass.InternalSerialize(kernel, serializer, writer, Name, instance);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="serializer"></param>
+        /// <param name="json"></param>
+        /// <param name="instance"></param>
+        internal override void Serialize(Kernel kernel, JsonSerializer serializer, JsonDictionary json, object instance)
+        {
+            if (instance == null)
+            {
+                return;
+            }
+
+            IJsonSerializingListener listener = serializer.Listener;
+            XmlClass propertyXmlClass = serializer.ClassPool.Get(instance.GetType());
+            AddJsonComment(kernel, serializer, json);
+
+            JsonObject instanceJson;
+            if (propertyXmlClass.IsJsonArray)
+            {
+                instanceJson = new JsonArray();
+            }
+            else
+            {
+                instanceJson = new JsonDictionary();
+            }
+            json.Add(Name, instanceJson);
+            if (listener != null && listener.IsInvokeCustomSerializing)
+            {
+                listener.CustomSerialize(kernel, serializer, propertyXmlClass, instanceJson, instance);
+            }
+            else
+            {
+                propertyXmlClass.InternalSerialize(kernel, serializer, instanceJson, instance);
+            }
+        }
+
+        #endregion
+
+        #region 反序列化
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="deserializer"></param>
+        /// <param name="reader"></param>
+        /// <param name="deserializeStack"></param>
+        /// <param name="instance"></param>
+        internal override void Deserialize(Kernel kernel, XmlDeserializer deserializer, XmlReader reader, Stack<object> deserializeStack, object instance)
+        {
+            string propertyTypeIdString = reader.GetAttribute(XmlClass.PROPERTY_TYPE_ID);
+            if (propertyTypeIdString == null)
+            {
+                throw new XmlException(Resources.Ex_Ea_Xml_XmlDeserializer_TypeIdIsNull);
+            }
+            Comb propertyTypeId = Plain.DeserializeComb(propertyTypeIdString);
+            XmlClass propertyXmlClass = deserializer.ClassPool.Get(propertyTypeId);
+            IXmlDeserializingListener listener = deserializer.Listener;
+
+            object propertyInstance = kernel.CreateInstance(propertyXmlClass.Type);
+            deserializeStack.Push(instance);
+            if (listener == null)
+            {
+                propertyXmlClass.InternalDeserialize(kernel, deserializer, reader, deserializeStack, propertyInstance);
+            }
+            else
+            {
+                if (listener.IsInvokeCustomDeserializing)
+                {
+                    listener.CustomDeserialize(kernel, deserializer, propertyXmlClass, reader, deserializeStack, propertyInstance);
+                }
+                else
+                {
+                    if (listener.IsInvokeObjectCreated)
+                    {
+                        listener.ObjectCreated(kernel, deserializer, reader, deserializeStack, propertyInstance);
+                    }
+                    propertyXmlClass.InternalDeserialize(kernel, deserializer, reader, deserializeStack, propertyInstance);
+                }
+            }
+            SetValue(instance, propertyInstance);
+            deserializeStack.Pop();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="deserializer"></param>
+        /// <param name="json"></param>
+        /// <param name="instance"></param>
+        internal override void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonObject json, object instance)
+        {
+            object propertyInstance = deserializer.InternalDeserialize(kernel, json, DataType);
+            SetValue(instance, propertyInstance);
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="cloner"></param>
+        /// <param name="source"></param>
+        /// <param name="target"></param>
+        internal override void Clone(Kernel kernel, XmlCloner cloner, object source, object target)
+        {
+            object propertyValue = GetValue(source);
+            if (propertyValue == null)
+            {
+                return;
+            }
+
+            Type propertyType = propertyValue.GetType();
+
+            object propertyValueClone = kernel.CreateInstance(propertyType);
+            cloner.ClassPool.Get(propertyType).InternalClone(kernel, cloner, propertyValue, propertyValueClone);
+            SetValue(target, propertyValueClone);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="xmlClassPool"></param>
+        /// <param name="target"></param>
+        internal override void FillSample(Kernel kernel, XmlClassPool xmlClassPool, object target)
+        {
+            if (DataType.IsAbstract)
+            {
+                // 暂不支持
+                throw new NotImplementedException(String.Format("The property's type {0} is abstract, cannot be supported.", DataType.FullName));
+            }
+
+            object propertyValue = kernel.CreateInstance(DataType);
+            xmlClassPool.Get(propertyValue.GetType()).InternalFillSample(kernel, xmlClassPool, propertyValue);
+            SetValue(target, propertyValue);
+        }
+    }
+}

@@ -1,0 +1,64 @@
+﻿namespace Ea.Web.Data.Field
+{
+    /// <summary>
+    /// jeDate控件补助类
+    /// </summary>
+    public static class JeDateUtil
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="bfield"></param>
+        /// <returns></returns>
+        public static string GetFormat(AbstractDateTimeBfield bfield )
+        {
+            ParseOptions(bfield, out string format, out _);
+            return format;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="bfield"></param>
+        /// <param name="format"></param>
+        /// <param name="onClose">选中日期后自动关闭</param>
+        internal static void ParseOptions(AbstractDateTimeBfield bfield, out string format, out bool onClose)
+        {
+            onClose = true;
+
+            switch (bfield.EditingPrecise)
+            {
+                case DateTimePrecise.Year:
+                    format = "YYYY";
+                    onClose = false;
+                    break;
+
+                case DateTimePrecise.Month:
+                    format = "YYYY-MM";
+                    onClose = false;
+                    break;
+
+                case DateTimePrecise.Day:
+                    format = "YYYY-MM-DD";
+                    onClose = false;
+                    break;
+
+                case DateTimePrecise.Hour:
+                    format = "YYYY-MM-DD hh";
+                    break;
+
+                case DateTimePrecise.Minute:
+                    format = "YYYY-MM-DD hh:mm";
+                    break;
+
+                case DateTimePrecise.Second:
+                    format = "YYYY-MM-DD hh:mm:ss";
+                    break;
+
+                default:
+                    format = "YYYY-MM-DD";
+                    break;
+            }
+        }
+    }
+}

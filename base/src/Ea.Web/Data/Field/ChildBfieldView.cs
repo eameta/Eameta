@@ -1,0 +1,80 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using Ea.Data;
+using Ea.Web.Mold.Entitic;
+using Ea.Web.UI;
+using Ea.Xml;
+
+namespace Ea.Web.Data.Field
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [HtmlTag(HtmlTag.Table)]
+    [ControlTag(ControlTag.Field, nameof(BfieldControlTag.Child))]
+    [Children]
+    [GuidAttribute("d8d57403-4436-4966-aac1-37ad7d672e50")] //0374d5d836446649aac137ad7d672e50
+    [DataControlDescription(DataControlTargets.View, typeof(ChildBfield), IsDefault = true)]
+    public sealed class ChildBfieldView : AbstractBfieldControl<AbstractChildBfield>, INamingContainer
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public ChildBfieldView()
+            : base(DataResourceCreatingType.InheritClearMulti)
+        {
+        }
+
+        /// <summary>
+        /// 从数据岛加载数据
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool FromIsland
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="current"></param>
+        protected override void DataContextInitialize(DataContext parent, DataContext current)
+        {
+            base.DataContextInitialize(parent, current);
+            Edata host = current.Get<Edata>(DataName);
+
+            List<Edata> children;
+            if (FromIsland)
+            {
+                children = new(new DataIslandInquiry(RunningContext).GetJoinings(RunningContext, host.DataKey, Bfield.EntityChild.NegativeJoinSequence));
+                children.RemoveAll(data => data.Status == DataStatus.Deleting);
+                children.Sort(new EdataSorte(RunningContext, Bfield.ChildBentity.Entity, Bfield.GetOrders(RunningContext)).Compare);
+            }
+            else
+            {
+                children = Bfield.EntityChild.NegativeJoinSequence.Inquiry(RunningContext.Actuator<IDao>(), host, Bfield.GetOrders(RunningContext));
+            }
+
+            current.SetMulti(children);
+
+            BentityRuntimeAccess hostBra = current.Get<BentityRuntimeAccess>(DataName);
+            current.Set(hostBra.GetJoin(Bfield.EntityChild.NegativeJoinSequence.ToString()));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="current"></param>
+        protected override void DataResourceInitialize(DataResource parent, DataResource current)
+        {
+            base.DataResourceInitialize(parent, current);
+            current.AddMulti<Edata>(Bfield.ChildBentity.ToSpecs())
+                .Add<BentityRuntimeAccess>();
+        }
+    }
+}

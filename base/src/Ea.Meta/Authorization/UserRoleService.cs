@@ -1,0 +1,234 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Threading;
+using Ea.Data;
+using Ea.Meta;
+
+namespace Ea.Authorization
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [Service(typeof(IUserRoleService), typeof(IBentitySpecService))]
+    sealed class UserRoleService: AbstractService, IUserRoleService
+    {
+        private Cache cache;
+
+        /// <summary>
+        /// 获取用户的所有角色
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="userKey"></param>
+        /// <returns></returns>
+        public UserRoles GetRoles(IRunningContext runningContext, DataKey userKey)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            if (userKey.IsEmpty)
+            {
+                return new UserRoles(new List<DataKey>(), new List<string>(), SystemRoles.None);
+            }
+            return cache.Inquire(runningContext, userKey);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public void ReleaseCache()
+        {
+            cache.Clear();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userKey"></param>
+        public void ReleaseCache(DataKey userKey)
+        {
+            cache.Remove(userKey);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected override string OnStartWithResult(IRunningContext runningContext)
+        {
+            try
+            {
+                cache = new Cache(new UserRolesHelper(runningContext.Service<IBentitySpecService>().GetValid<UserRoleBentitySpec>()).Inquiry);
+                return null;
+            }
+            catch (Exception ex)
+            {
+                if (runningContext.Kernel.SkipMetaError)
+                {
+                    cache = new Cache((_, _) => UserRoles.Empty);
+                    Logger.Error($"启动{runningContext.GetString(typeof(IUserRoleService))}失败。", ex);
+                    return ex.Message;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="dataKey"></param>
+        /// <returns></returns>
+        private delegate UserRoles InquireHandler(IRunningContext runningContext, DataKey dataKey);
+
+        #region 内嵌类 - 用户角色查询帮助器
+
+        /// <summary>
+        /// 用户角色查询帮助器
+        /// </summary>
+        private sealed class UserRolesHelper
+        {
+            private readonly UserRoleBentitySpec userRoleSpec;
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="userRoleSpec"></param>
+            public UserRolesHelper(UserRoleBentitySpec userRoleSpec)
+            {
+                this.userRoleSpec = userRoleSpec;
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="runningContext"></param>
+            /// <param name="userKey"></param>
+            /// <returns></returns>
+            public UserRoles Inquiry(IRunningContext runningContext, DataKey userKey)
+            {
+                List<DataKey> roleKeys = new List<DataKey>();
+                List<string> roleNames = new List<string>();
+                SystemRoles systemRoles = SystemRoles.None;
+
+                List<Edata> userRoles = runningContext.Actuator<IDao>().CreateCriteria(userRoleSpec.EntityName)
+                    .Add(userRoleSpec.UserBfield.EntityBicite.BuildEq(userKey))
+                    .List();
+
+                if (userRoles.Count == 0)
+                {
+                    // 初始化计算
+                    new UserRoleCalculator().Calculate(runningContext, userKey);
+                    userRoles = runningContext.Actuator<IDao>().CreateCriteria(userRoleSpec.EntityName)
+                        .Add(userRoleSpec.UserBfield.EntityBicite.BuildEq(userKey))
+                        .List();
+                }
+
+                SystemRoleAccessObject srao = runningContext.Service<ISystemRoleService>().SystemRoles;
+                foreach (Edata userRole in userRoles)
+                {
+                    DataKey roleKey = userRole.GetDataKey(userRoleSpec.RoleBfield.EntityBicite);
+                    roleKeys.Add(roleKey);
+
+                    SystemRoles currentSystemRoles;
+                    int currentEntitySn;
+                    if (srao.TryGet(roleKey, out currentSystemRoles))
+                    {
+                        systemRoles |= currentSystemRoles;
+                    }
+                    else if (srao.TryGet(roleKey, out currentEntitySn))
+                    {
+                        roleNames.Add(runningContext.Service<IEntityService>().Get(currentEntitySn).Name);
+                    }
+                }
+
+                return new UserRoles(CUtil.Unique<DataKey>(roleKeys), CUtil.Unique(roleNames), systemRoles);
+            }
+        }
+
+        #endregion
+
+        #region 内嵌类 - 缓存
+
+        /// <summary>
+        /// 缓存
+        /// </summary>
+        private sealed class Cache
+        {
+            private readonly InquireHandler handler;
+            private readonly Dictionary<DataKey, UserRoles> dictionary = new Dictionary<DataKey, UserRoles>();
+            private readonly ReaderWriterLock locker = new ReaderWriterLock();
+
+            /// <summary>
+            /// 缓存
+            /// </summary>
+            /// <param name="handler"></param>
+            public Cache(InquireHandler handler)
+            {
+                this.handler = handler;
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            public void Clear()
+            {
+                dictionary.Clear();
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="userKey"></param>
+            public void Remove(DataKey userKey)
+            {
+                dictionary.Remove(userKey);
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="runningContext"></param>
+            /// <param name="dataKey"></param>
+            /// <returns></returns>
+            public UserRoles Inquire(IRunningContext runningContext, DataKey dataKey)
+            {
+                UserRoles results;
+
+                locker.AcquireReaderLock(Timeout.Infinite);
+                try
+                {
+                    if (dictionary.TryGetValue(dataKey, out results))
+                    {
+                        return results;
+                    }
+                }
+                finally
+                {
+                    locker.ReleaseReaderLock();
+                }
+
+                locker.AcquireWriterLock(Timeout.Infinite);
+                try
+                {
+                    if (dictionary.ContainsKey(dataKey))
+                    {
+                        return dictionary[dataKey];
+                    }
+
+                    results = handler(runningContext, dataKey);
+                    dictionary.Add(dataKey, results);
+                    return results;
+                }
+                finally
+                {
+                    locker.ReleaseWriterLock();
+                }
+            }
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,225 @@
+/**
+数据岛批量执行器
+@class IslandBatcher
+@namespace Ea.Data
+@constructor
+*/
+Ea.Data.IslandBatcher = function (island) {
+    // 执行延迟时间
+    var delay = 100,
+        // 同步处理页面地址
+        syncUrl = Ea.$['islandSyncUrl'] + '?' + Ea.$['islandParamName'] + '=' + island.id,
+        // 待同步的任务，共分为三种：
+        // 1. 创建任务
+        // 2. 删除任务
+        // 3. 修改任务，以DataKey为键，值为变化字段索引名称字典
+        unsyncInstructions = [],
+        modifyInstructions = {},
+        // 已加入同步指令
+        syncAdded = false,
+        // 正在同步
+        syncing = false;
+
+    /**
+    （供客户端调用的）通知指定Edata的指定字段发生改变
+    @method changeByClient
+    @param entitySn {Number} 实体表编号
+    @param dataId {String} 数据主键
+    @param fieldIndex {Number} 字段索引
+    */
+    this.changeByClient = function (entitySn, dataId, fieldName) {
+        var dataKey = entitySn + '.' + dataId,
+            modifyInstruction = modifyInstructions[dataKey];
+        //#if DEBUG
+        Ea.log('[IslandBatcher] changeByClient edata(' + dataKey + ') in field ' + fieldName + '.');
+        //#endif
+        var edata = island.edataPool.get(entitySn, dataId);
+        if (modifyInstruction) {
+            modifyInstruction.Values[fieldName] = edata.get(fieldName);
+        } else {
+            var dataFields = [];
+            dataFields.push(fieldName);
+            modifyInstructions[dataKey] = modifyInstruction = edata.buildModifyInstruction(dataFields);
+            unsyncInstructions.push(modifyInstruction);
+        }
+        addSync();
+    };
+
+    /**
+    @method createByClient
+    @param entitySn {Number} 实体表编号
+    @param initials {Object} 初始值键值对
+    @param options {Object} 选项
+    */
+    this.createByClient = function (entitySn, initials, options) {
+        var createInstruction = {
+            'type-id': '0374d6fe61a6674686dc824183a7569d', // IslandCreateInstruction
+            'EntitySn': entitySn,
+            // 加入PlainDictionary的类型标识声明
+            'Values': $.extend({ 'type-id': '0374d790e509fb44951fc6db8dfbbbe2' }, initials)
+        };
+        if (options && options.deletingPrecondition) {
+            createInstruction.DeletingPrecondition = options.deletingPrecondition;
+        }
+        unsyncInstructions.push(createInstruction);
+        addSync();
+    };
+
+    /**
+    @method createByClient
+    @param entitySn {Number} 实体表编号
+    @param dataId {String} 数据标识
+    */
+    this.deleteByClient = function (entitySn, dataId) {
+        var deleteInstruction = {
+            'type-id': '0374d6e80f547f45a2c1b4cd3b602f91', // IslandDeleteInstruction
+            'EntitySn': entitySn,
+            'DataId': dataId
+        };
+        unsyncInstructions.push(deleteInstruction);
+        addSync();
+    };
+
+    /**
+    @method reorderByClient 调整数据顺序
+    @param entitySn {Number} 实体表编号
+    @param ids {Array} 数据Id数组
+    */
+    this.reorderByClient = function (entitySn, ids) {
+        var reorderInstruction = {
+            'type-id': '03897f3f5f341c489fda5f3f7ae0e66a', // IslandReorderInstruction
+            'EntitySn': entitySn,
+            'Ids': ids
+        };
+        unsyncInstructions.push(reorderInstruction);
+        addSync();
+    };
+
+    /**
+    @method calcByClient 估值表达式
+    @param instruction {Object} 表达式估值计算指令
+    */
+    this.calcByClient = function (instruction) {
+        unsyncInstructions.push(instruction);
+        addSync();
+    };
+
+    // 加入同步指令，为了避免过于频繁同步，采取延时执行的方式。
+    // 在延时期间内的所有同步请求，均合并为一次处理。
+    function addSync() {
+        if (syncAdded) return;
+
+        syncAdded = true;
+        setTimeout(doSync, delay);
+    }
+
+    // 构建指令
+    function buildInstruction() {
+        var $unsyncInstructions = unsyncInstructions,
+            $modifyInstructions = [],
+            $createInstructions = [],
+            $deleteInstructions = [],
+            $reorderInstructions = [],
+            $calcInstructions = [];
+        unsyncInstructions = [];
+        modifyInstructions = {};
+
+        $.each($unsyncInstructions, function (i, unsyncInstruction) {
+            switch (unsyncInstruction['type-id']) {
+                // ModifyInstruction          
+                case '0374d70023c35c4fa219a6e798421521':
+                    $modifyInstructions.push(unsyncInstruction);
+                    break;
+
+                // CreateInstruction
+                case '0374d6fe61a6674686dc824183a7569d':
+                    $createInstructions.push(unsyncInstruction);
+                    break;
+
+                // DeleteInstruction 
+                case '0374d6e80f547f45a2c1b4cd3b602f91':
+                    $deleteInstructions.push(unsyncInstruction);
+                    break;
+
+                // ReorderInstruction 
+                case '03897f3f5f341c489fda5f3f7ae0e66a':
+                    $reorderInstructions.push(unsyncInstruction);
+                    break;
+
+                // CalcInstruction 
+                case '038b028ecfdf014291225efcb177f0e0':
+                    $calcInstructions.push(unsyncInstruction);
+                    break;
+            }
+        });
+
+        var instruction = { 'type-id': '0374d6ffe2438e4ab58cf63a324eb31c' }; // IslandInstructions
+        if ($createInstructions.length > 0) instruction["Creates"] = $createInstructions;
+        if ($modifyInstructions.length > 0) instruction["Modifies"] = $modifyInstructions;
+        if ($deleteInstructions.length > 0) instruction["Deletes"] = $deleteInstructions;
+        if ($reorderInstructions.length > 0) instruction["Reorders"] = $reorderInstructions;
+        if ($calcInstructions.length > 0) instruction["Calcs"] = $calcInstructions;
+        return instruction;
+    }
+
+    // 执行同步
+    function doSync() {
+        //#if DEBUG
+        Ea.log('[IslandBatcher] Do sync.');
+        //#endif
+
+        // 当前正在“同步中”时，将本次同步推迟到下一个周期执行
+        if (syncing) {
+            //#if DEBUG
+            Ea.log('[IslandBatcher] Delay ' + delay + 'ms.');
+            //#endif
+            setTimeout(doSync, delay);
+            return;
+        }
+
+        // 设置“同步中”为真
+        syncing = true;
+        // 设置“已加入同步指令”为假，允许继续加入同步指令
+        syncAdded = false;
+        var postContent = Ea.stringify(buildInstruction());
+        //#if DEBUG
+        Ea.log('[IslandBatcher] Ajax post ' + syncUrl + '.');
+        Ea.log('[IslandBatcher] Ajax content : ' + postContent + '.');
+        //Ea.log(Ea.stringify(syncRange));
+        //#endif
+        Ea.api({
+            type: 'POST',
+            url: syncUrl,
+            data: postContent,
+            apiSuccess: function (syncResult) {
+                // 更新
+                try {
+                    island.updateByServer(syncResult);
+                } catch (ex) {
+                    Ea.log('[IslandBatcher] Ajax error onsuccess : ' + ex);
+                    syncing = false;
+                    //#if DEBUG
+                    throw ex;
+                    //#endif
+                }
+            },
+            complete: function () {
+                // 设置“同步中”为假，允许发起同步请求
+                syncing = false;
+            }
+        });
+    }
+};
+
+/*
+$(function () {
+   var dataIslandBatcher = new Ea.Data.IslandBatcher(new Ea.Data.Island()),
+       max = 108,
+       counter = 0;
+   var intervalId = setInterval(function () {
+      Ea.log('Sync ' + new Date());
+      dataIslandBatcher.sync(counter % 5, '123', counter % 19);
+      if (++counter > max) clearInterval(intervalId);
+   }, 10);
+});
+*/

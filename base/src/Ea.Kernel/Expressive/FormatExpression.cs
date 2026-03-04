@@ -1,0 +1,119 @@
+﻿using Ea.Expressive;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ea.Expressive
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [FunctionExpression(TOKEN, typeof(string), Category = FunctionCategory.Text, ArgCount = 2)]
+    public sealed class FormatExpression : FunctionExpression
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string TOKEN = "Format";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public FormatExpression()
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="format"></param>
+        public FormatExpression(Expression data, Expression format) : base(data, format)
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Expression Data
+        {
+            get { return Children[0]; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Expression Format
+        {
+            get { return Children[1]; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override string Token
+        {
+            get { return TOKEN; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override Expression Create()
+        {
+            return new FormatExpression();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <param name="resultType"></param>
+        /// <returns></returns>
+        protected override object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType)
+        {
+            object data = Data.EvaluateInternal<object>(runningContext, expressionContext);
+            string formatString = Format.EvaluateInternal<string>(runningContext, expressionContext);
+            if (string.IsNullOrEmpty(formatString))
+            {
+                return runningContext.Kernel.Plain.Serialize(data);
+            }
+
+            if (data is DateTime dateTime)
+            {
+                return dateTime.ToString(formatString);
+            }
+
+            if (data is decimal dec)
+            {
+                return dec.ToString(formatString);
+            }
+
+            if (data is double dou)
+            {
+                return dou.ToString(formatString);
+            }
+
+            if (data is float flo)
+            {
+                return flo.ToString(formatString);
+            }
+
+            if (data is Guid guid)
+            {
+                return guid.ToString(formatString);
+            }
+
+            if (data is TimeSpan timeSpan)
+            {
+                return timeSpan.ToString(formatString);
+            }
+
+            return runningContext.Kernel.Plain.Serialize(data);
+        }
+    }
+}

@@ -1,0 +1,258 @@
+﻿using Ea.Expressive;
+using Ea.Meta;
+using System;
+using System.Drawing;
+using System.Xml.Serialization;
+
+namespace Ea.Data.Importable
+{
+    /// <summary>
+    /// 导入数据参数项
+    /// </summary>
+    public sealed class ImportPlanParameterItem : SecondaryMetaModelWithCombIdentified
+    {
+        private string parameterName;
+
+        private Type netType;
+        private string position;
+
+        private Point latticPosition;
+        private DataItemResource dataItemResource;
+
+        /// <summary>
+        /// 所属计划
+        /// </summary>
+        [XmlIgnore]
+        public ImportPlan Plan
+        {
+            get;
+            internal set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string ParameterName
+        {
+            get { return parameterName ??= BuildIdentityName(); }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private string BuildIdentityName()
+        {
+            return "P" + Id.ToString();
+        }
+
+        /// <summary>
+        /// 是否必填项
+        /// </summary>
+        public bool IsRequired
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 数据类型
+        /// </summary>
+        public string NetTypeName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        public Type NetType
+        {
+            get
+            {
+                return netType;
+            }
+            set
+            {
+                netType = value;
+                NetTypeName = Plain.Serialize(value);
+            }
+        }
+
+        /// <summary>
+        /// 长度或精度（如何确定列长度？）
+        /// </summary>
+        public int Length
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 小数位数
+        /// </summary>
+        public int Scale
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 数据类型摘要
+        /// </summary>
+        public string TypeBrief
+        {
+            get { return Length <= 0 ? NetType.Name : (Scale <= 0 ? String.Format("{0}({1})", NetType.Name, Length) : String.Format("{0}({1},{2})", NetType.Name, Length, Scale)); }
+        }
+
+        /// <summary>
+        /// 去掉前面空白
+        /// </summary>
+        public bool IsTrimStart
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
+        /// 去掉后面空白
+        /// </summary>
+        public bool IsTrimEnd
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
+        /// 转为半角字符
+        /// </summary>
+        public bool IsToDbc
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 位置
+        /// </summary>
+        public string Position
+        {
+            get { return position; }
+            set
+            {
+                position = value;
+                if (!String.IsNullOrEmpty(value))
+                {
+                    latticPosition = ExcelColumnNumber.ToPoint(value);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Point LatticPosition
+        {
+            get { return latticPosition; }
+        }
+
+        /// <summary>
+        /// 数据源结束后计算位置
+        /// </summary>
+        public bool IsAfterSourceEnd
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public DataItemResource DataItemResource
+        {
+            get => dataItemResource;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public object ProcessValue(Kernel kernel, object value)
+        {
+            if (NetType == typeof(string))
+            {
+                if (value == null)
+                {
+                    return String.Empty;
+                }
+
+                string valueString = kernel.Plain.Serialize(value);
+                if (string.IsNullOrEmpty(valueString))
+                {
+                    return valueString;
+                }
+
+                if (IsTrimStart)
+                {
+                    valueString = IsTrimEnd ? valueString.Trim() : valueString.TrimStart();
+                }
+                else if (IsTrimEnd)
+                {
+                    valueString = valueString.TrimEnd();
+                }
+
+                if (IsToDbc)
+                {
+                    valueString = Util.ToDbc(valueString);
+                }
+
+                return valueString;
+            }
+
+            return value;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public object GetExampleValue()
+        {
+            return DataTypeFactory.Instance.Get(NetType, Length, (byte)Length, (byte)Scale).DefaultValue;
+        }
+
+        /// <summary>
+        /// 创建装填用的参数
+        /// </summary>
+        /// <returns></returns>
+        [Obsolete]
+        public AbstractVariableParameter CreateParameter()
+        {
+            throw new NotImplementedException();
+            //return new SimpleSpecialParameter(ParameterName, ShowName, NetType);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        internal void Initialize(IRunningContext runningContext)
+        {
+            NetType = runningContext.Kernel.Plain.Deserialize<Type>(NetTypeName);
+            dataItemResource = DataItemResource.Create(NetType, false, Plan.Id, Id.ToString());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override SecondaryMetaModelPathSegment CreatePathSegment()
+        {
+            return SecondaryMetaModelPathSegment.Create(nameof(ImportPlan.Parameters), Id);
+        }
+    }
+}

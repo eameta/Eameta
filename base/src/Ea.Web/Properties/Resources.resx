@@ -1,0 +1,3639 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Enum_Ea_Web_Data_Appearance_BfieldHorizontalAlign_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Appearance_BfieldHorizontalAlign_Center" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Appearance_BfieldHorizontalAlign_Left" xml:space="preserve">
+    <value>居左</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Appearance_BfieldHorizontalAlign_Right" xml:space="preserve">
+    <value>居右</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_Blank" xml:space="preserve">
+    <value>浏览器新页面</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_None" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_Parent" xml:space="preserve">
+    <value>父窗口</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_Self" xml:space="preserve">
+    <value>本窗口</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_Top" xml:space="preserve">
+    <value>根窗口</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonFollowupAction_Return" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonFollowupAction_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonFollowupAction_Inherit" xml:space="preserve">
+    <value>继承设置</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonFollowupAction_Jump" xml:space="preserve">
+    <value>跳转</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonFollowupAction_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonFollowupAction_Reload" xml:space="preserve">
+    <value>重载</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Application" xml:space="preserve">
+    <value>应用类</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Data" xml:space="preserve">
+    <value>其它数据类</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Entity" xml:space="preserve">
+    <value>数据表类</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Field" xml:space="preserve">
+    <value>字段类</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Nav" xml:space="preserve">
+    <value>导航及分页</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Query" xml:space="preserve">
+    <value>查询类</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Repeatable" xml:space="preserve">
+    <value>重复类</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Scaffolding" xml:space="preserve">
+    <value>框架</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Typography" xml:space="preserve">
+    <value>排版</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualWidth_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCellAdjacentType_BindingNext" xml:space="preserve">
+    <value>与下一格绑定</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCellAdjacentType_BreakLine" xml:space="preserve">
+    <value>本格后断行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCellAdjacentType_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlContentPosition_Begin" xml:space="preserve">
+    <value>前面</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlContentPosition_BeginSpace" xml:space="preserve">
+    <value>前面（后留空白）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlContentPosition_End" xml:space="preserve">
+    <value>末尾</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlContentPosition_SpaceEnd" xml:space="preserve">
+    <value>末尾（前留空白）</value>
+  </data>
+  <data name="Ex_Ea_Web_Css_CssResourceManager_CircularReference" xml:space="preserve">
+    <value>样式表资源项“{0}”发生循环引用。</value>
+  </data>
+  <data name="Ex_Ea_Web_Css_CssResourceManager_KeyNotFound" xml:space="preserve">
+    <value>找不到名称为“{0}”的样式表资源。</value>
+  </data>
+  <data name="Ex_Ea_Web_Css_EnumCssNameManager_EnumCssNameParseFailed" xml:space="preserve">
+    <value>分析枚举“{0}”的项“{1}”时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Web_Css_MetaCssItemService_NotFoundById" xml:space="preserve">
+    <value>找不到标识为“{0}”的样式。</value>
+  </data>
+  <data name="Ex_Ea_Web_Data_Appearance_BentityAppearanceBfields_DeserializeError" xml:space="preserve">
+    <value>反序列化“{0}”时发生错误。</value>
+  </data>
+  <data name="Ex_Ea_Web_HttpModule_RequestResolveFailed" xml:space="preserve">
+    <value>请求分析失败，无法根据请求解析出对应的页面。</value>
+  </data>
+  <data name="Ex_Ea_Web_HttpRequest_ResponderMoldNotFound" xml:space="preserve">
+    <value>无法根据路径“{0}”分析出页面模板。</value>
+  </data>
+  <data name="Ex_Ea_Web_RequestNameValueAccessObject_NotFound" xml:space="preserve">
+    <value>找不到名称为“{0}”的请求参数。</value>
+  </data>
+  <data name="Ex_Ea_Web_Resource_WebResourceManager_NotFoundByKey" xml:space="preserve">
+    <value>找不到键值为“{0}”的Web资源。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_ResponderMoldManager_NotFoundById" xml:space="preserve">
+    <value>找不到标识为“{0}”的页面模板。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_ResponderMoldManager_NotFoundByType" xml:space="preserve">
+    <value>找不到类型为“{0}”的页面模板。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_ResponderMold_CheckAuthorization_SystemRoles" xml:space="preserve">
+    <value>本页面仅允许拥有以下角色的人员访问：{0}。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_ResponderMold_ResponderNotFoundByKey" xml:space="preserve">
+    <value>在页面模板{0}中没有找到标识为{1}的页面。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_Responder_NotSupportPresence" xml:space="preserve">
+    <value>页面{0}不支持自定义布局。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_UrlRewritingItem_ParseError" xml:space="preserve">
+    <value>分析URL模板时发生异常，错误位于{0}的{1}位置的{2}字符附近。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_UrlRewriting_BadFormatPattern" xml:space="preserve">
+    <value>URL重写模板{0}的格式错误。</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_UrlRewriting_MultipleResponderNotSupported" xml:space="preserve">
+    <value>多页面型页面模板{0}不支持按页面模板进行Url重写。</value>
+  </data>
+  <data name="Ex_Ea_Web_Script_ScriptResourceManager_CircularReference" xml:space="preserve">
+    <value>脚本资源项“{0}”发生循环引用。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Control_PageIsNull" xml:space="preserve">
+    <value>控件{0}尚未绑定到页面，请确保调用方法前已将控件加入到控件树及页面。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Data_BfieldControlManager_NotFoundEditControl" xml:space="preserve">
+    <value>找不到字段类型“{0}”对应的默认编辑控件。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Data_BfieldControlManager_NotFoundViewControl" xml:space="preserve">
+    <value>找不到字段类型“{0}”对应的默认查看控件。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Presentation_DesigningInformation_NotFound" xml:space="preserve">
+    <value>找不到设计标识为“{0}”的控件。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Presentation_PresenceContent_DeserializeError" xml:space="preserve">
+    <value>Xml反序列化类型{0}的{1}属性时发生异常。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Presentation_PresenceKeyPlainSerializer_BadFormat" xml:space="preserve">
+    <value>布局标识格式错误：{0}。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Presentation_PresenceKey_NotFound" xml:space="preserve">
+    <value>无法获取标识为{0}的布局。</value>
+  </data>
+  <data name="Ex_Ea_Web_UrlBuilder_NotSupportMultipleResponderMold" xml:space="preserve">
+    <value>页面模板“{0}”是多页面型模板，不支持直接创建Url。</value>
+  </data>
+  <data name="Property_Ea_Web_Css_MetaCssItem_ControlTypeId" xml:space="preserve">
+    <value>所属控件</value>
+  </data>
+  <data name="Property_Ea_Web_Css_MetaCssItem_DesignPrompt" xml:space="preserve">
+    <value>样式显示名</value>
+  </data>
+  <data name="Property_Ea_Web_Css_MetaCssItem_Id" xml:space="preserve">
+    <value>唯一标识</value>
+  </data>
+  <data name="Property_Ea_Web_Css_MetaCssItem_Name" xml:space="preserve">
+    <value>样式名（自动）</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_MenuItem_DisplayName" xml:space="preserve">
+    <value>菜单名称</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_ResponderMenuItem_ResponderKey" xml:space="preserve">
+    <value>目标页面</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_IBentityResponderExtension_Bentity" xml:space="preserve">
+    <value>所属表</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_AbstractBentityResponderExtension_OperationId" xml:space="preserve">
+    <value>所属操作</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_DisplayName" xml:space="preserve">
+    <value>页面标题</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_MasterPageKey" xml:space="preserve">
+    <value>布局母版</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_Module" xml:space="preserve">
+    <value>所属模块</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_ContentAsHtml" xml:space="preserve">
+    <value>内容为HTML</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_ContentPosition" xml:space="preserve">
+    <value>内容插入位置</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_Attributes" xml:space="preserve">
+    <value>HTML属性集</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_CssName" xml:space="preserve">
+    <value>样式名称集</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_IsShowClientId" xml:space="preserve">
+    <value>客户端标识显示</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_SpaceAhead" xml:space="preserve">
+    <value>插入空格(前)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_SpaceBehind" xml:space="preserve">
+    <value>插入空格(后)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_Style" xml:space="preserve">
+    <value>样式(内嵌)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInput_PostBackValueEnable" xml:space="preserve">
+    <value>使用回发数据</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_NonselectOptionEnable" xml:space="preserve">
+    <value>启用未选择选项</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_PostBackValueEnable" xml:space="preserve">
+    <value>使用回发数据</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_IsPostBackOnChanged" xml:space="preserve">
+    <value>数据改变时回发</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_NonselectOptionText" xml:space="preserve">
+    <value>未选择选项文字</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DesignId" xml:space="preserve">
+    <value>设计标识</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DesignTitle" xml:space="preserve">
+    <value>设计标题</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DynamicPresence" xml:space="preserve">
+    <value>动态布局</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DynamicPresenceAppearance" xml:space="preserve">
+    <value>动态布局外观</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_ReferencingPresenceKey" xml:space="preserve">
+    <value>自定义控件</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_Visible" xml:space="preserve">
+    <value>可见性</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_VisibleCondition" xml:space="preserve">
+    <value>可见条件</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_AbstractBfieldInput__G_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_AbstractBfieldInput__G_DataName" xml:space="preserve">
+    <value>数据名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_AbstractBfieldInput__G_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_AbstractBfieldSelect__G_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_AbstractBfieldSelect__G_DataName" xml:space="preserve">
+    <value>数据名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_AbstractBfieldSelect__G_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BfieldDisplayNameText_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BfieldDisplayNameText_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BfieldText_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BfieldText_DataName" xml:space="preserve">
+    <value>数据名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BfieldText_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BooleanBfieldRadioList_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BooleanBfieldRadioList_DataName" xml:space="preserve">
+    <value>数据名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Data_BooleanBfieldRadioList_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FloatCellPanel_Body" xml:space="preserve">
+    <value>面板体</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FloatCellPanel_Foot" xml:space="preserve">
+    <value>面板脚</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FloatCellPanel_Head" xml:space="preserve">
+    <value>面板头</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FloatCell_AdjacentType" xml:space="preserve">
+    <value>邻接方式</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FloatCell_Colspan" xml:space="preserve">
+    <value>列跨度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FloatCell_IsFirstColumn" xml:space="preserve">
+    <value>置于列首</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FloatCell_Rowspan" xml:space="preserve">
+    <value>行跨度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_Body" xml:space="preserve">
+    <value>表体</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_Foot" xml:space="preserve">
+    <value>表脚</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_Head" xml:space="preserve">
+    <value>表头</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_BodyIsHidden" xml:space="preserve">
+    <value>隐藏表体</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_FootIsHidden" xml:space="preserve">
+    <value>隐藏表脚</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_HeadIsHidden" xml:space="preserve">
+    <value>隐藏表头</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlA_EnableHistory" xml:space="preserve">
+    <value>启用历史记忆</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_Href" xml:space="preserve">
+    <value>链接地址</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlA_ResponderKey" xml:space="preserve">
+    <value>链接页面</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlButton_AfterAction" xml:space="preserve">
+    <value>回发后动作</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlButton_ConfirmMessage" xml:space="preserve">
+    <value>确认提示信息</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlButton_Workflow" xml:space="preserve">
+    <value>执行流程</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlImg_Src" xml:space="preserve">
+    <value>文件路径</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlText_Value" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Property_Ea_Web_UI_JustifyfullPanel_Left" xml:space="preserve">
+    <value>左区</value>
+  </data>
+  <data name="Property_Ea_Web_UI_JustifyfullPanel_Right" xml:space="preserve">
+    <value>右区</value>
+  </data>
+  <data name="Property_Ea_Web_UI_MdiHead_Left" xml:space="preserve">
+    <value>左区域</value>
+  </data>
+  <data name="Property_Ea_Web_UI_MdiHead_Right" xml:space="preserve">
+    <value>右区域</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Presentation_MasterPagePresence_DisplayName" xml:space="preserve">
+    <value>布局母版名称</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Presentation_Presence_Module" xml:space="preserve">
+    <value>所属模块</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Presentation_SnippetPresence_RootControlType" xml:space="preserve">
+    <value>根控件类型</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Authentication_Login_RequirePrimaryCredential" xml:space="preserve">
+    <value>缺少必须的主身份证明资料，无法登录。</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Deployment_ApplicationPackageImport_Success" xml:space="preserve">
+    <value>应用包导入成功。</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_AuthenticationConfigurationConfigure" xml:space="preserve">
+    <value>身份认证配置</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_DiagnosisAccessItemAdd" xml:space="preserve">
+    <value>新增诊断进入项</value>
+  </data>
+  <data name="Type_Ea_Web_ControlDesktop" xml:space="preserve">
+    <value>控制面板</value>
+  </data>
+  <data name="Type_Ea_Web_Css_CssNameEnumItem" xml:space="preserve">
+    <value>系统样式名</value>
+  </data>
+  <data name="Type_Ea_Web_Css_CssNameMetaItem" xml:space="preserve">
+    <value>自定义样式名</value>
+  </data>
+  <data name="Type_Ea_Web_Css_CssNamePlainItem" xml:space="preserve">
+    <value>直接样式名</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataAdd" xml:space="preserve">
+    <value>{0}新增</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataDetail" xml:space="preserve">
+    <value>{0}详情</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataList" xml:space="preserve">
+    <value>{0}列表</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataModify" xml:space="preserve">
+    <value>{0}修改</value>
+  </data>
+  <data name="Type_Ea_Web_Deployment_ApplicationPackageImportPreview" xml:space="preserve">
+    <value>导入应用包（2/3 执行导入）</value>
+  </data>
+  <data name="Type_Ea_Web_Deployment_ApplicationPackageImportUpload" xml:space="preserve">
+    <value>导入应用包（1/3 上传）</value>
+  </data>
+  <data name="Type_Ea_Web_Diagnostics_InspectiveView" xml:space="preserve">
+    <value>检查详情</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_LogDetail" xml:space="preserve">
+    <value>日志详情</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_Add" xml:space="preserve">
+    <value>数据新增页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Any" xml:space="preserve">
+    <value>自定义页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Default" xml:space="preserve">
+    <value>首页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_Detail" xml:space="preserve">
+    <value>数据详情页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopup" xml:space="preserve">
+    <value>数据单选页（按字段）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_List" xml:space="preserve">
+    <value>数据列表页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiController" xml:space="preserve">
+    <value>多页框架主控页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_Modify" xml:space="preserve">
+    <value>数据修改页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Unauthorized" xml:space="preserve">
+    <value>您没有权限访问本页面</value>
+  </data>
+  <data name="Type_Ea_Web_My" xml:space="preserve">
+    <value>关于自己</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_MenuTree" xml:space="preserve">
+    <value>菜单树</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_MenuItem" xml:space="preserve">
+    <value>菜单项</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_Responder" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_ResponderExtension" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_ResponderMold" xml:space="preserve">
+    <value>页面类型</value>
+  </data>
+  <data name="Type_Ea_Web_Sys" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ButtonCssName" xml:space="preserve">
+    <value>按钮样式</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ControlUsualWidth" xml:space="preserve">
+    <value>常用控件宽度</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BfieldDisplayNameText" xml:space="preserve">
+    <value>字段显示名</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BfieldText" xml:space="preserve">
+    <value>字段通用查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BooleanBfieldRadioList" xml:space="preserve">
+    <value>布尔字段单选编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_Int32BfieldInput" xml:space="preserve">
+    <value>整数字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_IntCiteBfieldSelect" xml:space="preserve">
+    <value>字典字段下拉选择</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_SiciteBfieldSelect" xml:space="preserve">
+    <value>引用单表字段下拉选择</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldInput" xml:space="preserve">
+    <value>短文本字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Patterned_ConditionEditPage" xml:space="preserve">
+    <value>编辑条件</value>
+  </data>
+  <data name="Type_Ea_Web_UI_OneDimCell" xml:space="preserve">
+    <value>一维单元格</value>
+  </data>
+  <data name="Type_Ea_Web_UI_OneDimCellPanel" xml:space="preserve">
+    <value>一维单元面板</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Table" xml:space="preserve">
+    <value>表格</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableCell" xml:space="preserve">
+    <value>表单元格</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableColumn" xml:space="preserve">
+    <value>表列</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlA" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlB" xml:space="preserve">
+    <value>加粗</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlBlockquote" xml:space="preserve">
+    <value>块引用</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlButton" xml:space="preserve">
+    <value>按钮(可执行)</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlDiv" xml:space="preserve">
+    <value>块层</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlH1" xml:space="preserve">
+    <value>标题1</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlH2" xml:space="preserve">
+    <value>标题2</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlH3" xml:space="preserve">
+    <value>标题3</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlH4" xml:space="preserve">
+    <value>标题4</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlH5" xml:space="preserve">
+    <value>标题5</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlHr" xml:space="preserve">
+    <value>水平线</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlI" xml:space="preserve">
+    <value>斜体</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlIframe" xml:space="preserve">
+    <value>内嵌帧框架</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlImg" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlLabel" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlLi" xml:space="preserve">
+    <value>列表项</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlOl" xml:space="preserve">
+    <value>有序列表</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlP" xml:space="preserve">
+    <value>段落</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlPre" xml:space="preserve">
+    <value>预格式化</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlSmall" xml:space="preserve">
+    <value>小字体</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlSpan" xml:space="preserve">
+    <value>行内层</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlTextArea" xml:space="preserve">
+    <value>多行文本编辑</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlUl" xml:space="preserve">
+    <value>无序列表</value>
+  </data>
+  <data name="Type_Ea_Web_UI_JustifyfullPanel" xml:space="preserve">
+    <value>左右对齐面板</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Literal" xml:space="preserve">
+    <value>直接HTML</value>
+  </data>
+  <data name="Type_Ea_Web_UI_MasterPageHost" xml:space="preserve">
+    <value>母版布局根</value>
+  </data>
+  <data name="Type_Ea_Web_UI_MasterPagePlaceHolder" xml:space="preserve">
+    <value>母版布局占位</value>
+  </data>
+  <data name="Type_Ea_Web_UI_MdiHead" xml:space="preserve">
+    <value>多文档页头</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Pagination" xml:space="preserve">
+    <value>分页条</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Presentation_MasterPagePresence" xml:space="preserve">
+    <value>母版</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Presentation_Presence" xml:space="preserve">
+    <value>布局</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Presentation_ResponderPresence" xml:space="preserve">
+    <value>页面布局</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Presentation_SnippetPresence" xml:space="preserve">
+    <value>自定义控件</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Repeater" xml:space="preserve">
+    <value>重复容器</value>
+  </data>
+  <data name="Type_Ea_Web_UI_RepeaterItem" xml:space="preserve">
+    <value>重复项</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TemplateControl" xml:space="preserve">
+    <value>模版布局引用</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TemplateHost" xml:space="preserve">
+    <value>模版布局根</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_ModalOptions_InvalidFormat" xml:space="preserve">
+    <value>模态窗口参数“{0}”的格式错误。</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Responsive_Responder_PresenceNone" xml:space="preserve">
+    <value>无布局</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_Presentation_Presence_Existed" xml:space="preserve">
+    <value>已生成</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_Presentation_Presence_Uncreated" xml:space="preserve">
+    <value>待创建</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_Authorize" xml:space="preserve">
+    <value>设置角色权限</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_SelectRole" xml:space="preserve">
+    <value>选择待授权角色</value>
+  </data>
+  <data name="Type_Ea_Web_Data_TreeChildrenReorder" xml:space="preserve">
+    <value>树形数据排序</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_Data_TreeChildrenReorder_DirectionForUseItems" xml:space="preserve">
+    <value>上下拖动调整顺序。
+最后点击【保存】按钮。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_ControlPrimaryException_MessageTemplate" xml:space="preserve">
+    <value>控件{0}({1})执行时发生错误。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_ControlPrimaryException_MessageTemplateWithEnsureCreateChildControls" xml:space="preserve">
+    <value>控件{0}({1})执行时发生错误。
+【友情提示】这种错误有可能是该控件在使用下级控件前没有调用EnsureCreateChildControls()导致的。</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualHeight_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualHeight_Large" xml:space="preserve">
+    <value>大高度</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualHeight_Medium" xml:space="preserve">
+    <value>中高度</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualHeight_Small" xml:space="preserve">
+    <value>小高度</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualWidth_Full" xml:space="preserve">
+    <value>全宽度</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualWidth_Large" xml:space="preserve">
+    <value>大宽度</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualWidth_Medium" xml:space="preserve">
+    <value>中宽度</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlUsualWidth_Small" xml:space="preserve">
+    <value>小宽度</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_LogList" xml:space="preserve">
+    <value>日志管理</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_ControlAnatomy_NotFoundDesignableParent" xml:space="preserve">
+    <value>找不到控件{0}({1})的可设计父控件。</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PaginationFullDynamicPresence" xml:space="preserve">
+    <value>完整分页条</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopup" xml:space="preserve">
+    <value>多表数据单选页（按字段）</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Responsive_ResponderExtension_NotMeetPreconditionMessage" xml:space="preserve">
+    <value>不符合页面先决条件</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Presentation_DesigningInformation_KeyIsExisted" xml:space="preserve">
+    <value>设计标识为“{0}”的控件“{1}”已存在，不能重复添加。</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiHomeDefault" xml:space="preserve">
+    <value>默认桌面</value>
+  </data>
+  <data name="Type_Ea_Web_GetStarted" xml:space="preserve">
+    <value>初始化向导</value>
+  </data>
+  <data name="Type_Ea_Web_UnderConstruction" xml:space="preserve">
+    <value>建设中</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_SingleMdiController" xml:space="preserve">
+    <value>单页框架主控页</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataMaintenance" xml:space="preserve">
+    <value>数据维护</value>
+  </data>
+  <data name="Type_Ea_Web_ServiceDesk" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="Type_Ea_Web_Css_IMetaCssItemService" xml:space="preserve">
+    <value>样式项(模型)服务</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearance" xml:space="preserve">
+    <value>外观(表)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTable" xml:space="preserve">
+    <value>表格外观</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTableBfieldColumn" xml:space="preserve">
+    <value>表格字段列外观</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheet" xml:space="preserve">
+    <value>表单外观</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetBfieldItem" xml:space="preserve">
+    <value>表单字段项外观</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_MenuItem_AheadHtml" xml:space="preserve">
+    <value>文字前HTML</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_MenuTree_ItemCount" xml:space="preserve">
+    <value>菜单项数</value>
+  </data>
+  <data name="Enum_Ea_Web_Resource_Icons_Home" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_MenuItem_IconKey" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_OrdersEditPage" xml:space="preserve">
+    <value>编辑排序表达式</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_Css" xml:space="preserve">
+    <value>内嵌CSS</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_FormType" xml:space="preserve">
+    <value>表单类型</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_LoginPresenceProvider" xml:space="preserve">
+    <value>登录布局样板</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ControlTag_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_LogoutHyperlink" xml:space="preserve">
+    <value>注销登录链接</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Sheet" xml:space="preserve">
+    <value>表单</value>
+  </data>
+  <data name="Type_Ea_Web_Iconic_HtmlIcon" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FormGroup" xml:space="preserve">
+    <value>表单项</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlCode" xml:space="preserve">
+    <value>代码块</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlFieldset" xml:space="preserve">
+    <value>区域</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlFigcaption" xml:space="preserve">
+    <value>图像标题</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlFigure" xml:space="preserve">
+    <value>图像</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlFooter" xml:space="preserve">
+    <value>页脚</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlH6" xml:space="preserve">
+    <value>标题6</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlMark" xml:space="preserve">
+    <value>标记突出</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlNav" xml:space="preserve">
+    <value>导航区</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlStrong" xml:space="preserve">
+    <value>强调</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlTextTemplate" xml:space="preserve">
+    <value>模版文本</value>
+  </data>
+  <data name="Type_Ea_Web_UI_InbuiltCss" xml:space="preserve">
+    <value>内嵌样式</value>
+  </data>
+  <data name="Type_Ea_Web_UI_MdiFoot" xml:space="preserve">
+    <value>多文档页脚</value>
+  </data>
+  <data name="Type_Ea_Web_UI_RepeatableTabPage" xml:space="preserve">
+    <value>重复式标签</value>
+  </data>
+  <data name="Type_Ea_Web_UI_RequestedTabControl" xml:space="preserve">
+    <value>页签容器(请求式)</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlClientButton" xml:space="preserve">
+    <value>按钮(无执行)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BiciteBfieldInput" xml:space="preserve">
+    <value>引用多表编辑(弹出选择)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BooleanBfieldCheck" xml:space="preserve">
+    <value>布尔字段复选编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_ChildBfieldDynamicTable" xml:space="preserve">
+    <value>子表编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_ChildBfieldView" xml:space="preserve">
+    <value>子表查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DateTimeBfieldInput" xml:space="preserve">
+    <value>日期时间字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DecimalBfieldInput" xml:space="preserve">
+    <value>高精度字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_FileBfieldInput" xml:space="preserve">
+    <value>文件字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_FileBfieldView" xml:space="preserve">
+    <value>文件字段查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_FileListBfieldInput" xml:space="preserve">
+    <value>文件列表字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_FileListBfieldView" xml:space="preserve">
+    <value>文件列表字段查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldHtmlEdit" xml:space="preserve">
+    <value>文本字段HTML编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldHtmlView" xml:space="preserve">
+    <value>文本字段HTML查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MoneyBfieldInput" xml:space="preserve">
+    <value>金额字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_PasswordBfieldInput" xml:space="preserve">
+    <value>密码字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_SiciteBfieldInput" xml:space="preserve">
+    <value>引用单表弹出选择</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TelephoneBfieldInput" xml:space="preserve">
+    <value>电话字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldTextArea" xml:space="preserve">
+    <value>文本字段多行编辑</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_RequestParameters" xml:space="preserve">
+    <value>自定义请求参数集</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_CombRequestParameter" xml:space="preserve">
+    <value>数据键</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_Int32RequestParameter" xml:space="preserve">
+    <value>整数</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_StringRequestParameter" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Type_Ea_Web_HttpHandlerPerformance" xml:space="preserve">
+    <value>请求处理</value>
+  </data>
+  <data name="Type_Ea_Web_RequestPerformance" xml:space="preserve">
+    <value>请求</value>
+  </data>
+  <data name="Type_Ea_Web_Deployment_ApplicationPackageImportEnd" xml:space="preserve">
+    <value>导入应用包（3/3 结束）</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_IsHiddenIfEmpty" xml:space="preserve">
+    <value>为空隐藏</value>
+  </data>
+  <data name="Property_Ea_Web_UI_IDataControl_DataName" xml:space="preserve">
+    <value>数据键</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_AddResponderKey" xml:space="preserve">
+    <value>新增页</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_DefaultTable" xml:space="preserve">
+    <value>表格外观</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_DefaultSheet" xml:space="preserve">
+    <value>表单外观</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_DetailResponderKey" xml:space="preserve">
+    <value>详情页</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_ListResponderKey" xml:space="preserve">
+    <value>列表页</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_ModifyResponderKey" xml:space="preserve">
+    <value>修改页</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_PopupTablePresenceKey" xml:space="preserve">
+    <value>弹出选择表格控件</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_DatabaseDiff" xml:space="preserve">
+    <value>数据库差异检测</value>
+  </data>
+  <data name="Property_Ea_Web_Operational_IOperationControl_OperationId" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_IBfieldControl_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_Data_IEntityControl_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_IBfieldControl" xml:space="preserve">
+    <value>字段控件接口</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_IBentityOperationControl" xml:space="preserve">
+    <value>表操作控件接口</value>
+  </data>
+  <data name="Type_Ea_Web_Operational_IOperationControl" xml:space="preserve">
+    <value>操作控件接口</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_AjaxLoginBox" xml:space="preserve">
+    <value>登录框</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_AjaxLoginNameInput" xml:space="preserve">
+    <value>登录名输入</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_AjaxLoginPasswordInput" xml:space="preserve">
+    <value>登录密码输入</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_AjaxLoginStatusPanel" xml:space="preserve">
+    <value>登录状态面板</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_AjaxLoginSubmitButton" xml:space="preserve">
+    <value>登录提交按钮</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_SelectRoleTabContent" xml:space="preserve">
+    <value>选择授权角色标签内容</value>
+  </data>
+  <data name="Type_Ea_Web_Data_EdataButtonsBar" xml:space="preserve">
+    <value>数据按钮栏</value>
+  </data>
+  <data name="Type_Ea_Web_Data_EdataHyperlink" xml:space="preserve">
+    <value>单数据链接</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Offcanvas" xml:space="preserve">
+    <value>滑出面板</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_AutoNumberBfieldInput" xml:space="preserve">
+    <value>自动编号字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BfieldFormGroup" xml:space="preserve">
+    <value>字段表单项</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_FileDownloadHyperlink" xml:space="preserve">
+    <value>文件下载链接</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_FileThumb" xml:space="preserve">
+    <value>文件缩略图</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_AddOperationButton" xml:space="preserve">
+    <value>新增数据按钮(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_AddOperationHyperlink" xml:space="preserve">
+    <value>新增数据链接(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_AddOperationSelfButton" xml:space="preserve">
+    <value>新增数据按钮(操作内置数据)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel" xml:space="preserve">
+    <value>批量数据面板(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_DeleteOperationButton" xml:space="preserve">
+    <value>删除数据按钮(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_ModifyOperationButton" xml:space="preserve">
+    <value>修改数据按钮(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_TreeChildrenReorderHyperlink" xml:space="preserve">
+    <value>树形子级排序链接</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_SimpleQueryPanel" xml:space="preserve">
+    <value>快捷查询区块</value>
+  </data>
+  <data name="Type_Ea_Web_Globalization_LanguageChoice" xml:space="preserve">
+    <value>切换语言</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopupTabContent" xml:space="preserve">
+    <value>多表数据单选标签（按字段）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_SinglePickerRadio" xml:space="preserve">
+    <value>单选框</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiIframes" xml:space="preserve">
+    <value>多框架帧组</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiTabs" xml:space="preserve">
+    <value>多框架标签组</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_QueryConditionsView" xml:space="preserve">
+    <value>查询条件显示</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_UlTreeMenu" xml:space="preserve">
+    <value>无序树状菜单</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ActButton" xml:space="preserve">
+    <value>动作按钮</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ButtonsBar" xml:space="preserve">
+    <value>按钮栏</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FileInput" xml:space="preserve">
+    <value>文件选择</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlForm" xml:space="preserve">
+    <value>标签form</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlMain" xml:space="preserve">
+    <value>标签main</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlSection" xml:space="preserve">
+    <value>标签section</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PaginationFirstHyperlink" xml:space="preserve">
+    <value>第一页翻页链接</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PaginationLastHyperlink" xml:space="preserve">
+    <value>最后页翻页链接</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PaginationNumericalHyperlinks" xml:space="preserve">
+    <value>数字组翻页链接</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PaginationSetSize" xml:space="preserve">
+    <value>设置页记录数</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PagingInfoText" xml:space="preserve">
+    <value>翻页信息显示</value>
+  </data>
+  <data name="Type_Ea_Web_UI_RepeatableRequestedTabControl" xml:space="preserve">
+    <value>重复式请求型标签容器</value>
+  </data>
+  <data name="Type_Ea_Web_UI_RepeatableTabControl" xml:space="preserve">
+    <value>重复式标签容器</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TabControl" xml:space="preserve">
+    <value>页签容器</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TabPage" xml:space="preserve">
+    <value>页签页</value>
+  </data>
+  <data name="Type_Ea_Web_UI_UlTreeView" xml:space="preserve">
+    <value>无序树状列表</value>
+  </data>
+  <data name="Type_Ea_Web_UI_VerticalTreeView" xml:space="preserve">
+    <value>纵向树图</value>
+  </data>
+  <data name="Type_Ea_Web_Configuration_RequestConfiguration" xml:space="preserve">
+    <value>请求配置</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceListColumn_TextAlign" xml:space="preserve">
+    <value>水平对齐</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetItem_Colspan" xml:space="preserve">
+    <value>列跨度</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetItem_LabelIsHidden" xml:space="preserve">
+    <value>是否隐藏标签</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_EnableColResize" xml:space="preserve">
+    <value>启用列宽调整</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_EnableHighlight" xml:space="preserve">
+    <value>启用高亮选中</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetSection" xml:space="preserve">
+    <value>表单区域</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_BentitySinglePickerPopup" xml:space="preserve">
+    <value>数据单选页（按表）</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlA_CustomizedModalSize" xml:space="preserve">
+    <value>弹窗自定义大小</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlA_ModalReturnAction" xml:space="preserve">
+    <value>弹窗返回行为</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlA_UsualModalSize" xml:space="preserve">
+    <value>弹窗常用大小</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationHyperlink_Prefilling" xml:space="preserve">
+    <value>装填</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_EnablePaging" xml:space="preserve">
+    <value>启用分页</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_EnableQuery" xml:space="preserve">
+    <value>启用查询</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_FilterCondition" xml:space="preserve">
+    <value>筛选条件</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_Analysis_ByUser_UserAuthorAnalysis" xml:space="preserve">
+    <value>用户权限分析</value>
+  </data>
+  <data name="Type_Ea_Web_Docs" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_RequestParams_RequestParameter_DataType" xml:space="preserve">
+    <value>数据类型</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_RequestParams_RequestParameter_IsRequired" xml:space="preserve">
+    <value>必填</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_RequestParams_RequestParameter_IsSupportForm" xml:space="preserve">
+    <value>支持Form</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_RequestParams_RequestParameter_IsSupportQueryString" xml:space="preserve">
+    <value>支持QueryString</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_QueryString_IsRequired" xml:space="preserve">
+    <value>必填</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_QueryString_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderMold_QueryStrings" xml:space="preserve">
+    <value>内置请求参数集</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Data_GetIntIdTokens_entity" xml:space="preserve">
+    <value>字典表编号</value>
+  </data>
+  <data name="Type_Ea_Web_Data_GetIntIdTokens" xml:space="preserve">
+    <value>获取字典整数键和标志数组</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Login" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Authentication_Login_InvalidInput" xml:space="preserve">
+    <value>输入内容的格式异常，无法登录。</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_Mutate" xml:space="preserve">
+    <value>通用数据变更</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_Query" xml:space="preserve">
+    <value>通用数据查询</value>
+  </data>
+  <data name="Type_Ea_Web_Api_ApiDoc" xml:space="preserve">
+    <value>API文档</value>
+  </data>
+  <data name="Type_Ea_Web_Api_ApiDocs" xml:space="preserve">
+    <value>API文档集</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_MutateDoc" xml:space="preserve">
+    <value>通用数据变更文档</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_QueryDoc" xml:space="preserve">
+    <value>通用数据查询文档</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_DxlSampleEqlsConfig" xml:space="preserve">
+    <value>配置通用数据查询范例</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_DxlSampleEqlsAddWizard" xml:space="preserve">
+    <value>新增通用数据查询范例（选择操作）</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_EqlAddWizard" xml:space="preserve">
+    <value>新增查询向导</value>
+  </data>
+  <data name="Type_Ea_Web_Operational_OperationDisplayValuePopup" xml:space="preserve">
+    <value>选择操作</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_EmlAddWizard" xml:space="preserve">
+    <value>新增变更向导</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_DxlSampleEmlsConfig" xml:space="preserve">
+    <value>配置通用数据变更范例</value>
+  </data>
+  <data name="Type_Ea_Web_Dxl_DxlSampleEmlsAddWizard" xml:space="preserve">
+    <value>新增通用数据变更范例（选择操作）</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Data_File_FileGet_download" xml:space="preserve">
+    <value>强制为下载方式（即浏览器弹出下载提示框）</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Data_File_FileGet_id" xml:space="preserve">
+    <value>附件的主键Id</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_FileGet" xml:space="preserve">
+    <value>获取文件及图片</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_SimpleQueryPanelDynamicPresence" xml:space="preserve">
+    <value>快捷查询区块布局</value>
+  </data>
+  <data name="Type_Ea_Web_Css_ICssService" xml:space="preserve">
+    <value>样式服务</value>
+  </data>
+  <data name="Type_Ea_Web_Css_IEnumCssItemService" xml:space="preserve">
+    <value>样式项(内置)服务</value>
+  </data>
+  <data name="Type_Ea_Web_Css_INecessaryCssService" xml:space="preserve">
+    <value>样式(全局)服务</value>
+  </data>
+  <data name="Type_Ea_Web_Css_NecessaryCss" xml:space="preserve">
+    <value>样式(每页)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_IBentityAppearanceService" xml:space="preserve">
+    <value>表外观服务</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_IBfieldAppearanceService" xml:space="preserve">
+    <value>表字段外观服务</value>
+  </data>
+  <data name="Type_Ea_Web_Iconic_IIconService" xml:space="preserve">
+    <value>图标服务</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_IMenuService" xml:space="preserve">
+    <value>菜单服务</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_IResponderCacheService" xml:space="preserve">
+    <value>响应者缓存服务</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_IUrlRewritingService" xml:space="preserve">
+    <value>路径重写服务</value>
+  </data>
+  <data name="Type_Ea_Web_Script_IJavascriptAddinConstantService" xml:space="preserve">
+    <value>JS插件服务</value>
+  </data>
+  <data name="Type_Ea_Web_Script_IJavascriptAddinLangService" xml:space="preserve">
+    <value>JS插件多语言服务</value>
+  </data>
+  <data name="Type_Ea_Web_Script_IJavascriptMetaConstantService" xml:space="preserve">
+    <value>JS元模型服务</value>
+  </data>
+  <data name="Type_Ea_Web_Script_IJavascriptMetaLangService" xml:space="preserve">
+    <value>JS元模型多语言服务</value>
+  </data>
+  <data name="Type_Ea_Web_Script_IScriptService" xml:space="preserve">
+    <value>JS服务</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Presentation_IPresenceKeyService" xml:space="preserve">
+    <value>布局标识服务</value>
+  </data>
+  <data name="Type_Ea_Web_UI_Presentation_IPresenceCacheService" xml:space="preserve">
+    <value>布局缓存服务</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Configuration_DiagnosisAccessItemAdd" xml:space="preserve">
+    <value>新增诊断进入项</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Configuration_LoginableSpecializationItemAdd" xml:space="preserve">
+    <value>新增特殊用户设置</value>
+  </data>
+  <data name="Ex_Ea_Web_Responsive_ResponderMold_CheckAuthorization_IsNotDesignable" xml:space="preserve">
+    <value>当前系统未开放设计权限，不允许进入设计类页面。</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Configuration_LoginableSpecializationItemModify" xml:space="preserve">
+    <value>修改特殊用户设置</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopup" xml:space="preserve">
+    <value>数据单选页（通用）</value>
+  </data>
+  <data name="Type_Ea_Web_FileStoring_FileDiskList" xml:space="preserve">
+    <value>文件区设置</value>
+  </data>
+  <data name="Property_Ea_Web_Api_AnyApiResponderExtension_ActionSet" xml:space="preserve">
+    <value>执行动作集</value>
+  </data>
+  <data name="Property_Ea_Web_Api_AnyApiResponderExtension_RequestContentType" xml:space="preserve">
+    <value>请求内容类型</value>
+  </data>
+  <data name="Property_Ea_Web_Api_AnyApiResponderExtension_ResponseContentMode" xml:space="preserve">
+    <value>响应内容类型</value>
+  </data>
+  <data name="Type_Ea_Web_Api_AnyApi" xml:space="preserve">
+    <value>自定义API</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>引用多表弹出单选页头</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_DirectoryMenuItem" xml:space="preserve">
+    <value>目录菜单</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_MultipleResponderMenuItem" xml:space="preserve">
+    <value>多页面菜单</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_ResponderMenuItem" xml:space="preserve">
+    <value>页面菜单</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_ChildBfieldViewTableDynamicPresence" xml:space="preserve">
+    <value>子表数据表格</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_ListTableDynamicPresence" xml:space="preserve">
+    <value>数据表格</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopupTableDynamicPresence" xml:space="preserve">
+    <value>引用单表弹出选择页数据表格</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheet_Default" xml:space="preserve">
+    <value>表单默认外观</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTable_Default" xml:space="preserve">
+    <value>表格默认外观</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_Body" xml:space="preserve">
+    <value>主体区</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_Label" xml:space="preserve">
+    <value>标签区</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Presentation_SnippetPresence_DataResourceDeclaration" xml:space="preserve">
+    <value>数据上下文声明</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DataResourceMapping" xml:space="preserve">
+    <value>数据上下文映射</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTableColumn_TextAlign" xml:space="preserve">
+    <value>水平对齐</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTableBfieldColumn_ViewPresenceKey" xml:space="preserve">
+    <value>自定义控件</value>
+  </data>
+  <data name="Property_Ea_Web_UI_RequestedTabControl_DesigningActiveIndex" xml:space="preserve">
+    <value>当前设计标签</value>
+  </data>
+  <data name="Property_Ea_Web_UI_RequestedTabControl_EnablePostBack" xml:space="preserve">
+    <value>采用回发方式切换</value>
+  </data>
+  <data name="Property_Ea_Web_UI_RequestedTabControl_InitialActiveIndex" xml:space="preserve">
+    <value>初始激活标签</value>
+  </data>
+  <data name="Property_Ea_Web_UI_RequestedTabControl_RequestName" xml:space="preserve">
+    <value>指定参数名</value>
+  </data>
+  <data name="Type_Ea_Web_Data_BentityValueRangeBentityPickup" xml:space="preserve">
+    <value>选择表</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_RequestParams_RequestParameter_DefaultValueExpression" xml:space="preserve">
+    <value>缺省值</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_ExpressionReferPage" xml:space="preserve">
+    <value>表达式参考</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_RequestConfiguration_EnableLog" xml:space="preserve">
+    <value>启用日志</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_RequestConfiguration_IsLogRequestBody" xml:space="preserve">
+    <value>记录请求正文</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_RequestConfiguration_IsLogResponseBody" xml:space="preserve">
+    <value>记录响应正文</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_RequestConfiguration_LogRequestBodyMaxLength" xml:space="preserve">
+    <value>请求正文长度上限</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_RequestConfiguration_LogResponseBodyMaxLength" xml:space="preserve">
+    <value>响应正文长度上限</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataBatchProcess" xml:space="preserve">
+    <value>数据批量处理</value>
+  </data>
+  <data name="Type_Ea_Web_Scheduling_JobList" xml:space="preserve">
+    <value>任务总览</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DataToggle_Buttons" xml:space="preserve">
+    <value>按钮式选框 buttons</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DataToggle_Collapse" xml:space="preserve">
+    <value>伸展收缩 collapse</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DataToggle_Dropdown" xml:space="preserve">
+    <value>下拉菜单 dropdown</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DataToggle_List" xml:space="preserve">
+    <value>列表切换 list</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DataToggle_None" xml:space="preserve">
+    <value>&lt;无&gt;</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DataToggle_Popover" xml:space="preserve">
+    <value>弹层 popover</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DataToggle_Tooltip" xml:space="preserve">
+    <value>提示 tooltip</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetItem_EditControlType" xml:space="preserve">
+    <value>编辑控件类型</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetItem_EditPresenceKey" xml:space="preserve">
+    <value>编辑自定义控件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetItem_ViewControlType" xml:space="preserve">
+    <value>查看控件类型</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetItem_ViewPresenceKey" xml:space="preserve">
+    <value>查看自定义控件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTableColumn_ViewControlType" xml:space="preserve">
+    <value>控件类型</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_DataTarget" xml:space="preserve">
+    <value>动态:目标</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_DataToggle" xml:space="preserve">
+    <value>动态:触发</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_DataToggleType" xml:space="preserve">
+    <value>动态:触发(常用)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_FrozenEnable" xml:space="preserve">
+    <value>冻结</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_EnableTree" xml:space="preserve">
+    <value>启用树状表格</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_FrozenLeftColCount" xml:space="preserve">
+    <value>冻结:左列数</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_FrozenRightColCount" xml:space="preserve">
+    <value>冻结:右列数</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_CustomizedModalSize" xml:space="preserve">
+    <value>弹窗:窗口大小</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_EnableHistory" xml:space="preserve">
+    <value>保留历史</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_EnableUsualTargetCss" xml:space="preserve">
+    <value>目标:启用样式</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_ModalReturnAction" xml:space="preserve">
+    <value>弹窗:退出行为</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_ResponderKey" xml:space="preserve">
+    <value>链接页面</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_UsualModalSize" xml:space="preserve">
+    <value>弹窗:窗口大小(常用)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_UsualTarget" xml:space="preserve">
+    <value>目标</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlButton_FollowupAction" xml:space="preserve">
+    <value>回发后继动作</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_FrozenFootEnable" xml:space="preserve">
+    <value>冻结:表脚</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_LogDetailTimeconsuming" xml:space="preserve">
+    <value>性能分析</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_OperationResponderExtension_OperationId" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopup" xml:space="preserve">
+    <value>多表数据单选页（通用）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_GroupByPage" xml:space="preserve">
+    <value>分组报表页</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_ListResponderExtension_IsForest" xml:space="preserve">
+    <value>采用树形</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_WebFormResponderExtension_FormType" xml:space="preserve">
+    <value>Form类型</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_WebFormResponderExtension_PageStyle" xml:space="preserve">
+    <value>页面风格</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_WebFormResponderExtension" xml:space="preserve">
+    <value>传统页面</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_SiciteBfieldHyperlink" xml:space="preserve">
+    <value>引用单表链接</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_AddOperationEdataPanel" xml:space="preserve">
+    <value>新增数据面板(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_BfieldOrderToggler" xml:space="preserve">
+    <value>字段排序切换</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiHyperlink" xml:space="preserve">
+    <value>多框架帧链接</value>
+  </data>
+  <data name="Property_Ea_Web_Operational_IBentityOperationControl_OperationId" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Type_Ea_Web_Operational_IBentityOperationControl" xml:space="preserve">
+    <value>表操作控件接口</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DateTimeBfieldRollInput" xml:space="preserve">
+    <value>日期时间字段滚动编辑</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_InitialOrders" xml:space="preserve">
+    <value>初始排序</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_AjaxLoginPasswordInput_LoginOnEnter" xml:space="preserve">
+    <value>回车键登录</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_IconKey" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_IsFocus" xml:space="preserve">
+    <value>获取焦点</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInputValue__G_EmptyInputValue" xml:space="preserve">
+    <value>空输入值</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInput_EmptyInputEnable" xml:space="preserve">
+    <value>空输入允许</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInputValue__G_InitialValue" xml:space="preserve">
+    <value>初始值</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInput_DefaultCssNameEnable" xml:space="preserve">
+    <value>启用默认样式名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInput_PlaceHolder" xml:space="preserve">
+    <value>占位文字</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlDiv_EnableMasonry" xml:space="preserve">
+    <value>砖墙式排列</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DataSources" xml:space="preserve">
+    <value>数据源内容</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DataSourcesEnable" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Literal_IsDynamic" xml:space="preserve">
+    <value>动态计算</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_SelectRolePresenceProvider" xml:space="preserve">
+    <value>选择授权角色布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_AddPresenceProvider" xml:space="preserve">
+    <value>数据新增布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_DetailPresenceProvider" xml:space="preserve">
+    <value>数据详情布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_ListPresenceProvider" xml:space="preserve">
+    <value>数据批量查阅布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_ModifyPresenceProvider" xml:space="preserve">
+    <value>数据修改布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiEmptyPresenceProvider" xml:space="preserve">
+    <value>工作页面空布局</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_BooleanRequestParameter" xml:space="preserve">
+    <value>布尔</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_DateTimeRequestParameter" xml:space="preserve">
+    <value>日期时间</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_DecimalRequestParameter" xml:space="preserve">
+    <value>高精度数</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_DoubleRequestParameter" xml:space="preserve">
+    <value>双精度数</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_Int64RequestParameter" xml:space="preserve">
+    <value>长整数</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_SingleRequestParameter" xml:space="preserve">
+    <value>单精度数</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_UrlRewritingItem_Regex" xml:space="preserve">
+    <value>正则匹配</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_UrlRewritingItem_Replace" xml:space="preserve">
+    <value>替换内容</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_UrlRewritingItem_ResponderKey" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_UrlRewriting" xml:space="preserve">
+    <value>路径重写</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_UrlRewritingItem" xml:space="preserve">
+    <value>路径重写</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_UrlRewritingItem_Pattern" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_UrlRewritingPattern" xml:space="preserve">
+    <value>URL重写模板</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_PageStyle_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_PageStyle_Container" xml:space="preserve">
+    <value>定宽</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_PageStyle_Fluid" xml:space="preserve">
+    <value>流式</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_PageStyle_Height100" xml:space="preserve">
+    <value>整高</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_PageStyle_Height100R" xml:space="preserve">
+    <value>响应式整高</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_PageStyle_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormType_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormType_Multipart" xml:space="preserve">
+    <value>多部分</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormType_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormType_Normal" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationButton_Filling" xml:space="preserve">
+    <value>装填</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_DesignSpecial" xml:space="preserve">
+    <value>设计引用允许</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_PreDataSourcesEnable" xml:space="preserve">
+    <value>前置数据源</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Control_PreDataSources" xml:space="preserve">
+    <value>前置数据源内容</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_Analysis_UserAuthorAnalysisHyperlink" xml:space="preserve">
+    <value>用户权限分析链接</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Grouping_GroupByPanel" xml:space="preserve">
+    <value>分组报表面板</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Grouping_GroupBySectionDisplayNameText" xml:space="preserve">
+    <value>分组报表列显示名</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Grouping_GroupBySectionOrderToggler" xml:space="preserve">
+    <value>分组报表排序切换器</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Grouping_GroupByValueView" xml:space="preserve">
+    <value>分组报表值查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Grouping_TableGroupByColumnCell" xml:space="preserve">
+    <value>分组报表单元格</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EntityIndexDesk" xml:space="preserve">
+    <value>索引维护</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_BentityOperationSingleEdataPanel" xml:space="preserve">
+    <value>单数据面板(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_ParameterValueListPanel" xml:space="preserve">
+    <value>参数批量显示面板</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_IMenuRegion_StartResponderKey" xml:space="preserve">
+    <value>起始页</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_IMenuRegion_StartIconKey" xml:space="preserve">
+    <value>起始图标</value>
+  </data>
+  <data name="Type_Ea_Web_Nav_MenuRootItem" xml:space="preserve">
+    <value>根菜单</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdriController" xml:space="preserve">
+    <value>多页分区框架主控页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_IMenuRegion" xml:space="preserve">
+    <value>菜单分区</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataBatchModify" xml:space="preserve">
+    <value>批量修改{0}</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataBatchModifyConfirm" xml:space="preserve">
+    <value>批量修改{0}（确认）</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Maintain_EdataBatchDelete" xml:space="preserve">
+    <value>数据批量删除</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalReturnAction_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalReturnAction_RefreshOpener" xml:space="preserve">
+    <value>刷新调用页</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_Customized" xml:space="preserve">
+    <value>9.9.自定义</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_ExtraLarge" xml:space="preserve">
+    <value>5.特大</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_Full" xml:space="preserve">
+    <value>6.最大</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_Large" xml:space="preserve">
+    <value>3.大</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_Middle" xml:space="preserve">
+    <value>2.中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_NarrowLarge" xml:space="preserve">
+    <value>4.窄版大</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_OffcanvasBottom" xml:space="preserve">
+    <value>7.2.侧滑-底部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_OffcanvasLeft" xml:space="preserve">
+    <value>7.3.侧滑-左侧</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_OffcanvasRight" xml:space="preserve">
+    <value>7.4.侧滑-右侧</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_OffcanvasTop" xml:space="preserve">
+    <value>7.1.侧滑-顶部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalSize_Small" xml:space="preserve">
+    <value>1.小</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_ModalMdi" xml:space="preserve">
+    <value>弹窗:启用路径栈</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_OffcanvasSize" xml:space="preserve">
+    <value>弹窗:侧滑窗大小</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_DmLogDetail" xml:space="preserve">
+    <value>数据变动日志详情</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_DmLogList" xml:space="preserve">
+    <value>数据变动日志管理</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_PerformanceLogDetail" xml:space="preserve">
+    <value>性能日志详情</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_PerformanceLogList" xml:space="preserve">
+    <value>性能日志管理</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_RequestLogDetail" xml:space="preserve">
+    <value>请求日志详情</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_RequestLogList" xml:space="preserve">
+    <value>请求日志管理</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_Mdi" xml:space="preserve">
+    <value>多窗口新标签</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_Modal" xml:space="preserve">
+    <value>对话框</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_AddMdiHeadDynamicPresence" xml:space="preserve">
+    <value>数据新增页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_BentitySinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>弹出单选页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_DetailHeadDynamicPresence" xml:space="preserve">
+    <value>数据详情页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_GroupByHeadDynamicPresence" xml:space="preserve">
+    <value>分组报表页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_ListMdiHeadDynamicPresence" xml:space="preserve">
+    <value>数据列表页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_ModifyMdiHeadDynamicPresence" xml:space="preserve">
+    <value>数据修改页头</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_InbuiltCss" xml:space="preserve">
+    <value>样式表(内嵌)</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_SelectRoleHeadDynamicPresence" xml:space="preserve">
+    <value>设置角色权限页头</value>
+  </data>
+  <data name="Type_Ea_Web_Data_EdataButtonsBarDynamicPresence" xml:space="preserve">
+    <value>表单按钮栏编辑布局</value>
+  </data>
+  <data name="Type_Ea_Web_Data_EdataSheetEditDynamicPresence" xml:space="preserve">
+    <value>数据表单编辑布局</value>
+  </data>
+  <data name="Type_Ea_Web_Data_EdataSheetViewDynamicPresence" xml:space="preserve">
+    <value>数据表单查看布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>多目标表通用弹出单选页头(按数据)</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>引用单表弹出选择页头(按数据)</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_GroupByTableDynamicPresence" xml:space="preserve">
+    <value>分组报表格</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>引用单表弹出选择页头(按字段)</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_AjaxLoginBox_SuccessResponderKey" xml:space="preserve">
+    <value>成功后跳转页面</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInputValue__G_Autocomplete" xml:space="preserve">
+    <value>启用自动完成</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlInputValue__G_InvalidMessage" xml:space="preserve">
+    <value>校验失败提示</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_AjaxLoginErrorPanel" xml:space="preserve">
+    <value>登录错误面板</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_ColspanLg" xml:space="preserve">
+    <value>列跨度(大)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_ColspanMd" xml:space="preserve">
+    <value>列跨度(中)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_ColspanXl" xml:space="preserve">
+    <value>列跨度(加大)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_LabelIsHidden" xml:space="preserve">
+    <value>标签是否隐藏</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_LabelText" xml:space="preserve">
+    <value>标签文字</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DynamicTableBooleanBfieldColumn" xml:space="preserve">
+    <value>动态表布尔编辑列</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DynamicTableDateTimeBfieldColumn" xml:space="preserve">
+    <value>动态表日期时间编辑列</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DynamicTableNumericBfieldColumn" xml:space="preserve">
+    <value>动态表数值编辑列</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DynamicTableSiciteBfieldColumn" xml:space="preserve">
+    <value>动态表引用单表编辑列</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DynamicTableTextBfieldColumn" xml:space="preserve">
+    <value>动态表文本编辑列</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_OperationColumnEnable" xml:space="preserve">
+    <value>操作列</value>
+  </data>
+  <data name="Type_Ea_Web_Data_BooleanCheckBox" xml:space="preserve">
+    <value>布尔值参数复选框</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BooleanBfieldBadges" xml:space="preserve">
+    <value>布尔字段徽标查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_EmailBfieldInput" xml:space="preserve">
+    <value>电子邮件地址字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiIntCiteBfieldCheckBoxList" xml:space="preserve">
+    <value>多选字典复选框</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldMultipleView" xml:space="preserve">
+    <value>文本多行查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_UrlBfieldInput" xml:space="preserve">
+    <value>网址字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_FullQueryPanel" xml:space="preserve">
+    <value>高级查询区块</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_FullQueryPanelDynamicPresence" xml:space="preserve">
+    <value>高级查询区块布局</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Patterned_PatternedQueryPanel" xml:space="preserve">
+    <value>深度查询面板</value>
+  </data>
+  <data name="Type_Ea_Web_UI_CloseButton" xml:space="preserve">
+    <value>按钮关闭</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FlowCell" xml:space="preserve">
+    <value>浮动单元格</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FlowCellPanel" xml:space="preserve">
+    <value>浮动单元面板</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlClientPostButton" xml:space="preserve">
+    <value>按钮提交</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlClientResetButton" xml:space="preserve">
+    <value>按钮重置</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlDd" xml:space="preserve">
+    <value>定义描述</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlDl" xml:space="preserve">
+    <value>定义列表</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlDt" xml:space="preserve">
+    <value>定义标题</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlHeader" xml:space="preserve">
+    <value>标签header</value>
+  </data>
+  <data name="Type_Ea_Web_UI_OffcanvasToggler" xml:space="preserve">
+    <value>滑出面板触发器</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_WebConfiguration_ExpectedHosts" xml:space="preserve">
+    <value>Host限制</value>
+  </data>
+  <data name="Type_Ea_Web_Configuration_WebConfiguration" xml:space="preserve">
+    <value>Web配置</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationHyperlink_PredefinedFillingId" xml:space="preserve">
+    <value>装填预定</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationHyperlink_PredefinedFillingMapping" xml:space="preserve">
+    <value>装填预定映射</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_Add_Preprocess" xml:space="preserve">
+    <value>预处理动作集</value>
+  </data>
+  <data name="Type_Ea_Web_Data_IntIdEntryPanel" xml:space="preserve">
+    <value>字典设置入口面板</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ActionSetButton_ActionSet" xml:space="preserve">
+    <value>动作集</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ActionSetButton_TransactionEnable" xml:space="preserve">
+    <value>事务启用</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ActionSetButton" xml:space="preserve">
+    <value>动作集按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextCenter" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="Property_Ea_Web_Data_TableTreeCell_LevelOffset" xml:space="preserve">
+    <value>层级偏移</value>
+  </data>
+  <data name="Property_Ea_Web_Data_TableTreeCell_LevelWidth" xml:space="preserve">
+    <value>级宽度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableCell_EntireRow" xml:space="preserve">
+    <value>扩大到整行</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableCollapseTogglerCell_Target" xml:space="preserve">
+    <value>触发目标</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableCollapseTogglerCell_UsualTarget" xml:space="preserve">
+    <value>触发目标(常用)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_IpBfieldView" xml:space="preserve">
+    <value>IP字段查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_TableTreeCell" xml:space="preserve">
+    <value>表层次单元格</value>
+  </data>
+  <data name="Type_Ea_Web_UI_AlertCssName" xml:space="preserve">
+    <value>警示框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_AvatarCssName" xml:space="preserve">
+    <value>头像</value>
+  </data>
+  <data name="Type_Ea_Web_UI_BorderCssName" xml:space="preserve">
+    <value>边框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_BreadcrumbCssName" xml:space="preserve">
+    <value>面包屑导航</value>
+  </data>
+  <data name="Type_Ea_Web_UI_BtnCssName" xml:space="preserve">
+    <value>按钮</value>
+  </data>
+  <data name="Type_Ea_Web_UI_BtnGroupCssName" xml:space="preserve">
+    <value>按钮组</value>
+  </data>
+  <data name="Type_Ea_Web_UI_CardCssName" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="Type_Ea_Web_UI_CarouselCssName" xml:space="preserve">
+    <value>轮播</value>
+  </data>
+  <data name="Type_Ea_Web_UI_CollapseCssName" xml:space="preserve">
+    <value>折叠</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ColorCssName" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DisplayCssName" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DropdownCssName" xml:space="preserve">
+    <value>下拉菜单</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FileControlCssName" xml:space="preserve">
+    <value>文件控件</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FlexCssName" xml:space="preserve">
+    <value>弹性</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FloatCssName" xml:space="preserve">
+    <value>浮动</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FormCssName" xml:space="preserve">
+    <value>表单</value>
+  </data>
+  <data name="Type_Ea_Web_UI_InputGroupCssName" xml:space="preserve">
+    <value>输入组</value>
+  </data>
+  <data name="Type_Ea_Web_UI_JumbotronCssName" xml:space="preserve">
+    <value>巨幕</value>
+  </data>
+  <data name="Type_Ea_Web_UI_LayoutCssName" xml:space="preserve">
+    <value>布局</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ListGroupCssName" xml:space="preserve">
+    <value>列表组</value>
+  </data>
+  <data name="Type_Ea_Web_UI_MediaCssName" xml:space="preserve">
+    <value>媒体</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ModalCssName" xml:space="preserve">
+    <value>模态框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_NavbarCssName" xml:space="preserve">
+    <value>导航条</value>
+  </data>
+  <data name="Type_Ea_Web_UI_NavCssName" xml:space="preserve">
+    <value>导航</value>
+  </data>
+  <data name="Type_Ea_Web_UI_OffcanvasCssName" xml:space="preserve">
+    <value>侧滑</value>
+  </data>
+  <data name="Type_Ea_Web_UI_OverflowCssName" xml:space="preserve">
+    <value>溢出</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PageLoadingCssName" xml:space="preserve">
+    <value>页面加载</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PaginationCssName" xml:space="preserve">
+    <value>分页</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PositionCssName" xml:space="preserve">
+    <value>定位</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ProgressCssName" xml:space="preserve">
+    <value>进度条</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ScreenreaderCssName" xml:space="preserve">
+    <value>屏幕识读器</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ShadowCssName" xml:space="preserve">
+    <value>阴影</value>
+  </data>
+  <data name="Type_Ea_Web_UI_SizingCssName" xml:space="preserve">
+    <value>尺寸</value>
+  </data>
+  <data name="Type_Ea_Web_UI_SpacingCssName" xml:space="preserve">
+    <value>间隔</value>
+  </data>
+  <data name="Type_Ea_Web_UI_SpinnerCssName" xml:space="preserve">
+    <value>旋转图标</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableCollapseTogglerCell" xml:space="preserve">
+    <value>表折叠触发单元格</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableCssName" xml:space="preserve">
+    <value>表格</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TextCssName" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ToastCssName" xml:space="preserve">
+    <value>轻量弹框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TypographyCssName" xml:space="preserve">
+    <value>排版</value>
+  </data>
+  <data name="Type_Ea_Web_UI_UsualCssName" xml:space="preserve">
+    <value>辅助类</value>
+  </data>
+  <data name="Type_Ea_Web_UI_VerticalAlignCssName" xml:space="preserve">
+    <value>垂直对齐</value>
+  </data>
+  <data name="Type_Ea_Web_UI_VisibilityCssName" xml:space="preserve">
+    <value>可见性</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_EntityName" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_HeadStyle" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_Boolean" xml:space="preserve">
+    <value>布尔</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_Child" xml:space="preserve">
+    <value>子表</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_Cite" xml:space="preserve">
+    <value>引用</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_DateTime" xml:space="preserve">
+    <value>日期时间</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_Generic" xml:space="preserve">
+    <value>通用</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_Numeric" xml:space="preserve">
+    <value>数值</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BfieldControlTag_Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextDanger" xml:space="preserve">
+    <value>危险色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextDark" xml:space="preserve">
+    <value>暗色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextInfo" xml:space="preserve">
+    <value>信息色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextLight" xml:space="preserve">
+    <value>亮色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextPrimary" xml:space="preserve">
+    <value>首要色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextSecondary" xml:space="preserve">
+    <value>次要色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextSuccess" xml:space="preserve">
+    <value>成功色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextWarning" xml:space="preserve">
+    <value>警告色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsCenter" xml:space="preserve">
+    <value>容器子项对齐(居中)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsEnd" xml:space="preserve">
+    <value>容器子项对齐(结束)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsStart" xml:space="preserve">
+    <value>容器子项对齐(起始)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfCenter" xml:space="preserve">
+    <value>子项独立对齐(居中)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfEnd" xml:space="preserve">
+    <value>子项独立对齐(结束)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfStart" xml:space="preserve">
+    <value>子项独立对齐(起始)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexColumn" xml:space="preserve">
+    <value>纵向排列</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexColumnReverse" xml:space="preserve">
+    <value>纵向排列(反向)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexGrow0" xml:space="preserve">
+    <value>不扩展</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexGrow1" xml:space="preserve">
+    <value>扩展</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexRow" xml:space="preserve">
+    <value>横向排列</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexRowReverse" xml:space="preserve">
+    <value>横向排列(反向)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexShrink0" xml:space="preserve">
+    <value>不收缩</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexShrink1" xml:space="preserve">
+    <value>收缩</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentAround" xml:space="preserve">
+    <value>容器中平均分布(内容+间距相等)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentBetween" xml:space="preserve">
+    <value>容器中平均分布(间距相等)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentCenter" xml:space="preserve">
+    <value>容器的中间位置堆叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentEnd" xml:space="preserve">
+    <value>容器的结束位置堆叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentStart" xml:space="preserve">
+    <value>容器的起始位置堆叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_Body" xml:space="preserve">
+    <value>页体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_BodySheet" xml:space="preserve">
+    <value>页体表单区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_Foot" xml:space="preserve">
+    <value>页脚</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_Head" xml:space="preserve">
+    <value>页头</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_Pagination" xml:space="preserve">
+    <value>分页条区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_Query" xml:space="preserve">
+    <value>查询区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_Table" xml:space="preserve">
+    <value>表格区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PanelCssName_Query" xml:space="preserve">
+    <value>查询面板</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PanelCssName_QueryCeiling" xml:space="preserve">
+    <value>查询面板(吸顶)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PanelCssName_QueryConditions" xml:space="preserve">
+    <value>查询面板条件显示</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_PagingSize" xml:space="preserve">
+    <value>每页记录数</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Sheet_ItemDefaultColspan" xml:space="preserve">
+    <value>表单项默认跨度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TabControl_InitialActivePageName" xml:space="preserve">
+    <value>初始活动标签名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TabPage_Head" xml:space="preserve">
+    <value>标签头</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_IntCiteBfieldRadioList" xml:space="preserve">
+    <value>字典字段单选编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_NormalQueryPanelDynamicPresence" xml:space="preserve">
+    <value>通用查询面板布局</value>
+  </data>
+  <data name="Type_Ea_Web_UI_MdiPartCssName" xml:space="preserve">
+    <value>页面分区</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PanelCssName" xml:space="preserve">
+    <value>面板</value>
+  </data>
+  <data name="Property_Ea_Web_Data_IslandEdataAddButton_KeepingDataId" xml:space="preserve">
+    <value>回发保持数据Id</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_AsTreeView" xml:space="preserve">
+    <value>采用树视图</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_ChildBfieldAddPanel" xml:space="preserve">
+    <value>子表新增面板</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_ChildBfieldIslandPanel" xml:space="preserve">
+    <value>子表面板(数据岛式)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DynamicTableIntCiteBfieldColumn" xml:space="preserve">
+    <value>动态表字典编辑列</value>
+  </data>
+  <data name="Type_Ea_Web_Data_IslandEdataAddButton" xml:space="preserve">
+    <value>新增数据按钮(数据岛式)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_IslandEdataDeleteButton" xml:space="preserve">
+    <value>删除数据按钮(数据岛式)</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PartialPanel" xml:space="preserve">
+    <value>局部刷新面板</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TreeViewItem" xml:space="preserve">
+    <value>树图子项</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_MenuTree_ItemDefaultIconKey" xml:space="preserve">
+    <value>菜单项默认图标</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlFieldset_Body" xml:space="preserve">
+    <value>主体</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlFieldset_Legend" xml:space="preserve">
+    <value>头部</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ActionSetControl_ActionSet" xml:space="preserve">
+    <value>动作集</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ActionSetControl_TransactionEnable" xml:space="preserve">
+    <value>事务启用</value>
+  </data>
+  <data name="Type_Ea_Web_Data_IEntityControl" xml:space="preserve">
+    <value>表控件接口</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ActionSetControl" xml:space="preserve">
+    <value>动作集控件</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemBiciteBfieldControl" xml:space="preserve">
+    <value>引用多表字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemBooleanBfieldControl" xml:space="preserve">
+    <value>布尔字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemDateTimeBfieldControl" xml:space="preserve">
+    <value>日期时间字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemDecimalBfieldControl" xml:space="preserve">
+    <value>高精度字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemEnumBfieldControl" xml:space="preserve">
+    <value>枚举字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemInt32BfieldControl" xml:space="preserve">
+    <value>整数字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemIntCiteBfieldControl" xml:space="preserve">
+    <value>字典字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemSiciteBfieldControl" xml:space="preserve">
+    <value>引用单表字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemTextBfieldControl" xml:space="preserve">
+    <value>文本字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopupTabsPanel" xml:space="preserve">
+    <value>单选引用多表面板</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupTablePanel" xml:space="preserve">
+    <value>单选引用单表面板</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiRegion" xml:space="preserve">
+    <value>多页框架区域</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiRegionNav" xml:space="preserve">
+    <value>多页框架区域切换导航</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiRegions" xml:space="preserve">
+    <value>多页框架区域集</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlFormatText" xml:space="preserve">
+    <value>格式文本容器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyControlTag_Advanced" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyControlTag_Basic" xml:space="preserve">
+    <value>基本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyControlTag_Button" xml:space="preserve">
+    <value>按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyControlTag_Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyControlTag_Usual" xml:space="preserve">
+    <value>常用</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_DisplayNameEvaluable" xml:space="preserve">
+    <value>页面标题动态计算</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_ContentEvaluable" xml:space="preserve">
+    <value>内容动态计算</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_DesigningContent" xml:space="preserve">
+    <value>内容(设计时)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ActionSetButton_UpdateClientIsland" xml:space="preserve">
+    <value>更新页面数据岛</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlText_DesigningValue" xml:space="preserve">
+    <value>文本(设计时)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlText_Evaluable" xml:space="preserve">
+    <value>文本动态计算</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TabControl_DesigningActivePageIndex" xml:space="preserve">
+    <value>切换设计活动标签</value>
+  </data>
+  <data name="Type_Ea_Web_Data_IslandEdataSortable" xml:space="preserve">
+    <value>数据岛式数据调序</value>
+  </data>
+  <data name="Type_Ea_Web_Data_IslandEdataSortableHandle" xml:space="preserve">
+    <value>数据岛式数据调序子项</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_DataActionsBox" xml:space="preserve">
+    <value>支持全选和取消</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_DefaultCssNameEnable" xml:space="preserve">
+    <value>使用默认样式</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_EnhancePluginEnable" xml:space="preserve">
+    <value>启用增强模式</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_LiveSearch" xml:space="preserve">
+    <value>支持搜索</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_PostBackJs" xml:space="preserve">
+    <value>自定义回发脚本</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_SortEnable" xml:space="preserve">
+    <value>自动排序</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiIntCiteBfieldSelect" xml:space="preserve">
+    <value>多选字典下拉选择</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_OperationColumnStart" xml:space="preserve">
+    <value>操作列前置</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_AbstractBfieldInput__G_DataBindEnable" xml:space="preserve">
+    <value>数据绑定启用</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_AbstractTextBfieldInput__G_SuggestBfieldName" xml:space="preserve">
+    <value>内容建议取值字段</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_AbstractTextBfieldInput__G_SuggestCondition" xml:space="preserve">
+    <value>内容建议查询条件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_AbstractTextBfieldInput__G_SuggestEnable" xml:space="preserve">
+    <value>内容建议</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_AbstractTextBfieldInput__G_SuggestOperationId" xml:space="preserve">
+    <value>内容建议查询操作</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_BodyIsWrap" xml:space="preserve">
+    <value>主体区加包裹</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_ColAuto" xml:space="preserve">
+    <value>列跨度(自动)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_ActSequenceStage" xml:space="preserve">
+    <value>动作序列阶段</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_IsAddingAct" xml:space="preserve">
+    <value>动作生成</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_Prefilling" xml:space="preserve">
+    <value>预装填</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_Preprocess" xml:space="preserve">
+    <value>预处理</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_NormalQueryPanel" xml:space="preserve">
+    <value>通用查询面板</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationButton_Filling" xml:space="preserve">
+    <value>装填</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_IEntityResponderExtension_EntityName" xml:space="preserve">
+    <value>所属表</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_OperationResponderExtension_Operation" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_IslandEdata" xml:space="preserve">
+    <value>数据岛式单数据页</value>
+  </data>
+  <data name="Type_Ea_Web_Data_IslandEdataHyperlink" xml:space="preserve">
+    <value>单数据链接(数据岛式)</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_IslandEdataPresenceProvider" xml:space="preserve">
+    <value>数据岛式单数据布局</value>
+  </data>
+  <data name="Property_Ea_Web_Data_IslandEdataSortable_UsePostBack" xml:space="preserve">
+    <value>采用回发方式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_Alert" xml:space="preserve">
+    <value>警示框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertDanger" xml:space="preserve">
+    <value>警示框-危险</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertDark" xml:space="preserve">
+    <value>警示框-暗色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertDismissible" xml:space="preserve">
+    <value>警示框(可关闭)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertHeading" xml:space="preserve">
+    <value>警示框标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertInfo" xml:space="preserve">
+    <value>警示框-信息</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertLight" xml:space="preserve">
+    <value>警示框-亮色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertPrimary" xml:space="preserve">
+    <value>警示框-首要</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertSecondary" xml:space="preserve">
+    <value>警示框-次要</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertSuccess" xml:space="preserve">
+    <value>警示框-成功</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertWarning" xml:space="preserve">
+    <value>警示框-警告</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_Btn" xml:space="preserve">
+    <value>按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnCheck" xml:space="preserve">
+    <value>复选按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnPrimary" xml:space="preserve">
+    <value>首要按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnGroupCssName_BtnGroup" xml:space="preserve">
+    <value>按钮组</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnGroupCssName_BtnGroupLg" xml:space="preserve">
+    <value>按钮组(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnGroupCssName_BtnGroupSm" xml:space="preserve">
+    <value>按钮组(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnGroupCssName_BtnGroupVertical" xml:space="preserve">
+    <value>按钮组(纵向)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnGroupCssName_BtnToolbar" xml:space="preserve">
+    <value>按钮工具栏</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M0" xml:space="preserve">
+    <value>外边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M1" xml:space="preserve">
+    <value>外边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M2" xml:space="preserve">
+    <value>外边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M3" xml:space="preserve">
+    <value>外边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M4" xml:space="preserve">
+    <value>外边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M5" xml:space="preserve">
+    <value>外边距(5级)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_PagingSize" xml:space="preserve">
+    <value>每页记录数</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_ReusingCriteria" xml:space="preserve">
+    <value>支持查询重用</value>
+  </data>
+  <data name="Type_Ea_Web_UI_AccountCssName" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="Type_Ea_Web_UI_BgCssName" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_BatchChoiceEnable" xml:space="preserve">
+    <value>支持批量选择</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_IsInquiringItemCount" xml:space="preserve">
+    <value>查询记录总数</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableCheckBoxColumn" xml:space="preserve">
+    <value>表选择列</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlLabel_For" xml:space="preserve">
+    <value>关联控件</value>
+  </data>
+  <data name="Type_Ea_Web_Data_DataBatchCriteriaChoiceCheckBox" xml:space="preserve">
+    <value>查询结果全选复选框</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_Query" xml:space="preserve">
+    <value>查询面板</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryBtns" xml:space="preserve">
+    <value>查询按钮块</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryConditions" xml:space="preserve">
+    <value>查询条件显示</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryFull" xml:space="preserve">
+    <value>高级查询区</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QuerySimple" xml:space="preserve">
+    <value>快捷查询区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_DynamicTable" xml:space="preserve">
+    <value>可编辑表</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_First" xml:space="preserve">
+    <value>一级表</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_GroupBy" xml:space="preserve">
+    <value>分组表</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_Second" xml:space="preserve">
+    <value>二级表</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_Table" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableBordered" xml:space="preserve">
+    <value>表(有边框)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableBorderless" xml:space="preserve">
+    <value>表(无边框)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableDanger" xml:space="preserve">
+    <value>表(危险色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableDark" xml:space="preserve">
+    <value>表(暗色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableHover" xml:space="preserve">
+    <value>表(悬停响应)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableInfo" xml:space="preserve">
+    <value>表(信息色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableLight" xml:space="preserve">
+    <value>表(亮色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TablePrimary" xml:space="preserve">
+    <value>表(首要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableSecondary" xml:space="preserve">
+    <value>表(次要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableSm" xml:space="preserve">
+    <value>表(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableStripe" xml:space="preserve">
+    <value>表(交错背景色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableSuccess" xml:space="preserve">
+    <value>表(成功色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableTree" xml:space="preserve">
+    <value>表(树形)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableWarning" xml:space="preserve">
+    <value>表(告警色)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_EdataChoiceCollector_CheckBoxName" xml:space="preserve">
+    <value>选取框名</value>
+  </data>
+  <data name="Property_Ea_Web_Data_EdataChoiceCollector_IsShowSelectAll" xml:space="preserve">
+    <value>支持全选</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_AbstractQueryItemControl_Body" xml:space="preserve">
+    <value>内容区</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_AbstractQueryItemControl_Inline" xml:space="preserve">
+    <value>行内</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_AbstractQueryItemControl_Label" xml:space="preserve">
+    <value>标签区</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_AbstractQueryItemControl_LabelIsHidden" xml:space="preserve">
+    <value>标签隐藏</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_AbstractQueryItemControl_LabelText" xml:space="preserve">
+    <value>标签文字</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_IQueryItemControl_QueryItemId" xml:space="preserve">
+    <value>查询项</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_QueryItemBfieldControl_QueryItemId" xml:space="preserve">
+    <value>查询项</value>
+  </data>
+  <data name="Type_Ea_Web_Data_EdataCheckBox" xml:space="preserve">
+    <value>表数据选取</value>
+  </data>
+  <data name="Type_Ea_Web_Data_EdataChoiceCollector" xml:space="preserve">
+    <value>表数据选取收集</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_IQueryItemControl" xml:space="preserve">
+    <value>查询项控件</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_NonQueryItemControl" xml:space="preserve">
+    <value>自由查询项控件</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_QueryCssName" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableCheckBoxColumnDynamicPresence" xml:space="preserve">
+    <value>表选择列</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_QueryItemIntCiteBfieldControl_TargetFilterCondition" xml:space="preserve">
+    <value>目标筛选条件</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_QueryItemSiciteBfieldControl_TargetFilterCondition" xml:space="preserve">
+    <value>目标筛选条件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_ListHyperlink_TargetFilterCondition" xml:space="preserve">
+    <value>列表页初始条件</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_ShowOnDesigning" xml:space="preserve">
+    <value>设计时显示</value>
+  </data>
+  <data name="Type_Ea_Web_Data_ListHyperlink" xml:space="preserve">
+    <value>列表页链接</value>
+  </data>
+  <data name="Property_Ea_Web_Data_IslandEdataAddButton_DirtyDataResourceId" xml:space="preserve">
+    <value>指定刷新上下文</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_DynamicVisibleCondition" xml:space="preserve">
+    <value>可见条件(动态)</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_ResponderMenuItem_QueryStringFilling" xml:space="preserve">
+    <value>请求参数装填</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_QueryStringFilling" xml:space="preserve">
+    <value>请求参数装填</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_QueryStringFilling" xml:space="preserve">
+    <value>请求参数装填</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_QueryStringFillingConditionItem" xml:space="preserve">
+    <value>条件装填项</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_QueryStringFillingItem" xml:space="preserve">
+    <value>请求参数装填项</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_QueryStringFillingNormalItem" xml:space="preserve">
+    <value>通用装填项</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_DeletingPrecondition" xml:space="preserve">
+    <value>删除控制条件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BfieldText_FormatString" xml:space="preserve">
+    <value>格式文本</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BfieldText_JoinPrefix" xml:space="preserve">
+    <value>关系前缀</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ActionSetButton_UpdateOpenerClientIsland" xml:space="preserve">
+    <value>更新页面数据岛(弹出)</value>
+  </data>
+  <data name="Type_Ea_Web_Css_EnumCssItem" xml:space="preserve">
+    <value>样式项(内置)</value>
+  </data>
+  <data name="Type_Ea_Web_Css_MetaCssItem" xml:space="preserve">
+    <value>样式项(模型)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_BfieldAppearance" xml:space="preserve">
+    <value>外观(表字段)</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_RequestLogDetail2" xml:space="preserve">
+    <value>请求日志详情</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_SqlLogDetail" xml:space="preserve">
+    <value>SQL日志详情</value>
+  </data>
+  <data name="Type_Ea_Web_Logging_SqlLogList" xml:space="preserve">
+    <value>SQL日志管理</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlAttributeItem_Evaluable" xml:space="preserve">
+    <value>动态计算</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlAttributeItem_Key" xml:space="preserve">
+    <value>常用属性名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlAttributeItem_Name" xml:space="preserve">
+    <value>属性名</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlAttributeItem_Precondition" xml:space="preserve">
+    <value>先决条件</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlAttributeItem" xml:space="preserve">
+    <value>HTML属性项</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlAttributes" xml:space="preserve">
+    <value>HTML属性集</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_WidthsAdjustmentEnable" xml:space="preserve">
+    <value>启用列宽调整</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_EditSheetPresenceKey" xml:space="preserve">
+    <value>编辑表单</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_WebFormResponderExtension_FocusOrdinal" xml:space="preserve">
+    <value>聚焦控件序数</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_WebFormResponderExtension_FocusOrdinal_" xml:space="preserve">
+    <value>0表示不获得焦点，正数表示第n个控件获得焦点，负数表示倒数第n个控件获得焦点</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetItem" xml:space="preserve">
+    <value>表单项</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_SelectRoleTabsDynamicPresence" xml:space="preserve">
+    <value>选择授权角色标签动态布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupPresenceProvider" xml:space="preserve">
+    <value>数据单选页（通用）布局</value>
+  </data>
+  <data name="Type_Ea_Web_ApplicationCustomConfigure" xml:space="preserve">
+    <value>应用全局设置</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_IsInquiringItemCount" xml:space="preserve">
+    <value>查询记录总数</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_RequestConfiguration_IsLogRequestHeaders" xml:space="preserve">
+    <value>记录请求头</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_RequestConfiguration_IsLogResponseHeaders" xml:space="preserve">
+    <value>记录响应头</value>
+  </data>
+  <data name="Property_Ea_Web_HeadMetaResetting_Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Property_Ea_Web_HeadMetaResetting_ContentEvaluable" xml:space="preserve">
+    <value>内容动态计算</value>
+  </data>
+  <data name="Property_Ea_Web_HeadMetaResetting_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Property_Ea_Web_HeadMetaResetting_NameEvaluable" xml:space="preserve">
+    <value>名称动态计算</value>
+  </data>
+  <data name="Property_Ea_Web_PageTitleResetting_Subtitle" xml:space="preserve">
+    <value>子标题</value>
+  </data>
+  <data name="Property_Ea_Web_PageTitleResetting_SubtitleEvaluable" xml:space="preserve">
+    <value>子标题动态计算</value>
+  </data>
+  <data name="Property_Ea_Web_PageTitleResetting_Title" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Property_Ea_Web_PageTitleResetting_TitleEvaluable" xml:space="preserve">
+    <value>标题动态计算</value>
+  </data>
+  <data name="Type_Ea_Web_HeadMetaResetting" xml:space="preserve">
+    <value>页面META重置</value>
+  </data>
+  <data name="Type_Ea_Web_PageTitleResetting" xml:space="preserve">
+    <value>页面标题重置</value>
+  </data>
+  <data name="Type_Ea_Web_AppConfig" xml:space="preserve">
+    <value>应用基本配置</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="config_template" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\config.template.xml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;gb2312</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Sos_Message" xml:space="preserve">
+    <value>即将进入应用基础配置，请稍候……</value>
+  </data>
+  <data name="Type_Ea_Web_Sos" xml:space="preserve">
+    <value>诊断页面</value>
+  </data>
+  <data name="Type_Ea_Web_HostStopConfirm" xml:space="preserve">
+    <value>停止进程确认</value>
+  </data>
+  <data name="Type_Ea_Web_RuntimeUpdateConfirm" xml:space="preserve">
+    <value>运行库升级（确认）</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Sos_InputCodeLabel" xml:space="preserve">
+    <value>请输入诊断码（注意输错会被禁止访问）</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_WebConfigurationAuthentication_IdentityCookieName" xml:space="preserve">
+    <value>会话Cookie</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_WebConfigurationAuthentication_IdentityQueryStringName" xml:space="preserve">
+    <value>会话请求参数</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_WebConfigurationAuthentication_LoginNameCookieName" xml:space="preserve">
+    <value>登录名Cookie</value>
+  </data>
+  <data name="Property_Ea_Web_Configuration_WebConfiguration_DataIslandParamName" xml:space="preserve">
+    <value>数据岛请求参数名</value>
+  </data>
+  <data name="Type_Ea_Web_Configuration_WebConfigurationAuthentication" xml:space="preserve">
+    <value>身份认证</value>
+  </data>
+  <data name="Type_Ea_Web_UI_HtmlFieldsetLegendTitle" xml:space="preserve">
+    <value>区域标题栏</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlFieldset_CollapseEnable" xml:space="preserve">
+    <value>折叠启用</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlFieldset_CollapseInitial" xml:space="preserve">
+    <value>折叠初始值</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopupPresenceProvider" xml:space="preserve">
+    <value>多表数据单选页（通用）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_NormalHeadDynamicPresence" xml:space="preserve">
+    <value>普通页头</value>
+  </data>
+  <data name="Type_Ea_Web_RuntimeUpdate" xml:space="preserve">
+    <value>运行库升级</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_EntityControlTag_Add" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_EntityControlTag_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_EntityControlTag_Island" xml:space="preserve">
+    <value>数据岛</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_EntityControlTag_Modify" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_EntityControlTag_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_EntityControlTag_View" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_ResponderCategory_Bentity" xml:space="preserve">
+    <value>数据表类</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_ResponderCategory_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_ResponderCategory_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_EntityControlTag_General" xml:space="preserve">
+    <value>通用</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_Analysis_ByUser_UserRolesAuthorAnalysis" xml:space="preserve">
+    <value>用户权限角色分布</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_InitialOrders" xml:space="preserve">
+    <value>初始排序</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_ModifyOperationSelfButton" xml:space="preserve">
+    <value>修改数据按钮(操作不收集)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_IncludeDeleteFlag" xml:space="preserve">
+    <value>包含标记删除</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_IncludeDeleteFlag" xml:space="preserve">
+    <value>包含标记删除</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_ListResponderExtension" xml:space="preserve">
+    <value>数据列表页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupResponderExtension" xml:space="preserve">
+    <value>数据单选页（通用）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_AddResponderExtension" xml:space="preserve">
+    <value>数据新增页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_DetailResponderExtension" xml:space="preserve">
+    <value>数据详情页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_IslandEdataResponderExtension" xml:space="preserve">
+    <value>数据岛式单数据页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_ModifyResponderExtension" xml:space="preserve">
+    <value>数据修改页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopupResponderExtension" xml:space="preserve">
+    <value>多表数据单选页（按字段）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopupResponderExtension" xml:space="preserve">
+    <value>数据单选页（按字段）</value>
+  </data>
+  <data name="TypeRes_Ea_Web_StartupUtil_OtherError_Title" xml:space="preserve">
+    <value>页面发生错误</value>
+  </data>
+  <data name="TypeRes_Ea_Web_StartupUtil_OtherError_TitleMore" xml:space="preserve">
+    <value>『{0}』页面发生错误</value>
+  </data>
+  <data name="TypeRes_Ea_Web_StartupUtil_Unauthorized_Title" xml:space="preserve">
+    <value>没有权限</value>
+  </data>
+  <data name="TypeRes_Ea_Web_StartupUtil_Unauthorized_TitleMore" xml:space="preserve">
+    <value>没有权限进入『{0}』</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Sso_CheckOrLogin" xml:space="preserve">
+    <value>单点登录验证</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Sso_CheckOrLoginResponderExtension" xml:space="preserve">
+    <value>单点登录验证</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Sso_SsoConnectionSettingsConfigure" xml:space="preserve">
+    <value>单点登录连接配置</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Sso_SsoConnectionSettingsModify" xml:space="preserve">
+    <value>单点登录连接修改</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_EnumBfieldSelect" xml:space="preserve">
+    <value>枚举字段下拉选择</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_CanInvokeSso" xml:space="preserve">
+    <value>可发起单点登录</value>
+  </data>
+  <data name="Type_Ea_Web_Log4NetConfig" xml:space="preserve">
+    <value>日志配置</value>
+  </data>
+  <data name="Type_Ea_Web_DiagnosisAccessWhitelist" xml:space="preserve">
+    <value>诊断白名单</value>
+  </data>
+  <data name="Type_Ea_Web_DiagnosisAccessBlacklist" xml:space="preserve">
+    <value>诊断黑名单</value>
+  </data>
+  <data name="Type_Ea_Web_Shell" xml:space="preserve">
+    <value>命令行</value>
+  </data>
+  <data name="Property_Ea_Web_Data_TableTreeCell_ChildCountFieldName" xml:space="preserve">
+    <value>子节点数字段</value>
+  </data>
+  <data name="Property_Ea_Web_Data_TableTreeCell_TreecodeFieldName" xml:space="preserve">
+    <value>树编码字段</value>
+  </data>
+  <data name="Property_Ea_Web_Data_TableTreeCell_TreecodeSectionSize" xml:space="preserve">
+    <value>树编码节大小</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_EnableIndividuality" xml:space="preserve">
+    <value>支持个性化</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldMultiplePickerPopup" xml:space="preserve">
+    <value>多选引用单表多选页</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopup" xml:space="preserve">
+    <value>多选引用多表多选页</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Field_AbstractBfieldResponderExtension__G_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Field_AbstractBfieldResponderExtension__G_Bfield" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Field_AbstractBfieldResponderExtension__G_BfieldName" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BiciteBfieldRedirect" xml:space="preserve">
+    <value>引用多表跳转</value>
+  </data>
+  <data name="Enum_Ea_Web_Nav_MdiOpenMethod_New" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="Enum_Ea_Web_Nav_MdiOpenMethod_ActiveNew" xml:space="preserve">
+    <value>激活或新建</value>
+  </data>
+  <data name="Enum_Ea_Web_Nav_MdiOpenMethod_Active" xml:space="preserve">
+    <value>激活</value>
+  </data>
+  <data name="Enum_Ea_Web_Nav_MdiOpenMethod_Singleton" xml:space="preserve">
+    <value>单例</value>
+  </data>
+  <data name="Property_Ea_Web_Nav_UlTreeMenu_MdiOpenMethod" xml:space="preserve">
+    <value>页面打开方式</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_MdiHyperlink_MdiOpenMethod" xml:space="preserve">
+    <value>页面打开方式</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_MdiHyperlink_ResponderKey" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Literal_DesigningValue" xml:space="preserve">
+    <value>文本(设计时)</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_DataControlTargets_View" xml:space="preserve">
+    <value>查看类</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_DataControlTargets_Edit" xml:space="preserve">
+    <value>编辑类</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_DataControlTargets_Other" xml:space="preserve">
+    <value>其它类</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BiciteBfieldRedirect_Responders" xml:space="preserve">
+    <value>链接页面集</value>
+  </data>
+  <data name="Type_Ea_Web_BackupDb" xml:space="preserve">
+    <value>备份数据库</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_CollectParent" xml:space="preserve">
+    <value>收集上层数据</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiRegionNavbarCollapsedToggler" xml:space="preserve">
+    <value>导航区收缩切换</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_FullscreenButton" xml:space="preserve">
+    <value>全屏切换按钮</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_SiciteBfieldText" xml:space="preserve">
+    <value>引用单表查看</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlLiContainer_IsRepeatable" xml:space="preserve">
+    <value>重复式控件</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlLi_IsRepeatable" xml:space="preserve">
+    <value>重复式控件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BiciteBfieldText_FormatString" xml:space="preserve">
+    <value>格式文本</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BiciteBfieldText_FormatType" xml:space="preserve">
+    <value>格式类型</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BiciteBfieldText" xml:space="preserve">
+    <value>引用多表文本</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BiciteBfieldFormatType_Full" xml:space="preserve">
+    <value>完全：[引用表]引用数据标志</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BiciteBfieldFormatType_Entity" xml:space="preserve">
+    <value>引用表</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BiciteBfieldFormatType_Token" xml:space="preserve">
+    <value>引用数据标志</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BiciteBfieldFormatType_Other" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_DateTimeBfieldText" xml:space="preserve">
+    <value>日期时间字段查看</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatString" xml:space="preserve">
+    <value>格式文本</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_IsShowEdge" xml:space="preserve">
+    <value>显示边缘值</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenMin" xml:space="preserve">
+    <value>格式文本(最小值)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenMax" xml:space="preserve">
+    <value>格式文本(最大值)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenCurrentDay" xml:space="preserve">
+    <value>格式文本(本日)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenCurrentMonth" xml:space="preserve">
+    <value>格式文本(本月)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenCurrentYear" xml:space="preserve">
+    <value>格式文本(本年)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenYesterday" xml:space="preserve">
+    <value>格式文本(昨天)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_SiciteBfieldText_TargetBfieldName" xml:space="preserve">
+    <value>目标表字段</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdriControllerPresenceProvider" xml:space="preserve">
+    <value>多页分区框架主控页布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_MdiControllerPresenceProvider" xml:space="preserve">
+    <value>多页框架主控页布局</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Inner_BentityScalarBadge" xml:space="preserve">
+    <value>表标量徽标</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenTomorrow" xml:space="preserve">
+    <value>格式文本(明天)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DateTimeBfieldText_FormatStringWhenDayAfterTomorrow" xml:space="preserve">
+    <value>格式文本(后天)</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_RequestParams_DataKeyRequestParameter" xml:space="preserve">
+    <value>数据全键</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheet_ItemDefaultColspan" xml:space="preserve">
+    <value>项默认列跨度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_FormGroup_ColspanSm" xml:space="preserve">
+    <value>列跨度(小)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationHyperlink_FillingImmediately" xml:space="preserve">
+    <value>装填立即执行</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationSingleEdataPanel_Orders" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="Property_Ea_Web_UI_RadioList__G_IsPostBackOnChanged" xml:space="preserve">
+    <value>变化时回发</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_MasterPagePlaceHolder" xml:space="preserve">
+    <value>母板占位区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_PartialPanel" xml:space="preserve">
+    <value>局部刷新面板</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_ExternalPartialId" xml:space="preserve">
+    <value>目标:局部控件</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_EnableClientCache" xml:space="preserve">
+    <value>启用客户端缓存</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_EnableModuleCheck" xml:space="preserve">
+    <value>启用模块权限</value>
+  </data>
+  <data name="Type_Ea_Web_Css_MdiCss" xml:space="preserve">
+    <value>样式(标准页)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlTextAreaValue__G_PostBackValueEnable" xml:space="preserve">
+    <value>使用回发数据</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlTextAreaValue__G_Rows" xml:space="preserve">
+    <value>行数</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_AbstractBfieldInput__G_FormatString" xml:space="preserve">
+    <value>格式化字符串</value>
+  </data>
+  <data name="Property_Ea_Web_Data_IEdataControl_JoinPrefix" xml:space="preserve">
+    <value>数据关联关系</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_ListTablePresenceKey" xml:space="preserve">
+    <value>表格控件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_DetailSheetPresenceKey" xml:space="preserve">
+    <value>详情表单</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_PrefetchEnable" xml:space="preserve">
+    <value>启用预加载</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlLiContainer_ActiveToggleEnable" xml:space="preserve">
+    <value>活动切换启用</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldMarkdownView" xml:space="preserve">
+    <value>文本字段Markdown查看</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_PagingSize_" xml:space="preserve">
+    <value>为空为全局默认值</value>
+  </data>
+  <data name="Type_Ea_Web_MarkdownToRenderableHtmlExpression" xml:space="preserve">
+    <value>转换Markdown文本为可直接呈现的Html</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_MarkdownToRenderableHtmlExpression" xml:space="preserve">
+    <value>**MarkdownToRenderableHtml**(*markdown* [,*isFullPath*])
+
+转换Markdown文本为可直接呈现的Html，友情提醒：如果要使用完全路径，请确保全局设置中的互联网地址已设置。
+
+- 返回值：Html文本
+- markdown *文本* 待转换的Markdown文本
+- isFullPath *布尔* 是否使用完全路径，即包含协议头、域名和路径。本参数可省略，省略视为否。</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_GetFileUrlExpression" xml:space="preserve">
+    <value>获取附件路径</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Data_File_GetFileUrlExpression" xml:space="preserve">
+    <value>**GetFileUrl**(*fileId* [,*isFullPath*])
+
+获取附件路径，友情提醒：如果要使用完全路径，请确保全局设置中的互联网地址已设置。
+
+- 返回值：路径文本
+- fileId*Comb* 附件的Id键值
+- isFullPath *布尔* 是否使用完全路径，即包含协议头、域名和路径。本参数可省略，省略视为否。</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_EnableRowChoice" xml:space="preserve">
+    <value>启用选择列</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_EnableRowCounter" xml:space="preserve">
+    <value>启用行号列</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BiciteBfieldHyperlink" xml:space="preserve">
+    <value>引用多表链接</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BiciteBfieldHyperlink_Responders" xml:space="preserve">
+    <value>链接页面集</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_DblclickInvoke" xml:space="preserve">
+    <value>行双击触发</value>
+  </data>
+  <data name="Type_Ea_Web_UI_BatchChoiceView" xml:space="preserve">
+    <value>批量选择信息显示</value>
+  </data>
+  <data name="Property_Ea_Web_UI_BatchChoiceView_Template" xml:space="preserve">
+    <value>模版</value>
+  </data>
+  <data name="Type_Ea_Web_Diagnostics_InspectiveList" xml:space="preserve">
+    <value>检查</value>
+  </data>
+  <data name="Type_Ea_Web_DesktopDatabase" xml:space="preserve">
+    <value>数据库</value>
+  </data>
+  <data name="Type_Ea_Web_DesktopCache" xml:space="preserve">
+    <value>缓存</value>
+  </data>
+  <data name="Type_Ea_Web_DesktopEaConfiguration" xml:space="preserve">
+    <value>平台配置</value>
+  </data>
+  <data name="Type_Ea_Web_Extensive_Addins" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BooleanBfieldCheck_AsSwitch" xml:space="preserve">
+    <value>显示为开关</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BooleanBfieldCheck_EnableDefaultCssName" xml:space="preserve">
+    <value>使用默认样式名</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BooleanBfieldCheck_Inline" xml:space="preserve">
+    <value>行内控件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BooleanBfieldCheck_IsShowLabel" xml:space="preserve">
+    <value>显示标签文字</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_FocusDisable" xml:space="preserve">
+    <value>禁用焦点</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_SiciteBfieldInput_TargetOperationId" xml:space="preserve">
+    <value>目标表操作</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ButtonsBar_Left" xml:space="preserve">
+    <value>左区</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ButtonsBar_Right" xml:space="preserve">
+    <value>右区</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_BiciteBfieldHtml" xml:space="preserve">
+    <value>引用多表HTML</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BiciteBfieldHtml_HideEntityName" xml:space="preserve">
+    <value>隐藏指定表</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BiciteBfieldHtml_HideFirstCite" xml:space="preserve">
+    <value>隐藏首个引用</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_BiciteBfieldHtml_HideIfOnlyOne" xml:space="preserve">
+    <value>隐藏唯一引用</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_IEdataBfieldControl" xml:space="preserve">
+    <value>数据表字段控件接口</value>
+  </data>
+  <data name="Type_Ea_Web_UI_BatchChoice" xml:space="preserve">
+    <value>批量选择信息</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Table_Responsive" xml:space="preserve">
+    <value>响应式包装</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_ModifyOperationMultipleButton" xml:space="preserve">
+    <value>多次修改数据按钮(操作型)</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_ModifyOperationEdataPanel" xml:space="preserve">
+    <value>修改数据面板(操作型)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationMultipleButton_Filling" xml:space="preserve">
+    <value>装填</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationMultipleButton_PredefinedFillingId" xml:space="preserve">
+    <value>装填预定</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationMultipleButton_PostBackEnd" xml:space="preserve">
+    <value>完成后回发页面</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_AbstractQueryItemIntegerBfieldControl_QueryType" xml:space="preserve">
+    <value>整数查询形式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnSmall" xml:space="preserve">
+    <value>按钮小</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnLarge" xml:space="preserve">
+    <value>按钮大</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnSecondary" xml:space="preserve">
+    <value>次要按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnInfo" xml:space="preserve">
+    <value>信息按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnWarning" xml:space="preserve">
+    <value>警告按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnDanger" xml:space="preserve">
+    <value>危险按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnSuccess" xml:space="preserve">
+    <value>成功按钮</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_BentitySinglePickerPopupPresenceProvider" xml:space="preserve">
+    <value>数据单选页（按表）布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldMultiplePickerPopupPresenceProvider" xml:space="preserve">
+    <value>多选引用单表多选页布局</value>
+  </data>
+  <data name="Type_Ea_Web_Appearance_ApplicationAppearance" xml:space="preserve">
+    <value>应用外观</value>
+  </data>
+  <data name="Property_Ea_Web_Appearance_ApplicationAppearance_PaginationNavPresenceKey" xml:space="preserve">
+    <value>通用分页导航</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PaginationNav" xml:space="preserve">
+    <value>分页导航区</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Appearance_Bentitial_BentityAppearance_NormalQueryPanelPresenceKey" xml:space="preserve">
+    <value>通用查询面板控件</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlImg_EnableViewer" xml:space="preserve">
+    <value>启用图片浏览</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlImg_NullImageType" xml:space="preserve">
+    <value>空图类型</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlImg_NullText" xml:space="preserve">
+    <value>空图文字</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlImg_Alt" xml:space="preserve">
+    <value>替代文本</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Dashboard" xml:space="preserve">
+    <value>大屏页</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Dashboard_BackgroundImgSrc" xml:space="preserve">
+    <value>背景图</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DashboardPanel" xml:space="preserve">
+    <value>大屏图层</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DashboardCssName" xml:space="preserve">
+    <value>大屏样式</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DashboardPanel_Top" xml:space="preserve">
+    <value>坐标:顶</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DashboardPanel_Left" xml:space="preserve">
+    <value>坐标:左</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DashboardPanel_Width" xml:space="preserve">
+    <value>大小:宽度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DashboardPanel_Height" xml:space="preserve">
+    <value>大小:高度</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Dashboard_BackgroundColor" xml:space="preserve">
+    <value>背景颜色</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderExtension_ShowDesignEntry" xml:space="preserve">
+    <value>显示设计入口</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ScrollPanel" xml:space="preserve">
+    <value>滚动面板</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ScrollPanel_Interval" xml:space="preserve">
+    <value>间隔时长(毫秒)</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_DisableTreeOrders" xml:space="preserve">
+    <value>禁用树排序</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_AsTreeView" xml:space="preserve">
+    <value>采用树视图</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_DisableTreeOrders" xml:space="preserve">
+    <value>禁用树排序</value>
+  </data>
+  <data name="Type_Ea_Web_Css_AnyCss" xml:space="preserve">
+    <value>自定义样式表</value>
+  </data>
+  <data name="Property_Ea_Web_Css_AnyCss_ModuleIds" xml:space="preserve">
+    <value>对应模块</value>
+  </data>
+  <data name="Type_Ea_Web_DigitalIdentityCredentialConfigure" xml:space="preserve">
+    <value>正版注册</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_Int64BfieldInput" xml:space="preserve">
+    <value>长整数字段编辑</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlImg_SrcOriginal" xml:space="preserve">
+    <value>文件路径(原)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_FileThumb_EnableServerResize" xml:space="preserve">
+    <value>启用服务端缩放</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldMarkdownEdit" xml:space="preserve">
+    <value>文本字段Markdown编辑</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonFollowupAction_Reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Type_Ea_Web_Data_StringTextArea" xml:space="preserve">
+    <value>字符串参数多行编辑</value>
+  </data>
+  <data name="Type_Ea_Web_Data_DataKeyView" xml:space="preserve">
+    <value>全数据键参数查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_CombBfieldInput" xml:space="preserve">
+    <value>键值字段编辑</value>
+  </data>
+  <data name="Type_Ea_Web_DigitalIdentityCredentialImport" xml:space="preserve">
+    <value>重新导入平台证书</value>
+  </data>
+  <data name="Type_Ea_Web_RuntimeUpdateSiteSelect" xml:space="preserve">
+    <value>运行库升级（选择站点）</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlA_HrefEvaluable" xml:space="preserve">
+    <value>链接地址(动态)</value>
+  </data>
+</root>

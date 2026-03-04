@@ -1,0 +1,44 @@
+﻿.$ {
+}
+    .$ th, .$ td {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .$ tbody.empty td {
+        text-align: center;
+    }
+        .$ tbody.empty td:after {
+            content: "- 无 -";
+            color: #ccc;
+        }
+
+    .$ > thead > tr > td.row-checkbox,
+    .$ > tbody > tr > td.row-checkbox,
+    .$ > thead > tr > td.row-radio,
+    .$ > tbody > tr > td.row-radio,
+    .$ > thead > tr > td.row-counter,
+    .$ > tbody > tr > td.row-counter {
+        background-color: #f9fafb;
+        text-align: center;
+        color: #999;
+        padding-left: 0.5rem;
+        width: 2.25rem;
+    }
+
+        /* 同时存在两列时，调整两列之间的间隔 */
+        .$ > thead > tr > td.row-checkbox + .row-counter,
+        .$ > tbody > tr > td.row-checkbox + .row-counter,
+        .$ > thead > tr > td.row-radio + .row-counter,
+        .$ > tbody > tr > td.row-radio + .row-counter {
+            padding-left: 0.25rem;
+            width: 1.75rem;
+        }
+
+    .$ > thead > tr:has(.row-counter) > .row-checkbox,
+    .$ > tbody > tr:has(.row-counter) > .row-checkbox,
+    .$ > thead > tr:has(.row-counter) > .row-radio,
+    .$ > tbody > tr:has(.row-counter) > .row-radio {
+        padding-right: 0;
+        width: 1.75rem;
+    }

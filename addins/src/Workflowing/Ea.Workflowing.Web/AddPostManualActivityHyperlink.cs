@@ -1,0 +1,102 @@
+﻿using Ea.Authorization;
+using Ea.Data;
+using Ea.Web;
+using Ea.Web.Data;
+using Ea.Web.UI;
+using Ea.Workflowing.Persistent;
+using Ea.Workflowing.Runtime;
+using Ea.Xml;
+using Microsoft.VisualBasic;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ea.Workflowing.Web
+{
+    /// <summary>
+    /// 发起前加签
+    /// </summary>
+    [XmlSerializable]
+    [ControlTag(ControlTag.Entity)]
+    [GuidAttribute("5bff9c03-744c-444b-a821-fe5d11feadb5")] //039cff5b4c744b44a821fe5d11feadb5
+    public sealed class AddPostManualActivityHyperlink: AbstractHtmlA, IEntityControl, IDataControl
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public string EntityName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnoreValue("")]
+        public string DataName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void PreRendering()
+        {
+            base.PreRendering();
+
+            Edata data = DataContext.Get<Edata>(DataName);
+            WorkflowWorkItemBentitySpec bentitySpec = BentitySpec.Get<WorkflowWorkItemBentitySpec>(RunningContext);
+            if (data.EntityName != bentitySpec.EntityName)
+            {
+                SetVisible(false);
+                return;
+            }
+
+            bool isActive = data.GetBoolean(bentitySpec.IsActiveBfield.EntityFieldName);
+            bool isCompleted = data.GetBoolean(bentitySpec.IsCompletedBfield.EntityFieldName);
+            bool isInvalid = data.GetBoolean(bentitySpec.IsInvalidBfield.EntityFieldName);
+            Comb workflowInstanceId = data.GetComb(bentitySpec.WorkflowInstanceBfield.EntitySicite.LocalIdFieldName);
+            Comb activityInstanceId = data.GetComb(bentitySpec.ActivityInstanceBfield.EntitySicite.LocalIdFieldName);
+
+            // 已激活、未失效且未完成
+            if (isActive && !isInvalid && !isCompleted)
+            {
+                WorkflowInstance workflowInstance = WorkflowPersistence.Get(RunningContext, workflowInstanceId);
+                // 当前节点
+                ActivityInstance activityInstance = workflowInstance.Activities.Get(activityInstanceId);
+                if (activityInstance.IsPermitPostManualActivity(RunningContext))
+                {
+                    // 到后加签页面
+                    Href = UrlBuilder.Create<AddPostManualActivity>(Kernel)
+                        .Add(WebParms.WORKFLOW_INSTANCE, workflowInstanceId)
+                        .Add(WebParms.ACTIVITY_INSTANCE, activityInstanceId)
+                        .Add(WebParms.WORK_ITEM, data.Id)
+                        .ToAbsoluteUrl(RunningContext, Request);
+                }
+            }
+
+            if (string.IsNullOrEmpty(Href))
+            {
+                SetVisible(false);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
+        {
+            base.Initialize4NewDesigningImpl(runningContext);
+
+            AddCss(BtnCssName.Btn, BtnCssName.BtnOutlinePrimary);
+            SetContent(runningContext.GetString(ActivityType.PostManual));
+        }
+    }
+}

@@ -1,0 +1,75 @@
+﻿using Ea.Api;
+using Ea.Authorization;
+using Ea.Background.Tasking;
+using Ea.Data.Island;
+using Ea.Data.Operational;
+using Ea.Operational;
+using Ea.Web.Background.Tasking;
+using Ea.Web.Mold.Entitic;
+using System.Runtime.InteropServices;
+using System.Threading;
+
+namespace Ea.Web.Data.Operational
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [DesignIgnore]
+    [QueryString(PARAM_OPERATION, typeof(Comb), true)]
+    [QueryString(PARAM_ID, typeof(Comb), true)]
+    [QueryString(PARAM_FILLING, typeof(DataPrefilling), false)]
+    [GuidAttribute("8e429b03-96f2-4668-badc-373f31416905")] //039b428ef2966846badc373f31416905
+    public class ModifyOperationMultipleExecute : AbstractApiHandler<ApiErrCodeMsgReturn, CodeMsg>
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string PARAM_OPERATION = "op";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string PARAM_ID = "id";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string PARAM_FILLING = "filling";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override CodeMsg Process()
+        {
+            ModifyOperation modifyOperation = RunningContext.Service<IOperationService>().Get<ModifyOperation>(QueryString.Get<Comb>(PARAM_OPERATION));
+            if (!modifyOperation.Check(RunningContext, true))
+            {
+                // 提前判断无权限，提高效率
+                return CodeMsg.Create("Unauthorized", "无权限");
+            }
+
+            Edata data = Inquiry.Get(RunningContext, modifyOperation.EntityName, QueryString.Get<Comb>(PARAM_ID));
+            if (!modifyOperation.CheckDataRange(RunningContext, Principal.Current, data, true))
+            {
+                return CodeMsg.Create("Unauthorized", "无权限");
+            }
+
+            using (DataIslandBatcher dataIslandBatcher = DataIslandBatcher.OpenInherit(RunningContext, true))
+            {
+                // 装填
+                DataPrefilling dataPrefilling;
+                if (QueryString.TryGet(PARAM_FILLING, out dataPrefilling))
+                {
+                    dataPrefilling.Fill(RunningContext, data);
+                }
+                dataIslandBatcher.Modify(data.DataKey, data.Diff());
+                dataIslandBatcher.Commit();
+            }
+
+            Transact("", trc => modifyOperation.Execute(trc, data.Id));
+
+            return CodeMsg.CreateOk();
+        }
+    }
+}

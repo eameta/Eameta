@@ -1,0 +1,113 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Text;
+using Ea.Data;
+using Ea.Expressive;
+
+namespace Ea.Web.Expressive.Patterned
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    sealed class IntCiteBfieldExpressionShortcutSelect : AbstractCiteBfieldExpressionShortcutSelect<IntCiteBfield>
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expressions"></param>
+        protected override void AddDirects(ICollection<UsualExpression> expressions)
+        {
+            base.AddDirects(expressions);
+            foreach(Edata data in Bfield.GetAll(RunningContext))
+            {
+                UsualExpression usualExpression = new(data.GetToken(Kernel), ValueExpression.Create(data.IntId));
+                expressions.Add(usualExpression);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expressions"></param>
+        /// <param name="sourcePrefix"></param>
+        /// <param name="joinPrefix"></param>
+        /// <param name="field"></param>
+        protected override void AddQueriable(ICollection<UsualExpression> expressions, string sourcePrefix, string joinPrefix, EntityField field)
+        {
+            if (!Bfield.EntityIntCite.IsCompatible(field))
+            {
+                return;
+            }
+
+            VariableExpression variableExpression = new VariableName(sourcePrefix, joinPrefix, field.Name).CreateVariable();
+            expressions.Add(new UsualExpression(VariableExpressionDisplayTextUtil.Get(RunningContext, EditExpressionResource, variableExpression), variableExpression)
+            {
+                Comment = GetBentity(field.Parent.Name).GetDesigningDisplayName(RunningContext)
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expressions"></param>
+        /// <param name="sourcePrefix"></param>
+        /// <param name="joinPrefix"></param>
+        /// <param name="intCite"></param>
+        protected override void AddQueriable(ICollection<UsualExpression> expressions, string sourcePrefix, string joinPrefix, EntityIntCite intCite)
+        {
+            if (!Bfield.EntityIntCite.IsCompatible(intCite))
+            {
+                return;
+            }
+
+            VariableExpression variableExpression = new VariableName(sourcePrefix, joinPrefix, intCite.LocalIdField.Name).CreateVariable();
+            expressions.Add(new UsualExpression(VariableExpressionDisplayTextUtil.Get(RunningContext, EditExpressionResource, variableExpression), variableExpression)
+            {
+                Comment = GetBentity(intCite.Parent.Name).GetDesigningDisplayName(RunningContext)
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expressions"></param>
+        /// <param name="sourcePrefix"></param>
+        /// <param name="joinPrefix"></param>
+        /// <param name="field"></param>
+        protected override void AddVariable(ICollection<UsualExpression> expressions, string sourcePrefix, string joinPrefix, EntityField field)
+        {
+            if (!Bfield.EntityIntCite.IsCompatible(field))
+            {
+                return;
+            }
+
+            Expression variableExpression = new VariableName(sourcePrefix, joinPrefix, field.Name).CreateVariable();
+            expressions.Add(new UsualExpression(VariableExpressionDisplayTextUtil.Get(RunningContext, EditExpressionResource, variableExpression), variableExpression)
+            {
+                Comment = GetBentity(field.Parent.Name).GetDesigningDisplayName(RunningContext)
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expressions"></param>
+        /// <param name="sourcePrefix"></param>
+        /// <param name="joinPrefix"></param>
+        /// <param name="intCite"></param>
+        protected override void AddVariable(ICollection<UsualExpression> expressions, string sourcePrefix, string joinPrefix, EntityIntCite intCite)
+        {
+            if (!Bfield.EntityIntCite.IsCompatible(intCite))
+            {
+                return;
+            }
+
+            Expression variableExpression = new VariableName(sourcePrefix, joinPrefix, intCite.LocalIdField.Name).CreateVariable();
+            expressions.Add(new UsualExpression(VariableExpressionDisplayTextUtil.Get(RunningContext, EditExpressionResource, variableExpression), variableExpression)
+            {
+                Comment = GetBentity(intCite.Parent.Name).GetDesigningDisplayName(RunningContext)
+            });
+        }
+    }
+}

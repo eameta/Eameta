@@ -1,0 +1,92 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Ea.Data;
+using Ea.Expressive;
+using Ea.Web.UI;
+
+namespace Ea.Web.Expressive.Patterned
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    abstract class AbstractInt64BfieldExpressionShortcutSelect<TF> : AbstractFieldBfieldExpressionShortcutSelect<TF> where TF: AbstractInt64Bfield
+    {
+        private AbstractHtmlElementControl valueContainer;
+        private HtmlInputInt64 valueInput;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void CreateOthers()
+        {
+            base.CreateOthers();
+
+            Controls.Add(valueContainer = Create<HtmlDiv>(valueInput = new HtmlInputInt64()).AddCss(LayoutCssName.ColAuto));
+            valueInput.IsShowClientId = true;
+            valueContainer.IsShowClientId = true;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            if (InitialValue is Int64Expression value)
+            {
+                valueInput.InitialValue = value.Value;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override string GetAdvancedOptionValue()
+        {
+            if (InitialValue is Int64Expression)
+            {
+                return "##";
+            }
+            return base.GetAdvancedOptionValue();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="map"></param>
+        protected override void AddAdvancedOptionElement(IList<(ControlDataItem<string>, string)> map)
+        {
+            base.AddAdvancedOptionElement(map);
+            map.Add((new ControlDataItem<string>("指定值", "##", "高级"), valueContainer.ClientId));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expressionString"></param>
+        /// <returns></returns>
+        protected override string GetPostBackValue(string expressionString)
+        {
+            if (expressionString == "##")
+            {
+                return new Int64Expression(valueInput.GetPostBackValue()).ToString();
+            }
+            return base.GetPostBackValue(expressionString);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expressions"></param>
+        protected override void AddDirects(ICollection<UsualExpression> expressions)
+        {
+            base.AddDirects(expressions);
+            expressions.Add(new UsualExpression(GetString(UsualText.Zero), new Int64Expression(0L)));
+            expressions.Add(new UsualExpression(GetString(UsualText.Max), new Int64Expression(Int64.MaxValue)));
+            expressions.Add(new UsualExpression(GetString(UsualText.Min), new Int64Expression(Int64.MinValue)));
+        }
+    }
+}

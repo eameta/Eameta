@@ -1,0 +1,114 @@
+﻿using Ea.Json;
+using Ea.Net;
+using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Ea.Data
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("975d9103-4258-4471-a818-a7056a432108")] //03915d9758427144a818a7056a432108
+    public sealed class IdToken
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public IdToken()
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="token"></param>
+        public IdToken(Comb id, string token)
+        {
+            Id = id;
+            Token = token;
+        }
+
+        /// <summary>
+        /// 主键
+        /// </summary>
+        public Comb Id { get; set; }
+
+        /// <summary>
+        /// 标志
+        /// </summary>
+        public string Token { get; set; }
+
+        /// <summary>
+        /// HTML格式标志
+        /// </summary>
+        public string TokenHtml { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public JsonDictionary ToJson()
+        {
+            JsonDictionary json = new JsonDictionary()
+                .Add(nameof(Id), Id)
+                .Add(nameof(Token), Token ?? string.Empty);
+            if (TokenHtml != null)
+            {
+                json.Add(nameof(TokenHtml), TokenHtml);
+            }
+            return json;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="forest"></param>
+        /// <returns></returns>
+        public static List<IdToken> ToIdTokens(IRunningContext runningContext, EdataForest forest)
+        {
+            ArgumentValidation.CheckNull(nameof(forest), forest);
+            List<IdToken> idTokens = new List<IdToken>();
+            foreach(EdataTree tree in forest.Trees)
+            {
+                RecursiveTree(runningContext, tree, idTokens);
+            }
+            return idTokens;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="root"></param>
+        /// <param name="idTokens"></param>
+        private static void RecursiveTree(IRunningContext runningContext, EdataTree root, List<IdToken> idTokens)
+        {
+            idTokens.Add(new IdToken(root.Value.Id, root.Value.GetToken(runningContext.Kernel)) { TokenHtml = BuildTokenHtml(runningContext, root) });
+            foreach(EdataTree child in root.Children)
+            {
+                RecursiveTree(runningContext, child, idTokens);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="tree"></param>
+        /// <returns></returns>
+        private static string BuildTokenHtml(IRunningContext runningContext, EdataTree tree)
+        {
+            Edata data = tree.Value;
+            EntityTree entityTree = data.Entity.Tree;
+            string token = data.GetToken(runningContext.Kernel);
+            return $@"<span class=""level{data.GetInt32(entityTree.LevelFieldName)}""></span>{HttpUtil.HtmlEncode(token)}";
+        }
+    }
+}

@@ -1,0 +1,90 @@
+using Ea.Json;
+using Ea.Net;
+using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Ea.Web.UI
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [Children]
+    [HtmlTag(HtmlTag.Form)]
+    [ControlTag(ControlTag.Other)]
+    [GuidAttribute("afd77403-ac1b-4ad9-9b07-18a56118a148")] //0374d7af1bacd94a9b0718a56118a148
+    public sealed class HtmlForm : AbstractHtmlContainerElementControl
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string EVENT_INPUT_NAME = "__EVENT";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public HtmlForm()
+            : base( HtmlTag.Form )
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public FormType Type
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 是否为页面级表单
+        /// </summary>
+        [XmlIgnore]
+        public bool IsPage
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="attributes"></param>
+        protected override void PrepareAttributeJustRender(HtmlAttributes attributes)
+        {
+            base.PrepareAttributeJustRender(attributes);
+            if (IsPage)
+            {
+                attributes.Add("ea-page-form", null);
+            }
+            attributes.Add("action", Request.UnrewritedUrl);
+            attributes.Add("method", "post");
+            switch(Type)
+            {
+                case FormType.Multipart:
+                    attributes.Add("enctype", "multipart/form-data");
+                    break;
+            }
+            attributes.Add("autocomplete", "off");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected override void RenderChildren(HtmlWriter writer)
+        {
+            base.RenderChildren(writer);
+
+            writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.HIDDEN);
+            writer.AddAttribute(HtmlAttribute.Name, EVENT_INPUT_NAME);
+            writer.AddAttribute(HtmlAttribute.Id, EVENT_INPUT_NAME);
+            writer.RenderBeginTag(HtmlTag.Input);
+            writer.RenderEndTag();
+        }
+    }
+}

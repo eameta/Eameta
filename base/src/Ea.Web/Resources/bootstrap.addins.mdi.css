@@ -1,0 +1,64 @@
+/**
+    Mdi控件样式
+*/
+.ea-mdi-card-decks {
+    padding: 0 2rem 2rem 2rem;
+    overflow: scroll !important;
+}
+/* 卡片 */
+.ea-mdi-card {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+    .ea-mdi-card iframe {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border: 0;
+    }
+
+.ea-mdi-card-decks .ea-mdi-card {
+    display: inline-block;
+    width: 16rem;
+    height: 12rem;
+    margin: 0 1rem 1rem 0;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.125);
+    border-radius: .25rem;
+    box-shadow: #ddd 0px 0px 5px 0px;
+}
+
+    .ea-mdi-card-decks .ea-mdi-card:hover {
+        box-shadow: #3366bb 0px 0px 8px 0px;
+    }
+/* 卡片头 */
+.ea-mdi-card-header {
+    display: none;
+}
+
+.ea-mdi-card-decks .ea-mdi-card-header {
+    display: block;
+    padding: .75rem 1.25rem;
+    margin-bottom: 0;
+    background-color: rgba(0,0,0,.03);
+    border-bottom: 1px solid rgba(0,0,0,.125);
+}
+/**/
+.ea-mdi-hidden {
+    visibility: hidden;
+}
+
+.ea-mdi-card-decks .ea-mdi-hidden {
+    visibility: visible;
+}
+/* 工具栏 */
+.ea-mdi-card-decks .ea-mdi-toolbar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    padding: 0 0 0 2rem;
+    margin: 0 -2rem 0 -2rem;
+}

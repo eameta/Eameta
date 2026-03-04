@@ -1,0 +1,107 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Ea.Data;
+using Ea.Data.Expressive;
+using Ea.Data.Expressive.Patterned;
+using Ea.Expressive;
+using Ea.Extensive;
+using Ea.Web.UI;
+
+namespace Ea.Web.Expressive.Patterned
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [Product(typeof(BooleanBfieldExpressionPattern))]
+    sealed class BooleanBfieldExpressionPattternEdit : AbstractExpressionPatternEdit<BooleanBfieldExpressionPattern>
+    {
+        private Literal leftExpressionView;
+        private HtmlInputString leftExpressionInput;
+        private HtmlSelect<RelationalOperator> operatorSelect;
+        private BooleanBfieldExpressionShortcutSelect rightExpressionSelect;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            EnsureChildControls();
+
+            RelationalExpression relational = (RelationalExpression)Expression;
+            RelationalOperator @operator = relational is EqExpression ? RelationalOperator.Eq : RelationalOperator.Ne;
+            Expression left = relational.Left;
+            Expression right = relational.Right;
+            VariableExpression.EnsureLeftVariable(ref left, ref right);
+
+            // 左变量表达式
+            leftExpressionInput.InitialValue = left.ToString();
+            leftExpressionView.Value = VariableExpressionDisplayTextUtil.Get(RunningContext, EditExpressionResource, left);
+
+            EntityField field = EntityVariable.GetField(Service<IEntityService>().Configurator, EditExpressionResource, left.As<VariableExpression>().VariableName);
+            Bentity bentity = GetBentity(field.Parent.Name);
+            Bfield bfield;
+            if (bentity.Fields.TryGetByEntityItem(field.Name, out bfield))
+            {
+                rightExpressionSelect.Bfield = (BooleanBfield) bfield;
+            }
+
+            // 运算符
+            operatorSelect.Options.Add(new ControlDataItem<RelationalOperator>(GetString(RelationalOperator.Eq), RelationalOperator.Eq));
+            operatorSelect.Options.Add(new ControlDataItem<RelationalOperator>(GetString(RelationalOperator.Ne), RelationalOperator.Ne));
+            operatorSelect.InitialValue = @operator;
+
+            // 右表达式
+            rightExpressionSelect.EditExpressionResource = EditExpressionResource;
+            rightExpressionSelect.InitialValue = right;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="container"></param>
+        protected override void CreateFormControls(ControlCollection container)
+        {
+            container.Add(Create<HtmlLabel>(leftExpressionView = new Literal()).AddCss(LayoutCssName.ColAuto));
+            container.Add(leftExpressionInput = new HtmlInputString(HtmlInputType.Hidden));
+            leftExpressionInput.PostBackValueEnable = false;
+
+            container.Add(Create<HtmlDiv>(operatorSelect = new HtmlSelect<RelationalOperator>()).AddCss(LayoutCssName.ColAuto));
+            operatorSelect.NonselectOptionEnable = false;
+            operatorSelect.PostBackValueEnable = false;
+            operatorSelect.AddCss(ConditionEditPageCssName.Operator);
+
+            container.Add(rightExpressionSelect = new BooleanBfieldExpressionShortcutSelect());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="expression"></param>
+        /// <returns></returns>
+        protected override bool TryGetPostBackValue(out Expression expression)
+        {
+            string leftString;
+            if (!leftExpressionInput.TryGetPostBackValue(out leftString))
+            {
+                expression = null;
+                return false;
+            }
+
+            Expression left = Kernel.Plain.Deserialize<Expression>(leftString);
+            RelationalOperator @operator = operatorSelect.GetPostBackValue();
+            Expression right = rightExpressionSelect.GetPostBackValue();
+
+            if (right == null)
+            {
+                expression = null;
+                return false;
+            }
+
+            expression = (@operator == RelationalOperator.Eq ? (Expression)new EqExpression(left, right) : new NeExpression(left, right));
+            return true;
+        }
+    }
+}

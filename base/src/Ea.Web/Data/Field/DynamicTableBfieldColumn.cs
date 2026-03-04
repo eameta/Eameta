@@ -1,0 +1,141 @@
+﻿using System;
+using Ea.Data;
+using Ea.Json;
+using Ea.Net;
+using Ea.UI;
+
+namespace Ea.Web.Data.Field
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public abstract class DynamicTableBfieldColumn<T> : DynamicTableBfieldColumn
+        where T : Bfield
+    {
+        private T bfieldCache;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected T Bfield
+        {
+            get { return bfieldCache ??= (T) GetBentity(EntityName).Get(BfieldName); }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+            SetAlign();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void PreRenderOnDesigning()
+        {
+            base.PreRenderOnDesigning();
+            SetAlign();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void SetAlign()
+        {
+            switch(Bfield.GetTextAlign())
+            {
+                case TextAlign.Center:
+                    CssName.Add(TextCssName.TextCenter);
+                    break;
+
+                case TextAlign.Right:
+                    CssName.Add(TextCssName.TextEnd);
+                    break;
+
+                default:
+                    CssName.Add(TextCssName.TextStart);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected override void RenderHeadContent(HtmlWriter writer)
+        {
+            try
+            {
+                HttpUtil.HtmlEncode(Bfield.DisplayName.Get(RunningContext) ?? BfieldName, writer);
+            }
+            catch (Exception ex)
+            {
+                if (IsDesigningControl)
+                {
+                    HttpUtil.HtmlEncode($"{BfieldName}", writer);
+                }
+                Register(ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="columnOptions"></param>
+        /// <param name="bentityRuntimeAccess"></param>
+        protected override void BuildColumnOptions(JsonDictionary columnOptions, BentityRuntimeAccess bentityRuntimeAccess)
+        {
+            base.BuildColumnOptions(columnOptions, bentityRuntimeAccess);
+
+            JsonArray fields = new JsonArray();
+            foreach(EntityField entityField in Bfield.EntityFields)
+            {
+                fields.Add(entityField.Name);
+            }
+            columnOptions.Add("fields", fields)
+                .Add("bfield", Bfield.Name)
+                .Add("align", Bfield.GetTextAlign().ToString());
+
+            BfieldRuntimeAccess bfieldRuntimeAccess = bentityRuntimeAccess.EnsureGet(Bfield.Name);
+            columnOptions.Add("readable", bfieldRuntimeAccess.IsReadable());
+
+            if (Bfield.GetIsInputable(RunningContext))
+            {
+                columnOptions.Add("writable", bfieldRuntimeAccess.IsWritable())
+                    .Add("dynamicEditable", bfieldRuntimeAccess.IsDynamic);
+            }
+            else
+            {
+                columnOptions.Add("writable", false)
+                    .Add("dynamicEditable", false);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public abstract class DynamicTableBfieldColumn : DynamicTableColumn, IBfieldControl
+    {
+        /// <summary>
+        /// 实体表名
+        /// </summary>
+        public string EntityName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 表字段名
+        /// </summary>
+        public string BfieldName
+        {
+            get;
+            set;
+        }
+    }
+}

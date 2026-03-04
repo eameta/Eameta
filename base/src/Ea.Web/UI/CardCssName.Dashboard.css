@@ -1,0 +1,10 @@
+﻿.$ {
+
+}
+
+    .$ .card {
+        border: 0;
+        background-color: #fff;
+        margin-bottom: 1.5rem;
+        box-shadow: 0px 0 30px rgba(1, 41, 112, 0.1);
+    }

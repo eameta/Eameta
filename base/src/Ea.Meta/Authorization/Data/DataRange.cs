@@ -1,0 +1,100 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Data;
+using Ea.Expressive;
+using Ea.Globalization;
+using Ea.Meta;
+using Ea.Xml;
+
+namespace Ea.Authorization.Data
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [MetaModelRequires(typeof(Bentity))]
+    public abstract class DataRange : PrimaryMetaModelWithDisplayNameCombIdentified
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        internal const string META_PATH_ROOT = @"Authorization\Data\Range";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal static readonly IList<DataRange> EmptyRanges = new List<DataRange>().AsReadOnly();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string EntityName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        public Bentity Bentity
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public abstract Expression GetCondition();
+
+        #region 模型方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override string BuildMetaPath()
+        {
+            return MetaUtil.Combine(META_PATH_ROOT, EntityName, Plain.Serialize(Id));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected override string InnerGetDesigningDisplayName(IRunningContext runningContext)
+        {
+            return DisplayName.Get(runningContext) ?? base.InnerGetDesigningDisplayName(runningContext);
+        }
+
+        #endregion
+
+        #region 初始化
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        internal void InternalInitialize(IRunningContext runningContext)
+        {
+            Initialize(runningContext);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void Initialize(IRunningContext runningContext)
+        {
+            base.Initialize(runningContext);
+            Bentity = runningContext.Service<IBentityService>().Get(EntityName);
+        }
+
+        #endregion
+    }
+}

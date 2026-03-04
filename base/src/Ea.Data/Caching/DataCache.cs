@@ -1,0 +1,219 @@
+﻿using Ea.Caching;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ea.Data.Caching
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    sealed class DataCache
+    {
+        private readonly TokenCacheVisitor token;
+        private readonly Token2CacheVisitor token2;
+        private readonly EdataCacheVisitor edata;
+        private readonly CriteriaCacheVisitor criteria;
+        private readonly CriteriaCacheScalarsVisitor criteriaScalars;
+        private readonly CriteriaCacheScalarVisitor criteriaScalar;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="cache"></param>
+        internal DataCache(IRunningContext runningContext, ITaggedCache cache)
+        {
+            ActualCache = cache;
+            RunningContext = runningContext;
+
+            token = new TokenCacheVisitor() { KeyPrefix = "Tkn", Owner = this};
+            token2 = new Token2CacheVisitor() { KeyPrefix = "Tkn2", Owner = this };
+            edata = new EdataCacheVisitor() { KeyPrefix = "Eda", Owner = this };
+            criteria = new CriteriaCacheVisitor() { KeyPrefix = "Cta", Owner = this };
+            criteriaScalars = new CriteriaCacheScalarsVisitor() { KeyPrefix = "Slrs", Owner = this };
+            criteriaScalar = new CriteriaCacheScalarVisitor() { KeyPrefix = "Slr", Owner = this };
+        }
+
+        /// <summary>
+        /// 运行上下文
+        /// </summary>
+        public IRunningContext RunningContext
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public ITaggedCache ActualCache
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal TokenCacheVisitor Token
+        {
+            get { return token; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal Token2CacheVisitor Token2
+        {
+            get { return token2; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal EdataCacheVisitor Edata
+        {
+            get{ return edata; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal CriteriaCacheVisitor Criteria
+        {
+            get { return criteria; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal CriteriaCacheScalarsVisitor Scalars
+        {
+            get { return criteriaScalars; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal CriteriaCacheScalarVisitor Scalar
+        {
+            get { return criteriaScalar; }
+        }
+
+        #region 刷新缓存
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tag"></param>
+        internal void RemoveByTag(string tag)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(tag);
+#endif
+            ActualCache.RemoveByTag(tag);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dataKey"></param>
+        internal void RemoveByDataKey(DataKey dataKey)
+        {
+            Debug.Assert(!dataKey.IsEmpty);
+            Do(delegate (ITaggedCache cache)
+            {
+                //
+                cache.RemoveByTag(BuildTagByDataKey(dataKey));
+                cache.RemoveByTag(BuildTagByEntity(dataKey.EntitySn, DataCacheEntityTagType.Every));
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="data"></param>
+        internal void RemoveByEdata(Edata data)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(data);
+#endif
+            Do(delegate (ITaggedCache cache)
+            {
+                if (data.Entity.HasIdField)
+                {
+                    cache.RemoveByTag(BuildTagByDataKey(data.DataKey));
+                    cache.RemoveByTag(BuildTagByEntity(data.EntitySn, DataCacheEntityTagType.Every));
+                }
+                else
+                {
+                    cache.RemoveByTag(BuildTagByEntity(data.EntitySn, DataCacheEntityTagType.Special));
+                    cache.RemoveByTag(BuildTagByEntity(data.EntitySn, DataCacheEntityTagType.Every));
+                }
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entitySn"></param>
+        public void RemoveByEntity(int entitySn)
+        {
+            Do(delegate (ITaggedCache cache)
+            {
+                cache.RemoveByTag(BuildTagByEntity(entitySn, DataCacheEntityTagType.Special));
+                cache.RemoveByTag(BuildTagByEntity(entitySn, DataCacheEntityTagType.Every));
+            });
+        }
+
+        #endregion
+
+        #region 工具方法
+
+        /// <summary>
+        /// 组装实体型标签
+        /// </summary>
+        /// <param name="entitySn"></param>
+        /// <param name="tagType"></param>
+        /// <returns></returns>
+        internal static string BuildTagByEntity(int entitySn, DataCacheEntityTagType tagType)
+        {
+            return tagType == DataCacheEntityTagType.Every ? Plain.Serialize(entitySn) : string.Format("{0}#{1}", entitySn, tagType);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <returns></returns>
+        internal static string BuildTagByDataKey(DataKey dataKey)
+        {
+            return dataKey.ToString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dataIntKey"></param>
+        /// <returns></returns>
+        internal static string BuildTagByDataIntKey(DataIntKey dataIntKey)
+        {
+            return dataIntKey.ToString();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="handler"></param>
+        private void Do(Action<ITaggedCache> handler)
+        {
+            Debug.Assert(handler != null);
+            handler(ActualCache);
+        }
+    }
+}

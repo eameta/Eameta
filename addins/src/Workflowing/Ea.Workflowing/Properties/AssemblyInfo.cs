@@ -1,0 +1,13 @@
+using Ea;
+using Ea.Workflowing.Properties;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+// 有关程序集的一般信息由以下
+// 控制。更改这些特性值可修改
+// 与程序集关联的信息。
+[assembly: AssemblyTitle("Ea.Workflowing")]
+[assembly: AssemblyDescription("")]
+[assembly: Addin("037c3a6753a6184c8d8b808946025645", typeof(Resources), AddinTypes.Web, null, null)]
+[assembly: InternalsVisibleTo("Ea.Workflowing.Design, PublicKey=0024000004800000940000000602000000240000525341310004000001000100157cb1ead330c03e2498df396fa89f194945dad7ff81255e20ac39aef854b52afd0db70b009f94114bc913afaf9b1ffe3636c68f8b34848ba2ea9c59fc7a63ef67820794bd7144c09e8759a2b10218845c9cf986cf62c3c154d6ded942881a53a438367318d75056bcc3dd59954caa90b5200db8404298e525a5d6677ebfedc2")]

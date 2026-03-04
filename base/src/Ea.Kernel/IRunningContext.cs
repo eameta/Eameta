@@ -1,0 +1,311 @@
+using System;
+using Ea.Data;
+using Ea.Globalization;
+using Ea.Logging;
+
+namespace Ea
+{
+    /// <summary>
+    /// 运行上下文
+    /// </summary>
+    public interface IRunningContext: IDisposable
+    {
+        /// <summary>
+        /// 运行上下文启动时间
+        /// </summary>
+        DateTime StartingTime
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 备注（主要用于事务处理）
+        /// </summary>
+        string Comment
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 内核
+        /// </summary>
+        Kernel Kernel
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 简单强类型数据转换器
+        /// </summary>
+        Plain Plain
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 日志上下文（这里为加速缓存）
+        /// </summary>
+        LogContext LogContext
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        ResourceManager Resource
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 开始事务模式
+        /// </summary>
+        /// <param name="comment"></param>
+        /// <returns></returns>
+        ITransactionalRunningContext BeginTransaction(string comment);
+
+        /// <summary>
+        /// 是否在事务中
+        /// </summary>
+        bool IsInTransaction
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 获取执行器
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        T Actuator<T>();
+
+        /// <summary>
+        /// 获取执行器
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="subkey"></param>
+        /// <returns></returns>
+        T Actuator<T>(object subkey);
+
+        /// <summary>
+        /// 尝试释放执行器，正在事务中时不执行，不抛出异常（释放昂贵资源，比如：数据库连接等）
+        /// </summary>
+        void TryReleaseActuators();
+
+        /// <summary>
+        /// 获取服务
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        T Service<T>();
+
+        /// <summary>
+        /// 释放服务
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        void ReleaseService<T>();
+
+        #region 执行类
+
+        /// <summary>
+        /// 获取正在执行的命令，没有则返回空
+        /// </summary>
+        /// <returns></returns>
+        public ICommand GetCurrentExecuting();
+
+        /// <summary>
+        /// 获取正在执行的根命令，没有则返回空
+        /// </summary>
+        /// <returns></returns>
+        public ICommand GetRootExecuting();
+
+        /// <summary>
+        /// 执行命令
+        /// </summary>
+        /// <param name="command"></param>
+        void Execute(ICommand command);
+
+        /// <summary>
+        /// 执行命令
+        /// </summary>
+        /// <param name="commands"></param>
+        void Execute(params ICommand[] commands);
+
+        /// <summary>
+        /// 指定标识命令是否已执行
+        /// </summary>
+        /// <param name="identity"></param>
+        /// <returns></returns>
+        bool IsExecuted(string identity);
+
+        #endregion
+
+        #region 执行命令事件处理
+
+        /// <summary>
+        /// 执行命令前调用（比如：检查无限循环）
+        /// </summary>
+        /// <param name="command"></param>
+        void OnExecutingCommand(ICommand command);
+
+        /// <summary>
+        /// 执行命令后调用
+        /// </summary>
+        /// <param name="command"></param>
+        void OnExecutedCommand(ICommand command);
+
+        #endregion
+
+        #region 事务类
+
+        /// <summary>
+        /// 以事务方式执行命令
+        /// </summary>
+        /// <param name="command"></param>
+        void Transact(ICommand command);
+
+        /// <summary>
+        /// 以事务方式执行命令
+        /// </summary>
+        /// <param name="comment"></param>
+        /// <param name="command"></param>
+        void Transact(string comment, ICommand command);
+
+        /// <summary>
+        /// 以事务方式执行命令
+        /// </summary>
+        /// <param name="commands"></param>
+        void Transact(params ICommand[] commands);
+
+        /// <summary>
+        /// 以事务方式执行命令
+        /// </summary>
+        /// <param name="comment"></param>
+        /// <param name="commands"></param>
+        void Transact(string comment, params ICommand[] commands);
+
+        /// <summary>
+        /// 以事务方式执行指定方法
+        /// </summary>
+        /// <param name="comment"></param>
+        /// <param name="handler"></param>
+        void Transact(string comment, Action<ITransactionalRunningContext> handler);
+
+        #endregion
+
+        #region 存取对象方法
+
+        /// <summary>
+        /// 设置对象
+        /// </summary>
+        /// <param name="name">名称</param>
+        /// <param name="value">值（允许为空）</param>
+        void SetObject(string name, object value);
+
+        /// <summary>
+        /// 获取指定对象
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns>找不到时返回null</returns>
+        object GetObject(string name);
+
+        /// <summary>
+        /// 获取指定对象，没有时调用方法创建
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="handler"></param>
+        /// <returns></returns>
+        object GetObject(string name, Func<object> handler);
+
+        /// <summary>
+        /// 暂存设计中的主元模型（防止重复获取模型导致死循环）
+        /// </summary>
+        /// <param name="primaryMetaModel"></param>
+        void SetTemporary(IPrimaryMetaModel primaryMetaModel);
+
+        /// <summary>
+        /// 获取暂存的设计中的主元模型
+        /// </summary>
+        /// <param name="metaPath"></param>
+        /// <param name="primaryMetaModel"></param>
+        /// <returns></returns>
+        bool TryGetTemporary(string metaPath, out IPrimaryMetaModel primaryMetaModel);
+
+        #endregion
+
+        /// <summary>
+        /// 获取资源文本
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        string GetString(object value);
+
+        #region 数据岛相关
+
+        /// <summary>
+        /// 创建新数据岛，并绑定到运行上下文，并返回该数据岛
+        /// </summary>
+        /// <returns></returns>
+        IDataIsland CreateDataIsland();
+
+        /// <summary>
+        /// 删除当前数据岛，如果当前没有数据岛，则抛出异常
+        /// </summary>
+        /// <returns></returns>
+        IDataIsland DeleteDataIsland();
+
+        /// <summary>
+        /// 绑定已有数据岛到运行上下文，并返回该数据岛
+        /// </summary>
+        /// <param name="dataIslandId"></param>
+        /// <returns></returns>
+        IDataIsland BindDataIsland(Comb dataIslandId);
+
+        /// <summary>
+        /// 是否有数据岛
+        /// </summary>
+        /// <returns></returns>
+        bool HasDataIsland();
+
+        /// <summary>
+        /// 获取已绑定到运行上下文的数据岛，没有则抛出异常
+        /// </summary>
+        /// <returns></returns>
+        IDataIsland GetDataIsland();
+
+        /// <summary>
+        /// 确保运行上下文的数据岛，并返回（有则返回，没有则创建并返回）
+        /// </summary>
+        /// <returns></returns>
+        IDataIsland EnsureDataIsland();
+
+        /// <summary>
+        /// 获取已绑定到运行上下文的数据岛，没有时返回空值
+        /// </summary>
+        /// <returns></returns>
+        IDataIsland NullSafeGetDataIsland();
+
+        /// <summary>
+        /// 继承当前数据岛为事务型数据岛；如当前无数据岛，则新增空数据岛并继承空数据岛为事务型数据岛
+        /// </summary>
+        /// <returns></returns>
+        /// <remarks>继承出的事务型数据岛为空数据岛，原数据岛为上一层</remarks>
+        IDataIslandTransaction InheritDataIslandTransaction();
+
+        /// <summary>
+        /// 转换当前数据岛为事务型数据岛；如当前无数据岛，则新建数据岛并转换为事务型数据岛
+        /// </summary>
+        /// <returns></returns>
+        /// <remarks>转换出的事务型数据岛为原数据岛的数据</remarks>
+        IDataIslandTransaction ConvertDataIslandTransaction();
+
+        /// <summary>
+        /// 展平并保存当前数据岛
+        /// </summary>
+        /// <returns></returns>
+        IDataIsland SaveDataIsland();
+
+        #endregion
+    }
+}

@@ -1,0 +1,155 @@
+using Ea.Authentication;
+using Ea.Web.Authentication;
+using Ea.Web.Css;
+using Ea.Web.Resource;
+using Ea.Web.Script;
+using Microsoft.Extensions.Configuration;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net.NetworkInformation;
+using System.Reflection;
+using System.Xml;
+
+namespace Ea.Web
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public sealed class WebConfigurationSection: IConfigurationInitialization
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        private const string SECTIOIN_NAME = "Ea.Web";
+
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private readonly WebResourcePropertyCollection resources = new WebResourcePropertyCollection();
+        private bool initialized;
+
+        private List<FileSystemWatcher> watchers;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public WebConfigurationSection()
+        {
+        }
+
+        /// <summary>
+        /// 错误信息
+        /// </summary>
+        public string Error
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 侦听资源文件，没有则不侦听
+        /// </summary>
+        internal void ListenResources()
+        {
+            if (!DebugResource || Resources.Count == 0)
+            {
+                return;
+            }
+
+            Dictionary<string, HashSet<string>> directories = new Dictionary<string, HashSet<string>>();
+            foreach(WebResourceProperty resource in Resources)
+            {
+                string directoryPath = Path.GetDirectoryName(resource.Path);
+                CUtil.EnsureHashSet(directories, directoryPath).Add("*" + Path.GetExtension(resource.Path));
+            }
+
+            watchers = new List<FileSystemWatcher>();
+            foreach (var dir in directories)
+            {
+                try
+                {
+                    FileSystemWatcher watcher = new FileSystemWatcher(dir.Key);
+                    watcher.NotifyFilter = NotifyFilters.LastWrite;
+                    watcher.Filter = "*";
+                    watcher.Changed += OnChanged;
+                    watcher.IncludeSubdirectories = false;
+                    watcher.EnableRaisingEvents = true;
+                    watchers.Add(watcher);
+                }
+                catch(Exception ex)
+                {
+                    Logger.Warn($"Fail to watch directory \"{dir.Key}\".", ex);
+                }
+                Logger.DebugFormat("Watch directory \"{0}\".", dir.Key);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnChanged(object sender, FileSystemEventArgs e)
+        {
+            if (e.ChangeType != WatcherChangeTypes.Changed)
+            {
+                return;
+            }
+
+            Logger.InfoFormat("File \"{0}\" changed.", e.FullPath);
+            using (IRunningContext runningContext = Kernel.CreateRunningContext($"{nameof(WebConfigurationSection)} {nameof(OnChanged)}"))
+            {
+                WebResourceManager.ReleaseInstance(runningContext.Kernel);
+                ScriptResourceManager.ReleaseInstance(runningContext);
+                CssResourceManager.ReleaseInstance(runningContext);
+            }
+        }
+
+        /// <summary>
+        /// 调试资源文件（包括样式文件、脚本文件）
+        /// </summary>
+        public bool DebugResource
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public WebResourcePropertyCollection Resources
+        {
+            get { return resources; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="section"></param>
+        void IConfigurationInitialization.EnsureInitialized(IConfigurationSection section)
+        {
+            if (initialized)
+            {
+                return;
+            }
+
+            WebResourceProperty[] webResourceProperties = section.GetSection($"{nameof(Resources)}:Resource").Get<WebResourceProperty[]>();
+            if (webResourceProperties != null && webResourceProperties.Length > 0)
+            {
+                resources.AddRange(webResourceProperties);
+            }
+
+            ListenResources();
+
+            initialized = true;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public static WebConfigurationSection GetCurrent()
+        {
+            return ConfigurationAccessor.GetSection<WebConfigurationSection>(SECTIOIN_NAME);
+        }
+    }
+}

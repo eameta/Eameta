@@ -1,0 +1,85 @@
+/*
+    表格
+*/
+.table {
+    --bs-table-active-bg: #ffd;
+}
+
+/*
+    修正thead和tbody交换顺序导致的混乱
+*/
+.table > :not(:first-child) {
+    border-top: 0;
+}
+
+
+/* 表头冻结 */
+.table > thead {
+    background-color: #fff;
+}
+    .table > thead.frozing {
+        box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 20%) !important;
+    }
+
+    /* 表脚冻结 */
+    .table > tfoot {
+        background-color: #fff;
+    }
+    .table > tfoot.frozing {
+        box-shadow: 0 -0.125rem 0.3rem rgb(0 0 0 / 20%) !important;
+    }
+        /* 表脚背景色 */
+        .table > tfoot > tr > td {
+            background-color: rgba(var(--bs-success-rgb), 0.04);
+            color: var(--bs-gray-700);
+        }
+
+    /* 表体冻结 */
+    .table td.frozing {
+        background-color: var(--bs-light);
+        z-index: 2;
+    }
+
+/* 响应式表格 */
+.table-responsive .table {
+    margin-bottom: 0;
+}
+    /* 限制单个格子的宽度，避免过宽的格子影响布局 */
+    .table-responsive .table td {
+        max-width: 70vw;
+        overflow-x: hidden;
+    }
+
+/* 高亮 */
+.table > tbody > tr.active > * {
+    --bs-table-accent-bg: var(--bs-table-active-bg);
+    color: var(--bs-table-active-color);
+}
+
+/* 折叠切换 */
+.table .collapse-toggler {
+    background: url("data:image/svg+xml;charset=utf-8,%3Csvg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 512'%3E%3Cpath fill='currentColor' d='M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z'/%3E%3C/svg%3E") 50% no-repeat;
+    display: inline-block;
+    opacity: .4;
+    height: 1em;
+    width: 1em;
+    line-height: 1em;
+    transition: all 0.3s;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 0.2rem;
+    transform: rotate( 90deg);
+}
+.table .collapse-toggler.collapsed {
+    transform: rotate( 0deg);
+}
+/* 减少折叠延时，因为表格没有动画效果，延时太久会让人感觉反应迟钝 */
+.table td.collapsing {
+    transition: height 0.1s ease;
+}
+        /* td设置height无效，可采用内嵌双层div的方式 */
+        .table td.collapsing > * {
+            height: 0;
+            overflow: hidden;
+            transition: height 0.1s ease;
+        }

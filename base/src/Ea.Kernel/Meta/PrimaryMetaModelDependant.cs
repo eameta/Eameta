@@ -1,0 +1,78 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+
+namespace Ea.Meta
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public sealed class PrimaryMetaModelDependant : MetaModelDependant<IPrimaryMetaModel>
+    {
+        private SecondaryMetaModelDependantCollection secondaries;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="level"></param>
+        /// <param name="model"></param>
+        public PrimaryMetaModelDependant(MetaModelDependentLevel level, IPrimaryMetaModel model)
+        {
+            Level = level;
+            Model = model;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public SecondaryMetaModelDependantCollection Secondaries
+        {
+            get { return secondaries ??= new SecondaryMetaModelDependantCollection(this); }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="source"></param>
+        public void Merge(PrimaryMetaModelDependant source)
+        {
+            ArgumentValidation.CheckNull(nameof(source), source);
+            if (source.Model != Model)
+            {
+                throw new CodeException("Source's model is not equals current's model.");
+            }
+            if (Level < source.Level)
+            {
+                Level = source.Level;
+            }
+            Secondaries.InternalMerge(source.Secondaries);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="d1"></param>
+        /// <param name="d2"></param>
+        /// <returns></returns>
+        public static int Compare(IRunningContext runningContext, PrimaryMetaModelDependant d1, PrimaryMetaModelDependant d2)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+
+            if (d1 == null)
+            {
+                return d2 == null ? 0 : -1;
+            }
+
+            if (d2 == null)
+            {
+                return 1;
+            }
+
+            string text1 = d1.Model.GetDesigningDisplayName(runningContext) ?? d1.Model.MetaPath;
+            string text2 = d2.Model.GetDesigningDisplayName(runningContext) ?? d2.Model.MetaPath;
+            return String.Compare(text1, text2, true, CultureInfo.CurrentCulture);
+        }
+    }
+}

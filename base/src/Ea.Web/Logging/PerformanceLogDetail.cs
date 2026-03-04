@@ -1,0 +1,60 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using Ea.Authorization;
+using Ea.Data;
+using Ea.Expressive;
+using Ea.Logging;
+using Ea.Web.Authorization;
+using Ea.Web.Data;
+using Ea.Web.UI;
+
+namespace Ea.Web.Logging
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [SystemRoleAdd(SystemRoles.Diagnosticians | SystemRoles.Designers | SystemRoles.SuperAdministrators)]
+    [GuidAttribute("06748403-c52a-4ca0-8b38-7824cd34e10f")] //038474062ac5a04c8b387824cd34e10f
+    internal sealed class PerformanceLogDetail : AbstractLogDetail<PerformanceFiltercondition, IPerformanceInquiry>
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            SimpleTableRow tableRow = DataContext.Get<SimpleTableRow>();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cellPanel"></param>
+        protected override void CreateProperties(OneDimCellPanel cellPanel)
+        {
+            base.CreateProperties(cellPanel);
+
+            cellPanel.CreateFormTitle(GetString(UsualText.Timeconsuming));
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_TIME_SPAN)
+            {
+                FormatHandler = value => Formatter.TimeSpan(new TimeSpan((long)value), TimeUnit.Millisecond, 0)
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="body"></param>
+        protected override void CreateBody(HtmlDiv body)
+        {
+            base.CreateBody(body);
+
+            Create<HtmlDiv>(new SimpleTableRowFieldLiteral(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_GROUPS))
+                .AppendTo(body.Controls);
+
+            Create<HtmlDiv>(new TimeconsumingView(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_ITEMS))
+                .AppendTo(body.Controls);
+        }
+    }
+}

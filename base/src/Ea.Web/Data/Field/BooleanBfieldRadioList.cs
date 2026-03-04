@@ -1,0 +1,153 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using Ea.Data;
+using Ea.Web.UI;
+using Ea.Xml;
+
+namespace Ea.Web.Data.Field
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [DataControlDescription(DataControlTargets.Edit, typeof(BooleanBfield))]
+    [ControlTag(ControlTag.Field, nameof(BfieldControlTag.Boolean))]
+    [XmlSerializable(IgnoreProperties = new string[]{ nameof(Controls) })]
+    [GuidAttribute("86f36c03-133e-4d90-bdc9-ac9e5103504f")] //036cf3863e13904dbdc9ac9e5103504f
+    public sealed class BooleanBfieldRadioList : RadioList<bool>, IBfieldControl, IEdataControl, IFormControl
+    {
+        private readonly HtmlInputRadio trueRadio;
+        private readonly HtmlLabel trueLabel;
+        private readonly HtmlInputRadio falseRadio;
+        private readonly HtmlLabel falseLabel;
+
+        private BooleanBfield bfield;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public BooleanBfieldRadioList()
+        {
+            trueLabel = new HtmlLabel();
+            trueRadio = new HtmlInputRadio();
+            trueRadio.DefaultCssNameEnable = false;
+            trueRadio.WrapLable(trueLabel, true).AppendTo(Controls);
+
+            falseLabel = new HtmlLabel();
+            falseRadio = new HtmlInputRadio();
+            falseRadio.DefaultCssNameEnable = false;
+            falseRadio.WrapLable(falseLabel, true).AppendTo(Controls);
+       }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [PropertyDesigner]
+        public string EntityName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [PropertyDesigner]
+        public string BfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 数据名（可以是数据项标识，也可以是全局名称）
+        /// </summary>
+        [PropertyDesigner]
+        [XmlIgnoreValue("")]
+        public string DataName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnoreValue("")]
+        public string JoinPrefix
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private BooleanBfield Bfield
+        {
+            get { return bfield ??= (BooleanBfield)GetBentity(EntityName).Get(BfieldName); }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="current"></param>
+        /// <returns></returns>
+        protected override bool GetInitialValue(DataContext parent, DataContext current)
+        {
+            Edata data = current.Get<Edata>(DataName);
+            return data.GetBoolean(Bfield.EntityFieldName);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            Edata data = DataContext.Get<Edata>(DataName);
+            BfieldRuntimeAccess runtimeAccess = DataContext.Get<BentityRuntimeAccess>(DataName).EnsureGet(RunningContext, Bfield.Name, data);
+            if (runtimeAccess.IsNone())
+            {
+                Visible = false;
+                return;
+            }
+
+            if (runtimeAccess.IsReadOnly())
+            {
+                trueRadio.AddAttribute(HtmlAttribute.Disabled, HtmlAttributeValue.ON);
+                falseRadio.AddAttribute(HtmlAttribute.Disabled, HtmlAttributeValue.ON);
+            }
+
+            trueRadio.Value = Plain.Serialize(true);
+            falseRadio.Value = Plain.Serialize(false);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected override void Render(HtmlWriter writer)
+        {
+            trueLabel.Content = Bfield.GetTrueText(RunningContext);
+            trueRadio.Value = Plain.Serialize(true);
+
+            falseLabel.Content = Bfield.GetFalseText(RunningContext);
+            falseRadio.Value = Plain.Serialize(false);
+
+            base.Render(writer);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="prodromal"></param>
+        protected override void CollectControl(bool prodromal)
+        {
+            bool value = GetPostBackValue();
+            Edata data = DataContext.Get<Edata>(DataName);
+            data[Bfield.EntityFieldName] = value;
+        }
+    }
+}

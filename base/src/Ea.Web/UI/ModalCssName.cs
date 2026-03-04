@@ -1,0 +1,76 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Web.Css;
+
+namespace Ea.Web.UI
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [EnumCssGroup]
+    [GuidAttribute("b9d77403-063f-4d40-8dea-aff4eea3f1d2")] //0374d7b93f06404d8deaaff4eea3f1d2
+    public enum ModalCssName
+    {
+        /// <summary>
+        /// 模态窗（首层）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "modal")]
+        Modal,
+        /// <summary>
+        /// 模态窗对话框
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "modal-dialog")]
+        ModalDialog,
+        /// <summary>
+        /// 模态窗对话框内容器
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "modal-content")]
+        ModalContent,
+        /// <summary>
+        /// 模态窗对话框头部
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "modal-header")]
+        ModalHeader,
+        /// <summary>
+        /// 模态窗对话框标题
+        /// </summary>
+        [EnumCssTarget(HtmlTag.H1)]
+        [EnumCssTarget(HtmlTag.H2)]
+        [EnumCssTarget(HtmlTag.H3)]
+        [EnumCssTarget(HtmlTag.H4)]
+        [EnumCssTarget(HtmlTag.H5)]
+        [EnumCssTarget(HtmlTag.H6)]
+        [EnumCssName(EnumCssType.Inbuilt, "modal-title")]
+        ModalTitle,
+        /// <summary>
+        /// 模态窗对话框主体
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "modal-body")]
+        ModalBody,
+        /// <summary>
+        /// 模态窗对话框底部
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Inbuilt, "modal-footer")]
+        ModalFooter,
+        /// <summary>
+        /// 提示框
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Meta, "038fb16a14289d4ea9deb82ef2a0f3c0", FixedName = "ea-modal-alert")]
+        ModalAlert,
+        /// <summary>
+        /// 确认框
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Meta, "038fb169c0437549b6881a89f2ed0f07", FixedName = "ea-modal-confirm")]
+        ModalConfirm
+    }
+}

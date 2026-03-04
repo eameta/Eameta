@@ -1,0 +1,668 @@
+﻿.$ {
+    --ea-workflow-bg-color: #f5f5f7;
+    --ea-workflow-node-box-width: 16rem;
+    --ea-workflow-node-box-min-height: 5rem;
+    --ea-workflow-node-box-title-bg: #576a95;
+    /* 判断条件框 */
+    --ea-workflow-judge-node-box-width: 18rem;
+    --ea-workflow-judge-node-box-min-height: 5rem;
+    --ea-workflow-start-node-box-title-bg: #576a95;
+    --ea-workflow-agree-or-refuse-node-box-title-bg: rgb(255, 148, 62);
+    --ea-workflow-done-node-box-title-bg: rgb(158, 200, 82);
+    --ea-workflow-cc-node-box-title-bg: rgb(50, 150, 250);
+    background-color: var(--ea-workflow-bg-color);
+    position: relative;
+}
+
+    .$ .box-scale {
+        transform: scale(1);
+        display: inline-block;
+        position: relative;
+        width: 100%;
+        padding: 1rem 0 0 0;
+        -webkit-box-align: start;
+        -ms-flex-align: start;
+        align-items: flex-start;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        min-width: -webkit-min-content;
+        min-width: -moz-min-content;
+        min-width: min-content;
+        transition: transform 0.3s ease;
+        background-color: var(--ea-workflow-bg-color);
+    }
+
+    .$ .node-wrap {
+        flex-direction: column;
+        -webkit-box-pack: start;
+        -ms-flex-pack: start;
+        justify-content: flex-start;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        -webkit-box-flex: 1;
+        -ms-flex-positive: 1;
+        padding: 0 50px;
+        position: relative
+    }
+
+    .$ .branch-wrap, .$ .node-wrap {
+        display: inline-flex;
+        width: 100%
+    }
+
+    .$ .branch-box-wrap {
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        min-height: 270px;
+        width: 100%;
+        -ms-flex-negative: 0;
+        flex-shrink: 0
+    }
+
+    .$ .branch-box {
+        display: flex;
+        overflow: visible;
+        min-height: 180px;
+        height: auto;
+        border-bottom: 2px solid #ccc;
+        border-top: 2px solid #ccc;
+        position: relative;
+        margin-top: 15px
+    }
+
+        .$ .branch-box .col-box {
+            background: #f5f5f7
+        }
+
+            .$ .branch-box .col-box:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 0;
+                margin: auto;
+                width: 2px;
+                height: 100%;
+                background-color: #cacaca
+            }
+
+    .$ .add-branch {
+        border: none;
+        outline: none;
+        -webkit-user-select: none;
+        user-select: none;
+        justify-content: center;
+        font-size: 12px;
+        padding: 0 10px;
+        height: 30px;
+        line-height: 30px;
+        border-radius: 15px;
+        color: #3296fa;
+        background: #fff;
+        box-shadow: 0 2px 4px #0000001a;
+        position: absolute;
+        top: -16px;
+        left: 50%;
+        transform: translate(-50%);
+        transform-origin: center center;
+        cursor: pointer;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        -webkit-transition: all .3s cubic-bezier(.645,.045,.355,1);
+        transition: all .3s cubic-bezier(.645,.045,.355,1)
+    }
+
+        .$ .add-branch:hover {
+            transform: translate(-50%) scale(1.1);
+            box-shadow: 0 8px 16px #0000001a
+        }
+
+        .$ .add-branch:active {
+            transform: translate(-50%);
+            box-shadow: none
+        }
+
+    .$ .col-box {
+        display: inline-flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        flex-direction: column;
+        -webkit-box-align: center;
+        align-items: center;
+        position: relative
+    }
+
+    .$ .condition-node {
+        min-height: 220px
+    }
+
+    .$ .condition-node, .$ .condition-node-box {
+        display: inline-flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        flex-direction: column;
+        -webkit-box-flex: 1
+    }
+
+    .$ .condition-node-box {
+        padding-top: 30px;
+        padding-right: 50px;
+        padding-left: 50px;
+        -webkit-box-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        align-items: center;
+        flex-grow: 1;
+        position: relative
+    }
+
+        .$ .condition-node-box:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: auto;
+            width: 2px;
+            height: 100%;
+            background-color: #cacaca
+        }
+
+    .$ .auto-judge {
+        position: relative;
+        width: var(--ea-workflow-judge-node-box-width);
+        min-height: var(--ea-workflow-judge-node-box-min-height);
+        background: #fff;
+        border-radius: 4px;
+        padding: 0.5rem;
+        cursor: pointer
+    }
+
+        .$ .auto-judge:after {
+            pointer-events: none;
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: all .1s cubic-bezier(.645,.045,.355,1);
+            box-shadow: 0 2px 5px #0000001a
+        }
+
+        .$ .auto-judge.active:after, .$ .auto-judge:active:after, .$ .auto-judge:hover:after {
+            border: 1px solid #3296fa;
+            box-shadow: 0 0 6px #3296fa4d
+        }
+
+        .$ .auto-judge.active .close, .$ .auto-judge:active .close, .$ .auto-judge:hover .close {
+            display: block
+        }
+
+        .$ .auto-judge.error:after {
+            border: 1px solid #f25643;
+            box-shadow: 0 2px 5px #0000001a
+        }
+
+        .$ .auto-judge .title-wrapper {
+            position: relative;
+            font-size: 12px;
+            color: #15bc83;
+            text-align: left;
+            line-height: 16px
+        }
+
+            .$ .auto-judge .title-wrapper .editable-title {
+                display: inline-block;
+                max-width: 120px;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis
+            }
+
+            .$ .auto-judge .title-wrapper .priority-title {
+                display: inline;
+                float: right;
+                margin-right: 0;
+                color: #191f258f
+            }
+
+        .$ .auto-judge .placeholder {
+            color: #bfbfbf
+        }
+
+        .$ .auto-judge .close {
+            display: none;
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+            color: #00000040;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            z-index: 2
+        }
+
+        .$ .auto-judge .content {
+            font-size: 14px;
+            color: #191f25;
+            text-align: left;
+            margin-top: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical
+        }
+
+        .$ .auto-judge .sort-left, .$ .auto-judge .sort-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            display: none;
+            z-index: 1
+        }
+
+        .$ .auto-judge .sort-left {
+            left: 0;
+            border-right: 1px solid #f6f6f6
+        }
+
+        .$ .auto-judge .sort-right {
+            right: 0;
+            border-left: 1px solid #f6f6f6
+        }
+
+        .$ .auto-judge:hover .sort-left, .$ .auto-judge:hover .sort-right {
+            display: flex;
+            align-items: center
+        }
+
+        .$ .auto-judge .sort-left:hover, .$ .auto-judge .sort-right:hover {
+            background: #efefef
+        }
+
+    .$ .end-node {
+        border-radius: 50%;
+        font-size: 14px;
+        color: #191f2566;
+        text-align: left
+    }
+
+        .$ .end-node .end-node-circle {
+            width: 20px;
+            height: 20px;
+            margin: auto;
+            border-radius: 50%;
+            background: #dbdcdc
+        }
+
+        .$ .end-node .end-node-text {
+            margin-top: 5px;
+            text-align: center
+        }
+
+    .$ .node-wrap-box {
+        display: -webkit-inline-box;
+        display: -ms-inline-flexbox;
+        display: inline-flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        position: relative;
+        width: var(--ea-workflow-node-box-width);
+        min-height: var(--ea-workflow-node-box-min-height);
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+        background: #fff;
+        border-radius: 4px;
+        cursor: pointer
+    }
+
+        .$ .node-wrap-box:after {
+            pointer-events: none;
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: all .1s cubic-bezier(.645,.045,.355,1);
+            box-shadow: 0 2px 5px #0000001a
+        }
+
+        .$ .node-wrap-box.active:after,
+        .$ .node-wrap-box:active:after,
+        .$ .node-wrap-box:hover:after {
+            border: 1px solid #3296fa;
+            box-shadow: 0 0 6px #3296fa4d
+        }
+
+        .$ .node-wrap-box.active .close,
+        .$ .node-wrap-box:active .close,
+        .$ .node-wrap-box:hover .close {
+            display: block
+        }
+
+        .$ .node-wrap-box.active .notice,
+        .$ .node-wrap-box:active .notice,
+        .$ .node-wrap-box:hover .notice {
+            display: none
+        }
+
+        .$ .node-wrap-box.error:after {
+            border: 1px solid #f25643;
+            box-shadow: 0 2px 5px #0000001a
+        }
+
+        .$ .node-wrap-box .title {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-left: 16px;
+            padding-right: 30px;
+            width: 100%;
+            height: 24px;
+            line-height: 24px;
+            font-size: 12px;
+            color: #fff;
+            text-align: left;
+            background: var(--ea-workflow-node-box-title-bg);
+            border-radius: 4px 4px 0 0
+        }
+
+            .$ .node-wrap-box .title .iconfont {
+                font-size: 12px;
+                margin-right: 5px
+            }
+
+        .$ .node-wrap-box .placeholder {
+            color: #bfbfbf
+        }
+
+        .$ .node-wrap-box .close {
+            display: none;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px
+        }
+
+        .$ .node-wrap-box .notice {
+            display: block;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px
+        }
+
+        .$ .node-wrap-box .content {
+            position: relative;
+            font-size: 14px;
+            padding: 0.75rem;
+        }
+
+            .$ .node-wrap-box .content .text {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                line-clamp: 3;
+                -webkit-box-orient: vertical
+            }
+
+            .$ .node-wrap-box .content .arrow {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 20px;
+                height: 14px;
+                font-size: 14px;
+                color: #979797
+            }
+
+    .$ .start-node.node-wrap-box .content .text {
+        display: block;
+        white-space: nowrap;
+        cursor: not-allowed
+    }
+
+    .$ .node-wrap-box:before {
+        content: "";
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        -webkit-transform: translateX(-50%);
+        transform: translate(-50%);
+        width: 0;
+        height: 4px;
+        border-style: solid;
+        border-width: 8px 6px 4px;
+        border-color: #cacaca transparent transparent;
+        background: #f5f5f7
+    }
+
+    .$ .node-wrap-box.start-node:before {
+        content: none;
+        cursor: not-allowed
+    }
+
+    .$ .node-wrap-box.start-node .title {
+        background: var(--ea-workflow-start-node-box-title-bg);
+    }
+
+    .$ .node-wrap-box.agree-or-refuse-node .title {
+        background: var(--ea-workflow-agree-or-refuse-node-box-title-bg);
+    }
+
+    .$ .node-wrap-box.done-node .title {
+        background: var(--ea-workflow-done-node-box-title-bg);
+    }
+
+    .$ .node-wrap-box.cc-node .title {
+        background: var(--ea-workflow-cc-node-box-title-bg);
+    }
+
+    .$ .top-left-cover-line {
+        left: -1px
+    }
+
+    .$ .top-left-cover-line,
+    .$ .top-right-cover-line {
+        position: absolute;
+        height: 8px;
+        width: 50%;
+        background-color: #f5f5f7;
+        top: -4px
+    }
+
+    .$ .top-right-cover-line {
+        right: -1px
+    }
+
+    .$ .bottom-left-cover-line {
+        left: -1px
+    }
+
+    .$ .bottom-left-cover-line,
+    .$ .bottom-right-cover-line {
+        position: absolute;
+        height: 8px;
+        width: 50%;
+        background-color: #f5f5f7;
+        bottom: -4px
+    }
+
+    .$ .bottom-right-cover-line {
+        right: -1px
+    }
+
+
+
+    .$ .add-node-btn-box {
+        width: 240px;
+        display: -webkit-inline-box;
+        display: -ms-inline-flexbox;
+        display: inline-flex;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+        -webkit-box-flex: 1;
+        -ms-flex-positive: 1;
+        position: relative
+    }
+
+        .$ .add-node-btn-box:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            margin: auto;
+            width: 2px;
+            height: 100%;
+            background-color: #cacaca;
+        }
+
+        .$ .add-node-btn-box .add-node-btn {
+            -webkit-user-select: none;
+            user-select: none;
+            width: 240px;
+            padding: 20px 0 32px;
+            display: flex;
+            -webkit-box-pack: center;
+            justify-content: center;
+            flex-shrink: 0;
+            -webkit-box-flex: 1;
+            flex-grow: 1
+        }
+
+    .$ .error-tip {
+        position: absolute;
+        top: 0;
+        right: 0;
+        transform: translate(150%);
+        font-size: 1rem;
+    }
+        .$ .error-tip i {
+            background: url("data:image/svg+xml;charset=utf-8,%3Csvg fill='%23dc3545' class='bi bi-exclamation-circle-fill' viewBox='0 0 16 16' id='exclamation-circle-fill' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z'%3E%3C/path%3E%3C/svg%3E") 50% no-repeat;
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+        }
+
+    .$ .toolbar {
+        display: flex;
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: fit-content;
+        padding: 0.25rem;
+        border-bottom-right-radius: 6px;
+        background-color: #fff;
+        z-index: 10;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        opacity: .9;
+        box-shadow: var(--bs-box-shadow);
+    }
+        .$ .toolbar .zoom-btn {
+            cursor: pointer;
+        }
+            .$ .toolbar .zoom-btn.disabled {
+                opacity: .5;
+            }
+        .$ .toolbar span.zoom-text {
+            text-align: center;
+            display: initial;
+            width: 3rem;
+            font-size: 0.75em;
+            padding-left: 0.25rem;
+            padding-right: 0.25rem;
+        }
+
+    /*
+        实例
+    */
+    .$ .content fieldset {
+        font-size: 12px;
+    }
+
+        .$ .content fieldset legend {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        .$ .content fieldset .work-item {
+            margin-left: 1rem;
+        }
+
+            .$ .content fieldset .work-item > * {
+                margin-right: 0.25rem;
+            }
+
+            .$ .content fieldset .work-item .user {
+                color: var(--bs-info);
+            }
+
+            .$ .content fieldset .work-item .result {
+                border-radius: 0.5rem;
+                padding: 1px 4px;
+                font-size: 0.9em;
+            }
+            .$ .content fieldset .work-item .result.inactive {
+                background-color: var(--bs-secondary-bg);
+            }
+
+            .$ .content fieldset .work-item .completed-at {
+            }

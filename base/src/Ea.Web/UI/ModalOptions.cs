@@ -1,0 +1,148 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Ea.Data;
+using Ea.Json;
+using Ea.PlainSerialization;
+using Ea.Web.Properties;
+
+namespace Ea.Web.UI
+{
+    /// <summary>
+    /// 模态对话窗口控制参数
+    /// </summary>
+    public sealed class ModalOptions
+    {
+        private string invoker;
+        private ModalReturnAction returnAction;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string Invoker
+        {
+            get { return invoker; }
+            set { invoker = value; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public ModalOptions SetInvoker(string value)
+        {
+            Invoker = value;
+            return this;
+        }
+
+        /// <summary>
+        /// 窗口按钮返回对应的处理动作
+        /// </summary>
+        public ModalReturnAction ReturnAction
+        {
+            get { return returnAction; }
+            set { returnAction = value; }
+        }
+
+        /// <summary>
+        /// 设置窗口按钮返回对应的处理动作
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public ModalOptions SetOkAction(ModalReturnAction value)
+        {
+            ReturnAction = value;
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public JsonDictionary ToJson()
+        {
+            JsonDictionary json = new JsonDictionary();
+            if (ReturnAction != ModalReturnAction.None)
+            {
+                json.Add("onReturn", ReturnAction.ToString());
+            }
+            return json;
+        }
+
+        /// <summary>
+        /// 根据模态窗口参数处理按钮动作
+        /// </summary>
+        /// <param name="button"></param>
+        /// <param name="followupAction"></param>
+        internal static void InternalProcess(HtmlButton button, ButtonFollowupAction followupAction)
+        {
+            switch (followupAction)
+            {
+                case ButtonFollowupAction.Return:
+                    button.HttpContext.WriteJson4CloseModal(followupAction);
+                    return;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public override string ToString()
+        {
+            return Plain.Serialize(new string[]
+                                              {
+                                                  Invoker,
+                                                  ReturnAction.ToString()
+                                              });
+        }
+
+        #region 简单序列化
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal sealed class PlainSerializer : AbstractPlainSerializer<ModalOptions>
+        {
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="kernel"> </param>
+            /// <param name="value"></param>
+            /// <returns></returns>
+            protected override string Serialize(Kernel kernel, ModalOptions value)
+            {
+                return value.ToString();
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="kernel"></param>
+            /// <param name="text"></param>
+            /// <returns></returns>
+            protected override ModalOptions Deserialize(Kernel kernel, string text)
+            {
+                string[] arguments = CsvUtil.Split(text);
+                if (arguments.Length != 2)
+                {
+                    throw new ArgumentException(Formatter.String(Resources.Ex_Ea_Web_UI_ModalOptions_InvalidFormat, text));
+                }
+                try
+                {
+                    ModalOptions options = new ModalOptions();
+                    options.Invoker = arguments[0];
+                    options.ReturnAction = Plain.DeserializeEnum<ModalReturnAction>(arguments[1]);
+                    return options;
+                }
+                catch (Exception ex)
+                {
+                    throw new ArgumentException(Formatter.String(Resources.Ex_Ea_Web_UI_ModalOptions_InvalidFormat, text), ex);
+                }
+            }
+        }
+
+        #endregion
+    }
+}

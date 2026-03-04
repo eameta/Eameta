@@ -1,0 +1,20 @@
+﻿.$ {
+    position: absolute;
+    overflow: hidden;
+}
+
+    .$ > .resize-handle {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 6px;
+        height: 6px;
+        background: #808080;
+        cursor: se-resize;
+        border-radius: 0 0 3px 0;
+    }
+
+.design .$ {
+    cursor: move;
+    border: 1px dashed #808080;
+}

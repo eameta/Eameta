@@ -1,0 +1,47 @@
+﻿using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Ea.Data.AutoNumerical
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("b0d47103-894a-443b-a26e-7d4b64049aa2")] //0371d4b04a893b44a26e7d4b64049aa2
+    public sealed class AutoNumberSecondSegment : AbstractAutoNumberDateTimeSegment
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public override DateTimePrecise Precise
+        {
+            get { return DateTimePrecise.Second; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="referenceTime"></param>
+        /// <param name="autoNumberContext"></param>
+        /// <returns></returns>
+        protected override string EvaluateImpl(IRunningContext runningContext, Edata data, DateTime referenceTime, AutoNumberContext autoNumberContext)
+        {
+            return referenceTime.ToString("ss");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public override string ToString()
+        {
+            return "ss";
+        }
+    }
+}

@@ -1,0 +1,694 @@
+using System.Collections.Generic;
+using Ea.Data;
+using Ea.Expressive;
+using Ea.Json;
+using Ea.UI;
+using Ea.Web.Css;
+using Ea.Web.Data.Island;
+using Ea.Xml;
+
+namespace Ea.Web.UI
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public abstract class AbstractHtmlElementControl : Control
+    {
+        const string CALC_JS = @"(function(element, dataKeyFields, instruction){
+    if (!Ea.Island) return;
+    function toggle(value) {if (value) $(element).show(); else $(element).hide();}
+    $.each(dataKeyFields, function(){ Ea.Island.calc(this.entitySn, this.dataId, this.fields, instruction, toggle);});
+})";
+
+        private HtmlAttributes attributes;
+        private HtmlInlineCssStyle style;
+        private CssName cssName;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tag"></param>
+        protected AbstractHtmlElementControl(HtmlTag tag)
+        {
+            Tag = tag;
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tag"></param>
+        /// <param name="dataResourceCreatingType"></param>
+        protected AbstractHtmlElementControl(HtmlTag tag, DataResourceCreatingType dataResourceCreatingType)
+            : base(dataResourceCreatingType)
+        {
+            Tag = tag;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected HtmlTag Tag
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 属性集合
+        /// </summary>
+        public virtual HtmlAttributes Attributes
+        {
+            get { return attributes ??= new HtmlAttributes(this); }
+            set
+            {
+                if (value != null)
+                {
+                    value.Parent = this;
+                }
+                attributes = value;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddAttribute(HtmlAttribute key, string value)
+        {
+            Attributes.Add(key, value);
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddAttribute(string name, string value)
+        {
+            Attributes.Add(name, value);
+            return this;
+        }
+
+        #region 内嵌样式相关
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual HtmlInlineCssStyle Style
+        {
+            get { return style ??= new HtmlInlineCssStyle(); }
+            set { style = value; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddStyle(string name, string value)
+        {
+            Style.Add(name, value);
+            return this;
+        }
+
+        /// <summary>
+        /// 加入样式，数值单位为rem
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddStyle(string name, int value)
+        {
+            Style.Add(name, value);
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddStyle(HtmlStyle key, string value)
+        {
+            Style.Add(key, value);
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddStyle(HtmlStyle key, int value)
+        {
+            Style.Add(key, value);
+            return this;
+        }
+
+        /// <summary>
+        /// 设置文本对齐方式
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl SetTextAlign(TextAlign value)
+        {
+            switch (value)
+            {
+                case TextAlign.Center:
+                    return AddCss(TextCssName.TextCenter);
+
+                case TextAlign.Left:
+                    return AddCss(TextCssName.TextStart);
+
+                case TextAlign.Right:
+                    return AddCss(TextCssName.TextEnd);
+            }
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl SetStyleWidthRem(int value)
+        {
+            if (value > 0)
+            {
+                Style.Add(HtmlStyle.Width, string.Format("{0}rem", value));
+            }
+
+            return this;
+        }
+
+        /// <summary>
+        /// 内嵌样式表，该样式表可以替换为$为控件Id，避免名字污染
+        /// </summary>
+        [AdvancedProperty]
+        [XmlElement(true)]
+        [XmlIgnoreValue("")]
+        public string InbuiltCss
+        {
+            get;
+            set;
+        }
+
+        #endregion
+
+        #region 类名相关
+
+        /// <summary>
+        /// Css样式名（支持多样式名称）
+        /// </summary>
+        public virtual CssName CssName
+        {
+            get
+            {
+                if (cssName == null)
+                {
+                    cssName = new CssName();
+                    OnCssNameCreated(cssName);
+                }
+                return cssName;
+            }
+            set
+            {
+                cssName = value;
+                if (cssName != null)
+                {
+                    OnCssNameCreated(cssName);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        protected virtual void OnCssNameCreated(CssName value)
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="className"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddCss(string className)
+        {
+            ArgumentValidation.CheckEmpty(nameof(className), className);
+            CssName.Add(className);
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="classNames"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddCss(params object[] classNames)
+        {
+            CssName.Add(classNames);
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="precondition"></param>
+        /// <param name="classNames"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddCss(bool precondition, params object[] classNames)
+        {
+            if (precondition)
+            {
+                CssName.Add(classNames);
+            }
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="classNames"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl AddCss(IEnumerable<object> classNames)
+        {
+            CssName.Add(classNames);
+            return this;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 获取焦点
+        /// </summary>
+        [AdvancedProperty]
+        [XmlIgnoreValue(false)]
+        public bool IsFocus
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 前面空格
+        /// </summary>
+        [AdvancedProperty]
+        [XmlIgnoreValue(false)]
+        public bool SpaceAhead
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl SetSpaceAhead(bool value)
+        {
+            SpaceAhead = value;
+            return this;
+        }
+
+        /// <summary>
+        /// 后面空格
+        /// </summary>
+        [AdvancedProperty]
+        [XmlIgnoreValue(false)]
+        public bool SpaceBehind
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl SetSpaceBehind(bool value)
+        {
+            SpaceBehind = value;
+            return this;
+        }
+
+        /// <summary>
+        /// 动态可见条件
+        /// </summary>
+        [PropertyDesigner(DataType2 = typeof(LogicalExpression))]
+        public Expression DynamicVisibleCondition
+        {
+            get;
+            set;
+        }
+
+        #region Data类属性，Bootstrap用于绑定动作
+
+        /// <summary>
+        /// data-bs-toggle
+        /// </summary>
+        [AdvancedProperty]
+        [XmlIgnoreValue(UI.DataToggle.None)]
+        public DataToggle DataToggleType
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl SetDataToggle(DataToggle value)
+        {
+            DataToggleType = value;
+            return this;
+        }
+
+        /// <summary>
+        /// data-bs-toggle
+        /// </summary>
+        [AdvancedProperty]
+        [XmlIgnoreValue("")]
+        public string DataToggle
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl SetDataToggle(string value)
+        {
+            DataToggle = value;
+            return this;
+        }
+
+        /// <summary>
+        /// data-target
+        /// </summary>
+        [AdvancedProperty]
+        [XmlIgnoreValue("")]
+        public string DataTarget
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlElementControl SetDataTarget(string value)
+        {
+            DataTarget = value;
+            return this;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            if (IsFocus)
+            {
+                Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".focus();"));
+            }
+
+            if (!Expression.IsNullOrEmpty(DynamicVisibleCondition))
+            {
+                // 动态可见性
+                ExpressionContext expressionContext = CreateExpressionContext();
+                bool dynamicVisible = DynamicVisibleCondition.Evaluate<bool>(RunningContext, expressionContext);
+                if (!dynamicVisible)
+                {
+                    AddStyle(HtmlStyle.Display, HtmlStyleValue.NONE);
+                }
+
+                // 分析处理表达式
+                // 1. 获取涉及的表数据。
+                // 2. 除数据岛中的变量外，其余的参数和变量皆展平处理。
+                IDataIsland dataIsland = RunningContext.NullSafeGetDataIsland();
+                if (dataIsland != null)
+                {
+                    Dictionary<DataKey, HashSet<string>> dataKeyFieldsMap;
+                    IslandCalcInstruction islandCalcInstruction = DynamicVisibleCondition.ToIslandCalc(RunningContext, expressionContext, dataIsland, out dataKeyFieldsMap);
+                    JsonArray dataKeyFieldsJson = new JsonArray();
+                    foreach(KeyValuePair<DataKey, HashSet<string>> pair in dataKeyFieldsMap)
+                    {
+                        dataKeyFieldsJson.Add(new JsonDictionary()
+                            .Add("entitySn", pair.Key.EntitySn)
+                            .Add("dataId", pair.Key.Id.ToString())
+                            .Add("fields", new JsonArray().AddRange(pair.Value)));
+                    }
+
+                    Script.RegisterAfterJs(new JavascriptBuilder(CALC_JS).Append("(")
+                        .JQuery(this)
+                        .Comma(dataKeyFieldsJson)
+                        .Comma(JsonUtil.Serialize(Kernel, islandCalcInstruction))
+                        .Append(");"));
+                }
+            }
+        }
+
+        /// <summary>
+        /// 呈现前准备Html属性值，仅用于绑定一些静态的属性值，动态属性值的绑定，应放在PreRender中。
+        /// 对于设计时的属性值绑定，也建议放在本方法中，因为设计时不会运行PreRender方法。
+        /// </summary>
+        /// <param name="value"></param>
+        protected virtual void PrepareAttributeJustRender(HtmlAttributes value)
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected override void Render(HtmlWriter writer)
+        {
+            bool enforceShowClientId = false;
+            // 内嵌样式表
+            if (!string.IsNullOrEmpty(InbuiltCss))
+            {
+                writer.RenderBeginTag(HtmlTag.Style);
+                writer.WriteLine(CssMin.Minify(InbuiltCss.Replace("$", "#" + ClientId)));
+                writer.RenderEndTag();
+                enforceShowClientId = true;
+            }
+
+            if (SpaceAhead)
+            {
+                writer.Write(Formatter.SPACE_CHAR);
+            }
+
+            if (IsShowClientId || IsDesignable || enforceShowClientId)
+            {
+                writer.AddAttribute(HtmlAttribute.Id, ClientId);
+            }
+
+            PrepareAttributeJustRender(Attributes);
+            Attributes.RenderAddAllAttribute(RunningContext, this, writer);
+
+            // 处理class（样式名称）
+            string _cssName = ExecuteCssName();
+            if (!string.IsNullOrEmpty(_cssName))
+            {
+                writer.AddAttribute(HtmlAttribute.Class, _cssName);
+            }
+
+            // 处理内嵌样式
+            if (style != null)
+            {
+                style.InternalAddAttribute(RunningContext, Request, writer);
+            }
+
+            if (FocusInEnable)
+            {
+                writer.AddAttribute(WebUtil.ATTRIBUTE_EA_FOCUS, Plain.Serialize(writer.TakeFocusIndex()));
+                if (EnableFocusOut)
+                {
+                    writer.AddAttribute("onkeyup", "$fu(event)");
+                    writer.AddAttribute("onkeydown", "$fd(event)");
+                }
+            }
+            // tabindex导致页面的html冗余，尝试去掉
+            // else
+            //{
+                //writer.AddAttribute(HtmlAttribute.Tabindex, "-1");
+            //}
+
+            if (!string.IsNullOrEmpty(DataToggle))
+            {
+                writer.AddAttribute("data-bs-toggle", DataToggle);
+            }
+            else if (DataToggleType != UI.DataToggle.None)
+            {
+                writer.AddAttribute("data-bs-toggle", DataToggleType.ToString().ToLower());
+            }
+
+            if (!string.IsNullOrEmpty(DataTarget))
+            {
+                writer.AddAttribute("data-bs-target", DataTarget);
+            }
+
+            RenderBeginTag(writer);
+            try
+            {
+                RenderChildren(writer);
+            }
+            finally
+            {
+                // 确保标签闭合
+                writer.RenderEndTag();
+            }
+
+            if (SpaceBehind)
+            {
+                writer.Write(Formatter.SPACE_CHAR);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected virtual string ExecuteCssName()
+        {
+            return CssName.Execute(RunningContext, this);
+        }
+
+        /// <summary>
+        /// 呈现开始标签
+        /// </summary>
+        /// <param name="writer"></param>
+        protected virtual void RenderBeginTag(HtmlWriter writer)
+        {
+            writer.RenderBeginTag(Tag);
+        }
+
+        #region 设计时呈现
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected internal override void RenderOnDesigning(HtmlWriter writer)
+        {
+            bool enforceShowClientId = false;
+            // 内嵌样式表
+            if (!string.IsNullOrEmpty(InbuiltCss))
+            {
+                writer.RenderBeginTag(HtmlTag.Style);
+                writer.WriteLine(CssMin.Minify(InbuiltCss.Replace("$", "#" + ClientId)));
+                writer.RenderEndTag();
+                enforceShowClientId = true;
+            }
+
+            if (SpaceAhead)
+            {
+                writer.Write(Formatter.SPACE_CHAR);
+            }
+
+            if (IsShowClientId || IsDesignable || enforceShowClientId)
+            {
+                writer.AddAttribute(HtmlAttribute.Id, ClientId);
+            }
+
+            PrepareAttributeJustRender(Attributes);
+            Attributes.RenderAddAllAttribute(RunningContext, this, writer);
+
+            // 处理class（样式名称）
+            string _cssName = ExecuteCssName();
+            if (!string.IsNullOrEmpty(_cssName))
+            {
+                writer.AddAttribute(HtmlAttribute.Class, _cssName);
+            }
+
+            // 处理内嵌样式
+            if (style != null)
+            {
+                style.InternalAddAttribute(RunningContext, Request, writer);
+            }
+
+            // Visible处理为隐藏
+            if (!Visible)
+            {
+                writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
+            }
+
+            if (FocusInEnable)
+            {
+                writer.AddAttribute(WebUtil.ATTRIBUTE_EA_FOCUS, Plain.Serialize(writer.TakeFocusIndex()));
+            }
+
+            if (!string.IsNullOrEmpty(DataToggle))
+            {
+                writer.AddAttribute("data-bs-toggle", DataToggle);
+            }
+            else if (DataToggleType != UI.DataToggle.None)
+            {
+                writer.AddAttribute("data-bs-toggle", DataToggleType.ToString().ToLower());
+            }
+
+            if (!string.IsNullOrEmpty(DataTarget))
+            {
+                writer.AddAttribute("data-bs-target", DataTarget);
+            }
+
+            RenderBeginTag(writer);
+            RenderChildrenOnDesigning(writer);
+            writer.RenderEndTag();
+
+            if (SpaceBehind)
+            {
+                writer.Write(Formatter.SPACE_CHAR);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected virtual void RenderChildrenOnDesigning(HtmlWriter writer)
+        {
+            RenderChildren(writer);
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 允许焦点进入
+        /// </summary>
+        protected virtual bool FocusInEnable
+        {
+            get { return false; }
+        }
+
+        /// <summary>
+        /// 允许自动移出焦点
+        /// </summary>
+        protected virtual bool EnableFocusOut
+        {
+            get { return true; }
+        }
+    }
+}

@@ -1,0 +1,159 @@
+﻿using Ea.Background.Tasking;
+using Ea.Data;
+using Ea.Data.Island;
+using Ea.Expressive;
+using Ea.Json;
+using Ea.Web.Background.Tasking;
+using Ea.Web.UI;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ea.Web.Data
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public class EdataBgTaskButton<T> : BgTaskButton<T> where T : EdataBgTask, new()
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public string EntityName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 条件
+        /// </summary>
+        public Expression Condition
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Comb TaskId
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override UrlBuilder GetCreateTaskUrlBuilder()
+        {
+            UrlBuilder urlBuilder = UrlBuilder.Create<EdataBgTaskCreate>(Kernel)
+                .Add(EdataBgTaskCreate.PARAM_ENTITY, EntityName)
+                .AddIfNotNull(EdataBgTaskCreate.PARAM_CONDITION, Condition);
+            if (TaskId.IsEmpty)
+            {
+                urlBuilder.Add(EdataBgTaskCreate.PARAM_TYPE, typeof(T));
+            }
+            else
+            {
+                urlBuilder.Add(EdataBgTaskCreate.PARAM_ID, TaskId);
+            }
+            return urlBuilder;
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [GuidAttribute("6d1a7403-c3be-4111-a3a0-2fbe7c324bfb")] //03741a6dbec31141a3a02fbe7c324bfb
+    [QueryString(PARAM_ID, typeof(Comb), false)]
+    [QueryString(PARAM_TYPE, typeof(Type), false)]
+    [QueryString(PARAM_ENTITY, typeof(string), true)]
+    [QueryString(PARAM_CONDITION, typeof(Expression), false)]
+    internal sealed class EdataBgTaskCreate : BgTaskCreate
+    {
+        /// <summary>
+        /// 已有任务Id（仅准备时有效）
+        /// </summary>
+        public const string PARAM_ID = "id";
+        /// <summary>
+        /// 任务类型（创建并准备时有效）
+        /// </summary>
+        public const string PARAM_TYPE = "type";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string PARAM_ENTITY = "entity";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string PARAM_CONDITION = "condition";
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override BgTaskRunInfo Process()
+        {
+            string entityName = QueryString.Get<string>(PARAM_ENTITY);
+            Entity entity = GetEntity(entityName);
+            ICriteria criteria = RunningContext.Actuator<IDao>().CreateCriteria(entityName);
+            Expression condition;
+            if (QueryString.TryGet(PARAM_CONDITION, out condition))
+            {
+                criteria.Add(condition);
+            }
+
+            using (DataIslandBatcher dataIslandBatcher = DataIslandBatcher.OpenInherit(RunningContext, false))
+            {
+
+                if (entity.HasIdField)
+                {
+                    // 有Id表
+                    criteria.AddSelect(entity.IdField.ToExpression());
+                    int itemSize = entity.HasIdField ? 100 : int.MaxValue;
+                    Comb taskId;
+                    EdataBgTask task;
+                    if (QueryString.TryGet(PARAM_ID, out taskId))
+                    {
+                        // 仅准备
+                        task = EdataBgTask.Prepare(RunningContext, taskId, itemSize, criteria);
+                    }
+                    else
+                    {
+                        // 创建并准备
+                        Type type = QueryString.Get<Type>(PARAM_TYPE);
+                        task = EdataBgTask.CreateAndPrepare(RunningContext, type, itemSize, criteria);
+                    }
+
+                    return task.RunInfo;
+                }
+                else
+                {
+                    // 无Id表
+                    Comb taskId;
+                    EdataBgTask task;
+                    if (QueryString.TryGet(PARAM_ID, out taskId))
+                    {
+                        // 仅准备
+                        task = EdataBgTask.Prepare(RunningContext, taskId, entityName, condition);
+                    }
+                    else
+                    {
+                        // 创建并准备
+                        Type type = QueryString.Get<Type>(PARAM_TYPE);
+                        task = EdataBgTask.CreateAndPrepare(RunningContext, type, entityName, condition);
+                    }
+
+                    return task.RunInfo;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,531 @@
+using Ea.Authentication.Sso;
+using Ea.Authorization;
+using Ea.Diagnostics;
+using Ea.Logging;
+using Ea.Net;
+using Ea.Scheduling;
+using Ea.Web.Authentication;
+using Ea.Web.Authentication.Sso;
+using Ea.Web.Configuration;
+using Ea.Web.Responsive;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.AspNetCore.Rewrite;
+using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.ObjectPool;
+using Microsoft.Extensions.Primitives;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Ea.Web;
+
+/// <summary>
+/// 
+/// </summary>
+public class Startup
+{
+    private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="configuration"></param>
+    public Startup(IConfiguration configuration)
+    {
+        Configuration = configuration;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public IConfiguration Configuration { get; }
+
+    /// <summary>
+    /// This method gets called by the runtime. Use this method to add services to the container.
+    /// </summary>
+    /// <param name="services"></param>
+    public void ConfigureServices(IServiceCollection services)
+    {
+        // 压缩选项
+        services.Configure<BrotliCompressionProviderOptions>(options =>
+            {
+                options.Level = CompressionLevel.Optimal;
+            })
+            .Configure<GzipCompressionProviderOptions>(options =>
+            {
+                options.Level = CompressionLevel.Optimal;
+            })
+            .AddResponseCompression(options =>
+            {
+                options.EnableForHttps = true;
+                options.Providers.Add<BrotliCompressionProvider>();
+                options.Providers.Add<GzipCompressionProvider>();
+                options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[]
+                {
+                    "application/atom+xml",
+                    "application/javascript",
+                    "application/json",
+                    "application/xml",
+                    "application/xhtml+xml",
+
+                    "image/svg+xml",
+
+                    "text/css",
+                    "text/javascript",
+                    "text/json",
+                    "text/html",
+                    "text/html; charset=utf-8",
+                    "text/plain",
+                    "text/xml"
+                });
+            });
+
+        services.Configure<FormOptions>(x =>
+        {
+            x.MultipartHeadersLengthLimit = Int32.MaxValue;
+            x.MultipartBoundaryLengthLimit = Int32.MaxValue;
+            x.MultipartBodyLengthLimit = Int64.MaxValue;
+            x.ValueLengthLimit = Int32.MaxValue;
+            x.BufferBodyLengthLimit = Int64.MaxValue;
+            x.MemoryBufferThreshold = Int32.MaxValue;
+            x.KeyLengthLimit = Int32.MaxValue;
+            x.ValueLengthLimit = Int32.MaxValue;
+        });
+
+        services.AddHttpClient()
+            .AddScoped<IUrlCheckHelper, UrlCheckHelper>();
+
+        services.AddControllers();
+
+        // PostgreSql的兼容性设置
+        AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+        AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
+        // OpenGauss的兼容性设置
+        AppContext.SetSwitch("OpenGauss.NET.EnableLegacyTimestampBehavior", true);
+        AppContext.SetSwitch("OpenGauss.NET.DisableDateTimeInfinityConversions", true);
+    }
+
+    /// <summary>
+    /// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+    /// </summary>
+    /// <param name="app"></param>
+    /// <param name="env"></param>
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        env.ContentRootPath = Util.GetKernelAssemblyDirectory();
+
+        app
+            // 启用请求缓冲
+            .Use((ctx, next) =>
+            {
+                ctx.Request.EnableBuffering();
+                return next();
+            })
+            // 验证Host
+            .UseMiddleware<HostValidationMiddleware>()
+            // 记录请求信息
+            .UseMiddleware<RequestMiddleware>();
+
+        if (env.IsDevelopment())
+        {
+            app.UseDeveloperExceptionPage();
+        }
+        else
+        {
+            app.UseExceptionHandler("/Error");
+        }
+
+        var contentTypeProvider = new FileExtensionContentTypeProvider();
+        // pdf.js的文件类型
+        contentTypeProvider.Mappings[".mjs"] = "application/javascript";
+        contentTypeProvider.Mappings[".ftl"] = "application/javascript";
+        contentTypeProvider.Mappings[".json"] = "application/json";
+
+        app.UseStaticFiles(new StaticFileOptions
+        {
+            FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, "wwwroot")),
+            RequestPath = "",
+            ContentTypeProvider = contentTypeProvider
+        });
+
+        // 启用压缩
+        app.UseResponseCompression();
+
+        // 路径重写
+        var rewriteOptions = new RewriteOptions();
+        using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(UrlRewriting)))
+        {
+            UrlRewriting urlRewriting = UrlRewriting.GetFromFile(runningContext.Kernel);
+            foreach (UrlRewritingItem urlRewritingItem in urlRewriting.Items)
+            {
+                rewriteOptions.AddRewrite(urlRewritingItem.Regex, urlRewritingItem.Replace, true);
+            }
+            UrlRewritingInfo.SetRunning(urlRewriting);
+            // 记录已加载插件的Hash值，不一致时提醒重启进程
+            Program.AddinsHash = runningContext.Kernel.Addin.Hash;
+        }
+        app.UseRewriter(rewriteOptions);
+
+        // 在UseRewriter之后
+        app.UseRouting();
+
+        
+
+        app.UseWebSockets();
+        app.UseEndpoints(endpoints =>
+        {
+            ResponderMoldManager moldManager;
+            using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(ResponderMoldManager)))
+            {
+                moldManager = ResponderMold.GetManager(runningContext.Kernel);
+            }
+
+            foreach(ResponderMold mold in moldManager.GetAll())
+            {
+                RequestDoing requestDoing = new(app, env, mold);
+                if (mold.IsMultiple)
+                {
+                    endpoints.MapGet(mold.Path + "!{rid:guid}", requestDoing.DoRequest);
+                    endpoints.MapPost(mold.Path + "!{rid:guid}", requestDoing.DoRequest);
+                }
+                else
+                {
+                    endpoints.MapGet(mold.Path, requestDoing.DoRequest);
+                    endpoints.MapPost(mold.Path, requestDoing.DoRequest);
+                }
+            }
+
+            endpoints.MapControllers();
+        });
+    }
+
+    /// <summary>
+    /// 请求处理器
+    /// </summary>
+    private sealed class RequestDoing
+    {
+        readonly IApplicationBuilder app;
+        readonly IWebHostEnvironment env;
+        private readonly ResponderMold mold;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="app"></param>
+        /// <param name="env"></param>
+        /// <param name="mold"></param>
+        public RequestDoing(IApplicationBuilder app, IWebHostEnvironment env, ResponderMold mold)
+        {
+            this.app = app;
+            this.env = env;
+            this.mold = mold;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="rawHttpContext"></param>
+        public async Task DoRequest(Microsoft.AspNetCore.Http.HttpContext rawHttpContext)
+        {
+            Comb traceId = TraceIdManager.Instance.Next();
+            // 默认为ch-ZN
+            CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = new CultureInfo(2052);
+
+            HttpContextUtil.ParseIp(rawHttpContext.Request, out IPAddress ipAddress, out bool isLocal);
+            LogContext.Current.TraceStart = DateTimeUtil.PreciseNow();
+            LogContext.Current.TraceId = traceId;
+            LogContext.Current.SpanId = SpanIdManager.Instance.Next();
+            LogContext.Current.IpAddress = ipAddress;
+            LogContext.Current.IsLogRequest = true;
+
+            if (mold.IsLogging)
+            {
+                LogContext.SetIsDebugIgnore(true);
+                LogContext.SetIsInfoIgnore(true);
+                LogContext.Current.IsLogRequest = false;
+                LogContext.SetIsUnderLogging(true);
+            }
+
+            bool start = false;
+            if (LogContext.IsPerformanceEnabled)
+            {
+                start = true;
+                Logger.Start($"DoRequest {rawHttpContext.Request.Method} {rawHttpContext.Request.Path}", "Startup", "Startup DoRequest");
+            }
+
+            // 确保启动任务调度器服务（服务可能被中途停止，所以每次请求都确保任务调度器服务已启动）
+            using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(ISchedulerService)))
+            {
+                // 平台不正常时不在这里启动任务调度器服务
+                if (runningContext.Kernel.Status == KernelStatus.Normal)
+                {
+                    try
+                    {
+                        runningContext.Service<ISchedulerService>();
+                    }
+                    catch (Service.ServiceException ex)
+                    {
+                        Logger.Error("启动\"时间任务服务\"发生异常", ex);
+                        // 这里仅记录日志，忽略异常，是为了确保页面能正常响应
+                    }
+                }
+            }
+
+            KernelStatus kernelStatus = KernelStatus.Normal;
+            KernelErrorType kernelErrorType = KernelErrorType.None;
+            bool kernelDebug = false;
+            bool isDiagnosticians = false;
+            RequestConfiguration requestConfiguration = null;
+
+            string responseBody = null;
+            try
+            {
+                if (string.IsNullOrEmpty(rawHttpContext.Request.Path))
+                {
+                    // 虚拟目录时，强制不带/的访问重定向为带上/的访问
+                    rawHttpContext.Response.Redirect(rawHttpContext.Request.PathBase + "/");
+                    await rawHttpContext.Response.CompleteAsync();
+                    return;
+                }
+
+                HttpContext httpContext;
+                using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(HttpContext)))
+                {
+                    requestConfiguration = RequestConfiguration.GetCurrent(runningContext.Kernel);
+                    IFormCollection rawForms = null;
+                    if (rawHttpContext.Request.HasFormContentType)
+                    {
+                        rawForms = await rawHttpContext.Request.ReadFormAsync();
+                    }
+                    httpContext = new HttpContext(runningContext, rawHttpContext, rawForms, traceId);
+                    HttpContext.AddCurrent(httpContext);
+                    Kernel kernel = runningContext.Kernel;
+                    kernelDebug = kernel.Properties.ConfigurationSection.Debug;
+                    kernelStatus = kernel.Status;
+                    kernelErrorType = kernel.ErrorType;
+
+                    // 内核发生致命异常时，避免执行可配置页面，转到专门的错误处理页面
+                    if (kernelStatus == KernelStatus.Fatal)
+                    {
+                        if (mold.Configurable)
+                        {
+                            // 先处理身份认证，因为错误处理页面为确保安全也需要身份认证
+                            Principal principal = new RequestAuthenticator(httpContext).Authenticate(runningContext);
+                            // 执行由响应者模版提供的权限认证
+                            mold.CheckInternal(runningContext, principal, false);
+                            httpContext.User = principal;
+                            isDiagnosticians = principal.IsInRole(SystemRoles.Diagnosticians);
+                            // 呈现致命异常的处理页面内容
+                            StartupUtil.RenderFatalException(runningContext, httpContext, mold, kernelDebug || isDiagnosticians, kernelErrorType);
+                            await httpContext.Response.CopyToResponseAsync();
+                            return;
+                        }
+                    }
+                }
+
+                try
+                {
+                    using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(RequestAuthenticator.Authenticate)))
+                    {
+                        Principal principal = new RequestAuthenticator(httpContext).Authenticate(runningContext);
+                        // 执行由响应者模版提供的权限认证
+                        mold.CheckInternal(runningContext, principal, false);
+                        httpContext.User = principal;
+                        isDiagnosticians = principal.IsInRole(SystemRoles.Diagnosticians);
+                    }
+
+                    Responder responder;
+                    string dataIslandParmName;
+                    using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(Responder)))
+                    {
+                        if (mold.IsMultiple)
+                        {
+                            string ridString = rawHttpContext.Request.Path;
+                            ridString = ridString.Substring(ridString.IndexOf('!') + 1);
+                            Comb responderId = Plain.DeserializeComb(ridString);
+                            responder = mold.InternalGetResponder(runningContext, responderId);
+                        }
+                        else 
+                        {
+                            responder = CUtil.First(mold.GetResponders(runningContext));
+                        }
+
+                        // 单点登录（当页面必须身份认证且当前没有身份认证时）
+                        if (httpContext.User.Identity.Id.IsEmpty && responder.GetCanInvokeSso(runningContext))
+                        {
+                            if (SsoConnectionSettings.TryGetCurrent(runningContext, out SsoConnectionSettings ssoConnectionSettings) && ssoConnectionSettings.Available)
+                            {
+                                httpContext.Redirect(runningContext.Kernel, CheckOrLogin.BuildUrl(runningContext, httpContext.Request));
+                                return;
+                            }
+                        }
+
+                        responder.Check(runningContext, false);
+                        dataIslandParmName = WebConfiguration.GetCurrent(runningContext.Kernel).DataIslandParamName;
+                        Logger.Context.SetResponder(responder.Mold.Id, responder.Id);
+                    }
+
+                    // 获取数据岛标识
+                    Comb dataIslandId;
+                    if (!httpContext.Request.Query.TryGet(dataIslandParmName, out dataIslandId))
+                    {
+                        httpContext.Request.Form.TryGet(dataIslandParmName, out dataIslandId);
+                    }
+
+                    // 提供默认值
+                    rawHttpContext.Response.ContentType = "text/html; charset=utf-8";
+
+                    using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(IHttpHandler)))
+                    {
+                        ResponderExtension responderExtension = responder.GetExtension(runningContext);
+                        if (responderExtension.GetEnableDataIsland() || !dataIslandId.IsEmpty)
+                        {
+                            if (dataIslandId == Comb.Empty)
+                            {
+                                runningContext.CreateDataIsland();
+                            }
+                            else
+                            {
+                                runningContext.BindDataIsland(dataIslandId);
+                            }
+                        }
+                        IHttpHandler httpHandler = responder.CreateHandler(runningContext);
+                        if (httpHandler is IAsyncHttpHandler asyncHttpHandler)
+                        {
+                            await asyncHttpHandler.ProcessRequestAsync(runningContext, httpContext);
+                        }
+                        else
+                        {
+                            httpHandler.ProcessRequest(runningContext, httpContext);
+                        }
+                    }
+                }
+                catch (UnauthorizedException ex)
+                {
+                    // 权限问题
+                    // 考虑根据页面不同返回不同格式的结果
+                    StartupUtil.RenderUnauthorizedException(httpContext, mold, ex, kernelDebug || isDiagnosticians);
+                }
+                catch (Exception ex)
+                {
+                    // 其它错误
+                    StartupUtil.RenderOtherException(httpContext, mold, ex, kernelDebug || isDiagnosticians, kernelStatus, kernelErrorType);
+                    if (ex is EaException eaException)
+                    {
+                        switch (eaException.HighestLevel)
+                        {
+                            case ExceptionLevel.Error:
+                                Logger.Error($"{rawHttpContext.Request.Path} error.", ex);
+                                break;
+
+                            case ExceptionLevel.Fatal:
+                                Logger.Fatal($"{rawHttpContext.Request.Path} fatal.", ex);
+                                break;
+
+                            default:
+                                Logger.Warn($"{rawHttpContext.Request.Path} warn.", ex);
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        Logger.Error($"{rawHttpContext.Request.Path} error.", ex);
+                    }
+                }
+
+                // 返回响应内容
+                if (requestConfiguration != null && requestConfiguration.EnableLog && requestConfiguration.IsLogResponseBody)
+                {
+                    // 记录主体内容
+                    responseBody = httpContext.Response.GetCapturedText();
+                }
+                await httpContext.Response.CopyToResponseAsync();
+            }
+            finally
+            {
+                if (start)
+                {
+                    // $"DoRequest {rawHttpContext.Request.Method} {rawHttpContext.Request.Path}"
+                    Logger.Stop();
+                }
+
+                if (requestConfiguration != null && requestConfiguration.EnableLog && LogContext.Current.IsLogRequest)
+                {
+                    // 记录Request
+                    Microsoft.AspNetCore.Http.HttpRequest rawHttpRequest = rawHttpContext.Request;
+                    string pathAndQueryString = rawHttpRequest.Path;
+                    if (rawHttpRequest.QueryString.HasValue)
+                    {
+                        pathAndQueryString += rawHttpRequest.QueryString.Value;
+                    }
+                    StringBuilder requestContent = new StringBuilder()
+                        .Append(rawHttpRequest.Method).Append(" ").Append(pathAndQueryString).Append(" ").Append(rawHttpRequest.Protocol).AppendLine();
+                    // 请求头
+                    if (requestConfiguration.IsLogRequestHeaders)
+                    {
+                        if (rawHttpContext.Features.Get<IHttpRequestFeature>() is IHttpRequestFeature httpRequestFeature)
+                        {
+                            var rawHeaders = httpRequestFeature.Headers;
+                            foreach (var header in rawHeaders)
+                            {
+                                requestContent.AppendLine($"{header.Key}: {header.Value}");
+                            }
+                        }
+                        requestContent.AppendLine();
+                    }
+                    // 请求主体
+                    if (requestConfiguration.IsLogRequestBody && rawHttpContext.Items.ContainsKey(HttpRequest.BODY_KEY))
+                    {
+                        string body = (string)rawHttpContext.Items[HttpRequest.BODY_KEY];
+                        requestContent.AppendLine(body);
+                    }
+
+                    // 记录响应
+                    StringBuilder responseContent = new();
+                    // 响应头
+                    if (requestConfiguration.IsLogResponseHeaders)
+                    {
+                        // 
+                        foreach(var header in rawHttpContext.Response.Headers)
+                        {
+                            responseContent.Append(header.Key).Append(": ").AppendLine(header.Value.ToString());
+                        }
+                        requestContent.AppendLine();
+                    }
+                    // 响应主体
+                    if (requestConfiguration.IsLogResponseBody && !string.IsNullOrEmpty(responseBody))
+                    {
+                        requestContent.AppendLine();
+                        responseContent.Append(responseBody);
+                    }
+
+                    LogContext.Current.HttpStatusCode = rawHttpContext.Response.StatusCode;
+                    Logger.Request(pathAndQueryString, rawHttpRequest.Method, rawHttpRequest.Headers.UserAgent, requestContent.ToString(), responseContent.ToString());
+                }
+
+                if (LogContext.IsPerformanceEnabled)
+                {
+                    Logger.Timeconsuming($"{rawHttpContext.Request.Method} {rawHttpContext.Request.Path}");
+                }
+            }
+        }
+    }
+}

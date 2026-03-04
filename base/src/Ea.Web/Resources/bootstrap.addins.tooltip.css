@@ -1,0 +1,21 @@
+/*
+    提示框
+*/
+.tooltip {
+    --bs-tooltip-bg: var(--bs-white);
+    --bs-tooltip-color: var(--bs-dark);
+    box-shadow: 0 0.125rem 0.45rem rgba(0, 0, 0, 0.2);
+    border-radius: var(--bs-tooltip-border-radius);
+}
+
+/*
+    左对齐
+*/
+.tooltip-start, .tooltip-start > .tooltip-inner, .tooltip-start ol li {
+    text-align: left;
+}
+
+/* 20rem宽度*/
+.tooltip-20 {
+    --bs-tooltip-max-width: 30rem;
+}

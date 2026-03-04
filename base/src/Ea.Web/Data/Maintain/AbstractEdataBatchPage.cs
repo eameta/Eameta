@@ -1,0 +1,139 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using Ea.Data;
+using Ea.Data.Expressive;
+using Ea.Expressive;
+using Ea.Web.Expressive;
+using Ea.Web.Mold;
+using Ea.Web.Properties;
+
+namespace Ea.Web.Data.Maintain
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    internal abstract class AbstractEdataBatchPage : AbstractEdataPage
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string PARAM_QUERY = "query";
+
+        /// <summary>
+        /// 表达式资源
+        /// </summary>
+        public const string PARM_EXPRESSION_RESOURCE = "er";
+
+        /// <summary>
+        /// 记录数
+        /// </summary>
+        public const string PARM_COUNT = "count";
+
+        QueryConditionsView queryConditionsView;
+        HtmlDiv messagePanel;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="current"></param>
+        protected override void DataContextInitialize(DataContext parent, DataContext current)
+        {
+            base.DataContextInitialize(parent, current);
+
+            QueryConditions queryConditions;
+            string queryXml;
+            if (Form.TryGet(PARAM_QUERY, out queryXml))
+            {
+                queryConditions = XmlUtil.Deserialize<QueryConditions>(Kernel, queryXml);
+            }
+            else
+            {
+                queryConditions = new QueryConditions(EntityName);
+            }
+            current.Set(queryConditions);
+
+            ExpressionResource expressionResource = Form.Get<ExpressionResource>(PARM_EXPRESSION_RESOURCE);
+            expressionResource.Initialize(RunningContext);
+            current.Set(expressionResource);
+
+            current.Set(PARM_COUNT, Form.Get<int>(PARM_COUNT));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="current"></param>
+        protected override void DataResourceInitialize(DataResource parent, DataResource current)
+        {
+            base.DataResourceInitialize(parent, current);
+            current.Add<QueryConditions>().Add<ExpressionResource>().Add<int>(PARM_COUNT);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            PageSubtitle = Bentity.EntityName;
+
+            ExpressionResource expressionResource = DataContext.Get<ExpressionResource>();
+            queryConditionsView.EditExpressionResource = expressionResource;
+
+            int itemCount = DataContext.Get<int>(PARM_COUNT);
+            messagePanel.SetHtmlContent($"共有<strong>{itemCount}</strong>条数据符合条件");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected virtual AlertCssName MessageCssName
+        {
+            get => AlertCssName.AlertPrimary;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void CreateChildControls()
+        {
+            CreateHead(Controls, MdiHeadCssName.Default, true);
+
+            HtmlDiv body = CreateBody(Controls);
+
+            queryConditionsView = new QueryConditionsView();
+            queryConditionsView.AddCss(QueryCssName.QueryConditions, SpacingCssName.MB1).AppendTo(body.Controls);
+
+            body.Controls.Add(messagePanel = new HtmlDiv());
+            messagePanel.AddCss(AlertCssName.Alert, MessageCssName);
+
+            CreateBody(body);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="body"></param>
+        protected virtual void CreateBody(HtmlDiv body)
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entityField"></param>
+        /// <returns></returns>
+        protected string GetDisplayName(EntityField entityField)
+        {
+            Bfield bfield;
+            if (Bentity.Fields.TryGetByEntityItem(entityField.Name, out bfield))
+            {
+                return $"{entityField.Name}({bfield.DisplayName.Get(RunningContext)})";
+            }
+            return entityField.Name;
+        }
+    }
+}

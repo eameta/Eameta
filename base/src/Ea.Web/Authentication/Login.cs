@@ -1,0 +1,100 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Dxl;
+using Ea.Authentication;
+using Ea.Json;
+using Ea.Web.Properties;
+using Ea.Web.Configuration;
+using Ea.Authorization;
+
+namespace Ea.Web.Authentication
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [ApiAttribute(Ea.Net.WebRequestMethod.Post, typeof(Credentials), typeof(AuthenticatingReturn))]
+    [DesignIgnore]
+    [GuidAttribute("5bf06c03-ed8d-4eb2-81b1-d32f9e25c876")] //036cf05b8dedb24e81b1d32f9e25c876
+    public sealed class Login: AbstractApiHandler<AuthenticatingReturn, AuthenticatingResult>
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override AuthenticatingResult Process()
+        {
+            Credentials credentials = DeserializeInput<Credentials>();
+
+            if (credentials.Items == null || credentials.Items.Length == 0)
+            {
+                return AuthenticatingResult.CreateFailure(Resources.TypeRes_Ea_Web_Authentication_Login_InvalidInput);
+            }
+
+            // 找出主要证明资料，先进行验证
+            IPrimaryCredential primaryCredential = null;
+            List<ICredential> otherCredentials = new List<ICredential>();
+            foreach (ICredential credential in credentials.Items)
+            {
+                if (primaryCredential == null && credential is IPrimaryCredential)
+                {
+                    primaryCredential = (IPrimaryCredential)credential;
+                }
+                else
+                {
+                    otherCredentials.Add(credential);
+                }
+            }
+
+            AuthenticatingResult authenticatingResult = Authenticate(primaryCredential, otherCredentials);
+            if (authenticatingResult.Success)
+            {
+                // 尝试获取角色（作用1：预热；作用2：提前暴露错误）
+                Service<IUserRoleService>().GetRoles(RunningContext, authenticatingResult.UserKey);
+
+                // 注册会话
+                Identity identity = null;
+                Transact("注册会话", trc =>
+                {
+                    identity = Service<IIdentityService>().CreateByLoginable(trc, HttpContext.Request.Client, authenticatingResult.LoginableId, authenticatingResult.LoginName, authenticatingResult.UserKey);
+                });
+                authenticatingResult.IdentityId = identity.Id;
+                authenticatingResult.IdentityQueryStringName = WebConfiguration.GetCurrent(Kernel).Authentication.IdentityQueryStringName;
+                // 写入Cookie
+                WebConfiguration.GetCurrent(Kernel).Authentication.SetIdentityCookie(HttpContext, identity.Id);
+            }
+
+            return authenticatingResult;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="primaryCredential"></param>
+        /// <param name="otherCredentials"></param>
+        private AuthenticatingResult Authenticate(IPrimaryCredential primaryCredential, IEnumerable<ICredential> otherCredentials)
+        {
+            if (primaryCredential == null)
+            {
+                // 证明资料不足，无法登录
+                return AuthenticatingResult.CreateFailure(Resources.TypeRes_Ea_Web_Authentication_Login_RequirePrimaryCredential);
+            }
+
+            AuthenticatingResult primaryResult = primaryCredential.Authenticate(RunningContext);
+            if (primaryResult.Failure)
+            {
+                return primaryResult;
+            }
+
+            foreach(ICredential credential in otherCredentials)
+            {
+                AuthenticatingResult result = credential.Authenticate(RunningContext, primaryResult.LoginableId);
+                if (result.Failure)
+                {
+                    return result;
+                }
+            }
+            return primaryResult;
+        }
+    }
+}

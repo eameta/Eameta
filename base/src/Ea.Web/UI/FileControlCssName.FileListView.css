@@ -1,0 +1,29 @@
+﻿.$ {
+}
+
+    .$ li > * {
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 0.5rem;
+        color: #888;
+    }
+
+    .$ li > .file-name {
+        color: #333;
+    }
+
+    .$ .file-type-icon {
+        margin-right: 0.3rem;
+        width: 1em;
+        height: 1em;
+        stroke: #555;
+    }
+
+    .$ a {
+        color: #888;
+    }
+
+        .$ a:hover {
+            text-decoration: underline;
+            color: inherit;
+        }

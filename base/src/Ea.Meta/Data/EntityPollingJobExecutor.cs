@@ -1,0 +1,51 @@
+﻿using Ea.Authentication.Configuration;
+using Ea.Data;
+using Ea.Scheduling;
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ea.Data
+{
+    /// <summary>
+    /// 实体数据库任务轮询，比如唯一约束及索引等
+    /// </summary>
+    [PollingJobDescription(Seconds = 1)]
+    [GuidAttribute("904f8a03-c296-43d3-ac78-9ea3d108fe72")] //038a4f9096c2d343ac789ea3d108fe72
+    sealed class EntityPollingJobExecutor : IPollingJobExecutor
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public void Execute()
+        {
+            using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(EntityPollingJobExecutor)))
+            {
+                // 先执行唯一索引
+                EntityConfigurator entityConfigurator = runningContext.Service<IEntityService>().Configurator;
+                if (entityConfigurator.ExecuteOneSchemaUniqueAddition(runningContext, null))
+                {
+                    // 还有未执行
+                    return;
+                }
+
+                // 继续执行普通索引
+                if (((EntityIndexService)runningContext.Service<IEntityIndexService>()).TryPopUnchecked(out EntityIndex entityIndex))
+                {
+                    entityIndex.EnsureBuild(runningContext);
+                }
+
+                // 清理索引
+                if (((EntityIndexService)runningContext.Service<IEntityIndexService>()).TryPopUncheckedEntity(out string entityName))
+                {
+                    EntityIndex.EnsureClear(runningContext, entityName);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,68 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Data;
+using Ea.Expressive;
+using Ea.Properties;
+using Ea.Xml;
+
+namespace Ea.Acting
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [MetaModelRequires(typeof(Bentity))]
+    public abstract class AbstractEdataAction : Action
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string KEY_TARGET = "Target";
+
+        private DataItemResource targetDataItemResource;
+
+        /// <summary>
+        /// 目标数据表
+        /// </summary>
+        public abstract Bentity TargetBentity { get; }
+
+        /// <summary>
+        /// 目标数据项资源（用于直接指定目标数据的情况）
+        /// </summary>
+        [XmlIgnore]
+        public DataItemResource TargetDataItemResource
+        {
+            get { return targetDataItemResource ??= CreateTargetDataItemResource(Id, TargetBentity); }
+        }
+
+        /// <summary>
+        /// 创建目标数据项资源（用于直接指定目标数据的情况）
+        /// </summary>
+        /// <param name="actionId"></param>
+        /// <param name="bentity"></param>
+        /// <returns></returns>
+        public DataItemResource CreateTargetDataItemResource(Comb actionId, Bentity bentity)
+        {
+            ArgumentValidation.CheckNull(nameof(bentity), bentity);
+            return DataItemResource.Create<Edata>(false, actionId, KEY_TARGET, String.Empty)
+                .AddSpecs(bentity.ToSpecs())
+                .AddDisplayName((rc) => $"{ModelComment}{Resources.TypeRes_Ea_Acting_AbstractEdataAction_Target}" );
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="action"></param>
+        /// <param name="targetBentity"></param>
+        /// <returns></returns>
+        public static IExpressionResourceProvider CreateTargetQueryExpressionResourceProvider(IRunningContext runningContext, Action action, Bentity targetBentity)
+        {
+            return new VariableExpressionResourceProvider(action.Id, KEY_TARGET, targetBentity, string.Empty)
+            {
+                DisplayName = $"{action.ModelComment}{Resources.TypeRes_Ea_Acting_AbstractEdataAction_Target}"
+            };
+        }
+    }
+}

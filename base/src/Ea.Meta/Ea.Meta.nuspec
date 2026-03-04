@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package >
+  <metadata>
+    <id>$id$</id>
+    <version>$version$</version>
+    <title>$title$</title>
+    <authors>$author$</authors>
+    <owners>$author$</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">MIT</license>
+    <icon>icon.png</icon>
+    <projectUrl>http://www.eameta.com/</projectUrl>
+    <description>$description$</description>
+    <releaseNotes>Summary of changes made in this release of the package.</releaseNotes>
+    <copyright>Copyright 2020</copyright>
+    <tags>Eameta</tags>
+    <dependencies>
+      <group targetFramework=".NETFramework4.7.2">
+        <dependency id="Ea.Kernel" version="[2.1.0]" />
+        <dependency id="Ea.Data" version="[2.1.0]" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="../../icon.png" target="icon.png" />
+    <file src="../../build/release/$id$.pdb" target="lib/net472/$id$.pdb" />
+    <file src="../../build/release/zh-Hant/$id$.resources.dll" target="lib/net472/zh-Hant/$id$.resources.dll" />
+  </files>
+</package>

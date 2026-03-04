@@ -1,0 +1,83 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Ea.FileStoring
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public class FileIndex
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        /// <param name="size"></param>
+        /// <param name="name">文件名</param>
+        /// <param name="extension"></param>
+        public FileIndex(Comb id, string hash, long size, string name, string extension)
+        {
+            Id = id;
+            Hash = hash;
+            Size = size;
+            Name = name;
+            Extension = string.IsNullOrEmpty(extension) ? null : extension.ToLowerInvariant();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Comb Id
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 盘序号（-1表示未定）
+        /// </summary>
+        public int Disk
+        {
+            get;
+            set;
+        } = -1;
+
+        /// <summary>
+        /// Hash值
+        /// </summary>
+        public string Hash
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 文件大小
+        /// </summary>
+        public long Size
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 文件名（不含扩展名）
+        /// </summary>
+        public string Name
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 文件扩展名
+        /// </summary>
+        public string Extension
+        {
+            get;
+            private set;
+        }
+    }
+}

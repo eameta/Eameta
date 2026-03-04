@@ -1,0 +1,22 @@
+/*
+角标
+*/
+.subscript {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 9;
+    height: 16px;
+    line-height: 16px;
+    font-size: 11px;
+    background-color: #FB5050;
+    white-space: nowrap;
+    color: #fff;
+    padding: 0px 50px;
+    transform: rotate(-45deg) translate(-31%, -205%)
+}
+
+    /* 三字 */
+    .subscript.subscript-3 {
+        transform: rotate(-45deg) translate(-32%, -180%)
+    }

@@ -1,0 +1,107 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using Ea.Expressive;
+using Ea.Xml;
+
+namespace Ea.Data.Filling
+{
+    /// <summary>
+    /// 表达式到字段装填
+    /// </summary>
+    [MetaModelRequires(typeof(Bentity))]
+    [XmlSerializable]
+    [GuidAttribute("97d77403-af18-4537-b7c9-e48104ac2198")] //0374d79718af3745b7c9e48104ac2198
+    public sealed class ExpressionToBfieldFillingItem: AbstractAnyToBfieldFillingItem
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        public Expression Expression
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <param name="targetName"></param>
+        /// <param name="settings"></param>
+        protected override void Fill(IRunningContext runningContext, ExpressionContext expressionContext, string targetName, FillingSettings settings)
+        {
+            if (Expression == null || Expression.IsEmpty)
+            {
+                return;
+            }
+
+            Edata targetData = expressionContext.VariableSources.Get<Edata>(runningContext, targetName);
+            if (TargetBfield is AbstractFieldBfield fieldBfield)
+            {
+                object result = Expression.Evaluate(runningContext, expressionContext, fieldBfield.EntityField.DataType.NetType);
+                targetData[fieldBfield.EntityFieldName] = result;
+            }
+            else if (TargetBfield is AbstractIdCiteBfield idCiteBfield)
+            {
+                object result = Expression.Evaluate(runningContext, expressionContext, typeof(object));
+                if (result is Comb comb)
+                {
+                    targetData[idCiteBfield.EntityIdCite.LocalIdFieldName] = comb;
+                }
+                else
+                {
+                    targetData.SetDataKey(idCiteBfield.EntityIdCite, (DataKey)result);
+                }
+            }
+            else if (TargetBfield is IntCiteBfield intCiteBfield)
+            {
+                int result = Expression.Evaluate<int>(runningContext, expressionContext);
+                targetData[intCiteBfield.EntityIntCite.LocalIdFieldName] = result;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <param name="results"></param>
+        protected override void CollectSourceValuesImpl(IRunningContext runningContext, ExpressionContext expressionContext, PlainDictionary results)
+        {
+            base.CollectSourceValuesImpl(runningContext, expressionContext, results);
+
+            Expression.ForEach(Expression, expression =>
+            {
+                if (expression is VariableExpression variable)
+                {
+                    BentityFilling.CollectValues(runningContext, expressionContext, variable.VariableName.SourcePrefix, results);
+                }
+                else if (expression is ParameterExpression parameter)
+                {
+                    BentityFilling.CollectValues(runningContext, expressionContext, parameter.Name, results);
+                }
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected override string InnerGetDesigningDisplayName(IRunningContext runningContext)
+        {
+            string edt = Expression?.GetDisplayPlain(runningContext, ExpressionResource);
+            if (string.IsNullOrEmpty(ModelComment))
+            {
+                return $"{edt} → {TargetBfield.GetDesigningDisplayName(runningContext)}";
+            }
+            else
+            {
+                return $"{edt} → {TargetBfield.GetDesigningDisplayName(runningContext)} | {ModelComment}";
+            }
+        }
+    }
+}
