@@ -99,14 +99,14 @@ addins
 
 ### 首页
 1. 登录式首页
-<img alt="登录式首页" src="/eameta/eameta/open/first1.png">
+<img alt="登录式首页" src="./open/first1.png">
 2. 门户式首页
-<img alt="门户式首页" src="/eameta/eameta/open/first2.png">
+<img alt="门户式首页" src="./open/first2.png">
 
 ### 导入应用包
 
 ### 设计功能总览
-<img alt="设计功能总览" src="/eameta/eameta/open/design-desktop.png">
+<img alt="设计功能总览" src="./open/design-desktop.png">
 
 ### 流程设计
 
