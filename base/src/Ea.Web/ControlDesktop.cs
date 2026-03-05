@@ -192,7 +192,7 @@ namespace Ea.Web
             new HtmlA().AppendTo<HtmlA>(container)
                 .AddDataBinding(delegate(DataContext dataContext, AbstractHtmlA a)
                                          {
-                                             if (!a.Kernel.Properties.ConfigurationSection.Designable)
+                                             if (!a.Kernel.Designable)
                                              {
                                                  a.Visible = false;
                                                  return;

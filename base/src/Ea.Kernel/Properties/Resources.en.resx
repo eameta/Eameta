@@ -3062,7 +3062,7 @@ AES加密
     <value>导入</value>
   </data>
   <data name="Type_Ea_DigitalIdentityCredential" xml:space="preserve">
-    <value>平台证书</value>
+    <value>正版证书</value>
   </data>
   <data name="TypeRes_Ea_DigitalIdentityCredential_BriefTemplate" xml:space="preserve">
     <value>- ID: {0}
@@ -3084,7 +3084,7 @@ AES加密
     <value>选项</value>
   </data>
   <data name="Type_Ea_DigitalIdentityCredentialOptions" xml:space="preserve">
-    <value>平台证书选项</value>
+    <value>正版证书选项</value>
   </data>
   <data name="Enum_Ea_ProductLevel_Distribution" xml:space="preserve">
     <value>Distribution</value>

@@ -11,6 +11,7 @@ using Ea.Collections;
 using System.Globalization;
 using Ea.Text;
 using System.Text;
+using Ea.Deployment;
 
 namespace Ea.Web.Responsive
 {
@@ -325,6 +326,10 @@ namespace Ea.Web.Responsive
                 .AppendLine(@"<head>
 <meta charset=""utf-8"" />
 <meta name=""viewport"" content=""width=device-width, initial-scale=1, shrink-to-fit=no""/>");
+            if (!runningContext.Kernel.Credential.Verified && !ApplicationSpecification.GetInstance(runningContext).Credential.Verified)
+            {
+                htmlBuilder.AppendLine($"<!-- 易元平台 {Kernel.Version}（仅限非商业用途） -->");
+            }
             pageContainer.Add(new Literal(htmlBuilder.ToString()));
             pageContainer.Add(new HtmlHeadPlaceHolder());
             pageContainer.Add(new Literal("</head><body>"));

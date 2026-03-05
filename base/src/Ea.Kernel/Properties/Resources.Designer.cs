@@ -6984,7 +6984,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 平台证书 的本地化字符串。
+        ///   查找类似 正版证书 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_DigitalIdentityCredential {
             get {
@@ -6993,7 +6993,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 平台证书选项 的本地化字符串。
+        ///   查找类似 正版证书选项 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_DigitalIdentityCredentialOptions {
             get {

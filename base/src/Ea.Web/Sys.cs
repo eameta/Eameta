@@ -66,7 +66,7 @@ public sealed class Sys: AbstractPageControl
         panel.CreateFormTitle("软件版本");
         panel.CreateFormContent(new HtmlText(Kernel.Version));
 
-        // 平台证书
+        // 正版证书
         panel.CreateFormTitle(GetString<DigitalIdentityCredential>());
         panel.CreateFormContent(new CredentialView());
 
@@ -80,7 +80,6 @@ public sealed class Sys: AbstractPageControl
         panel.CreateFormTitle(GetString(MetaStoreType.Implement));
         panel.CreateFormContent(new MetaStorageView(MetaStoreType.Implement));
 
-
         // 启动前错误
         panel.CreateFormTitle("启动前错误");
         panel.CreateFormContent(new HtmlText(Program.Error));
@@ -89,17 +88,17 @@ public sealed class Sys: AbstractPageControl
         // 操作系统
         panel.CreateFormGroup("操作系统");
 
-        panel.CreateFormTitle("操作系统");
-        panel.CreateFormContent(new HtmlText(Util.GetOsInfo()));
-
-        panel.CreateFormTitle(".NET版本");
-        panel.CreateFormContent(new HtmlText(Environment.Version), new HtmlText(" / "), new HtmlText(Util.GetVersion(typeof(Int32).Assembly)));
+        panel.CreateFormTitle("操作系统版本");
+        panel.CreateFormContent(new HtmlText(Util.GetOsInfo())).SetColspan(3);
 
         panel.CreateFormTitle("服务器名称");
         panel.CreateFormContent(new Literal(Environment.MachineName));
 
         panel.CreateFormTitle("CPU数量");
         panel.CreateFormContent(new HtmlText(Environment.ProcessorCount));
+
+        panel.CreateFormTitle(".NET版本");
+        panel.CreateFormContent(new HtmlText(Environment.Version), new HtmlText(" / "), new HtmlText(Util.GetVersion(typeof(Int32).Assembly)));
 
         // Mac地址
         panel.CreateFormTitle("Mac地址");

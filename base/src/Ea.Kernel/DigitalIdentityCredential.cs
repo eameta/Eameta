@@ -49,7 +49,7 @@ public sealed class DigitalIdentityCredential: DigitalIdentityCredentialSlim
     /// </summary>
     public bool Commercial
     {
-        get => IsCommercial(Level);
+        get => Verified && IsCommercial(Level);
     }
 
     /// <summary>
@@ -285,9 +285,23 @@ public sealed class DigitalIdentityCredential: DigitalIdentityCredentialSlim
     public static DigitalIdentityCredential CreateFree()
     {
         DigitalIdentityCredential credential = new DigitalIdentityCredential();
-        credential.Licensee = "免费用户（仅用于非商业用途）";
+        credential.Licensee = "免费用户（仅限非商业用途）";
         credential.Product = Kernel.ProductKey;
         credential.Level = ProductLevel.Free;
+        credential.Id = Comb.Empty;
+        return credential;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    public static DigitalIdentityCredential CreateTrial()
+    {
+        DigitalIdentityCredential credential = new DigitalIdentityCredential();
+        credential.Licensee = "体验用户（仅限非商业用途）";
+        credential.Product = Kernel.ProductKey;
+        credential.Level = ProductLevel.Trial;
         credential.Id = Comb.Empty;
         return credential;
     }

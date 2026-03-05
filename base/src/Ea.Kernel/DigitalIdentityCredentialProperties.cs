@@ -43,7 +43,7 @@ public sealed class DigitalIdentityCredentialProperties
             catch(Exception ex)
             {
                 // 证书解析出错，用免费证书
-                credential = DigitalIdentityCredential.CreateFree();
+                credential = kernelProperties.ConfigurationSection.Designable ? DigitalIdentityCredential.CreateTrial() : DigitalIdentityCredential.CreateFree();
                 credential.Exception = ex;
                 Logger.Error($"平台证书解析出错", ex);
             }
@@ -51,7 +51,7 @@ public sealed class DigitalIdentityCredentialProperties
         else
         {
             // 暂时用免费证书
-            credential = DigitalIdentityCredential.CreateFree();
+            credential = kernelProperties.ConfigurationSection.Designable ? DigitalIdentityCredential.CreateTrial() : DigitalIdentityCredential.CreateFree();
         }
     }
 

@@ -181,5 +181,16 @@ namespace Ea.Deployment
         {
             return META_PATH;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public static ApplicationSpecification GetInstance(IRunningContext runningContext)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            return MetaUtil.GetSingleton<ApplicationSpecification>(runningContext);
+        }
     }
 }

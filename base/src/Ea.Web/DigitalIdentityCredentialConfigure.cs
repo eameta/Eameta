@@ -38,7 +38,7 @@ namespace Ea.Web
         {
             base.DataContextInitialize(parent, current);
 
-            current.Set(Kernel.Properties.Credential.Credential);
+            current.Set(Kernel.Credential);
         }
 
         /// <summary>

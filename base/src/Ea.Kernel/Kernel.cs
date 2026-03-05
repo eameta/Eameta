@@ -624,6 +624,22 @@ namespace Ea
         }
 
         /// <summary>
+        /// 平台证书
+        /// </summary>
+        public DigitalIdentityCredential Credential
+        {
+            get => Properties.Credential.Credential;
+        }
+
+        /// <summary>
+        /// 是否可设计
+        /// </summary>
+        public bool Designable
+        {
+            get => Properties.ConfigurationSection.Designable;
+        }
+
+        /// <summary>
         /// 插件管理器
         /// </summary>
         public AddinManager Addin
