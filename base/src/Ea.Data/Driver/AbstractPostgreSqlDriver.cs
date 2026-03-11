@@ -1062,6 +1062,62 @@ WHERE
             throw new QueryException("Cannot query version.");
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        public override TableInfo GetTableInfo(IDao dao, string tableName)
+        {
+            string sql1 = @"
+                SELECT 
+                    schemaname,
+                    tablename,
+                    pg_size_pretty(pg_total_relation_size(schemaname || '.' || tablename)) AS total_size,
+                    pg_size_pretty(pg_relation_size(schemaname || '.' || tablename)) AS table_size,
+                    pg_size_pretty(pg_total_relation_size(schemaname || '.' || tablename) - pg_relation_size(schemaname || '.' || tablename)) AS index_size,
+                    n_live_tup AS estimated_row_count,
+                    n_dead_tup AS dead_tuples,
+                    last_vacuum,
+                    last_autovacuum,
+                    last_analyze,
+                    last_autoanalyze,
+                    pg_total_relation_size(schemaname || '.' || tablename) as total_bytes,
+                    pg_relation_size(schemaname || '.' || tablename) as table_bytes,
+                    (pg_total_relation_size(schemaname || '.' || tablename) - pg_relation_size(schemaname || '.' || tablename)) as index_bytes
+                FROM pg_stat_user_tables
+                WHERE tablename = ";
+
+            SqlString sql = new SqlStringBuilder()
+                .Add(sql1).Add(SqlParameter.GenerateParameter("TableName", new StringType(200))).ToSqlString();
+
+            Batcher batcher = ((DaoImpl)dao).Batcher;
+            IDbCommand command = batcher.PrepareCommand(sql);
+            ((IDbDataParameter)command.Parameters[0]).Value = tableName;
+            IDataReader reader = batcher.ExecuteReader(command);
+            try
+            {
+                if (reader.Read())
+                {
+                    return new TableInfo
+                    {
+                        Name = reader["tablename"].ToString(),
+                        RowCount = reader["estimated_row_count"] as long? ?? 0L,
+                        TotalSpace = reader["total_bytes"] as long? ?? 0L,
+                        UsedSpace = reader["table_bytes"] as long? ?? 0L,
+                        UnusedSpace = reader["UnusedSpace"] as long? ?? 0L
+                    };
+                }
+            }
+            finally
+            {
+                batcher.CloseCommand(command, reader);
+            }
+
+            return null;
+        }
+
         #endregion
     }
 }

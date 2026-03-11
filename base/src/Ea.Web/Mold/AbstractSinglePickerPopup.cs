@@ -191,7 +191,7 @@ namespace Ea.Web.Mold
             tokensJson.Add(string.Empty);
 
             JavascriptBuilder jsBuilder = new JavascriptBuilder()
-                .Append("var ").Append(singleSelectOptions.ClientSelector).Append(" = new Ea.Data.SiciteSelector(")
+                .Append("window.").Append(singleSelectOptions.ClientSelector).Append(" = new Ea.Data.SiciteSelector(")
                 .String(singleSelectOptions.Picker)
                 .CommaString(singleSelectOptions.Arg)
                 .CommaString(singleSelectOptions.RadioName)

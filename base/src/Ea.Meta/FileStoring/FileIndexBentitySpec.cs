@@ -113,6 +113,25 @@ namespace Ea.FileStoring
         }
 
         /// <summary>
+        /// 引用数字段
+        /// </summary>
+        public string RefCountBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 引用数字段
+        /// </summary>
+        [Int32BfieldDescription()]
+        public Int32Bfield RefCountBfield
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
         /// 是否存在字段
         /// </summary>
         public string IsExistsBfieldName

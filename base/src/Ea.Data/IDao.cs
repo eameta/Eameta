@@ -418,6 +418,13 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
+        /// 获取表信息
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <returns></returns>
+        TableInfo GetTableInfo(string entityName);
+
+        /// <summary>
         /// 直接执行SQL语句
         /// </summary>
         /// <param name="sql"></param>

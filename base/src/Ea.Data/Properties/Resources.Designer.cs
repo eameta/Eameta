@@ -1170,6 +1170,51 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
+        ///   查找类似 表名 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_TableInfo_Name {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_TableInfo_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 记录数 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_TableInfo_RowCount {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_TableInfo_RowCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 总空间大小 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_TableInfo_TotalSpace {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_TableInfo_TotalSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 未用空间大小 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_TableInfo_UnusedSpace {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_TableInfo_UnusedSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 已用空间大小 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_TableInfo_UsedSpace {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_TableInfo_UsedSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 数据层配置 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_DataConfiguration {
@@ -1346,6 +1391,15 @@ namespace Ea.Data.Properties {
         internal static string Type_Ea_Data_IEntityTagService {
             get {
                 return ResourceManager.GetString("Type_Ea_Data_IEntityTagService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表信息 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_TableInfo {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_TableInfo", resourceCulture);
             }
         }
         

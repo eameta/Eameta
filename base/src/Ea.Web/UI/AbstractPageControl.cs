@@ -127,7 +127,7 @@ namespace Ea.Web.UI
         private void ProcessMdiAfter()
         {
             JavascriptBuilder afterJs = new JavascriptBuilder()
-                .Append("$(function(){let p=Ea.Pages;");
+                .Append("let p=Ea.Pages;");
 
             // ×¢²áÀúÊ·Ò³
             if (QueryString.TryGetString(WebUtil.QUERY_PARAM_HISTORIES, out string historisDecoded))
@@ -157,7 +157,6 @@ namespace Ea.Web.UI
                     }
                 }
             }
-            afterJs.Append("});");
             Script.RegisterAfterJs(afterJs);
         }
 
@@ -167,9 +166,9 @@ namespace Ea.Web.UI
         private void ProcessOtherAfter()
         {
             JavascriptBuilder afterJs = new JavascriptBuilder()
-                .Append("$(function(){let p=Ea.Pages;");
+                .Append("try{let p=Ea.Pages;");
             afterJs.Append("p.pageLoad();");
-            afterJs.Append("});");
+            afterJs.Append("}catch(e){console.error('PageControl load error:', e);}");
             Script.RegisterAfterJs(afterJs);
         }
 

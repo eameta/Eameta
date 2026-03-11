@@ -17,14 +17,14 @@
                 // 恢复当前高亮
                 $(el).data('active', i);
                 if (i === activeIndex) {
-                    $(previous = el).addClass('active');
+                    $(previous = el).addClass('table-active');
                     Ea.Pages.setRunStat(ownerId, 'active', i);
                 }
             })
             .click(function () {
                 // 单击高亮
-                if (previous) $(previous).removeClass('active');
-                $(previous = this).addClass('active');
+                if (previous) $(previous).removeClass('table-active');
+                $(previous = this).addClass('table-active');
                 Ea.Pages.setRunStat(ownerId, 'active', $(this).data('active'));
             })
             .dblclick(function () {

@@ -37,6 +37,7 @@ namespace Ea.Web.Script
         /// <summary>
         /// 控件前脚本采用模块方式
         /// </summary>
+        [Obsolete]
         public bool BeforeIsModule
         {
             get;
@@ -44,7 +45,7 @@ namespace Ea.Web.Script
         }
 
         /// <summary>
-        /// 控件后脚本引入项
+        /// 控件前模块方式脚本引入项
         /// </summary>
         public string[] BeforeImports
         {
@@ -76,6 +77,7 @@ namespace Ea.Web.Script
         /// <summary>
         /// 控件后脚本采用模块方式
         /// </summary>
+        [Obsolete]
         public bool AfterIsModule
         {
             get;

@@ -1148,6 +1148,60 @@ IF LEN(@sql) > 0
             throw new QueryException("Cannot query version.");
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        public override TableInfo GetTableInfo(IDao dao, string tableName)
+        {
+            string sql1 = @"
+                SELECT
+                    t.NAME AS [Name],
+                    p.rows AS [RowCount],
+                    SUM(a.total_pages) * 8 AS TotalSpace,
+                    SUM(a.used_pages) * 8 AS UsedSpace,
+                    (SUM(a.total_pages) - SUM(a.used_pages)) * 8 AS UnusedSpace
+                FROM sys.tables t
+                INNER JOIN sys.indexes i ON t.OBJECT_ID = i.object_id
+                INNER JOIN sys.partitions p ON i.object_id = p.OBJECT_ID AND i.index_id = p.index_id
+                INNER JOIN sys.allocation_units a ON p.partition_id = a.container_id
+                WHERE 
+                    t.NAME = ";
+            string sql2 = @"
+                GROUP BY 
+                    t.Name, p.Rows";
+
+            SqlString sql = new SqlStringBuilder()
+                .Add(sql1).Add(SqlParameter.GenerateParameter("TableName", new StringType(200))).Add(sql2).ToSqlString();
+
+            Batcher batcher = ((DaoImpl)dao).Batcher;
+            IDbCommand command = batcher.PrepareCommand(sql);
+            ((IDbDataParameter)command.Parameters[0]).Value = tableName;
+            IDataReader reader = batcher.ExecuteReader(command);
+            try
+            {
+                if (reader.Read())
+                {
+                    return new TableInfo
+                    {
+                        Name = reader["Name"].ToString(),
+                        RowCount = Convert.ToInt64(reader["RowCount"]),
+                        TotalSpace = Convert.ToInt64(reader["TotalSpace"]) * 1024,
+                        UsedSpace = Convert.ToInt64(reader["UsedSpace"]) * 1024,
+                        UnusedSpace = Convert.ToInt64(reader["UnusedSpace"]) * 1024
+                    };
+                }
+            }
+            finally
+            {
+                batcher.CloseCommand(command, reader);
+            }
+
+            return null;
+        }
+
         #endregion
     }
 }

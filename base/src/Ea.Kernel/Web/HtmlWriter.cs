@@ -1221,9 +1221,16 @@ namespace Ea.Web
         /// 
         /// </summary>
         /// <param name="src"></param>
-        public void RenderScript(string src)
+        /// <param name="defer"></param>
+        public void RenderScript(string src, bool defer = true)
         {
             AddAttribute(HtmlAttribute.Src, src);
+            // 仅整页呈现时启用defer
+            defer = defer && string.IsNullOrEmpty(TargetClientId);
+            if (defer)
+            {
+                AddAttribute("defer", null);
+            }
             RenderBeginTag(HtmlTag.Script);
             RenderEndTag();
         }
@@ -1233,14 +1240,36 @@ namespace Ea.Web
         /// </summary>
         /// <param name="statement"></param>
         /// <param name="isModule"></param>
-        public void RenderInbuiltScript(string statement, bool isModule = false)
+        /// <param name="defer"></param>
+        public void RenderInbuiltScript(string statement, bool isModule = false, bool defer = true)
         {
+            // 仅整页呈现时启用defer
+            defer = defer && string.IsNullOrEmpty(TargetClientId);
+
             if (isModule)
             {
                 AddAttribute(HtmlAttribute.Type, "module");
+                defer = false;
+            }
+            else if (defer)
+            {
+                AddAttribute("defer", null);
             }
             RenderBeginTag(HtmlTag.Script);
+
+            if (defer)
+            {
+                writer.WriteLine("document.addEventListener('DOMContentLoaded',function(){");
+            }
+
             Write(statement);
+
+            writer.WriteLine();
+            if (defer)
+            {
+                writer.WriteLine("});");
+            }
+
             RenderEndTag();
         }
 

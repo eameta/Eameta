@@ -154,7 +154,7 @@ namespace Ea.Web.Data
             }
 
             JavascriptBuilder js = new JavascriptBuilder()
-                .Append("var ").Append(ClientId).Append("=")
+                .Append("window.").Append(ClientId).Append("=")
                 .Append("new Ea.Data.DynamicTable(")
                 .Append("Ea.Island")
                 .CommaInt32(EditingBentity.Entity.Sn)

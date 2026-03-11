@@ -121,7 +121,7 @@ namespace Ea.Web.Mold.Field
             }
 
             JavascriptBuilder jsBuilder = new JavascriptBuilder()
-                .Append("var ").Append(pickerOptions.ClientSelector).Append(" = new Ea.Data.MultiSiciteBfieldSelector(")
+                .Append("window.").Append(pickerOptions.ClientSelector).Append(" = new Ea.Data.MultiSiciteBfieldSelector(")
                 .String(pickerOptions.Picker)
                 .CommaString(pickerOptions.Arg)
                 .CommaString(pickerOptions.CheckBoxName)

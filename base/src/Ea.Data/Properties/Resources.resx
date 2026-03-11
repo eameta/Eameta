@@ -558,4 +558,22 @@
   <data name="Property_Ea_Data_EntityIndex_PhysicalName" xml:space="preserve">
     <value>实际名</value>
   </data>
+  <data name="Type_Ea_Data_TableInfo" xml:space="preserve">
+    <value>表信息</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_Name" xml:space="preserve">
+    <value>表名</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_RowCount" xml:space="preserve">
+    <value>记录数</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_TotalSpace" xml:space="preserve">
+    <value>总空间大小</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_UsedSpace" xml:space="preserve">
+    <value>已用空间大小</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_UnusedSpace" xml:space="preserve">
+    <value>未用空间大小</value>
+  </data>
 </root>

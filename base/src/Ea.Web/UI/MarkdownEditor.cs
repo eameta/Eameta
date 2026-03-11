@@ -20,7 +20,7 @@ namespace Ea.Web.UI
     /// <summary>
     /// 
     /// </summary>
-    [Script.Script(AfterImports = new string[] { "~/editormd/editormd.min.js" }, AfterIsModule = true)]
+    [Script.Script(AfterImports = new string[] { "~/editormd/editormd.min.js" })]
     public abstract class MarkdownEditor : AbstractHtmlElementControl, IControlHeight
     {
         /// <summary>
@@ -129,7 +129,7 @@ namespace Ea.Web.UI
                     .Add("imageUploadURL", GetImageUploadUrl());
             }
 
-            Script.RegisterAfterJs(new JavascriptBuilder("$(function(){let editor=editormd(").String(ClientId).Comma(options).Append(");").Append("});"));
+            Script.RegisterAfterJs(new JavascriptBuilder("$(function(){let editor=editormd(").String(ClientId).Comma(options).Append(");").Append("});"), true);
         }
 
         /// <summary>

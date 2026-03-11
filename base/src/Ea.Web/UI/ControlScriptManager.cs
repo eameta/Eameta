@@ -13,7 +13,9 @@ namespace Ea.Web.UI
     {
         private readonly Control control;
         private readonly List<string> beforeJavascripts = new List<string>();
+        private readonly List<string> beforeModuleJavascripts = new List<string>();
         private readonly List<string> afterJavascripts = new List<string>();
+        private readonly List<string> afterModuleJavascripts = new List<string>();
         private readonly List<(string, string)> externals = new List<(string, string)>();
 
         private ClassNullable<ScriptAttribute> scriptAttribute;
@@ -143,11 +145,19 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         /// <param name="statement"></param>
-        public void RegisterBeforeJs(string statement)
+        /// <param name="isModule"></param>
+        public void RegisterBeforeJs(string statement, bool isModule = false)
         {
             if (!string.IsNullOrEmpty(statement))
             {
-                beforeJavascripts.Add(statement);
+                if (isModule)
+                {
+                    beforeModuleJavascripts.Add(statement);
+                }
+                else
+                {
+                    beforeJavascripts.Add(statement);
+                }
             }
         }
 
@@ -155,14 +165,22 @@ namespace Ea.Web.UI
         /// 注册控件前脚本
         /// </summary>
         /// <param name="jsBuilder">脚本语句</param>
-        public void RegisterBeforeJs(JavascriptBuilder jsBuilder)
+        /// <param name="isModule"></param>
+        public void RegisterBeforeJs(JavascriptBuilder jsBuilder, bool isModule = false)
         {
             ArgumentValidation.CheckNull(nameof(jsBuilder), jsBuilder);
-            beforeJavascripts.Add(jsBuilder.ToString());
+            if (isModule)
+            {
+                beforeModuleJavascripts.Add(jsBuilder.ToString());
+            }
+            else
+            {
+                beforeJavascripts.Add(jsBuilder.ToString());
+            }
         }
 
         /// <summary>
-        /// 
+        /// 呈现样式和前脚本
         /// </summary>
         /// <param name="writer"></param>
         internal void RenderBeforeCssJs(HtmlWriter writer)
@@ -190,12 +208,7 @@ namespace Ea.Web.UI
                 scriptAttr = TryGetScriptAttribute();
             }
 
-            if (!hasTag && !hasBeforeImport && beforeJavascripts.Count == 0)
-            {
-                // 无需呈现
-                return;
-            }
-
+            // <script src="">方式引入脚本
             if (hasTag)
             {
                 ScriptResourceManager srm = ScriptResourceManager.GetInstance(control.RunningContext);
@@ -205,28 +218,65 @@ namespace Ea.Web.UI
                 }
             }
 
-            if (scriptAttr != null && scriptAttr.BeforeIsModule)
+            // 模块脚本
+            if (beforeModuleJavascripts.Count > 0)
             {
                 writer.AddAttribute(HtmlAttribute.Type, "module");
-            }
-            writer.RenderBeginTag(HtmlTag.Script);
+                writer.RenderBeginTag(HtmlTag.Script);
 
-            // 导入脚本资源
-            if (hasBeforeImport)
-            {
-                ScriptResourceManager srm = ScriptResourceManager.GetInstance(control.RunningContext);
-                foreach (string import in scriptAttr.GetBeforeImports())
+                // 导入脚本资源
+                if (hasBeforeImport)
                 {
-                    writer.WriteScriptImport(srm.Get(import).GetUrl(control.RunningContext, control.Request));
+                    ScriptResourceManager srm = ScriptResourceManager.GetInstance(control.RunningContext);
+                    foreach (string import in scriptAttr.GetBeforeImports())
+                    {
+                        writer.WriteScriptImport(srm.Get(import).GetUrl(control.RunningContext, control.Request));
+                    }
                 }
+
+                foreach (string statement in beforeJavascripts)
+                {
+                    writer.WriteLine(statement);
+                }
+
+                writer.RenderEndTag();
             }
 
-            foreach (string statement in beforeJavascripts)
+            // 普通脚本
+            if (beforeJavascripts.Count > 0)
             {
-                writer.WriteLine();
-                writer.Write(statement);
+                bool defer = string.IsNullOrEmpty(writer.TargetClientId);
+                if (defer)
+                {
+                    writer.AddAttribute("defer", null);
+                }
+                writer.RenderBeginTag(HtmlTag.Script);
+
+                if (defer)
+                {
+                    writer.WriteLine("document.addEventListener('DOMContentLoaded',function(){");
+                }
+                else
+                {
+                    writer.WriteLine("try{");
+                }
+
+                foreach (string statement in beforeJavascripts)
+                {
+                    writer.WriteLine(statement);
+                }
+
+                if (defer)
+                {
+                    writer.WriteLine("});");
+                }
+                else
+                {
+                    writer.WriteLine("}catch(e){console.error('Inbuilt script error:',e);}");
+                }
+
+                writer.RenderEndTag();
             }
-            writer.RenderEndTag();
         }
 
         #endregion
@@ -237,11 +287,19 @@ namespace Ea.Web.UI
         /// 注册控件后脚本
         /// </summary>
         /// <param name="statement">脚本语句</param>
-        public void RegisterAfterJs(string statement)
+        /// <param name="isModule"></param>
+        public void RegisterAfterJs(string statement, bool isModule = false)
         {
             if(!string.IsNullOrEmpty(statement))
             {
-                afterJavascripts.Add(statement);
+                if (isModule)
+                {
+                    afterModuleJavascripts.Add(statement);
+                }
+                else
+                {
+                    afterJavascripts.Add(statement);
+                }
             }
         }
 
@@ -249,10 +307,18 @@ namespace Ea.Web.UI
         /// 注册控件后脚本
         /// </summary>
         /// <param name="jsBuilder">脚本语句</param>
-        public void RegisterAfterJs(JavascriptBuilder jsBuilder)
+        /// <param name="isModule"></param>
+        public void RegisterAfterJs(JavascriptBuilder jsBuilder, bool isModule = false)
         {
             ArgumentValidation.CheckNull(nameof(jsBuilder), jsBuilder);
-            afterJavascripts.Add(jsBuilder.ToString());
+            if (isModule)
+            {
+                afterModuleJavascripts.Add(jsBuilder.ToString());
+            }
+            else
+            {
+                afterJavascripts.Add(jsBuilder.ToString());
+            }
         }
 
         /// <summary>
@@ -264,7 +330,7 @@ namespace Ea.Web.UI
         /// <param name="argCount">参数数量</param>
         public void RegisterModalCallback(string funcName, string openerObjName, string openerFuncName, int argCount)
         {
-            JavascriptBuilder builder = new JavascriptBuilder($"function {funcName}(args){{");
+            JavascriptBuilder builder = new JavascriptBuilder($"window.{funcName}=function(args){{");
             // 关闭对话框
             builder.Append("Ea.closeModal();")
                 .Append("Ea.getOpener()");
@@ -308,35 +374,73 @@ namespace Ea.Web.UI
                 return;
             }
 
-            if (scriptAttr != null && scriptAttr.AfterIsModule)
+            // 模块脚本
+            if (afterModuleJavascripts.Count > 0)
             {
                 writer.AddAttribute(HtmlAttribute.Type, "module");
-            }
-            writer.RenderBeginTag(HtmlTag.Script);
+                writer.RenderBeginTag(HtmlTag.Script);
 
-            // 导入脚本资源
-            if (scriptAttr != null && scriptAttr.HasAfterImport)
-            {
-                ScriptResourceManager srm = ScriptResourceManager.GetInstance(control.RunningContext);
-                foreach (string import in scriptAttr.GetAfterImports())
+                // 导入脚本资源
+                if (scriptAttr != null && scriptAttr.HasAfterImport)
                 {
-                    if (srm.TryGet(import, out ScriptResource scriptResource))
+                    ScriptResourceManager srm = ScriptResourceManager.GetInstance(control.RunningContext);
+                    writer.WriteLine();
+                    foreach (string import in scriptAttr.GetAfterImports())
                     {
-                        writer.WriteScriptImport(scriptResource.GetUrl(control.RunningContext, control.Request));
-                    }
-                    else
-                    {
-                        writer.WriteScriptImport(control.Request.ResolveUrl(control.RunningContext, import));
+                        if (srm.TryGet(import, out ScriptResource scriptResource))
+                        {
+                            writer.WriteScriptImport(scriptResource.GetUrl(control.RunningContext, control.Request));
+                        }
+                        else
+                        {
+                            writer.WriteScriptImport(control.Request.ResolveUrl(control.RunningContext, import));
+                        }
                     }
                 }
+
+                foreach (string statement in afterModuleJavascripts)
+                {
+                    writer.WriteLine(statement);
+                }
+
+                writer.RenderEndTag();
             }
 
-            foreach (string statement in afterJavascripts)
+            // 普通脚本
+            if (afterJavascripts.Count > 0)
             {
-                writer.WriteLine();
-                writer.Write(statement);
+                bool defer = string.IsNullOrEmpty(writer.TargetClientId);
+                if (defer)
+                {
+                    writer.AddAttribute("defer", null);
+                }
+                writer.RenderBeginTag(HtmlTag.Script);
+
+                if (defer)
+                {
+                    writer.WriteLine("document.addEventListener('DOMContentLoaded',function(){");
+                }
+                else
+                {
+                    writer.WriteLine("try{");
+                }
+
+                foreach (string statement in afterJavascripts)
+                {
+                    writer.WriteLine(statement);
+                }
+
+                if (defer)
+                {
+                    writer.WriteLine("});");
+                }
+                else
+                {
+                    writer.WriteLine("}catch(e){console.error('Inbuilt script error:',e);}");
+                }
+
+                writer.RenderEndTag();
             }
-            writer.RenderEndTag();
         }
 
         #endregion

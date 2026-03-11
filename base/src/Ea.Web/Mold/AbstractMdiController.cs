@@ -70,7 +70,7 @@ namespace Ea.Web.Mold
             JsonDictionary options = new JsonDictionary()
                 .Add("frameNamePrefix", MDI_PREFIX);
 
-            JavascriptBuilder jsBuilder = new JavascriptBuilder("var ").Append(ClientId).Append("=new Ea.Mdi.Center(")
+            JavascriptBuilder jsBuilder = new JavascriptBuilder("window.").Append(ClientId).Append("=new Ea.Mdi.Center(")
                 .Append("new Ea.FrameManager()").Append(".registerForm('").Append(ClientId + "_").Append("')")
                 .Comma(options)
                 .Append(");");

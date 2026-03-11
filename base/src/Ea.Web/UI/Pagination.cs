@@ -76,7 +76,7 @@ namespace Ea.Web.UI
             WritablePagingInfo pagingInfo = DataContext.Get<WritablePagingInfo>();
 
             Script.RegisterAfterJs(new JavascriptBuilder()
-                                                .Append("var ").Append(options.VariableName).Append("=new Ea.UI.FormPager(")
+                                                .Append("window.").Append(options.VariableName).Append("=new Ea.UI.FormPager(")
                                                 .String(ClientId)
                                                 .CommaString(UniqueId)
                                                 .CommaInt32(pagingInfo.Size)

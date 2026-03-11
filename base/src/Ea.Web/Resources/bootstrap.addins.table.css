@@ -2,7 +2,6 @@
     表格
 */
 .table {
-    --bs-table-active-bg: #ffd;
 }
 
 /*
@@ -50,11 +49,6 @@
         overflow-x: hidden;
     }
 
-/* 高亮 */
-.table > tbody > tr.active > * {
-    --bs-table-accent-bg: var(--bs-table-active-bg);
-    color: var(--bs-table-active-color);
-}
 
 /* 折叠切换 */
 .table .collapse-toggler {

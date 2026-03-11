@@ -29,22 +29,28 @@ function getUrlKey(){
  return 'reloadCount_'+hash.toString(36);
 }
 const pageKey=getUrlKey();
-const reloadCount=parseInt(sessionStorage.getItem(pageKey)||'0',10);
-if(reloadCount>=2){
- return;
-}
-sessionStorage.setItem(pageKey,String(reloadCount+1));
+let reloadCount=parseInt(sessionStorage.getItem(pageKey)||'0',10);
+const MAX_RELOAD_TIMES=2;
 
 function isResourcesLoaded(){
- return ['Ea','jQuery'].every(name=>typeof window[name]!=='undefined');
+ return ['$$Ea','$$Eam','$Ea','$Eam','Ea','jQuery'].every(name=>typeof window[name]!=='undefined');
 }
 
 function tryReloadIfBroken(){
- if(!isResourcesLoaded()){
-  console.error('Reload page by JsCheker.');
-  sessionStorage.setItem('reloadCount',String(reloadCount+1));
-  location.reload();
+ if(isResourcesLoaded()){
+  sessionStorage.setItem(pageKey,'0');
+  return;
  }
+
+ if(reloadCount>=MAX_RELOAD_TIMES){
+  console.warn('已达上限，停止重载。');
+  return;
+ }
+
+ reloadCount++;
+ console.error('检测到脚本加载错误，重载页面。');
+ sessionStorage.setItem(pageKey,String(reloadCount));
+ location.reload();
 }
 
 if(document.readyState==='loading'){

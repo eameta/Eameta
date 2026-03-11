@@ -122,7 +122,7 @@ namespace Ea.Web.Mold.Field
             tokensJson.Add(string.Empty);
 
             JavascriptBuilder jsBuilder = new JavascriptBuilder()
-                .Append("var ").Append(pickerOptions.ClientSelector).Append(" = new Ea.Data.BiciteBfieldSelector(")
+                .Append("window.").Append(pickerOptions.ClientSelector).Append(" = new Ea.Data.BiciteBfieldSelector(")
                 .String(pickerOptions.Picker)
                 .CommaString(pickerOptions.Arg)
                 .CommaString(pickerOptions.RadioName)

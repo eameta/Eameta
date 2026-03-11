@@ -98,6 +98,7 @@ namespace Ea.FileStoring
             data.SetId(fileIndex.Id);
             data[Spec.DiskBfield.EntityFieldName] = Disk.Key;
             data[Spec.HashBfield.EntityFieldName] = fileIndex.Hash;
+            data[Spec.RefCountBfield.EntityFieldName] = 1;
             data[Spec.SizeBfield.EntityFieldName] = fileIndex.Size;
             data[Spec.NameBfield.EntityFieldName] = fileIndex.Name;
             data[Spec.ExtensionBfield.EntityFieldName] = fileIndex.Extension;

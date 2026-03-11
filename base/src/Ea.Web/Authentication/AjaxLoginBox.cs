@@ -16,7 +16,7 @@ namespace Ea.Web.Authentication
     [ControlTag(ControlTag.Application)]
     [XmlSerializable]
     [Children]
-    [Script(AfterIsModule = true, AfterImports = new string[] { "Ea.Web.Authentication.AjaxLogin.js" })]
+    [Script(AfterImports = new string[] { "Ea.Web.Authentication.AjaxLogin.js" })]
     [GuidAttribute("b8d37403-19ef-427b-bddf-9645d7cf6db3")] //0374d3b8ef197b42bddf9645d7cf6db3
     public sealed class AjaxLoginBox : AbstractHtmlContainerElementControl
     {
@@ -98,7 +98,7 @@ namespace Ea.Web.Authentication
             if (!IsDesigningControl)
             {
                 AjaxLoginOptions options = DataContext.Get<AjaxLoginOptions>();
-                Script.RegisterAfterJs(options.Javascript.ToString());
+                Script.RegisterAfterJs(options.Javascript, true);
             }
         }
     }

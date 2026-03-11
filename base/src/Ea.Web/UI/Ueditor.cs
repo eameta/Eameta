@@ -25,8 +25,7 @@ namespace Ea.Web.UI
     /// <summary>
     /// UEditor是由百度web前端研发部开发的所见即所得富文本web编辑器
     /// </summary>
-    [Script(AfterIsModule = true,
-        AfterImports = new string[] { "Ea.Web.Resources.ueditor.ueditor.config.js", "Ea.Web.Resources.ueditor.ueditor.all.js" })]
+    [Script(AfterImports = new string[] { "Ea.Web.Resources.ueditor.ueditor.config.js", "Ea.Web.Resources.ueditor.ueditor.all.js" })]
     public abstract class Ueditor : Control, IBfieldControl, IEdataControl
     {
         /// <summary>
@@ -368,7 +367,7 @@ namespace Ea.Web.UI
             javascriptBuilder.Append($"window['{ClientId}_Unload']=function(){{UE.delEditor('{ClientId}');}};");
             javascriptBuilder.Append($"Ea.Pages.bindUnloadEvent(null,'{ClientId}_Unload');");
 
-            Script.RegisterAfterJs(javascriptBuilder);
+            Script.RegisterAfterJs(javascriptBuilder, true);
         }
 
         /// <summary>

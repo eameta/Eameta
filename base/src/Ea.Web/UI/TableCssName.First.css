@@ -30,7 +30,7 @@ table.$ > tbody, table.$ > tfoot {
 .$ > tbody > tr > td.row-radio,
 .$ > thead > tr > td.row-counter,
 .$ > tbody > tr > td.row-counter {
-    background-color: #f9fafb;
+    background-color: var(--bs-table-striped-bg);
     text-align: center;
     color: #999;
     padding-left: 0.5rem;
@@ -66,5 +66,5 @@ table.$ > tbody, table.$ > tfoot {
     }
 
     .configurable .$[ea-widths-adjustment] > thead > tr > td:hover {
-        background: linear-gradient(to left, #eee 1px, white 0);
+        background: linear-gradient(to left, var(--bs-table-striped-bg) 1px, var(--bs-table-bg) 0);
     }

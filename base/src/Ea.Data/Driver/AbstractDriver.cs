@@ -1437,6 +1437,17 @@ END
         /// <returns></returns>
         public abstract long GetDbSize(IDao dao);
 
+        /// <summary>
+        /// 获取指定表信息
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        public virtual TableInfo GetTableInfo(IDao dao, string tableName)
+        {
+            return null;
+        }
+
         #endregion
 
         #region 全局数据库维护（创建库、用户、赋权等）

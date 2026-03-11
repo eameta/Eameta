@@ -136,6 +136,14 @@ namespace Ea.Web.Data.Maintain
                     .AddCss(BtnCssName.Btn, BtnCssName.BtnSecondary);
             }
 
+            // 查看表信息
+            HtmlA.Create<TableInfoView>(RunningContext, GetString<TableInfo>())
+                .AddParameter(PARAM_ENTITY, Bentity.EntityName)
+                //.SetUsualTarget(AnchorTarget.Modal)
+                //.SetModal(ModalSize.Middle, ModalReturnAction.None)
+                .AddCss(BtnCssName.Btn, BtnCssName.BtnOutlineInfo)
+                .AppendTo(head.Right);
+
             // 新增数据
             HtmlA.Create<EdataAdd>(RunningContext, GetString(UsualText.Add))
                 .AddParameter(PARAM_ENTITY, Bentity.EntityName)

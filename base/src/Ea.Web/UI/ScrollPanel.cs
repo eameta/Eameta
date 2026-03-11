@@ -57,6 +57,6 @@ public sealed class ScrollPanel: AbstractHtmlContainerElementControl
     protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
     {
         base.Initialize4NewDesigningImpl(runningContext);
-        AddCss(OverflowCssName.OverflowHidden);
+        AddCss(OverflowCssName.OverflowHidden, SizingCssName.H100);
     }
 }

@@ -891,12 +891,6 @@
   <data name="Type_Ea_Data_FileBfield" xml:space="preserve">
     <value>文件</value>
   </data>
-  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorage" xml:space="preserve">
-    <value>本地存储器</value>
-  </data>
-  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorageId" xml:space="preserve">
-    <value>本地存储器</value>
-  </data>
   <data name="TypeRes_Ea_Storage_FileIndexSpecification_Hash" xml:space="preserve">
     <value>文件Hash</value>
   </data>
@@ -3356,5 +3350,8 @@
 获取文件大小
 - 返回值：*长整数*
 - dataId *文件数据键*</value>
+  </data>
+  <data name="Property_Ea_FileStoring_FileIndexBentitySpec_RefCountBfield" xml:space="preserve">
+    <value>引用数</value>
   </data>
 </root>

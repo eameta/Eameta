@@ -1338,6 +1338,21 @@ namespace Ea.Data.Engine
 
         #endregion
 
+        #region 获取表信息
+
+        /// <summary>
+        /// 获取表信息
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <returns></returns>
+        public TableInfo GetTableInfo(string entityName)
+        {
+            EntityPersister entityPersister = GetEntityPersister(entityName);
+            return Driver.GetTableInfo(this, entityPersister.TableName);
+        }
+
+        #endregion
+
         #region 直接执行SQL语句
 
         /// <summary>

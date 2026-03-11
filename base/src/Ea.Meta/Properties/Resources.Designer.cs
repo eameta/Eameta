@@ -5624,29 +5624,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 本地存储器 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorage {
-            get {
-                return ResourceManager.GetString("Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 本地存储器 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorageId {
-            get {
-                return ResourceManager.GetString("Property_Ea_FileStoring_FileIndexBentitySpec_LocalStorageId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 文件名 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_FileStoring_FileIndexBentitySpec_NameBfield {
             get {
                 return ResourceManager.GetString("Property_Ea_FileStoring_FileIndexBentitySpec_NameBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 引用数 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_FileIndexBentitySpec_RefCountBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_FileIndexBentitySpec_RefCountBfield", resourceCulture);
             }
         }
         
