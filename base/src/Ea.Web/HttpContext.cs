@@ -279,8 +279,7 @@ namespace Ea.Web
 
         #region 当前上下文
 
-        private const string EA_HTTPCONTEXT = "EA_HTTPCONTEXT";
-        private const string EA_HTTPCONTEXT_HISTORY = "EA_HTTPCONTEXT_HISTORY";
+        private static readonly AsyncLocal<HttpContext> _current = new AsyncLocal<HttpContext>();
 
         /// <summary>
         /// 
@@ -288,7 +287,7 @@ namespace Ea.Web
         /// <returns></returns>
         internal static HttpContext PeepCurrent()
         {
-            return CallContext.GetData(EA_HTTPCONTEXT) as HttpContext;
+            return _current.Value;
         }
 
         /// <summary>
@@ -298,20 +297,12 @@ namespace Ea.Web
         {
             get
             {
-                object current = CallContext.GetData( EA_HTTPCONTEXT );
-                if ( current == null )
+                var value = _current.Value;
+                if (value == null )
                 {
                     throw new WebException("Current HttpContext is null.");
                 }
-
-                try
-                {
-                    return (HttpContext)current;
-                }
-                catch ( InvalidCastException ex )
-                {
-                    throw new WebException(String.Format("Fail to cast {0} to type \"HttpContext\".", current), ex);
-                }
+                return value;
             }
         }
 
@@ -319,20 +310,18 @@ namespace Ea.Web
         /// 
         /// </summary>
         /// <param name="httpContext"></param>
-        public static void AddCurrent(HttpContext httpContext)
+        public static void SetCurrent(HttpContext httpContext)
         {
-            object current = CallContext.GetData(EA_HTTPCONTEXT);
-            if (current != null)
-            {
-                // 存储原上下文到历史上下文中
-                List<HttpContext> history = (List<HttpContext>) CallContext.GetData(EA_HTTPCONTEXT_HISTORY);
-                if (history == null)
-                {
-                    CallContext.SetData(EA_HTTPCONTEXT_HISTORY, history = new List<HttpContext>());
-                }
-                history.Add((HttpContext) current);
-            }
-            CallContext.SetData(EA_HTTPCONTEXT, httpContext);
+            ArgumentValidation.CheckNull(nameof(httpContext), httpContext);
+            _current.Value = httpContext;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public static void Clear()
+        {
+            _current.Value = null;
         }
 
         #endregion

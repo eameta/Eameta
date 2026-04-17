@@ -2961,6 +2961,24 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 所在地显示 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Field_IpBfieldView_IsShowPlace {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Field_IpBfieldView_IsShowPlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 所在地显示标签方式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Field_IpBfieldView_ShowPlaceAsTitle {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Field_IpBfieldView_ShowPlaceAsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 目标表操作 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_Data_Field_SiciteBfieldInput_TargetOperationId {
@@ -2975,6 +2993,78 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Data_Field_SiciteBfieldText_TargetBfieldName {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Data_Field_SiciteBfieldText_TargetBfieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 自动播放 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_Autoplay {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_Autoplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件:当前时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_CurrentTime {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_CurrentTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件:全屏 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_Fullscreen {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_Fullscreen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件:静音 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_Mute {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_Mute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件:播放 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_Play {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_Play", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件:播放(大) 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_PlayLarge {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_PlayLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件:进度条 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_Progress {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_Progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件:音量调节 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_File_BentityFileVideoView_Volumn {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_File_BentityFileVideoView_Volumn", resourceCulture);
             }
         }
         
@@ -3390,6 +3480,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 仅管理员可见 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Expressive_Normal_AdvancedQueryItemControl_OnlyAdministrators {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Expressive_Normal_AdvancedQueryItemControl_OnlyAdministrators", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询项 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_Expressive_Normal_IQueryItemControl_QueryItemId {
@@ -3478,6 +3577,15 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Mold_Dashboard_BackgroundImgSrc {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Mold_Dashboard_BackgroundImgSrc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 启用 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Mold_DefaultMobileResponderExtension_Enable {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Mold_DefaultMobileResponderExtension_Enable", resourceCulture);
             }
         }
         
@@ -3595,6 +3703,15 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Mold_MdiHyperlink_ResponderKey {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Mold_MdiHyperlink_ResponderKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 启用 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Mold_UnauthorizedResponderExtension_Enable {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Mold_UnauthorizedResponderExtension_Enable", resourceCulture);
             }
         }
         
@@ -3739,6 +3856,60 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_PageTitleResetting_TitleEvaluable {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_PageTitleResetting_TitleEvaluable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内容(表达式) 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_QrBc_HtmlQrImg_Content {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_QrBc_HtmlQrImg_Content", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 颜色暗部 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_QrBc_HtmlQrImg_DarkColor {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_QrBc_HtmlQrImg_DarkColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纠错级别 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_QrBc_HtmlQrImg_EccLevel {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_QrBc_HtmlQrImg_EccLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内联显示 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_QrBc_HtmlQrImg_IsInline {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_QrBc_HtmlQrImg_IsInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 颜色明部 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_QrBc_HtmlQrImg_LightColor {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_QrBc_HtmlQrImg_LightColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每模块像素 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_QrBc_HtmlQrImg_PixelsPerModule {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_QrBc_HtmlQrImg_PixelsPerModule", resourceCulture);
             }
         }
         
@@ -3955,6 +4126,24 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Responsive_ResponderExtension_UrlRewritingPattern {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Responsive_ResponderExtension_UrlRewritingPattern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 请求参数装填 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Responsive_ResponderJump_QueryStringFilling {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Responsive_ResponderJump_QueryStringFilling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标页 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Responsive_ResponderJump_ResponderKey {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Responsive_ResponderJump_ResponderKey", resourceCulture);
             }
         }
         
@@ -5192,6 +5381,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 跳转目标 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_HtmlButton_Jumps {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_HtmlButton_Jumps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 执行流程 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_UI_HtmlButton_Workflow {
@@ -6290,6 +6488,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 数据库 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_DatabaseDesktop {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_DatabaseDesktop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询结果全选复选框 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_DataBatchCriteriaChoiceCheckBox {
@@ -6893,6 +7100,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 视频播放 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_File_BentityFileVideoView {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_File_BentityFileVideoView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 文件下载链接 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_File_FileDownloadHyperlink {
@@ -7343,15 +7559,6 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 数据库 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_DesktopDatabase {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_DesktopDatabase", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 平台配置 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_DesktopEaConfiguration {
@@ -7528,6 +7735,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Expressive_ExpressionReferPage {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Expressive_ExpressionReferPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 高级查询 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_AdvancedQueryItemControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_AdvancedQueryItemControl", resourceCulture);
             }
         }
         
@@ -7726,6 +7942,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Expressive_QueryCssName {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Expressive_QueryCssName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 当前页面主键 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_SystemParameters_CurrentResponderIdParameter {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_SystemParameters_CurrentResponderIdParameter", resourceCulture);
             }
         }
         
@@ -8045,6 +8270,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 移动首页 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_DefaultMobile {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_DefaultMobile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 数据新增页 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Mold_Entitic_Add {
@@ -8320,6 +8554,24 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopup {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选引用多表多选页布局 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupPresenceProvider {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupPresenceProvider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选引用多表多选标签内容 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupTabContent {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupTabContent", resourceCulture);
             }
         }
         
@@ -8684,6 +8936,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 二维码图片 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_QrBc_HtmlQrImg {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_QrBc_HtmlQrImg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 请求 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_RequestPerformance {
@@ -8855,11 +9116,38 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 页面跳转 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_ResponderJump {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_ResponderJump", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 页面跳转集 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_ResponderJumps {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_ResponderJumps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 页面类型 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Responsive_ResponderMold {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Responsive_ResponderMold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 通用页面跳转 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_ResponderNormalJump {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_ResponderNormalJump", resourceCulture);
             }
         }
         

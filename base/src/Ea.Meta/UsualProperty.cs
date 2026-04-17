@@ -32,8 +32,6 @@ namespace Ea
         public const string KEY = "Key";
         public const string LCID = "LCID";
         public const string LENGTH = "Length";
-        public const string LOCAL_ID_FIELD_NAME = "LocalIdFieldName";
-        public const string LOCAL_TARGET_FIELD_NAME = "LocalTargetFieldName";
         public const string MAX_LENGTH = "MaxLength";
         public const string META_MODEL_SOURCE = "MetaModelSource";
         public const string MIN_LENGTH = "MinLength";

@@ -1,4 +1,15 @@
-﻿using Ea.Expressive;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Expressive;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,28 +39,12 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="data">数据</param>
-        /// <param name="signature">签名</param>
         /// <param name="publicKey">公钥</param>
         /// <param name="id">ID</param>
-        public Sm2VerifySignExpression(Expression data, Expression signature, Expression publicKey, Expression id) : base(data, signature, publicKey, id)
+        /// <param name="data">数据</param>
+        /// <param name="signature">签名</param>
+        public Sm2VerifySignExpression(Expression publicKey, Expression id, Expression data, Expression signature) : base(data, signature, publicKey, id)
         {
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public Expression Data
-        {
-            get { return Children[0]; }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public Expression Signature
-        {
-            get { return Children[1]; }
         }
 
         /// <summary>
@@ -57,13 +52,29 @@ namespace Ea.Security
         /// </summary>
         public Expression PublicKey
         {
-            get { return Children[2]; }
+            get { return Children[0]; }
         }
 
         /// <summary>
         /// 
         /// </summary>
         public Expression Id
+        {
+            get { return Children[1]; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Expression Data
+        {
+            get { return Children[2]; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Expression Signature
         {
             get { return Children[3]; }
         }
@@ -94,11 +105,11 @@ namespace Ea.Security
         /// <returns></returns>
         protected override object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType)
         {
-            byte[] data = Data.EvaluateInternal<byte[]>(runningContext, expressionContext);
-            byte[] signature = Signature.EvaluateInternal<byte[]>(runningContext, expressionContext);
             string publicKey = PublicKey.EvaluateInternal<string>(runningContext, expressionContext);
             byte[] id = Id.EvaluateInternal<byte[]>(runningContext, expressionContext);
-            return Sm2Crypt.VerifySign(data, signature, publicKey, id);
+            byte[] data = Data.EvaluateInternal<byte[]>(runningContext, expressionContext);
+            byte[] signature = Signature.EvaluateInternal<byte[]>(runningContext, expressionContext);
+            return Sm2Crypt.VerifySign(publicKey, id, data, signature);
         }
     }
 }

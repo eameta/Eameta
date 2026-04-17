@@ -63,7 +63,7 @@ namespace Ea.Web.Authentication.Sso
                 string ssoInfoXml = HttpRequestUtil.GetString(getSsoInfoUrlBuilder.ToUrl(RunningContext));
                 if (!string.IsNullOrEmpty(ssoConnectionSettings.SecretKey))
                 {
-                    ssoInfoXml = System.Text.Encoding.UTF8.GetString(Sm4Crypt.Decrypt(Convert.FromBase64String(ssoInfoXml), Formatter.HexToBytes(ssoConnectionSettings.SecretKey)));
+                    ssoInfoXml = System.Text.Encoding.UTF8.GetString(Sm4Crypt.Decrypt(Formatter.HexToBytes(ssoConnectionSettings.SecretKey), Convert.FromBase64String(ssoInfoXml)));
                 }
                 SsoInfo ssoInfo = XmlUtil.Deserialize<SsoInfo>(Kernel, ssoInfoXml);
 

@@ -1,6 +1,7 @@
 ﻿.$ {
     cursor: pointer;
     display: inline-block;
+    position: relative;
 }
 
     .$.order-toggler-none:after {
@@ -22,7 +23,8 @@
         content: "";
         height: 1rem;
         width: 1rem;
-        margin-right: -1rem;
+        right: -0.5rem;
+        top: 0;
         display: inline-block;
         background-image: url("data:image/svg+xml,<svg fill='%23409eff' viewBox='0 0 16 16' id='sort-up-alt' xmlns='http://www.w3.org/2000/svg'><path d='M3.5 13.5a.5.5 0 01-1 0V4.707L1.354 5.854a.5.5 0 11-.708-.708l2-1.999.007-.007a.498.498 0 01.7.006l2 2a.5.5 0 11-.707.708L3.5 4.707V13.5zm4-9.5a.5.5 0 010-1h1a.5.5 0 010 1h-1zm0 3a.5.5 0 010-1h3a.5.5 0 010 1h-3zm0 3a.5.5 0 010-1h5a.5.5 0 010 1h-5zM7 12.5a.5.5 0 00.5.5h7a.5.5 0 000-1h-7a.5.5 0 00-.5.5z'></path></svg>");
         background-position: right center;
@@ -37,7 +39,8 @@
         content: "";
         height: 1rem;
         width: 1rem;
-        margin-right: -1rem;
+        right: -0.5rem;
+        top: 0;
         display: inline-block;
         background-image: url("data:image/svg+xml,<svg fill='%23409eff' class='bi bi-sort-down' viewBox='0 0 16 16' id='sort-down' xmlns='http://www.w3.org/2000/svg'><path d='M3.5 2.5a.5.5 0 00-1 0v8.793l-1.146-1.147a.5.5 0 00-.708.708l2 1.999.007.007a.497.497 0 00.7-.006l2-2a.5.5 0 00-.707-.708L3.5 11.293V2.5zm3.5 1a.5.5 0 01.5-.5h7a.5.5 0 010 1h-7a.5.5 0 01-.5-.5zM7.5 6a.5.5 0 000 1h5a.5.5 0 000-1h-5zm0 3a.5.5 0 000 1h3a.5.5 0 000-1h-3zm0 3a.5.5 0 000 1h1a.5.5 0 000-1h-1z'></path></svg>");
         background-position: right center;
@@ -54,17 +57,20 @@
 
     .$.order-toggler-1:before, .$.order-toggler-2:before, .$.order-toggler-3:before, .$.order-toggler-4:before, .$.order-toggler-5:before, .$.order-toggler-6:before, .$.order-toggler-7:before, .$.order-toggler-8:before, .$.order-toggler-9:before {
         position: absolute;
-        height: 0.75rem;
-        width: 0.75rem;
-        font-size: 0.75rem;
+        height: 10px;
+        width: 10px;
+        font-size: 10px;
         font-weight: normal;
         text-align: center;
         line-height: 1em;
         color: var(--bs-white);
         background-color: var(--bs-primary);
+        border: 1px solid var(--bs-primary);
         border-radius: 50%;
-        margin-left: -0.85rem;
+        left: -0.5rem;
+        top: 0;
         display: inline-block;
+        opacity: 0.75;
     }
 
     .$.order-toggler-1:before {

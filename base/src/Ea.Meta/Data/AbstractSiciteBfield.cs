@@ -81,7 +81,7 @@ namespace Ea.Data
             }
             else
             {
-                data[EntitySicite.LocalIdFieldName] = (Comb)value;
+                data[EntitySicite.LocalIdFieldName] = (Comb)(value ?? Comb.Empty);
             }
         }
 

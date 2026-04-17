@@ -6,6 +6,7 @@ using Quartz.Logging;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Diagnostics;
 using System.Reflection;
 using System.Text;
@@ -269,6 +270,21 @@ namespace Ea.Data.Driver
         }
 
         #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public override bool IsUniqueConstraintViolation(DbException ex)
+        {
+            if (!string.IsNullOrEmpty(ex.SqlState) && ex.SqlState.StartsWith("23"))
+            {
+                return true;
+            }
+
+            return false;
+        }
 
         #region 架构类
 
@@ -570,22 +586,8 @@ END $$;";
         {
             SqlStringBuilder builder = new SqlStringBuilder();
 
-            // 删除默认值
-            // 有些数据库不支持删除默认值，如SQLite
-            SqlString dropDefault = BuildDropDefaultSqlString(tableName, column, defaultSchema);
-            if (dropDefault != null && !dropDefault.IsEmpty)
-            {
-                builder.Add(dropDefault).Add(SqlString.Semicolon).Add(Environment.NewLine);
-            }
-
-            // 删除列
-            builder.Add(@$"DO $$
-BEGIN
-  IF EXISTS (SELECT 1 FROM pg_attribute
-             WHERE attrelid = '{BuildTableNameSqlString(defaultSchema, tableName)}'::regclass AND attname = '{new DbObjectName(this, column.Name)}') THEN
-    ALTER TABLE {BuildTableNameSqlString(defaultSchema, tableName)} DROP COLUMN {new DbObjectName(this, column.Name)};
-  END IF;
-END $$;");
+            // 删除列（会自动删除默认值）
+            builder.Add(@$"ALTER TABLE {BuildTableNameSqlString(defaultSchema, tableName)} DROP COLUMN IF EXISTS {new DbObjectName(this, column.Name)}");
 
             return builder.ToSqlString();
         }

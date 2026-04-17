@@ -1,3 +1,15 @@
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Concurrent;
 using Ea.Expressive;
 using Ea.Security;
 using System;
@@ -18,16 +30,8 @@ namespace Ea.Extensive
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private const string CACHE_DIRECTORY_NAME = "extension";
-        private const string COMMENT = "#";
-        private const char COMMENT_CHAR = '#';
-
-        private const string CACHE_FILE_EXTENSION = ".txt";
-        private const string LOG_FILE_EXTENSION = ".log.txt";
-
         private readonly Kernel kernel;
-        private readonly ConcurrentDictionary<string, Lazy<Extension>> cache = new ConcurrentDictionary<string, Lazy<Extension>>();
-        private readonly string currentCacheDirectory;
+        private readonly CowDictionary<string, Lazy<Extension>> cache = new CowDictionary<string, Lazy<Extension>>();
 
         /// <summary>
         /// 扩展管理器
@@ -36,7 +40,6 @@ namespace Ea.Extensive
         public ExtensionManager(Kernel kernel)
         {
             this.kernel = kernel;
-            currentCacheDirectory = kernel.Addin.GetCacheDirectory(CACHE_DIRECTORY_NAME);
         }
 
         /// <summary>
@@ -206,206 +209,18 @@ namespace Ea.Extensive
 
             try
             {
-                Extension extension;
-
-                string cacheFileNameWithoutExtension = GetCacheFileNameWithoutExtension(expressionText);
-                string cacheFileName = cacheFileNameWithoutExtension + CACHE_FILE_EXTENSION;
-
-                // 尝试从缓存文件中读取
-                if (TryLoadFromCache(expressionText, cacheFileName, out extension))
-                {
-                    return extension;
-                }
-
-                // 直接反射查找，并记录耗时
+                // 反射查找，并记录耗时
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
                 List<Type> types = new ExtensionFinder(kernel.Addin, addinTypes).Find(expression);
                 stopwatch.Stop();
 
-                extension = new Extension(expressionText, types, false, stopwatch.Elapsed);
-                string logFileName = cacheFileNameWithoutExtension + LOG_FILE_EXTENSION;
-
-                // 异步保存到缓存，不阻塞当前线程
-                Task.Run(() => SaveToCache(cacheFileName, logFileName, extension, stopwatch.Elapsed));
-
-                return extension;
+                return new Extension(expressionText, types, false, stopwatch.Elapsed);
             }
             finally
             {
                 Logger.Stop();
             }
-        }
-
-        /// <summary>
-        /// 尝试从缓存文件中载入
-        /// </summary>
-        /// <param name="expressionText"></param>
-        /// <param name="fileName"></param>
-        /// <param name="extension"></param>
-        /// <returns></returns>
-        private bool TryLoadFromCache(string expressionText, string fileName, out Extension extension)
-        {
-            /*
-             * 从缓存中载入应考虑到反射方式获取类型的方法GetType()的效率问题，
-             * 如果结果集很大，这样获取类型还不如直接反射计算的速度快。
-             * 正确的方式是动态调优，或缓存或直接反射，采用速度快的一种方式。
-             * 目前采取在插件载入时加载所有类型的方式在加快GetType()的效率。
-             */
-            Stopwatch stopwatch = Stopwatch.StartNew();
-
-            AddinManager addinManager = kernel.Addin;
-            var typeNames = new List<KeyValuePair<string, string>>();
-
-            // 移除锁，使用文件存在性检查和异常处理
-            if (!File.Exists(fileName))
-            {
-                extension = null;
-                return false;
-            }
-
-            try
-            {
-                // 使用 FileShare.ReadWrite 允许并发读取
-                using (var fileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                using (var reader = new StreamReader(fileStream))
-                {
-                    string line;
-                    while ((line = reader.ReadLine()) != null)
-                    {
-                        if (line.Length == 0) continue;
-
-                        string[] strings = line.Split(',');
-                        if (strings.Length == 2)
-                        {
-                            typeNames.Add(new KeyValuePair<string, string>(strings[0], strings[1].Substring(1)));
-                        }
-                    }
-                }
-            }
-            catch (IOException)
-            {
-                // 文件可能正在被写入，直接返回false进行重新计算
-                extension = null;
-                return false;
-            }
-
-            var types = new List<Type>();
-            foreach (var typeName in typeNames)
-            {
-                Addin addin = addinManager.GetByAssemblyName(typeName.Value);
-                types.Add(addin.GetType(typeName.Key, true));
-            }
-
-            stopwatch.Stop();
-            extension = new Extension(expressionText, types, true, stopwatch.Elapsed);
-            return true;
-        }
-
-        /// <summary>
-        /// 保存到缓存文件
-        /// </summary>
-        /// <param name="fileName"></param>
-        /// <param name="logFileName"></param>
-        /// <param name="extension"></param>
-        /// <param name="timeConsuming"></param>
-        private void SaveToCache(string fileName, string logFileName, Extension extension, TimeSpan timeConsuming)
-        {
-            AddinManager addinManager = kernel.Addin;
-
-            addinManager.EnsureCacheDirectory(CACHE_DIRECTORY_NAME);
-
-            // 经过测试，二进制序列化的效率不如文本分析速度快。
-            // 经过测试，当扩展结果很多时，使用缓存反而会让加载速度变慢，
-            // 原因可能是使用GetType的速度问题。
-            // 目前采用在初始化插件载入全部类型的方式来加快速度。
-            WriteExtensionToFileAtomically(fileName, extension, false, TimeSpan.Zero);
-
-            // 记录日志
-            if (addinManager.Properties.ConfigurationSection.Debug)
-            {
-                WriteExtensionToFileAtomically(logFileName, extension, true, timeConsuming);
-            }
-        }
-
-        /// <summary>
-        /// 原子性地将扩展内容写入文件
-        /// </summary>
-        /// <param name="fileName"></param>
-        /// <param name="extension"></param>
-        /// <param name="log"></param>
-        /// <param name="timeConsuming"></param>
-        private static void WriteExtensionToFileAtomically(string fileName, Extension extension, bool log, TimeSpan timeConsuming)
-        {
-            // 先写入临时文件，然后原子性地重命名
-            string tempFileName = fileName + ".tmp";
-
-            try
-            {
-                using (var writer = new StreamWriter(tempFileName, false))
-                {
-                    WriteExtensionContent(writer, extension, log, timeConsuming);
-                }
-
-                // 原子性地替换文件（如果目标文件存在）
-                if (File.Exists(fileName))
-                {
-                    File.Replace(tempFileName, fileName, null);
-                }
-                else
-                {
-                    File.Move(tempFileName, fileName);
-                }
-            }
-            catch (IOException)
-            {
-                // 忽略IO异常，缓存写入失败不影响主要功能
-                try { File.Delete(tempFileName); } catch { /* 忽略删除异常 */ }
-            }
-        }
-
-        /// <summary>
-        /// 写入扩展内容
-        /// </summary>
-        /// <param name="writer"></param>
-        /// <param name="extension"></param>
-        /// <param name="log"></param>
-        /// <param name="timeConsuming"></param>
-        private static void WriteExtensionContent(TextWriter writer, Extension extension, bool log, TimeSpan timeConsuming)
-        {
-            // 开始记录日志
-            if (log)
-            {
-                writer.WriteLine(new string(COMMENT_CHAR, 96));
-                writer.WriteLine("{0} {1}", COMMENT, "This file is generated by system, and can not be modified.".ToUpper());
-                writer.WriteLine("{0} {1}", COMMENT, extension.ExpressionText);
-                writer.WriteLine("{0} {1}", COMMENT, DateTime.Now);
-                writer.WriteLine("{0} Time Consuming: {1}", COMMENT, timeConsuming.TotalMilliseconds);
-
-                StackTrace stackTrace = new StackTrace(true);
-                Util.Log(writer, stackTrace, COMMENT + " ", true);
-
-                writer.WriteLine(new string(COMMENT_CHAR, 96));
-            }
-
-            // 写入类型信息
-            foreach (Type type in extension.Types)
-            {
-                writer.WriteLine("{0}, {1}", type.FullName, type.Assembly.GetName().Name);
-            }
-
-            writer.Flush();
-        }
-
-        /// <summary>
-        /// 获取无扩展名的缓存文件全名
-        /// </summary>
-        /// <param name="expressionText"></param>
-        /// <returns></returns>
-        private string GetCacheFileNameWithoutExtension(string expressionText)
-        {
-            string fileName = HashUtil.Compute(expressionText, HashType.Sha1, BinaryFormatType.ZBase32);
-            return Path.Combine(currentCacheDirectory, fileName);
         }
     }
 }

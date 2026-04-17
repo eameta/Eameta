@@ -1,4 +1,15 @@
-﻿using Ea.Globalization;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Globalization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -53,39 +64,39 @@ namespace Ea.Security
         /// <summary>
         /// 采用默认密码加密（默认的Key为256位（32字节），iv是16字节）
         /// </summary>
-        /// <param name="data"></param>
         /// <param name="iv">16字节的向量的base64编码</param>
+        /// <param name="data"></param>
         /// <returns></returns>
-        public static string Encrypt(string data, string iv)
+        public static string Encrypt(string iv, string data)
         {
             ArgumentValidation.CheckNull(nameof(data), data);
-            byte[] encrypted = Encrypt(Encoding.UTF8.GetBytes(data), KEY256, Convert.FromBase64String(iv), CipherMode.CBC, PaddingMode.PKCS7);
+            byte[] encrypted = Encrypt(CipherMode.CBC, PaddingMode.PKCS7, KEY256, Convert.FromBase64String(iv), Encoding.UTF8.GetBytes(data));
             return Convert.ToBase64String(encrypted);
         }
 
         /// <summary>
         /// 采用默认密码解密（默认的Key为256位（32字节），因此iv也应该是32字节）
         /// </summary>
-        /// <param name="encrypted"></param>
         /// <param name="iv">16字节的向量的base64编码</param>
+        /// <param name="encrypted"></param>
         /// <returns></returns>
-        public static string Decrypt(string encrypted, string iv)
+        public static string Decrypt(string iv, string encrypted)
         {
             ArgumentValidation.CheckNull(nameof(encrypted), encrypted);
-            byte[] decrypted = Decrypt(Convert.FromBase64String(encrypted), KEY256, Convert.FromBase64String(iv), CipherMode.CBC, PaddingMode.PKCS7);
+            byte[] decrypted = Decrypt(CipherMode.CBC, PaddingMode.PKCS7, KEY256, Convert.FromBase64String(iv), Convert.FromBase64String(encrypted));
             return Encoding.UTF8.GetString(decrypted);
         }
 
         /// <summary>
         /// 加密
         /// </summary>
-        /// <param name="data"></param>
-        /// <param name="key"></param>
-        /// <param name="iv"></param>
         /// <param name="mode"></param>
         /// <param name="padding"></param>
+        /// <param name="key"></param>
+        /// <param name="iv"></param>
+        /// <param name="data"></param>
         /// <returns></returns>
-        public static byte[] Encrypt(byte[] data, byte[] key, byte[] iv, CipherMode mode, PaddingMode padding)
+        public static byte[] Encrypt(CipherMode mode, PaddingMode padding, byte[] key, byte[] iv, byte[] data)
         {
             using (Aes aes = Aes.Create())
             {
@@ -116,7 +127,7 @@ namespace Ea.Security
         /// <param name="mode"></param>
         /// <param name="padding"></param>
         /// <returns></returns>
-        public static byte[] Decrypt(byte[] decrypted, byte[] key, byte[] iv, CipherMode mode, PaddingMode padding)
+        public static byte[] Decrypt(CipherMode mode, PaddingMode padding, byte[] key, byte[] iv, byte[] decrypted)
         {
             using (Aes aes = Aes.Create())
             {
@@ -143,11 +154,11 @@ namespace Ea.Security
         /// <summary>
         /// 加密（采用GCM）
         /// </summary>
-        /// <param name="data"></param>
         /// <param name="key"></param>
         /// <param name="iv"></param>
+        /// <param name="data"></param>
         /// <returns></returns>
-        public static byte[] EncryptGcm(byte[] data, byte[] key, byte[] iv)
+        public static byte[] EncryptGcm(byte[] key, byte[] iv, byte[] data)
         {
             // 准备明文数据
             byte[] decrypted = new byte[data.Length];
@@ -171,11 +182,11 @@ namespace Ea.Security
         /// <summary>
         /// 解密（采用GCM）
         /// </summary>
-        /// <param name="decrypted"></param>
         /// <param name="key"></param>
         /// <param name="iv"></param>
+        /// <param name="decrypted"></param>
         /// <returns></returns>
-        public static byte[] DecryptGcm(byte[] decrypted, byte[] key, byte[] iv)
+        public static byte[] DecryptGcm(byte[] key, byte[] iv, byte[] decrypted)
         {
             // 分离密文和认证标签（最后16字节为标签）
             int withoutTagLength = decrypted.Length - 16;

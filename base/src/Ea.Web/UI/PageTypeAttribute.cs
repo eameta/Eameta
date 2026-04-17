@@ -48,6 +48,15 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
+        /// 是否禁用JS
+        /// </summary>
+        public bool DisableJs
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 是否禁用设计入口
         /// </summary>
         public bool DisableDesignEntry

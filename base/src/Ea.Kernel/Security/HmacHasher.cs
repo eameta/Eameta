@@ -1,4 +1,15 @@
-﻿using System;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
@@ -15,11 +26,11 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="key"></param>
         /// <param name="type"></param>
-        public HmacHasher(byte[] key, HashType type)
+        /// <param name="key"></param>
+        public HmacHasher(HashType type, byte[] key)
         {
-            hashAlgorithm = HashUtil.CreateHmacHashAlgorithm(key, type);
+            hashAlgorithm = HashUtil.CreateHmacHashAlgorithm(type, key);
         }
 
         /// <summary>
@@ -28,7 +39,7 @@ namespace Ea.Security
         /// <param name="bytes"></param>
         public void Write(byte[] bytes)
         {
-            ArgumentValidation.CheckNull("bytes", bytes);
+            ArgumentValidation.CheckNull(nameof(bytes), bytes);
             hashAlgorithm.TransformBlock(bytes, 0, bytes.Length, bytes, 0);
         }
 
@@ -40,7 +51,7 @@ namespace Ea.Security
         /// <param name="length"></param>
         public void Write(byte[] bytes, int index, int length)
         {
-            ArgumentValidation.CheckNull("bytes", bytes);
+            ArgumentValidation.CheckNull(nameof(bytes), bytes);
             hashAlgorithm.TransformBlock(bytes, index, length, bytes, 0);
         }
         
@@ -60,7 +71,7 @@ namespace Ea.Security
         /// <param name="encoding"></param>
         public void Write(string text, Encoding encoding)
         {
-            ArgumentValidation.CheckNull("text", text);
+            ArgumentValidation.CheckNull(nameof(text), text);
             byte[] bytes = (encoding ?? Encoding.UTF8).GetBytes(text);
             hashAlgorithm.TransformBlock(bytes, 0, bytes.Length, bytes, 0);
         }

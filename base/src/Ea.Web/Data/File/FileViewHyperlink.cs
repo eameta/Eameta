@@ -1,6 +1,7 @@
 ﻿using Ea.Data;
 using Ea.Data.FileStoring;
 using Ea.FileStoring;
+using Ea.Json;
 using Ea.Net;
 using Ea.Web.UI;
 using Ea.Xml;
@@ -19,6 +20,9 @@ namespace Ea.Web.Data.File
     [GuidAttribute("2aab9703-1dfe-4391-a6b3-de4a81becd00")] //0397ab2afe1d9143a6b3de4a81becd00
     public sealed class FileViewHyperlink: AbstractHtmlA, IEdataControl
     {
+        string imageFileName;
+        string imageSrc;
+
         /// <summary>
         /// 
         /// </summary>
@@ -83,8 +87,37 @@ namespace Ea.Web.Data.File
 
             switch (extension)
             {
-                case ".pdf":
+                case FileExtension.PDF:
                     ProcessPdf(fileData);
+                    return;
+
+                case FileExtension.OFD:
+                    ProcessOfd(fileData);
+                    return;
+
+                case FileExtension.GIF:
+                case FileExtension.JPE:
+                case FileExtension.JPG:
+                case FileExtension.JPEG:
+                case FileExtension.PNG:
+                case FileExtension.WEBP:
+                    ProcessImage(bentitySpec, fileData);
+                    return;
+
+                case FileExtension.MP3:
+                case FileExtension.MP4:
+                case FileExtension.OGG:
+                case FileExtension.WAV:
+                case FileExtension.WEBM:
+                    ProcessVideo(fileData);
+                    return;
+
+                case FileExtension.DOCX:
+                case FileExtension.MD:
+                case FileExtension.PPTX:
+                case FileExtension.TXT:
+                case FileExtension.XLSX:
+                    ProcessJitViewer(fileData);
                     return;
             }
 
@@ -100,9 +133,84 @@ namespace Ea.Web.Data.File
         {
             SetTarget(AnchorTarget.Modal);
             SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
-            SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("pdf/web/viewer.html");
+            SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("pdf/3.39.0/web/viewer.html");
             urlBuilder.Add("file", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase));
             Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fileData"></param>
+        private void ProcessOfd(Edata fileData)
+        {
+            SetTarget(AnchorTarget.Modal);
+            SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
+            SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("ofdview/1.7.0/ofdview.html");
+            urlBuilder.Add("file", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase));
+            Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="bentitySpec"></param>
+        /// <param name="fileData"></param>
+        private void ProcessImage(BentityFileBentitySpec bentitySpec, Edata fileData)
+        {
+            UsualTarget = AnchorTarget.Self;
+            Href = JsUtil.HREF_JS_VOID0;
+            imageSrc = FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase);
+            JavascriptBuilder js = new JavascriptBuilder("new Viewer(document.getElementById(").String($"{ClientId}_").Append(")")
+                .Comma("{url:'ea-src'}")
+                .RightBracketSemicolon()
+                .Append($"$('#{ClientId}_').click();");
+            AddAttribute("onclick", js.ToString());
+            imageFileName = bentitySpec.GetFileNameWithExtension(fileData);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fileData"></param>
+        private void ProcessVideo(Edata fileData)
+        {
+            SetTarget(AnchorTarget.Modal);
+            SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
+            SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("plyr/3.7.8/plyr.html");
+            urlBuilder.Add("url", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase));
+            Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fileData"></param>
+        private void ProcessJitViewer(Edata fileData)
+        {
+            SetTarget(AnchorTarget.Modal);
+            SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
+            Href = JitViewer.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected override void Render(HtmlWriter writer)
+        {
+            base.Render(writer);
+
+            // 点击链接查看图片功能需要加一个隐藏的图片元素作为载体
+            if (!string.IsNullOrEmpty(imageSrc))
+            {
+                writer.AddAttribute(HtmlAttribute.Id, $"{ClientId}_");
+                writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
+                writer.AddAttribute(HtmlAttribute.Alt, imageFileName);
+                writer.AddAttribute("ea-src", imageSrc);
+                writer.RenderBeginTag(HtmlTag.Img);
+                writer.RenderEndTag();
+            }
         }
     }
 }

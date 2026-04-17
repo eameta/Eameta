@@ -1,4 +1,15 @@
-﻿using Ea.Expressive;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Expressive;
 using Ea.Security;
 using System;
 using System.Collections.Generic;
@@ -29,17 +40,17 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="data"></param>
-        /// <param name="key"></param>
         /// <param name="hashType"></param>
-        public HmacExpression(Expression data, Expression key, Expression hashType) : base(data, key, hashType)
+        /// <param name="key"></param>
+        /// <param name="data"></param>
+        public HmacExpression(Expression hashType, Expression key, Expression data) : base(data, key, hashType)
         {
         }
 
         /// <summary>
         /// 
         /// </summary>
-        public Expression Data
+        public Expression HashType
         {
             get { return Children[0]; }
         }
@@ -55,7 +66,7 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        public Expression HashType
+        public Expression Data
         {
             get { return Children[2]; }
         }
@@ -89,7 +100,7 @@ namespace Ea.Security
             string hashType = HashType.EvaluateInternal<string>(runningContext, expressionContext);
             byte[] key = Key.EvaluateInternal<byte[]>(runningContext, expressionContext);
             byte[] data = Data.EvaluateInternal<byte[]>(runningContext, expressionContext);
-            return HashUtil.ComputeHmac(data, key, Plain.DeserializeEnum<HashType>(hashType));
+            return HashUtil.ComputeHmac(Plain.DeserializeEnum<HashType>(hashType), key, data);
         }
     }
 }

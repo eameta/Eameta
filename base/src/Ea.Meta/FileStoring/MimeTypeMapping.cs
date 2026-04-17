@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing.Printing;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -18,7 +19,7 @@ namespace Ea.FileStoring
         /// <summary>
         /// 
         /// </summary>
-        public const string PATH = $"Storage{MetaUtil.PATH_SEPARATOR}MimeTypeMapping";
+        public const string META_PATH = $"Storage{MetaUtil.PATH_SEPARATOR}MimeTypeMapping";
 
         /// <summary>
         /// 
@@ -33,7 +34,55 @@ namespace Ea.FileStoring
         /// <summary>
         /// 
         /// </summary>
+        public const string GIF = "image/gif";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string JPE = "image/jpe";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string JPEG = "image/jpeg";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string JPG = "image/jpg";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string MP4 = "video/mp4";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string MPEG = "video/mpeg";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string OGG = "video/ogg";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string PNG = "image/png";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string QUICKTIME = "video/quicktime";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string VIDEO_3GPP = "video/3gpp";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string WEBM = "video/webm";
+        /// <summary>
+        /// 
+        /// </summary>
         public const string WEBP = "image/webp";
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string X_MSVIDEO = "video/x-msvideo";
 
         private MimeTypeMappingItemCollection items;
 
@@ -48,31 +97,6 @@ namespace Ea.FileStoring
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="extension"></param>
-        /// <returns></returns>
-        public static bool IsWebImageByExtension(string extension)
-        {
-            if (string.IsNullOrEmpty(extension))
-            {
-                return false;
-            }
-
-            switch (extension)
-            {
-                case ".gif":
-                case ".jpe":
-                case ".jpeg":
-                case ".jpg":
-                case ".png":
-                case ".webp":
-                    return true;
-            }
-
-            return false;
-        }
-        /// <summary>
-        /// 
-        /// </summary>
         /// <param name="mimeType"></param>
         /// <returns></returns>
         public static bool IsWebImage(string mimeType)
@@ -82,16 +106,30 @@ namespace Ea.FileStoring
                 return false;
             }
 
-            switch(mimeType)
+            return mimeType.ToLower() switch
             {
-                case "image/gif":
-                case "image/jpeg":
-                case "image/png":
-                case WEBP:
-                    return true;
+                GIF or JPE or JPG or JPEG or PNG or WEBP => true,
+                _ => false,
+            };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="mimeType"></param>
+        /// <returns></returns>
+        public static bool IsWebVideo(string mimeType)
+        {
+            if (string.IsNullOrEmpty(mimeType))
+            {
+                return false;
             }
 
-            return false;
+            return mimeType.ToLower() switch
+            {
+                MP4 or MPEG or OGG or QUICKTIME or VIDEO_3GPP or WEBM or X_MSVIDEO => true,
+                _ => false,
+            };
         }
     }
 }

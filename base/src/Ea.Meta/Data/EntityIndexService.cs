@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Ea.Meta;
 
 namespace Ea.Data
@@ -171,10 +172,15 @@ namespace Ea.Data
                 }
             }
 
-            if (nameIndexes.ContainsKey(entityIndex.PhysicalName))
+            if (nameIndexes.TryGetValue(entityIndex.PhysicalName, out EntityIndex existed))
             {
-                Logger.Warn(entityIndex, "索引重复，建议删除");
-                return;
+                if (existed.IsAutoModel)
+                {
+                    // 非自动生成的索引重复时，建议删除
+                    Logger.Warn(entityIndex, $"索引重复，建议删除：{entityIndex.Inspect()}");
+                    entityIndex.ModelComment = "与自动索引重复，建议删除";
+                    nameIndexes.Remove(entityIndex.PhysicalName);
+                }
             }
 
             nameIndexes.Add(entityIndex.PhysicalName, entityIndex);

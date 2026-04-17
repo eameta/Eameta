@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using Ea.Data;
+using Ea.Data.AutoNumerical;
 using Ea.Web.UI;
 using Ea.Xml;
 
@@ -30,6 +31,9 @@ namespace Ea.Web.Data.Field
         protected internal override void PreRender()
         {
             base.PreRender();
+            PlaceHolder = Service<IAutoNumberService>().Get(EntityName, BfieldName).GetDesigningPrompt(RunningContext);
+            DataToggleType = UI.DataToggle.Tooltip;
+            AddAttribute(HtmlAttribute.Title, "保存时自动分配");
             Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".TextBfieldInput();"));
         }
     }

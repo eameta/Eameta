@@ -69,4 +69,11 @@
     </Resources>
     -->
 	</Ea.Web>
+  <Kestrel>
+    <Limits>
+      <!-- 100MB (100 * 1024 * 1024) -->
+      <!-- null 可以解除限制，但在 XML 中通常设为一个很大的数字 -->
+      <MaxRequestBodySize>104857600</MaxRequestBodySize>
+    </Limits>
+  </Kestrel>
 </configuration>

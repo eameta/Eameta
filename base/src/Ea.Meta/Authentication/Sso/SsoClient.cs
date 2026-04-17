@@ -112,7 +112,7 @@ namespace Ea.Authentication.Sso
                .Append(Formatter.SPACE_CHAR).Append(nonce)
                .Append(Formatter.SPACE_CHAR).Append(timestamp.ToString())
                .Append(Formatter.SPACE_CHAR).Append(key);
-            return HashUtil.Compute(builder.ToString(), hashType, BinaryFormatType.Base64UrlSafe);
+            return HashUtil.Compute(hashType, BinaryFormatType.Base64UrlSafe, builder.ToString());
         }
 
         /// <summary>
@@ -147,7 +147,7 @@ namespace Ea.Authentication.Sso
                .Append(Formatter.SPACE_CHAR).Append(nonce)
                .Append(Formatter.SPACE_CHAR).Append(timestamp.ToString())
                .Append(Formatter.SPACE_CHAR).Append(key);
-            return HashUtil.Compute(builder.ToString(), hashType, BinaryFormatType.Base64UrlSafe);
+            return HashUtil.Compute(hashType, BinaryFormatType.Base64UrlSafe, builder.ToString());
         }
 
         #endregion
@@ -201,7 +201,7 @@ namespace Ea.Authentication.Sso
             ArgumentValidation.CheckNull(nameof(original), original);
             if (HasSecretKey)
             {
-                return Convert.ToBase64String(Sm4Crypt.Encrypt(Encoding.UTF8.GetBytes(original), SecretKeyBytes));
+                return Convert.ToBase64String(Sm4Crypt.Encrypt(SecretKeyBytes, Encoding.UTF8.GetBytes(original)));
             }
             return original;
         }
@@ -216,7 +216,7 @@ namespace Ea.Authentication.Sso
         {
             ArgumentValidation.CheckNull(nameof(encrypted), encrypted);
             ArgumentValidation.CheckNull(nameof(secretKeyBytes), secretKeyBytes);
-            return Encoding.UTF8.GetString(Sm4Crypt.Decrypt(Convert.FromBase64String(encrypted), secretKeyBytes));
+            return Encoding.UTF8.GetString(Sm4Crypt.Decrypt(secretKeyBytes, Convert.FromBase64String(encrypted)));
         }
 
         #endregion

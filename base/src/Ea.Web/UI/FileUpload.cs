@@ -7,6 +7,7 @@ using Ea.Json;
 using Ea.Security;
 using Ea.FileStoring;
 using SixLabors.ImageSharp;
+using System.Threading.Tasks;
 
 namespace Ea.Web.UI
 {
@@ -15,7 +16,7 @@ namespace Ea.Web.UI
     /// </summary>
     [DesignIgnore]
     [QueryString(PARAM_CALLBACK, typeof(String), true)]
-    public abstract class FileUpload: AbstractHttpHandler
+    public abstract class FileUpload: AbstractAsyncHttpHandler
     {
         /// <summary>
         /// 
@@ -25,9 +26,10 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        protected override void ProcessRequest()
+        /// <returns></returns>
+        protected override async Task ProcessRequestAsync()
         {
-            JsonArray uploadFilesJson = Process();
+            JsonArray uploadFilesJson = await Process();
             JavascriptBuilder jsBuilder = new JavascriptBuilder()
                 .Append("parent[").String(QueryString.Get<string>(PARAM_CALLBACK)).Append("](")
                 .Append(uploadFilesJson)
@@ -36,14 +38,14 @@ namespace Ea.Web.UI
             StringBuilder builder = new StringBuilder(@"<!doctype html><html><head></head><body><script>")
                 .Append(jsBuilder.ToString())
                 .Append("</script></body></html>");
-            ReturnHtml(builder.ToString());
+            await ReturnHtml(builder.ToString());
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        private JsonArray Process()
+        private async Task<JsonArray> Process()
         {
             JsonArray resultJson = new JsonArray();
 
@@ -64,10 +66,10 @@ namespace Ea.Web.UI
                 uploadFile.FixMimeType(RunningContext);
 
                 uploadFile.TemporaryFileId = Comb.NewComb();
-                file.SaveAs(Kernel.TempDir.GetFilePath(uploadFile.TemporaryFileId));
+                await file.SaveAsAsync(Kernel.TempDir.GetFilePath(uploadFile.TemporaryFileId));
 
                 file.InputStream.Position = 0;
-                uploadFile.Hash = HashUtil.Compute(file.InputStream, HashType.Sha1, BinaryFormatType.ZBase32);
+                uploadFile.Hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, file.InputStream);
 
                 if (MimeTypeMapping.IsWebImage(uploadFile.MimeType))
                 {
@@ -88,7 +90,7 @@ namespace Ea.Web.UI
                     }
                 }
 
-                OnUploadFileProcessed(uploadFile);
+                await OnUploadFileProcessed(uploadFile);
                 resultJson.Add(JsonUtil.Serialize(Kernel, uploadFile));
             }
             return resultJson;
@@ -98,7 +100,9 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         /// <param name="uploadFile"></param>
-        protected virtual void OnUploadFileProcessed(UploadFile uploadFile)
+#pragma warning disable CS1998 // 异步方法缺少 "await" 运算符，将以同步方式运行
+        protected virtual async Task OnUploadFileProcessed(UploadFile uploadFile)
+#pragma warning restore CS1998 // 异步方法缺少 "await" 运算符，将以同步方式运行
         {
         }
     }

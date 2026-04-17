@@ -54,7 +54,7 @@ namespace Ea.Web.Script
         {
             string emptyContent = String.Format("var {0} = {{}};", VariableName);
             string error = String.Format("Fail to get javascript language by {0} ({1}).", culture, GetType());
-            return new JavascriptLang(culture, emptyContent, HashUtil.Compute(emptyContent, HashType.Sha1, BinaryFormatType.Base32), error);
+            return new JavascriptLang(culture, emptyContent, HashUtil.Compute(HashType.Sha1, BinaryFormatType.Base32, emptyContent), error);
         }
 
         /// <summary>

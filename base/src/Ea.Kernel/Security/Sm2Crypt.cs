@@ -1,3 +1,14 @@
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
 using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.GM;
 using Org.BouncyCastle.Asn1.X9;
@@ -71,11 +82,11 @@ namespace Ea.Security
         /// <summary>
         /// 加密
         /// </summary>
-        /// <param name="dataToEncrypt"></param>
-        /// <param name="publicKey"></param>
         /// <param name="mode">为空为默认值C1C2C3，java默认为C1C3C2</param>
+        /// <param name="publicKey"></param>
+        /// <param name="dataToEncrypt"></param>
         /// <returns></returns>
-        public static byte[] Encrypt(byte[] dataToEncrypt, string publicKey, string mode)
+        public static byte[] Encrypt(string mode, string publicKey, byte[] dataToEncrypt)
         {
             ArgumentValidation.CheckNull( nameof(publicKey), publicKey);
             ArgumentValidation.CheckNull( nameof(dataToEncrypt), dataToEncrypt );
@@ -97,11 +108,11 @@ namespace Ea.Security
         /// <summary>
         /// 解密
         /// </summary>
-        /// <param name="dataToDecrypt"></param>
-        /// <param name="privateKey"></param>
         /// <param name="mode">为空为默认值C1C2C3，java默认为C1C3C2</param>
+        /// <param name="privateKey"></param>
+        /// <param name="dataToDecrypt"></param>
         /// <returns></returns>
-        public static byte[] Decrypt(byte[] dataToDecrypt, string privateKey, string mode)
+        public static byte[] Decrypt(string mode, string privateKey, byte[] dataToDecrypt)
         {
             ArgumentValidation.CheckNull( nameof(privateKey), privateKey);
             ArgumentValidation.CheckNull( nameof(dataToDecrypt), dataToDecrypt );
@@ -124,10 +135,10 @@ namespace Ea.Security
         /// <summary>
         /// 签名（用私钥签名，用公钥验证签名），符合国密标准（GM/T 0003-2012），返回格式为原始(r,s)
         /// </summary>
-        /// <param name="data"></param>
         /// <param name="privateKey"></param>
+        /// <param name="data"></param>
         /// <returns></returns>
-        public static byte[] SignGm(byte[] data, string privateKey)
+        public static byte[] SignGm(string privateKey, byte[] data)
         {
             ArgumentValidation.CheckNull(nameof(privateKey), privateKey);
             ArgumentValidation.CheckNull(nameof(data), data);
@@ -149,7 +160,7 @@ namespace Ea.Security
         /// <param name="data"></param>
         /// <param name="publicKey"></param>
         /// <returns></returns>
-        public static bool VerifySignGm(byte[] data, byte[] signature, string publicKey)
+        public static bool VerifySignGm(string publicKey, byte[] data, byte[] signature)
         {
             ArgumentValidation.CheckNull(nameof(publicKey), publicKey);
             ArgumentValidation.CheckNull(nameof(data), data);
@@ -232,11 +243,11 @@ namespace Ea.Security
         /// <summary>
         /// 签名（用私钥签名，用公钥验证签名）,签名为ASN.1标准的70-72位
         /// </summary>
-        /// <param name="data"></param>
         /// <param name="privateKey"></param>
         /// <param name="id">注意：null为不使用ID和空数组有区别</param>
+        /// <param name="data"></param>
         /// <returns></returns>
-        public static byte[] Sign(byte[] data, string privateKey, byte[] id)
+        public static byte[] Sign(string privateKey, byte[] id, byte[] data)
         {
             ArgumentValidation.CheckNull(nameof(data), data);
             ArgumentValidation.CheckNull(nameof(privateKey), privateKey);
@@ -265,7 +276,7 @@ namespace Ea.Security
         /// <param name="publicKey"></param>
         /// <param name="id">注意：null为不使用ID和空数组有区别</param>
         /// <returns></returns>
-        public static bool VerifySign(byte[] data, byte[] signature, string publicKey, byte[] id)
+        public static bool VerifySign(string publicKey, byte[] id, byte[] data, byte[] signature)
         {
             ArgumentValidation.CheckNull(nameof(publicKey), publicKey);
             ArgumentValidation.CheckNull(nameof(data), data);

@@ -772,7 +772,7 @@ namespace Ea.Workflowing
             Line graph = new Line();
             ProcessActivity(runningContext, graph, StartActivity);
             JsonArray json = graph.ToJson(runningContext);
-            string hash = HashUtil.Compute(json.ToString(), HashType.Md5, BinaryFormatType.Base64UrlSafe);
+            string hash = HashUtil.Compute(HashType.Md5, BinaryFormatType.Base64UrlSafe, json.ToString());
             return (json, hash);
         }
 

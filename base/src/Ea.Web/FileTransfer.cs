@@ -1,3 +1,4 @@
+using Ea.FileStoring;
 using System;
 using System.Globalization;
 using System.IO;
@@ -13,6 +14,9 @@ namespace Ea.Web
     public sealed class FileTransfer
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private string mimeType;
+        private bool? isWebVideo;
 
         /// <summary>
         /// 缓冲区大小
@@ -37,8 +41,20 @@ namespace Ea.Web
         /// </summary>
         public string MimeType
         {
-            get;
-            set;
+            get => mimeType;
+            set
+            {
+                mimeType = value;
+                isWebVideo = null;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private bool IsWebVideo
+        {
+            get => isWebVideo ??= MimeTypeMapping.IsWebVideo(MimeType);
         }
 
         /// <summary>
@@ -145,7 +161,7 @@ namespace Ea.Web
             }
 
             response.AppendHeader("Content-Range", String.Format("bytes {0}-{1}/{2}", range[0], range[1], totalLength));
-            response.AppendHeader("Content-Length", (range[1] - range[0]).ToString(CultureInfo.InvariantCulture));
+            response.AppendHeader("Content-Length", (range[1] - range[0] + 1).ToString(CultureInfo.InvariantCulture));
 
             if (!string.IsNullOrEmpty(Etag))
             {
@@ -219,15 +235,14 @@ namespace Ea.Web
             }
             else
             {
-                string encodedFileName = request.Support.DownloadFileNameEscapable ? Uri.EscapeDataString(FileName) : FileName;
-                if (request.Support.FileNameNeedEncodingPrefix)
-                {
-                    response.AppendHeader("Content-Disposition", $"{contentDispositionPrefix}; filename*=UTF-8''\"{encodedFileName}\"");
-                }
-                else
-                {
-                    response.AppendHeader("Content-Disposition", $"{contentDispositionPrefix}; filename=\"{encodedFileName}\"");
-                }
+                // 使用 RFC 5987 标准格式
+                // 格式：Content-Disposition: inline; filename="fallback_name"; filename*=UTF-8''"真实文件名"
+                string asciiFileName = Uri.EscapeDataString(FileName);
+
+                // 真实文件名：UTF-8 编码，不需要二次转义，直接放进去
+                // 注意：使用 filename* 语法，浏览器会自动识别 UTF-8
+                string dispositionHeader = $"{contentDispositionPrefix}; filename=\"{asciiFileName}\"; filename*=UTF-8''\"{FileName}\"";
+                response.AppendHeader("Content-Disposition", dispositionHeader);
             }
         }
 
@@ -238,13 +253,15 @@ namespace Ea.Web
         /// <param name="text"></param>
         /// <param name="totalLength"></param>
         /// <returns></returns>
-        private static bool GetRange(long[] range, string text, long totalLength)
+        private bool GetRange(long[] range, string text, long totalLength)
         {
             // 0长度文件不需要计算范围
             if (totalLength == 0L)
             {
                 return false;
             }
+
+            long endIndex = totalLength - 1;
 
             if (text != null && text.StartsWith("bytes="))
             {
@@ -253,14 +270,40 @@ namespace Ea.Web
                 {
                     string[] r = rs[0].Split('-');
                     range[0] = (r[0].Length > 0 ? long.Parse(r[0]) : 0);
-                    range[1] = (r[1].Length > 0 ? long.Parse(r[1]) : totalLength);
+
+                    if (r[1].Length > 0)
+                    {
+                        range[1] = long.Parse(r[1]);
+                    }
+                    else
+                    {
+                        if (IsWebVideo)
+                        {
+                            // 视频首部分只传输1M，确保秒开
+                            if (range[0] == 0L)
+                            {
+                                // 第一部分1M
+                                range[1] = Math.Min(1024 * 1024, endIndex);
+                            }
+                            else
+                            {
+                                // 后续每次2-4M
+                                range[1] = Math.Min(range[0] + 4 * 1024 * 1024, endIndex);
+                            }
+                        }
+                        else
+                        {
+                            // 其它文件每次5-10M
+                            range[1] = Math.Min(range[0] + 5 * 1024 * 1024, endIndex); ;
+                        }
+                    }
                     return true;
                 }
             }
 
             // 不支持断点续传
             range[0] = 0;
-            range[1] = totalLength;
+            range[1] = endIndex;
             return false;
         }
     }

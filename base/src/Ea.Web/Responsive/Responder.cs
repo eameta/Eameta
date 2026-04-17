@@ -143,29 +143,24 @@ namespace Ea.Web.Responsive
         public string GetPageTitle(IRunningContext runningContext)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
-            Kernel kernel = runningContext.Kernel;
             if (Mold.Configurable && Mold.IsWebForm)
             {
-                ResponderExtension extension = GetExtensionImpl(runningContext);
-                if (extension.IsMetaModel)
-                {
-                    string title = extension.DisplayName.Get(runningContext);
-                    if (extension.DisplayNameEvaluable && !string.IsNullOrEmpty(title))
-                    {
-                        title = new DynamicText(title).Evaluate(runningContext, ExpressionContext.Create(runningContext, ExpressionResource.Create(runningContext, false)));
-                    }
-                    return string.IsNullOrEmpty(title) ? kernel.Resource.GetString(Mold.Type): title;
-                }
-                else
-                {
-                    // 虽然可自定义，但没有自定义
-                    return kernel.Resource.GetString(Mold.Type);
-                }
+                return GetExtensionImpl(runningContext).GetPageTitle(runningContext);
             }
             else
             {
-                return kernel.Resource.GetString(Mold.Type);
+                return GetDefaultPageTitle(runningContext);
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        private string GetDefaultPageTitle(IRunningContext runningContext)
+        {
+            return runningContext.Kernel.Resource.GetString(Mold.Type);
         }
 
         /// <summary>

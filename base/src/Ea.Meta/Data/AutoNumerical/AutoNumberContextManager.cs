@@ -58,9 +58,9 @@ namespace Ea.Data.AutoNumerical
         private sealed class CreationWrapper
         {
             private readonly IRunningContext runningContext;
-            AutoNumber autoNumber;
-            string countingReference;
-            DateTime referenceTime;
+            readonly AutoNumber autoNumber;
+            readonly string countingReference;
+            readonly DateTime referenceTime;
 
             /// <summary>
             /// 
@@ -134,7 +134,7 @@ namespace Ea.Data.AutoNumerical
                         dao.Save(data);
                     }
 
-                    return new AutoNumberContext(autoNumber, data.Id, countingReference, data.GetDateTime(bentitySpec.ReferenceTimeBfield.EntityField));
+                    return new AutoNumberContext(autoNumber, bentitySpec, data);
                 }
             }
         }

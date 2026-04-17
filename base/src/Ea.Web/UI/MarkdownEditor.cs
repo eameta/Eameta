@@ -334,7 +334,7 @@ namespace Ea.Web.UI
                 attachment[bentitySpec.BfieldBfield.EntityFieldName] = fileListBfield.Id;
                 attachment[bentitySpec.SizeBfield.EntityFieldName] = file.InputStream.Length;
                 file.InputStream.Position = 0;
-                attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(file.InputStream, HashType.Sha1, BinaryFormatType.ZBase32);
+                attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, file.InputStream);
                 attachment[bentitySpec.IndexBfield.EntityFieldName] = temporaryId;
                 attachment[bentitySpec.WidthBfield.EntityFieldName] = width;
                 attachment[bentitySpec.HeightBfield.EntityFieldName] = height;

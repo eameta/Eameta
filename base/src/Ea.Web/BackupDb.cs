@@ -139,7 +139,7 @@ namespace Ea.Web
                 htmlA.AddDataBinding<FileInfo>((control, fileInfo) =>
                 {
                     string iv = Convert.ToBase64String(Util.GenerateRandomBytes(16));
-                    htmlA.AddParameter(Download.PARAM_FILE, AesCrypt.Encrypt(fileInfo.Name, iv))
+                    htmlA.AddParameter(Download.PARAM_FILE, AesCrypt.Encrypt(iv, fileInfo.Name))
                         .AddParameter(Download.PARAM_IV, iv);
                 });
             }).AddAllCss(TextCssName.TextCenter);
@@ -172,7 +172,7 @@ namespace Ea.Web
             /// </summary>
             protected override async Task ProcessRequestAsync()
             {
-                string fileName = AesCrypt.Decrypt(QueryString.Get<string>(PARAM_FILE), QueryString.Get<string>(PARAM_IV));
+                string fileName = AesCrypt.Decrypt(QueryString.Get<string>(PARAM_IV), QueryString.Get<string>(PARAM_FILE));
                 string filePath = Path.Combine(GetBackupDir().FullName, fileName);
 
                 FileTransfer fileTransfer = new FileTransfer();

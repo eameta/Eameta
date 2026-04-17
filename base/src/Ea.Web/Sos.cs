@@ -95,7 +95,7 @@ Ea.Pages.bindSubmitEvent(null, funcName);
             EnsureChildControls();
 
             // 比较输入的诊断码
-            string expectInput = HashUtil.Compute(Kernel.Properties.ConfigurationSection.Authentication.DiagnosisAccessCode + Request.Client.Ip.ToString(), HashType.Md5, BinaryFormatType.Hex);
+            string expectInput = HashUtil.Compute(HashType.Md5, BinaryFormatType.Hex, Kernel.Properties.ConfigurationSection.Authentication.DiagnosisAccessCode + Request.Client.Ip.ToString());
             if (codeInput.GetCurrentValue() == expectInput)
             {
                 // 诊断码匹配，设置当前IP为诊断IP，重启并跳转到控制面板

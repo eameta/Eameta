@@ -1,4 +1,15 @@
-﻿using System;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -322,8 +333,6 @@ namespace Ea
 
         #region 设计类方法（暂存编辑中的模型，方便其它页面取用，比如表达式编辑页面）
 
-        private const string DESIGNING_CACHE_DIR = "model_designing";
-
         /// <summary>
         /// 
         /// </summary>
@@ -377,8 +386,8 @@ namespace Ea
             runningContext.SetTemporary(current);
             ((IPrimaryMetaModel)current).Initialize(runningContext);
 
-            ConcurrentFileManager fileManager = GetDesigningCacheFileManager(kernel);
-            fileManager.EnsureWriteString(BuildRelativeFilePath(MetaPath), xml);
+            MetaDesigningCache designingCache = GetDesigningCache(kernel);
+            designingCache.Save(MetaPath, xml);
             return current;
         }
 
@@ -388,8 +397,7 @@ namespace Ea
         /// <param name="runningContext"></param>
         public override void ClearDesigning(IRunningContext runningContext)
         {
-            ConcurrentFileManager fileManager = GetDesigningCacheFileManager(runningContext.Kernel);
-            fileManager.Delete(BuildRelativeFilePath(MetaPath));
+            GetDesigningCache(runningContext.Kernel).Delete(MetaPath);
         }
 
         /// <summary>
@@ -411,9 +419,9 @@ namespace Ea
             }
 
             // 其次从缓存的Xml反序列化
-            ConcurrentFileManager fileManager = GetDesigningCacheFileManager(runningContext.Kernel);
+            MetaDesigningCache designingCache = GetDesigningCache(runningContext.Kernel);
             string xml;
-            if (!fileManager.TryRead(BuildRelativeFilePath(path), out xml))
+            if (!designingCache.TryGet(path, out xml))
             {
                 // 没有缓存，返回空值
                 model = null;
@@ -436,39 +444,9 @@ namespace Ea
         /// </summary>
         /// <param name="kernel"></param>
         /// <returns></returns>
-        private static ConcurrentFileManager GetDesigningCacheFileManager(Kernel kernel)
+        private static MetaDesigningCache GetDesigningCache(Kernel kernel)
         {
-            return kernel.EraConfigDirectories.Get(DESIGNING_CACHE_DIR);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="metaPath"></param>
-        /// <returns></returns>
-        private static string BuildRelativeFilePath(string metaPath)
-        {
-            string[] pathSegments = MetaUtil.Split(metaPath);
-            int length = 0;
-            int segmentCounter = 0;
-            foreach(string pathSegment in pathSegments)
-            {
-                length += pathSegment.Length;
-                // 避免路径太长
-                if (length > 120)
-                {
-                    break;
-                }
-                segmentCounter++;
-            }
-
-            if (segmentCounter == pathSegments.Length)
-            {
-                return string.Join(Path.DirectorySeparatorChar.ToString(), pathSegments) + ".xml";
-            }
-
-            pathSegments[segmentCounter] = HashUtil.Compute(metaPath, HashType.Sha1, BinaryFormatType.ZBase32);
-            return string.Join(Path.DirectorySeparatorChar.ToString(), pathSegments, 0, segmentCounter + 1) + ".xml";
+            return MetaStorageManager.GetManager(kernel).DesigningCache;
         }
 
         #endregion

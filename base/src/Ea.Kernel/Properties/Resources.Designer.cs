@@ -2041,6 +2041,42 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 纠错率约30% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_QrBc_QrEccLevel_H {
+            get {
+                return ResourceManager.GetString("Enum_Ea_QrBc_QrEccLevel_H", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纠错率约7% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_QrBc_QrEccLevel_L {
+            get {
+                return ResourceManager.GetString("Enum_Ea_QrBc_QrEccLevel_L", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纠错率约15% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_QrBc_QrEccLevel_M {
+            get {
+                return ResourceManager.GetString("Enum_Ea_QrBc_QrEccLevel_M", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纠错率约25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_QrBc_QrEccLevel_Q {
+            get {
+                return ResourceManager.GetString("Enum_Ea_QrBc_QrEccLevel_Q", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 轮询 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Scheduling_UsualJobGroup_Polling {
@@ -3954,6 +3990,15 @@ namespace Ea.Properties {
         internal static string Enum_Ea_UsualText_Usual {
             get {
                 return ResourceManager.GetString("Enum_Ea_UsualText_Usual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常用查询 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_UsualQuery {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_UsualQuery", resourceCulture);
             }
         }
         
@@ -7542,6 +7587,33 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 平台开启设计 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_SystemParameters_KernelDesignableParameter {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_SystemParameters_KernelDesignableParameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 平台启用调试 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_SystemParameters_KernelIsDebugBuildParameter {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_SystemParameters_KernelIsDebugBuildParameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 平台版本 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_SystemParameters_KernelVersionParameter {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_SystemParameters_KernelVersionParameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 上月初 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_SystemParameters_LastMonthBeginParameter {
@@ -8452,16 +8524,16 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 **AesDecrypt**(*data*, *key*, *iv*, *mode*, *padding*)
+        ///   查找类似 **AesDecrypt**(*mode*, *padding*, *key*, *iv*, *data*)
         ///
         ///AES解密
         ///- 返回值：*字节数组*
-        ///- data *字节数组* 要加密的内容
-        ///- key *字节数组* 密钥
-        ///- iv *字节数组* 向量，为空则取key值
         ///- mode *文本* CipherMode（有CBC、CTS、ECB），为空默认取ECB
         ///- padding *文本* 填充方式（有None、PKCS7、Zeros、ANSIX923、ISO10126）
-        ///                为空默认取PKCS7 的本地化字符串。
+        ///                为空默认取PKCS7
+        ///- key *字节数组* 密钥
+        ///- iv *字节数组* 向量，为空则取key值
+        ///- data *字节数组* 要加密的内容 的本地化字符串。
         /// </summary>
         internal static string TypeDetail_Ea_Security_AesDecryptExpression {
             get {
@@ -8470,16 +8542,16 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 **AesEncrypt**(*data*, *key*, *iv*, *mode*, *padding*)
+        ///   查找类似 **AesEncrypt**(*mode*, *padding*, *key*, *iv*, *data*)
         ///
         ///AES加密
         ///- 返回值：*字节数组*
-        ///- data *字节数组* 要加密的内容
-        ///- key *字节数组* 密钥
-        ///- iv *字节数组* 向量，为空则取key值
         ///- mode *文本* CipherMode（有CBC、CTS、ECB），为空默认取ECB
         ///- padding *文本* 填充方式（有None、PKCS7、Zeros、ANSIX923、ISO10126）
-        ///                为空默认取PKCS7 的本地化字符串。
+        ///                为空默认取PKCS7
+        ///- key *字节数组* 密钥
+        ///- iv *字节数组* 向量，为空则取key值
+        ///- data *字节数组* 要加密的内容 的本地化字符串。
         /// </summary>
         internal static string TypeDetail_Ea_Security_AesEncryptExpression {
             get {
@@ -8488,12 +8560,12 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 **Hash**(*data*, *hashType*)
+        ///   查找类似 **Hash**(*hashType*, *data*)
         ///
         ///计算Hash值。
         ///- 返回值：*字节数组*
-        ///- data *字节数组* 要计算的内容
-        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512、Sm3） 的本地化字符串。
+        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512、Sm3）
+        ///- data *字节数组* 要计算的内容 的本地化字符串。
         /// </summary>
         internal static string TypeDetail_Ea_Security_HashExpression {
             get {
@@ -8502,13 +8574,13 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 **Hmac**(*data*, *key*, *hashType*)
+        ///   查找类似 **Hmac**(*hashType*, *key*, *data*)
         ///
         ///带秘钥的Hash函数。
         ///- 返回值：*字节数组*
-        ///- data *字节数组* 要计算的内容
+        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512）
         ///- key *字节数组* 密钥
-        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512） 的本地化字符串。
+        ///- data *字节数组* 要计算的内容 的本地化字符串。
         /// </summary>
         internal static string TypeDetail_Ea_Security_HmacExpression {
             get {
@@ -8517,13 +8589,13 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 **Sm2Encrypt**(*data*, *publicKey*, *mode*)
+        ///   查找类似 **Sm2Encrypt**(*mode*, *publicKey*, *data*)
         ///
         ///国密SM2加密算法。
         ///- 返回值：*字节数组*
-        ///- data *字节数组* 要加密的内容
+        ///- mode *文本* 为空为默认值C1C2C3，java默认为C1C3C2
         ///- publicKey *字节数组* 公钥
-        ///- mode *文本* 为空为默认值C1C2C3，java默认为C1C3C2 的本地化字符串。
+        ///- data *字节数组* 要加密的内容 的本地化字符串。
         /// </summary>
         internal static string TypeDetail_Ea_Security_Sm2EncryptExpression {
             get {

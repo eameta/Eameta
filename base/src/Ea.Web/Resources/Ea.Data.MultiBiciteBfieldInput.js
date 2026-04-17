@@ -30,6 +30,7 @@
             function renderView(json) {
                 view.empty();
                 //console.debug(json);
+                //debugger;
                 $.each(json, function (index) { renderViewItem(this, index); });
             }
 
@@ -42,7 +43,7 @@
                 $('<span/>',
                     {
                         'class': 'text',
-                        text: json['$']
+                        text: json[1]
                     }).appendTo(badge);
 
                 $('<button/>',
@@ -70,10 +71,10 @@
              */
             function addItem(jsonValue) {
                 //debugger;
-                let addingBiciteKey = getBiciteKey(jsonValue);
+                const key = jsonValue[0];
                 let existed = false;
                 $.each(jsonValues, function () {
-                    if (addingBiciteKey === getBiciteKey(this)) {
+                    if (key === this[0]) {
                         existed = true;
                         return false;
                     }
@@ -89,10 +90,10 @@
              */
             function removeItem(jsonValue) {
                 //debugger;
-                let removingBiciteKey = getBiciteKey(jsonValue);
+                let key = jsonValue[0];
                 let index = -1;
                 $.each(jsonValues, function (i) {
-                    if (removingBiciteKey === getBiciteKey(this)) {
+                    if (key === this[0]) {
                         index = i;
                         return false;
                     }
@@ -165,45 +166,48 @@
 @constructor
 @param pickerName {string} 选取器全局名称，供选择器回调使用
 @param arg {string} 参数，回调时作为参数传给回调函数
-@param checkboxName {string} CheckBox输入控件名称
-@param entitySn {string} 目标表的序号
-@param entityDisplayName {string} 目标表显示名
-@param values {Array} 本页可选择数据集合
 */
-Ea.Data.MultiBiciteBfieldSelector = function (pickerName, arg, checkboxName, biciteLocalIdFieldName, biciteLocalTargetFieldName, values) {
-    var picker = Ea.getOpener()[pickerName];
+Ea.Data.MultiBiciteBfieldSelector = function (pickerName, arg) {
+    const picker = Ea.getOpener()[pickerName];
 
-    /**
-    选中或取消选中指定索引的数据
-    @method select
-    @param index {Number} 索引
-    */
-    this.s = this.select = function (index) {
-        if (checkboxes.get(index).checked) {
-            picker.set(values[index], arg);
-        } else {
-            picker.unset(values[index], arg);
-        }
-    };
+    // 设置选中样式
+    function setCss(checkbox) {
+        $(checkbox).closest('tr').addClass('table-active');
+    }
 
-    let checkboxes;
-    $(function () {
-        let biciteKey2Index = {};
-        $.each(values, function (index) {
-            let biciteKey = this[biciteLocalTargetFieldName] + '.' + this[biciteLocalIdFieldName];
-            biciteKey2Index[biciteKey] = index;
-        });
+    // 取消设置选中样式
+    function unsetCss(checkbox) {
+        $(checkbox).closest('tr').removeClass('table-active');
+    }
 
-        let currentJsons = picker.get(arg);
-        checkboxes = $(':checkbox[name=\'' + checkboxName + '\']');
-        $.each(currentJsons, function () {
-            let biciteKey = this[biciteLocalTargetFieldName] + '.' + this[biciteLocalIdFieldName];
-            let index = biciteKey2Index[biciteKey];
-            if (index >= 0) {
-                let checkbox = checkboxes.get(index);
-                checkbox.checked = true;
-                $(checkbox).parent('td').addClass('selected').parent('tr').addClass('selected');
+    // 初始化
+    function init() {
+        const initialValues = picker.get();
+
+        // 设置初始值
+        $.each(initialValues, function () {
+            const checkbox = $('tbody>tr[data-key="' + this[0] + '"]>td.row-checkbox>input[type="checkbox"]');
+            if (checkbox.length) {
+                checkbox.get(0).checked = true;
+                setCss(checkbox);
             }
         });
+
+        // 绑定事件
+        $('tbody>tr>td.row-checkbox>input[type="checkbox"]').click(function () {
+            const tr = $(this).closest('tr');
+            const values = [tr.attr('data-key'),tr.attr('data-token')];
+            if (this.checked) {
+                picker.set(values, arg);
+                setCss(this);
+            } else {
+                picker.unset(values, arg);
+                unsetCss(this);
+            }
+        });
+    }
+
+    $(function () {
+        init();
     });
 };

@@ -55,7 +55,7 @@ namespace Ea.Web.Script
             }
 
             content = InnerRead(runningContext);
-            hash = HashUtil.Compute(content, HashType.Sha1, BinaryFormatType.ZBase32);
+            hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, content);
         }
 
         /// <summary>
@@ -132,7 +132,7 @@ namespace Ea.Web.Script
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             return WebConfigurationSection.GetCurrent().DebugResource
-                         ? HashUtil.Compute(InnerRead(runningContext), HashType.Sha1, BinaryFormatType.ZBase32)
+                         ? HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, InnerRead(runningContext))
                          : hash;
         }
 

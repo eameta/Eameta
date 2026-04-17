@@ -56,6 +56,14 @@ namespace Ea.Data
         bool IsValid(Type type);
 
         /// <summary>
+        /// 尝试获取表规格
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="spec"></param>
+        /// <returns></returns>
+        bool TryGet(Type type, out BentitySpec spec);
+
+        /// <summary>
         /// 获取全部表规格（包括无效规格）
         /// </summary>
         /// <returns></returns>

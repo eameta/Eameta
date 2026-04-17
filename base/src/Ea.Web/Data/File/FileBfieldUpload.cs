@@ -7,6 +7,7 @@ using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace Ea.Web.Data.File
 {
@@ -49,21 +50,19 @@ namespace Ea.Web.Data.File
         /// <summary>
         /// 
         /// </summary>
-        protected override void ProcessRequest()
+        protected override async Task ProcessRequestAsync()
         {
             FileBfield = Service<IBentityService>().GetBfield<Bfield>(QueryString.Get<Comb>(PARAM_BFIELD));
             HostKey = new DataKey(FileBfield.Parent.Entity.Sn, QueryString.Get<Comb>(PARAM_HOST));
-            base.ProcessRequest();
+            await base.ProcessRequestAsync();
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="uploadFile"></param>
-        protected override void OnUploadFileProcessed(UploadFile uploadFile)
+        protected override async Task OnUploadFileProcessed(UploadFile uploadFile)
         {
-            base.OnUploadFileProcessed(uploadFile);
-
             BentityFileBentitySpec bentitySpec = BentitySpec.Get<BentityFileBentitySpec>(RunningContext);
             Edata data = bentitySpec.Bentity.CreateNew(RunningContext, Comb.NewComb());
             uploadFile.SetAttachment(RunningContext, data);
@@ -75,7 +74,7 @@ namespace Ea.Web.Data.File
                 dataIslandBatcher.Create(data.DataKey, data.ToKeyValuePairs());
                 dataIslandBatcher.Commit();
             }
-            RunningContext.SaveDataIsland();
+            await RunningContext.SaveDataIslandAsync();
 
             uploadFile.AttachmentId = data.Id;
         }

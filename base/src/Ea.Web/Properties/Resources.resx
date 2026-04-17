@@ -1616,9 +1616,6 @@
   <data name="Type_Ea_Web_Mold_Entitic_GroupByPage" xml:space="preserve">
     <value>分组报表页</value>
   </data>
-  <data name="Property_Ea_Web_Mold_Entitic_ListResponderExtension_IsForest" xml:space="preserve">
-    <value>采用树形</value>
-  </data>
   <data name="Property_Ea_Web_Responsive_WebFormResponderExtension_FormType" xml:space="preserve">
     <value>Form类型</value>
   </data>
@@ -3423,7 +3420,7 @@
   <data name="Type_Ea_Web_Diagnostics_InspectiveList" xml:space="preserve">
     <value>检查</value>
   </data>
-  <data name="Type_Ea_Web_DesktopDatabase" xml:space="preserve">
+  <data name="Type_Ea_Web_Data_DatabaseDesktop" xml:space="preserve">
     <value>数据库</value>
   </data>
   <data name="Type_Ea_Web_DesktopCache" xml:space="preserve">
@@ -3635,5 +3632,104 @@
   </data>
   <data name="Property_Ea_Web_UI_HtmlA_HrefEvaluable" xml:space="preserve">
     <value>链接地址(动态)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_IpBfieldView_IsShowPlace" xml:space="preserve">
+    <value>所在地显示</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_IpBfieldView_ShowPlaceAsTitle" xml:space="preserve">
+    <value>所在地显示标签方式</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_ListResponderExtension_IsForest" xml:space="preserve">
+    <value>采用树形</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_UnauthorizedResponderExtension_Enable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_DefaultMobileResponderExtension_Enable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_DefaultMobile" xml:space="preserve">
+    <value>移动首页</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_SystemParameters_CurrentResponderIdParameter" xml:space="preserve">
+    <value>当前页面主键</value>
+  </data>
+  <data name="Type_Ea_Web_QrBc_HtmlQrImg" xml:space="preserve">
+    <value>二维码图片</value>
+  </data>
+  <data name="Property_Ea_Web_QrBc_HtmlQrImg_Content" xml:space="preserve">
+    <value>内容(表达式)</value>
+  </data>
+  <data name="Property_Ea_Web_QrBc_HtmlQrImg_DarkColor" xml:space="preserve">
+    <value>颜色暗部</value>
+  </data>
+  <data name="Property_Ea_Web_QrBc_HtmlQrImg_LightColor" xml:space="preserve">
+    <value>颜色明部</value>
+  </data>
+  <data name="Property_Ea_Web_QrBc_HtmlQrImg_EccLevel" xml:space="preserve">
+    <value>纠错级别</value>
+  </data>
+  <data name="Property_Ea_Web_QrBc_HtmlQrImg_IsInline" xml:space="preserve">
+    <value>内联显示</value>
+  </data>
+  <data name="Property_Ea_Web_QrBc_HtmlQrImg_PixelsPerModule" xml:space="preserve">
+    <value>每模块像素</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_AdvancedQueryItemControl" xml:space="preserve">
+    <value>高级查询</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_AdvancedQueryItemControl_OnlyAdministrators" xml:space="preserve">
+    <value>仅管理员可见</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_Play" xml:space="preserve">
+    <value>控件:播放</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_PlayLarge" xml:space="preserve">
+    <value>控件:播放(大)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_Progress" xml:space="preserve">
+    <value>控件:进度条</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_CurrentTime" xml:space="preserve">
+    <value>控件:当前时间</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_Mute" xml:space="preserve">
+    <value>控件:静音</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_Volumn" xml:space="preserve">
+    <value>控件:音量调节</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_Fullscreen" xml:space="preserve">
+    <value>控件:全屏</value>
+  </data>
+  <data name="Property_Ea_Web_Data_File_BentityFileVideoView_Autoplay" xml:space="preserve">
+    <value>自动播放</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_BentityFileVideoView" xml:space="preserve">
+    <value>视频播放</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlButton_Jumps" xml:space="preserve">
+    <value>跳转目标</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_ResponderJump" xml:space="preserve">
+    <value>页面跳转</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_ResponderJumps" xml:space="preserve">
+    <value>页面跳转集</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderJump_ResponderKey" xml:space="preserve">
+    <value>目标页</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_ResponderNormalJump" xml:space="preserve">
+    <value>通用页面跳转</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderJump_QueryStringFilling" xml:space="preserve">
+    <value>请求参数装填</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupPresenceProvider" xml:space="preserve">
+    <value>多选引用多表多选页布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupTabContent" xml:space="preserve">
+    <value>多选引用多表多选标签内容</value>
   </data>
 </root>

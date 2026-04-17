@@ -1964,21 +1964,21 @@
                 Base64UrlSafe、Base32、Base32Zero）</value>
   </data>
   <data name="TypeDetail_Ea_Security_HashExpression" xml:space="preserve">
-    <value>**Hash**(*data*, *hashType*)
+    <value>**Hash**(*hashType*, *data*)
 
 计算Hash值。
 - 返回值：*字节数组*
-- data *字节数组* 要计算的内容
-- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512、Sm3）</value>
+- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512、Sm3）
+- data *字节数组* 要计算的内容</value>
   </data>
   <data name="TypeDetail_Ea_Security_HmacExpression" xml:space="preserve">
-    <value>**Hmac**(*data*, *key*, *hashType*)
+    <value>**Hmac**(*hashType*, *key*, *data*)
 
 带秘钥的Hash函数。
 - 返回值：*字节数组*
-- data *字节数组* 要计算的内容
+- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512）
 - key *字节数组* 密钥
-- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512）</value>
+- data *字节数组* 要计算的内容</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_EncodingGetBytesExpression" xml:space="preserve">
     <value>**EncodingGetBytes**(*text*[, *encoding*])
@@ -1989,28 +1989,28 @@
 - encoding *文本* 转换使用的编码（不填默认为utf-8）</value>
   </data>
   <data name="TypeDetail_Ea_Security_AesDecryptExpression" xml:space="preserve">
-    <value>**AesDecrypt**(*data*, *key*, *iv*, *mode*, *padding*)
+    <value>**AesDecrypt**(*mode*, *padding*, *key*, *iv*, *data*)
 
 AES解密
 - 返回值：*字节数组*
-- data *字节数组* 要加密的内容
-- key *字节数组* 密钥
-- iv *字节数组* 向量，为空则取key值
 - mode *文本* CipherMode（有CBC、CTS、ECB），为空默认取ECB
 - padding *文本* 填充方式（有None、PKCS7、Zeros、ANSIX923、ISO10126）
-                为空默认取PKCS7</value>
+                为空默认取PKCS7
+- key *字节数组* 密钥
+- iv *字节数组* 向量，为空则取key值
+- data *字节数组* 要加密的内容</value>
   </data>
   <data name="TypeDetail_Ea_Security_AesEncryptExpression" xml:space="preserve">
-    <value>**AesEncrypt**(*data*, *key*, *iv*, *mode*, *padding*)
+    <value>**AesEncrypt**(*mode*, *padding*, *key*, *iv*, *data*)
 
 AES加密
 - 返回值：*字节数组*
-- data *字节数组* 要加密的内容
-- key *字节数组* 密钥
-- iv *字节数组* 向量，为空则取key值
 - mode *文本* CipherMode（有CBC、CTS、ECB），为空默认取ECB
 - padding *文本* 填充方式（有None、PKCS7、Zeros、ANSIX923、ISO10126）
-                为空默认取PKCS7</value>
+                为空默认取PKCS7
+- key *字节数组* 密钥
+- iv *字节数组* 向量，为空则取key值
+- data *字节数组* 要加密的内容</value>
   </data>
   <data name="Type_Ea_Expressive_FormatBytesExpression" xml:space="preserve">
     <value>格式化字节数组</value>
@@ -2907,13 +2907,13 @@ AES加密
     <value>国密Sm4对称加密</value>
   </data>
   <data name="TypeDetail_Ea_Security_Sm2EncryptExpression" xml:space="preserve">
-    <value>**Sm2Encrypt**(*data*, *publicKey*, *mode*)
+    <value>**Sm2Encrypt**(*mode*, *publicKey*, *data*)
 
 国密SM2加密算法。
 - 返回值：*字节数组*
-- data *字节数组* 要加密的内容
+- mode *文本* 为空为默认值C1C2C3，java默认为C1C3C2
 - publicKey *字节数组* 公钥
-- mode *文本* 为空为默认值C1C2C3，java默认为C1C3C2</value>
+- data *字节数组* 要加密的内容</value>
   </data>
   <data name="Type_Ea_Expressive_ICustomFunService" xml:space="preserve">
     <value>自定义函数服务</value>
@@ -3115,5 +3115,29 @@ AES加密
   </data>
   <data name="Property_Ea_DigitalIdentityCredentialSlim_DateTime" xml:space="preserve">
     <value>发布时间</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_KernelVersionParameter" xml:space="preserve">
+    <value>平台版本</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_KernelIsDebugBuildParameter" xml:space="preserve">
+    <value>平台启用调试</value>
+  </data>
+  <data name="Type_Ea_Expressive_SystemParameters_KernelDesignableParameter" xml:space="preserve">
+    <value>平台开启设计</value>
+  </data>
+  <data name="Enum_Ea_QrBc_QrEccLevel_L" xml:space="preserve">
+    <value>纠错率约7%</value>
+  </data>
+  <data name="Enum_Ea_QrBc_QrEccLevel_M" xml:space="preserve">
+    <value>纠错率约15%</value>
+  </data>
+  <data name="Enum_Ea_QrBc_QrEccLevel_Q" xml:space="preserve">
+    <value>纠错率约25%</value>
+  </data>
+  <data name="Enum_Ea_QrBc_QrEccLevel_H" xml:space="preserve">
+    <value>纠错率约30%</value>
+  </data>
+  <data name="Enum_Ea_UsualText_UsualQuery" xml:space="preserve">
+    <value>常用查询</value>
   </data>
 </root>

@@ -1,6 +1,7 @@
 ﻿using Ea.Xml;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Security.AccessControl;
 
 namespace Ea.Web.UI;
@@ -54,6 +55,19 @@ public sealed class TableIndividualityColumnCollection: IEnumerable<TableIndivid
         {
             Add(new TableIndividualityColumn() { DesignId = designId, Width = width });
         }
+    }
+
+    /// <summary>
+    /// 设置最大宽度列为自动宽度（0），避免所有列宽之和小于表格宽度时出现自动拉伸现象
+    /// </summary>
+    public void SetMaxAutoWidth()
+    {
+        if (list.Count == 0)
+        {
+            return;
+        }
+
+        list.MaxBy(c => c.Width).Width = 0;
     }
 
     /// <summary>

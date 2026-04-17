@@ -1,3 +1,14 @@
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Utilities.Encoders;
@@ -17,10 +28,10 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="content"></param>
         /// <param name="type"></param>
+        /// <param name="content"></param>
         /// <returns></returns>
-        private static byte[] ComputeImpl(byte[] content, HashType type)
+        private static byte[] ComputeImpl(HashType type, byte[] content)
         {
             if (type == HashType.Sm3)
             {
@@ -32,10 +43,10 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="stream"></param>
         /// <param name="type"></param>
+        /// <param name="stream"></param>
         /// <returns></returns>
-        private static byte[] ComputeImpl(Stream stream, HashType type)
+        private static byte[] ComputeImpl(HashType type, Stream stream)
         {
             if (type == HashType.Sm3)
             {
@@ -47,10 +58,10 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="content"></param>
         /// <param name="type"></param>
+        /// <param name="content"></param>
         /// <returns></returns>
-        public static byte[] Compute(byte[] content, HashType type)
+        public static byte[] Compute(HashType type, byte[] content)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
             return CreateHashAlgorithm(type).ComputeHash(content);
@@ -59,99 +70,99 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="content"></param>
         /// <param name="type"></param>
         /// <param name="formatType"></param>
+        /// <param name="content"></param>
         /// <returns></returns>
-        public static string Compute(byte[] content, HashType type, BinaryFormatType formatType)
+        public static string Compute(HashType type, BinaryFormatType formatType, byte[] content)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
-            return Formatter.InternalBinary(formatType, ComputeImpl(content, type));
+            return Formatter.InternalBinary(formatType, ComputeImpl(type, content));
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="stream"></param>
         /// <param name="type"></param>
+        /// <param name="stream"></param>
         /// <returns></returns>
-        public static byte[] Compute(Stream stream, HashType type)
+        public static byte[] Compute(HashType type, Stream stream)
         {
             ArgumentValidation.CheckNull(nameof(stream), stream);
-            return ComputeImpl(stream, type);
+            return ComputeImpl(type, stream);
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="stream"></param>
         /// <param name="type"></param>
         /// <param name="formatType"></param>
+        /// <param name="stream"></param>
         /// <returns></returns>
-        public static string Compute(Stream stream, HashType type, BinaryFormatType formatType)
+        public static string Compute(HashType type, BinaryFormatType formatType, Stream stream)
         {
             ArgumentValidation.CheckNull(nameof(stream), stream);
-            return Formatter.InternalBinary(formatType, ComputeImpl(stream, type));
+            return Formatter.InternalBinary(formatType, ComputeImpl(type, stream));
         }
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="type"></param>
+        /// <param name="formatType"></param>
         /// <param name="content"></param>
-        /// <param name="type"></param>
-        /// <param name="formatType"></param>
         /// <returns></returns>
-        public static string Compute(string content, HashType type, BinaryFormatType formatType)
+        public static string Compute(HashType type, BinaryFormatType formatType, string content)
         {
-            return Compute(content, Encoding.UTF8, type, formatType);
+            return Compute(type, formatType, content, Encoding.UTF8);
         }
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="type"></param>
+        /// <param name="formatType"></param>
         /// <param name="content"></param>
         /// <param name="encoding">可为空，默认用Utf-8</param>
-        /// <param name="type"></param>
-        /// <param name="formatType"></param>
         /// <returns></returns>
-        public static string Compute(string content, Encoding encoding, HashType type, BinaryFormatType formatType)
+        public static string Compute(HashType type, BinaryFormatType formatType, string content, Encoding encoding)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
             if (encoding == null)
             {
                 encoding = Encoding.UTF8;
             }
-            return Formatter.InternalBinary(formatType, ComputeImpl(encoding.GetBytes(content), type));
+            return Formatter.InternalBinary(formatType, ComputeImpl(type, encoding.GetBytes(content)));
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="fileName"></param>
         /// <param name="type"></param>
+        /// <param name="fileName"></param>
         /// <returns></returns>
-        public static byte[] ComputeFile(string fileName, HashType type)
+        public static byte[] ComputeFile(HashType type, string fileName)
         {
             ArgumentValidation.CheckNull(nameof(fileName), fileName);
             using (FileStream fs = File.OpenRead(fileName))
             {
-                return ComputeImpl(fs, type);
+                return ComputeImpl(type, fs);
             }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="fileName"></param>
         /// <param name="type"></param>
         /// <param name="formatType"></param>
+        /// <param name="fileName"></param>
         /// <returns></returns>
-        public static string ComputeFile(string fileName, HashType type, BinaryFormatType formatType)
+        public static string ComputeFile(HashType type, BinaryFormatType formatType, string fileName)
         {
             ArgumentValidation.CheckNull(nameof(fileName), fileName);
             using (FileStream fs = File.OpenRead(fileName))
             {
-                return Formatter.InternalBinary(formatType, ComputeImpl(fs, type));
+                return Formatter.InternalBinary(formatType, ComputeImpl(type, fs));
             }
         }
 
@@ -189,104 +200,104 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="content"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
+        /// <param name="key"></param>
+        /// <param name="content"></param>
         /// <returns></returns>
-        private static byte[] ComputeHmacImpl(byte[] content, byte[] key, HashType type)
+        private static byte[] ComputeHmacImpl(HashType type, byte[] key, byte[] content)
         {
             if (type == HashType.Sm3)
             {
-                return HmacSm3.ComputeHash(content, key);
+                return HmacSm3.ComputeHash(key, content);
             }
-            return CreateHmacHashAlgorithm(key, type).ComputeHash(content);
+            return CreateHmacHashAlgorithm(type, key).ComputeHash(content);
         }
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="content"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
+        /// <param name="key"></param>
+        /// <param name="content"></param>
         /// <returns></returns>
-        public static byte[] ComputeHmac(byte[] content, byte[] key, HashType type)
+        public static byte[] ComputeHmac(HashType type, byte[] key, byte[] content)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
             ArgumentValidation.CheckNull(nameof(key), key);
-            return ComputeHmacImpl(content, key, type);
+            return ComputeHmacImpl(type, key, content);
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="content"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
         /// <param name="formatType"></param>
+        /// <param name="key"></param>
+        /// <param name="content"></param>
         /// <returns></returns>
-        public static string ComputeHmac(byte[] content, byte[] key, HashType type, BinaryFormatType formatType)
+        public static string ComputeHmac(HashType type, BinaryFormatType formatType, byte[] key, byte[] content)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
             ArgumentValidation.CheckNull(nameof(key), key);
-            return Formatter.InternalBinary(formatType, ComputeHmacImpl(content, key ,type));
+            return Formatter.InternalBinary(formatType, ComputeHmacImpl(type, key, content));
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="stream"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
+        /// <param name="key"></param>
+        /// <param name="stream"></param>
         /// <returns></returns>
-        private static byte[] ComputeHmacImpl(Stream stream, byte[] key, HashType type)
+        private static byte[] ComputeHmacImpl(HashType type, byte[] key, Stream stream)
         {
             if (type == HashType.Sm3)
             {
-                return HmacSm3.ComputeHash(stream, key);
+                return HmacSm3.ComputeHash(key, stream);
             }
-            return CreateHmacHashAlgorithm(key, type).ComputeHash(stream);
+            return CreateHmacHashAlgorithm(type, key).ComputeHash(stream);
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="stream"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
+        /// <param name="key"></param>
+        /// <param name="stream"></param>
         /// <returns></returns>
-        public static byte[] ComputeHmac(Stream stream, byte[] key, HashType type)
+        public static byte[] ComputeHmac(HashType type, byte[] key, Stream stream)
         {
             ArgumentValidation.CheckNull(nameof(stream), stream);
             ArgumentValidation.CheckNull(nameof(key), key);
-            return ComputeHmacImpl(stream, key, type);
+            return ComputeHmacImpl(type, key, stream);
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="stream"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
         /// <param name="formatType"></param>
+        /// <param name="key"></param>
+        /// <param name="stream"></param>
         /// <returns></returns>
-        public static string ComputeHmac(Stream stream, byte[] key, HashType type, BinaryFormatType formatType)
+        public static string ComputeHmac(HashType type, BinaryFormatType formatType, byte[] key, Stream stream)
         {
             ArgumentValidation.CheckNull(nameof(stream), stream);
             ArgumentValidation.CheckNull(nameof(key), key);
-            return Formatter.InternalBinary(formatType, ComputeHmacImpl(stream, key, type));
+            return Formatter.InternalBinary(formatType, ComputeHmacImpl(type, key, stream));
         }
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="type"></param>
+        /// <param name="formatType"></param>
+        /// <param name="key"></param>
         /// <param name="content"></param>
         /// <param name="encoding">可为空，默认用Utf-8</param>
-        /// <param name="key"></param>
-        /// <param name="type"></param>
-        /// <param name="formatType"></param>
         /// <returns></returns>
-        public static string ComputeHmac(string content, Encoding encoding, byte[] key, HashType type, BinaryFormatType formatType)
+        public static string ComputeHmac(HashType type, BinaryFormatType formatType, byte[] key, string content, Encoding encoding)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
             ArgumentValidation.CheckNull(nameof(key), key);
@@ -294,19 +305,19 @@ namespace Ea.Security
             {
                 encoding = Encoding.UTF8;
             }
-            return Formatter.InternalBinary(formatType, ComputeHmacImpl(encoding.GetBytes(content), key, type));
+            return Formatter.InternalBinary(formatType, ComputeHmacImpl(type, key, encoding.GetBytes(content)));
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="content"></param>
-        /// <param name="encoding">可为空，默认用Utf-8</param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
         /// <param name="formatType"></param>
+        /// <param name="key"></param>
+        /// <param name="content"></param>
+        /// <param name="encoding">可为空，默认用Utf-8</param>
         /// <returns></returns>
-        public static string ComputeHmac(string content, Encoding encoding, string key, HashType type, BinaryFormatType formatType)
+        public static string ComputeHmac(HashType type, BinaryFormatType formatType, string key, string content, Encoding encoding)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
             ArgumentValidation.CheckNull(nameof(key), key);
@@ -314,51 +325,51 @@ namespace Ea.Security
             {
                 encoding = Encoding.UTF8;
             }
-            return Formatter.InternalBinary(formatType, ComputeHmacImpl(encoding.GetBytes(content), (encoding ?? Encoding.UTF8).GetBytes(key), type));
+            return Formatter.InternalBinary(formatType, ComputeHmacImpl(type, (encoding ?? Encoding.UTF8).GetBytes(key), encoding.GetBytes(content)));
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="fileName"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
+        /// <param name="key"></param>
+        /// <param name="fileName"></param>
         /// <returns></returns>
-        public static byte[] ComputeHmacFile(string fileName, byte[] key, HashType type)
+        public static byte[] ComputeHmacFile(HashType type, byte[] key, string fileName)
         {
             ArgumentValidation.CheckNull(nameof(fileName), fileName);
             ArgumentValidation.CheckNull(nameof(key), key);
             using (FileStream fs = File.OpenRead(fileName))
             {
-                return ComputeHmacImpl(fs, key, type);
+                return ComputeHmacImpl(type, key, fs);
             }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="fileName"></param>
-        /// <param name="key"></param>
         /// <param name="type"></param>
         /// <param name="formatType"></param>
+        /// <param name="key"></param>
+        /// <param name="fileName"></param>
         /// <returns></returns>
-        public static string ComputeHmacFile(string fileName, byte[] key, HashType type, BinaryFormatType formatType)
+        public static string ComputeHmacFile(HashType type, BinaryFormatType formatType, byte[] key, string fileName)
         {
             ArgumentValidation.CheckNull(nameof(fileName), fileName);
             ArgumentValidation.CheckNull(nameof(key), key);
             using (FileStream fs = File.OpenRead(fileName))
             {
-                return Formatter.InternalBinary(formatType, ComputeHmacImpl(fs, key, type));
+                return Formatter.InternalBinary(formatType, ComputeHmacImpl(type, key, fs));
             }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="key"></param>
         /// <param name="hashType"></param>
+        /// <param name="key"></param>
         /// <returns></returns>
-        internal static HashAlgorithm CreateHmacHashAlgorithm(byte[] key, HashType hashType)
+        internal static HashAlgorithm CreateHmacHashAlgorithm(HashType hashType, byte[] key)
         {
             switch (hashType)
             {

@@ -1,9 +1,10 @@
-﻿using Ea.Web.Data.Field;
+﻿using Ea.Web.Data.File;
 using Ea.Web.Mold.Entitic;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Xml;
@@ -189,6 +190,16 @@ namespace Ea.Web.Appearance
         protected override string BuildMetaPath()
         {
             return META_PATH;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public static ApplicationAppearance GetInstance([DisallowNull] IRunningContext runningContext)
+        {
+            return runningContext.Service<IApplicationAppearanceService>().Model;
         }
     }
 }

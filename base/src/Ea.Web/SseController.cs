@@ -51,7 +51,7 @@ public class SseController: ControllerBase
                 rawForms = await HttpContext.Request.ReadFormAsync();
             }
             httpContext = new HttpContext(runningContext, HttpContext, rawForms, traceId);
-            Web.HttpContext.AddCurrent(httpContext);
+            Web.HttpContext.SetCurrent(httpContext);
         }
 
         using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(RequestAuthenticator.Authenticate)))

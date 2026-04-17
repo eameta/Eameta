@@ -339,9 +339,18 @@ namespace Ea.Web.Data.Appearance.Bentitial
             snippetPresence.ModuleId = bentity.ModuleId;
             snippetPresence.RootControlType = typeof(NormalQueryPanel);
             snippetPresence.DataResourceDeclaration = new DataResourceDeclaration();
+            // 查询条件
             snippetPresence.DataResourceDeclaration.Items.Add(new DataItemResourceDeclaration()
             {
                 Type = typeof(QueryConditions),
+                ItemKey = string.Empty,
+                SpecKey = MetaUtil.BuildKey(bentity),
+                ModelComment = bentity.GetDesigningDisplayName(runningContext)
+            });
+            // 排序
+            snippetPresence.DataResourceDeclaration.Items.Add(new DataItemResourceDeclaration()
+            {
+                Type = typeof(QueryOrders),
                 ItemKey = string.Empty,
                 SpecKey = MetaUtil.BuildKey(bentity),
                 ModelComment = bentity.GetDesigningDisplayName(runningContext)

@@ -214,7 +214,7 @@ Ea.Mdi.Center = function (frameManager, centerOptions) {
     **/
     this.close = function (frameName) {
         // 如果关闭当前激活状态的标签，则需要找到接替的标签来激活。
-        // 关闭时由标签管理器返回下一个需要激活的帧，如果没有返回，则表示不需要激活（被关闭标签为非激活状态）。
+        // 关闭时由标签管理器返回下一个需要激活的帧，如果没有返回，否则激活当前标签（被关闭标签为非激活状态）。
         var region = frameManager.getRegion(frameName);
         var activeFrameName = activeFrameNameMap[region];
         var substituteFrameName = (frameName === activeFrameName ? tabsMap[region].getSubstitute(frameName) : null);
@@ -224,7 +224,7 @@ Ea.Mdi.Center = function (frameManager, centerOptions) {
         frameManager.close(frameName);
 
         //debugger;
-        if (substituteFrameName) this.active(substituteFrameName);
+        this.active(substituteFrameName || activeFrameName);
     };
 
     /**

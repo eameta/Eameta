@@ -204,7 +204,7 @@ namespace Ea.Web
             return Host.CreateDefaultBuilder(args)
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
-                    webBuilder.ConfigureKestrel(options =>
+                    webBuilder.ConfigureKestrel((context, options) =>
                         {
                             // 避免暴露服务器信息
                             options.AddServerHeader = false;
@@ -213,6 +213,8 @@ namespace Ea.Web
                             // 增加最大并发连接数
                             options.Limits.MaxConcurrentConnections = 50000;
                             options.Limits.MaxConcurrentUpgradedConnections = 50000;
+                            // 从 Ea.Web.dll.config 文件中读取 Kestrel 配置
+                            options.Configure(context.Configuration.GetSection("Kestrel"));
                         })
                         .UseStartup<Startup>();
                 });
@@ -233,13 +235,6 @@ namespace Ea.Web
 
             XmlDocument xmlDoc = new XmlDocument();
             xmlDoc.Load(filePath);
-
-            /*
-            var configuration = System.Configuration.ConfigurationManager.OpenExeConfiguration(Path.Combine(Util.GetConfigDirectory(), "Ea.Web.dll"));
-            configuration.GetSection("Ea");
-            configuration.GetSection("Ea.Data");
-            configuration.GetSection("Ea.FileStoring");
-            cofiguration.GetSection("Ea.Web");*/
         }
 
         /// <summary>

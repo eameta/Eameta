@@ -59,21 +59,20 @@
                 // 处理表体每行的选择控件
                 let checkboxes = [];
                 table.find('tbody>tr').each(function () {
-                    let tr = $(this);
-                    let dataId = tr.attr('data-id');
-                    let td = tr.find('td.row-checkbox');
-                    if (dataId && td.length > 0) {
-                        let checkbox = $('<input type="checkbox"/>').attr({ 'value': dataId });
+                    const tr = $(this);
+                    const dataKey = tr.attr('data-key');
+                    const td = tr.find('td.row-checkbox');
+                    if (dataKey && td.length > 0) {
+                        const checkbox = td.find('input[type="checkbox"]');
                         checkboxes.push(checkbox);
-                        if (selectedMap[dataId]) {
+                        if (selectedMap[dataKey]) {
                             checkbox.get(0).checked = true;
                         }
-                        td.append(checkbox);
                         checkbox.on('click', function () {
                             if (this.checked) {
-                                selectedMap[this.value] = true;
+                                selectedMap[dataKey] = true;
                             } else {
-                                delete selectedMap[this.value];
+                                delete selectedMap[dataKey];
                             }
 
                             input.val(JSON.stringify(Object.keys(selectedMap)));
@@ -105,13 +104,13 @@
                             // 全选
                             $.each(checkboxes, function () {
                                 this.get(0).checked = true;
-                                selectedMap[this.val()] = true;
+                                selectedMap[this.closest('tr').attr('data-key')] = true;
                             });
                         } else {
                             // 全不选
                             $.each(checkboxes, function () {
                                 this.get(0).checked = false;
-                                delete selectedMap[this.val()];
+                                delete selectedMap[this.closest('tr').attr('data-key')];
                             });
                         }
 

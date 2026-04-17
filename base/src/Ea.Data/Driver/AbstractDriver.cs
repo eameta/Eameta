@@ -1,13 +1,14 @@
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Globalization;
-using System.Text;
-using System.Xml.Linq;
 using Ea.Data.Engine;
 using Ea.Data.Primitive;
 using Ea.Data.Schema;
 using Ea.Data.SqlCommand;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Globalization;
+using System.Text;
+using System.Xml.Linq;
 
 namespace Ea.Data.Driver
 {
@@ -680,6 +681,16 @@ namespace Ea.Data.Driver
         }
 
         #endregion
+
+        /// <summary>
+        /// 是否是违反唯一约束异常
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public virtual bool IsUniqueConstraintViolation(DbException ex)
+        {
+            return false;
+        }
 
         /// <summary>
         /// 建立外键连接生成器对象

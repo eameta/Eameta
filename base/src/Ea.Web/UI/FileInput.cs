@@ -18,7 +18,6 @@ namespace Ea.Web.UI
     [GuidAttribute("46d77403-8e51-4b8f-bb1b-441cbab18eb6")] //0374d746518e8f4bbb1b441cbab18eb6
     public class FileInput: AbstractHtmlElementControl
     {
-        private Comb storageId;
         private UploadFileCollection initialFiles;
 
         /// <summary>
@@ -53,15 +52,6 @@ namespace Ea.Web.UI
         public UploadFileCollection InitialFiles
         {
             get { return initialFiles ??= new UploadFileCollection(); }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private Comb GetStorageId()
-        {
-            return storageId == Comb.Empty ? (storageId = IsPostBack ? Form.Get<Comb>(UniqueId) : Kernel.TempDir.NewId()) : storageId;
         }
 
         /// <summary>

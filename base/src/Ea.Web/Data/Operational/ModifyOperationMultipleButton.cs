@@ -139,7 +139,7 @@ namespace Ea.Web.Data.Operational
             Fill(urlBuilder);
 
             AddAttribute("ea-url", urlBuilder.ToAbsoluteUrl(RunningContext, Request));
-            AddAttribute("ea-param-name-id", ModifyOperationMultipleExecute.PARAM_ID);
+            AddAttribute("ea-param-name-key", ModifyOperationMultipleExecute.PARAM_KEY);
             AddAttribute("ea-input", batchChoice.InputClientId);
             AddAttribute("ea-postback-end", PostBackEnd ? "1" : "0");
 

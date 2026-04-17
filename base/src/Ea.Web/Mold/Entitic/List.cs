@@ -216,10 +216,19 @@ namespace Ea.Web.Mold.Entitic
                     // 排序为空时，加入表默认排序
                     if (queryOrders.IsEmpty)
                     {
-                        OrderCollection defaultOrders = bentity.Entity.GetDefaultOrders();
-                        if (defaultOrders != null)
+                        if (queryOrders.Default != null && queryOrders.Default.Count > 0)
                         {
-                            queryOrders.Append(defaultOrders);
+                            // 动态收集到的默认排序
+                            queryOrders.Append(queryOrders.Default);
+                        }
+                        else
+                        {
+                            // 表上定义的默认排序
+                            OrderCollection defaultOrders = bentity.Entity.GetDefaultOrders();
+                            if (defaultOrders != null)
+                            {
+                                queryOrders.Append(defaultOrders);
+                            }
                         }
                     }
 

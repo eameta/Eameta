@@ -3853,8 +3853,8 @@
     <EmbeddedResource Include="UI\ButtonsBarCssName.Top.css" />
     <EmbeddedResource Include="UI\FileControlCssName.FileThumb.css" />
     <EmbeddedResource Include="UI\FileControlCssName.FileView.css" />
-    <EmbeddedResource Include="UI\MultiPickerControlCssName.View.css" />
-    <EmbeddedResource Include="UI\MultiPickerControlCssName.Edit.css" />
+    <EmbeddedResource Include="Data\Field\MultiPickerControlCssName.View.css" />
+    <EmbeddedResource Include="Data\Field\MultiPickerControlCssName.Edit.css" />
     <EmbeddedResource Include="UI\FileControlCssName.FileListThumbInput.css" />
     <EmbeddedResource Include="UI\FileControlCssName.FileThumbInput.css" />
     <EmbeddedResource Include="UI\ModalCssName.ModalConfirm.css" />

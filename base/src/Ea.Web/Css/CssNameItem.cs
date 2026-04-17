@@ -75,7 +75,7 @@ namespace Ea.Web.Css
             }
             else
             {
-                return Precondition.GetHashCode() ^ GetMoreHashCode();
+                return HashCode.Combine(Precondition.GetHashCode(), GetMoreHashCode());
             }
         }
 

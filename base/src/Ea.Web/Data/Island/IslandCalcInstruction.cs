@@ -70,7 +70,7 @@ namespace Ea.Web.Data.Island
             {
                 mapBuilder.AppendLine(XmlUtil.Serialize(kernel, mapItem));
             }
-            string mapHash = HashUtil.Compute(mapBuilder.ToString(), HashType.Md5, BinaryFormatType.Base64);
+            string mapHash = HashUtil.Compute(HashType.Md5, BinaryFormatType.Base64, mapBuilder.ToString());
 
             return Key = $"{Expression}|{mapHash}";
         }

@@ -133,7 +133,7 @@ namespace Ea.Captcha
             // 以服务端获取的客户端标识 做识别标志
             if (String.IsNullOrEmpty(req.getBrowserInfo()))
             {
-                return HashUtil.Compute(req.getBrowserInfo(), HashType.Md5, BinaryFormatType.Hex);
+                return HashUtil.Compute(HashType.Md5, BinaryFormatType.Hex, req.getBrowserInfo());
             }
             // 以客户端Ui组件id做识别标志
             if (String.IsNullOrEmpty(req.getClientUid()))

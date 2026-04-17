@@ -79,12 +79,22 @@ namespace Ea.Data.Filling
         {
             if (string.IsNullOrEmpty(ModelComment))
             {
-                return $"{GetSourceDesigningDisplayName(runningContext)}.{SourceBfield.GetDesigningDisplayName(runningContext)} → {TargetBfield.GetDesigningDisplayName(runningContext)}";
+                return $"{GetSourceDesigningDisplayName(runningContext)}.{SourceBfield.DisplayName.Get(runningContext)} → {TargetBfield.DisplayName.Get(runningContext)}";
             }
             else
             {
-                return $"{GetSourceDesigningDisplayName(runningContext)}.{SourceBfield.GetDesigningDisplayName(runningContext)} → {TargetBfield.GetDesigningDisplayName(runningContext)} | {ModelComment}";
+                return $"{ModelComment} | {GetSourceDesigningDisplayName(runningContext)}.{SourceBfield.DisplayName.Get(runningContext)} → {TargetBfield.DisplayName.Get(runningContext)}";
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected override string InnerGetDesigningPrompt(IRunningContext runningContext)
+        {
+            return $"{GetSourceDesigningPrompt(runningContext)}.{SourceBfield.GetDesigningDisplayName(runningContext)} → {TargetBfield.GetDesigningDisplayName(runningContext)}";
         }
     }
 }

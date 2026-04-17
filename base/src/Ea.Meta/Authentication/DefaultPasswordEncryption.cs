@@ -35,7 +35,7 @@ namespace Ea.Authentication
         protected override string Pretreat(IRunningContext runningContext, string password)
         {
             string saltedPassword = password + GetPretreatSalt(runningContext);
-            return HashUtil.Compute(saltedPassword, Encoding.ASCII, HashType.Md5, BinaryFormatType.Hex);
+            return HashUtil.Compute(HashType.Md5, BinaryFormatType.Hex, saltedPassword, Encoding.ASCII);
         }
 
         /// <summary>
@@ -47,7 +47,7 @@ namespace Ea.Authentication
         /// <returns></returns>
         protected override string EncryptPretreated(IRunningContext runningContext, string pretreatedPassword, string salt)
         {
-            return HashUtil.Compute(HashUtil.Compute(pretreatedPassword + salt, HashType.Sm3, BinaryFormatType.ZBase32) + salt, HashType.Sha1, BinaryFormatType.Base32Zero);
+            return HashUtil.Compute(HashType.Sha1, BinaryFormatType.Base32Zero, HashUtil.Compute(HashType.Sm3, BinaryFormatType.ZBase32, pretreatedPassword + salt) + salt);
         }
     }
 }

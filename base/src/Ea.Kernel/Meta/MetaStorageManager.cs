@@ -1,4 +1,16 @@
-﻿using System;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using System;
+using System.IO;
 using Ea.Properties;
 
 namespace Ea.Meta
@@ -6,9 +18,10 @@ namespace Ea.Meta
     /// <summary>
     /// 
     /// </summary>
-    internal sealed class MetaStorageManager
+    internal sealed class MetaStorageManager: IDisposable
     {
         private readonly IMetaStorage[] storages;
+        private readonly MetaDesigningCache designingCache;
 
         /// <summary>
         /// 
@@ -24,6 +37,17 @@ namespace Ea.Meta
             {
                 storages[(int) storage.Type] = storage;
             }
+
+            // 设计时缓存
+            designingCache = new MetaDesigningCache(Path.Combine(kernel.Properties.EraConfigDirectory, "MetaDesigning.ldb"));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public MetaDesigningCache DesigningCache
+        {
+            get => designingCache;
         }
 
         /// <summary>
@@ -46,6 +70,14 @@ namespace Ea.Meta
             {
                 throw new MetaException(Formatter.String(Resources.Ex_Ea_Meta_MetaStorageManager_UnexceptedStoreType, storeType), ex);
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public void Dispose()
+        {
+            designingCache?.Dispose();
         }
 
         /// <summary>

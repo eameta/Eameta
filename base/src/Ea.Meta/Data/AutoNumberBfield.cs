@@ -29,29 +29,10 @@ namespace Ea.Data
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="expressionContext"></param>
-        /// <param name="data"></param>
-        /// <param name="initials"></param>
-        protected override void FillInitialValue(IRunningContext runningContext, ExpressionContext expressionContext, Edata data, IDataIsland initials = null)
+        /// <returns></returns>
+        public override bool GetIsInputable(IRunningContext runningContext)
         {
-            base.FillInitialValue(runningContext, expressionContext, data);
-            if (!String.IsNullOrEmpty(data.GetString(EntityFieldName)))
-            {
-                return;
-            }
-
-            if (initials != null && !data.DataKey.IsEmpty && initials.TryGet(data.DataKey, out DataIslandData islandData))
-            {
-                string initialValue = islandData[EntityFieldName] as string;
-                if (!string.IsNullOrEmpty(initialValue))
-                {
-                    // 初始值已存在
-                    return;
-                }
-            }
-
-            AutoNumber autoNumber = runningContext.Service<IAutoNumberService>().Get(Parent.EntityName, Name);
-            data[EntityFieldName] = autoNumber.Evaluate(runningContext, data);
+            return false;
         }
     }
 }

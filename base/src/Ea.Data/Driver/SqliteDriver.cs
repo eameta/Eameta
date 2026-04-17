@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SQLite;
-using System.Text;
-using Ea.Data.Engine;
+﻿using Ea.Data.Engine;
 using Ea.Data.Primitive;
 using Ea.Data.Schema;
 using Ea.Data.SqlCommand;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Data.SQLite;
+using System.Text;
 
 namespace Ea.Data.Driver
 {
@@ -68,6 +69,29 @@ namespace Ea.Data.Driver
         }
 
         #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public override bool IsUniqueConstraintViolation(DbException dbEx)
+        {
+            if (dbEx is SQLiteException ex)
+            {
+                // SQLite 底层错误码 19 代表 SQLITE_CONSTRAINT
+                if (ex.ErrorCode == (int)SQLiteErrorCode.Constraint)
+                {
+                    // 进一步确认是唯一约束冲突 (因为 Constraint 也包含外键、非空等冲突)
+                    // SQLite 的 Constraint 错误消息通常包含 "UNIQUE constraint failed" 或 "column ... is not unique"
+                    if (ex.Message.Contains("UNIQUE constraint failed") || ex.Message.Contains("is not unique"))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
 
         /// <summary>
         /// 不支持新增列

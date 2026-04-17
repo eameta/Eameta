@@ -12,6 +12,7 @@ namespace Ea.Web.Data.Maintain
     /// <summary>
     /// 索引维护面板
     /// </summary>
+    [PageType(PageType.Mdi, FormType.Normal, PageStyle = Ea.Web.Responsive.PageStyle.FluidHeight100R)]
     [GuidAttribute("f8347903-1c7b-4610-ac1b-9de79ec676e0")] //037934f87b1c1046ac1b9de79ec676e0
     public sealed class EntityIndexDesk: AbstractPageControl
     {
@@ -62,11 +63,14 @@ namespace Ea.Web.Data.Maintain
         protected internal override void CreateChildControls()
         {
             MdiHead head = CreateHead(Controls, MdiHeadCssName.Default, true);
+            TableClientFilterInput.CreateInline().AppendTo(head.Right);
 
-            HtmlDiv body = CreateBody(Controls);
+            HtmlDiv body = new HtmlDiv()
+                .AddCss(TableCssName.TableResponsive, SpacingCssName.MB1, FlexCssName.FlexGrow1)
+                .AppendTo<HtmlDiv>(Controls);
 
             Table table = Table.CreateFirst();
-            Controls.Add(table);
+            body.Controls.Add(table);
 
             table.ColumnWith<HtmlSpan>(GetPropertyString<EntityIndex>(nameof(EntityIndex.EntityName)), (span) =>
             {

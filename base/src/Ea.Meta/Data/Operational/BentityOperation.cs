@@ -676,6 +676,27 @@ namespace Ea.Data.Operational
             return default(T);
         }
 
+        /// <summary>
+        /// 获取指定类型操作的默认操作，找不到时抛出异常
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="runningContext"></param>
+        /// <param name="entityName"></param>
+        /// <returns></returns>
+        public static T GetDefault<T>(IRunningContext runningContext, string entityName) where T : BentityOperation
+        {
+            BentityOperationSpecification operationSpecification;
+            if (runningContext.Service<IBentityOperationSpecificationService>().TryGet(entityName, out operationSpecification))
+            {
+                OperationInterface operationInterface;
+                if (operationSpecification.Interfaces.TryGet(typeof(T), out operationInterface))
+                {
+                    return (T)operationInterface.DefaultOperation;
+                }
+            }
+            throw new NotFoundException($"无法找到{entityName}的默认{runningContext.GetString(typeof(T))}。");
+        }
+
         #endregion
     }
 }

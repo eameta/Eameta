@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.FileStoring;
 using Ea.FileStoring;
+using Ea.Web.Data.File;
 using Ea.Xml;
 
 namespace Ea.Web.UI
@@ -140,6 +141,15 @@ namespace Ea.Web.UI
             set;
         }
 
+        /// <summary>
+        /// 文件链接（用于外部存储时，预览文件用，因为外部文件的访问地址不一样，不能用统一的<see cref="Ea.Web.FileStoring.FileGet"/>获取）
+        /// </summary>
+        public string Url
+        {
+            get;
+            set;
+        }
+
         #region 创建或设置附件数据
 
         /// <summary>
@@ -193,8 +203,9 @@ namespace Ea.Web.UI
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="attachment"></param>
+        /// <param name="request"></param>
         /// <returns></returns>
-        public static UploadFile CreateByAttachment(IRunningContext runningContext, Edata attachment)
+        public static UploadFile CreateByAttachment(IRunningContext runningContext, Edata attachment, HttpRequest request)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(attachment), attachment);
@@ -209,6 +220,10 @@ namespace Ea.Web.UI
             uploadFile.Width = attachment.GetInt32(specification.WidthBfield.EntityFieldName);
             uploadFile.Length = attachment.GetInt64(specification.SizeBfield.EntityFieldName);
             uploadFile.MimeType = attachment.GetString(specification.MimeTypeBfield.EntityFieldName);
+            if (attachment.Status == DataStatus.Existing)
+            {
+                uploadFile.Url = FileGet.CreateUrl(runningContext, attachment, isDownload: false).ToAbsoluteUrl(runningContext, request.PathBase);
+            }
 
             return uploadFile;
         }

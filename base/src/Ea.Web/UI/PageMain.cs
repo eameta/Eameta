@@ -97,16 +97,19 @@ public sealed class PageMain : AbstractHtmlContainerElementControl, INamingConta
 
         base.RenderChildren(writer);
 
-        // 呈现页面错误
-        if (Page.InternalExceptionManager.Count > 0)
+        if (!Responder.Mold.DisableJs)
         {
-            Page.InternalExceptionManager.Render(writer);
-        }
+            // 呈现页面错误
+            if (Page.InternalExceptionManager.Count > 0)
+            {
+                Page.InternalExceptionManager.Render(writer);
+            }
 
-        // 页面加载条
-        JsonDictionary options = new JsonDictionary()
-            .Add("css", CssName.ToString(RunningContext, PageLoadingCssName.Loading));
-        writer.RenderInbuiltScript(new JavascriptBuilder("Ea.PageLoading(").JQuery(this).Comma(options).Append(");").ToString());
+            // 页面加载条
+            JsonDictionary options = new JsonDictionary()
+                .Add("css", CssName.ToString(RunningContext, PageLoadingCssName.Loading));
+            writer.RenderInbuiltScript(new JavascriptBuilder("Ea.PageLoading(").JQuery(this).Comma(options).Append(");").ToString());
+        }
     }
 
     /// <summary>

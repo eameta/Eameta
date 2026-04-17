@@ -1,7 +1,6 @@
 using Ea.Authentication;
 using Ea.Authorization;
 using Ea.Data;
-using Ea.Data.Expressive;
 using Ea.Deployment;
 using Ea.Expressive;
 using Ea.Logging;
@@ -9,7 +8,7 @@ using Ea.Properties;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Reflection;
+using System.IO;
 
 namespace Ea.Meta
 {
@@ -76,6 +75,7 @@ namespace Ea.Meta
         private readonly MetaCache emptyCache;
         private readonly bool permitRead;
         private readonly bool permitWrite;
+        private readonly MetaItemContentCache contentCache;
 
         // 一次事务内的动作为一个版本
         private readonly long transactionVersion;
@@ -95,7 +95,7 @@ namespace Ea.Meta
             versionEntityName = entityName + "_version";
 
             cacheKey = String.Concat("MetaCache ", storeType);
-            emptyCache = new MetaCache(storeType);
+            emptyCache = new MetaCache(null, storeType, null);
 
             entityConfigurator = CreateConfigurator(runningContext, configurationSection, entityName);
             entity = entityConfigurator.Get(entityName);
@@ -104,6 +104,13 @@ namespace Ea.Meta
             //
             permitRead = true;
             permitWrite = true;
+
+            // 缓存器
+            string cacheObjectKey = $"Meta-{storeType}.ldb";
+            contentCache = (MetaItemContentCache)runningContext.Kernel.ObjectPool.EnsureGet(cacheObjectKey, () =>
+            {
+                return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, cacheObjectKey));
+            });
 
             transactionVersion = DateTimeUtil.PreciseNow().Ticks;
         }
@@ -360,6 +367,12 @@ namespace Ea.Meta
             Dictionary<Comb, MetaItem> idMap = new Dictionary<Comb, MetaItem>();
             foreach (MetaItem metaItem in metaItems)
             {
+                if (!metaItem.IsLazyLoading)
+                {
+                    // 无需加载
+                    continue;
+                }
+
                 // 优先使用标识方式加载，标识为空时使用路径方式加载
                 if (metaItem.Id == Comb.Empty)
                 {
@@ -425,7 +438,9 @@ namespace Ea.Meta
             foreach (Edata data in list)
             {
                 string path = data.GetString(FIELD_PATH);
-                metaItems[path].SetContent(data.GetString(FIELD_CONTENT), false);
+                MetaItem metaItem = metaItems[path];
+                metaItem.SetContent(data.GetString(FIELD_CONTENT), false);
+                Cache.ContentCache.Save(metaItem.Path, metaItem.Lcid, metaItem.Content, metaItem.Version);
             }
         }
 
@@ -460,6 +475,7 @@ namespace Ea.Meta
             {
                 MetaItem metaItem = metaItems[data.DataKey.Id];
                 metaItem.SetContent(data.GetString(FIELD_CONTENT), false);
+                Cache.ContentCache.Save(metaItem.Path, metaItem.Lcid, metaItem.Content, metaItem.Version);
             }
         }
 
@@ -505,7 +521,7 @@ namespace Ea.Meta
                 throw new MetaException(localPath);
             }
 
-            if (!lazyLoad)
+            if (metaItem.IsLazyLoading && !lazyLoad)
             {
                 BatchLoad(new MetaItem[] {metaItem});
             }
@@ -771,15 +787,17 @@ namespace Ea.Meta
                 {
                     return emptyCache;
                 }
-                return (MetaCache) dao.RunningContext.Kernel.ObjectPool.EnsureGet(cacheKey, CreateCache);
+                Kernel kernel = dao.RunningContext.Kernel;
+                return (MetaCache)kernel.ObjectPool.EnsureGet(cacheKey, () => CreateCache(kernel));
             }
         }
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <returns></returns>
-        private MetaCache CreateCache()
+        private MetaCache CreateCache(Kernel kernel)
         {
             List<MetaItem> items = new List<MetaItem>();
             foreach (Edata data in dao.CreateCriteria(EntityName, false)
@@ -790,7 +808,7 @@ namespace Ea.Meta
                 items.Add(new MetaItem(storeType, data.GetString(FIELD_PATH), data.Id, data.GetInt32(FIELD_LCID), null, data.GetString(FIELD_HASH), data.GetInt32(FIELD_LENGTH), data.GetInt64(FIELD_VERSION)));
             }
 
-            return new MetaCache(StoreType).Initialize(items);
+            return new MetaCache(kernel, StoreType, contentCache).Initialize(items);
         }
 
         #endregion

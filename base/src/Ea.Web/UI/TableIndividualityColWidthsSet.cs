@@ -53,6 +53,9 @@ sealed class TableIndividualityColWidthsSet : AbstractApiHandler<ApiStringReturn
             tableIndividuality.Columns.SetWidth(designId, width);
         }
 
+        // 设置最大宽度列为自动宽度，避免所有列宽之和小于表格宽度时出现自动拉伸现象
+        tableIndividuality.Columns.SetMaxAutoWidth();
+
         tableIndividuality.Save(RunningContext);
 
         return string.Empty;

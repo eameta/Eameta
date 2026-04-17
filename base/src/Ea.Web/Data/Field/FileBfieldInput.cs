@@ -148,7 +148,7 @@ namespace Ea.Web.Data.Field
                 Edata fileData;
                 if (Inquiry.TryGet(RunningContext, bentityFileSpecification.EntityName, fileId, out fileData))
                 {
-                    return UploadFile.CreateByAttachment(RunningContext, fileData);
+                    return UploadFile.CreateByAttachment(RunningContext, fileData, Request);
                 }
             }
             return null;

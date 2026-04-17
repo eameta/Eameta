@@ -175,8 +175,12 @@ Ea.Mdi.Iframes = function (center, container, iframesOptions) {
                     // 显示蒙版
                     mask.show();
                     iframeWrapper.removeClass('ea-mdi-hidden');
-                    // 修正滚动位置
-                    container.scrollTop(iframeWrapper.offset().top - container.offset().top + container.scrollTop());
+                    //debugger;
+                    requestAnimationFrame(() => {
+                        let scrollTop = iframeWrapper.get(0).offsetTop - container.offset().top;
+                        container.scrollTop(scrollTop);
+                        //console.log({ 'name': frameName, 'scrollTop': scrollTop });
+                    });
                 },
                 // 确保当前滚动位置正确（容器变化会导致滚动位置出错，通知本方法修正）
                 ensureScroll: function () {
@@ -196,11 +200,8 @@ Ea.Mdi.Iframes = function (center, container, iframesOptions) {
                 destroy: function () {
                     iframeWrapper.addClass('ea-mdi-hidden');
                     element.attr('src', 'about:blank');
-                    iframeWrapper.animate({ width: 0, height: 0 }, 150, function () {
-                        iframeWrapper.remove();
-                        delete iframes[frameName];
-                    });
-                    //setTimeout(function () { iframeWrapper.remove(); }, 1);
+                    iframeWrapper.remove();
+                    delete iframes[frameName];
                     mask.destroy();
                 },
                 load: function () {

@@ -61,7 +61,7 @@ namespace Ea.Web.Authentication.Sso
             string xml = XmlUtil.Serialize(Kernel, ssoInfo);
             if (ssoClient.HasSecretKey)
             {
-                ReturnPlain(Convert.ToBase64String(Sm4Crypt.Encrypt(Encoding.UTF8.GetBytes(xml), Formatter.HexToBytes(ssoClient.SecretKey))));
+                ReturnPlain(Convert.ToBase64String(Sm4Crypt.Encrypt(Formatter.HexToBytes(ssoClient.SecretKey), Encoding.UTF8.GetBytes(xml))));
             }
             else
             {

@@ -135,7 +135,7 @@ namespace Ea.Web.Responsive
             string filePath = GetFilePath(kernel);
             try
             {
-                return File.Exists(filePath) ? XmlUtil.Deserialize<UrlRewriting>(kernel, File.ReadAllText(filePath)) : null;
+                return File.Exists(filePath) ? XmlUtil.Deserialize<UrlRewriting>(kernel, FileUtil.ReadAllTextWithSafeMode(filePath)) : null;
             }
             catch(Exception ex)
             {

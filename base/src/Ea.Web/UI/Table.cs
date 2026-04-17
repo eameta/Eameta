@@ -708,7 +708,8 @@ namespace Ea.Web.UI
                         tr.AddAll(RunningContext, this, writer);
                         if (batchChoiceData != null)
                         {
-                            writer.AddAttribute(HtmlAttribute.DataId, batchChoiceData.Id.ToString());
+                            writer.AddAttribute(HtmlAttribute.DataKey, batchChoiceData.DataKey.ToString());
+                            writer.AddAttribute("data-token", batchChoiceData.GetToken(Kernel));
                         }
                         writer.RenderBeginTag(HtmlTag.Tr);
 
@@ -717,6 +718,13 @@ namespace Ea.Web.UI
                         {
                             writer.AddAttribute(HtmlAttribute.Class, ROW_CHECKBOX_CLASS);
                             writer.RenderBeginTag(HtmlTag.Td);
+
+                            // <input type="checkbox" />
+                            writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.CHECKBOX);
+                            writer.AddAttribute(HtmlAttribute.Name, choiceInputName);
+                            writer.RenderBeginTag(HtmlTag.Input);
+                            writer.RenderEndTag();
+
                             writer.RenderEndTag();
                             rowCheckboxRendered = true;
                         }

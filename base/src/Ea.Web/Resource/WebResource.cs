@@ -295,7 +295,7 @@ namespace Ea.Web.Resource
             Debug.AssertIsNotNull(assembly);
             Debug.AssertIsNotNull(resourceName);
 #endif
-            return HashUtil.Compute($"{assembly.FullName}, {resourceName}", HashType.Sha1, BinaryFormatType.ZBase32);
+            return HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, $"{assembly.FullName}, {resourceName}");
         }
 
         #region 分析源文件路径
@@ -392,7 +392,7 @@ namespace Ea.Web.Resource
                         _string = textReader.ReadString(runningContext, webResource);
                     }
                     bytes = reader.ReadBytes(runningContext, webResource);
-                    hash = HashUtil.Compute(bytes, HashType.Sha1, BinaryFormatType.ZBase32);
+                    hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, bytes);
                 }
             }
 

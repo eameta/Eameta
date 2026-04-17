@@ -106,17 +106,19 @@ namespace Ea.Data
         /// <param name="schemaHash"></param>
         private static void CreateFile(IRunningContext runningContext, IEnumerable<Entity> entities, bool binaryGuid, string filePath, string schemaHash)
         {
-            string schemaFile = string.Concat(schemaHash, ".db3");
+            string schemaFile = $"SQLiteTemplate_{schemaHash}";
             Kernel kernel = runningContext.Kernel;
-            byte[] templateContent = kernel.EraConfigDirectories.Get("SQLite Template")
-                .EnsureReadBinary(schemaFile, () =>
-                {
-                    string tempFilePath = runningContext.Kernel.TempDir.GetFilePath();
-                    string connectionString = String.Format("Data Source={0};Cache Size=8000;Synchronous=0;BinaryGUID={1}", tempFilePath, binaryGuid ? 1 : 0);
-                    EntityConfigurator tempConfigurator = new EntityConfigurator(runningContext, new DataConfigurationSection(DatabaseType.Sqlite, DatabaseConnectionString.CreatePlain(connectionString)), entities, false, false);
-                    tempConfigurator.SynchronizeSchema(runningContext, null, true);
-                    return File.ReadAllBytes(tempFilePath);
-                });
+
+            byte[] templateContent;
+            if (!kernel.EraConfigCache.TryGet(schemaFile, out templateContent))
+            {
+                string tempFilePath = kernel.TempDir.GetFilePath();
+                string connectionString = String.Format("Data Source={0};Cache Size=8000;Synchronous=0;BinaryGUID={1}", tempFilePath, binaryGuid ? 1 : 0);
+                EntityConfigurator tempConfigurator = new EntityConfigurator(runningContext, new DataConfigurationSection(DatabaseType.Sqlite, DatabaseConnectionString.CreatePlain(connectionString)), entities, false, false);
+                tempConfigurator.SynchronizeSchema(runningContext, null, true);
+                templateContent = File.ReadAllBytes(tempFilePath);
+            }
+
             File.WriteAllBytes(filePath, templateContent);
         }
 
@@ -127,7 +129,7 @@ namespace Ea.Data
 		/// <returns></returns>
 		public IDao OpenDao(IRunningContext runningContext)
 		{
-			ArgumentValidation.CheckNull("runningContext", runningContext);
+			ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
 			return ((DaoFactoryImpl) configurator.DaoFactory).OpenDao(runningContext, connection);
 		}
     }

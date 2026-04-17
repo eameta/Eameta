@@ -55,7 +55,7 @@ namespace Ea.Web.Css
             }
 
             content = InnerRead(runningContext);
-            hash = HashUtil.Compute(content, HashType.Sha1, BinaryFormatType.ZBase32);
+            hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, content);
             resolveds = new ConcurrentDictionary<string, string>();
         }
 
@@ -146,7 +146,7 @@ namespace Ea.Web.Css
         public string GetHash(IRunningContext runningContext)
         {
             // 调试情况下不使用缓存
-            return runningContext.Kernel.Properties.ConfigurationSection.Debug ? HashUtil.Compute(InnerRead(runningContext), HashType.Sha1, BinaryFormatType.ZBase32) : hash;
+            return runningContext.Kernel.Properties.ConfigurationSection.Debug ? HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, InnerRead(runningContext)) : hash;
         }
 
         /// <summary>

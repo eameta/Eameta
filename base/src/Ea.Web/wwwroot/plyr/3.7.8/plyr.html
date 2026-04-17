@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plyr播放器</title>
+    <link rel="stylesheet" href="plyr.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .video-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        #player {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <video id="player" controls crossorigin playsinline>
+            <source src="" type="video/mp4" />
+            您的浏览器不支持 HTML5 视频。
+        </video>
+    </div>
+    <script src="plyr.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 获取URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const videoUrl = urlParams.get('url');
+
+            const videoElement = document.getElementById('player');
+            const sourceElement = videoElement.querySelector('source');
+
+            if (videoUrl) {
+                // 初始化
+                const player = new Plyr('#player', {
+                    controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen']
+                });
+
+                sourceElement.src = videoUrl;
+            } else {
+                // 如果没有参数，显示提示信息
+                alert('请在网址栏添加 ?url=视频地址 来播放视频');
+            }
+        });
+    </script>
+</body>
+</html>

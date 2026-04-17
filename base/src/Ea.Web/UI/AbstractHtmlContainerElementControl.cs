@@ -363,7 +363,7 @@ namespace Ea.Web.UI
         /// <returns></returns>
         public virtual bool IsEmptyContent()
         {
-            return Content == null;
+            return Content == null || string.IsNullOrEmpty(Content.Get(RunningContext));
         }
 
         /// <summary>

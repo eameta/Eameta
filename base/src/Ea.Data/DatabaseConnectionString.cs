@@ -124,7 +124,7 @@ namespace Ea.Data
             {
                 try
                 {
-                    value = IsPlain ? Plain : AesCrypt.Decrypt(Protected, Iv);
+                    value = IsPlain ? Plain : AesCrypt.Decrypt(Iv, Protected);
                 }
                 catch (Exception ex)
                 {

@@ -1,7 +1,20 @@
-﻿using Ea.Concurrent;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Authorization;
+using Ea.Concurrent;
 using Ea.Meta;
 using System;
 using System.Net;
+using System.Threading;
 
 namespace Ea.Logging
 {
@@ -266,6 +279,8 @@ namespace Ea.Logging
 
         #region 当前线程存储的日志上下文
 
+        private static readonly AsyncLocal<LogContext> _current = new AsyncLocal<LogContext>();
+
         /// <summary>
         /// 获取当前日志上下文
         /// </summary>
@@ -273,8 +288,22 @@ namespace Ea.Logging
         {
             get
             {
-                return CallContext.GetData(nameof(LogContext), () => new LogContext());
+                var logContext = _current.Value;
+                if (logContext == null)
+                {
+                    logContext = new LogContext();
+                    _current.Value = logContext;
+                }
+                return logContext;
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public static void Clear()
+        {
+            _current.Value = null;
         }
 
         /// <summary>

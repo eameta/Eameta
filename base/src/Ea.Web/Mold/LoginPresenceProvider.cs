@@ -23,7 +23,7 @@ namespace Ea.Web.Mold
         /// <returns></returns>
         protected override MatchLevel Match(IRunningContext runningContext, Control root)
         {
-            return root is Default
+            return root is Default || root is DefaultMobile
                 ? MatchLevel.BestMatch
                 : root is Any
                     ? MatchLevel.Match

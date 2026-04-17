@@ -25,9 +25,14 @@ namespace Ea.Data.AutoNumerical
 
         private static readonly Regex Regex = new Regex(@"(\{\{|\{yyyy\}|\{yy\}|\{MM\}|\{dd\}|\{HH\}|\{mm\}|\{ss\}|\{n{1,20}\})", RegexOptions.Compiled);
 
+        /// <summary>
+        /// 默认步长
+        /// </summary>
+        private const int DEFAULT_STEP = 10;
 
         private AutoNumberSegmentCollection segments;
         private DateTimePrecise? dateTimePrecise;
+        private int step = DEFAULT_STEP;
 
         private AutoNumberContextManager contextManager;
 
@@ -145,6 +150,16 @@ namespace Ea.Data.AutoNumerical
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// 步长
+        /// </summary>
+        [XmlIgnoreValue(DEFAULT_STEP)]
+        public int Step
+        {
+            get { return step; }
+            set { step = Math.Min(Math.Max(1, value), 500); }
         }
 
         /// <summary>

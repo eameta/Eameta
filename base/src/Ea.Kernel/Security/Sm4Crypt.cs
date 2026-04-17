@@ -1,4 +1,15 @@
-﻿using Ea.Globalization;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Globalization;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Security;
@@ -25,11 +36,11 @@ namespace Ea.Security
         /// <summary>
         /// 加密
         /// </summary>
-        /// <param name="data"></param>
         /// <param name="key">SM4密钥，长度固定为16字节</param>
+        /// <param name="data"></param>
         /// <param name="algorithm">算法</param>
         /// <returns></returns>
-        public static byte[] Encrypt(byte[] data, byte[] key, string algorithm = "SM4/ECB/NoPadding")
+        public static byte[] Encrypt(byte[] key, byte[] data, string algorithm = "SM4/ECB/NoPadding")
         {
             ArgumentValidation.CheckNull(nameof(data), data);
             ArgumentValidation.CheckNull(nameof(key), key);
@@ -64,11 +75,11 @@ namespace Ea.Security
         /// <summary>
         /// 解密
         /// </summary>
-        /// <param name="encrypted"></param>
         /// <param name="key">SM4密钥，长度固定为16字节</param>
+        /// <param name="encrypted"></param>
         /// <param name="algorithm">算法</param>
         /// <returns></returns>
-        public static byte[] Decrypt(byte[] encrypted, byte[] key, string algorithm = "SM4/ECB/NoPadding")
+        public static byte[] Decrypt(byte[] key, byte[] encrypted, string algorithm = "SM4/ECB/NoPadding")
         {
             if (key.Length != SM4_KEY_SIZE)
                 throw new ArgumentException("Invalid key size for SM4");

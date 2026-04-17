@@ -453,25 +453,25 @@
   <data name="Property_Ea_Data_Filling_AbstractBfieldToBfieldFillingItem_SourceBfieldName" xml:space="preserve">
     <value>来源字段</value>
   </data>
-  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceEntityName" xml:space="preserve">
+  <data name="Property_Ea_Data_Filling_AbstractEdataToAnyFillingItem_SourceEntityName" xml:space="preserve">
     <value>来源数据表</value>
   </data>
-  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceCondition" xml:space="preserve">
+  <data name="Property_Ea_Data_Filling_AbstractEdataToAnyFillingItem_SourceCondition" xml:space="preserve">
     <value>来源筛选条件</value>
   </data>
-  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceOrderRandom" xml:space="preserve">
+  <data name="Property_Ea_Data_Filling_AbstractEdataToAnyFillingItem_SourceOrderRandom" xml:space="preserve">
     <value>来源排序随机</value>
   </data>
-  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceOrders" xml:space="preserve">
+  <data name="Property_Ea_Data_Filling_AbstractEdataToAnyFillingItem_SourceOrders" xml:space="preserve">
     <value>来源排序条件</value>
   </data>
-  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceJoinPrefix" xml:space="preserve">
+  <data name="Property_Ea_Data_Filling_AbstractEdataToAnyFillingItem_SourceJoinPrefix" xml:space="preserve">
     <value>来源数据关系</value>
   </data>
-  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceSourcePrefix" xml:space="preserve">
+  <data name="Property_Ea_Data_Filling_AbstractEdataToAnyFillingItem_SourceSourcePrefix" xml:space="preserve">
     <value>来源数据源</value>
   </data>
-  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_SourceUpperLimit" xml:space="preserve">
+  <data name="Property_Ea_Data_Filling_AbstractEdataToAnyFillingItem_SourceUpperLimit" xml:space="preserve">
     <value>来源数上限</value>
   </data>
   <data name="Property_Ea_Data_Filling_BentityFillingItem_Id" xml:space="preserve">
@@ -3353,5 +3353,80 @@
   </data>
   <data name="Property_Ea_FileStoring_FileIndexBentitySpec_RefCountBfield" xml:space="preserve">
     <value>引用数</value>
+  </data>
+  <data name="Enum_Ea_Design_MatchLevel_NoMatch" xml:space="preserve">
+    <value>不匹配</value>
+  </data>
+  <data name="Enum_Ea_Design_MatchLevel_Match" xml:space="preserve">
+    <value>一般匹配</value>
+  </data>
+  <data name="Enum_Ea_Design_MatchLevel_BestMatch" xml:space="preserve">
+    <value>最佳匹配</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_TargetBfield" xml:space="preserve">
+    <value>目标字段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_AbstractEdataToBfieldFillingItem_TargetBfieldName" xml:space="preserve">
+    <value>目标字段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_EdataCloneFillingItem_Excludes" xml:space="preserve">
+    <value>排除字段</value>
+  </data>
+  <data name="Type_Ea_Data_Filling_EdataCloneFillingItem" xml:space="preserve">
+    <value>表数据克隆装填项</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_EdataCloneFillingItem_Includes" xml:space="preserve">
+    <value>包含字段</value>
+  </data>
+  <data name="Property_Ea_Data_Filling_EdataCloneFillingItem_IsIncludeAll" xml:space="preserve">
+    <value>包含全部字段</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_BfieldToBfieldFillingItem_" xml:space="preserve">
+    <value>字段到字段</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_ChildBfieldFillingItem_" xml:space="preserve">
+    <value>子表装填</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_EdataCloneFillingItem_" xml:space="preserve">
+    <value>表数据克隆</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_ExpressionToBfieldFillingItem_" xml:space="preserve">
+    <value>表达式到字段</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_InvokeFormulaeFillingItem_" xml:space="preserve">
+    <value>调用公式计算</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_InvokeIntercomputionsFillingItem_" xml:space="preserve">
+    <value>调用交互计算</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_JsonToBfieldFillingItem_" xml:space="preserve">
+    <value>JSON到字段</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_PredefinedFillingItem_" xml:space="preserve">
+    <value>调用预定义</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Filling_TextToBfieldFillingItem_" xml:space="preserve">
+    <value>文本组装到字段</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Usual_UsualQuery" xml:space="preserve">
+    <value>常用查询</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Usual_UsualQuery_Bentity" xml:space="preserve">
+    <value>表</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Usual_UsualQuery_Condition" xml:space="preserve">
+    <value>查询条件</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_Usual_UsualQuery_DefaultOrders" xml:space="preserve">
+    <value>默认排序</value>
+  </data>
+  <data name="Type_Ea_Apps_ISubappService" xml:space="preserve">
+    <value>子应用服务</value>
+  </data>
+  <data name="Type_Ea_Apps_Subapp" xml:space="preserve">
+    <value>子应用</value>
+  </data>
+  <data name="Type_Ea_Data_Interactive_AbstractBentityIntercomputation" xml:space="preserve">
+    <value>交互计算(可设计)</value>
   </data>
 </root>

@@ -132,7 +132,7 @@ namespace Ea.Data
                     builder.AppendLine(uniquePartner);
                 }
             }
-            return $"Ea_Unique_{Parent.Name}_{Name}_{HashUtil.Compute(builder.ToString(), HashType.Md5, BinaryFormatType.ZBase32).Substring(0, 10)}";
+            return $"Ea_Unique_{Parent.Name}_{Name}_{HashUtil.Compute(HashType.Md5, BinaryFormatType.ZBase32, builder.ToString()).Substring(0, 10)}";
         }
 
         /// <summary>

@@ -34,7 +34,7 @@ namespace Ea.Web
                 return;
             }
 
-            // 获取
+            // 获取配置的无权限页面
             using (IRunningContext runningContext = Kernel.CreateRunningContext("处理无权限页面"))
             {
                 ResponderMold unauthorizedMold = ResponderMold.GetManager(runningContext.Kernel).Get(typeof(Unauthorized));
@@ -51,6 +51,18 @@ namespace Ea.Web
 
             string partialRequestClientId;
             bool hasPartialRequest = httpContext.Request.Query.TryGetString(WebUtil.QUERY_PARAM_PPCI, out partialRequestClientId);
+            string pageTitle;
+            try
+            {
+                using (IRunningContext runningContext = Kernel.CreateRunningContext())
+                {
+                    pageTitle = string.Format(Resources.TypeRes_Ea_Web_StartupUtil_Unauthorized_TitleMore, mold.GetDisplayName(runningContext.Kernel));
+                }
+            }
+            catch
+            {
+                pageTitle = string.Format(Resources.TypeRes_Ea_Web_StartupUtil_Unauthorized_TitleMore, mold?.Type.FullName);
+            }
 
             EncodingStringWriter textWriter = new EncodingStringWriter();
             HtmlWriter writer = new HtmlWriter(textWriter);
@@ -60,21 +72,14 @@ namespace Ea.Web
                 RenderHtmlBeign(writer, Resources.TypeRes_Ea_Web_StartupUtil_Unauthorized_Title);
             }
 
-            RenderMainBeign(writer, partialRequestClientId);
+            RenderMainBeign(writer, httpContext.Request.UnrewritedUrl, partialRequestClientId, pageTitle);
+
+            // 页头
+            RenderMdiHead(writer, pageTitle);
 
             // 标题
             writer.RenderBeginTag(HtmlTag.H1);
-            try
-            {
-                using(IRunningContext runningContext = Kernel.CreateRunningContext())
-                {
-                    writer.Write(string.Format(Resources.TypeRes_Ea_Web_StartupUtil_Unauthorized_TitleMore, mold.GetDisplayName(runningContext.Kernel)));
-                }
-            }
-            catch
-            {
-                writer.Write(string.Format(Resources.TypeRes_Ea_Web_StartupUtil_Unauthorized_TitleMore, mold?.Type.FullName));
-            }
+            HttpUtil.HtmlEncode(pageTitle, writer);
             // </h1>
             writer.RenderEndTag();
 
@@ -126,6 +131,18 @@ namespace Ea.Web
 
             string partialRequestClientId;
             bool hasPartialRequest = httpContext.Request.Query.TryGetString(WebUtil.QUERY_PARAM_PPCI, out partialRequestClientId);
+            string pageTitle;
+            try
+            {
+                using (IRunningContext runningContext = Kernel.CreateRunningContext())
+                {
+                    pageTitle = string.Format(Resources.TypeRes_Ea_Web_StartupUtil_OtherError_TitleMore, mold.GetDisplayName(runningContext.Kernel));
+                }
+            }
+            catch
+            {
+                pageTitle = string.Format(Resources.TypeRes_Ea_Web_StartupUtil_OtherError_TitleMore, mold?.Type.FullName);
+            }
 
             EncodingStringWriter textWriter = new EncodingStringWriter();
             HtmlWriter writer = new HtmlWriter(textWriter);
@@ -135,20 +152,14 @@ namespace Ea.Web
                 RenderHtmlBeign(writer, Resources.TypeRes_Ea_Web_StartupUtil_OtherError_Title);
             }
 
-            RenderMainBeign(writer, partialRequestClientId);
+            RenderMainBeign(writer, httpContext.Request.UnrewritedUrl, partialRequestClientId, pageTitle);
 
+            // 页头
+            RenderMdiHead(writer, pageTitle);
+
+            // 标题
             writer.RenderBeginTag(HtmlTag.H1);
-            try
-            {
-                using (IRunningContext runningContext = Kernel.CreateRunningContext())
-                {
-                    writer.Write(string.Format(Resources.TypeRes_Ea_Web_StartupUtil_OtherError_TitleMore, mold.GetDisplayName(runningContext.Kernel)));
-                }
-            }
-            catch
-            {
-                writer.Write(string.Format(Resources.TypeRes_Ea_Web_StartupUtil_OtherError_TitleMore, mold?.Type.FullName));
-            }
+            HttpUtil.HtmlEncode(pageTitle, writer);
             // </h1>
             writer.RenderEndTag();
 
@@ -205,19 +216,24 @@ namespace Ea.Web
 
             string partialRequestClientId;
             bool hasPartialRequest = httpContext.Request.Query.TryGetString(WebUtil.QUERY_PARAM_PPCI, out partialRequestClientId);
+            string pageTitle = "系统发生致命错误";
 
             EncodingStringWriter textWriter = new EncodingStringWriter();
             HtmlWriter writer = new HtmlWriter(textWriter);
 
             if (!hasPartialRequest)
             {
-                RenderHtmlBeign(writer, "系统发生致命错误");
+                RenderHtmlBeign(writer, pageTitle);
             }
 
-            RenderMainBeign(writer, partialRequestClientId);
+            RenderMainBeign(writer, httpContext.Request.UnrewritedUrl, partialRequestClientId, pageTitle);
 
+            // 页头
+            RenderMdiHead(writer, pageTitle);
+
+            // 标题
             writer.RenderBeginTag(HtmlTag.H1);
-            writer.Write("系统发生致命错误");
+            writer.Write(pageTitle);
             // </h1>
             writer.RenderEndTag();
 
@@ -289,18 +305,61 @@ namespace Ea.Web
         /// 加入主体开始
         /// </summary>
         /// <param name="writer"></param>
+        /// <param name="pageSrc"></param>
         /// <param name="partialRequestClientId"></param>
-        private static void RenderMainBeign(HtmlWriter writer, string partialRequestClientId)
+        /// <param name="pageTitle"></param>
+        private static void RenderMainBeign(HtmlWriter writer, string pageSrc, string partialRequestClientId, string pageTitle)
         {
+            writer.AddAttribute("ea-page", "error");
+            writer.AddAttribute("ea-page-src", pageSrc);
             if (!string.IsNullOrEmpty(partialRequestClientId))
             {
                 writer.AddAttribute(HtmlAttribute.Id, partialRequestClientId);
+                writer.AddAttribute("ea-pppn", WebUtil.QUERY_PARAM_PPCI);
+            }
+            if (!string.IsNullOrEmpty(pageTitle))
+            {
+                writer.AddAttribute("ea-page-title", pageTitle);
             }
             writer.RenderBeginTag(HtmlTag.Main);
             RenderCss(writer);
 
-            writer.AddAttribute(HtmlAttribute.Class, "container");
+            writer.AddAttribute(HtmlAttribute.Class, "container-fluid");
             writer.RenderBeginTag(HtmlTag.Div);
+        }
+
+        /// <summary>
+        /// 加入页头
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <param name="pageTitle"></param>
+        private static void RenderMdiHead(HtmlWriter writer, string pageTitle)
+        {
+            // 
+            writer.AddAttribute(HtmlAttribute.Class, "ea-mdipart-head");
+            writer.RenderBeginTag(HtmlTag.Div);
+
+            writer.AddAttribute(HtmlAttribute.Class, "ea-mdihead mb-3");
+            writer.RenderBeginTag(HtmlTag.Div);
+
+            // title
+            writer.AddAttribute(HtmlAttribute.Class, "title");
+            writer.RenderBeginTag(HtmlTag.Div);
+            if (!string.IsNullOrEmpty(pageTitle))
+            {
+                writer.RenderBeginTag(HtmlTag.H2);
+                HttpUtil.HtmlDecode(pageTitle, writer);
+                writer.RenderEndTag();
+            }
+            writer.RenderEndTag();
+
+            // right
+            writer.AddAttribute(HtmlAttribute.Class, "right");
+            writer.RenderBeginTag(HtmlTag.Div);
+            writer.RenderEndTag();
+
+            writer.RenderEndTag();
+            writer.RenderEndTag();
         }
 
         /// <summary>
@@ -311,6 +370,9 @@ namespace Ea.Web
         {
             // </div>
             writer.RenderEndTag();
+
+            writer.RenderInbuiltScript("Ea.Pages.mdiPageLoad();", defer: false);
+
             // </main>
             writer.RenderEndTag();
         }
@@ -335,11 +397,48 @@ namespace Ea.Web
 *, *::before, *::after {
     box-sizing: border-box;
 }
-.container {
+.container-fluid {
     width: 80rem;
-    padding: 3rem;
+    padding: 0 3rem 3rem 3rem;
     margin-right: auto;
     margin-left: auto;
+}
+.ea-mdipart-head {
+    margin-bottom: 1rem;
+    padding: 0;
+    background-color: white;
+    min-height: 3rem;
+}
+.ea-mdihead {
+    height: 3rem;
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    position: fixed;
+    width: calc(100vw - var(--bs-gutter-x) * 0.5);
+    left: 0;
+    box-shadow: 10px 1px 20px 0 #f0f0f0;
+    z-index: 2;
+}
+.ea-mdihead .title {
+    padding:0.4rem 0 0 0.25rem;
+    display:flex;
+}
+.ea-mdihead .title h2 {
+    font-size:1.2rem;
+    color: #333;
+    line-height: 1;
+    margin: 0.5rem 0 0 0.5rem;
+}
+    .ea-mdihead .title .ea-btn-back + h2 {
+        margin-left: 0.25rem;
+    }
+.ea-mdihead .title small {
+    margin-left:0.25rem;
+    font-size:0.75rem;
+    font-weight: normal;
+    color: #999;
 }
 h1 {
     color: #211f1c;

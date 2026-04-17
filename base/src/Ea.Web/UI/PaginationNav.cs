@@ -1,9 +1,11 @@
 ﻿using Ea.Data;
+using Ea.Web.Appearance;
 using Ea.Web.Data;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -60,6 +62,16 @@ namespace Ea.Web.UI
             snippetPresence.Content.SetRoot(runningContext.Kernel, root);
 
             return snippetPresence;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public static SnippetPresenceKey EnsureSnippetPresenceKey([DisallowNull] IRunningContext runningContext)
+        {
+            return ApplicationAppearance.GetInstance(runningContext).EnsurePaginationNavPresenceKey(runningContext);
         }
     }
 }

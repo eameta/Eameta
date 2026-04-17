@@ -14,7 +14,7 @@ namespace Ea.FileStoring
         /// <summary>
         /// 
         /// </summary>
-        public MimeTypeMappingCustomProvider(): base(MimeTypeMapping.PATH, CustomItemRange.Self)
+        public MimeTypeMappingCustomProvider(): base(MimeTypeMapping.META_PATH, CustomItemRange.Self)
         {
         }
     }

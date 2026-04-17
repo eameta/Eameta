@@ -1,4 +1,15 @@
-﻿using System;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Ea.Expressive;
@@ -244,6 +255,8 @@ namespace Ea.Data
                 {
                     containerKey = dirm.ContainerKey;
                     ownerId = dirm.OwnerId;
+                    // 来自映射，尝试在上级查找
+                    return parent.InnerTryGetSingle(ownerId, containerKey, out value);
                 }
             }
 
@@ -262,10 +275,10 @@ namespace Ea.Data
                 return false;
             }
 
-            // 如果为展平数据资源，尝试在多数据源中查找
+            // 如果为展平数据资源，优先在上级的多数据源中查找
             if (Resource.CreatingType == DataResourceCreatingType.InheritFlatten)
             {
-                if (InnerTryGetMultiple(ownerId, containerKey, IndexInParent, true, out value))
+                if (parent.InnerTryGetMultiple(ownerId, containerKey, IndexInParent, true, out value))
                 {
                     return true;
                 }

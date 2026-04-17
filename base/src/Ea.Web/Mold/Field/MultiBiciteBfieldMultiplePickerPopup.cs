@@ -1,13 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Ea.Data;
-using Ea.Data.Expressive;
-using Ea.Data.Inner;
-using Ea.Json;
-using Ea.Web.Mold.Entitic;
 using Ea.Web.Responsive;
-using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
 
@@ -24,6 +18,14 @@ namespace Ea.Web.Mold.Field
     public sealed class MultiBiciteBfieldMultiplePickerPopup : AbstractMultiplePickerPopup<MultiBiciteBfieldMultiplePickerPopupResponderExtension>
     {
         internal const string LOCATIONS_CACHE_KEY = "Locations";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+        }
 
         /// <summary>
         /// 

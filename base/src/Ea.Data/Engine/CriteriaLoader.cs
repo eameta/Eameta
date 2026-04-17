@@ -821,7 +821,7 @@ namespace Ea.Data.Engine
                 : this(criteria)
             {
                 this.sqlString = sqlString.ToString();
-                string sqlAndParamsHash = HashUtil.Compute(BuildSqlAndParameters(this.sqlString, parameters), HashType.Md5, BinaryFormatType.Base64UrlSafe);
+                string sqlAndParamsHash = HashUtil.Compute(HashType.Md5, BinaryFormatType.Base64UrlSafe, BuildSqlAndParameters(this.sqlString, parameters));
                 cacheKey = $"{criteria.EntityName??criteria.InbuiltCriteria?.EntityName},{sqlAndParamsHash}";
             }
 

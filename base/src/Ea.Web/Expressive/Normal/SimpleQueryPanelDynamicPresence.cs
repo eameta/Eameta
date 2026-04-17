@@ -31,6 +31,9 @@ namespace Ea.Web.Expressive.Normal
 
             Kernel kernel = runningContext.Kernel;
 
+            UsualQueryItemControl usualQueryItemControl;
+            current.Controls.Add(usualQueryItemControl = new UsualQueryItemControl());
+
             string entityName = parent.DataResource.Items.Get<QueryConditions>(String.Empty).GetSpec<Bentity>().EntityName;
             foreach(QueryItem queryItem in runningContext.Service<IBentityQueryService>().Get(entityName).Items)
             {

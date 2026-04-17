@@ -24,7 +24,7 @@ namespace Ea.Web.Script
 
             JavascriptBuilder builder = new JavascriptBuilder();
             scriptResourceManager.Write(runningContext, builder);
-            hash = HashUtil.Compute(builder.ToString(), HashType.Sha1, BinaryFormatType.ZBase32);
+            hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, builder.ToString());
         }
 
         /// <summary>

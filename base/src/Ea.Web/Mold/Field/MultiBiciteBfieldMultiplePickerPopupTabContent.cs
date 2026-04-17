@@ -7,6 +7,7 @@ using Ea.Data.Expressive;
 using Ea.Data.Operational;
 using Ea.Expressive;
 using Ea.Json;
+using Ea.Operational;
 using Ea.Web.Mold.Entitic;
 using Ea.Web.UI;
 using Ea.Xml;
@@ -19,14 +20,15 @@ namespace Ea.Web.Mold.Field
     [Children]
     [XmlSerializable]
     [GuidAttribute("c2f09303-3195-4392-bb3e-a41b769de887")] //0393f0c295319243bb3ea41b769de887
-    public sealed class MultiBiciteBfieldMultiplePickerPopupTabContent : Control, INamingContainer
+    public sealed class MultiBiciteBfieldMultiplePickerPopupTabContent : Control, IEntityControl, INamingContainer
     {
-        private readonly Bentity bentity;
+        private Bentity bentity;
+        private QueryOperation operation;
 
         /// <summary>
         /// 
         /// </summary>
-        private MultiBiciteBfieldMultiplePickerPopupTabContent()
+        public MultiBiciteBfieldMultiplePickerPopupTabContent()
             : base(DataResourceCreatingType.InheritClearMulti)
         {
         }
@@ -38,16 +40,57 @@ namespace Ea.Web.Mold.Field
         public MultiBiciteBfieldMultiplePickerPopupTabContent(QueryOperation queryOperation)
             : this()
         {
+            EntityName = queryOperation.EntityName;
             bentity = queryOperation.Bentity;
-            QueryOperation = queryOperation;
+            operation = queryOperation;
         }
 
         /// <summary>
         /// 
         /// </summary>
-        private QueryOperation QueryOperation
+        [PropertyDesigner(DataType2 = typeof(Bentity))]
+        public string EntityName
         {
-            get; set;
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private Bentity Bentity
+        {
+            get => bentity ??= GetBentity(EntityName);
+        }
+
+        /// <summary>
+        /// 操作（不指定则为默认操作）
+        /// </summary>
+        public Comb OperationId
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private QueryOperation Operation
+        {
+            get => operation ??= GetOperation();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private QueryOperation GetOperation()
+        {
+            if (!OperationId.IsEmpty)
+            {
+                return Service<IOperationService>().Get<QueryOperation>(OperationId);
+            }
+            return BentityOperation.GetDefault<QueryOperation>(RunningContext, EntityName);
         }
 
         /// <summary>
@@ -62,23 +105,24 @@ namespace Ea.Web.Mold.Field
             EnsureChildControls();
 
             // 查询条件
-            QueryConditions queryConditions = new QueryConditions(bentity.EntityName);
+            QueryConditions queryConditions = new QueryConditions(Bentity.EntityName);
             current.Set(queryConditions);
             current.Set(new PagingInfo(20).ToWritable());
 
             ProdromalCollect(current);
 
-            ExpressionResource queryExpressionResource = bentity.ExpressionResource;
-            queryExpressionResource.Queriables.Set(bentity.SourcePrefix);
+            ExpressionResource queryExpressionResource = Bentity.ExpressionResource;
+            queryExpressionResource.Queriables.Set(Bentity.SourcePrefix);
 
             ICriteria criteria = RunningContext.Actuator<IDao>().CreateCriteria(queryExpressionResource, false)
                 .Add(queryConditions.BuildCondition(), true);
-            if (bentity.Entity.Tree != null)
+            if (Bentity.Entity.Tree != null)
             {
-                criteria.AddOrder(Order.Asc(bentity.Entity.Tree.TreecodeFieldName));
+                criteria.AddOrder(Order.Asc(Bentity.Entity.Tree.TreecodeFieldName));
             }
+            Operation.ProcessCriteria(RunningContext, Ea.Authorization.Principal.Current, criteria, false);
 
-            current.Set(QueryOperation.GetRuntimeReadAccess(RunningContext));
+            current.Set(Operation.GetRuntimeReadAccess(RunningContext));
 
             PagingInfo pagingInfo = current.Get<WritablePagingInfo>().Value;
             current.SetMulti(Inquiry.List(criteria, ref pagingInfo));
@@ -93,7 +137,7 @@ namespace Ea.Web.Mold.Field
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            object[] specs = bentity.ToSpecs();
+            object[] specs = Bentity.ToSpecs();
             current.Add<BentityRuntimeAccess>()
                 .Add<WritablePagingInfo>()
                 .Add<QueryConditions>(specs)
@@ -110,24 +154,10 @@ namespace Ea.Web.Mold.Field
             MultiplePickerOptions pickerOptions = DataContext.Get<MultiplePickerOptions>();
             MultiBiciteBfieldMultiplePickerPopupResponderExtension mbbmppre = (MultiBiciteBfieldMultiplePickerPopupResponderExtension)ResponderExtension;
 
-            JsonArray valuesJson = new JsonArray();
-            int dataCount = DataContext.CountMulti();
-            for (int i = 0; i < dataCount; i++)
-            {
-                Edata data = DataContext.Get<Edata>(i);
-                Edata childData = mbbmppre.Bfield.ChildBentity.CreateNew(RunningContext, Comb.Empty);
-                childData.SetDataKey(mbbmppre.Bfield.BiciteBfield.EntityBicite, data.DataKey);
-                valuesJson.Add(childData.ToKeyValueJson(Kernel).Add("$", data.GetToken(Kernel)));
-            }
-
             JavascriptBuilder jsBuilder = new JavascriptBuilder()
                 .Append("window.").Append(pickerOptions.ClientSelector).Append(" = new Ea.Data.MultiBiciteBfieldSelector(")
                 .String(pickerOptions.Picker)
                 .CommaString(pickerOptions.Arg)
-                .CommaString(pickerOptions.CheckBoxName)
-                .CommaString(mbbmppre.Bfield.BiciteBfield.EntityBicite.LocalIdFieldName)
-                .CommaString(mbbmppre.Bfield.BiciteBfield.EntityBicite.LocalTargetFieldName)
-                .Comma(valuesJson)
                 .Append(");");
             Script.RegisterBeforeJs(jsBuilder.ToString());
         }

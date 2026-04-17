@@ -113,6 +113,7 @@ namespace Ea.Web.Responsive
                     PageStyle = PageStyle.Fluid;
                     FormType = FormType.Normal;
                     DisableCss = false;
+                    DisableJs = false;
                 }
                 else
                 {
@@ -121,6 +122,7 @@ namespace Ea.Web.Responsive
                     PageStyle = attr.PageStyle;
                     FormType = attr.FormType;
                     DisableCss = attr.DisableCss;
+                    DisableJs = attr.DisableJs;
                     DisableDesignEntry = attr.DisableDesignEntry;
                     EnableDataIsland = attr.EnableDataIsland;
                 }
@@ -378,6 +380,14 @@ namespace Ea.Web.Responsive
         /// 
         /// </summary>
         public bool DisableCss
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public bool DisableJs
         {
             get;
         }

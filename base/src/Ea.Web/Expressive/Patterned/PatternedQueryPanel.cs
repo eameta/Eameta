@@ -136,7 +136,6 @@ namespace Ea.Web.Expressive.Patterned
             Expression editingCondition;
             if (TryGetPostBackValue(out editingCondition))
             {
-                queryConditions.Conditions.Clear();
                 if (editingCondition != null && !editingCondition.IsEmpty)
                 {
                     queryConditions.Conditions.Add(UniqueId, editingCondition);

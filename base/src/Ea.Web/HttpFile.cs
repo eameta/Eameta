@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace Ea.Web
 {
@@ -64,6 +65,16 @@ namespace Ea.Web
             {
                 file.CopyTo(fileStream);
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fileName"></param>
+        public async Task SaveAsAsync(string fileName)
+        {
+            using FileStream fileStream = File.OpenWrite(fileName);
+            await file.CopyToAsync(fileStream);
         }
     }
 }

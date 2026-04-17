@@ -469,7 +469,7 @@ namespace Ea.Web.Configuration
 
             HmacClient hmacClient = runningContext.Service<IHmacClientService>().Get(authorization.AccessKey);
 
-            string hash = HashUtil.ComputeHmac(contentBuilder.ToString(), Encoding.UTF8, hmacClient.SecretKey, authorization.HashType, BinaryFormatType.Base64);
+            string hash = HashUtil.ComputeHmac(authorization.HashType, BinaryFormatType.Base64, hmacClient.SecretKey, contentBuilder.ToString(), Encoding.UTF8);
             if (hash != authorization.Signature)
             {
                 identityId = default;
@@ -515,7 +515,7 @@ namespace Ea.Web.Configuration
 
             HmacClient hmacClient = runningContext.Service<IHmacClientService>().Get(authorization.AccessKey);
 
-            string hash = HashUtil.ComputeHmac(contentBuilder.ToString(), Encoding.UTF8, hmacClient.SecretKey, authorization.HashType, BinaryFormatType.Base64);
+            string hash = HashUtil.ComputeHmac(authorization.HashType, BinaryFormatType.Base64, hmacClient.SecretKey, contentBuilder.ToString(), Encoding.UTF8);
             if (hash != authorization.Signature)
             {
                 identityId = default;

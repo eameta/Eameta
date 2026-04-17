@@ -45,7 +45,7 @@ namespace Ea.Data.AutoNumerical
         /// <returns></returns>
         protected override string EvaluateImpl(IRunningContext runningContext, Edata data, DateTime referenceTime, AutoNumberContext autoNumberContext)
         {
-            return Plain.Serialize(autoNumberContext.Increase(runningContext));
+            return Plain.Serialize(autoNumberContext.Next(runningContext));
         }
 
         /// <summary>

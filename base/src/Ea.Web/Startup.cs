@@ -7,6 +7,7 @@ using Ea.Scheduling;
 using Ea.Web.Authentication;
 using Ea.Web.Authentication.Sso;
 using Ea.Web.Configuration;
+using Ea.Web.Mold;
 using Ea.Web.Responsive;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -139,6 +140,8 @@ public class Startup
                 ctx.Request.EnableBuffering();
                 return next();
             })
+            // 开始到结束（处理初始化和清理）
+            .UseMiddleware<BeginEndMiddleware>()
             // 验证Host
             .UseMiddleware<HostValidationMiddleware>()
             // 记录请求信息
@@ -224,7 +227,7 @@ public class Startup
     {
         readonly IApplicationBuilder app;
         readonly IWebHostEnvironment env;
-        private readonly ResponderMold mold;
+        private readonly ResponderMold _mold;
 
         /// <summary>
         /// 
@@ -236,7 +239,7 @@ public class Startup
         {
             this.app = app;
             this.env = env;
-            this.mold = mold;
+            this._mold = mold;
         }
 
         /// <summary>
@@ -255,6 +258,8 @@ public class Startup
             LogContext.Current.SpanId = SpanIdManager.Instance.Next();
             LogContext.Current.IpAddress = ipAddress;
             LogContext.Current.IsLogRequest = true;
+
+            ResponderMold mold = _mold;
 
             if (mold.IsLogging)
             {
@@ -309,6 +314,7 @@ public class Startup
                 HttpContext httpContext;
                 using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(HttpContext)))
                 {
+                    Kernel kernel = runningContext.Kernel;
                     requestConfiguration = RequestConfiguration.GetCurrent(runningContext.Kernel);
                     IFormCollection rawForms = null;
                     if (rawHttpContext.Request.HasFormContentType)
@@ -316,8 +322,20 @@ public class Startup
                         rawForms = await rawHttpContext.Request.ReadFormAsync();
                     }
                     httpContext = new HttpContext(runningContext, rawHttpContext, rawForms, traceId);
-                    HttpContext.AddCurrent(httpContext);
-                    Kernel kernel = runningContext.Kernel;
+                    HttpContext.SetCurrent(httpContext);
+
+                    // 特殊处理首页的情况
+                    if (mold.IsDefault)
+                    {
+                        if (httpContext.Request.Support.IsMobile && ResponderMold.GetManager(kernel).TryGet(typeof(DefaultMobile), out ResponderMold defaultMobile))
+                        {
+                            if (defaultMobile.GetResponders(runningContext).First().GetExtension<DefaultMobileResponderExtension>(runningContext).Enable)
+                            {
+                                mold = defaultMobile;
+                            }
+                        }
+                    }
+
                     kernelDebug = kernel.Properties.ConfigurationSection.Debug;
                     kernelStatus = kernel.Status;
                     kernelErrorType = kernel.ErrorType;

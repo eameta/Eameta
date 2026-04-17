@@ -66,6 +66,75 @@ namespace Ea.Web.UI
                 Logger.Stop();
             }
 
+            // 脚本
+            WriteJs(writer, debugResource);
+        }
+
+        #region 样式
+
+        /// <summary>
+        /// 样式
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <param name="debugResource"></param>
+        private void WriteCss(HtmlWriter writer, bool debugResource)
+        {
+            if (Responder.Mold.DisableCss)
+            {
+                return;
+            }
+
+            // 内嵌样式管理器
+            CssResourceManager cssResourceManager = CssResourceManager.GetInstance(RunningContext);
+
+            // 调试情况下，不合并样式，方便调试
+            if (debugResource)
+            {
+                // 全局内嵌样式
+                cssResourceManager.WritePublic(RunningContext, Request, writer);
+
+                // 全局自定义样式
+                GetNecessaryCss.Write(RunningContext, Request, writer);
+
+                // 全局控件样式
+                GetEnumCss.Write(RunningContext, Request, writer);
+
+                // 全局定义型样式
+                GetMetaCss.Write(RunningContext, Request, writer);
+            }
+            else
+            {
+                // 正式运行情况下，合并样式，提高效率
+                GetGlobalCss.Write(RunningContext, Request, writer);
+            }
+
+            // 响应者特别对应的样式资源
+            switch (Responder.Mold.PageType)
+            {
+                case PageType.Mdi:
+                    GetMdiCss.Write(RunningContext, Request, writer);
+                    break;
+
+                case PageType.MdiController:
+                    cssResourceManager.Write(RunningContext, Request, writer, "Ea.Web.Resources.MdiController.css", debugResource);
+                    break;
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 脚本
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <param name="debugResource"></param>
+        private void WriteJs(HtmlWriter writer, bool debugResource)
+        {
+            if (Responder.Mold.DisableJs)
+            {
+                return;
+            }
+
             // 注册所有脚本
 
             // 注册插件多语言脚本
@@ -80,7 +149,7 @@ namespace Ea.Web.UI
                     using (new PerformanceLog(Logger, nameof(GetAddinJsLang)))
                         writer.RenderScript(GetAddinJsLang.GetUrl(RunningContext, Request, errorWriter));
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     writer.WriteComment(EaException.MessageAndStack(ex));
                 }
@@ -93,7 +162,7 @@ namespace Ea.Web.UI
                     using (new PerformanceLog(Logger, nameof(GetMetaJsLang)))
                         writer.RenderScript(GetMetaJsLang.GetUrl(RunningContext, Request, errorWriter));
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     writer.WriteComment(EaException.MessageAndStack(ex));
                 }
@@ -160,55 +229,6 @@ namespace Ea.Web.UI
             finally
             {
                 Logger.Stop();
-            }
-        }
-
-        /// <summary>
-        /// 样式
-        /// </summary>
-        /// <param name="writer"></param>
-        /// <param name="debugResource"></param>
-        private void WriteCss(HtmlWriter writer, bool debugResource)
-        {
-            if (Responder.Mold.DisableCss)
-            {
-                return;
-            }
-
-            // 内嵌样式管理器
-            CssResourceManager cssResourceManager = CssResourceManager.GetInstance(RunningContext);
-
-            // 调试情况下，不合并样式，方便调试
-            if (debugResource)
-            {
-                // 全局内嵌样式
-                cssResourceManager.WritePublic(RunningContext, Request, writer);
-
-                // 全局自定义样式
-                GetNecessaryCss.Write(RunningContext, Request, writer);
-
-                // 全局控件样式
-                GetEnumCss.Write(RunningContext, Request, writer);
-
-                // 全局定义型样式
-                GetMetaCss.Write(RunningContext, Request, writer);
-            }
-            else
-            {
-                // 正式运行情况下，合并样式，提高效率
-                GetGlobalCss.Write(RunningContext, Request, writer);
-            }
-
-            // 响应者特别对应的样式资源
-            switch (Responder.Mold.PageType)
-            {
-                case PageType.Mdi:
-                    GetMdiCss.Write(RunningContext, Request, writer);
-                    break;
-
-                case PageType.MdiController:
-                    cssResourceManager.Write(RunningContext, Request, writer, "Ea.Web.Resources.MdiController.css", debugResource);
-                    break;
             }
         }
     }

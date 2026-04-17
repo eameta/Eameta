@@ -1,4 +1,15 @@
-﻿using System;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -21,12 +32,7 @@ namespace Ea.Meta
         internal const string META_PATH_ROOT = "File";
 
         /// <summary>
-        /// 
-        /// </summary>
-        internal const string META_FILE_CACHE_DIRECTORY = "MetaFiles";
-
-        /// <summary>
-        /// 每段上限大小（当字符串长度 ≥ 42,488 个字符（大约 42K+ 字符）时，会被分配到大对象堆（LOH））。
+        /// 每段上限大小30K（当字符串长度 ≥ 42,488 个字符（大约 42K+ 字符）时，会被分配到大对象堆（LOH））。
         /// 限制为30K是因为转成base64字符串时会膨胀
         /// </summary>
         public const int MAX_SEGMENT_SIZE = 30 * 1024;
@@ -125,8 +131,17 @@ namespace Ea.Meta
         public byte[] GetBytes(IRunningContext runningContext)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
-            ConcurrentFileManager fileManager = GetCacheFileManager(runningContext.Kernel);
-            return fileManager.EnsureReadBinary(CacheFileName, delegate { return LoadBytes(runningContext); });
+
+            MetaFileCache cache = runningContext.Service<IMetaFileService>().Cache;
+            byte[] bytes;
+            if (cache.TryGet(CacheFileName, out bytes))
+            {
+                return bytes;
+            }
+
+            bytes = LoadBytes(runningContext);
+            cache.Save(CacheFileName, bytes);
+            return bytes;
         }
 
         /// <summary>
@@ -224,15 +239,5 @@ namespace Ea.Meta
         }
 
         #endregion
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kernel"></param>
-        /// <returns></returns>
-        private static ConcurrentFileManager GetCacheFileManager(Kernel kernel)
-        {
-            return kernel.EraConfigDirectories.Get(META_FILE_CACHE_DIRECTORY);
-        }
     }
 }

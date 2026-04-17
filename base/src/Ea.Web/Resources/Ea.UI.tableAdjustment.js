@@ -3,6 +3,7 @@
  */
 (function ($) {
     $.fn.tableAdjustment = function (options) {
+        const RANGE = 5;
         let table = this;
         let url = table.attr('ea-widths-adjustment');
         // 不支持列宽调整
@@ -53,8 +54,8 @@
             td.addEventListener("mousedown", function (e) {
                 offsetWidth = td.offsetWidth;
                 initX = e.clientX;
-                //console.debug([td.offsetLeft + td.offsetWidth - e.clientX, 5 + relativeContainer.scrollLeft]);
-                if (td.offsetLeft + td.offsetWidth - e.clientX < 5 + relativeContainer.scrollLeft) {
+                //console.debug([td.getBoundingClientRect().right - e.clientX, RANGE + relativeContainer.scrollLeft]);
+                if (td.getBoundingClientRect().right - e.clientX < RANGE + relativeContainer.scrollLeft) {
                     dragable = true;
                     //console.debug('dragable = true');
                     el.css('user-select', 'none');
@@ -66,7 +67,8 @@
             document.addEventListener("mousedown", function (e) { dragable = false; }, true);
 
             td.addEventListener("mousemove", function (e) {
-                if (td.offsetLeft + td.offsetWidth - e.clientX < 5 + relativeContainer.scrollLeft) {
+                if (td.getBoundingClientRect().right - e.clientX < RANGE + relativeContainer.scrollLeft) {
+                    //console.debug({ "td.getBoundingClientRect().right": td.getBoundingClientRect().right, "e.clientX": e.clientX, "relativeContainer.scrollLeft": relativeContainer.scrollLeft });
                     el.css('cursor', 'col-resize');
                 } else {
                     el.css('cursor','default');

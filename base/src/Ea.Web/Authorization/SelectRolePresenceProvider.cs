@@ -22,7 +22,7 @@ namespace Ea.Web.Authorization
         {
             if (root is SelectRole)
             {
-                return MatchLevel.Match;
+                return MatchLevel.BestMatch;
             }
             return MatchLevel.NoMatch;
         }

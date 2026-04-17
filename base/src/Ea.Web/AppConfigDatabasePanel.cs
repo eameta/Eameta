@@ -317,7 +317,7 @@ namespace Ea.Web
             string plainConnectionString = connectionString.ToString(true, true);
             string debugConnectionString = connectionString.ToString(false, false);
             string iv = AesCrypt.GenerateIv();
-            string protectedConnectionString = AesCrypt.Encrypt(plainConnectionString, iv);
+            string protectedConnectionString = AesCrypt.Encrypt(iv, plainConnectionString);
 
             XmlDocument xmlDoc = DataContext.Get<XmlDocument>();
             XmlElement root = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(DataConfigurationSection.CONFIGURATION_SECTION);

@@ -109,15 +109,18 @@ namespace Ea.Web.UI
             base.RenderChildren(writer);
 
             // 分开处理，是因为PageTitle可能是在PreRender之后才会确定
-            switch (Responder.Mold.PageType)
+            if (!Responder.Mold.DisableJs)
             {
-                case PageType.Mdi:
-                    ProcessMdiAfter();
-                    break;
+                switch (Responder.Mold.PageType)
+                {
+                    case PageType.Mdi:
+                        ProcessMdiAfter();
+                        break;
 
-                default:
-                    ProcessOtherAfter();
-                    break;
+                    default:
+                        ProcessOtherAfter();
+                        break;
+                }
             }
         }
 
@@ -161,18 +164,6 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        private void ProcessOtherAfter()
-        {
-            JavascriptBuilder afterJs = new JavascriptBuilder()
-                .Append("try{let p=Ea.Pages;");
-            afterJs.Append("p.pageLoad();");
-            afterJs.Append("}catch(e){console.error('PageControl load error:', e);}");
-            Script.RegisterAfterJs(afterJs);
-        }
-
-        /// <summary>
         /// 注册Form数据，用于页面回退时恢复现场
         /// </summary>
         /// <param name="jsBuilder"></param>
@@ -206,6 +197,18 @@ namespace Ea.Web.UI
             {
                 jsBuilder.Append(";");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void ProcessOtherAfter()
+        {
+            JavascriptBuilder afterJs = new JavascriptBuilder()
+                .Append("try{let p=Ea.Pages;");
+            afterJs.Append("p.pageLoad();");
+            afterJs.Append("}catch(e){console.error('PageControl load error:', e);}");
+            Script.RegisterAfterJs(afterJs);
         }
 
         #region 静态工具方法

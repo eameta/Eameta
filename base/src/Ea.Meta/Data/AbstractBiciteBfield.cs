@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Xml.Linq;
-using Ea.Data;
 using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Xml;
@@ -52,7 +49,7 @@ namespace Ea.Data
         /// <param name="value"></param>
         protected override void SetValueImpl(Edata data, object value)
         {
-            DataKey dataKey = (DataKey)value;
+            DataKey dataKey = (DataKey)(value ?? DataKey.Empty);
             data.SetDataKey(EntityBicite, dataKey);
         }
 
@@ -91,6 +88,23 @@ namespace Ea.Data
                 {
                     segments.Add(EntityBicite.LocalTargetField.Expression.ToString());
                 }
+
+                List<string> tagsAndEntities = new List<string>();
+                if (EntityBicite.TargetTags != null && EntityBicite.TargetTags.Length > 0)
+                {
+                    foreach (string tag in EntityBicite.TargetTags)
+                    {
+                        tagsAndEntities.Add($"#{tag}");
+                    }
+                }
+                foreach (EntityBiciteItem biciteItem in EntityBicite.Items)
+                {
+                    if (!biciteItem.FromTag)
+                    {
+                        tagsAndEntities.Add(biciteItem.TargetEntityName);
+                    }
+                }
+                segments.Add(string.Format("引用:{0}", CUtil.Join(tagsAndEntities, ",")));
             }
         }
 
@@ -109,7 +123,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 
+        /// 实体列集合（顺序：主键列、实体sn）
         /// </summary>
         [XmlIgnore]
         public override IList<EntityField> EntityFields

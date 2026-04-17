@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using Ea.Data;
 using Ea.Security;
@@ -17,10 +18,21 @@ namespace Ea.Meta
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="storeType"></param>
-        public MetaCache(MetaStoreType storeType)
+        /// <param name="ContentCache"></param>
+        public MetaCache(Kernel kernel, MetaStoreType storeType, MetaItemContentCache contentCache)
         {
             this.storeType = storeType;
+            ContentCache = contentCache;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public MetaItemContentCache ContentCache
+        {
+            get;
         }
 
         /// <summary>
@@ -112,7 +124,7 @@ namespace Ea.Meta
                     childItemCount++;
                 }
             }
-            node.NodeHash = HashUtil.Compute(builder.ToString(), HashType.Sha1, BinaryFormatType.ZBase32);
+            node.NodeHash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, builder.ToString());
             node.ChildItemCount = childItemCount;
             return node.NodeHash;
         }
@@ -125,6 +137,8 @@ namespace Ea.Meta
         {
             return root.Children.GetTotal(delegate(KeyTree<string, MetaCacheNode> treeNode) { return !treeNode.Value.IsDirectory; });
         }
+
+        #region 获取符合条件的所有元数据项，并支持分页
 
         /// <summary>
         /// 获取符合条件的所有元数据项，并支持分页
@@ -170,7 +184,7 @@ namespace Ea.Meta
                 if (IsMetaItem(currentRoot))
                 {
                     MetaItem metaItem = currentRoot.Value.CreateItem(storeType);
-                    results.Add(metaItem);
+                    results.Add(TryWithContent(metaItem));
                     if (pagingInfo != null)
                     {
                         pagingInfo = pagingInfo.SetItemCount(results.Count);
@@ -204,7 +218,7 @@ namespace Ea.Meta
                         if (index >= start && index <= end)
                         {
                             MetaItem metaItem = currentRoot.Value.CreateItem(storeType);
-                            results.Add(metaItem);
+                            results.Add(TryWithContent(metaItem));
                         }
                     }
 
@@ -235,7 +249,7 @@ namespace Ea.Meta
                         }
 
                         MetaItem metaItem = node.Value.CreateItem(storeType);
-                        results.Add(metaItem);
+                        results.Add(TryWithContent(metaItem));
                     }
 
                     if (isRequireItemCount)
@@ -275,7 +289,7 @@ namespace Ea.Meta
                             break;
                         }
 
-                        results.Add(node.Value.CreateItem(storeType));
+                        results.Add(TryWithContent(node.Value.CreateItem(storeType)));
                     }
 
                     if (isRequireItemCount)
@@ -295,6 +309,8 @@ namespace Ea.Meta
             return results;
         }
 
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>
@@ -307,10 +323,24 @@ namespace Ea.Meta
             {
                 if (IsMetaItem(target))
                 {
-                    return target.Value.CreateItem(storeType);
+                    return TryWithContent(target.Value.CreateItem(storeType));
                 }
             }
             return null;
+        }
+
+        /// <summary>
+        /// 尝试加载内容
+        /// </summary>
+        /// <param name="metaItem"></param>
+        /// <returns></returns>
+        private MetaItem TryWithContent(MetaItem metaItem)
+        {
+            if (ContentCache != null && ContentCache.TryGet(metaItem.Path, metaItem.Lcid, metaItem.Version, out string content))
+            {
+                metaItem.SetContent(content, false);
+            }
+            return metaItem;
         }
 
         /// <summary>
@@ -374,6 +404,8 @@ namespace Ea.Meta
                 return;
             }
 
+            ContentCache?.Save(metaItem.Path, metaItem.Lcid, metaItem.Content, metaItem.Version);
+
             if (metaItem.Lcid == 0)
             {
                 target.Value.Hash = metaItem.Hash;
@@ -405,7 +437,7 @@ namespace Ea.Meta
                 {
                     builder.AppendLine(child.Value.NodeHash);
                 }
-                current.Value.NodeHash = HashUtil.Compute(builder.ToString(), HashType.Sha1, BinaryFormatType.ZBase32);
+                current.Value.NodeHash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, builder.ToString());
             }
             else
             {

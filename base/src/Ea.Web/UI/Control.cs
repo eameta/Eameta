@@ -2745,6 +2745,48 @@ namespace Ea.Web.UI
         #region 呈现（适用于运行态和设计态）
 
         /// <summary>
+        /// 当前控件是否在PageMain之下
+        /// </summary>
+        /// <returns></returns>
+        private bool IsUnderMain()
+        {
+            if (this is PageMain)
+            {
+                return true;
+            }
+
+            if (Parent == null)
+            {
+                return false;
+            }
+
+            return Parent.IsUnderMain();
+        }
+
+        /// <summary>
+        /// 是否正常呈现
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <returns></returns>
+        private bool IsRenderNormally(HtmlWriter writer)
+        {
+            // 未指定任何目标
+            if (string.IsNullOrEmpty(writer.TargetClientId))
+            {
+                return true;
+            }
+
+            // 指定目标为PageMain，且当前控件在PageMain范围内
+            if (writer.TargetClientId == "main")
+            {
+                return IsUnderMain();
+            }
+
+            // 指定其它目标控件，且当前控件在目标控件范围内
+            return ClientId.StartsWith(writer.TargetClientId);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="writer"></param>
@@ -2774,7 +2816,7 @@ namespace Ea.Web.UI
                 }
                 else
                 {
-                    if (string.IsNullOrEmpty(writer.TargetClientId) || ClientId.StartsWith(writer.TargetClientId))
+                    if (IsRenderNormally(writer))
                     {
                         // 正常呈现
                         Script.RenderResources(writer);

@@ -1,3 +1,14 @@
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
 using System;
 using System.Collections.Concurrent;
 using System.Data.Common;
@@ -16,6 +27,7 @@ using Ea.Deployment;
 using Ea.Extensive;
 using Ea.Globalization;
 using Ea.Logging;
+using Ea.Meta;
 using Ea.Properties;
 using Ea.Service;
 using Ea.UI;
@@ -59,9 +71,8 @@ namespace Ea
         private readonly ExtensionManager extensionManager;
         private readonly ResourceManager resourceManager;
         private readonly IServiceContainer serviceContainer;
-        private readonly ConcurrentDirectoryManager eraConfigConcurrentDirectories;
+        private readonly AnyByteArrayCache eraConfigCache;
         private readonly ShadowCopyManager shadowCopyManager;
-        private readonly KernelFlagManager flagManager;
         private readonly string exceptionLogDirectory;
         private readonly TemporaryDirectoryManager tempDir;
         private readonly ThumbManager thumbDir;
@@ -295,7 +306,7 @@ namespace Ea
                 };
                 KernelPropertiesLifeSpanController.Instance.Register(properties);
                 LogContext.SetCurrent(properties);
-                Logger.InfoFormat("Kernel create #{0}. (v{1})", preparingCount, Version);
+                Logger.Info($"Kernel create #{preparingCount}. (v{Version})");
 
                 return new Kernel(properties);
             }
@@ -401,8 +412,6 @@ namespace Ea
             exceptionLogDirectory = Path.Combine(properties.EachLogsDirectory, "exception");
             Util.EnsureDirectory(exceptionLogDirectory, false);
 
-            flagManager = new KernelFlagManager(properties);
-
             /*
              * AssemblyResolve事件应在Kernel销毁时注销掉，否则会造成内存泄漏。
              * 一个有趣的现象和推测：
@@ -414,9 +423,7 @@ namespace Ea
 
             // 确保生成配置及标识型缓存目录
             Util.EnsureDirectory(properties.EraConfigDirectory, false);
-            string eraConfigConcurrentDirectoryPath = Path.Combine(properties.EraConfigDirectory, "conc_dirs");
-            Util.EnsureDirectory(eraConfigConcurrentDirectoryPath, false);
-            eraConfigConcurrentDirectories = new ConcurrentDirectoryManager(eraConfigConcurrentDirectoryPath);
+            eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, "Cache.ldb"));
 
             startupSettings = new StartupSettingsManager(this);
 
@@ -525,11 +532,11 @@ namespace Ea
         }
 
         /// <summary>
-        /// 纪元与配置文件下的并发目录管理器
+        /// 纪元与配置下的缓存
         /// </summary>
-        public ConcurrentDirectoryManager EraConfigDirectories
+        public AnyByteArrayCache EraConfigCache
         {
-            get { return eraConfigConcurrentDirectories; }
+            get => eraConfigCache;
         }
 
         /// <summary>
@@ -669,14 +676,6 @@ namespace Ea
         public EaConfigurationManager Configuration
         {
             get { return configurationManager; }
-        }
-
-        /// <summary>
-        /// 标记管理器
-        /// </summary>
-        public KernelFlagManager Flag
-        {
-            get { return flagManager; }
         }
 
         /// <summary>
@@ -961,6 +960,9 @@ namespace Ea
             if (disposing)
             {
                 Logger.Info("Kernel Disposing.");
+
+                // 
+                eraConfigCache?.Dispose();
 
                 // 回收所有服务
                 if (serviceContainer != null)

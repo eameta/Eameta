@@ -54,7 +54,7 @@ namespace Ea.Web.Css
                 }
             }
 
-            hash = HashUtil.Compute(builder.ToString(), HashType.Sha1, BinaryFormatType.ZBase32);
+            hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, builder.ToString());
             resolveds = new ConcurrentDictionary<string, string>();
         }
 

@@ -3,7 +3,6 @@ using Ea.Authorization;
 using Ea.Data;
 using Ea.Web.Authorization;
 using Ea.Web.Customization;
-using Ea.Web.Data;
 using Ea.Web.Data.Maintain;
 using Ea.Web.Deployment;
 using Ea.Web.Diagnostics;
@@ -72,7 +71,14 @@ namespace Ea.Web
             // 配置
             CreateHyperlink<DesktopEaConfiguration>(maintenanceP.Controls, GetString<DesktopEaConfiguration>());
             // 数据库
-            CreateHyperlink<DesktopDatabase>(maintenanceP.Controls, GetString<DesktopDatabase>());
+            CreateHyperlink<DatabaseDesktop>(maintenanceP.Controls, GetString<DatabaseDesktop>())
+                .AddDataBinding((dataContext, htmlA) =>
+                {
+                    if (DatabaseDesktop.HasException(htmlA.RunningContext))
+                    {
+                        htmlA.AddCss(BtnCssName.BtnOutlineWarning);
+                    }
+                });
             // 缓存
             CreateHyperlink<DesktopCache>(maintenanceP.Controls, GetString<DesktopCache>());
             // 插件

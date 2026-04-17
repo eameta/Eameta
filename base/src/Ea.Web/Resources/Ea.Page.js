@@ -306,42 +306,48 @@ Ea.Pages = (function () {
             // 回退到目标页面为止
             do {
                 page = pages.pop();
-            } while (page != targetPage);
+                if (!page && pages.length === 0) {
+                    page = null;
+                    break;
+                }
+            } while (page && page != targetPage);
         } else {
             // 回退一次
             page = pages.pop();
         }
-        if (page) {
-            historyPage = page;
 
-            if (page.content) {
-                // 有缓存内容时，优先使用
-                refresh(page.src, page.content);
-            } else {
-                // get或post方式
-                if (page.form && !$.isEmptyObject(page.form)) {
-                    post(page.src, page.form)
-                        .fail(function (jqXHR, textStatus, errorThrown) {
-                            // 失败时恢复
-                            add(page);
-                            resumeBackBtn();
-                        });
-                } else {
-                    get(page.src)
-                        .fail(function (jqXHR, textStatus, errorThrown) {
-                            // 失败时恢复
-                            add(page);
-                            resumeBackBtn();
-                        });
-                }
-            }
-
-            // 有回退
-            return true;
+        // 如果没有可回退的页面
+        if (!page) {
+            // 返回一个 resolved 的 Promise，值为 false，表示“无回退动作发生”
+            return Promise.resolve(false);
         }
 
-        // 无回退
-        return false;
+        historyPage = page;
+
+        // 有缓存内容时，优先使用
+        if (page.content) {
+            // 刷新内容
+            refresh(page.src, page.content);
+            // 返回 resolved Promise，表示成功
+            return Promise.resolve(true);
+        }
+
+        // 请求方式，get或post
+        if (page.form && !$.isEmptyObject(page.form)) {
+            return post(page.src, page.form)
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    // 失败时恢复
+                    add(page);
+                    resumeBackBtn();
+                });
+        } else {
+            return get(page.src)
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    // 失败时恢复
+                    add(page);
+                    resumeBackBtn();
+                });
+        }
     }
 
     /**
@@ -370,12 +376,12 @@ Ea.Pages = (function () {
      */
     function parseUrl(url, target) {
         // 只采用整页参数，因为局部刷新不涉及整页参数
-        let compare = requestFreeParamName + '=' + mainClientId;
+        let compare = requestFreeParamName + '=' + 'main';
 
         if (url.includes(compare)) {
             // 已有参数
             let compare1 = '?' + compare, compare2 = '&' + compare,
-                replace = requestFreeParamName + '=' + (target ? target : mainClientId),
+                replace = requestFreeParamName + '=' + (target ? target : 'main'),
                 replace1 = '?' + replace, replace2 = '&' + replace;
             if (url.includes(compare1)) {
                 return {
@@ -392,7 +398,7 @@ Ea.Pages = (function () {
         }
         else {
             // 没有参数
-            let replace = requestFreeParamName + '=' + (target ? target : mainClientId),
+            let replace = requestFreeParamName + '=' + (target ? target : 'main'),
                 urlWith;
             if (url.includes('?'))
                 urlWith = url + '&' + replace;
@@ -434,10 +440,12 @@ Ea.Pages = (function () {
             if (action) {
                 if (action === 'Return') {
                     // 按钮的标准回退
-                    if (!back()) {
-                        // 无回退时，执行替代动作
-                        reload();
-                    }
+                    back().then(function (success) {
+                        if (!success) {
+                            // 无回退时，执行替代动作
+                            reload();
+                        }
+                    });
                 }
                 else if (action === 'Reset') {
                     // 重置
@@ -655,7 +663,7 @@ Ea.Pages = (function () {
 
         let urls = parseUrl(action, isPartial ? partialEl.get(0).id : null);
         showLoading(partialEl);
-        $.post(urls.with, mainForm.serialize(), function (res) {
+        return $.post(urls.with, mainForm.serialize(), function (res) {
             refresh(urls.with, res, isPartial ? partialEl : null);
         }).fail(function (jqXHR, textStatus, errorThrown) {
             // 失败时
@@ -802,12 +810,11 @@ Ea.Pages = (function () {
      */
     function reload() {
         if (mainForm.length > 0) {
-            postBack(mainForm.get(0));
+            return postBack(mainForm.get(0));
         } else {
-            get(main.attr('ea-page-src'));
+            return get(main.attr('ea-page-src'));
         }
     }
-
 
 
 
@@ -827,8 +834,13 @@ Ea.Pages = (function () {
             'class': 'ea-btn-reload',
             'title': '重新加载本页',
             click: function () {
-                $(this).attr('disabled', true);
-                reload();
+                // 禁用按钮
+                reloadBtn.attr('disabled', null);
+                reload()
+                    .always(function (jqXHR, textStatus, errorThrown) {
+                        // 恢复按钮
+                        reloadBtn.removeAttr('disabled');
+                    });
             }
         }).prependTo(titleContainer);
     }
@@ -857,12 +869,11 @@ Ea.Pages = (function () {
             'title': '点击可回退到：' + previous.title + '，右键可选择回退历史目标',
             click: function (e) {
                 if (e.button === 0) { // 确认是左键点击
-                    $(this).attr('disabled', true);
-                    try {
-                        back();
-                    } finally {
-                        $(this).removeAttr('disabled');
-                    }
+                    backBtn.attr('disabled', null);
+                    back()
+                        .always(function () {
+                            backBtn.removeAttr('disabled');
+                        });
                 }
             }
         }).prependTo(dropdown);
@@ -881,7 +892,11 @@ Ea.Pages = (function () {
                         text: this.title,
                         title: this.addAt,
                         click: function () {
-                            back(page);
+                            backBtn.attr('disabled', null);
+                            back(page)
+                                .always(function () {
+                                    backBtn.removeAttr('disabled');
+                                })                                ;
                         }
                     }).appendTo(li);
                 });

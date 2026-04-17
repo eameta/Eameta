@@ -1,9 +1,21 @@
-﻿using System;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Authentication;
+using Ea.Data;
+using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Security.Principal;
-using Ea.Authentication;
-using Ea.Data;
+using System.Threading;
 
 namespace Ea.Authorization
 {
@@ -132,6 +144,9 @@ namespace Ea.Authorization
 
         #region 当前线程存储的用户信息
 
+        private static readonly AsyncLocal<Principal> _current = new AsyncLocal<Principal>();
+        private static readonly Principal Nobody = new Principal(new Identity(), SystemRoles.None);
+
         /// <summary>
         /// 获取当前用户
         /// </summary>
@@ -139,7 +154,12 @@ namespace Ea.Authorization
         {
             get
             {
-                return CallContext.GetData<Principal>(nameof(Principal), () => new Principal(new Identity(), SystemRoles.None));
+                var principal = _current.Value;
+                if (principal == null)
+                {
+                    return Nobody;
+                }
+                return principal;
             }
         }
 
@@ -151,18 +171,26 @@ namespace Ea.Authorization
         {
             ArgumentValidation.CheckNull(nameof(principal), principal);
 
-            object existed;
-            if ((existed = CallContext.GetData(nameof(Principal))) != null)
+            var existed = _current.Value;
+
+            if (existed != null && existed.Identity.IsAuthenticated)
             {
-                // 不允许重新设置用户，这样可能会带来安全问题
-                Identity existedIdentity = ((Principal) existed).Identity;
-                Identity currentIdentity = principal.Identity;
-                if (existedIdentity.IsAuthenticated && (existedIdentity.UserKey != currentIdentity.UserKey))
+                // 已认证用户不允许被覆盖（除非是同一用户）
+                if (existed.Identity.UserKey != principal.Identity.UserKey)
                 {
                     throw new EaException("Cannot reassignment Principal.");
                 }
             }
-            CallContext.SetData(nameof(Principal), principal);
+
+            _current.Value = principal;
+        }
+
+        /// <summary>
+        /// 清除当前用户（用于请求结束清理）
+        /// </summary>
+        public static void Clear()
+        {
+            _current.Value = null;
         }
 
         #endregion

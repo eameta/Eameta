@@ -64,7 +64,7 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
         /// </summary>
         static SqliteSqlPersistence()
         {
-            SchemaHash = HashUtil.Compute(SQL_CREATE_TABLES, HashType.Md5, BinaryFormatType.ZBase32);
+            SchemaHash = HashUtil.Compute(HashType.Md5, BinaryFormatType.ZBase32, SQL_CREATE_TABLES);
             FileNameWithoutExtension = FILE_NAME + "(" + SchemaHash + ")";
         }
 

@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.Validating;
 using Ea.Globalization;
+using Ea.Web.Responsive;
 using Ea.Xml;
 using log4net.Repository.Hierarchy;
 
@@ -20,6 +21,8 @@ namespace Ea.Web.UI
     public class HtmlButton : AbstractHtmlButton, IPostBackEventHandler
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private ResponderJumps jumps;
 
         /// <summary>
         /// 
@@ -85,6 +88,23 @@ namespace Ea.Web.UI
         {
             ConfirmMessage = value;
             return this;
+        }
+
+        /// <summary>
+        /// 控件跳转
+        /// </summary>
+        public ResponderJumps Jumps
+        {
+            get { return jumps ??= new ResponderJumps() { Parent = this, PropertyName = nameof(Jumps) }; }
+            set
+            {
+                jumps = value;
+                if (value != null)
+                {
+                    value.Parent = this;
+                    value.PropertyName = nameof(Jumps);
+                }
+            }
         }
 
         #region IPostBackEventHandler 成员
@@ -202,6 +222,14 @@ namespace Ea.Web.UI
                     return;
 
                 case ButtonFollowupAction.None:
+                    return;
+
+                case ButtonFollowupAction.Jump: // 跳转到其它页面
+                    UrlBuilder jumpUrl = Jumps.Evaluate(RunningContext, CreateExpressionContext());
+                    if (jumpUrl != null)
+                    {
+                        HttpContext.WriteJson4Redirect(jumpUrl.ToAbsoluteUrl(RunningContext, Request));
+                    }
                     return;
 
                 default:

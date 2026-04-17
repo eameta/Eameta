@@ -93,6 +93,16 @@ namespace Ea.Web
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="html"></param>
+        protected async Task ReturnHtml(string html)
+        {
+            HttpResponse response = PrepareResponse("text/html");
+            await WriteFlushEnd(response, html ?? String.Empty);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="response"></param>
         /// <param name="text"></param>
         private static async Task WriteFlushEnd(HttpResponse response, string text)

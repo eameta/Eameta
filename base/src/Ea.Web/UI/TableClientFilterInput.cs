@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using Ea.Json;
+using Ea.Net;
 using Ea.Xml;
 
 namespace Ea.Web.UI
@@ -49,6 +50,16 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
+        [XmlIgnoreValue(true)]
+        public bool Inline
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
+        /// 
+        /// </summary>
         protected internal override void PreRender()
         {
             base.PreRender();
@@ -75,11 +86,54 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="writer"></param>
+        protected override void Render(HtmlWriter writer)
+        {
+            if (Inline)
+            {
+                writer.AddAttribute(HtmlAttribute.Class, "input-group d-inline-flex w-auto");
+            }
+            else
+            {
+                writer.AddAttribute(HtmlAttribute.Class, "input-group");
+            }
+            writer.RenderBeginTag(HtmlTag.Div);
+            
+            base.Render(writer);
+
+            // text
+            writer.AddAttribute(HtmlAttribute.Class, "input-group-text");
+            writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
+            writer.RenderBeginTag(HtmlTag.Span);
+            HttpUtil.HtmlEncode("", writer);
+            writer.RenderEndTag();
+
+            // 上一个
+            writer.AddAttribute(HtmlAttribute.Class, "btn btn-secondary");
+            writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
+            writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.BUTTON);
+            writer.RenderBeginTag(HtmlTag.Button);
+            HttpUtil.HtmlEncode("<", writer);
+            writer.RenderEndTag();
+
+            // 下一个
+            writer.AddAttribute(HtmlAttribute.Class, "btn btn-secondary");
+            writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
+            writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.BUTTON);
+            writer.RenderBeginTag(HtmlTag.Button);
+            HttpUtil.HtmlEncode(">", writer);
+            writer.RenderEndTag();
+
+            writer.RenderEndTag();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <returns></returns>
         public static TableClientFilterInput CreateInline()
         {
-            return new TableClientFilterInput()
-                .AddCss(DisplayCssName.DInlineBlock, SizingCssName.WAuto)
+            return new TableClientFilterInput() { Inline = true }
                 .As<TableClientFilterInput>();
         }
     }

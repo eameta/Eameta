@@ -74,6 +74,13 @@ namespace Ea.Web.Mold.Entitic
             {
                 Id = Comb.NewComb(),
                 MappedOwnerId = normalQueryPanelKey.Id,
+                MappedType = typeof(QueryOrders),
+                OwnerId = root.DesignId
+            });
+            normalQueryPanel.DataResourceMapping.Items.Add(new DataItemResourceMapping()
+            {
+                Id = Comb.NewComb(),
+                MappedOwnerId = normalQueryPanelKey.Id,
                 MappedType = typeof(BentityRuntimeAccess),
                 OwnerId = root.DesignId
             });

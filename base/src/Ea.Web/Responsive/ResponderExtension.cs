@@ -1,17 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Reflection;
-using System.Runtime.InteropServices;
+﻿using Ea.Acting;
 using Ea.Authorization;
+using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Meta;
+using Ea.Text;
 using Ea.Web.Properties;
 using Ea.Web.Responsive.RequestParams;
 using Ea.Web.UI.Presentation;
-using Ea.Acting;
 using Ea.Xml;
 using FormatWith;
-using Ea.Data.Primitive;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace Ea.Web.Responsive
@@ -90,6 +91,39 @@ namespace Ea.Web.Responsive
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        internal string GetPageTitle(IRunningContext runningContext)
+        {
+            if (IsMetaModel)
+            {
+                string title = DisplayName.Get(runningContext);
+                if (DisplayNameEvaluable && !string.IsNullOrEmpty(title))
+                {
+                    title = new DynamicText(title).Evaluate(runningContext, ExpressionContext.Create(runningContext, ExpressionResource.Create(runningContext, false)));
+                }
+                return string.IsNullOrEmpty(title) ? GetDefaultPageTitle(runningContext) : title;
+            }
+            else
+            {
+                // 虽然可自定义，但没有自定义
+                return GetDefaultPageTitle(runningContext);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected virtual string GetDefaultPageTitle(IRunningContext runningContext)
+        {
+            return runningContext.Kernel.Resource.GetString(Responder.Mold.Type);
         }
 
         /// <summary>

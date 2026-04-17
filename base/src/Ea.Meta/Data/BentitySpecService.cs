@@ -131,6 +131,18 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="type"></param>
+        /// <param name="spec"></param>
+        /// <returns></returns>
+        public bool TryGet(Type type, out BentitySpec spec)
+        {
+            ArgumentValidation.CheckNull(nameof(type), type);
+            return typeDictionary.TryGetValue(type, out spec);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
         public Type GetType(Comb id)

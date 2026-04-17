@@ -1,4 +1,15 @@
-﻿using Ea.Expressive;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Expressive;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,17 +39,17 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="data">数据</param>
-        /// <param name="key">密钥</param>
         /// <param name="algorithm">算法</param>
-        public Sm4DecryptExpression(Expression data, Expression key, Expression algorithm) : base(data, key, algorithm)
+        /// <param name="key">密钥</param>
+        /// <param name="data">数据</param>
+        public Sm4DecryptExpression(Expression algorithm, Expression key, Expression data) : base(data, key, algorithm)
         {
         }
 
         /// <summary>
         /// 
         /// </summary>
-        public Expression Data
+        public Expression Algorithm
         {
             get { return Children[0]; }
         }
@@ -54,7 +65,7 @@ namespace Ea.Security
         /// <summary>
         /// 
         /// </summary>
-        public Expression Algorithm
+        public Expression Data
         {
             get { return Children[2]; }
         }
@@ -85,10 +96,10 @@ namespace Ea.Security
         /// <returns></returns>
         protected override object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType)
         {
-            byte[] data = Data.EvaluateInternal<byte[]>(runningContext, expressionContext);
-            byte[] key = Key.EvaluateInternal<byte[]>(runningContext, expressionContext);
             string algorithm = Algorithm.EvaluateInternal<string>(runningContext, expressionContext);
-            return Sm4Crypt.Decrypt(data, key, algorithm);
+            byte[] key = Key.EvaluateInternal<byte[]>(runningContext, expressionContext);
+            byte[] data = Data.EvaluateInternal<byte[]>(runningContext, expressionContext);
+            return Sm4Crypt.Decrypt(key, data, algorithm);
         }
     }
 }

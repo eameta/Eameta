@@ -52,7 +52,7 @@ namespace Ea.Web.Css
             }
 
             content = builder.ToString();
-            hash = HashUtil.Compute(content, HashType.Sha1, BinaryFormatType.ZBase32);
+            hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, content);
             log = logger.ToString();
             resolveds = new ConcurrentDictionary<string, string>();
         }

@@ -337,7 +337,7 @@ namespace Ea.Data
         private string CalculateHash()
         {
             // 这里采用Base64编码，因为Base64的性能最好
-            return HashUtil.Compute(SimpleSerialization.GetBytes(currents), HashType.Sha1, BinaryFormatType.Base64);
+            return HashUtil.Compute(HashType.Sha1, BinaryFormatType.Base64, SimpleSerialization.GetBytes(currents));
         }
 
         /// <summary>

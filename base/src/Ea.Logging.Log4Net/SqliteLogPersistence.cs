@@ -78,7 +78,7 @@ CREATE INDEX ThreadRunId_Index ON Log (ThreadRunId);";
         /// </summary>
         static SqliteLogPersistence()
         {
-            SchemaHash = HashUtil.Compute(SQL_CREATE_TABLES, HashType.Md5, BinaryFormatType.ZBase32);
+            SchemaHash = HashUtil.Compute(HashType.Md5, BinaryFormatType.ZBase32, SQL_CREATE_TABLES);
             FileNameWithoutExtension = FILE_NAME + "(" + SchemaHash + ")";
         }
 

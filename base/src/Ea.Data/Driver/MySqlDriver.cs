@@ -1,11 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
-using Ea.Data.Engine;
+﻿using Ea.Data.Engine;
 using Ea.Data.Primitive;
 using Ea.Data.Schema;
 using Ea.Data.SqlCommand;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Text;
 
 namespace Ea.Data.Driver
 {
@@ -69,6 +70,21 @@ namespace Ea.Data.Driver
         protected override bool InnerIsLossless(DriverDbType from, DriverDbType to)
         {
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public override bool IsUniqueConstraintViolation(DbException ex)
+        {
+            if (!string.IsNullOrEmpty(ex.SqlState) && ex.SqlState.StartsWith("23"))
+            {
+                return true;
+            }
+
+            return false;
         }
 
         #region 获取数据库版本

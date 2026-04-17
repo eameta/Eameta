@@ -10,7 +10,8 @@ namespace Ea.Web.Mold.Field
     /// <summary>
     /// 
     /// </summary>
-    public abstract class AbstractBfieldResponderExtension<TM, TF>: WebFormResponderExtension<TM> where TM: AbstractDesignablePageControl where TF: Bfield
+    public abstract class AbstractBfieldResponderExtension<TM, TF>: WebFormResponderExtension<TM>, IEntityResponderExtension
+        where TM: AbstractDesignablePageControl where TF: Bfield
     {
         private string entityName;
         private string bfieldName;

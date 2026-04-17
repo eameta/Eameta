@@ -16,7 +16,7 @@ namespace Ea.Web.Data.Operational
     /// </summary>
     [DesignIgnore]
     [QueryString(PARAM_OPERATION, typeof(Comb), true)]
-    [QueryString(PARAM_ID, typeof(Comb), true)]
+    [QueryString(PARAM_KEY, typeof(DataKey), true)]
     [QueryString(PARAM_FILLING, typeof(DataPrefilling), false)]
     [GuidAttribute("8e429b03-96f2-4668-badc-373f31416905")] //039b428ef2966846badc373f31416905
     public class ModifyOperationMultipleExecute : AbstractApiHandler<ApiErrCodeMsgReturn, CodeMsg>
@@ -29,7 +29,7 @@ namespace Ea.Web.Data.Operational
         /// <summary>
         /// 
         /// </summary>
-        public const string PARAM_ID = "id";
+        public const string PARAM_KEY = "key";
 
         /// <summary>
         /// 
@@ -49,7 +49,13 @@ namespace Ea.Web.Data.Operational
                 return CodeMsg.Create("Unauthorized", "无权限");
             }
 
-            Edata data = Inquiry.Get(RunningContext, modifyOperation.EntityName, QueryString.Get<Comb>(PARAM_ID));
+            DataKey dataKey = QueryString.Get<DataKey>(PARAM_KEY);
+            if (modifyOperation.Bentity.Entity.Sn != dataKey.EntitySn)
+            {
+                return CodeMsg.Create("ArgumentError", "参数错误");
+            }
+
+            Edata data = Inquiry.Get(RunningContext, dataKey);
             if (!modifyOperation.CheckDataRange(RunningContext, Principal.Current, data, true))
             {
                 return CodeMsg.Create("Unauthorized", "无权限");

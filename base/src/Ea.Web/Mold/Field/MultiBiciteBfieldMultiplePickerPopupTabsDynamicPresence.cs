@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-using Ea.Authentication;
 using Ea.Data;
 using Ea.Data.Operational;
 using Ea.Web.Data.Appearance.Bentitial;
@@ -54,12 +53,13 @@ namespace Ea.Web.Mold.Field
 
             MultiBiciteBfieldMultiplePickerPopupTabContent tabContent = new MultiBiciteBfieldMultiplePickerPopupTabContent(queryOperation);
 
-            Table grid = new Table();
-            tabContent.Controls.Add(grid);
+            new Table() { EnableRowChoice = true }
+                .SetReferencingPresence(bentityAppearance.EnsurePopupTableKey(runningContext))
+                .AppendTo(tabContent.Controls);
 
-            bentityAppearance.DefaultTable.LoadMultiplePicker(runningContext, designing, grid);
-
-            tabContent.Controls.Add(Pagination.CreateTableBottom(10));
+            new PaginationNav()
+                .SetReferencingPresence(PaginationNav.EnsureSnippetPresenceKey(runningContext))
+                .AppendTo(tabContent.Controls);
 
             return tabContent;
         }

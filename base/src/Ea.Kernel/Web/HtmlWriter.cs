@@ -1,3 +1,14 @@
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
 using System;
 using System.Collections;
 using System.Globalization;
@@ -137,8 +148,8 @@ namespace Ea.Web
             RegisterTag("wbr", HtmlTag.Wbr, TagType.NonClosing);
             RegisterTag( "xml", HtmlTag.Xml, TagType.Other );
 
-            attributeKeyLookupTable = new Hashtable( 67 );
-            attributeNameLookupArray = new AttributeInformation[67];
+            attributeKeyLookupTable = new Hashtable( 68 );
+            attributeNameLookupArray = new AttributeInformation[68];
             RegisterAttribute( "abbr", HtmlAttribute.Abbr, true );
             RegisterAttribute( "accesskey", HtmlAttribute.Accesskey, true );
             RegisterAttribute( "align", HtmlAttribute.Align, false );
@@ -164,6 +175,7 @@ namespace Ea.Web
             RegisterAttribute("data-field", HtmlAttribute.DataField, true);
             RegisterAttribute("data-field2", HtmlAttribute.DataField2, true);
             RegisterAttribute("data-id", HtmlAttribute.DataId, true);
+            RegisterAttribute("data-key", HtmlAttribute.DataKey, true);
             RegisterAttribute("data-popup", HtmlAttribute.DataPopup, true);
             RegisterAttribute("data-value", HtmlAttribute.DataValue, true);
             RegisterAttribute("data-target-entity", HtmlAttribute.DataTargetEntity, true);

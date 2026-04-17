@@ -123,7 +123,15 @@ $.extend(Ea, {
 
             const urlCompressed = Ea.truncateString(url);
             let iframeLoading = $('<div class="iframe-loading"/>')
-                .html(`<p>正在加载</p><p>${urlCompressed}</p><p>请稍候 ...</p>`)
+                .html(`<div class="content"><p>正在加载</p><p title="${url}">${urlCompressed}</p><p>请稍候 ...</p></div>`)
+                .append($('<button/>', {
+                    type: 'button',
+                    'class': 'btn-close',
+                    'aria-label': 'Close',
+                    click: function () {
+                        iframeLoading.hide();
+                    }
+                }))
                 .appendTo(modalBody);
 
             iframe.on('load', function () {

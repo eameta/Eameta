@@ -5,6 +5,38 @@
     $.fn.tableFilter = function (options) {
         let input = this;
         let table = null, rows = null;
+        let span = input.next('span');
+        let previousBtn = span.next('button');
+        let nextBtn = previousBtn.next('button');
+        let matchedRows = [];
+        let currentIndex = 0;
+
+        // 前一个
+        previousBtn.click(function () {
+            currentIndex--;
+            if (currentIndex < 0) {
+                currentIndex = matchedRows.length - 1;
+            }
+            scrollTo(currentIndex);
+        });
+
+        // 后一个
+        nextBtn.click(function () {
+            currentIndex++;
+            if (currentIndex > matchedRows.length) {
+                currentIndex = 0;
+            }
+            scrollTo(currentIndex);
+        });
+
+        // 切换到目标位置
+        function scrollTo(targetIndex) {
+            if (targetIndex >= 0 && targetIndex < matchedRows.length) {
+                currentIndex = targetIndex;
+                span.text(`${currentIndex+1}/${matchedRows.length}`);
+                matchedRows[targetIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
 
         // 确保已初始化
         function ensureInitialized() {
@@ -28,6 +60,7 @@
             }
 
             const keyword = input.val().toLowerCase();
+            matchedRows = [];
             for (let i = 0; i < rows.length; i++) {
                 const cells = rows[i].getElementsByTagName('td');
                 let shouldShow = false;
@@ -38,16 +71,35 @@
                         break;
                     }
                 }
+
+                const row = rows[i];
                 if (shouldShow) {
-                    rows[i].style.display = '';
+                    $(row).removeClass('subtle');
+                    if (keyword) matchedRows.push(row);
                 } else {
-                    rows[i].style.display = 'none';
+                    $(row).addClass('subtle');
                 }
             }
 
             Ea.Pages.form(input.attr('name'), keyword);
             // 触发表大小变化事件
-            table.trigger('eatableresize');
+            // table.trigger('eatableresize');
+            //debugger;
+
+            // 显示筛选结果
+            if (matchedRows.length > 0) {
+                // 有匹配结果
+                span.show();
+                previousBtn.show();
+                nextBtn.show();
+                scrollTo(0);
+
+            } else {
+                // 没有匹配结果
+                span.hide();
+                previousBtn.hide();
+                nextBtn.hide();
+            }
         }
 
         // 初始化

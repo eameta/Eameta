@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Threading.Tasks;
 
 namespace Ea.Web;
@@ -6,6 +7,7 @@ namespace Ea.Web;
 /// <summary>
 /// 
 /// </summary>
+[Obsolete]
 public class ResponseMiddleware
 {
     private readonly RequestDelegate next;

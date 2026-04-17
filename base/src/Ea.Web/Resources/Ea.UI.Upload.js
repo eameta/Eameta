@@ -209,9 +209,14 @@ Ea.UI.UploadFileListThumbView = function (options) {
         if (Ea.UI.FileIcon.isImage(file.Extension)) {
             // 缩略图
             if (file.AttachmentId) {
-                let src = $Ea.fileGetUrl + '?id=' + file.AttachmentId;
-                if (Ea.Island) {
-                    src += '&' + $Ea.islandParamName + '=' + Ea.Island.id;
+                let src;
+                if (file.Url) {
+                    src = file.Url;
+                } else {
+                    src = $Ea.fileGetUrl + '?id=' + file.AttachmentId;
+                    if (Ea.Island) {
+                        src += '&' + $Ea.islandParamName + '=' + Ea.Island.id;
+                    }
                 }
                 $('<img/>', {
                     src: src

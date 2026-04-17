@@ -1,8 +1,20 @@
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using Ea.Data;
 using Ea.Globalization;
 using Ea.Logging;
@@ -683,6 +695,31 @@ namespace Ea
             return root;
         }
 
+        /// <summary>
+        /// 持久化数据岛，并展平所有事务封装
+        /// </summary>
+        /// <returns></returns>
+        public async Task<IDataIsland> SaveDataIslandAsync()
+        {
+            IDataIsland dataIsland = GetDataIsland();
+
+            // 展平事务并保存
+            await Service<IDataIslandService>().SaveAsync(this, dataIsland);
+
+            IDataIsland root = dataIsland;
+            while (root is IDataIslandTransaction)
+            {
+                root = ((IDataIslandTransaction)root).Parent;
+            }
+
+            if (root != dataIsland)
+            {
+                // 替换为展平事务后的数据岛
+                dataIslands.Pop();
+                dataIslands.Push(root);
+            }
+            return root;
+        }
         #endregion
 
         /// <summary>
@@ -1261,6 +1298,15 @@ namespace Ea
             public IDataIsland SaveDataIsland()
             {
                 return runningContext.SaveDataIsland();
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <returns></returns>
+            public async Task<IDataIsland> SaveDataIslandAsync()
+            {
+                return await runningContext.SaveDataIslandAsync();
             }
 
             /// <summary>

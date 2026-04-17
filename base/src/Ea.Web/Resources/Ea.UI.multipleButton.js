@@ -6,14 +6,14 @@
         let button = this,
             btnHtml = button.html(),
             inputId = button.attr('ea-input'),
-            idParamName = button.attr('ea-param-name-id'),
+            keyParamName = button.attr('ea-param-name-key'),
             url = button.attr('ea-url'),
             postBackEnd = button.attr('ea-postback-end') === '1';
 
         button.on('click', function () {
-            let ids = JSON.parse($('#' + inputId).val()),
-                total = ids.length;
-            if (ids.length === 0) {
+            let keys = JSON.parse($('#' + inputId).val()),
+                total = keys.length;
+            if (keys.length === 0) {
                 return;
             }
 
@@ -21,12 +21,12 @@
             let success = 0, error = 0, index = 0;
             // 依次调用
             function one() {
-                if (index >= ids.length) {
+                if (index >= keys.length) {
                     refresh(total, success, error);
                     if (error > 0) {
-                        Ea.alert('执行完毕！成功 ' + success + '，失败 ' + error + '。');
+                        Ea.alert(`执行完毕！成功 ${success} 条，失败 ${error} 条。`);
                     } else {
-                        Ea.toast('执行完毕！共计 ' + success + '条。');
+                        Ea.toast(`执行完毕！共计 ${success} 条。`);
                     }
                     end();
                     return;
@@ -35,7 +35,7 @@
                 }
 
                 Ea.api({
-                    url: url + '&' + idParamName + '=' + ids[index],
+                    url: url + '&' + keyParamName + '=' + keys[index],
                     apiSuccess: function (data) {
                         if (data.Code === 'Ok') success++;
                         else error++;

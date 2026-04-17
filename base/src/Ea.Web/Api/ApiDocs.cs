@@ -11,7 +11,7 @@ namespace Ea.Web.Api
     /// <summary>
     /// 响应者文档查询
     /// </summary>
-    [GuidAttribute("b0627603-9670-4546-98a3-86e0e9ba24a7")] //037662b07096464598a386e0e9ba24a7
+    [GuidAttribute("b8a79f03-fcf4-4174-b22d-bf966544cbfa")] //039fa7b8f4fc7441b22dbf966544cbfa
     public sealed class ApiDocs: AbstractPageControl
     {
         /// <summary>

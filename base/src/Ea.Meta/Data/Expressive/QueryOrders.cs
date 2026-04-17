@@ -36,6 +36,15 @@ namespace Ea.Data.Expressive
         /// <summary>
         /// 
         /// </summary>
+        public OrderCollection Default
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public bool IsEmpty
         {
             get => Orders.Count == 0;

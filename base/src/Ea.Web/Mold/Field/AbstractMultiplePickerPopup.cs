@@ -32,6 +32,7 @@ namespace Ea.Web.Mold.Field
             }
             current.Set(pickerOptions);
             current.Set(new CheckBoxListOptions(pickerOptions.CheckBoxName, new HashSet<string>()));
+            current.Set(new BatchChoice(pickerOptions.CheckBoxName, null, null, true));
         }
 
         /// <summary>
@@ -42,7 +43,7 @@ namespace Ea.Web.Mold.Field
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            current.Add<MultiplePickerOptions>().Add<CheckBoxListOptions>();
+            current.Add<MultiplePickerOptions>().Add<CheckBoxListOptions>().Add<BatchChoice>();
         }
     }
 }

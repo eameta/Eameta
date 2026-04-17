@@ -753,7 +753,7 @@ namespace Ea.Web.UI
                 attachment[bentitySpec.BfieldBfield.EntityFieldName] = bizFileList.Id;
                 attachment[bentitySpec.SizeBfield.EntityFieldName] = file.InputStream.Length;
                 file.InputStream.Position = 0;
-                attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(file.InputStream, HashType.Sha1, BinaryFormatType.ZBase32);
+                attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, file.InputStream);
                 attachment[bentitySpec.IndexBfield.EntityFieldName] = temporaryId;
                 attachment[bentitySpec.WidthBfield.EntityFieldName] = width;
                 attachment[bentitySpec.HeightBfield.EntityFieldName] = height;
@@ -862,7 +862,7 @@ namespace Ea.Web.UI
                 // 重新计算文件的哈希值
                 attachment[bentitySpec.BfieldBfield.EntityFieldName] = bizFileList.Id;
                 attachment[bentitySpec.SizeBfield.EntityFieldName] = fileBytes.Length;
-                attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(fileBytes, HashType.Sha1, BinaryFormatType.ZBase32);
+                attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, fileBytes);
                 attachment[bentitySpec.IndexBfield.EntityFieldName] = temporaryId;
                 attachment.SetDataKey(bentitySpec.HostBfield.EntityBicite, hostKey);
 

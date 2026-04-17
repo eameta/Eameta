@@ -97,21 +97,15 @@ namespace Ea.Web.Data.Maintain
             displayNameText.EntityName = field.Parent.Name;
             displayNameText.FieldName = field.Name;
             OneDimCell titleCell = cellPanel.CreateFormTitle(displayNameText);
-
             if (field.IsMultiple())
             {
-                EntityFieldTextArea textArea = new EntityFieldTextArea();
-                textArea.EntityName = field.Parent.Name;
-                textArea.FieldName = field.Name;
-                cellPanel.CreateFormContent(textArea);
                 titleCell.AddCss(OneDimCellCssName.TitleTop);
-                return;
             }
 
-            EntityFieldInput input = new EntityFieldInput();
-            input.EntityName = field.Parent.Name;
-            input.FieldName = field.Name;
-            cellPanel.CreateFormContent(input);
+            EntityFieldEdit edit = new EntityFieldEdit();
+            edit.EntityName = field.Parent.Name;
+            edit.FieldName = field.Name;
+            cellPanel.CreateFormContent(edit);
         }
     }
 }

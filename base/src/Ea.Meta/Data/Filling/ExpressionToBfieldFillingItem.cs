@@ -96,12 +96,22 @@ namespace Ea.Data.Filling
             string edt = Expression?.GetDisplayPlain(runningContext, ExpressionResource);
             if (string.IsNullOrEmpty(ModelComment))
             {
-                return $"{edt} → {TargetBfield.GetDesigningDisplayName(runningContext)}";
+                return $"{edt} → {TargetBfield.DisplayName.Get(runningContext)}";
             }
             else
             {
-                return $"{edt} → {TargetBfield.GetDesigningDisplayName(runningContext)} | {ModelComment}";
+                return $"{ModelComment} | {edt} → {TargetBfield.DisplayName.Get(runningContext)}";
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected override string InnerGetDesigningPrompt(IRunningContext runningContext)
+        {
+            return $"{Expression} → {TargetBfield.GetDesigningDisplayName(runningContext)}";
         }
     }
 }

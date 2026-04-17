@@ -50,7 +50,7 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [XmlIgnoreValue(NullImageType.EmptyText)]
-        public NullImageType NullImageType
+        public virtual NullImageType NullImageType
         {
             get;
             set;

@@ -303,20 +303,27 @@ if(document.readyState==='loading'){
             using (HtmlWriter writer = new HtmlWriter(sw, reloadPanelClientId))
             {
                 RenderControl(writer);
+
+                // 检测页面脚本加载是否正确（可能是浏览器缓存损坏，需要重新加载页面）
                 if (string.IsNullOrEmpty(reloadPanelClientId))
                 {
-                    // 最后放上单独的JS检查器，请确保页面资源加载完全
-                    writer.RenderInbuiltScript(JS_CHECKER);
+                    if (!InternalResponder.Mold.DisableJs)
+                    {
+                        // 最后放上单独的JS检查器，请确保页面资源加载完全
+                        writer.RenderInbuiltScript(JS_CHECKER);
+                    }
                 }
                 writer.Flush();
             }
 
             if (string.IsNullOrEmpty(reloadPanelClientId))
             {
+                // 完整渲染时，按html响应
                 context.Response.ContentType = "text/html; charset=utf-8";
             }
             else
             {
+                // 部分渲染时，按简单文本响应
                 context.Response.ContentType = "text/plain; charset=utf-8";
             }
         }

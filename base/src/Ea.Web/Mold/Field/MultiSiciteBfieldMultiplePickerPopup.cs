@@ -1,12 +1,7 @@
-﻿using Ea.Data;
-using Ea.Data.Expressive;
+﻿using Ea.Data.Expressive;
 using Ea.Data.Expressive.Normal;
-using Ea.Data.Inner;
 using Ea.Data.Interactive;
-using Ea.Json;
-using Ea.Web.Mold.Entitic;
 using Ea.Web.Responsive;
-using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
 using System;
@@ -154,9 +149,6 @@ namespace Ea.Web.Mold.Field
                 current.SetMulti(Inquiry.List(criteria, ref pagingInfo));
                 current.Set(pagingInfo.ToWritable());
             }
-
-            CheckBoxListOptions checkBoxListOptions = current.Get<CheckBoxListOptions>();
-            current.Set(new BatchChoice(checkBoxListOptions.Name, ClientId, UniqueId, true));
         }
 
         /// <summary>
@@ -169,10 +161,7 @@ namespace Ea.Web.Mold.Field
             base.DataResourceInitialize(parent, current);
             bool isTree = GetQueryBentity().Entity.Tree != null;
             object[] specs = GetQueryBentity().ToSpecs();
-            current.Add<SinglePickerOptions>()
-                .Add<RadioListOptions>()
-                .Add<BentityRuntimeAccess>()
-                .Add<BatchChoice>()
+            current.Add<BentityRuntimeAccess>()
                 .AddMulti<Edata>(specs)
                 .Add<ExpressionResource>();
             if (!isTree)
@@ -186,11 +175,19 @@ namespace Ea.Web.Mold.Field
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="writer"></param>
-        protected override void RenderChildren(HtmlWriter writer)
+        protected internal override void PreRender()
         {
-            base.RenderChildren(writer);
-            RenderBatchChoiceInput(writer);
+            base.PreRender();
+
+            MultiplePickerOptions pickerOptions = DataContext.Get<MultiplePickerOptions>();
+            MultiSiciteBfieldMultiplePickerPopupResponderExtension msbmppre = (MultiSiciteBfieldMultiplePickerPopupResponderExtension)ResponderExtension;
+
+            JavascriptBuilder jsBuilder = new JavascriptBuilder()
+                .Append("window.").Append(pickerOptions.ClientSelector).Append(" = new Ea.Data.MultiSiciteBfieldSelector(")
+                .String(pickerOptions.Picker)
+                .CommaString(pickerOptions.Arg)
+                .Append(");");
+            Script.RegisterBeforeJs(jsBuilder.ToString());
         }
 
         /// <summary>

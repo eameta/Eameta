@@ -1,6 +1,7 @@
 ﻿using Ea.Data;
 using Ea.Data.FileStoring;
 using Ea.Web.Appearance;
+using Ea.Web.Data.File;
 using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;

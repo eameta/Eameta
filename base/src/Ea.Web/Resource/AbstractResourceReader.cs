@@ -49,7 +49,7 @@ namespace Ea.Web.Resource
         /// <returns></returns>
         protected virtual string GetStamp(IRunningContext runningContext, WebResource webResource)
         {
-            return HashUtil.Compute(ReadBytes(runningContext, webResource), HashType.Sha1, BinaryFormatType.ZBase32);
+            return HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, ReadBytes(runningContext, webResource));
         }
     }
 }

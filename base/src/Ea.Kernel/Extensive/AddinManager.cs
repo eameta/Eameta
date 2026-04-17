@@ -1,4 +1,15 @@
-﻿using System;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -31,10 +42,7 @@ namespace Ea.Extensive
 
         private readonly KernelProperties properties;
 
-        private readonly ConcurrentDirectoryManager concurrentDirectories;
-
         private readonly List<string> logs = new List<string>();
-        private readonly string logFilePath;
 
         /// <summary>
         /// 插件管理器
@@ -51,9 +59,6 @@ namespace Ea.Extensive
 
             this.properties = properties;
 
-            string logDirectory = this.properties.EraConfigLogsAddinsDirectory;
-            logFilePath = Path.Combine(logDirectory, "Register.log");
-
             /*
              * 插件管理在初始化时可能发生异常，这时候如果直接抛出异常将导致平台无法顺利启动，
              * 所以考虑在不打断平台启动的前提下，将异常记录下来。
@@ -66,38 +71,7 @@ namespace Ea.Extensive
             Register(this.properties.ConfigurationSection.AddinSources, minLoading, registerLogger);
             stopwatch.Stop();
             timeConsuming = stopwatch.Elapsed;
-
-            if (this.properties.ConfigurationSection.Debug)
-            {
-                //WriteDebug(registerLogger);
-            }
-
-            string concurrentDirectory = Path.Combine(this.properties.EraConfigAddinsDirectory, "conc_dirs");
-            Util.EnsureDirectory(concurrentDirectory, false);
-            concurrentDirectories = new ConcurrentDirectoryManager(concurrentDirectory);
         }
-
-        #region 写入调试信息
-
-        /// <summary>
-        /// 写入调试信息
-        /// </summary>
-        /// <param name="logger"></param>
-        private void WriteDebug(InterceptLogger logger)
-        {
-            string filePath = Path.Combine(properties.EraConfigAddinsDirectory, "Addins.txt");
-            StringBuilder builder = new StringBuilder();
-            foreach (Addin addin in Addins)
-            {
-                builder.AppendLine(addin.Assembly.FullName);
-            }
-
-            builder.AppendLine().AppendLine("=== logs ===").AppendLine(logger.ToString());
-
-            File.WriteAllText(filePath, builder.ToString());
-        }
-
-        #endregion
 
         #region 注册插件
 
@@ -385,14 +359,6 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// 可并发的目录管理器
-        /// </summary>
-        public ConcurrentDirectoryManager ConcurrentDirectories
-        {
-            get { return concurrentDirectories; }
-        }
-
-        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
@@ -424,13 +390,6 @@ namespace Ea.Extensive
             foreach(string log in logs)
             {
                 builder.AppendLine(log);
-            }
-
-            builder.AppendLine().AppendLine("======= Register Log File =======")
-                .AppendLine(logFilePath);
-            if (File.Exists(logFilePath))
-            {
-                builder.AppendLine(File.ReadAllText(logFilePath));
             }
 
             return builder.ToString();

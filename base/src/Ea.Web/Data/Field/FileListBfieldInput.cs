@@ -87,7 +87,7 @@ namespace Ea.Web.Data.Field
             {
                 foreach (Edata fileData in Service<IBentitySpecService>().GetValid<BentityFileBentitySpec>().GetAll(RunningContext, host.DataKey, Bfield.Id))
                 {
-                    clientOptions.Currents.Add(UploadFile.CreateByAttachment(RunningContext, fileData));
+                    clientOptions.Currents.Add(UploadFile.CreateByAttachment(RunningContext, fileData, Request));
                 }
             }
         }

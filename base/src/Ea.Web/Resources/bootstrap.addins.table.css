@@ -4,6 +4,15 @@
 .table {
 }
 
+    /* 淡化行（用于筛选突出结果） */
+    .table > tbody > tr {
+        transform: translateZ(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .table > tbody > tr.subtle {
+        opacity: 0.15;
+    }
+
 /*
     修正thead和tbody交换顺序导致的混乱
 */
@@ -13,20 +22,22 @@
 
 
 /* 表头冻结 */
-.table > thead {
-    background-color: #fff;
-}
+    .table > thead {
+        background-color: var(--bs-light);
+    }
     .table > thead.frozing {
+        background-color: var(--bs-light) !important;
         box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 20%) !important;
     }
 
     /* 表脚冻结 */
     .table > tfoot {
-        background-color: #fff;
+        background-color: var(--bs-light);
     }
-    .table > tfoot.frozing {
-        box-shadow: 0 -0.125rem 0.3rem rgb(0 0 0 / 20%) !important;
-    }
+        .table > tfoot.frozing {
+            background-color: var(--bs-light) !important;
+            box-shadow: 0 -0.125rem 0.3rem rgb(0 0 0 / 20%) !important;
+        }
         /* 表脚背景色 */
         .table > tfoot > tr > td {
             background-color: rgba(var(--bs-success-rgb), 0.04);
@@ -35,7 +46,7 @@
 
     /* 表体冻结 */
     .table td.frozing {
-        background-color: var(--bs-light);
+        background-color: var(--bs-light)!important;
         z-index: 2;
     }
 

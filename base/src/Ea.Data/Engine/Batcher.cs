@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
+using System.Data.SqlClient;
 using System.Reflection;
 using System.Text;
 using Ea.Data.SqlCommand;
@@ -107,6 +109,17 @@ namespace Ea.Data.Engine
                     Logger.DebugFormat("ExecuteNonQuery return {0}.", returnCode);
                 }
                 return returnCode;
+            }
+            catch(DbException ex)
+            {
+                // 降级处理违反唯一约束异常，仅作为数据验证异常
+                if (factory.Driver.IsUniqueConstraintViolation(ex))
+                {
+                    throw new ValidatingException("已存在相同数据！", ex);
+                }
+
+                Logger.Error(BuildSql(command), ex);
+                throw;
             }
             catch (Exception ex)
             {

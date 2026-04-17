@@ -197,7 +197,7 @@ namespace Ea.Data
             // MySql索引名称的长度不能超过64字符
             // SQL SERVER的索引名称的长度限制是128个字符
             // 为了减少索引名称长度，所以对Hash值进行截短
-            PhysicalName = $"{physicalPrefix}{HashUtil.Compute(builder.ToString(), HashType.Md5, BinaryFormatType.ZBase32)}";
+            PhysicalName = $"{physicalPrefix}{HashUtil.Compute(HashType.Md5, BinaryFormatType.ZBase32, builder.ToString())}";
         }
 
         /// <summary>
@@ -223,19 +223,19 @@ namespace Ea.Data
             List<string> items = new List<string>();
             foreach (EntityIndexField indexField in Fields)
             {
-                items.Add(indexField.FieldName + " " + (indexField.IsDesc ? "↓" : string.Empty));
+                items.Add(indexField.FieldName + (indexField.IsDesc ? "↓" : string.Empty));
             }
 
             if (Includes != null && Includes.Length > 0)
             {
                 foreach (string include in Includes)
                 {
-                    items.Add(include + " *");
+                    items.Add(include + "*");
                 }
             }
 
             StringBuilder builder = new StringBuilder();
-            builder.Append("(").Append(CUtil.Join(items, Formatter.COMMA_SPACE)).Append(")");
+            builder.Append(EntityName).Append("(").Append(CUtil.Join(items, Formatter.COMMA_SPACE)).Append(")");
 
             return builder.ToString();
         }

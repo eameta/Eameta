@@ -1,5 +1,18 @@
-﻿using Microsoft.Extensions.Caching.Memory;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Microsoft.Extensions.Caching.Memory;
 using System;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace Ea.Data
 {
@@ -11,6 +24,14 @@ namespace Ea.Data
     {
         private IDataIslandPersistence persistence;
         private MemoryCache cache;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        internal IDataIslandPersistence Persistence
+        {
+            get => persistence;
+        }
 
         /// <summary>
         /// 直接创建数据岛
@@ -121,9 +142,24 @@ namespace Ea.Data
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="dataIsland"></param>
+        public async Task SaveAsync(IRunningContext runningContext, IDataIsland dataIsland)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(dataIsland), dataIsland);
+            await persistence.SaveAsync(runningContext, dataIsland);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
         protected override void OnStart(IRunningContext runningContext)
         {
-            persistence = new DataIslandFilePersistence();
+            // 数据岛属于短效临时数据，放在run目录中（区别于缓存数据）
+            // 分布式部署时，应采用分布式内存服务统一存储
+            string objectPoolKey = "DataIsland.ldb";
+            persistence = (DataIslandFilePersistence)runningContext.Kernel.ObjectPool.EnsureGet(objectPoolKey, () => new DataIslandFilePersistence(Path.Combine(runningContext.Kernel.Properties.RunDirectory, objectPoolKey)));
 
             KernelConfiguration configuration = KernelConfiguration.GetCurrent(runningContext.Kernel);
             MemoryCacheOptions cacheOptions = new MemoryCacheOptions

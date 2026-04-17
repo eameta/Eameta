@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Data.SqlClient;
 using System.Text;
 using Ea.Data.Engine;
@@ -577,6 +578,27 @@ namespace Ea.Data.Driver
         }
 
         #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public override bool IsUniqueConstraintViolation(DbException ex)
+        {
+            if (!string.IsNullOrEmpty(ex.SqlState) && ex.SqlState.StartsWith("23"))
+            {
+                return true;
+            }
+
+            return ex switch
+            {
+                // SQL Server (Microsoft.Data.SqlClient)
+                SqlException sqlEx => sqlEx.Number == 2627 || sqlEx.Number == 2601,
+
+                _ => false
+            };
+        }
 
         #region 数据库架构类语句
 

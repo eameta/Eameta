@@ -1,4 +1,15 @@
-﻿using Ea.Properties;
+﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Properties;
 using Ea.Security;
 using Ea.Text;
 using System;
@@ -266,7 +277,7 @@ public sealed class DigitalIdentityCredential: DigitalIdentityCredentialSlim
         string signatureBase64 = parts[1];
         byte[] signatureBytes = Base64UrlSafe.GetBytes(signatureBase64);
         string publicKey = PublicKeys[credential.Version];
-        credential.Verified = Sm2Crypt.VerifySignGm(bodyBytes, signatureBytes, publicKey);
+        credential.Verified = Sm2Crypt.VerifySignGm(publicKey, bodyBytes, signatureBytes);
 
         // 验证简化版签名
         if (credential.Verified)
