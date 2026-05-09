@@ -279,18 +279,14 @@ namespace Ea.Net
 
             foreach (string nameValue in nameValues)
             {
-                string[] nv = nameValue.Split('=');
-                if (nv.Length == 1)
+                int firstEqual = nameValue.IndexOf('=');
+                if (firstEqual >= 0 )
                 {
-                    InnerAdd(HttpUtil.UrlDecode(nv[0]), String.Empty, false);
-                }
-                else if (nv.Length == 2)
-                {
-                    InnerAdd(HttpUtil.UrlDecode(nv[0]), HttpUtil.UrlDecode(nv[1]), false);
+                    InnerAdd(HttpUtil.UrlDecode(nameValue[..firstEqual]), HttpUtil.UrlDecode(nameValue[(firstEqual + 1)..]), false);
                 }
                 else
                 {
-                    throw new ArgumentOutOfRangeException("queryString", nameValue, String.Empty);
+                    throw new ArgumentOutOfRangeException(nameof(queryString), nameValue, String.Empty);
                 }
             }
 

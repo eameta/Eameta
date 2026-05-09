@@ -112,7 +112,7 @@ namespace Ea.Web.Data.File
 
             if (fileStorage is IFileUrlAccess fileUrlAccess)
             {
-                return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName)));
+                return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName), null));
             }
 
             throw new NotSupportedException(string.Format("\"{0}\" has not any Access interface.", fileStorage.GetType()));
@@ -155,7 +155,13 @@ namespace Ea.Web.Data.File
 
             if (fileStorage is IFileUrlAccess fileUrlAccess)
             {
-                htmlA.Href = fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName));
+                FileUrlOptions fileUrlOptions = null;
+                if (isDownload)
+                {
+                    fileUrlOptions = new FileUrlOptions(true, bentityFileBentitySpec.GetFileNameWithExtension(fileData));
+                }
+
+                htmlA.Href = fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName), fileUrlOptions);
                 return;
             }
         }

@@ -22,7 +22,7 @@ namespace Ea
     /// </summary>
     [ProtoContract]
     [TypeAbbreviation(nameof(DataKey))]
-    public struct DataKey
+    public readonly struct DataKey
     {
         /// <summary>
         /// 空值
@@ -33,9 +33,6 @@ namespace Ea
         private readonly int entitySn;
         [ProtoMember(2)]
         private readonly Comb id;
-
-        private string toStringCache;
-        private byte[] toByteArrayCache;
 
         /// <summary>
         /// 初始化
@@ -54,9 +51,6 @@ namespace Ea
                 this.entitySn = entitySn;
                 this.id = id;
             }
-
-            toStringCache = null;
-            toByteArrayCache = null;
         }
 
         /// <summary>
@@ -100,18 +94,21 @@ namespace Ea
         }
 
         /// <summary>
+        /// 实现 IEquatable<T> 避免装箱
+        /// </summary>
+        public readonly bool Equals(DataKey other)
+        {
+            return entitySn == other.entitySn && id == other.id;
+        }
+
+        /// <summary>
         /// 重载Equals()
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
         public override readonly bool Equals(object obj)
         {
-            if (obj is null || obj is not DataKey dataKey)
-            {
-                return false;
-            }
-
-            return dataKey.entitySn == entitySn && dataKey.id == id;
+            return obj is DataKey dataKey && Equals(dataKey);
         }
 
         /// <summary>
@@ -120,11 +117,7 @@ namespace Ea
         /// <returns></returns>
         public override readonly int GetHashCode()
         {
-            if (entitySn <= 0 || id == Comb.Empty)
-            {
-                return 0;
-            }
-            return entitySn.GetHashCode() ^ id.GetHashCode();
+            return HashCode.Combine(entitySn, id);
         }
 
         /// <summary>
@@ -155,7 +148,7 @@ namespace Ea
         /// <returns></returns>
         public override string ToString()
         {
-            return toStringCache ??= String.Concat(EntitySn, ".", Plain.Serialize(id));
+            return $"{entitySn}.{id}";
         }
 
         /// <summary>
@@ -164,14 +157,10 @@ namespace Ea
         /// <returns></returns>
         public byte[] ToByteArray()
         {
-            if (toByteArrayCache == null)
-            {
-                byte[] bytes = new byte[20];
-                Array.Copy(BitConverter.GetBytes(EntitySn), bytes, 4);
-                Array.Copy(Id.ToByteArray(), 0, bytes, 4, 16);
-                toByteArrayCache = bytes;
-            }
-            return toByteArrayCache;
+            byte[] bytes = new byte[20];
+            Array.Copy(BitConverter.GetBytes(EntitySn), 0, bytes, 0, 4);
+            Array.Copy(id.ToByteArray(), 0, bytes, 4, 16);
+            return bytes;
         }
 
         #region 简单序列化

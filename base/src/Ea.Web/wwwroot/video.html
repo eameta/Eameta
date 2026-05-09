@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频播放器</title>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const url = params.get("url");
+        const ext = params.get("ext");
+
+        if (!url || !ext) {
+            alert("缺少参数 url / ext");
+            throw "";
+        }
+
+        // 非 MP4 → 直接用原生播放器
+        if (ext !== ".mp4") {
+            location.href = `./plyr/3.7.8/plyr.html?url=${encodeURIComponent(url)}`;
+        }
+        else {
+            // 检测浏览器是否支持 H.264 解码
+            function checkH264Support() {
+                const v = document.createElement("video");
+                const canPlay = v.canPlayType('video/mp4; codecs="avc1.4D401E,mp4a.40.2"');
+                return canPlay === "probably" || canPlay === "maybe";
+            }
+
+            // 支持 → 原生；不支持 → 软解
+            if (checkH264Support()) {
+                location.href = `./plyr/3.7.8/plyr.html?url=${encodeURIComponent(url)}`;
+            } else {
+                location.href = `./ffmpeg/0.12.10/ffmpeg.html?url=${encodeURIComponent(url)}`;
+            }
+        }
+    </script>
+</head>
+<body>
+    <div style="background:#000;color:#fff;height:100vh;display:flex;align-items:center;justify-content:center;">
+        <h3>正在为您选择最佳播放器...</h3>
+    </div>
+</body>
+</html>

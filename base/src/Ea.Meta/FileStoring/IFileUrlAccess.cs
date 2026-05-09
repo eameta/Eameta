@@ -15,19 +15,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Ea.FileStoring
+namespace Ea.FileStoring;
+
+/// <summary>
+/// 
+/// </summary>
+public interface IFileUrlAccess
 {
     /// <summary>
     /// 
     /// </summary>
-    public interface IFileUrlAccess
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="fileIndexId"></param>
-        /// <returns></returns>
-        string GetUrl(IRunningContext runningContext, Comb fileIndexId);
-    }
+    /// <param name="runningContext"></param>
+    /// <param name="fileIndexId"></param>
+    /// <param name="options"></param>
+    /// <returns></returns>
+    string GetUrl(IRunningContext runningContext, Comb fileIndexId, FileUrlOptions options);
 }

@@ -77,7 +77,7 @@ viewer.mount(container);
 
         if (fileStorage is IFileUrlAccess fileUrlAccess)
         {
-            return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName)));
+            return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName), null));
         }
 
         throw new NotSupportedException(string.Format("\"{0}\" has not any Access interface.", fileStorage.GetType()));

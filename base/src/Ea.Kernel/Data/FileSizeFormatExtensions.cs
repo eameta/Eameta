@@ -29,7 +29,7 @@ namespace Ea.Data
         /// <returns></returns>
         public static string ToFileSizeIec(this long bytes)
         {
-            string[] units = { "B", "KiB", "MiB", "GiB", "TiB", "PiB" };
+            string[] units = { "B", "KB", "MB", "GB", "TB", "PB" };
             if (bytes <= 0) return "0 B";
 
             var unitIndex = 0;
@@ -53,7 +53,7 @@ namespace Ea.Data
         /// <returns></returns>
         public static string ToFileSizeIec(this int bytes)
         {
-            string[] units = { "B", "KiB", "MiB", "GiB", "TiB", "PiB" };
+            string[] units = { "B", "KB", "MB", "GB", "TB", "PB" };
             if (bytes <= 0) return "0 B";
 
             var unitIndex = 0;

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin">
+    <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp">
+    <title>H.264 视频播放器（音视频同步）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #cv {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        #tip {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #fff;
+            font-size: 14px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div id="tip">加载中...</div>
+    <canvas id="cv"></canvas>
+    <audio id="audio" controls style="position:absolute;bottom:0;left:0;right:0;margin:auto;width:80%;opacity:0.7;"></audio>
+
+    <script src="./ffmpeg.js"></script>
+    <script>
+        const tip = document.getElementById('tip');
+        const canvas = document.getElementById('cv');
+        const ctx = canvas.getContext('2d');
+        const audio = document.getElementById('audio');
+        const params = new URLSearchParams(location.search);
+        const videoUrl = params.get('url');
+
+        const WIDTH = 1280;
+        const HEIGHT = 720;
+        const FPS = 30;
+        const FRAME_SIZE = WIDTH * HEIGHT * 4;
+
+        let allFrames = null;
+        let frameIndex = 0;
+        let playing = true; // 播放开关
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!videoUrl) { tip.innerText = '缺少 ?url=视频地址'; return; }
+
+            try {
+                tip.innerText = '初始化 FFmpeg...';
+                const { FFmpeg } = FFmpegWASM;
+                const ffmpeg = new FFmpeg();
+
+                await ffmpeg.load({
+                    coreURL: './ffmpeg-core.js',
+                    wasmURL: './ffmpeg-core.wasm'
+                });
+
+                tip.innerText = '下载视频...';
+                const resp = await fetch(videoUrl);
+                const buf = await resp.arrayBuffer();
+                await ffmpeg.writeFile('input.mp4', new Uint8Array(buf));
+
+                // 提取音频
+                tip.innerText = '提取声音中...';
+                await ffmpeg.exec(['-i', 'input.mp4', '-q:a', '0', 'audio.mp3']);
+                const audioData = await ffmpeg.readFile('audio.mp3');
+                const audioBlob = new Blob([audioData], { type: 'audio/mp3' });
+                audio.src = URL.createObjectURL(audioBlob);
+
+                // 解码视频
+                tip.innerText = '解码视频中...';
+                await ffmpeg.exec([
+                    '-i', 'input.mp4',
+                    '-f', 'rawvideo',
+                    '-pix_fmt', 'rgba',
+                    '-vf', `scale=${WIDTH}:${HEIGHT}`,
+                    '-r', FPS.toString(),
+                    'output.rgba'
+                ]);
+
+                tip.innerText = '加载帧数据...';
+                allFrames = await ffmpeg.readFile('output.rgba');
+                canvas.width = WIDTH;
+                canvas.height = HEIGHT;
+
+                // 声音结束 → 停止视频
+                audio.onended = () => {
+                    playing = false;
+                    tip.innerText = '✅ 播放完毕';
+                };
+
+                // 开始播放
+                tip.innerText = '▶ 播放中';
+                audio.play();
+                startPlayLoop();
+            } catch (e) {
+                console.error(e);
+                tip.innerText = '播放失败：' + e.message;
+            }
+        });
+
+        // 视频逐帧播放
+        function startPlayLoop() {
+            if (!playing || !allFrames) return;
+
+            const offset = frameIndex * FRAME_SIZE;
+            const frameData = allFrames.slice(offset, offset + FRAME_SIZE);
+
+            // 播放到最后一帧 → 停止
+            if (frameData.length < FRAME_SIZE) {
+                playing = false;
+                tip.innerText = '✅ 播放完毕';
+                return;
+            }
+
+            const imgData = ctx.createImageData(WIDTH, HEIGHT);
+            imgData.data.set(frameData);
+            ctx.putImageData(imgData, 0, 0);
+
+            frameIndex++;
+            setTimeout(startPlayLoop, 1000 / FPS);
+        }
+    </script>
+</body>
+</html>

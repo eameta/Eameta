@@ -120,7 +120,7 @@ namespace Ea.Web.Data.File
                 case FileExtension.OGG:
                 case FileExtension.WAV:
                 case FileExtension.WEBM:
-                    ProcessVideo(fileData);
+                    ProcessVideo(bentitySpec, fileData);
                     return;
 
                 case FileExtension.DOCX:
@@ -183,13 +183,15 @@ namespace Ea.Web.Data.File
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="bentitySpec"></param>
         /// <param name="fileData"></param>
-        private void ProcessVideo(Edata fileData)
+        private void ProcessVideo(BentityFileBentitySpec bentitySpec, Edata fileData)
         {
             SetTarget(AnchorTarget.Modal);
             SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
-            SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("plyr/3.7.8/plyr.html");
-            urlBuilder.Add("url", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase));
+            SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("video.html");
+            urlBuilder.Add("url", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                .Add("ext", fileData.GetString(bentitySpec.ExtensionBfield.EntityFieldName));
             Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
         }
 

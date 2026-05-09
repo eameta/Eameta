@@ -40,7 +40,7 @@ namespace Ea
     /// 0DDFEC5F-FB71-49B7-BD22-AC6A011BE42D
     /// </remarks>
     [ProtoContract]
-    public struct Comb: IComparable, IComparable<Comb>, IEquatable<Comb>, IXmlIgnoreDynamic
+    public readonly struct Comb: IComparable, IComparable<Comb>, IEquatable<Comb>, IXmlIgnoreDynamic
     {
         private static readonly char[] HexChars = "0123456789abcdef".ToCharArray();
 
@@ -91,13 +91,9 @@ namespace Ea
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
-        public override bool Equals(object obj)
+        public override readonly bool Equals(object obj)
         {
-            if (obj is Comb comb)
-            {
-                return guid.Equals(comb.guid);
-            }
-            return false;
+            return obj is Comb comb && Equals(comb);
         }
 
         /// <summary>
@@ -114,7 +110,7 @@ namespace Ea
         /// 
         /// </summary>
         /// <returns></returns>
-        public override int GetHashCode()
+        public override readonly int GetHashCode()
         {
             return guid.GetHashCode();
         }
@@ -123,7 +119,7 @@ namespace Ea
         /// 
         /// </summary>
         /// <returns></returns>
-        public override string ToString()
+        public override readonly string ToString()
         {
             byte[] bytes = guid.ToByteArray();
             char[] chars = new char[bytes.Length * 2];
@@ -141,7 +137,7 @@ namespace Ea
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public int CompareTo(object value)
+        public readonly int CompareTo(object value)
         {
             if (value == null)
             {
@@ -155,7 +151,7 @@ namespace Ea
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public int CompareTo(Comb value)
+        public readonly int CompareTo(Comb value)
         {
             Span<byte> bytes1 = stackalloc byte[16];
             Span<byte> bytes2 = stackalloc byte[16];
@@ -180,7 +176,7 @@ namespace Ea
         /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
-        public Comb ChangeDateTime(DateTime dateTime)
+        public readonly Comb ChangeDateTime(DateTime dateTime)
         {
             return new Comb(ReplaceDateTimeImpl(guid, dateTime));
         }
@@ -189,7 +185,7 @@ namespace Ea
         /// 
         /// </summary>
         /// <returns></returns>
-        public DateTime GetDateTime()
+        public readonly DateTime GetDateTime()
         {
             return GetDateTimeImpl(guid.ToByteArray());
         }
@@ -198,7 +194,7 @@ namespace Ea
         /// 
         /// </summary>
         /// <returns></returns>
-        public byte[] ToByteArray()
+        public readonly byte[] ToByteArray()
         {
             return guid.ToByteArray();
         }
@@ -207,7 +203,7 @@ namespace Ea
         /// 
         /// </summary>
         /// <returns></returns>
-        public Guid ToGuid()
+        public readonly Guid ToGuid()
         {
             return guid;
         }
@@ -217,7 +213,7 @@ namespace Ea
         /// </summary>
         /// <param name="target"></param>
         /// <returns></returns>
-        public Comb Xor(Comb target)
+        public readonly Comb Xor(Comb target)
         {
             byte[] bytes1 = ToByteArray();
             byte[] bytes2 = target.ToByteArray();
@@ -234,7 +230,7 @@ namespace Ea
         /// </summary>
         /// <param name="targets"></param>
         /// <returns></returns>
-        public Comb Xor(params object[] targets)
+        public readonly Comb Xor(params object[] targets)
         {
             return Xor(Comb.NewComb(targets));
         }
@@ -242,7 +238,7 @@ namespace Ea
         /// <summary>
         /// 
         /// </summary>
-        bool IXmlIgnoreDynamic.IsXmlIgnore
+        readonly bool IXmlIgnoreDynamic.IsXmlIgnore
         {
             get => IsEmpty;
         }

@@ -173,27 +173,45 @@ namespace Ea.Aliyun.Oss
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="fileIndexId"></param>
+        /// <param name="options"></param>
         /// <returns></returns>
-        public string GetUrl(IRunningContext runningContext, Comb fileIndexId)
+        public string GetUrl(IRunningContext runningContext, Comb fileIndexId, FileUrlOptions options)
         {
-            string key = GetKey(GetFileIndexData(runningContext, fileIndexId));
+            Edata edata = GetFileIndexData(runningContext, fileIndexId);
+            string key = GetKey(edata);
             if (DiskCustom.IsPublicRead)
             {
-                if (!String.IsNullOrEmpty(DiskCustom.BindingDomain))
+                if (options == null || !options.Download)
                 {
-                    return DiskCustom.BindingDomain + "/" + key;
+                    if (!string.IsNullOrEmpty(DiskCustom.BindingDomain))
+                    {
+                        return DiskCustom.BindingDomain + "/" + key;
+                    }
+                    else
+                    {
+                        return DiskCustom.Domain + "/" + key;
+                    }
+                }
+            }
+
+            OssClient client = DiskCustom.CreateClient();
+            var request = new GeneratePresignedUriRequest(DiskCustom.BucketName, key, SignHttpMethod.Get);
+            request.Expiration = DateTime.Now.AddMinutes(DiskCustom.ReadSignExpiry);
+            if (options != null && options.Download)
+            {
+                string disposition;
+                if (string.IsNullOrWhiteSpace(options.FileName))
+                {
+                    disposition = "attachment";
                 }
                 else
                 {
-                    return DiskCustom.Domain + "/" + key;
+                    disposition = $"attachment;filename={Uri.EscapeDataString(options.FileName)};filename*=UTF-8''{Uri.EscapeDataString(options.FileName)}";
                 }
+                request.AddQueryParam("response-content-disposition", disposition);
             }
-            else
-            {
-                OssClient client = DiskCustom.CreateClient();
-                Uri uri = client.GeneratePresignedUri(DiskCustom.BucketName, key, DateTime.Now.AddMinutes(DiskCustom.ReadSignExpiry));
-                return uri.AbsoluteUri;
-            }
+            Uri uri = client.GeneratePresignedUri(request);
+            return uri.AbsoluteUri;
         }
 
         /// <summary>
