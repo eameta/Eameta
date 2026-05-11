@@ -205,8 +205,6 @@ namespace Ea.Acting
 
             string evaluatedUrl = new DynamicText(Url).Evaluate(runningContext, expressionContext);
 
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
-
             HttpRequestMessage request = new HttpRequestMessage();
             request.Method = WebRequestOptions.GetMethod(Method, SpecialMethod);
             request.RequestUri = new Uri(evaluatedUrl, UriKind.RelativeOrAbsolute);
@@ -249,7 +247,7 @@ namespace Ea.Acting
 
             // 请求内容（附件）
 
-            HttpClient httpClient = new(httpClientHandler);
+            HttpClient httpClient = runningContext.Kernel.CreateHttpClient();
 
             // 处理
             try

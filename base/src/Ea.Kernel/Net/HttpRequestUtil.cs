@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -33,41 +34,29 @@ namespace Ea.Net
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="url"></param>
         /// <returns></returns>
-        public static string GetString(string url)
+        public static string GetString(Kernel kernel, string url)
         {
+            ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckEmpty(nameof(url), url);
 
             WebRequestOptions options = new WebRequestOptions();
             options.Method = WebRequestMethod.Get;
-            return RequestStringInternal(url, Encoding.UTF8, options);
+            return RequestStringInternal(kernel, url, Encoding.UTF8, options);
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="httpClientFactory"></param>
-        /// <param name="url"></param>
-        /// <returns></returns>
-        public static async Task<string> GetString(IHttpClientFactory httpClientFactory, string url)
-        {
-            ArgumentValidation.CheckNull(nameof(httpClientFactory), httpClientFactory);
-            ArgumentValidation.CheckEmpty(nameof(url), url);
-
-            WebRequestOptions options = new WebRequestOptions();
-            options.Method = WebRequestMethod.Get;
-            return RequestStringInternal(url, Encoding.UTF8, options);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="url"></param>
         /// <param name="postData"></param>
         /// <returns></returns>
-        public static string PostString(string url, string postData)
+        public static string PostString(Kernel kernel, string url, string postData)
         {
+            ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckEmpty(nameof(url), url);
 
             WebRequestOptions options = new WebRequestOptions();
@@ -76,36 +65,39 @@ namespace Ea.Net
             {
                 options.PostData = Encoding.UTF8.GetBytes(postData);
             }
-            return RequestStringInternal(url, Encoding.UTF8, options);
+            return RequestStringInternal(kernel, url, Encoding.UTF8, options);
         }
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="url"></param>
         /// <param name="resultEncoding"></param>
         /// <param name="options"></param>
         /// <returns></returns>
-        public static string RequestString(string url, Encoding resultEncoding, WebRequestOptions options)
+        public static string RequestString(Kernel kernel, string url, Encoding resultEncoding, WebRequestOptions options)
         {
+            ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckEmpty(nameof(url), url);
             ArgumentValidation.CheckNull(nameof(resultEncoding), resultEncoding);
             ArgumentValidation.CheckNull(nameof(options), options);
-            return RequestStringInternal(url, resultEncoding, options);
+            return RequestStringInternal(kernel, url, resultEncoding, options);
         }
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="url"></param>
         /// <param name="options"></param>
         /// <returns></returns>
-        public static byte[] Request(string url, WebRequestOptions options)
+        public static byte[] Request(Kernel kernel, string url, WebRequestOptions options)
         {
             ArgumentValidation.CheckEmpty(nameof(url), url);
             ArgumentValidation.CheckNull(nameof(options), options);
 
-            Stream responseStream = RequestInternal(url, options);
+            Stream responseStream = RequestInternal(kernel, url, options);
             if (responseStream == null)
             {
                 return null;
@@ -119,30 +111,34 @@ namespace Ea.Net
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="url"></param>
         /// <param name="options"></param>
         /// <returns></returns>
-        public static HttpResponseMessage GetResponse(string url, WebRequestOptions options)
+        public static HttpResponseMessage GetResponse(Kernel kernel, string url, WebRequestOptions options)
         {
+            ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckEmpty(nameof(url), url);
             ArgumentValidation.CheckNull(nameof(options), options);
-            return GetResponseImpl(url, options);
+            return GetResponseImpl(kernel, url, options);
         }
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="url"></param>
         /// <param name="resultEncoding"></param>
         /// <param name="options"></param>
         /// <returns></returns>
-        private static string RequestStringInternal(string url, Encoding resultEncoding, WebRequestOptions options)
+        private static string RequestStringInternal([NotNull] Kernel kernel, string url, Encoding resultEncoding, WebRequestOptions options)
         {
+            Debug.AssertIsNotNull(kernel);
             Debug.AssertIsNotEmpty(url);
             Debug.AssertIsNotNull(resultEncoding);
             Debug.AssertIsNotNull(options);
 
-            Stream responseStream = RequestInternal(url, options);
+            Stream responseStream = RequestInternal(kernel, url, options);
             if (responseStream == null)
             {
                 return null;
@@ -170,9 +166,9 @@ namespace Ea.Net
         /// <param name="url"></param>
         /// <param name="options"></param>
         /// <returns></returns>
-        private static Stream RequestInternal(string url, WebRequestOptions options)
+        private static Stream RequestInternal(Kernel kernel, string url, WebRequestOptions options)
         {
-            Stream responseStream = GetResponseImpl(url, options).Content.ReadAsStream();
+            Stream responseStream = GetResponseImpl(kernel, url, options).Content.ReadAsStream();
             if (responseStream == null)
             {
                 Logger.WarnFormat("Response null on {0} {1}", options.Method, url);
@@ -183,12 +179,14 @@ namespace Ea.Net
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="url"></param>
         /// <param name="options"></param>
         /// <returns></returns>
-        private static HttpResponseMessage GetResponseImpl(string url, WebRequestOptions options)
+        private static HttpResponseMessage GetResponseImpl(Kernel kernel, string url, WebRequestOptions options)
         {
 #if DEBUG
+            Debug.AssertIsNotNull(kernel);
             Debug.AssertIsNotEmpty(url);
             Debug.AssertIsNotNull(options);
 #endif
@@ -214,7 +212,7 @@ namespace Ea.Net
                 request.Content = new StringContent(string.Empty);
             }
 
-            HttpClient httpClient = new HttpClient(handler);
+            HttpClient httpClient = kernel.CreateHttpClient();
             try
             {
                 if (options.Timeout > 0)

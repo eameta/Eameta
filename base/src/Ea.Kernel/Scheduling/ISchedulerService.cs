@@ -25,12 +25,12 @@ namespace Ea.Scheduling
         /// <summary>
         /// 暂停所有
         /// </summary>
-        void PauseAll();
+        Task PauseAll();
 
         /// <summary>
         /// 恢复所有运行
         /// </summary>
-        void ResumeAll();
+        Task ResumeAll();
 
         /// <summary>
         /// 

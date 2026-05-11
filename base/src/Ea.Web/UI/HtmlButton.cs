@@ -12,12 +12,10 @@
 using System;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using Ea.Data;
-using Ea.Data.Validating;
+using System.Threading.Tasks;
 using Ea.Globalization;
 using Ea.Web.Responsive;
 using Ea.Xml;
-using log4net.Repository.Hierarchy;
 
 namespace Ea.Web.UI
 {
@@ -120,21 +118,32 @@ namespace Ea.Web.UI
 
         #region IPostBackEventHandler 成员
 
-        void IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
+        async Task IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
         {
             if (IsDesigningControl)
             {
                 return;
             }
-            RaisePostBackEvent(eventArgument);
+            await RaisePostBackEvent(eventArgument);
         }
 
         #endregion
 
         /// <summary>
-        /// 提交事件（服务器端）
+        /// 提交事件（服务器端）（只给纯同步逻辑用）
         /// </summary>
-        public event Action<object, ButtonEventArgs> Submit;
+        public event Action<object, ButtonEventArgs> Submit
+        {
+            add { submitSync += value; }
+            remove { submitSync -= value; }
+        }
+
+        private event Action<object, ButtonEventArgs> submitSync;
+
+        /// <summary>
+        /// 提交事件（服务器端）（有await必须用这个）
+        /// </summary>
+        public event Func<object, ButtonEventArgs, Task> SubmitAsync;
 
         /// <summary>
         /// 
@@ -145,6 +154,16 @@ namespace Ea.Web.UI
         {
             ArgumentValidation.CheckNull(nameof(handler), handler);
             Submit += handler;
+            return this;
+        }
+
+        /// <summary>
+        /// 增加异步提交事件
+        /// </summary>
+        public HtmlButton AddSubmitAsync(Func<object, ButtonEventArgs, Task> handler)
+        {
+            ArgumentValidation.CheckNull(nameof(handler), handler);
+            SubmitAsync += handler;
             return this;
         }
 
@@ -173,14 +192,18 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         /// <param name="eventArgument"></param>
-        private void RaisePostBackEvent( string eventArgument )
+        private async Task RaisePostBackEvent( string eventArgument )
         {
             try
             {
                 // 确保数据上下文已经启动，避免在执行回发事件动作时才启动数据上下文初始化动作，导致冲突
                 // 如：数据上下文中的DataIslandBatcher和回发事件中的DataIslandBatcher嵌套冲突。
                 _ = DataContext;
-                Submit?.Invoke(this, new ButtonEventArgs(eventArgument));
+                submitSync?.Invoke(this, new ButtonEventArgs(eventArgument));
+                if (SubmitAsync != null)
+                {
+                    await SubmitAsync.Invoke(this, new ButtonEventArgs(eventArgument));
+                }
                 OnPostBackEventRaised(eventArgument);
             }
             catch(Exception ex)

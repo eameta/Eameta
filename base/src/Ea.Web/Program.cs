@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Nito.AsyncEx;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -71,7 +72,7 @@ namespace Ea.Web
         private static IHostApplicationLifetime lifetime;
         private static string error;
 
-        private static readonly object runtimePackageUpdaterLocker = new object();
+        private static readonly AsyncLock runtimePackageUpdaterLocker = new();
         private static RuntimePackageUpdater runtimePackageUpdater;
 
         /// <summary>
@@ -144,13 +145,14 @@ namespace Ea.Web
         /// <summary>
         /// 升级运行库
         /// </summary>
+        /// <param name="kernel"></param>
         /// <param name="beta"></param>
         /// <param name="debug"></param>
         /// <param name="version"></param>
         /// <param name="site"></param>
-        internal static void Update(bool beta, bool debug, Version version, string site = null)
+        internal static async Task Update(Kernel kernel, bool beta, bool debug, Version version, string site = null)
         {
-            lock (runtimePackageUpdaterLocker)
+            using (await runtimePackageUpdaterLocker.LockAsync())
             {
                 // 已处于升级中
                 if (runtimePackageUpdater != null && !runtimePackageUpdater.IsCompleted && !runtimePackageUpdater.HasError)
@@ -159,7 +161,7 @@ namespace Ea.Web
                 }
 
                 runtimePackageUpdater = new RuntimePackageUpdater(beta, debug, version, site: site);
-                runtimePackageUpdater.Start();
+                await runtimePackageUpdater.Start(kernel);
             }
         }
 

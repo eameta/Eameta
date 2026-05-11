@@ -40,7 +40,7 @@ namespace Ea.Scheduling
         /// <summary>
         /// 暂停
         /// </summary>
-        public async void PauseAll()
+        public async Task PauseAll()
         {
             await scheduler.PauseAll();
         }
@@ -48,9 +48,9 @@ namespace Ea.Scheduling
         /// <summary>
         /// 恢复运行
         /// </summary>
-        public void ResumeAll()
+        public async Task ResumeAll()
         {
-            scheduler.ResumeAll();
+            await scheduler.ResumeAll();
         }
 
         /// <summary>

@@ -38,7 +38,7 @@ public class SseController: ControllerBase
     /// <summary>
     /// 
     /// </summary>
-    private async void PreprocessHttpContextAndAuthenticate()
+    private async Task PreprocessHttpContextAndAuthenticate()
     {
         KernelStatus kernelStatus = KernelStatus.Normal;
         RequestConfiguration requestConfiguration;

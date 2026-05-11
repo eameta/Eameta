@@ -19,13 +19,14 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace Ea.Web.UI
 {
     /// <summary>
     /// 
     /// </summary>
-    internal sealed class Page : Control, INamingContainer, IHttpHandler
+    internal sealed class Page : Control, INamingContainer, IAsyncHttpHandler
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         const string JS_CHECKER = @"(function(){
@@ -242,14 +243,14 @@ if(document.readyState==='loading'){
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="httpContext"></param>
-        void IHttpHandler.ProcessRequest(IRunningContext runningContext, HttpContext httpContext)
+        async Task IAsyncHttpHandler.ProcessRequestAsync(IRunningContext runningContext, HttpContext httpContext)
         {
             Logger.Start($"{httpContext.Raw.Request.Method} {httpContext.Raw.Request.Path}", "Page");
             try
             {
                 _runningContext = runningContext;
                 Principal.SetCurrent(httpContext.User);
-                ProcessRequest(httpContext);
+                await ProcessRequest(httpContext);
             }
             catch (ThreadAbortException)
             {
@@ -265,7 +266,7 @@ if(document.readyState==='loading'){
         /// 
         /// </summary>
         /// <param name="context"></param>
-        private void ProcessRequest(HttpContext context)
+        private async Task ProcessRequest(HttpContext context)
         {
             httpContext = HttpContext.Current;
 
@@ -293,7 +294,7 @@ if(document.readyState==='loading'){
                 Logger.Start("ResumeFormControlAndRaisePostBackEvent", "PostBackProcess");
                 try
                 {
-                    ResumeFormControlAndRaisePostBackEvent(request);
+                    await ResumeFormControlAndRaisePostBackEvent(request);
                 }
                 finally
                 {
@@ -345,7 +346,7 @@ if(document.readyState==='loading'){
         /// 恢复创建出所有回发数据的控件并触发回发事件
         /// </summary>
         /// <param name="httpRequest"></param>
-        private void ResumeFormControlAndRaisePostBackEvent(HttpRequest httpRequest)
+        private async Task ResumeFormControlAndRaisePostBackEvent(HttpRequest httpRequest)
         {
             string eventString = null;
 
@@ -396,7 +397,7 @@ if(document.readyState==='loading'){
                     isRaisingPostBackEvent = true;
                     try
                     {
-                        handler.RaisePostBackEvent(eventArgument);
+                        await handler.RaisePostBackEvent(eventArgument);
                     }
                     finally
                     {

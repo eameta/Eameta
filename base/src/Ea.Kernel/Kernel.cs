@@ -14,6 +14,7 @@ using System.Collections.Concurrent;
 using System.Data.Common;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -83,6 +84,7 @@ namespace Ea
         private readonly EaConfigurationManager configurationManager;
 
         private int preparingCount;
+        private IHttpClientFactory httpClientFactory;
 
         #region 静态方法和属性
 
@@ -740,6 +742,53 @@ namespace Ea
         public void Preheat()
         {
         }
+
+        #region HttpClient相关方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public IHttpClientFactory HttpClientFactory
+        {
+            get => httpClientFactory;
+            set
+            {
+                if (httpClientFactory != null)
+                {
+                    throw new CodeException("HttpClientFactory has been set, it can't be set again.");
+                }
+                httpClientFactory = value;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public HttpClient CreateHttpClient()
+        {
+            if (httpClientFactory == null)
+            {
+                throw new CodeException("HttpClientFactory is not set, it can't create HttpClient.");
+            }
+            return httpClientFactory.CreateClient();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public HttpClient CreateHttpClient(string name)
+        {
+            if (httpClientFactory == null)
+            {
+                throw new CodeException("HttpClientFactory is not set, it can't create HttpClient.");
+            }
+            return httpClientFactory.CreateClient(name);
+        }
+
+        #endregion
 
         #region 获取类型唯一标识
 

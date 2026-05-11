@@ -42,6 +42,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Threading;
@@ -182,6 +183,12 @@ public class Startup
 
         // 启用压缩
         app.UseResponseCompression();
+
+        // 传入HttpClientFactory单例
+        using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(IHttpClientFactory)))
+        {
+            runningContext.Kernel.HttpClientFactory = app.ApplicationServices.GetRequiredService<IHttpClientFactory>();
+        }
 
         // 路径重写
         var rewriteOptions = new RewriteOptions();

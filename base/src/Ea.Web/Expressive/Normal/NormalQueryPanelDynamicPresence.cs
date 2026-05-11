@@ -67,7 +67,7 @@ namespace Ea.Web.Expressive.Normal
                 .AppendTo(buttonsCol.Controls);
             // 重置
             new HtmlClientResetButton()
-                .SetContent(kernel.Resource.GetString(UsualText.ResetCondition))
+                .SetContent(new EnumText(UsualText.ResetCondition))
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnLink, QueryCssName.QueryButtonReset)
                 .AppendTo(buttonsCol.Controls);
             // 更多

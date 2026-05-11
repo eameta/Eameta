@@ -86,7 +86,7 @@ namespace Ea.Web.Mold.Data
                 .AppendTo(buttonsCol.Controls);
             // 重置
             new HtmlClientResetButton()
-                .SetContent(GetString(UsualText.ResetCondition))
+                .SetContent(new EnumText(UsualText.ResetCondition))
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnLink, QueryCssName.QueryButtonReset)
                 .AppendTo(buttonsCol.Controls);
             // 更多

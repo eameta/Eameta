@@ -226,11 +226,12 @@ public sealed class RuntimePackageUpdater
     /// <summary>
     /// 获取可升级版本
     /// </summary>
+    /// <param name="kernel"></param>
     /// <returns></returns>
-    public List<Version> GetRuntimeVersions()
+    public List<Version> GetRuntimeVersions(Kernel kernel)
     {
         string url = $"{baseUrl}/versions.txt";
-        string versionsString = HttpRequestUtil.GetString(url);
+        string versionsString = HttpRequestUtil.GetString(kernel, url);
         List<Version> versions = new List<Version>();
         foreach(string versionString in versionsString.Split(','))
         {
@@ -250,12 +251,13 @@ public sealed class RuntimePackageUpdater
     /// <summary>
     /// 获取站点
     /// </summary>
+    /// <param name="kernel"></param>
     /// <param name="urlCheckHelper"></param>
     /// <returns></returns>
-    internal List<RuntimeSite> GetRuntimeSites(IUrlCheckHelper urlCheckHelper)
+    internal List<RuntimeSite> GetRuntimeSites(Kernel kernel, IUrlCheckHelper urlCheckHelper)
     {
         string url = $"{baseUrl}/sites.txt";
-        string sitesJsonString = HttpRequestUtil.GetString(url);
+        string sitesJsonString = HttpRequestUtil.GetString(kernel, url);
         JsonArray sitesJson = JsonObject.Deserialize(sitesJsonString).As<JsonArray>();
         List<RuntimeSite> results = new List<RuntimeSite>();
         foreach (JsonDictionary siteJson in sitesJson)
@@ -327,14 +329,15 @@ public sealed class RuntimePackageUpdater
     /// <summary>
     /// 
     /// </summary>
-    public async void Start()
+    /// <param name="kernel"></param>
+    public async Task Start(Kernel kernel)
     {
         try
         {
             sourceUrl = GetSourceUrl();
 
             // 开始下载
-            using var client = new HttpClient();
+            using var client = kernel.CreateHttpClient();
             client.Timeout = new TimeSpan(0, 0, DownloadTimeoutSeconds);
             using var response = await client.GetAsync(sourceUrl, HttpCompletionOption.ResponseHeadersRead);
             response.EnsureSuccessStatusCode();

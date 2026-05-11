@@ -71,7 +71,7 @@ namespace Ea.Web.Authentication.Sso
                    .Add(SsoConst.WEB_PARAM_NONCE, getSsoInfoNonce)
                    .Add(SsoConst.WEB_PARAM_TIMESTAMP, getSsoInfoTimestamp)
                    .Add(SsoConst.WEB_PARAM_SIGN, getSsoInfoSign);
-                string ssoInfoXml = HttpRequestUtil.GetString(getSsoInfoUrlBuilder.ToUrl(RunningContext));
+                string ssoInfoXml = HttpRequestUtil.GetString(Kernel, getSsoInfoUrlBuilder.ToUrl(RunningContext));
                 if (!string.IsNullOrEmpty(ssoConnectionSettings.SecretKey))
                 {
                     ssoInfoXml = System.Text.Encoding.UTF8.GetString(Sm4Crypt.Decrypt(Formatter.HexToBytes(ssoConnectionSettings.SecretKey), Convert.FromBase64String(ssoInfoXml)));

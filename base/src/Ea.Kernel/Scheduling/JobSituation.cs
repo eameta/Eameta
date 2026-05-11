@@ -125,7 +125,7 @@ namespace Ea.Scheduling
         /// 
         /// </summary>
         /// <param name="service"></param>
-        public async void Pause(ISchedulerService service)
+        public async Task Pause(ISchedulerService service)
         {
             IScheduler scheduler = ((SchedulerService)service).GetScheduler();
             await scheduler.PauseJob(jobDetail.Key);
@@ -135,7 +135,7 @@ namespace Ea.Scheduling
         /// 
         /// </summary>
         /// <param name="service"></param>
-        public async void Resume(ISchedulerService service)
+        public async Task Resume(ISchedulerService service)
         {
             IScheduler scheduler = ((SchedulerService)service).GetScheduler();
             await scheduler.ResumeJob(jobDetail.Key);

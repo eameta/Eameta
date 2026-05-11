@@ -56,7 +56,7 @@ namespace Ea.Web
             var urlCheckHelper = serviceProvider.GetRequiredService<IUrlCheckHelper>();
 
             var updater = new RuntimePackageUpdater(ecs.Beta, ecs.Debug, version);
-            List<RuntimeSite> sites = updater.GetRuntimeSites(urlCheckHelper);
+            List<RuntimeSite> sites = updater.GetRuntimeSites(Kernel, urlCheckHelper);
             current.SetMulti(sites);
             current.Set(updater);
 

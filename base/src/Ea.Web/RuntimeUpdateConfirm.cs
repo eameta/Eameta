@@ -17,6 +17,7 @@ using System.IO;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
 using System.Xml;
 using Ea.Authentication;
 using Ea.Authorization;
@@ -214,7 +215,7 @@ namespace Ea.Web
             buttonsBar.AddToLeft(checkBox.WrapLabel("我确定要更新运行库", false));
 
             button = new HtmlButton()
-                .AddSubmit(Submit)
+                .AddSubmitAsync(Submit)
                 .SetFollowupAction(ButtonFollowupAction.None)
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnDanger)
                 .SetIsShowClientId(true)
@@ -232,13 +233,13 @@ namespace Ea.Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void Submit(object sender, ButtonEventArgs e)
+        private async Task Submit(object sender, ButtonEventArgs e)
         {
             btnSpinner.Style.Clear();
             button.AddAttribute(HtmlAttribute.Disabled, HtmlAttributeValue.ON);
             btnText.SetContent("正在升级运行库");
             EaConfigurationSection ecs = Kernel.Properties.ConfigurationSection;
-            Program.Update(ecs.Beta, ecs.Debug, DataContext.Get<Version>(), site: DataContext.Get<string>(PARAM_SITE));
+            await Program.Update(Kernel, ecs.Beta, ecs.Debug, DataContext.Get<Version>(), site: DataContext.Get<string>(PARAM_SITE));
             Script.RegisterAfterJs(new JavascriptBuilder(JS).Append("(")
                 .JQuery(outputPanel)
                 .CommaString(UrlBuilder.Create<RuntimeUpdatePeep>(Kernel).ToAbsoluteUrl(RunningContext, Request))

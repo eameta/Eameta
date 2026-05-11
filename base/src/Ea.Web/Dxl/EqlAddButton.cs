@@ -85,7 +85,7 @@ namespace Ea.Web.Dxl
             }
         }
 
-        void IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
+        async Task IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
         {
             try
             {

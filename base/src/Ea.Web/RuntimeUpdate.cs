@@ -38,7 +38,7 @@ namespace Ea.Web
             EnsureChildControls();
 
             EaConfigurationSection ecs = Kernel.Properties.ConfigurationSection;
-            List<Version> versions = new RuntimePackageUpdater(ecs.Beta, ecs.Debug, Kernel.Version).GetRuntimeVersions();
+            List<Version> versions = new RuntimePackageUpdater(ecs.Beta, ecs.Debug, Kernel.Version).GetRuntimeVersions(Kernel);
             foreach (Version version in versions)
             {
                 string group;

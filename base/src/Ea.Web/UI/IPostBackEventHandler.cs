@@ -12,18 +12,18 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 
-namespace Ea.Web.UI
+namespace Ea.Web.UI;
+
+/// <summary>
+/// 
+/// </summary>
+public interface IPostBackEventHandler
 {
     /// <summary>
     /// 
     /// </summary>
-    public interface IPostBackEventHandler
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="eventArgument"></param>
-        void RaisePostBackEvent( string eventArgument );
-    }
+    /// <param name="eventArgument"></param>
+    Task RaisePostBackEvent(string eventArgument);
 }

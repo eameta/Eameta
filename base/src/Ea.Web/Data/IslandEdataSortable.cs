@@ -15,6 +15,7 @@ using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 
 namespace Ea.Web.Data
 {
@@ -108,7 +109,7 @@ Ea.Island.reorder({entity.Sn},ids);
         /// 
         /// </summary>
         /// <param name="eventArgument"></param>
-        void IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
+        async Task IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
         {
             JsonArray jsonArray = JsonObject.Deserialize(eventArgument).As<JsonArray>();
             int entitySn = Convert.ToInt32(jsonArray[0].As<JsonValue>().Value);
