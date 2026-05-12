@@ -3071,4 +3071,16 @@
   <data name="Enum_Ea_UsualText_UsualQuery" xml:space="preserve">
     <value>常用查询</value>
   </data>
+  <data name="Type_Ea_AI_AiAgent" xml:space="preserve">
+    <value>AI Agent</value>
+  </data>
+  <data name="Type_Ea_AI_IAiAgentService" xml:space="preserve">
+    <value>AI Agent</value>
+  </data>
+  <data name="Type_Ea_AI_AiAgentActivity" xml:space="preserve">
+    <value>AI Agent Activity</value>
+  </data>
+  <data name="Property_Ea_AI_AiAgent_Activities" xml:space="preserve">
+    <value>Activites</value>
+  </data>
 </root>

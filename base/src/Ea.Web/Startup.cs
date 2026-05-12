@@ -165,7 +165,23 @@ public class Startup
         }
         else
         {
-            app.UseExceptionHandler("/Error");
+            // 忽略客户端断开连接异常，避免日志刷屏
+            app.UseExceptionHandler(appBuilder =>
+            {
+                appBuilder.Run(async context =>
+                {
+                    var ex = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerPathFeature>()?.Error;
+                    if (ex is Microsoft.AspNetCore.Connections.ConnectionResetException)
+                    {
+                        context.Response.StatusCode = 200;
+                        return;
+                    }
+
+                    // 其他异常：什么都不做，让系统自己处理，不跳转到不存在的页面
+                    context.Response.StatusCode = 500;
+                    await Task.CompletedTask;
+                });
+            });
         }
 
         var contentTypeProvider = new FileExtensionContentTypeProvider();
@@ -183,12 +199,6 @@ public class Startup
 
         // 启用压缩
         app.UseResponseCompression();
-
-        // 传入HttpClientFactory单例
-        using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(IHttpClientFactory)))
-        {
-            runningContext.Kernel.HttpClientFactory = app.ApplicationServices.GetRequiredService<IHttpClientFactory>();
-        }
 
         // 路径重写
         var rewriteOptions = new RewriteOptions();
@@ -297,6 +307,9 @@ public class Startup
             // 确保启动任务调度器服务（服务可能被中途停止，所以每次请求都确保任务调度器服务已启动）
             using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(ISchedulerService)))
             {
+                // 传入HttpClientFactory单例
+                runningContext.Kernel.HttpClientFactory = app.ApplicationServices.GetRequiredService<IHttpClientFactory>();
+
                 // 平台不正常时不在这里启动任务调度器服务
                 if (runningContext.Kernel.Status == KernelStatus.Normal)
                 {
@@ -337,7 +350,7 @@ public class Startup
                     IFormCollection rawForms = null;
                     if (rawHttpContext.Request.HasFormContentType)
                     {
-                        rawForms = await rawHttpContext.Request.ReadFormAsync();
+                        rawForms = await rawHttpContext.Request.ReadFormAsync(rawHttpContext.RequestAborted);
                     }
                     httpContext = new HttpContext(runningContext, rawHttpContext, rawForms, traceId);
                     HttpContext.SetCurrent(httpContext);
@@ -462,6 +475,13 @@ public class Startup
                 }
                 catch (Exception ex)
                 {
+                    // 忽略客户端断开连接异常，不记录日志、不渲染错误页
+                    if (ex is Microsoft.AspNetCore.Connections.ConnectionResetException)
+                    {
+                        // 直接退出，不处理
+                        return;
+                    }
+
                     // 其它错误
                     StartupUtil.RenderOtherException(httpContext, mold, ex, kernelDebug || isDiagnosticians, kernelStatus, kernelErrorType);
                     if (ex is EaException eaException)

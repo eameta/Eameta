@@ -5616,6 +5616,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 步骤 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiAgent_Activities {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiAgent_Activities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 返回数据 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Api_ApiReturn_Data {
@@ -6701,6 +6710,33 @@ namespace Ea.Properties {
         internal static string Type_Ea_Acting_ActionSetDataSources {
             get {
                 return ResourceManager.GetString("Type_Ea_Acting_ActionSetDataSources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 智能体 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiAgent {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 智能体步骤 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiAgentActivity {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiAgentActivity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 智能体服务 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_IAiAgentService {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_IAiAgentService", resourceCulture);
             }
         }
         
