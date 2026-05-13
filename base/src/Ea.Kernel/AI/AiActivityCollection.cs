@@ -20,18 +20,18 @@ namespace Ea.AI;
 /// <summary>
 /// 步骤集合
 /// </summary>
-[XmlEnumerable(typeof(AiAgentActivity), true)]
-public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IXmlEnumerable, ISecondaryMetaModelEnumerable, IReorderable
+[XmlEnumerable(typeof(AiActivity), true)]
+public sealed class AiActivityCollection : IEnumerable<AiActivity>, IXmlEnumerable, ISecondaryMetaModelEnumerable, IReorderable
 {
     private readonly AiAgent owner;
-    private readonly Dictionary<Comb, AiAgentActivity> dictionary = new();
-    private readonly List<AiAgentActivity> list = new();
+    private readonly Dictionary<Comb, AiActivity> dictionary = new();
+    private readonly List<AiActivity> list = new();
 
     /// <summary>
     /// 
     /// </summary>
     /// <param name="owner"></param>
-    internal AiAgentActivityCollection(AiAgent owner)
+    internal AiActivityCollection(AiAgent owner)
     {
         this.owner = owner;
     }
@@ -42,14 +42,14 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// <param name="activity"></param>
     void IXmlEnumerable.Add(object activity)
     {
-        Add((AiAgentActivity)activity);
+        Add((AiActivity)activity);
     }
 
     /// <summary>
     /// 
     /// </summary>
     /// <param name="activity"></param>
-    public void Add(AiAgentActivity activity)
+    public void Add(AiActivity activity)
     {
         ArgumentValidation.CheckNull(nameof(activity), activity);
         ArgumentValidation.CheckEmpty(nameof(activity.Id), activity.Id);
@@ -65,7 +65,7 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// <param name="id"></param>
     public bool Remove(Comb id)
     {
-        AiAgentActivity activity;
+        AiActivity activity;
         if (dictionary.TryGetValue(id, out activity))
         {
             list.Remove(activity);
@@ -87,7 +87,7 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public AiAgentActivity Get(Comb id)
+    public AiActivity Get(Comb id)
     {
         return dictionary[id];
     }
@@ -97,9 +97,9 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public AiAgentActivity NullSafeGet(Comb id)
+    public AiActivity NullSafeGet(Comb id)
     {
-        AiAgentActivity activity;
+        AiActivity activity;
         return dictionary.TryGetValue(id, out activity) ? activity : null;
     }
 
@@ -109,7 +109,7 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// <param name="id"></param>
     /// <param name="activity"></param>
     /// <returns></returns>
-    public bool TryGet(Comb id, out AiAgentActivity activity)
+    public bool TryGet(Comb id, out AiActivity activity)
     {
         return dictionary.TryGetValue(id, out activity);
     }
@@ -121,9 +121,9 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// <param name="activity"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public bool TryGet<T>(Comb id, out T activity) where T: AiAgentActivity
+    public bool TryGet<T>(Comb id, out T activity) where T: AiActivity
     {
-        AiAgentActivity obj;
+        AiActivity obj;
         if( dictionary.TryGetValue(id, out obj))
         {
             activity = (T)obj;
@@ -141,7 +141,7 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// <param name="runningContext"></param>
     internal void InternalInitialize(IRunningContext runningContext)
     {
-        foreach(AiAgentActivity activity in this)
+        foreach(AiActivity activity in this)
         {
             activity.InternalInitialize(runningContext);
         }
@@ -155,7 +155,7 @@ public sealed class AiAgentActivityCollection : IEnumerable<AiAgentActivity>, IX
     /// 
     /// </summary>
     /// <returns></returns>
-    IEnumerator<AiAgentActivity> IEnumerable<AiAgentActivity>.GetEnumerator()
+    IEnumerator<AiActivity> IEnumerable<AiActivity>.GetEnumerator()
     {
         return list.GetEnumerator();
     }

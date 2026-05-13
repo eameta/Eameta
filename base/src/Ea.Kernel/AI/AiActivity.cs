@@ -23,11 +23,11 @@ using System.Threading.Tasks;
 namespace Ea.AI;
 
 /// <summary>
-/// 智能体步骤
+/// 智能步骤
 /// </summary>
-public abstract class AiAgentActivity: SecondaryMetaModelWithCombIdentified
+public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
 {
-    AiAgentActivityDataSources dataSources;
+    AiActivityDataSources dataSources;
     ExpressionResource expressionResource;
     private ActionSet beforeApi;
 
@@ -69,9 +69,9 @@ public abstract class AiAgentActivity: SecondaryMetaModelWithCombIdentified
     /// <summary>
     /// 
     /// </summary>
-    public AiAgentActivityDataSources DataSources
+    public AiActivityDataSources DataSources
     {
-        get { return dataSources ??= new AiAgentActivityDataSources() { Activity = this }; }
+        get { return dataSources ??= new AiActivityDataSources() { Activity = this }; }
         set
         {
             if (value != null)

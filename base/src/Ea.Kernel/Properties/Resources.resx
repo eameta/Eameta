@@ -3141,15 +3141,33 @@ AES加密
     <value>常用查询</value>
   </data>
   <data name="Type_Ea_AI_AiAgent" xml:space="preserve">
-    <value>智能体</value>
+    <value>AI智能体</value>
   </data>
   <data name="Type_Ea_AI_IAiAgentService" xml:space="preserve">
-    <value>智能体服务</value>
+    <value>AI智能体服务</value>
   </data>
-  <data name="Type_Ea_AI_AiAgentActivity" xml:space="preserve">
-    <value>智能体步骤</value>
+  <data name="Type_Ea_AI_AiActivity" xml:space="preserve">
+    <value>AI智能体步骤</value>
   </data>
   <data name="Property_Ea_AI_AiAgent_Activities" xml:space="preserve">
     <value>步骤</value>
+  </data>
+  <data name="Type_Ea_AI_AiNormalActivity" xml:space="preserve">
+    <value>AI智能体通用步骤</value>
+  </data>
+  <data name="Type_Ea_AI_AiTool" xml:space="preserve">
+    <value>AI工具</value>
+  </data>
+  <data name="Type_Ea_AI_IAiToolService" xml:space="preserve">
+    <value>AI工具服务</value>
+  </data>
+  <data name="TypeRes_Ea_AI_AiAccountGroup_Default" xml:space="preserve">
+    <value>默认账号组</value>
+  </data>
+  <data name="Type_Ea_AI_IAiAccountGroupService" xml:space="preserve">
+    <value>AI账号组服务</value>
+  </data>
+  <data name="Type_Ea_AI_AiAccountGroup" xml:space="preserve">
+    <value>AI账号组</value>
   </data>
 </root>

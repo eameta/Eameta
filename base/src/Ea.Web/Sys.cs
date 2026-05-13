@@ -267,10 +267,10 @@ public sealed class Sys: AbstractPageControl
         panel.CreateFormContent(new HtmlText(Kernel.Properties.DateTime));
 
         panel.CreateFormTitle("内核启动于");
-        panel.CreateFormContent(new HtmlText(Kernel.StartingTime));
+        panel.CreateFormContent(new HtmlText(Kernel.StartingTime.DateTime));
 
         panel.CreateFormTitle("内核运行时长");
-        panel.CreateFormContent(new HtmlText(Formatter.TimeSpanLocal(DateTime.Now - Kernel.StartingTime)));
+        panel.CreateFormContent(new HtmlText(Formatter.TimeSpanLocal(DateTimeOffset.Now - Kernel.StartingTime)));
 
         panel.CreateFormTitle("内核准备次数");
         panel.CreateFormContent(new HtmlText(Kernel.PreparingCount));

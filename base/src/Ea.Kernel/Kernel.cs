@@ -755,7 +755,8 @@ namespace Ea
             {
                 if (httpClientFactory != null)
                 {
-                    throw new CodeException("HttpClientFactory has been set, it can't be set again.");
+                    // 没有必要重复赋值
+                    return;
                 }
                 httpClientFactory = value;
             }

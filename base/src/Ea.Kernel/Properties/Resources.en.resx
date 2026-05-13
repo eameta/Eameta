@@ -3075,12 +3075,30 @@
     <value>AI Agent</value>
   </data>
   <data name="Type_Ea_AI_IAiAgentService" xml:space="preserve">
-    <value>AI Agent</value>
+    <value>AI Agent Service</value>
   </data>
-  <data name="Type_Ea_AI_AiAgentActivity" xml:space="preserve">
+  <data name="Type_Ea_AI_AiActivity" xml:space="preserve">
     <value>AI Agent Activity</value>
   </data>
   <data name="Property_Ea_AI_AiAgent_Activities" xml:space="preserve">
     <value>Activites</value>
+  </data>
+  <data name="Type_Ea_AI_AiNormalActivity" xml:space="preserve">
+    <value>AI Agent Normal Activity</value>
+  </data>
+  <data name="Type_Ea_AI_AiTool" xml:space="preserve">
+    <value>AI Tool</value>
+  </data>
+  <data name="Type_Ea_AI_IAiToolService" xml:space="preserve">
+    <value>AI Tool Service</value>
+  </data>
+  <data name="TypeRes_Ea_AI_AiAccountGroup_Default" xml:space="preserve">
+    <value>Default Group</value>
+  </data>
+  <data name="Type_Ea_AI_IAiAccountGroupService" xml:space="preserve">
+    <value>AI Account Group Service</value>
+  </data>
+  <data name="Type_Ea_AI_AiAccountGroup" xml:space="preserve">
+    <value>AI Account Group</value>
   </data>
 </root>

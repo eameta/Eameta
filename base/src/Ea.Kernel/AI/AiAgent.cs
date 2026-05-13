@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
 using Ea.Expressive;
 using Ea.Xml;
 using System;
@@ -32,28 +33,113 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     /// </summary>
     internal const string META_PATH_ROOT = @"AiAgent";
 
-    private AiAgentActivityCollection activities;
+    /// <summary>
+    /// 用户文本消息
+    /// </summary>
+    public const string USER_MSG = "UserMsg";
+    /// <summary>
+    /// 用户输入文本
+    /// </summary>
+    public const string USER_INPUT = "UserInput";
+
+    /// <summary>
+    /// AI输出文本
+    /// </summary>
+    public const string AI_OUTPUT = "AiOutput";
+
+    private AiActivityCollection activities;
+    private ExpressionResource expressionResource;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public Comb AiAccountGroupId
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public AiAccountGroup AiAccountGroup
+    {
+        get;
+        private set;
+    }
 
     /// <summary>
     /// 步骤集合
     /// </summary>
-    public AiAgentActivityCollection Activities
+    public AiActivityCollection Activities
     {
-        get { return activities ??= new AiAgentActivityCollection(this); }
+        get { return activities ??= new AiActivityCollection(this); }
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public DataItemResource UserMsg
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public DataItemResource UserInput
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public DataItemResource AiOutput
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public override ExpressionResource ExpressionResource => expressionResource;
 
     /// <summary>
     /// 执行智能体
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="expressionContext"></param>
+    /// <param name="userMsg"></param>
     /// <returns></returns>
-    public async Task Execute(IRunningContext runningContext, ExpressionContext expressionContext)
+    public async Task Execute(IRunningContext runningContext, ExpressionContext expressionContext, string userMsg)
     {
-        foreach(var activity in Activities)
+        expressionContext = new ExpressionContext(expressionContext, ExpressionResource);
+        expressionContext.Parameters.Set(UserMsg.GlobalName, userMsg);
+
+        foreach (var activity in Activities)
         {
             await activity.ExecuteInternal(runningContext, expressionContext);
         }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    protected override void Initialize(IRunningContext runningContext)
+    {
+        base.Initialize(runningContext);
+
+        UserMsg = DataItemResource.Create<string>(false, Id, USER_MSG);
+        UserInput = DataItemResource.Create<string>(false, Id, USER_INPUT);
+        AiOutput = DataItemResource.Create<string>(false, Id, AI_OUTPUT);
+
+        expressionResource = new ExpressionResource(base.ExpressionResource);
+        expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext, null, new string[] { nameof(UserMsg), nameof(UserInput), nameof(AiOutput) }));
     }
 
     /// <summary>

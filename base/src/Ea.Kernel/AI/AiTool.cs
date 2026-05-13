@@ -9,58 +9,44 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Expressive;
+using Ea.Xml;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
-using Ea.Data.Source;
-using Ea.Meta;
-using Ea.Xml;
+using System.Threading.Tasks;
 
 namespace Ea.AI;
 
 /// <summary>
-/// 
+/// AI工具
 /// </summary>
 [XmlSerializable]
-[GuidAttribute("646ea003-f293-4e8f-8dba-fcf3504fa9f4")] //03a06e6493f28f4e8dbafcf3504fa9f4
-public sealed class AiAgentActivityDataSources: DataSources
+public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
 {
-    private AiAgentActivity activity;
-
     /// <summary>
     /// 
     /// </summary>
-    [XmlIgnore]
-    public AiAgentActivity Activity
+    internal const string META_PATH_ROOT = @"AiTool";
+
+    /// <summary>
+    /// 执行智能体
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="expressionContext"></param>
+    /// <returns></returns>
+    public async Task ExecuteAsync(IRunningContext runningContext, ExpressionContext expressionContext)
     {
-        get { return activity; }
-        internal set
-        {
-            activity = value;
-            SetParentMetaModel(value);
-        }
     }
 
     /// <summary>
     /// 
     /// </summary>
     /// <returns></returns>
-    protected override SecondaryMetaModelPathSegment CreatePathSegment()
+    protected override string BuildMetaPath()
     {
-        return SecondaryMetaModelPathSegment.Create(nameof(AiAgentActivity.DataSources));
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public override Comb DataResourceOwnerId => Activity == null ? Comb.Empty : Activity.Id;
-
-    /// <summary>
-    /// 是否允许多数据源
-    /// </summary>
-    public override bool EnableMultiple
-    {
-        get { return Activity?.DataSourcesEnableMultiple ?? true; }
+        return MetaUtil.Combine(META_PATH_ROOT, Plain.Serialize(Id));
     }
 }
