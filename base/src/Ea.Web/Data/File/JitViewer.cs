@@ -127,13 +127,13 @@ viewer.mount(container);
         if (dataIsland == null)
         {
             fileData = Inquiry.Get(RunningContext, hostKey);
-            urlBuilder = FileGet.CreateUrl(RunningContext, fileData, false);
+            urlBuilder = FileGet.CreateUrl(RunningContext, fileData);
         }
         else
         {
             // 从数据岛中获取
             fileData = new DataIslandInquiry(dataIsland).Get(RunningContext, hostKey);
-            urlBuilder = FileGet.CreateUrl(RunningContext, fileData, true);
+            urlBuilder = FileGet.CreateUrl(RunningContext, fileData);
         }
 
         JsonDictionary options = new JsonDictionary()

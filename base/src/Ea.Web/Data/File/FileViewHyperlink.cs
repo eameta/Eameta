@@ -145,7 +145,7 @@ namespace Ea.Web.Data.File
             SetTarget(AnchorTarget.Modal);
             SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
             SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("pdf/3.39.0/web/viewer.html");
-            urlBuilder.Add("file", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase));
+            urlBuilder.Add("file", FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase));
             Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
         }
 
@@ -158,7 +158,7 @@ namespace Ea.Web.Data.File
             SetTarget(AnchorTarget.Modal);
             SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
             SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("ofdview/1.7.0/ofdview.html");
-            urlBuilder.Add("file", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase));
+            urlBuilder.Add("file", FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase));
             Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
         }
 
@@ -171,7 +171,7 @@ namespace Ea.Web.Data.File
         {
             UsualTarget = AnchorTarget.Self;
             Href = JsUtil.HREF_JS_VOID0;
-            imageSrc = FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase);
+            imageSrc = FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
             JavascriptBuilder js = new JavascriptBuilder("new Viewer(document.getElementById(").String($"{ClientId}_").Append(")")
                 .Comma("{url:'ea-src'}")
                 .RightBracketSemicolon()
@@ -190,7 +190,7 @@ namespace Ea.Web.Data.File
             SetTarget(AnchorTarget.Modal);
             SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
             SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("video.html");
-            urlBuilder.Add("url", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase))
+            urlBuilder.Add("url", FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase))
                 .Add("ext", fileData.GetString(bentitySpec.ExtensionBfield.EntityFieldName));
             Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
         }

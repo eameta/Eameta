@@ -120,7 +120,7 @@ namespace Ea.Web.Data.File
                 Edata data;
                 if (Inquiry.TryGet(runningContext, BentitySpec.Get<BentityFileBentitySpec>(runningContext).EntityName, fileId, out data))
                 {
-                    return WebUtil.BuildFullUrl(siteInternetUrl, FileGet.CreateUrl(runningContext, data, false).ToUrl(runningContext));
+                    return WebUtil.BuildFullUrl(siteInternetUrl, FileGet.CreateUrl(runningContext, data).ToUrl(runningContext));
                 }
             }
             else
@@ -128,7 +128,7 @@ namespace Ea.Web.Data.File
                 Edata data;
                 if (Inquiry.TryGet(runningContext, BentitySpec.Get<BentityFileBentitySpec>(runningContext).EntityName, fileId, out data))
                 {
-                    return FileGet.CreateUrl(runningContext, data, false).ToUrl(runningContext);
+                    return FileGet.CreateUrl(runningContext, data).ToUrl(runningContext);
                 }
             }
 

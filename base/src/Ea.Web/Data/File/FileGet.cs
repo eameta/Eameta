@@ -64,24 +64,13 @@ namespace Ea.Web.Data.File
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="fileData"></param>
-        /// <param name="isDownload"></param>
-        /// <returns></returns>
-        public static IUrlBuilder CreateUrl(IRunningContext runningContext, Edata fileData, bool isDownload = false)
-        {
-            return CreateUrl(runningContext, fileData, false, isDownload);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="fileData"></param>
-        /// <param name="withIsland"></param>
-        /// <param name="isDownload"></param>
+        /// <param name="withIsland">带数据岛标识</param>
+        /// <param name="isDownload">强制下载</param>
+        /// <param name="local">采用本地地址（外部存储地址不固定，不方便引用）</param>
         /// <param name="width">图片宽度</param>
         /// <param name="height">图片高度</param>
         /// <returns></returns>
-        public static IUrlBuilder CreateUrl(IRunningContext runningContext, Edata fileData, bool withIsland = false, bool isDownload = false, int width = 0, int height = 0)
+        public static IUrlBuilder CreateUrl(IRunningContext runningContext, Edata fileData, bool withIsland = false, bool isDownload = false, bool local = false, int width = 0, int height = 0)
         {
             BentityFileBentitySpec bentityFileBentitySpec = BentitySpec.Get<BentityFileBentitySpec>(runningContext);
             int diskKey = fileData.GetInt32(bentityFileBentitySpec.DiskBfield.EntityFieldName);
@@ -89,7 +78,7 @@ namespace Ea.Web.Data.File
             FileDiskCustom diskCustom = disk.GetCustom(runningContext);
             IFileStorage fileStorage = diskCustom.GetStorage(runningContext);
 
-            if (fileStorage is IFileStreamAccess)
+            if (local || fileData.Status == DataStatus.New || fileStorage is IFileStreamAccess)
             {
                 UrlBuilder urlBuilder = UrlBuilder.Create<FileGet>(runningContext.Kernel)
                     .Add(PARAM_DATA_ID, fileData.Id)
@@ -206,6 +195,13 @@ namespace Ea.Web.Data.File
             IFileStreamAccess streamAccess = fileStorage as IFileStreamAccess;
             if (streamAccess == null)
             {
+                // 其他存储方式，尝试采用重定向
+                if (fileStorage is IFileUrlAccess fileUrlAccess)
+                {
+                    HttpContext.Redirect(Kernel, fileUrlAccess.GetUrl(RunningContext, fileIndexId, null));
+                    return;
+                }
+
                 Return404("请求的资源受限制，或请求的资源不能以本方式读取。");
                 return;
             }

@@ -144,17 +144,17 @@ namespace Ea.Web.Data.File
 
                 if (EnableServerResize)
                 {
-                    Src = FileGet.CreateUrl(RunningContext, fileData, false, false, width, height).ToAbsoluteUrl(RunningContext, Request.PathBase);
+                    Src = FileGet.CreateUrl(RunningContext, fileData, width: width, height: height).ToAbsoluteUrl(RunningContext, Request.PathBase);
                 }
                 else
                 {
-                    Src = FileGet.CreateUrl(RunningContext, fileData, false, false).ToAbsoluteUrl(RunningContext, Request.PathBase);
+                    Src = FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
                 }
-                SrcOriginal = FileGet.CreateUrl(RunningContext, fileData, false, false).ToAbsoluteUrl(RunningContext, Request.PathBase);
+                SrcOriginal = FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
             }
             else
             {
-                Src = FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase);
+                Src = FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
             }
         }
 

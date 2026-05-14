@@ -19,12 +19,12 @@ namespace Ea.Expressive
     /// 
     /// </summary>
     [FunctionExpression(TOKEN, typeof(bool), Category = FunctionCategory.Usual, ArgCount = 3)]
-    public sealed class BetweenExpression : InfixExpression
+    public sealed class BetweenExpression : FunctionExpression
     {
         /// <summary>
         /// 
         /// </summary>
-        public const string TOKEN = "between";
+        public const string TOKEN = "Between";
 
         /// <summary>
         /// 
@@ -50,6 +50,14 @@ namespace Ea.Expressive
         protected override string Token
         {
             get { return TOKEN; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Expression Target
+        {
+            get { return Children[0]; }
         }
 
         /// <summary>
@@ -86,7 +94,7 @@ namespace Ea.Expressive
         /// <returns></returns>
         protected override object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType)
         {
-            object targetValue = Left.Evaluate<object>(runningContext, expressionContext);
+            object targetValue = Target.Evaluate<object>(runningContext, expressionContext);
             object startValue = Start.Evaluate<object>(runningContext, expressionContext);
             object endValue = End.Evaluate<object>(runningContext, expressionContext);
             Type targetType = targetValue.GetType();

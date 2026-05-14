@@ -23,8 +23,10 @@ using Ea.Web.Data.File;
 using Ea.Xml;
 using System;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace Ea.Web.UI
 {
@@ -34,6 +36,8 @@ namespace Ea.Web.UI
     [Script.Script(AfterImports = new string[] { "~/editormd/editormd.min.js" })]
     public abstract class MarkdownEditor : AbstractHtmlElementControl, IControlHeight
     {
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         /// <summary>
         /// 
         /// </summary>
@@ -133,11 +137,34 @@ namespace Ea.Web.UI
             }
 
             // 图片上传
+            /*
+             * [
+            "undo", "redo", "|", 
+            "bold", "del", "italic", "quote", "|", 
+            "h1", "h2", "h3", "h4", "h5", "h6", "|", 
+            "list-ul", "list-ol", "hr", "link","reference-link","|",
+            "image","code","preformatted-text","code-block","table","|",
+            "watch", "preview", "fullscreen", "|",
+            "help", "info"
+        ]
+             */
             if (!HostId.IsEmpty && !string.IsNullOrEmpty(EntityName) && !string.IsNullOrEmpty(BfieldName))
             {
-                options.Add("imageUpload", true)
-                    .Add("imageFormats", new JsonArray().AddRange<string>(new string[] { "jpg", "jpeg", "gif", "png", "webp" }))
-                    .Add("imageUploadURL", GetImageUploadUrl());
+                AbstractLongTextBfield longTextBfield = GetBfield(EntityName, BfieldName) as AbstractLongTextBfield;
+                if (!string.IsNullOrEmpty(longTextBfield.ImageListBfieldName))
+                {
+                    options.Add("imageUpload", true)
+                        .Add("imageFormats", new JsonArray().AddRange<string>(new string[] { "jpg", "jpeg", "gif", "png", "webp" }))
+                        .Add("imageUploadURL", GetImageUploadUrl());
+                }
+                else
+                {
+                    options.Add("imageUpload", false);
+                }
+            }
+            else
+            {
+                options.Add("imageUpload", false);
             }
 
             Script.RegisterAfterJs(new JavascriptBuilder("$(function(){let editor=editormd(").String(ClientId).Comma(options).Append(");").Append("});"), true);
@@ -224,7 +251,7 @@ namespace Ea.Web.UI
         [QueryString(PARAM_BFIELD, typeof(string), true)]
         [QueryString(PARAM_HOST_ID, typeof(string), true)]
         [GuidAttribute("a5409903-9a7a-4347-b2db-ce8c0c76c7be")] //039940a57a9a4743b2dbce8c0c76c7be
-        internal sealed class ImageUpload : AbstractHttpHandler
+        internal sealed class ImageUpload : AbstractAsyncHttpHandler
         {
             internal const string PARAM_ENTITY = "entity";
             internal const string PARAM_BFIELD = "bfield";
@@ -241,7 +268,7 @@ namespace Ea.Web.UI
             /// <summary>
             /// 
             /// </summary>
-            protected override void ProcessRequest()
+            protected override async Task ProcessRequestAsync()
             {
                 resultJson = new JsonDictionary();
 
@@ -257,10 +284,10 @@ namespace Ea.Web.UI
                     }
                     if (bentity != null && !String.IsNullOrEmpty(bfieldName))
                     {
-                        longTextBfield = bentity.Get<AbstractLongTextBfield>(bfieldName);
+                        longTextBfield = bentity.Get<AbstractTextBfield>(bfieldName) as AbstractLongTextBfield;
                     }
 
-                    OnUpload();
+                    await OnUpload();
                 }
                 catch (ThreadAbortException)
                 {
@@ -268,19 +295,20 @@ namespace Ea.Web.UI
                 }
                 catch (Exception ex)
                 {
-                    resultJson.Add("error", EaException.MessageAndStack(ex));
+                    resultJson.Set("success", 0)
+                        .Add("message", ex.Message);
+                    Logger.Error($"为{entityName}.{hostId}的字段{bfieldName}上传文件时发生错误。", ex);
                 }
 
-                ReturnJson(resultJson);
+                await ReturnJson(resultJson);
             }
-
 
             #region 处理上传
 
             /// <summary>
             /// 处理上传
             /// </summary>
-            private void OnUpload()
+            private async Task OnUpload()
             {
                 HttpFile file = HttpContext.Request.Files[0];
                 BentityFileBentitySpec bentitySpec = BentitySpec.Get<BentityFileBentitySpec>(RunningContext);
@@ -289,7 +317,7 @@ namespace Ea.Web.UI
                 DataKey hostKey = new DataKey(GetEntity(entityName).Sn, hostId);
                 Edata host = new DataIslandInquiry(RunningContext).Get(RunningContext, hostKey);
 
-                string imageListBfieldName = longTextBfield.ImageListBfieldName;
+                string imageListBfieldName = longTextBfield?.ImageListBfieldName;
                 if (String.IsNullOrEmpty(imageListBfieldName))
                 {
                     resultJson.Add("success", 0).Add("message", "不支持上传文件");
@@ -311,7 +339,7 @@ namespace Ea.Web.UI
                 }
 
                 Comb temporaryId = Comb.NewComb();
-                file.SaveAs(Kernel.TempDir.GetFilePath(temporaryId));
+                await file.SaveAsAsync(Kernel.TempDir.GetFilePath(temporaryId));
 
                 if (!fileBfield.CheckFileSize(RunningContext, file.ContentLength))
                 {
@@ -346,6 +374,7 @@ namespace Ea.Web.UI
                 attachment[bentitySpec.SizeBfield.EntityFieldName] = file.InputStream.Length;
                 file.InputStream.Position = 0;
                 attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, file.InputStream);
+                // 索引
                 attachment[bentitySpec.IndexBfield.EntityFieldName] = temporaryId;
                 attachment[bentitySpec.WidthBfield.EntityFieldName] = width;
                 attachment[bentitySpec.HeightBfield.EntityFieldName] = height;
@@ -360,10 +389,10 @@ namespace Ea.Web.UI
 
                     dataIslandBatcher.Commit();
                 }
-                RunningContext.SaveDataIsland();
+                await RunningContext.SaveDataIslandAsync();
 
                 resultJson.Add("success", 1)
-                   .Add("url", FileGet.CreateUrl(RunningContext, attachment, true, false).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                   .Add("url", FileGet.CreateUrl(RunningContext, attachment, withIsland: true).ToAbsoluteUrl(RunningContext, Request.PathBase))
                    .Add("message", file.FileName);
             }
 

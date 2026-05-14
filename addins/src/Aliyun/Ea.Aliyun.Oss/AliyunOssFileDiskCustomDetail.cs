@@ -41,7 +41,7 @@ namespace Ea.Aliyun.Oss
             cellPanel.CreateFormContent(HtmlText.Eval<AliyunOssFileDiskCustom>(nameof(AliyunOssFileDiskCustom.Endpoint)));
 
             cellPanel.CreateFormTitle(GetPropertyString<AliyunOssFileDiskCustom>(nameof(AliyunOssFileDiskCustom.IsPublicRead)));
-            cellPanel.CreateFormContent(HtmlText.Boolean<AliyunOssFileDiskCustom>(nameof(AliyunOssFileDiskCustom.IsPublicRead)));
+            cellPanel.CreateFormContent(HtmlText.Boolean<AliyunOssFileDiskCustom>(nameof(AliyunOssFileDiskCustom.IsPublicRead), Data.BooleanMeaning.PermitForbid2));
 
             cellPanel.CreateFormTitle(GetPropertyString<AliyunOssFileDiskCustom>(nameof(AliyunOssFileDiskCustom.ReadSignExpiry)));
             cellPanel.CreateFormContent(HtmlText.Eval<AliyunOssFileDiskCustom>(nameof(AliyunOssFileDiskCustom.ReadSignExpiry)));

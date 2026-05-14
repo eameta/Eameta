@@ -69,17 +69,18 @@ public static class MarkdownUtil
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="request"></param>
+    /// <param name="local">强制使用本地地址</param>
     /// <param name="writer"></param>
     /// <param name="storableMarkdown"></param>
-    public static void HtmlRender(IRunningContext runningContext, HttpRequest request, TextWriter writer, string storableMarkdown)
+    public static void HtmlRender(IRunningContext runningContext, HttpRequest request, bool local, TextWriter writer, string storableMarkdown)
     {
-        string renderable = new MarkdownProcessor(runningContext, request).StorableToRenderable(storableMarkdown);
+        string renderable = new MarkdownProcessor(runningContext, request, local).StorableToRenderable(storableMarkdown);
         MarkdownDocument markdownDocument = Markdown.Parse(renderable, Pipeline);
         CreateHtmlRenderer(writer).Render(markdownDocument);
     }
 
     /// <summary>
-    /// 
+    /// 转换markdown为html（文件不强制使用本地地址）
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="request"></param>
@@ -93,7 +94,7 @@ public static class MarkdownUtil
         }
 
         EncodingStringWriter writer = new EncodingStringWriter();
-        HtmlRender(runningContext, request, writer, markdown);
+        HtmlRender(runningContext, request, false, writer, markdown);
         return writer.ToString();
     }
 

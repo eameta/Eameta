@@ -92,7 +92,7 @@ namespace Ea.Data
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="dataKey"></param>
-        /// <param name="fromDb"></param>
+        /// <param name="fromDb">找不到时允许从数据库加载</param>
         /// <param name="data"></param>
         /// <returns></returns>
         public bool TryGet(IRunningContext runningContext, DataKey dataKey, bool fromDb, out Edata data)
@@ -107,7 +107,7 @@ namespace Ea.Data
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="dataKey"></param>
-        /// <param name="fromDb">允许从数据库加载</param>
+        /// <param name="fromDb">找不到时允许从数据库加载</param>
         /// <param name="data"></param>
         /// <returns></returns>
         private bool TryGetImpl(IRunningContext runningContext, DataKey dataKey, bool fromDb, out Edata data)

@@ -80,7 +80,7 @@ namespace Ea.FileStoring
         #region 保存文件
 
         /// <summary>
-        /// 
+        /// 保存文件索引，如何文件内容相同的索引已存在，则不执行任何动作，直接返回已存在的索引
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="fileIndex"></param>
@@ -91,7 +91,7 @@ namespace Ea.FileStoring
         }
 
         /// <summary>
-        /// 
+        /// 保存文件索引，如何文件内容相同的索引已存在，则不执行任何动作，直接返回已存在的索引
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="fileIndex"></param>
@@ -305,6 +305,28 @@ namespace Ea.FileStoring
 
         #endregion
 
+        #region 获取文件索引数据
+
+        /// <summary>
+        /// 获取文件索引数据，有数据岛时优先从数据岛获取
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileIndexId"></param>
+        /// <returns></returns>
+        protected Edata GetFileIndexData(IRunningContext runningContext, Comb fileIndexId)
+        {
+            // 有数据岛时优先从数据岛获取
+            if (runningContext.HasDataIsland())
+            {
+                if (new DataIslandInquiry(runningContext).TryGet(runningContext, new DataKey(Spec.Bentity.Entity.Sn, fileIndexId), false, out Edata data))
+                {
+                    return data;
+                }
+            }
+
+            return Inquiry.Get(runningContext, Spec.EntityName, fileIndexId);
+        }
+
         /// <summary>
         /// 是否存在内容相同的文件，已存在时同时返回已存在的文件索引
         /// </summary>
@@ -347,6 +369,8 @@ namespace Ea.FileStoring
             return Inquiry.TryGet(runningContext, Spec.EntityName, fileIndexId, out fileIndexData);
         }
 
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>
@@ -374,17 +398,6 @@ namespace Ea.FileStoring
         }
 
         #region 帮助方法
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="fileIndexId"></param>
-        /// <returns></returns>
-        protected Edata GetFileIndexData(IRunningContext runningContext, Comb fileIndexId)
-        {
-            return Inquiry.Get(runningContext, Spec.EntityName, fileIndexId);
-        }
 
         /// <summary>
         /// 获取文件的相对路径

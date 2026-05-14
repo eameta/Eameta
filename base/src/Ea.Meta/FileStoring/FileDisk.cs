@@ -28,7 +28,7 @@ namespace Ea.FileStoring
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("a57e7703-ae7f-4941-8048-cc73adabf40e")] //03777ea57fae41498048cc73adabf40e
-    public class FileDisk : PrimaryMetaModel, IMetaModelDisplayName
+    public sealed class FileDisk : PrimaryMetaModel, IMetaModelDisplayName
     {
         internal const string META_PATH_ROOT = "File" + MetaUtil.PATH_SEPARATOR + "Disk";
 
@@ -87,7 +87,7 @@ namespace Ea.FileStoring
         /// </summary>
         public MetaMultilingualText DisplayName
         {
-            get { return displayName ?? (displayName = new MetaMultilingualText(this)); }
+            get { return displayName ??= new MetaMultilingualText(this); }
         }
 
         /// <summary>

@@ -782,7 +782,7 @@ namespace Ea.Web.UI
                 RunningContext.SaveDataIsland();
 
                 resultJson.Add("state", "SUCCESS")
-                   .Add("url", FileGet.CreateUrl(RunningContext, attachment, true, false).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                   .Add("url", FileGet.CreateUrl(RunningContext, attachment, withIsland: true).ToAbsoluteUrl(RunningContext, Request.PathBase))
                    .Add("title", file.FileName)
                    .Add("original", file.FileName);
             }
@@ -815,7 +815,7 @@ namespace Ea.Web.UI
                 foreach (Edata fileData in Service<IBentitySpecService>().GetValid<BentityFileBentitySpec>().GetAll(RunningContext, hostKey, bizFileList.Id))
                 {
                     total++;
-                    fileNames.Add(new JsonDictionary().Add("url", FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase)));
+                    fileNames.Add(new JsonDictionary().Add("url", FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase)));
                 }
 
                 resultJson.Add("state", "SUCCESS")
@@ -889,7 +889,7 @@ namespace Ea.Web.UI
                 RunningContext.SaveDataIsland();
 
                 resultJson.Add("state", "SUCCESS")
-                   .Add("url", FileGet.CreateUrl(RunningContext, attachment, false).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                   .Add("url", FileGet.CreateUrl(RunningContext, attachment).ToAbsoluteUrl(RunningContext, Request.PathBase))
                    .Add("title", "scrawl.png")
                    .Add("original", "scrawl.png");
             }

@@ -192,7 +192,7 @@ public sealed class BentityFileVideoView: AbstractHtmlElementControl, IEdataCont
             return;
         }
 
-        Src = FileGet.CreateUrl(RunningContext, fileData, false).ToAbsoluteUrl(RunningContext, Request.PathBase);
+        Src = FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
         BentityFileBentitySpec bentitySpec = BentitySpec.Get<BentityFileBentitySpec>(RunningContext);
         MimeType = fileData.GetString(bentitySpec.MimeTypeBfield.EntityFieldName);
     }

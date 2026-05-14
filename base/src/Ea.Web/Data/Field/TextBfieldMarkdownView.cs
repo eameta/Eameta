@@ -44,7 +44,7 @@ namespace Ea.Web.Data.Field
 
             if (!string.IsNullOrEmpty(value))
             {
-                MarkdownUtil.HtmlRender(RunningContext, Request, writer, value);
+                MarkdownUtil.HtmlRender(RunningContext, Request, false, writer, value);
             }
 
             writer.RenderScript(new SimpleUrlBuilder("/prism/prism.js").ToAbsoluteUrl(RunningContext, Request.PathBase));

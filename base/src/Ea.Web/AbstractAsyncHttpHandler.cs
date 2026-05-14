@@ -84,6 +84,16 @@ namespace Ea.Web
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="jsonObject"></param>
+        protected async Task ReturnJson(JsonObject jsonObject)
+        {
+            HttpResponse response = PrepareResponse(CONTENT_TYPE_JSON);
+            await WriteFlushEnd(response, jsonObject == null ? String.Empty : jsonObject.ToString());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="css"></param>
         protected async Task ReturnCss(string css)
         {

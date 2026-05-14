@@ -41,6 +41,9 @@ namespace Ea.Web.FileStoring
             List<FileDisk> disks = new List<FileDisk>() { FileDisk.Default };
             disks.AddRange(Service<IFileDiskService>().FileDisks);
             current.SetMulti(disks);
+
+            List<FileDiskCustom> customs = disks.ConvertAll(disk => disk.GetCustom(RunningContext));
+            current.SetMulti(customs);
         }
 
         /// <summary>
@@ -51,7 +54,7 @@ namespace Ea.Web.FileStoring
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            current.AddMulti<FileDisk>();
+            current.AddMulti<FileDisk>().AddMulti<FileDiskCustom>();
         }
 
         /// <summary>
@@ -67,6 +70,7 @@ namespace Ea.Web.FileStoring
             body.Controls.Add(grid);
             grid.ColumnDisplayName<FileDisk>(GetString(UsualText.DisplayName), null);
             grid.ColumnEval<FileDisk>(GetPropertyString<FileDisk>(nameof(FileDisk.Key)), nameof(FileDisk.Key)).AddAllCss(TextCssName.TextCenter);
+            grid.ColumnEvalResource<FileDiskCustom>(GetString(UsualText.Type), null);
             grid.ColumnWith<DetailHyperlink>(GetString(UsualText.Detail), null).AddAllCss(TextCssName.TextCenter);
         }
 

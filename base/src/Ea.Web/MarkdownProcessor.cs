@@ -38,12 +38,23 @@ namespace Ea.Web
         private readonly IRunningContext runningContext;
         private readonly HttpRequest httpRequest;
         private readonly BentityFileBentitySpec bentitySpec;
+        // 强制使用本地地址
+        private readonly bool local;
 
         /// <summary>
         /// Markdown处理器
         /// </summary>
         /// <param name="runningContext"></param>
-        public MarkdownProcessor(IRunningContext runningContext): this(runningContext, null)
+        public MarkdownProcessor(IRunningContext runningContext): this(runningContext, null, false)
+        {
+        }
+
+        /// <summary>
+        /// Markdown处理器
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="httpRequest"></param>
+        public MarkdownProcessor(IRunningContext runningContext, HttpRequest httpRequest) : this(runningContext, httpRequest, false)
         {
         }
 
@@ -52,13 +63,15 @@ namespace Ea.Web
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="httpRequest">可以为空，用于非web环境</param>
-        public MarkdownProcessor(IRunningContext runningContext, HttpRequest httpRequest)
+        /// <param name="local">强制使用本地地址（编辑时不适合转换成外部地址，不方便转换成存储格式）</param>
+        public MarkdownProcessor(IRunningContext runningContext, HttpRequest httpRequest, bool local)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
 
             islandParameterName = WebConfiguration.GetCurrent(runningContext.Kernel).DataIslandParamName;
             this.runningContext = runningContext;
             this.httpRequest = httpRequest;
+            this.local = local;
             pathBase = httpRequest?.PathBase ?? string.Empty;
             bentitySpec = BentitySpec.Get<BentityFileBentitySpec>(runningContext);
         }
@@ -168,7 +181,7 @@ namespace Ea.Web
             }
 
             MarkdownDocument doc = Markdown.Parse(storableContent, MarkdownUtil.Pipeline);
-            UrlResolver urlResolver = new UrlResolver(runningContext, httpRequest, bentitySpec, islandParameterName, isFullPath);
+            UrlResolver urlResolver = new UrlResolver(runningContext, httpRequest, bentitySpec, islandParameterName, isFullPath, local);
             foreach (Block block in doc.AsEnumerable())
             {
                 if (block is ParagraphBlock { Inline: { } } paragraphBlock)
@@ -198,11 +211,13 @@ namespace Ea.Web
         /// </summary>
         private sealed class UrlResolver
         {
-            IRunningContext runningContext;
-            private BentityFileBentitySpec bentitySpec;
-            private DataIslandInquiry inquiry;
-            private string pathBase;
-            private string islandParameterName;
+            private readonly IRunningContext runningContext;
+            private readonly BentityFileBentitySpec bentitySpec;
+            private readonly DataIslandInquiry inquiry;
+            private readonly string pathBase;
+            private readonly string islandParameterName;
+            // 强制使用本地地址
+            private readonly bool local;
 
             /// <summary>
             /// 
@@ -212,7 +227,8 @@ namespace Ea.Web
             /// <param name="bentitySpec"></param>
             /// <param name="islandParameterName"></param>
             /// <param name="isFullPath"></param>
-            public UrlResolver(IRunningContext runningContext, HttpRequest httpRequest, BentityFileBentitySpec bentitySpec, string islandParameterName, bool isFullPath)
+            /// <param name="local"></param>
+            public UrlResolver(IRunningContext runningContext, HttpRequest httpRequest, BentityFileBentitySpec bentitySpec, string islandParameterName, bool isFullPath, bool local)
             {
                 this.runningContext = runningContext;
                 this.bentitySpec = bentitySpec;
@@ -222,6 +238,7 @@ namespace Ea.Web
                 {
                     inquiry = new DataIslandInquiry(dataIsland);
                 }
+                this.local = local;
 
                 if (isFullPath)
                 {
@@ -283,7 +300,7 @@ namespace Ea.Web
                     Edata attachment;
                     if (TryGetAttachment(attachmentId, out attachment))
                     {
-                        return FileGet.CreateUrl(runningContext, attachment, false).ToAbsoluteUrl(runningContext, pathBase);
+                        return FileGet.CreateUrl(runningContext, attachment, local: local).ToAbsoluteUrl(runningContext, pathBase);
                     }
                 }
 

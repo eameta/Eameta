@@ -202,7 +202,7 @@ namespace Ea.Web
                     Edata attachment;
                     if (TryGetAttachment(attachmentId, out attachment))
                     {
-                        return FileGet.CreateUrl(runningContext, attachment, false).ToAbsoluteUrl(runningContext, pathBase);
+                        return FileGet.CreateUrl(runningContext, attachment).ToAbsoluteUrl(runningContext, pathBase);
                     }
                 }
 

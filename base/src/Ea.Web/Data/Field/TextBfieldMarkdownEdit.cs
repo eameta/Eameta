@@ -116,7 +116,7 @@ namespace Ea.Web.Data.Field
         {
             // 先执行这部分，因为初始化MarkdownEditor需要用到这些值
             Edata data = GetEdata(DataContext);
-            InitialValue = new MarkdownProcessor(RunningContext, Request).StorableToRenderable(data.GetString(Bfield.EntityFieldName));
+            InitialValue = new MarkdownProcessor(RunningContext, Request, true).StorableToRenderable(data.GetString(Bfield.EntityFieldName));
             HostId = data.Id;
 
             base.PreRender();
@@ -132,7 +132,7 @@ namespace Ea.Web.Data.Field
             string value;
             if (TryGetPostBackValue(out value))
             {
-                data[Bfield.EntityFieldName] = new MarkdownProcessor(RunningContext, Request).RenderableToStorable(value);
+                data[Bfield.EntityFieldName] = new MarkdownProcessor(RunningContext, Request, true).RenderableToStorable(value);
             }
         }
 

@@ -233,7 +233,7 @@ namespace Ea.Web.UI
             uploadFile.MimeType = attachment.GetString(specification.MimeTypeBfield.EntityFieldName);
             if (attachment.Status == DataStatus.Existing)
             {
-                uploadFile.Url = FileGet.CreateUrl(runningContext, attachment, isDownload: false).ToAbsoluteUrl(runningContext, request.PathBase);
+                uploadFile.Url = FileGet.CreateUrl(runningContext, attachment).ToAbsoluteUrl(runningContext, request.PathBase);
             }
 
             return uploadFile;
