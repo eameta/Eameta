@@ -9,6 +9,8 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
+using Ea.Data.Primitive;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -22,8 +24,22 @@ namespace Ea.AI;
 /// <summary>
 /// 
 /// </summary>
+[Bfield(BfieldCategory.Other)]
+[ViewCreation(typeof(CombType))]
 [XmlSerializable]
-[GuidAttribute("5a73a003-ea67-4f5c-b090-f4f08fee0bd3")] //03a0735a67ea5c4fb090f4f08fee0bd3
-public sealed class AiNormalActivity: AiActivity
+[GuidAttribute("007ba003-c82d-42af-9dda-f23b5f214d1b")] //03a07b002dc8af429ddaf23b5f214d1b
+public sealed class AiAccountGroupBfield : AbstractCombBfield
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="data"></param>
+    /// <param name="formatString"></param>
+    /// <returns></returns>
+    protected override string InnerFormat(IRunningContext runningContext, Edata data, string formatString)
+    {
+        Comb groupId = data.GetComb(EntityFieldName);
+        return runningContext.Service<IAiAccountGroupService>().Get(groupId).DisplayName.Get(runningContext);
+    }
 }

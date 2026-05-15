@@ -3429,4 +3429,40 @@
   <data name="Type_Ea_Data_Interactive_AbstractBentityIntercomputation" xml:space="preserve">
     <value>交互计算(可设计)</value>
   </data>
+  <data name="Type_Ea_AI_AiAccountBentitySpec" xml:space="preserve">
+    <value>AI账号</value>
+  </data>
+  <data name="Property_Ea_AI_AiAccountBentitySpec_NameBfield" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Property_Ea_AI_AiAccountBentitySpec_ApiKeyBfield" xml:space="preserve">
+    <value>API秘钥</value>
+  </data>
+  <data name="Property_Ea_AI_AiAccountBentitySpec_GroupBfield" xml:space="preserve">
+    <value>所属组</value>
+  </data>
+  <data name="Type_Ea_AI_AiAccountGroupBfield" xml:space="preserve">
+    <value>AI账号组</value>
+  </data>
+  <data name="Type_Ea_AI_AiNormalActivity" xml:space="preserve">
+    <value>AI普通步骤</value>
+  </data>
+  <data name="Property_Ea_AI_AiNormalActivity_Temperature" xml:space="preserve">
+    <value>温度temperature</value>
+  </data>
+  <data name="Property_Ea_AI_AiNormalActivity_TopP" xml:space="preserve">
+    <value>核采样top-p</value>
+  </data>
+  <data name="Property_Ea_AI_AiNormalActivity_RetryCount" xml:space="preserve">
+    <value>重试次数</value>
+  </data>
+  <data name="Property_Ea_AI_AiNormalActivity_UserInput" xml:space="preserve">
+    <value>用户输入</value>
+  </data>
+  <data name="Property_Ea_AI_AiNormalActivity_MaxNewTokens" xml:space="preserve">
+    <value>最大生成长度</value>
+  </data>
+  <data name="Property_Ea_AI_AiNormalActivity_Stop" xml:space="preserve">
+    <value>停止词</value>
+  </data>
 </root>

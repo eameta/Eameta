@@ -53,7 +53,7 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     /// <summary>
     /// 
     /// </summary>
-    public Comb AiAccountGroupId
+    public Comb AccountGroupId
     {
         get;
         set;
@@ -62,7 +62,8 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     /// <summary>
     /// 
     /// </summary>
-    public AiAccountGroup AiAccountGroup
+    [XmlIgnore]
+    public AiAccountGroup AccountGroup
     {
         get;
         private set;
@@ -133,6 +134,15 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     protected override void Initialize(IRunningContext runningContext)
     {
         base.Initialize(runningContext);
+
+        if (runningContext.Service<IAiAccountGroupService>().TryGet(AccountGroupId, out AiAccountGroup group))
+        {
+            AccountGroup = group;
+        }
+        else
+        {
+            AccountGroup = AiAccountGroup.Default;
+        }
 
         UserMsg = DataItemResource.Create<string>(false, Id, USER_MSG);
         UserInput = DataItemResource.Create<string>(false, Id, USER_INPUT);

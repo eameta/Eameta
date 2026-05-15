@@ -329,7 +329,7 @@ namespace Ea.Web.UI
                                               }
                                               else
                                               {
-                                                  t.Value = result is Type ? t.Resource.GetString((Type) result) : t.Resource.GetString(resultType);
+                                                  t.Value = result is Type ? t.GetString((Type) result) : t.GetString(resultType);
                                               }
                                           });
 

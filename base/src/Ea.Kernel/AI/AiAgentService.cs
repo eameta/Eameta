@@ -39,11 +39,11 @@ sealed class AiAgentService : AbstractPrimaryMetaModelService, IAiAgentService
     /// 
     /// </summary>
     /// <param name="id"></param>
-    /// <param name="subapp"></param>
+    /// <param name="agent"></param>
     /// <returns></returns>
-    public bool TryGet(Comb id, out AiAgent subapp)
+    public bool TryGet(Comb id, out AiAgent agent)
     {
-        return idMap.TryGetValue(id, out subapp);
+        return idMap.TryGetValue(id, out agent);
     }
 
     /// <summary>
@@ -73,7 +73,7 @@ sealed class AiAgentService : AbstractPrimaryMetaModelService, IAiAgentService
 
             try
             {
-                //subapp.InternalInitialize(runningContext);
+                ((IPrimaryMetaModel)aiAgent).Initialize(runningContext);
             }
             catch (Exception ex)
             {

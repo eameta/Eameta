@@ -1348,6 +1348,87 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 API秘钥 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiAccountBentitySpec_ApiKeyBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiAccountBentitySpec_ApiKeyBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 所属组 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiAccountBentitySpec_GroupBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiAccountBentitySpec_GroupBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 名称 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiAccountBentitySpec_NameBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiAccountBentitySpec_NameBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大生成长度 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiNormalActivity_MaxNewTokens {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_MaxNewTokens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 重试次数 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiNormalActivity_RetryCount {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_RetryCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 停止词 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiNormalActivity_Stop {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_Stop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 温度temperature 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiNormalActivity_Temperature {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_Temperature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 核采样top-p 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiNormalActivity_TopP {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_TopP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 用户输入 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiNormalActivity_UserInput {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_UserInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 互联网地址 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_ApplicationCustom_InternetUrl {
@@ -6394,6 +6475,33 @@ namespace Ea.Properties {
         internal static string Type_Ea_Acting_RequestAction {
             get {
                 return ResourceManager.GetString("Type_Ea_Acting_RequestAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI账号 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiAccountBentitySpec {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiAccountBentitySpec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI账号组 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiAccountGroupBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiAccountGroupBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI普通步骤 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiNormalActivity {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiNormalActivity", resourceCulture);
             }
         }
         

@@ -32,20 +32,9 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     private ActionSet beforeApi;
 
     /// <summary>
-    /// 温度（取值范围0.0-2.0）低值确定性高，生成的文本更稳定；高值随机性增加，生成的文本更丰富多样，但可能不太连贯。
+    /// 
     /// </summary>
-    public decimal Temperature
-    {
-        get; set;
-    }
-
-    /// <summary>
-    /// 核采样（0.0-1.0），低值 (如 0.1): 只保留少数几个最高概率的词，输出非常保守和确定；高值 (如 0.9-1.0): 保留更多候选词，包括一些概率较低的词，从而增加了输出的多样性和创造性。
-    /// </summary>
-    public decimal TopP
-    {
-        get; set;
-    }
+    public override IMetaModel ParentModel => Parent;
 
     /// <summary>
     /// 

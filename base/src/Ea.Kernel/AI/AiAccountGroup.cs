@@ -37,7 +37,7 @@ public sealed class AiAccountGroup : PrimaryMetaModelWithCombIdentified, IMetaMo
     /// <summary>
     /// 默认AI账号组，智能体或步骤未指定账号组时使用。
     /// </summary>
-    public readonly AiAccountGroup Default = new AiAccountGroup(true);
+    public static readonly AiAccountGroup Default = new AiAccountGroup(true);
 
     private MetaMultilingualText displayName;
 
@@ -76,12 +76,22 @@ public sealed class AiAccountGroup : PrimaryMetaModelWithCombIdentified, IMetaMo
         get { return displayName ??= new MetaMultilingualText(this); }
     }
 
-    #region 模型相关方法
-
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="runningContext"></param>
     /// <returns></returns>
+    public AiAccount GetAccount(IRunningContext runningContext)
+    {
+        return runningContext.Service<IAiAccountService>().GetAccount(runningContext, this);
+    }
+
+    #region 模型相关方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
     protected override string BuildMetaPath()
     {
         return MetaUtil.Combine(META_PATH_ROOT, Plain.Serialize(Id));
