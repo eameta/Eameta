@@ -7847,6 +7847,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 字段字段 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_FileStoring_BfieldBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_FileStoring_BfieldBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 可文件 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_FileStoring_FileHostEntityTag {

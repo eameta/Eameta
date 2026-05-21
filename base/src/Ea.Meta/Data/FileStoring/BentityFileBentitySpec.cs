@@ -183,7 +183,7 @@ namespace Ea.Data.FileStoring
         /// <summary>
         /// 文件所属字段字段
         /// </summary>
-        public CombBfield BfieldBfield
+        public BfieldBfield BfieldBfield
         {
             get;
             private set;

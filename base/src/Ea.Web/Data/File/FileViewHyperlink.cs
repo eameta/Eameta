@@ -130,6 +130,10 @@ namespace Ea.Web.Data.File
                 case FileExtension.XLSX:
                     ProcessJitViewer(fileData);
                     return;
+
+                case FileExtension.DOC:
+                    ProcessDoc(bentitySpec, fileData);
+                    return;
             }
 
             // 不可查看
@@ -204,6 +208,21 @@ namespace Ea.Web.Data.File
             SetTarget(AnchorTarget.Modal);
             SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
             Href = JitViewer.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="bentitySpec"></param>
+        /// <param name="fileData"></param>
+        private void ProcessDoc(BentityFileBentitySpec bentitySpec, Edata fileData)
+        {
+            SetTarget(AnchorTarget.Modal);
+            SetModal(ModalSize.ExtraLarge, ModalReturnAction.None);
+            SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder("office-oxide-wasm/0.1.2/preview.html");
+            urlBuilder.Add("url", FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                .Add("ext", fileData.GetString(bentitySpec.ExtensionBfield.EntityFieldName));
+            Href = urlBuilder.ToAbsoluteUrl(RunningContext, Request.PathBase);
         }
 
         /// <summary>

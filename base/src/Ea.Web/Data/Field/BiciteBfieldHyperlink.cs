@@ -143,8 +143,7 @@ namespace Ea.Web.Data.Field
                 ResponderKey = responder.Key;
                 ((IEdataLocalizer)responder.GetExtension(RunningContext)).AddParametersTo(RunningContext, dataKey, Parameters);
 
-                string token;
-                if (Inquiry.TryGetToken(RunningContext, dataKey, out token))
+                if (Controls.Count == 0 && Inquiry.TryGetToken(RunningContext, dataKey, out string token))
                 {
                     SetContent(token);
                 }

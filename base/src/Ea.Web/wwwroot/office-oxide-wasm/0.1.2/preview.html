@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<title>文档预览</title>
+<style>
+    body{padding:20px;font-family:Arial}
+    #status{margin:10px 0;color:#333}
+    #preview{padding:20px;border:1px solid #ddd;min-height:500px;white-space:pre-wrap}
+</style>
+
+<div id="status">加载中...</div>
+<div id="preview"></div>
+
+<script type="module">
+    import * as wasm from './office_oxide.js';
+
+    // ========== 修复：必须先获取这两个元素 ==========
+    const status = document.getElementById('status');
+    const preview = document.getElementById('preview');
+
+    // 初始化 WASM
+    await wasm.default();
+
+    // 获取 URL 中的文件地址
+    const params = new URLSearchParams(window.location.search);
+    const fileUrl = params.get('url');
+
+    if (!fileUrl) {
+        status.textContent = "请传入文件地址，例如 ?url=xxx.docx";
+        throw new Error("缺少 url 参数");
+    }
+
+    status.textContent = "正在下载文件：" + fileUrl;
+
+    // 下载文件
+    const resp = await fetch(fileUrl, { mode: 'cors' });
+    if (!resp.ok) throw new Error("文件下载失败：" + resp.status);
+    const buf = await resp.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+
+    // 判断类型 doc / docx
+    const ext = params.get('ext');
+    const type = ext === '.doc' ? 'doc' : 'docx';
+
+    status.textContent = "正在解析文档...";
+
+    // 解析
+    const doc = new wasm.WasmDocument(bytes, type);
+    preview.innerHTML = doc.toHtml();
+    doc.free();
+
+    status.textContent = "解析完成";
+</script>
