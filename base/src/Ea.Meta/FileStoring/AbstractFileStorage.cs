@@ -406,7 +406,7 @@ namespace Ea.FileStoring
         /// <returns></returns>
         protected string GetRelativeFilePath(Edata fileIndexData)
         {
-            return Path.Combine(GetRelativeDirectory(fileIndexData.Id.GetDateTime()), GetFileName(fileIndexData.Id, fileIndexData.GetString(Spec.ExtensionBfield.EntityFieldName)));
+            return Path.Combine(FileIndex.GetRelativeDirectory(fileIndexData.Id.GetUtcDateTime()), GetFileName(fileIndexData.Id, fileIndexData.GetString(Spec.ExtensionBfield.EntityFieldName)));
         }
 
         /// <summary>
@@ -416,7 +416,7 @@ namespace Ea.FileStoring
         /// <returns></returns>
         protected string GetRelativeFilePath(Comb fileIndexId, string extension)
         {
-            return Path.Combine(GetRelativeDirectory(fileIndexId.GetDateTime()), GetFileName(fileIndexId, extension));
+            return Path.Combine(FileIndex.GetRelativeDirectory(fileIndexId.GetUtcDateTime()), GetFileName(fileIndexId, extension));
         }
 
         /// <summary>
@@ -424,9 +424,10 @@ namespace Ea.FileStoring
         /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
+        [Obsolete]
         protected static string GetRelativeDirectory(DateTime dateTime)
         {
-            return Path.Combine(Path.Combine(dateTime.ToString("yyyy"), dateTime.ToString("MM")), dateTime.ToString("dd"));
+            return FileIndex.GetRelativeDirectory(dateTime);
         }
 
         /// <summary>

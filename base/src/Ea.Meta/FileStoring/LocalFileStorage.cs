@@ -78,8 +78,8 @@ namespace Ea.FileStoring
         /// <param name="fileIndexData"></param>
         protected override void SaveFile(IRunningContext runningContext, FileIndex fileIndex, Edata fileIndexData)
         {
-            DateTime dateTime = fileIndexData.Id.GetDateTime();
-            string fullDirectory = Path.Combine(BaseDirectory, GetRelativeDirectory(dateTime));
+            DateTime dateTime = fileIndexData.Id.GetUtcDateTime();
+            string fullDirectory = Path.Combine(BaseDirectory, FileIndex.GetRelativeDirectory(dateTime));
             Util.EnsureDirectory(fullDirectory, false);
             string filePath = Path.Combine(fullDirectory, GetFileName(fileIndex.Id, fileIndex.Extension));
             runningContext.Execute(new FileMoveCommand(runningContext.Kernel.TempDir.GetFilePath(fileIndex.Id), filePath));

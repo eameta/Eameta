@@ -20,6 +20,7 @@ using System.Text;
 using System.Threading.Tasks;
 using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Drawing.Processing;
+using System.Security.Cryptography;
 
 namespace Ea.Captcha
 {
@@ -234,7 +235,7 @@ namespace Ea.Captcha
                 dataVO.setJigsawImageBase64(ImageToBase64(newJigsawImage));
                 dataVO.setOriginalImageBase64(ImageToBase64(originalImage));
 
-                dataVO.setToken(Guid.NewGuid().ToString());
+                dataVO.setToken(Comb.NewComb().ToString());
                 dataVO.setSecretKey(point.SecretKey);
 
                 // Redis存储逻辑保持不变
@@ -257,9 +258,8 @@ namespace Ea.Captcha
         private static PointVO GenerateJigsawPoint(int originalWidth, int originalHeight,
             int jigsawWidth, int jigsawHeight)
         {
-            Random random = new Random(Guid.NewGuid().GetHashCode());
-            int x = random.Next(0, originalWidth - jigsawWidth - 100) + 100;
-            int y = random.Next(0, originalHeight - jigsawHeight) + 5;
+            int x = RandomNumberGenerator.GetInt32(0, originalWidth - jigsawWidth - 100) + 100;
+            int y = RandomNumberGenerator.GetInt32(0, originalHeight - jigsawHeight) + 5;
             string key = AESUtil.GetKey();
             return new PointVO(x, y, key);
         }
@@ -267,7 +267,7 @@ namespace Ea.Captcha
         /// <summary>
         /// 核心抠图方法（使用ImageSharp像素操作）
         /// </summary>
-        /// <param name="originalImage"></param>
+        /// <param name="oriImage"></param>
         /// <param name="templateImage"></param>
         /// <param name="newImage"></param>
         /// <param name="xOffset"></param>

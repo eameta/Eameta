@@ -58,6 +58,7 @@ namespace Ea.Data
         /// <param name="item"></param>
         protected override void OnRemoved(EntityField item)
         {
+            // ÖØËãË÷ÒıÊı
             int index = 0;
             foreach(EntityField field in this)
             {

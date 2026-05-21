@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 
 namespace Ea.FileStoring
@@ -89,6 +90,26 @@ namespace Ea.FileStoring
         {
             get;
             private set;
+        }
+
+        /// <summary>
+        /// 获取文件路径
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public static string GetRelativeDirectory(Comb id)
+        {
+            return GetRelativeDirectory(id.GetUtcDateTime());
+        }
+
+        /// <summary>
+        /// 获取相对目录
+        /// </summary>
+        /// <param name="dateTime"></param>
+        /// <returns></returns>
+        public static string GetRelativeDirectory(DateTime dateTime)
+        {
+            return Path.Combine(Path.Combine(dateTime.ToString("yyyy"), dateTime.ToString("MM")), dateTime.ToString("dd"));
         }
     }
 }

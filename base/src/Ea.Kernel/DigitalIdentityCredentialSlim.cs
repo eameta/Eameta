@@ -38,7 +38,7 @@ public class DigitalIdentityCredentialSlim
     /// </summary>
     public DateTime DateTime
     {
-        get => Id.GetDateTime();
+        get => Id.GetLocalDateTime();
     }
 
     /// <summary>

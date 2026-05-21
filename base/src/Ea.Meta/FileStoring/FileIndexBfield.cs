@@ -11,9 +11,11 @@
 
 using Ea.Data;
 using Ea.Data.Primitive;
+using Ea.FileStoring;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -27,8 +29,8 @@ namespace Ea.Data.FileStoring;
 [Bfield(BfieldCategory.Other)]
 [ViewCreation(typeof(CombType))]
 [XmlSerializable]
-[GuidAttribute("529ca003-79d2-43a8-8fff-7d85a1952361")] //03a09c52d279a8438fff7d85a1952361
-public sealed class BfieldBfield : AbstractCombBfield
+[GuidAttribute("9b9da003-1503-4351-971c-e7258ab06060")] //03a09d9b03155143971ce7258ab06060
+public sealed class FileIndexBfield : AbstractCombBfield
 {
     /// <summary>
     /// 
@@ -39,7 +41,7 @@ public sealed class BfieldBfield : AbstractCombBfield
     /// <returns></returns>
     protected override string InnerFormat(IRunningContext runningContext, Edata data, string formatString)
     {
-        Comb bfieldId = data.GetComb(EntityFieldName);
-        return runningContext.Service<IBentityService>().GetBfield<Bfield>(bfieldId).GetFullDisplayName(runningContext);
+        Comb fileIndexId = data.GetComb(EntityFieldName);
+        return Path.Combine(FileIndex.GetRelativeDirectory(fileIndexId), $"..{fileIndexId.ToString()[..16]}");
     }
 }

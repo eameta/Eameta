@@ -50,7 +50,7 @@ namespace Ea
         /// <returns></returns>
         public string GetDirectoryPath(Comb id)
         {
-            DateTime dateTime = id.GetDateTime();
+            DateTime dateTime = id.GetUtcDateTime();
             return Path.Combine(GetHourDir(dateTime), string.Concat(dateTime.ToString("mmss-"), id));
         }
 
@@ -61,7 +61,7 @@ namespace Ea
         /// <returns></returns>
         public string NewDirectoryPath(Comb id)
         {
-            DateTime dateTime = id.GetDateTime();
+            DateTime dateTime = id.GetUtcDateTime();
             string directoryFullName = Path.Combine(EnsureHourDir(dateTime).FullName, string.Concat(dateTime.ToString("mmss-"), id));
             if (!Directory.Exists(directoryFullName))
             {
@@ -86,7 +86,7 @@ namespace Ea
         /// <returns></returns>
         public string GetFilePath(Comb id)
         {
-            DateTime dateTime = id.GetDateTime();
+            DateTime dateTime = id.GetUtcDateTime();
             return Path.Combine(EnsureHourDir(dateTime).FullName, string.Concat(dateTime.ToString("mmss-"), id, ".temp"));
         }
 

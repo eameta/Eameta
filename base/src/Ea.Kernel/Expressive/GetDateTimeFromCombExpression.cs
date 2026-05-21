@@ -79,7 +79,7 @@ namespace Ea.Expressive
         protected override object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType)
         {
             Comb comb = Comb.EvaluateInternal<Comb>(runningContext, expressionContext);
-            return comb.GetDateTime();
+            return comb.GetUtcDateTime();
         }
     }
 }

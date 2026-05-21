@@ -446,7 +446,7 @@ namespace Ea.Data.Engine
             {
                 if (throwIfNotFound)
                 {
-                    throw new NotFoundException(String.Format("Can't found data(Id = {0}.{1}[{2}]).", entityName, id, id.GetDateTime()));
+                    throw new NotFoundException(String.Format("Can't found data(Id = {0}.{1}[{2}]).", entityName, id, id.GetLocalDateTime()));
                 }
                 return null;
             }

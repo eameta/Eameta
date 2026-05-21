@@ -32,11 +32,10 @@ namespace Ea.Captcha
         public static string GetKey()
         {
             const string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-            Random random = new Random(Guid.NewGuid().GetHashCode());
             StringBuilder sb = new StringBuilder(16);
             for (int i = 0; i < 16; i++)
             {
-                int number = random.Next(chars.Length);
+                int number = RandomNumberGenerator.GetInt32(chars.Length);
                 sb.Append(chars[number]);
             }
             return sb.ToString();

@@ -4075,6 +4075,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 创建时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_FileStoring_BentityFileBentitySpec_CreateTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_FileStoring_BentityFileBentitySpec_CreateTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 分区 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_FileStoring_BentityFileBentitySpec_DiskBfield {
@@ -9067,6 +9076,15 @@ namespace Ea.Properties {
         internal static string Type_Ea_FileStoring_FileIndexBentitySpec {
             get {
                 return ResourceManager.GetString("Type_Ea_FileStoring_FileIndexBentitySpec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件索引 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_FileStoring_FileIndexBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_FileStoring_FileIndexBfield", resourceCulture);
             }
         }
         

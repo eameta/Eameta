@@ -92,7 +92,7 @@ namespace Ea.Web.Data.Maintain
             string commentValue = null;
             if (objectValue is Comb comb)
             {
-                commentValue = $"{RunningContext.Actuator<IDao>().Driver.GetCombDbString(comb)} ({Formatter.DateTime(comb.GetDateTime())})";
+                commentValue = $"{RunningContext.Actuator<IDao>().Driver.GetCombDbString(comb)} ({Formatter.DateTime(comb.GetUtcDateTime())})";
             }
             if (MaxLength > 0 && value.Length > MaxLength)
             {

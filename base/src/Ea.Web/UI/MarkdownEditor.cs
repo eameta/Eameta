@@ -327,7 +327,7 @@ namespace Ea.Web.UI
                 FileListBfield fileListBfield = this.bentity.Get<FileListBfield>(imageListBfieldName);
                 IFileBfield fileBfield = fileListBfield;
 
-                attachment[bentitySpec.NameBfield.EntityFieldName] = file.FileName;
+                attachment[bentitySpec.NameBfield.EntityFieldName] = Path.GetFileNameWithoutExtension(file.FileName);
                 attachment[bentitySpec.ExtensionBfield.EntityFieldName] = Path.GetExtension(file.FileName).ToLowerInvariant();
                 attachment[bentitySpec.MimeTypeBfield.EntityFieldName] = file.ContentType;
 

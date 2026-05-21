@@ -208,7 +208,7 @@ namespace Ea
         /// <returns></returns>
         private static bool IsDirectoryInUse(string directory)
         {
-            string testFile = Path.Combine(directory, Guid.NewGuid().ToString());
+            string testFile = Path.Combine(directory, Comb.NewComb().ToString());
             try
             {
                 // 尝试在目录中创建临时文件来检查是否被锁定

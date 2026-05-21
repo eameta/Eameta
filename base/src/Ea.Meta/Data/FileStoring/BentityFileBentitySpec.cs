@@ -220,7 +220,7 @@ namespace Ea.Data.FileStoring
         /// <summary>
         /// 文件区字段
         /// </summary>
-        public Int32Bfield DiskBfield
+        public FileDiskBfield DiskBfield
         {
             get;
             private set;
@@ -238,7 +238,7 @@ namespace Ea.Data.FileStoring
         /// <summary>
         /// 文件索引字段
         /// </summary>
-        public CombBfield IndexBfield
+        public FileIndexBfield IndexBfield
         {
             get;
             private set;
@@ -258,6 +258,24 @@ namespace Ea.Data.FileStoring
         /// </summary>
         [TextBfieldDescription(30)]
         public TextBfield HashBfield
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 创建时间字段
+        /// </summary>
+        public string CreateTimeBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 创建时间字段
+        /// </summary>
+        public CreateTimeBfield CreateTimeBfield
         {
             get;
             private set;

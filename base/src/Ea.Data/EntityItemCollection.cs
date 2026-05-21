@@ -124,11 +124,7 @@ namespace Ea.Data
 
                 dictionary.Add(item.Name, item);
 
-                if (isAllItem)
-                {
-                    item.ItemSn = list.Count;
-                }
-                else
+                if (!isAllItem)
                 {
                     item.Parent = owner;
                     owner.Items.Add(item);
@@ -209,6 +205,10 @@ namespace Ea.Data
 
             dictionary.Remove(name);
             list.Remove(item);
+            if (!isAllItem)
+            {
+                owner.Items.Remove(item.Name);
+            }
             OnRemoved(item);
         }
 

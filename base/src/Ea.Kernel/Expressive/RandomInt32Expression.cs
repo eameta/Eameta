@@ -14,6 +14,7 @@ using Ea.Security;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -90,7 +91,7 @@ namespace Ea.Expressive
         {
             int min = MinValue.EvaluateInternal<int>(runningContext, expressionContext);
             int max = MaxValue.EvaluateInternal<int>(runningContext, expressionContext);
-            return new Random(Guid.NewGuid().GetHashCode()).Next(min, max);
+            return RandomNumberGenerator.GetInt32(min, max);
         }
     }
 }

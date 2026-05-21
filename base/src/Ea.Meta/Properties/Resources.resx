@@ -3468,4 +3468,10 @@
   <data name="Type_Ea_Data_FileStoring_BfieldBfield" xml:space="preserve">
     <value>字段字段</value>
   </data>
+  <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_CreateTimeBfield" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="Type_Ea_FileStoring_FileIndexBfield" xml:space="preserve">
+    <value>文件索引</value>
+  </data>
 </root>

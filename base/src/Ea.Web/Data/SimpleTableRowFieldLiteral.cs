@@ -90,7 +90,7 @@ namespace Ea.Web.Data
             string value = Kernel.Plain.Serialize(objectValue);
             if (objectValue is Comb)
             {
-                value += string.Format(" ({0})", Formatter.DateTime(((Comb)objectValue).GetDateTime()));
+                value += string.Format(" ({0})", Formatter.DateTime(((Comb)objectValue).GetUtcDateTime()));
             }
             writer.Write(value);
         }

@@ -15,18 +15,19 @@ using Ea.UI;
 using Ea.Xml;
 using ProtoBuf;
 using System;
+using System.Security.Cryptography;
 
 namespace Ea
 {
     /// <summary>
-    /// COMB（改良的Guid）生成器，
+    /// COMB生成器（改良的Guid，封装Guid，方便后期扩展功能）
     /// </summary>
     /// <remarks>
     /// 设计思路和代码来源：
     /// The Cost of GUIDs as Primary Keys
     /// Jimmy Nilsson
     /// http://www.informit.com/articles/article.asp?p=25862 seqNum=1
-    /// 结合其它数据库中Guid类型的存储和排序，将日期时间字段放在前八个字节（原Comb是放在最后六个字节和倒数第七和第八）。
+    /// 结合其它数据库中Guid类型的存储和排序，将日期时间字段放在前八个字节。
     /// |     8字节时间戳      |         8字节随机位     |
     /// 0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15
     /// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
@@ -178,16 +179,25 @@ namespace Ea
         /// <returns></returns>
         public readonly Comb ChangeDateTime(DateTime dateTime)
         {
-            return new Comb(ReplaceDateTimeImpl(guid, dateTime));
+            return new Comb(ReplaceDateTimeImpl(guid, dateTime.ToUniversalTime()));
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        public readonly DateTime GetDateTime()
+        public readonly DateTime GetUtcDateTime()
         {
             return GetDateTimeImpl(guid.ToByteArray());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public readonly DateTime GetLocalDateTime()
+        {
+            return GetDateTimeImpl(guid.ToByteArray()).ToLocalTime();
         }
 
         /// <summary>
@@ -273,7 +283,7 @@ namespace Ea
         /// <returns></returns>
         public static Comb NewComb()
         {
-            return NewComb(DateTimeUtil.PreciseNow());
+            return NewComb(DateTimeUtil.PreciseNowUtc());
         }
 
         /// <summary>
@@ -283,7 +293,7 @@ namespace Ea
         /// <returns></returns>
         public static Comb NewComb(DateTime dateTime)
         {
-            Guid guid = ReplaceDateTimeImpl(Guid.NewGuid(), dateTime);
+            Guid guid = ReplaceDateTimeImpl(dateTime.ToUniversalTime());
             return new Comb(guid);
         }
 
@@ -294,7 +304,6 @@ namespace Ea
         /// <returns></returns>
         public static Comb NewComb(Guid guid)
         {
-            GetDateTimeImpl(guid.ToByteArray());
             return new Comb(guid);
         }
 
@@ -307,7 +316,6 @@ namespace Ea
         {
             ArgumentValidation.CheckNull(nameof(bytes), bytes);
             ArgumentValidation.CheckRange(nameof(bytes.Length), bytes.Length, 16, 16);
-            GetDateTimeImpl(bytes);
             return new Comb(new Guid(bytes));
         }
 
@@ -362,11 +370,24 @@ namespace Ea
             hasher.End();
 
             byte[] bytes = hasher.GetHash();
-            ReplaceDateTimeImpl(bytes, DateTime.Now);
+            ReplaceDateTimeImpl(bytes, DateTime.UtcNow);
             return new Comb(new Guid(bytes));
         }
 
         #region 工具方法 - 处理时间部分
+
+        /// <summary>
+        /// 根据给定日期时间生成GUID，后8位取随机
+        /// </summary>
+        /// <param name="dateTime"></param>
+        /// <returns></returns>
+        private static Guid ReplaceDateTimeImpl(DateTime dateTime)
+        {
+            byte[] guidArray = new byte[16];
+            RandomNumberGenerator.Fill(guidArray.AsSpan(8));
+            ReplaceDateTimeImpl(guidArray, dateTime);
+            return new Guid(guidArray);
+        }
 
         /// <summary>
         /// 设置GUID的时间信息，并返回设置后的GUID
@@ -422,7 +443,7 @@ namespace Ea
             {
                 return DateTime.MinValue;
             }
-            return new DateTime(ticks);
+            return new DateTime(ticks, DateTimeKind.Utc);
         }
 
         #endregion

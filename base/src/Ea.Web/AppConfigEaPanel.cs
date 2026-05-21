@@ -116,7 +116,7 @@ namespace Ea.Web
             diagnosisAccessCodeInput.SetPlaceHolder(GetPropertyRes<AuthenticationProperties>(nameof(AuthenticationProperties.DiagnosisAccessCode), "_"));
             diagnosisAccessCodeInput.AddAttribute(HtmlAttribute.Maxlength, 60.ToString());
             diagnosisAccessCodeButton.AddAttribute(HtmlAttribute.Onclick, new JavascriptBuilder()
-                .JQuery(diagnosisAccessCodeInput).Append(".val(Ea.shuffle(").String(Comb.NewComb(Guid.NewGuid()).ToString()).Append("))")
+                .JQuery(diagnosisAccessCodeInput).Append(".val(Ea.shuffle(").String(Comb.NewComb().ToString()).Append("))")
                 .ToString());
 
             XmlDocument xmlDoc = DataContext.Get<XmlDocument>();

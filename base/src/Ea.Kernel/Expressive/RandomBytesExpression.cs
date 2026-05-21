@@ -14,6 +14,7 @@ using Ea.Security;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -81,7 +82,7 @@ namespace Ea.Expressive
         {
             int length = Length.EvaluateInternal<int>(runningContext, expressionContext);
             byte[] bytes = new byte[length];
-            new Random(Guid.NewGuid().GetHashCode()).NextBytes(bytes);
+            RandomNumberGenerator.Fill(bytes);
             return bytes;
         }
     }
