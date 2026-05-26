@@ -101,7 +101,7 @@ namespace Ea.Web.Data.File
 
             if (fileStorage is IFileUrlAccess fileUrlAccess)
             {
-                return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName), null));
+                return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntitySicite.LocalIdFieldName), null));
             }
 
             throw new NotSupportedException(string.Format("\"{0}\" has not any Access interface.", fileStorage.GetType()));
@@ -150,7 +150,7 @@ namespace Ea.Web.Data.File
                     fileUrlOptions = new FileUrlOptions(true, bentityFileBentitySpec.GetFileNameWithExtension(fileData));
                 }
 
-                htmlA.Href = fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName), fileUrlOptions);
+                htmlA.Href = fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntitySicite.LocalIdFieldName), fileUrlOptions);
                 return;
             }
         }
@@ -188,7 +188,7 @@ namespace Ea.Web.Data.File
                 return;
             }
 
-            Comb fileIndexId = fileData.GetComb(bentitySpec.IndexBfield.EntityFieldName);
+            Comb fileIndexId = fileData.GetComb(bentitySpec.IndexBfield.EntitySicite.LocalIdFieldName);
             int diskKey = fileData.GetInt32(bentitySpec.DiskBfield.EntityFieldName);
 
             IFileStorage fileStorage = Service<IFileDiskService>().Get(diskKey).GetCustom(RunningContext).GetStorage(RunningContext);
@@ -255,7 +255,7 @@ namespace Ea.Web.Data.File
         /// <param name="data"></param>
         private async Task ProcessTemporaryFile(BentityFileBentitySpec bentitySpec, Edata data)
         {
-            string filePath = Kernel.TempDir.GetFilePath(data.GetComb(bentitySpec.IndexBfield.EntityFieldName));
+            string filePath = Kernel.TempDir.GetFilePath(data.GetComb(bentitySpec.IndexBfield.EntitySicite.LocalIdFieldName));
             FileTransfer transfer = new FileTransfer();
             transfer.MimeType = data.GetString(bentitySpec.MimeTypeBfield.EntityFieldName);
             transfer.FileName = data.GetString(bentitySpec.NameBfield.EntityFieldName) + data.GetString(bentitySpec.ExtensionBfield.EntityFieldName);

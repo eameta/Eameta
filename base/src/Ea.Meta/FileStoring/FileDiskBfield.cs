@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Ea.Data.FileStoring;
+namespace Ea.FileStoring;
 
 /// <summary>
 /// 

@@ -7208,6 +7208,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 字段字段 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_BfieldBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_BfieldBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 字段公式 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_BfieldFormula {
@@ -7852,15 +7861,6 @@ namespace Ea.Properties {
         internal static string Type_Ea_Data_FileStoring_BentityFileModifyingTrigger {
             get {
                 return ResourceManager.GetString("Type_Ea_Data_FileStoring_BentityFileModifyingTrigger", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 字段字段 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Data_FileStoring_BfieldBfield {
-            get {
-                return ResourceManager.GetString("Type_Ea_Data_FileStoring_BfieldBfield", resourceCulture);
             }
         }
         
@@ -9071,6 +9071,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 文件区 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_FileStoring_FileDiskBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_FileStoring_FileDiskBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 文件索引 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_FileStoring_FileIndexBentitySpec {
@@ -10041,7 +10050,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 &lt;默认区&gt; 的本地化字符串。
+        ///   查找类似 &lt;默认&gt; 的本地化字符串。
         /// </summary>
         internal static string TypeRes_Ea_FileStoring_FileDisk_Default {
             get {

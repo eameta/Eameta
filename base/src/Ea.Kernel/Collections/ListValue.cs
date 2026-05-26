@@ -37,7 +37,7 @@ namespace Ea.Collections
         /// <param name="listDictionary"></param>
         public ListValue(ListValue<TKey, TValue> listDictionary)
         {
-            ArgumentValidation.CheckNull("listDictionary", listDictionary);
+            ArgumentValidation.CheckNull(nameof(listDictionary), listDictionary);
             dictionary = new Dictionary<TKey, TValue>(listDictionary.dictionary);
             list = new List<TValue>(listDictionary.list);
         }
@@ -57,7 +57,7 @@ namespace Ea.Collections
         /// <returns></returns>
         public bool ContainsKey(TKey key)
         {
-            ArgumentValidation.CheckNull("key", key);
+            ArgumentValidation.CheckNull(nameof(key), key);
             return dictionary.ContainsKey(key);
         }
 
@@ -88,7 +88,7 @@ namespace Ea.Collections
         /// <returns></returns>
         public TValue Get(TKey key)
         {
-            ArgumentValidation.CheckNull("key", key);
+            ArgumentValidation.CheckNull(nameof(key), key);
             return dictionary[key];
         }
 
@@ -100,7 +100,7 @@ namespace Ea.Collections
         /// <returns></returns>
         public bool TryGetValue(TKey key, out TValue value)
         {
-            ArgumentValidation.CheckNull("key", key);
+            ArgumentValidation.CheckNull(nameof(key), key);
             return dictionary.TryGetValue(key, out value);
         }
 
@@ -127,7 +127,7 @@ namespace Ea.Collections
         /// <param name="value"></param>
         public void Add(TKey key, TValue value)
         {
-            ArgumentValidation.CheckNull("key", key);
+            ArgumentValidation.CheckNull(nameof(key), key);
             AddImpl(key, value);
         }
 
@@ -160,7 +160,7 @@ namespace Ea.Collections
         /// <param name="value"></param>
         public void Insert(int index, TKey key, TValue value)
         {
-            ArgumentValidation.CheckNull("key", key);
+            ArgumentValidation.CheckNull(nameof(key), key);
             InsertImpl(index, key, value);
         }
 
@@ -202,7 +202,7 @@ namespace Ea.Collections
         /// <param name="value"></param>
         public void Set(TKey key, TValue value)
         {
-            ArgumentValidation.CheckNull("key", key);
+            ArgumentValidation.CheckNull(nameof(key), key);
             SetImpl(key, value);
         }
 
@@ -233,7 +233,7 @@ namespace Ea.Collections
         /// <returns></returns>
         public bool Remove(TKey key)
         {
-            ArgumentValidation.CheckNull("key", key);
+            ArgumentValidation.CheckNull(nameof(key), key);
             TValue value;
             if (dictionary.TryGetValue(key, out value))
             {

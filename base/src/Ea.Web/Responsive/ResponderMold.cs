@@ -136,6 +136,7 @@ namespace Ea.Web.Responsive
                     DisableJs = attr.DisableJs;
                     DisableDesignEntry = attr.DisableDesignEntry;
                     EnableDataIsland = attr.EnableDataIsland;
+                    NewWindow = attr.NewWindow;
                 }
             }
 
@@ -479,6 +480,14 @@ namespace Ea.Web.Responsive
         /// 启用数据岛
         /// </summary>
         public NullableBoolean EnableDataIsland
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 新窗口打开
+        /// </summary>
+        public bool NewWindow
         {
             get;
         }

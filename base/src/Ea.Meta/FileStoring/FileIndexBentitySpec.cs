@@ -15,9 +15,6 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.Field;
-using Ea.Data.Primitive;
-using Ea.Globalization;
-using Ea.Properties;
 using Ea.Xml;
 
 namespace Ea.FileStoring
@@ -30,61 +27,6 @@ namespace Ea.FileStoring
     [GuidAttribute("1a586d03-2bb8-4317-8e70-e926463623ff")] //036d581ab82b17438e70e926463623ff
     public sealed class FileIndexBentitySpec : BentitySpec
     {
-        /// <summary>
-        /// 文件区字段
-        /// </summary>
-        public string DiskBfieldName
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
-        /// 文件区字段
-        /// </summary>
-        public Int32Bfield DiskBfield
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
-        /// 文件Hash值字段
-        /// </summary>
-        public string HashBfieldName
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
-        /// 文件Hash值字段
-        /// </summary>
-        [TextBfieldDescription(100)]
-        public TextBfield HashBfield
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
-        /// 文件大小字段
-        /// </summary>
-        public string SizeBfieldName
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
-        /// 文件大小字段
-        /// </summary>
-        public Int64Bfield SizeBfield
-        {
-            get;
-            private set;
-        }
-
         /// <summary>
         /// 文件名字段（不包括扩展名）
         /// </summary>
@@ -118,6 +60,24 @@ namespace Ea.FileStoring
         /// </summary>
         [TextBfieldDescription(30)]
         public TextBfield ExtensionBfield
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 文件大小字段
+        /// </summary>
+        public string SizeBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 文件大小字段
+        /// </summary>
+        public Int64Bfield SizeBfield
         {
             get;
             private set;
@@ -175,6 +135,42 @@ namespace Ea.FileStoring
         /// </summary>
         [EnumBfieldDescription(typeof(NullableBoolean), InitialValue = $"\"{nameof(NullableBoolean.Null)}\"")]
         public EnumBfield IsExistsLocalBfield
+        {
+            get;
+            private set;
+        }
+        /// <summary>
+        /// 文件区字段
+        /// </summary>
+        public string DiskBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 文件区字段
+        /// </summary>
+        public FileDiskBfield DiskBfield
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 文件Hash值字段
+        /// </summary>
+        public string HashBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 文件Hash值字段
+        /// </summary>
+        [TextBfieldDescription(100)]
+        public TextBfield HashBfield
         {
             get;
             private set;

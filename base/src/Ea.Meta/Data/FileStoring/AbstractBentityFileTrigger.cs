@@ -67,7 +67,7 @@ namespace Ea.Data.FileStoring
         protected void Process(IRunningContext runningContext, Edata data)
         {
             int diskKey = data.GetInt32(Spec.DiskBfield.EntityFieldName);
-            FileIndex temporaryFileIndex = new FileIndex(data.GetComb(Spec.IndexBfield.EntityFieldName),
+            FileIndex temporaryFileIndex = new FileIndex(data.GetComb(Spec.IndexBfield.EntitySicite.LocalIdFieldName),
                                                             data.GetString(Spec.HashBfield.EntityFieldName),
                                                             data.GetInt64(Spec.SizeBfield.EntityFieldName),
                                                             data.GetString(Spec.NameBfield.EntityFieldName),
@@ -76,7 +76,7 @@ namespace Ea.Data.FileStoring
             // 保存文件，返回索引
             FileIndex fileIndex = runningContext.Service<IFileDiskService>().Get(diskKey).GetCustom(runningContext).GetStorage(runningContext).Save(runningContext, temporaryFileIndex);
 
-            data[Spec.IndexBfield.EntityFieldName] = fileIndex.Id;
+            data[Spec.IndexBfield.EntitySicite.LocalIdFieldName] = fileIndex.Id;
             data[Spec.DiskBfield.EntityFieldName] = diskKey;
             data[Spec.NameBfield.EntityFieldName] = fileIndex.Name;
             data[Spec.ExtensionBfield.EntityFieldName] = fileIndex.Extension;

@@ -201,7 +201,7 @@ namespace Ea.Web.UI
             data[specification.SizeBfield.EntityFieldName] = Length;
             data[specification.WidthBfield.EntityFieldName] = Width;
             data[specification.HeightBfield.EntityFieldName] = Height;
-            data[specification.IndexBfield.EntityFieldName] = TemporaryFileId;
+            data[specification.IndexBfield.EntitySicite.LocalIdFieldName] = TemporaryFileId;
             data[specification.HashBfield.EntityFieldName] = Hash;
         }
 

@@ -3107,4 +3107,13 @@
   <data name="Property_Ea_AI_AiActivity_DataSources" xml:space="preserve">
     <value>Data Sources</value>
   </data>
+  <data name="Enum_Ea_NullableBoolean_True" xml:space="preserve">
+    <value>真</value>
+  </data>
+  <data name="Enum_Ea_NullableBoolean_False" xml:space="preserve">
+    <value>假</value>
+  </data>
+  <data name="Enum_Ea_NullableBoolean_Null" xml:space="preserve">
+    <value>未定</value>
+  </data>
 </root>

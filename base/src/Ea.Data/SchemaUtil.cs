@@ -69,6 +69,35 @@ namespace Ea.Data
         }
 
         /// <summary>
+        /// 确保创建字段，已有字段跳过
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="entityName"></param>
+        /// <param name="field"></param>
+        public static void EnsureField(IRunningContext runningContext, string entityName, EntityField field)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(entityName), entityName);
+            ArgumentValidation.CheckNull(nameof(field), field);
+
+            DaoImpl daoImpl = (DaoImpl)runningContext.Actuator<IDao>();
+            EntityConfigurator entityConfigurator = runningContext.Service<IEntityService>().Configurator;
+            AbstractDriver driver = daoImpl.Factory.Driver;
+            SchemaTable schemaTable = new SchemaTable(entityConfigurator.DaoFactoryImpl.GetPersister(entityName).TableName);
+            SchemaTable existedSchemaTable = driver.GetSchemaTable(daoImpl, schemaTable.Name);
+
+            if (existedSchemaTable != null && existedSchemaTable.Columns.ContainsKey(field.Name))
+            {
+                // 字段已存在时，跳过
+                return;
+            }
+
+            SqlString[] sqlStrings = schemaTable.BuildAddColumnSqlStrings(driver, new SchemaColumn(driver, field), null);
+            ExecuteSqlStrings(runningContext, entityConfigurator.DaoFactory, sqlStrings);
+        }
+
+
+        /// <summary>
         /// 批量创建字段
         /// </summary>
         /// <param name="runningContext"></param>

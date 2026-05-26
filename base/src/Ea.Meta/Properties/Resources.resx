@@ -1501,7 +1501,7 @@
     <value>分区</value>
   </data>
   <data name="TypeRes_Ea_FileStoring_FileDisk_Default" xml:space="preserve">
-    <value>&lt;默认区&gt;</value>
+    <value>&lt;默认&gt;</value>
   </data>
   <data name="Property_Ea_FileStoring_FileIndexBentitySpec_ExtensionBfield" xml:space="preserve">
     <value>扩展名</value>
@@ -3465,7 +3465,7 @@
   <data name="Property_Ea_AI_AiNormalActivity_Stop" xml:space="preserve">
     <value>停止词</value>
   </data>
-  <data name="Type_Ea_Data_FileStoring_BfieldBfield" xml:space="preserve">
+  <data name="Type_Ea_Data_BfieldBfield" xml:space="preserve">
     <value>字段字段</value>
   </data>
   <data name="Property_Ea_Data_FileStoring_BentityFileBentitySpec_CreateTimeBfield" xml:space="preserve">
@@ -3473,5 +3473,8 @@
   </data>
   <data name="Type_Ea_FileStoring_FileIndexBfield" xml:space="preserve">
     <value>文件索引</value>
+  </data>
+  <data name="Type_Ea_FileStoring_FileDiskBfield" xml:space="preserve">
+    <value>文件区</value>
   </data>
 </root>

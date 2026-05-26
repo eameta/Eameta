@@ -2005,6 +2005,33 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 假 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_NullableBoolean_False {
+            get {
+                return ResourceManager.GetString("Enum_Ea_NullableBoolean_False", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 未定 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_NullableBoolean_Null {
+            get {
+                return ResourceManager.GetString("Enum_Ea_NullableBoolean_Null", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 真 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_NullableBoolean_True {
+            get {
+                return ResourceManager.GetString("Enum_Ea_NullableBoolean_True", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 分发版 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_ProductLevel_Distribution {

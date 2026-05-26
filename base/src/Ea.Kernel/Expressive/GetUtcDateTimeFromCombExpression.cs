@@ -22,17 +22,17 @@ namespace Ea.Expressive
     /// 提取Comb中的日期时间
     /// </summary>
     [FunctionExpression(TOKEN, typeof(DateTime), Category = FunctionCategory.DateTime, ArgCount = 1)]
-    public sealed class GetDateTimeFromCombExpression : FunctionExpression
+    public sealed class GetUtcDateTimeFromCombExpression : FunctionExpression
     {
         /// <summary>
         /// 
         /// </summary>
-        public const string TOKEN = "GetDateTimeFromComb";
+        public const string TOKEN = "GetUtcDateTimeFromComb";
 
         /// <summary>
         /// 
         /// </summary>
-        public GetDateTimeFromCombExpression()
+        public GetUtcDateTimeFromCombExpression()
         {
         }
 
@@ -40,7 +40,7 @@ namespace Ea.Expressive
         /// 
         /// </summary>
         /// <param name="comb"></param>
-        public GetDateTimeFromCombExpression(Expression comb) : base(comb)
+        public GetUtcDateTimeFromCombExpression(Expression comb) : base(comb)
         {
         }
 
@@ -66,7 +66,7 @@ namespace Ea.Expressive
         /// <returns></returns>
         protected override Expression Create()
         {
-            return new GetDateTimeFromCombExpression();
+            return new GetUtcDateTimeFromCombExpression();
         }
 
         /// <summary>

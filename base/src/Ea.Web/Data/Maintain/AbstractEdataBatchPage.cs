@@ -40,6 +40,11 @@ namespace Ea.Web.Data.Maintain
         /// </summary>
         public const string PARM_COUNT = "count";
 
+        /// <summary>
+        /// 第一条数据全键（用于测试）
+        /// </summary>
+        public const string PARM_FIRST = "first";
+
         QueryConditionsView queryConditionsView;
         HtmlDiv messagePanel;
 
@@ -69,6 +74,7 @@ namespace Ea.Web.Data.Maintain
             current.Set(expressionResource);
 
             current.Set(PARM_COUNT, Form.Get<int>(PARM_COUNT));
+            current.Set(PARM_FIRST, Form.Get<DataKey>(PARM_FIRST));
         }
 
         /// <summary>
@@ -79,7 +85,7 @@ namespace Ea.Web.Data.Maintain
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            current.Add<QueryConditions>().Add<ExpressionResource>().Add<int>(PARM_COUNT);
+            current.Add<QueryConditions>().Add<ExpressionResource>().Add<int>(PARM_COUNT).Add<DataKey>(PARM_FIRST);
         }
 
         /// <summary>
@@ -114,6 +120,11 @@ namespace Ea.Web.Data.Maintain
             CreateHead(Controls, MdiHeadCssName.Default, true);
 
             HtmlDiv body = CreateBody(Controls);
+
+            new NamedInputHidden(PARAM_QUERY).AppendTo(body.Controls);
+            new NamedInputHidden(PARM_EXPRESSION_RESOURCE).AppendTo(body.Controls);
+            new NamedInputHidden(PARM_COUNT).AppendTo(body.Controls);
+            new NamedInputHidden(PARM_FIRST).AppendTo(body.Controls);
 
             queryConditionsView = new QueryConditionsView();
             queryConditionsView.AddCss(QueryCssName.QueryConditions, SpacingCssName.MB1).AppendTo(body.Controls);

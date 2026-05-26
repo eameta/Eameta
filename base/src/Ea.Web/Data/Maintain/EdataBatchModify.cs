@@ -33,7 +33,7 @@ namespace Ea.Web.Data.Maintain
     internal sealed class EdataBatchModify : AbstractEdataBatchPage
     {
         const string JS = @"function toggleField(el){
-    var tr = $(el).parent().parent(), input = tr.find('input').not(el), label = tr.find('label.field-title'), inputGroupText = tr.find('div.input-group-text');
+    let tr = $(el).parent().parent(), input = tr.find('input').not(el), label = tr.find('label.field-title'), inputGroupText = tr.find('div.input-group-text');
     if (el.checked){
         input.removeAttr('disabled');
         label.addClass('text-primary');
@@ -89,10 +89,6 @@ namespace Ea.Web.Data.Maintain
         {
             base.CreateBody(body);
 
-            new NamedInputHidden(PARAM_QUERY).AppendTo(body.Controls);
-            new NamedInputHidden(PARM_EXPRESSION_RESOURCE).AppendTo(body.Controls);
-            new NamedInputHidden(PARM_COUNT).AppendTo(body.Controls);
-
             FlowCellPanel cellPanel = new FlowCellPanel();
             body.Controls.Add(cellPanel);
             cellPanel.AddCss(FlowCellPanelCssName.Form);
@@ -145,14 +141,18 @@ namespace Ea.Web.Data.Maintain
             BatchModification batchModification = DataContext.Get<BatchModification>();
 
             // 尝试修改（不保存）一条数据，检测错误
-            Edata anyOne = new Edata(Bentity.Entity);
-            anyOne.SetId(Comb.NewComb());
-            batchModification.Apply(RunningContext, anyOne);
+            Edata first = Inquiry.Get(RunningContext, DataContext.Get<DataKey>(PARM_FIRST));
+            using (ITransactionalRunningContext trc = RunningContext.BeginTransaction("测试一条数据"))
+            {
+                batchModification.Apply(trc, first);
+                // 不提交事务，回滚
+            }
 
             JsonDictionary postBody = new JsonDictionary();
             postBody.Add(PARAM_QUERY, XmlUtil.Serialize(Kernel, DataContext.Get<QueryConditions>()))
                 .Add(PARM_EXPRESSION_RESOURCE, Kernel.Plain.Serialize(DataContext.Get<ExpressionResource>()))
                 .Add(PARM_COUNT, DataContext.Get<int>(PARM_COUNT))
+                .Add(PARM_FIRST, DataContext.Get<DataKey>(PARM_FIRST).ToString())
                 .Add(EdataBatchModifyConfirm.PARM_BATCH_MODIFICATION, XmlUtil.Serialize(Kernel, batchModification));
 
             HttpContext.WriteJson4Redirect(UrlBuilder.Create<EdataBatchModifyConfirm>(Kernel).Add(PARAM_ENTITY, Bentity.EntityName).ToAbsoluteUrl(RunningContext, Request),

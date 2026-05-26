@@ -18,6 +18,7 @@ using Ea.Data.Field;
 using Ea.Data.Spec;
 using Ea.Data.Validating;
 using Ea.Expressive;
+using Ea.FileStoring;
 using Ea.Xml;
 
 namespace Ea.Data.FileStoring
@@ -238,7 +239,8 @@ namespace Ea.Data.FileStoring
         /// <summary>
         /// 文件索引字段
         /// </summary>
-        public FileIndexBfield IndexBfield
+        [SiciteBfieldDescription(typeof(FileIndexBentitySpec), DeletingMode = CiteDeletingMode.Check)]
+        public SiciteBfield IndexBfield
         {
             get;
             private set;

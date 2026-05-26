@@ -332,7 +332,7 @@ namespace Ea.Web.UI
                 attachment[bentitySpec.MimeTypeBfield.EntityFieldName] = file.ContentType;
 
                 // 验证文件类型
-                if (!fileBfield.CheckFileType(RunningContext, attachment.GetString(bentitySpec.NameBfield.EntityFieldName)))
+                if (!fileBfield.CheckFileType(RunningContext, bentitySpec.GetFileNameWithExtension(attachment)))
                 {
                     resultJson.Add("success", 0).Add("message", "不允许的文件格式");
                     return;
@@ -375,7 +375,7 @@ namespace Ea.Web.UI
                 file.InputStream.Position = 0;
                 attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, file.InputStream);
                 // 索引
-                attachment[bentitySpec.IndexBfield.EntityFieldName] = temporaryId;
+                attachment[bentitySpec.IndexBfield.EntitySicite.LocalIdFieldName] = temporaryId;
                 attachment[bentitySpec.WidthBfield.EntityFieldName] = width;
                 attachment[bentitySpec.HeightBfield.EntityFieldName] = height;
                 attachment.SetDataKey(bentitySpec.HostBfield.EntityBicite, hostKey);
@@ -393,6 +393,7 @@ namespace Ea.Web.UI
 
                 resultJson.Add("success", 1)
                    .Add("url", FileGet.CreateUrl(RunningContext, attachment, withIsland: true).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                   .Add("alt", attachment.GetString(bentitySpec.NameBfield.EntityFieldName))
                    .Add("message", file.FileName);
             }
 

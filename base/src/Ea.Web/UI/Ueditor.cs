@@ -723,7 +723,7 @@ namespace Ea.Web.UI
                 attachment[bentitySpec.MimeTypeBfield.EntityFieldName] = file.ContentType;
 
                 // 验证文件类型
-                if (!bizFile.CheckFileType(RunningContext, attachment.GetString(bentitySpec.NameBfield.EntityFieldName)))
+                if (!bizFile.CheckFileType(RunningContext, bentitySpec.GetFileNameWithExtension(attachment)))
                 {
                     resultJson.Add("state", "不允许的文件格式");
                     return;
@@ -765,7 +765,7 @@ namespace Ea.Web.UI
                 attachment[bentitySpec.SizeBfield.EntityFieldName] = file.InputStream.Length;
                 file.InputStream.Position = 0;
                 attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, file.InputStream);
-                attachment[bentitySpec.IndexBfield.EntityFieldName] = temporaryId;
+                attachment[bentitySpec.IndexBfield.EntitySicite.LocalIdFieldName] = temporaryId;
                 attachment[bentitySpec.WidthBfield.EntityFieldName] = width;
                 attachment[bentitySpec.HeightBfield.EntityFieldName] = height;
                 attachment.SetDataKey(bentitySpec.HostBfield.EntityBicite, hostKey);
@@ -874,7 +874,7 @@ namespace Ea.Web.UI
                 attachment[bentitySpec.BfieldBfield.EntityFieldName] = bizFileList.Id;
                 attachment[bentitySpec.SizeBfield.EntityFieldName] = fileBytes.Length;
                 attachment[bentitySpec.HashBfield.EntityFieldName] = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, fileBytes);
-                attachment[bentitySpec.IndexBfield.EntityFieldName] = temporaryId;
+                attachment[bentitySpec.IndexBfield.EntitySicite.LocalIdFieldName] = temporaryId;
                 attachment.SetDataKey(bentitySpec.HostBfield.EntityBicite, hostKey);
 
                 using (DataIslandBatcher dataIslandBatcher = DataIslandBatcher.OpenInherit(RunningContext, true))

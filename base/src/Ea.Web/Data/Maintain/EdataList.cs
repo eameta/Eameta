@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.Computing;
@@ -58,7 +59,8 @@ namespace Ea.Web.Data.Maintain
             }
 
             PagingInfo pagingInfo = current.Get<WritablePagingInfo>().Value;
-            current.SetMulti(Inquiry.List(criteria, ref pagingInfo));
+            List<Edata> dataList = Inquiry.List(criteria, ref pagingInfo);
+            current.SetMulti(dataList);
             current.Set(pagingInfo.ToWritable());
 
             ExpressionResource expressionResource = ExpressionResource.Create(RunningContext);
@@ -67,6 +69,11 @@ namespace Ea.Web.Data.Maintain
             VariableExpressionResourceProvider verp = new VariableExpressionResourceProvider(Comb.Empty, string.Empty, bentity, string.Empty);
             expressionResource.Providers.Add(verp);
             current.Set(expressionResource);
+
+            if (dataList.Count > 0)
+            {
+                current.Set(AbstractEdataBatchPage.PARM_FIRST, dataList[0]);
+            }
         }
 
         /// <summary>
@@ -78,7 +85,12 @@ namespace Ea.Web.Data.Maintain
         {
             base.DataResourceInitialize(parent, current);
             object[] specs = Bentity.ToSpecs();
-            current.AddMulti<Edata>(specs).Add<QueryConditions>(specs).Add<WritablePagingInfo>().Add<ExpressionResource>();
+            current.AddMulti<Edata>(specs)
+                .Add<QueryConditions>(specs)
+                .Add<WritablePagingInfo>()
+                .Add<ExpressionResource>()
+                // 批量处理和批量修改页面需要用到数据
+                .Add<Edata>(AbstractEdataBatchPage.PARM_FIRST);
         }
 
         /// <summary>
@@ -99,12 +111,20 @@ namespace Ea.Web.Data.Maintain
         /// <param name="control"></param>
         private void DataBindBatchPagePostHyperlink(DataContext dataContext, Control control)
         {
+            if (!dataContext.Contains<Edata>(AbstractEdataBatchPage.PARM_FIRST))
+            {
+                control.Visible = false;
+                return;
+            }
+
             QueryConditions queryConditions = dataContext.Get<QueryConditions>();
             ExpressionResource expressionResource = dataContext.Get<ExpressionResource>();
+            Edata first = dataContext.Get<Edata>(AbstractEdataBatchPage.PARM_FIRST);
             control.As<PostHyperlink>()
-                .AddForm(EdataBatchProcess.PARAM_QUERY, XmlUtil.Serialize(Kernel, queryConditions))
-                .AddForm(EdataBatchProcess.PARM_EXPRESSION_RESOURCE, expressionResource)
-                .AddForm(EdataBatchProcess.PARM_COUNT, dataContext.Get<WritablePagingInfo>().ItemCount);
+                .AddForm(AbstractEdataBatchPage.PARAM_QUERY, XmlUtil.Serialize(Kernel, queryConditions))
+                .AddForm(AbstractEdataBatchPage.PARM_EXPRESSION_RESOURCE, expressionResource)
+                .AddForm(AbstractEdataBatchPage.PARM_COUNT, dataContext.Get<WritablePagingInfo>().ItemCount)
+                .AddForm(AbstractEdataBatchPage.PARM_FIRST, first.DataKey);
         }
 
         /// <summary>

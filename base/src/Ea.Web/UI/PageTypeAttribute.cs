@@ -93,5 +93,14 @@ namespace Ea.Web.UI
             get;
             set;
         }
+
+        /// <summary>
+        /// 在新窗口打开
+        /// </summary>
+        public bool NewWindow
+        {
+            get;
+            set;
+        }
     }
 }

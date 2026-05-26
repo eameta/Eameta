@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using System.Xml.Linq;
 
@@ -1431,6 +1432,18 @@ END
         #endregion
 
         #region 数据架构获取
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        public SchemaTable GetSchemaTable(IDao dao, string tableName)
+        {
+            ICollection<SchemaTable> tables = GetSchemaTables(dao);
+            return tables.FirstOrDefault(st => st.Name == tableName, null);
+        }
 
         /// <summary>
         /// 

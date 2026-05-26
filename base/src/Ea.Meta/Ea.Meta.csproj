@@ -64,7 +64,7 @@
     <None Include="Eameta.public.snk" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Markdig.Signed" Version="0.41.1" />
+    <PackageReference Include="Markdig.Signed" Version="1.2.0" />
     <PackageReference Include="SixLabors.ImageSharp" Version="2.1.12" />
     <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="1.0.0" />
   </ItemGroup>

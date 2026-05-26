@@ -61,26 +61,16 @@ viewer.mount(container);
         int diskKey = fileData.GetInt32(bentityFileBentitySpec.DiskBfield.EntityFieldName);
         FileDisk disk = runningContext.Service<IFileDiskService>().Get(diskKey);
         FileDiskCustom diskCustom = disk.GetCustom(runningContext);
-        IFileStorage fileStorage = diskCustom.GetStorage(runningContext);
+        //IFileStorage fileStorage = diskCustom.GetStorage(runningContext);
 
-        if (fileStorage is IFileStreamAccess)
+        UrlBuilder urlBuilder = UrlBuilder.Create<JitViewer>(runningContext.Kernel)
+            .Add(PARAM_DATA_ID, fileData.Id)
+            .Add(PARAM_HASH, fileData.GetString(bentityFileBentitySpec.HashBfield.EntityFieldName));
+        if (withIsland)
         {
-            UrlBuilder urlBuilder = UrlBuilder.Create<JitViewer>(runningContext.Kernel)
-                .Add(PARAM_DATA_ID, fileData.Id)
-                .Add(PARAM_HASH, fileData.GetString(bentityFileBentitySpec.HashBfield.EntityFieldName));
-            if (withIsland)
-            {
-                urlBuilder.Add(WebConfiguration.GetCurrent(runningContext.Kernel).DataIslandParamName, runningContext.GetDataIsland().Id);
-            }
-            return urlBuilder;
+            urlBuilder.Add(WebConfiguration.GetCurrent(runningContext.Kernel).DataIslandParamName, runningContext.GetDataIsland().Id);
         }
-
-        if (fileStorage is IFileUrlAccess fileUrlAccess)
-        {
-            return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntityFieldName), null));
-        }
-
-        throw new NotSupportedException(string.Format("\"{0}\" has not any Access interface.", fileStorage.GetType()));
+        return urlBuilder;
     }
 
     private readonly HtmlDiv container;

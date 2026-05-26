@@ -59,6 +59,7 @@ public static class MarkdownUtil
     {
         // 创建HTML渲染器，并替换默认的链接渲染器
         var htmlRenderer = new HtmlRenderer(writer);
+        Pipeline.Setup(htmlRenderer);
         htmlRenderer.ObjectRenderers.Replace<LinkInlineRenderer>(new CustomLinkRenderer());
         htmlRenderer.ObjectRenderers.Replace<CodeBlockRenderer>(new LineNumbersCodeBlockRenderer());
         return htmlRenderer;

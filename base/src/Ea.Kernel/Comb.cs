@@ -204,6 +204,15 @@ namespace Ea
         /// 
         /// </summary>
         /// <returns></returns>
+        public readonly DateTimeOffset GetDateTimeOffset()
+        {
+            return new DateTimeOffset(GetDateTimeImpl(guid.ToByteArray()));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public readonly byte[] ToByteArray()
         {
             return guid.ToByteArray();

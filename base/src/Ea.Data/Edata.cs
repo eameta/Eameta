@@ -1273,7 +1273,7 @@ namespace Ea.Data
 
             JoinSequence joinSequence = JoinSequence.Parse(runningContext, EntityName, variableName.JoinPrefix);
             ICollection<Edata> joinings = new DataIslandInquiry(runningContext).GetJoinings(runningContext, DataKey, joinSequence);
-            if (joinings.Count != 1)
+            if (joinings.Count == 0)
             {
                 return null;
             }

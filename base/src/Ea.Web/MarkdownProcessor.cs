@@ -91,6 +91,31 @@ namespace Ea.Web
             return content.TrimEnd();
         }
 
+        /// <summary>
+        /// 正则替换 Markdown 中的 URL（链接 & 图片）
+        /// </summary>
+        private static string ReplaceUrls(string markdown, Func<string, string> urlHandler)
+        {
+            if (string.IsNullOrEmpty(markdown))
+                return markdown;
+
+            // 链接 [text](url)
+            markdown = Regex.Replace(
+                markdown,
+                @"\[(?<text>[^\]]*)\]\((?<url>[^)]+)\)",
+                m => $"[{m.Groups["text"].Value}]({urlHandler(m.Groups["url"].Value)})",
+                RegexOptions.Compiled);
+
+            // 图片 ![alt](url)
+            markdown = Regex.Replace(
+                markdown,
+                @"!\[(?<alt>[^\]]*)\]\((?<url>[^)]+)\)",
+                m => $"![{m.Groups["alt"].Value}]({urlHandler(m.Groups["url"].Value)})",
+                RegexOptions.Compiled);
+
+            return markdown;
+        }
+
         #region 转换为可存储格式
 
         /// <summary>
@@ -105,28 +130,7 @@ namespace Ea.Web
                 return renderableContent;
             }
 
-            MarkdownDocument doc = Markdown.Parse(renderableContent, MarkdownUtil.Pipeline);
-
-            foreach(Block block in doc.AsEnumerable())
-            {
-                if (block is ParagraphBlock { Inline: { } } paragraphBlock)
-                {
-                    foreach (var inline in paragraphBlock.Inline)
-                    {
-                        if (inline is LinkInline linkInline)
-                        {
-                            linkInline.Url = UnresolveUrl(linkInline.Url);
-                        }
-                    }
-                }
-            }
-
-            using (var writer = new StringWriter())
-            {
-                var render = new NormalizeRenderer(writer);
-                render.Render(doc);
-                return FixMarkdownOutput(writer.ToString());
-            }
+            return ReplaceUrls(renderableContent, UnresolveUrl);
         }
 
         /// <summary>
@@ -144,12 +148,27 @@ namespace Ea.Web
                 return url;
             }
 
-            if (url.StartsWith(pathBase, StringComparison.InvariantCultureIgnoreCase))
+            // 无虚拟目录的情况
+            if (string.IsNullOrEmpty(pathBase))
             {
-                SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder(url.Substring(pathBase.Length));
-                urlBuilder.Remove(islandParameterName);
-                return "~" + urlBuilder.ToUrl(runningContext);
+                if (url.StartsWith("/", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder(url);
+                    urlBuilder.Remove(islandParameterName);
+                    return "~" + urlBuilder.ToUrl(runningContext);
+                }
             }
+            else
+            {
+                // 有虚拟目录的情况，url以虚拟目录开头
+                if (url.StartsWith(pathBase, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder(url.Substring(pathBase.Length));
+                    urlBuilder.Remove(islandParameterName);
+                    return "~" + urlBuilder.ToUrl(runningContext);
+                }
+            }
+
             return url;
         }
 
@@ -180,28 +199,8 @@ namespace Ea.Web
                 return storableContent;
             }
 
-            MarkdownDocument doc = Markdown.Parse(storableContent, MarkdownUtil.Pipeline);
-            UrlResolver urlResolver = new UrlResolver(runningContext, httpRequest, bentitySpec, islandParameterName, isFullPath, local);
-            foreach (Block block in doc.AsEnumerable())
-            {
-                if (block is ParagraphBlock { Inline: { } } paragraphBlock)
-                {
-                    foreach (var inline in paragraphBlock.Inline)
-                    {
-                        if (inline is LinkInline linkInline)
-                        {
-                            linkInline.Url = urlResolver.Resolve(linkInline.Url);
-                        }
-                    }
-                }
-            }
-
-            using (var writer = new StringWriter())
-            {
-                var render = new NormalizeRenderer(writer);
-                render.Render(doc);
-                return FixMarkdownOutput(writer.ToString());
-            }
+            var resolver = new UrlResolver(runningContext, httpRequest, bentitySpec, islandParameterName, isFullPath, local);
+            return ReplaceUrls(storableContent, resolver.Resolve);
         }
 
         #region Url解析器
