@@ -82,6 +82,19 @@ $.extend(Ea, {
             let modalDialog = $('<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">').appendTo(modal);
             let modalContent = $('<div class="modal-content">').appendTo(modalDialog);
 
+            // 创建一个全屏透明遮罩层，专门用来挡住 iframe
+            let dragMask = $('<div class="drag-mask"/>').css({
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                width: '100vw',
+                height: '100vh',
+                zIndex: 99999, // 保证层级最高，能盖住所有元素
+                background: 'transparent', // 保持透明，不影响视觉
+                display: 'none', // 默认隐藏
+                cursor: 'move'
+            }).appendTo('body');
+
             // header
             let toolbar = $('<div class="modal-toolbar" />')
                 // 放大和恢复窗口
@@ -189,13 +202,16 @@ $.extend(Ea, {
                 // 3. 鼠标按下：在 header 上开始拖拽
                 header.off('mousedown.drag').on('mousedown.drag', function (e) {
                     if (e.target !== this) return; // 仅当点击 header 背景时触发
+
                     isDragging = true;
+                    // 拖拽开始时，显示全屏遮罩层挡住 iframe
+                    dragMask.show();
 
                     // 计算鼠标在对话框内的相对位置
                     let dialogOffset = $dialog.offset();
                     offsetX = e.clientX - dialogOffset.left;
                     offsetY = e.clientY - dialogOffset.top;
-                    console.debug([offsetX, offsetY]);
+                    //console.debug([offsetX, offsetY]);
 
                     // 防止选中文本
                     e.preventDefault();
@@ -229,6 +245,8 @@ $.extend(Ea, {
                 // 5. 鼠标松开：结束拖拽
                 $(document).off('mouseup.drag').on('mouseup.drag', function () {
                     isDragging = false;
+                    // 拖拽结束时，移除遮罩层，恢复页面正常交互
+                    dragMask.hide(); 
                 });
             });
 
@@ -237,6 +255,9 @@ $.extend(Ea, {
                 // 移除绑定的拖拽事件，防止内存泄漏
                 $(document).off('mousemove.drag').off('mouseup.drag');
                 header.off('mousedown.drag');
+
+                // 移除遮罩层
+                dragMask.remove();
 
                 iframe.src = 'about:blank';
                 modal.remove();
