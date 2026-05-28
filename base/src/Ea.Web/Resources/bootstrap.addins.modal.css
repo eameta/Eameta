@@ -47,10 +47,13 @@
 
 .modal-iframe .modal-header {
     padding: 0;
-    margin-left: auto;
     border-bottom: 0;
+    cursor: move;
 }
     .modal-iframe .modal-header .modal-title {
+        flex-grow: 1;
+    }
+    .modal-iframe .modal-header .modal-title .modal-title-text {
         display: none;
     }
     .modal-iframe .modal-header .modal-toolbar {
@@ -95,6 +98,16 @@
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e");
             color: var(--bs-light);
         }
+
+/* 让模态框支持任意调整大小 */
+.modal-dialog-resizable {
+    resize: both; /* 允许在水平和垂直方向调整大小 */
+    overflow: hidden; /* 必须设置 overflow（非 visible）才能生效 */
+    min-width: 300px; /* 设置最小宽度，防止缩得太小 */
+    min-height: 200px; /* 设置最小高度 */
+    pointer-events: auto !important;
+}
+
 
 .modal-full {
     max-width: calc(100% - 0.6rem);

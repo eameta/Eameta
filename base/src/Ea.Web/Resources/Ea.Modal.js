@@ -94,11 +94,14 @@ $.extend(Ea, {
                         if (_this.attr('ea-resized')) {
                             // 恢复
                             modalDialog.removeClass('modal-full');
+                            modalDialog.addClass('modal-dialog-resizable');
                             setSize(size);
                             _this.removeAttr('ea-resized');
                         } else {
                             // 全屏
+                            modalDialog.css({ 'position': '', 'left': '', 'top': '', 'transform': '', 'margin': '', 'width': '', 'height': '' });
                             modalDialog.addClass('modal-full');
+                            modalDialog.removeClass('modal-dialog-resizable');
                             _this.attr('ea-resized', '1');
                         }
                     }
@@ -106,7 +109,7 @@ $.extend(Ea, {
                 .append($('<button type="button" class="modal-toolbar-item btn-close" data-bs-dismiss="modal" arial-label="Close"></button>'));
             let titleEl;
             let header = $('<div class="modal-header"/>')
-                .append(titleEl = $('<h5/>', { 'class': "modal-title", text: options.title || '对话框' }))
+                .append(titleEl = $('<h5/>', { 'class': "modal-title" }).append($('<span/>', { 'class': 'modal-title-text', text: options.title || '对话框' })))
                 .append(toolbar)
                 .appendTo(modalContent);
 
@@ -168,8 +171,73 @@ $.extend(Ea, {
             options.titleEl = titleEl;
             modals[name] = modal.data('modalOptions', options);
             let el = modal.get(0);
+
+            modal.on('shown.bs.modal', function () {
+                // 1. 获取实际的 dialog 元素（此时它已经处于正确的位置）
+                let $dialog = modal.find('.modal-dialog');
+
+                $dialog.addClass('modal-dialog-resizable');
+
+                // 2. 定义拖拽状态变量
+                let isDragging = false;
+                let offsetX = 0, offsetY = 0;
+
+                header.find('.btn-resize, .btn-close').on('mousedown', function (e) {
+                    e.stopPropagation(); // 阻止冒泡
+                });
+
+                // 3. 鼠标按下：在 header 上开始拖拽
+                header.off('mousedown.drag').on('mousedown.drag', function (e) {
+                    if (e.target !== this) return; // 仅当点击 header 背景时触发
+                    isDragging = true;
+
+                    // 计算鼠标在对话框内的相对位置
+                    let dialogOffset = $dialog.offset();
+                    offsetX = e.clientX - dialogOffset.left;
+                    offsetY = e.clientY - dialogOffset.top;
+                    console.debug([offsetX, offsetY]);
+
+                    // 防止选中文本
+                    e.preventDefault();
+                });
+
+                // 4. 鼠标移动：全局监听
+                $(document).off('mousemove.drag').on('mousemove.drag', function (e) {
+                    if (!isDragging) return;
+
+                    // 计算新位置
+                    let newX = e.clientX - offsetX;
+                    let newY = e.clientY - offsetY;
+
+                    // 边界限制
+                    let maxX = $(window).width() - $dialog.outerWidth();
+                    let maxY = $(window).height() - $dialog.outerHeight();
+                    newX = Math.max(10, Math.min(newX, maxX - 10));
+                    newY = Math.max(10, Math.min(newY, maxY - 10));
+
+                    // 应用样式：强制使用绝对定位，取消 Bootstrap 的 transform 居中
+                    $dialog.css({
+                        'position': 'absolute',
+                        'left': newX + 'px',
+                        'top': newY + 'px',
+                        'transform': 'none',
+                        'margin': 0,
+                        'width': $dialog.width() + 'px'
+                    });
+                });
+
+                // 5. 鼠标松开：结束拖拽
+                $(document).off('mouseup.drag').on('mouseup.drag', function () {
+                    isDragging = false;
+                });
+            });
+
+
             el.addEventListener('hidden.bs.modal', function () {
-                // 触发页面的window.onunload事件
+                // 移除绑定的拖拽事件，防止内存泄漏
+                $(document).off('mousemove.drag').off('mouseup.drag');
+                header.off('mousedown.drag');
+
                 iframe.src = 'about:blank';
                 modal.remove();
             });
