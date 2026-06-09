@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Ea.Data.SqlCommand;
 
 namespace Ea.Data.Engine
@@ -78,6 +79,40 @@ namespace Ea.Data.Engine
             }
 
             List<Edata> list = InnerList(daoImpl, null, new QueryParameters(new DataType[] {idDataType}, new object[] {id}), distribution);
+
+            if (list.Count == 1)
+            {
+                data = list[0];
+                cache.Set(daoImpl.Transaction, data);
+                return data;
+            }
+            if (list.Count == 0)
+            {
+                return null;
+            }
+
+            throw new QueryException(String.Format("数据不唯一，标识为“{0}.{1}”。", Persister.Entity.Name, id));
+        }
+
+        /// <summary>
+        /// 载入指定标识的数据
+        /// </summary>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <param name="id">数据标识</param>
+        /// <returns></returns>
+        public async Task<Edata> LoadAsync(DaoImpl daoImpl, Comb id)
+        {
+            Kernel kernel = daoImpl.RunningContext.Kernel;
+            DataKey dataKey = new DataKey(Persister.Entity.Sn, id);
+            Caching.EdataCacheVisitor cache = daoImpl.Cache.Edata;
+
+            Edata data;
+            if (cache.TryGet(dataKey, out data))
+            {
+                return data;
+            }
+
+            List<Edata> list = await InnerListAsync(daoImpl, null, new QueryParameters(new DataType[] { idDataType }, new object[] { id }), distribution);
 
             if (list.Count == 1)
             {

@@ -13,7 +13,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Reflection;
+using System.Threading.Tasks;
 using Ea.Data.Driver;
 using Ea.Data.Expressive;
 using Ea.Data.Primitive;
@@ -96,6 +98,75 @@ namespace Ea.Data.Engine
             {
                 int count;
                 for (count = 0; count < maxRows && reader.Read(); count++)
+                {
+                    Edata result = distribution.Hydrate(daoImpl, reader, Persister.Entity.Name);
+                    results.Add(result);
+                }
+            }
+            catch (ConnectionException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to read {Persister.Entity.Name}'s reader.", ex);
+                throw new QueryException($"Fail to read {Persister.Entity.Name}'s reader.", ex);
+            }
+            finally
+            {
+                Logger.Stop();
+                daoImpl.Batcher.CloseQueryCommand(command, reader);
+            }
+
+            if (cacheHelper != null && !distribution.HasJoin)
+            {
+                cacheHelper.SetEdatas(results);
+            }
+            return results;
+        }
+
+        /// <summary>
+        /// 载入数据实体
+        /// </summary>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <param name="cacheHelper"></param>
+        /// <param name="queryParameters">查询参数</param>
+        /// <param name="distribution"></param>
+        /// <returns></returns>
+        protected async Task<List<Edata>> InnerListAsync(DaoImpl daoImpl, ILoaderCacheHelper cacheHelper, QueryParameters queryParameters, ResultDistribution distribution)
+        {
+            if (SqlString == null || SqlString.IsEmpty)
+            {
+                throw new QueryException("SqlString is null or empty.");
+            }
+
+            // 尝试从缓存中读取
+            // 这里排除了有关联项的查询，因为关联项不在缓存中
+            if (cacheHelper != null && !distribution.HasJoin)
+            {
+                List<Edata> cacheData = cacheHelper.GetEdatas();
+                if (cacheData != null)
+                {
+                    return cacheData;
+                }
+            }
+
+            RowSelection selection = queryParameters.RowSelection;
+            int maxRows = HasMaxRows(selection) ? selection.Size : int.MaxValue;
+
+            IDbCommand command = PrepareQueryCommand(SqlString, queryParameters, daoImpl);
+            if (queryParameters.Callable)
+            {
+                command.CommandType = CommandType.StoredProcedure;
+            }
+
+            List<Edata> results = new List<Edata>();
+            DbDataReader reader = await GetResultAsync(command, selection, daoImpl);
+            Logger.Start(nameof(InnerList), "SqlExecute", "SqlExecute Reader " + Persister.Entity.Name);
+            try
+            {
+                int count;
+                for (count = 0; count < maxRows && await reader.ReadAsync(); count++)
                 {
                     Edata result = distribution.Hydrate(daoImpl, reader, Persister.Entity.Name);
                     results.Add(result);
@@ -757,6 +828,52 @@ namespace Ea.Data.Engine
                 throw;
             }
             catch(EaException ex)
+            {
+                if (ex.HighestLevel == ExceptionLevel.Fatal)
+                {
+                    throw;
+                }
+
+                dao.Batcher.CloseQueryCommand(command, reader);
+                Logger.Error($"Fail to execute reader with sql: {commandText}", ex);
+                throw new QueryException("Fail to execute reader", ex);
+            }
+            catch (Exception ex)
+            {
+                dao.Batcher.CloseQueryCommand(command, reader);
+                Logger.Error($"Fail to execute reader with sql: {commandText}", ex);
+                throw new QueryException("Fail to execute reader", ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="command"></param>
+        /// <param name="selection"></param>
+        /// <param name="dao"></param>
+        /// <returns></returns>
+        private static async Task<DbDataReader> GetResultAsync(IDbCommand command, RowSelection selection, DaoImpl dao)
+        {
+            DbDataReader reader = null;
+            string commandText = command.CommandText;
+            try
+            {
+                reader = await dao.Batcher.ExecuteReaderAsync(command);
+
+                AbstractDriver driver = dao.Factory.Driver;
+                if (!driver.GetIsSupportLimitOffset(dao) || !UseLimit(driver, dao, selection))
+                {
+                    Advance(reader, selection);
+                }
+
+                return reader;
+            }
+            catch (ConnectionException)
+            {
+                throw;
+            }
+            catch (EaException ex)
             {
                 if (ex.HighestLevel == ExceptionLevel.Fatal)
                 {

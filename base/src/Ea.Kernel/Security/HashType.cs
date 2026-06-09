@@ -33,6 +33,22 @@ namespace Ea.Security
         /// </summary>
         Sha256,
         /// <summary>
+        /// 输出224bits，28bytes，用Base32压缩为45字符（224/5）
+        /// </summary>
+        Sha3_224,
+        /// <summary>
+        /// 输出256bits，32bytes，用Base32压缩为52字符（256/5）
+        /// </summary>
+        Sha3_256,
+        /// <summary>
+        /// 输出384bits，48bytes，用Base32压缩为77字符（384/5）
+        /// </summary>
+        Sha3_384,
+        /// <summary>
+        /// 输出512bits，64bytes，用Base32压缩为103字符（512/5）
+        /// </summary>
+        Sha3_512,
+        /// <summary>
         /// 输出384bits，48bytes，用Base32压缩为77字符（384/5）
         /// </summary>
         Sha384,

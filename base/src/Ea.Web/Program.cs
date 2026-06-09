@@ -129,6 +129,7 @@ namespace Ea.Web
         {
             if (lifetime != null)
             {
+                Kernel.DisposeCurrent();
                 lifetime.StopApplication();
             }
         }

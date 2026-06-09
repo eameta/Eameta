@@ -165,6 +165,10 @@ namespace Ea
         /// </summary>
         SingleSelect0,
         /// <summary>
+        /// {0}/{1}
+        /// </summary>
+        Slash0_1,
+        /// <summary>
         /// 启动{0}
         /// </summary>
         Start0,

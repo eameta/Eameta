@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Threading.Tasks;
 using Ea.Data.Driver;
 using Ea.Data.Schema;
 using Ea.Expressive;
@@ -141,6 +142,28 @@ namespace Ea.Data
         bool TryLoad(DataKey dataKey, out Edata data);
 
         /// <summary>
+        /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <returns></returns>
+        Task<Edata> LoadAsync(DataKey dataKey);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="dataId"></param>
+        /// <returns></returns>
+        Task<Edata> LoadAsync(string entityName, Comb dataId);
+
+        /// <summary>
+        /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <returns></returns>
+        Task<Edata> TryLoadAsync(DataKey dataKey);
+
+        /// <summary>
         /// 获取数据标志
         /// </summary>
         /// <param name="dataKey"></param>
@@ -235,6 +258,24 @@ namespace Ea.Data
         /// <param name="data"></param>
         /// <returns></returns>
         int Update(Edata data);
+
+        /// <summary>
+        /// 按条件更新指定数据或一批数据
+        /// </summary>
+        /// <param name="dataKey">数据标识</param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        int Update(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition);
+
+        /// <summary>
+        /// 异步按条件更新指定数据或一批数据
+        /// </summary>
+        /// <param name="dataKey">数据标识</param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        Task<int> UpdateAsync(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition);
 
         /// <summary>
         /// 批量更新

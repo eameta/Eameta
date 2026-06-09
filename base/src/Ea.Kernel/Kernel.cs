@@ -334,6 +334,19 @@ namespace Ea
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        public static void DisposeCurrent()
+        {
+            lock (typeof(Kernel))
+            {
+                Kernel temp = current;
+                current = null;
+                temp?.Dispose();
+            }
+        }
+
         #endregion
 
         #region 运行上下文相关方法
@@ -425,7 +438,17 @@ namespace Ea
 
             // 确保生成配置及标识型缓存目录
             Util.EnsureDirectory(properties.EraConfigDirectory, false);
-            eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, "Cache.ldb"));
+
+            // 缓存
+            try
+            {
+                eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, "Cache.ldb"));
+            }
+            catch(IOException)
+            {
+                // 文件被锁，改用另一个文件名，避开被锁的文件
+                eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, $"Cache_{Environment.ProcessId}.ldb"));
+            }
 
             startupSettings = new StartupSettingsManager(this);
 

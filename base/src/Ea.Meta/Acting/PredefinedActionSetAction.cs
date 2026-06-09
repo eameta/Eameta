@@ -12,6 +12,7 @@
 using Ea.Data;
 using Ea.Data.Filling;
 using Ea.Expressive;
+using Ea.Tasking;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -44,16 +45,6 @@ namespace Ea.Acting
         }
 
         /// <summary>
-        /// 采用事务
-        /// </summary>
-        [XmlIgnoreValue(true)]
-        public bool IsTransaction
-        {
-            get;
-            set;
-        } = true;
-
-        /// <summary>
         /// 运行时机（同步时有效）
         /// </summary>
         [XmlIgnoreValue(ActionInvokingMoment.Immediately)]
@@ -62,6 +53,25 @@ namespace Ea.Acting
             get;
             set;
         } = ActionInvokingMoment.Immediately;
+
+        /// <summary>
+        /// 任务启动时机
+        /// </summary>
+        [XmlIgnoreValue(TaskBeginMoment.TransactionEnd)]
+        public TaskBeginMoment TaskBeginMoment
+        {
+            get;
+            set;
+        } = TaskBeginMoment.TransactionEnd;
+
+        /// <summary>
+        /// 延迟时长（单位秒，异步时有效）
+        /// </summary>
+        public Expression InvokingDelay
+        {
+            get;
+            set;
+        }
 
         /// <summary>
         /// 只执行一次（同步或异步皆有效）
@@ -82,33 +92,7 @@ namespace Ea.Acting
             set;
         }
 
-        /// <summary>
-        /// 延迟时长（单位秒，异步时有效）
-        /// </summary>
-        public Expression InvokingDelay
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
-        /// 限制方式（异步时有效）
-        /// </summary>
-        [XmlIgnoreValue(ActionLimitType.None)]
-        public ActionLimitType LimitType
-        {
-            get;
-            set;
-        } = ActionLimitType.None;
-
-        /// <summary>
-        /// 限制延时（单位秒，限制方式为Debounc或Throttling时有效）
-        /// </summary>
-        public Expression LimitDelay
-        {
-            get;
-            set;
-        }
+        #region 预定义动作集及数据资源映射
 
         /// <summary>
         /// 预定义动作集标识
@@ -163,6 +147,8 @@ namespace Ea.Acting
             value.SetParentMetaModel(this);
         }
 
+        #endregion
+
         #region 初始化
 
         /// <summary>
@@ -179,6 +165,8 @@ namespace Ea.Acting
 
         #endregion
 
+        #region 执行
+
         /// <summary>
         /// 
         /// </summary>
@@ -193,50 +181,64 @@ namespace Ea.Acting
                 runningIdentity = RunningIdentity.Evaluate<string>(runningContext, expressionContext);
             }
 
-            if (!IsAsynchronous)
+            if (IsAsynchronous)
             {
-                // 同步方式
-                if (InvokingMoment == ActionInvokingMoment.Immediately)
+                // 异步方式，用任务方式执行
+                // 确保只执行一次
+                if (!OnlyOne || !runningContext.IsExecuted(runningIdentity))
                 {
-                    // 立即执行
-                    ExecuteImmediately(runningContext, expressionContext, runningIdentity);
+                    ExecuteTask(runningContext, expressionContext);
                 }
-                else if (InvokingMoment == ActionInvokingMoment.Sequence)
-                {
-                    // 后继（加入当前根命令后继命令中）
-                    ICommand rootCommand = runningContext.GetRootExecuting();
-                    if (rootCommand == null)
-                    {
-                        // 找不到根命令，则降级为立即执行
-                        ExecuteImmediately(runningContext, expressionContext, runningIdentity);
-                    }
-                    else
-                    {
-                        // 加入到后继子命令中
-                        if (OnlyOne)
-                        {
-                            // 确保只执行一次
-                            if (!runningContext.IsExecuted(runningIdentity) && !rootCommand.ContainsSubsequence(runningIdentity))
-                            {
-                                rootCommand.AddSubsequence(new WrapCommand() { ExpressionContext = expressionContext, Action = this });
-                            }
-                        }
-                        else
-                        {
-                            // 不检测唯一问题
-                            rootCommand.AddSubsequence(new WrapCommand() { ExpressionContext = expressionContext, Action = this });
-                        }
-                    }
-                }
-
-                // 执行后面的子动作集
-                ExecuteChildrenImpl(runningContext, expressionContext);
                 return;
             }
 
-            // 异步动作应先记录，然后再执行
-            // 
 
+            // 同步方式
+            if (InvokingMoment == ActionInvokingMoment.Immediately)
+            {
+                // 立即执行
+                ExecuteImmediately(runningContext, expressionContext, runningIdentity);
+            }
+            else if (InvokingMoment == ActionInvokingMoment.Sequence)
+            {
+                // 后继（加入当前根命令后继命令中）
+                ICommand rootCommand = runningContext.GetRootExecuting();
+                if (rootCommand == null)
+                {
+                    // 找不到根命令，则降级为立即执行
+                    ExecuteImmediately(runningContext, expressionContext, runningIdentity);
+                }
+                else
+                {
+                    // 加入到后继子命令中
+                    if (OnlyOne)
+                    {
+                        // 确保只执行一次
+                        if (!runningContext.IsExecuted(runningIdentity) && !rootCommand.ContainsSubsequence(runningIdentity))
+                        {
+                            rootCommand.AddSubsequence(new WrapCommand() { ExpressionContext = expressionContext, Action = this });
+                        }
+                    }
+                    else
+                    {
+                        // 不检测唯一问题
+                        rootCommand.AddSubsequence(new WrapCommand() { ExpressionContext = expressionContext, Action = this });
+                    }
+                }
+            }
+
+            // 执行后面的子动作集
+            ExecuteChildrenImpl(runningContext, expressionContext);
+        }
+
+        /// <summary>
+        /// 异步任务方式
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        private void ExecuteTask(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            // 延迟执行
             double invokingDelaySeconds = 0d;
             if (!Expression.IsNullOrEmpty(InvokingDelay))
             {
@@ -244,21 +246,11 @@ namespace Ea.Acting
             }
             TimeSpan invokingDelay = TimeSpan.FromSeconds(invokingDelaySeconds);
 
-            if (LimitType == ActionLimitType.None)
+            TaskInstance taskInstance = new TaskInstance()
             {
-                // 无限制
-                throw new NotImplementedException();
-            }
-            else if (LimitType == ActionLimitType.Debounce)
-            {
-                // 防抖
-                throw new NotImplementedException();
-            }
-            else if (LimitType == ActionLimitType.Throttling)
-            {
-                // 限流
-                throw new NotImplementedException();
-            }
+                //
+            };
+
 
             // 执行后面的子动作集
             ExecuteChildrenImpl(runningContext, expressionContext);
@@ -288,6 +280,8 @@ namespace Ea.Acting
                 PredefinedActionSet.ActionSet.Execute(runningContext, expressionContext);
             }
         }
+
+        #endregion
 
         #region 命令封装（同步适用）
 

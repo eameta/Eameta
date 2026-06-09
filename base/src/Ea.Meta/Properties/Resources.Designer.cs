@@ -1231,6 +1231,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 异步 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Acting_PredefinedActionSet_IsAsync {
+            get {
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSet_IsAsync", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 模块 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Acting_PredefinedActionSet_Module {
@@ -1267,7 +1276,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 运行时机 的本地化字符串。
+        ///   查找类似 执行时机 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Acting_PredefinedActionSetAction_InvokingMoment {
             get {
@@ -1276,38 +1285,11 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 是否异步 的本地化字符串。
+        ///   查找类似 异步 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Acting_PredefinedActionSetAction_IsAsynchronous {
             get {
                 return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_IsAsynchronous", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 采用事务 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_IsTransaction {
-            get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_IsTransaction", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 限制延时 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_LimitDelay {
-            get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_LimitDelay", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 限制方式 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_LimitType {
-            get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_LimitType", resourceCulture);
             }
         }
         
@@ -1330,11 +1312,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 运行时唯一标识 的本地化字符串。
+        ///   查找类似 唯一标识 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Acting_PredefinedActionSetAction_RunningIdentity {
             get {
                 return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_RunningIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 任务启动时机 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Acting_PredefinedActionSetAction_TaskBeginMoment {
+            get {
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_TaskBeginMoment", resourceCulture);
             }
         }
         

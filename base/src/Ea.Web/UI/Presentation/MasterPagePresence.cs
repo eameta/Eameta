@@ -25,7 +25,7 @@ namespace Ea.Web.UI.Presentation
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("48d77403-e552-4f7c-bbef-2fd7aef14642")] //0374d74852e57c4fbbef2fd7aef14642
-    public sealed class MasterPagePresence : Presence
+    public sealed class MasterPagePresence : Presence, IMetaModelDisplayName
     {
         private Comb moduleId;
         private Module module;

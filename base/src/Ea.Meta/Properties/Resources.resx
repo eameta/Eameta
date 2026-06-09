@@ -2443,25 +2443,16 @@
     <value>执行延时</value>
   </data>
   <data name="Property_Ea_Acting_PredefinedActionSetAction_InvokingMoment" xml:space="preserve">
-    <value>运行时机</value>
+    <value>执行时机</value>
   </data>
   <data name="Property_Ea_Acting_PredefinedActionSetAction_IsAsynchronous" xml:space="preserve">
-    <value>是否异步</value>
-  </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_IsTransaction" xml:space="preserve">
-    <value>采用事务</value>
-  </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_LimitDelay" xml:space="preserve">
-    <value>限制延时</value>
-  </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_LimitType" xml:space="preserve">
-    <value>限制方式</value>
+    <value>异步</value>
   </data>
   <data name="Property_Ea_Acting_PredefinedActionSetAction_OnlyOne" xml:space="preserve">
     <value>只执行一次</value>
   </data>
   <data name="Property_Ea_Acting_PredefinedActionSetAction_RunningIdentity" xml:space="preserve">
-    <value>运行时唯一标识</value>
+    <value>唯一标识</value>
   </data>
   <data name="Property_Ea_ApplicationCustom_InternetUrl" xml:space="preserve">
     <value>互联网地址</value>
@@ -3476,5 +3467,11 @@
   </data>
   <data name="Type_Ea_FileStoring_FileDiskBfield" xml:space="preserve">
     <value>文件区</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSetAction_TaskBeginMoment" xml:space="preserve">
+    <value>任务启动时机</value>
+  </data>
+  <data name="Property_Ea_Acting_PredefinedActionSet_IsAsync" xml:space="preserve">
+    <value>异步</value>
   </data>
 </root>

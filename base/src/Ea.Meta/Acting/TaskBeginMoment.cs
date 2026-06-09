@@ -15,24 +15,23 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Ea.Acting
+namespace Ea.Acting;
+
+/// <summary>
+/// 任务启动时机
+/// </summary>
+public enum TaskBeginMoment
 {
     /// <summary>
-    /// 动作限制方式
+    /// 立即
     /// </summary>
-    public enum ActionLimitType
-    {
-        /// <summary>
-        /// 无
-        /// </summary>
-        None,
-        /// <summary>
-        /// 防抖（指定时间内重复发生的动作被忽略，只执行最后一次）
-        /// </summary>
-        Debounce,
-        /// <summary>
-        /// 限流（估计时间间隔内，只执行相同动作一次）
-        /// </summary>
-        Throttling
-    }
+    Immediately,
+    /// <summary>
+    /// 延时
+    /// </summary>
+    Defer,
+    /// <summary>
+    /// 事务后
+    /// </summary>
+    TransactionEnd
 }

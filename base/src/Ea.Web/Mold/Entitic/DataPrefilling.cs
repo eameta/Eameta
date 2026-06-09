@@ -113,7 +113,7 @@ namespace Ea.Web.Mold.Entitic
 
             ExpressionContext expressionContext = new ExpressionContext(null, predefinedFilling.ExpressionResource);
             // 装填初始数据
-            AddSourcesTo(runningContext, expressionContext, PredefinedSources);
+            PredefinedSources.AssignTo(runningContext, expressionContext);
             expressionContext.VariableSources.Set(predefinedFilling.TargetSourcePrefix, data);
 
             predefinedFilling.Fill(runningContext, expressionContext, settings);
@@ -139,47 +139,13 @@ namespace Ea.Web.Mold.Entitic
 
             ExpressionContext expressionContext = new ExpressionContext(null, bentityFilling.ExpressionResource);
             // 装填初始数据
-            AddSourcesTo(runningContext, expressionContext, Sources);
+            Sources.AssignTo(runningContext, expressionContext);
             expressionContext.VariableSources.Set(bentityFilling.TargetSourcePrefix, data);
 
             bentityFilling.Fill(runningContext, expressionContext, settings);
         }
 
         #endregion
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="expressionContext"></param>
-        /// <param name="sources"></param>
-        private static void AddSourcesTo(IRunningContext runningContext, ExpressionContext expressionContext, PlainDictionary sources)
-        {
-            ExpressionResource expressionResource = expressionContext.Resource;
-            foreach (KeyValuePair<string, object> keyValue in sources)
-            {
-                if (expressionResource.Variables.TryGet(keyValue.Key, out DataItemResource dir))
-                {
-                    Entity entity = dir.GetSpec<Entity>();
-                    Comb dataId = (Comb)keyValue.Value;
-                    Edata data;
-                    if (dataId.IsEmpty)
-                    {
-                        data = new Edata(entity);
-                    }
-                    else
-                    {
-                        data = Inquiry.Get(runningContext, entity.Name, dataId);
-                    }
-                    expressionContext.VariableSources.Set(dir.GlobalName, data);
-                }
-                else
-                {
-                    IParameter parameter = expressionResource.Parameters.Get(runningContext, keyValue.Key);
-                    expressionContext.Parameters.Set(parameter.Name, keyValue.Value);
-                }
-            }
-        }
 
         #region 简单序列化
 

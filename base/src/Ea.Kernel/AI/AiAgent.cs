@@ -47,8 +47,40 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     /// </summary>
     public const string AI_OUTPUT = "AiOutput";
 
+    private DataResourceDeclaration sourceDeclaration;
     private AiActivityCollection activities;
     private ExpressionResource expressionResource;
+
+    /// <summary>
+    /// 数据资源声明，这里有要确保装填目标加入到声明中
+    /// </summary>
+    public DataResourceDeclaration SourceDeclaration
+    {
+        get { return sourceDeclaration ??= InitializeSourceDeclaration(new DataResourceDeclaration()); }
+        set { sourceDeclaration = InitializeSourceDeclaration(value); }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="drd"></param>
+    /// <returns></returns>
+    private DataResourceDeclaration InitializeSourceDeclaration(DataResourceDeclaration drd)
+    {
+        if (drd == null)
+        {
+            return drd;
+        }
+
+        drd.PropertyName = nameof(SourceDeclaration);
+        if (drd.OwnerId.IsEmpty)
+        {
+            drd.OwnerId = Id;
+        }
+        drd.SetParentMetaModel(this);
+        drd.MultiEnable = false;
+        return drd;
+    }
 
     /// <summary>
     /// 
@@ -150,6 +182,10 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
 
         expressionResource = new ExpressionResource(base.ExpressionResource);
         expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext, null, new string[] { nameof(UserMsg), nameof(UserInput), nameof(AiOutput) }));
+
+        SourceDeclaration.Initialize(runningContext);
+        SourceDeclaration.AddToResource(runningContext, expressionResource);
+        expressionResource.ToReadOnly();
     }
 
     /// <summary>

@@ -11,6 +11,7 @@
 
 using System;
 using System.Reflection;
+using System.Threading.Tasks;
 using Ea.Expressive;
 using Ea.Globalization;
 using Ea.Meta;
@@ -83,6 +84,16 @@ namespace Ea.Acting
         /// 
         /// </summary>
         public override ExpressionResource ExpressionResource => expressionResource ?? base.ExpressionResource;
+
+        /// <summary>
+        /// 强制事务
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool ForceTransaction
+        {
+            get;
+            set;
+        }
 
         /// <summary>
         /// 子动作集
@@ -235,6 +246,14 @@ namespace Ea.Acting
 
         #endregion
 
+        /// <summary>
+        /// 是否是异步动作，默认为false，即同步动作
+        /// </summary>
+        public virtual bool IsAsync
+        {
+            get;
+        } = false;
+
         #region 执行
 
         /// <summary>
@@ -243,6 +262,28 @@ namespace Ea.Acting
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
         public void Execute(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            if (runningContext.IsInTransaction || !ForceTransaction)
+            {
+                DoExecute(runningContext, expressionContext);
+            }
+            else
+            {
+                // 强制事务但当前不在事务中，自动创建一个事务来执行
+                using (ITransactionalRunningContext trc = runningContext.BeginTransaction("Auto transaction for executing action."))
+                {
+                    DoExecute(trc, expressionContext);
+                    trc.CommitTransaction();
+                }
+            }
+        }
+
+        /// <summary>
+        /// 执行
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        private void DoExecute(IRunningContext runningContext, ExpressionContext expressionContext)
         {
             if (Logger.IsDebugEnabled)
             {
@@ -329,6 +370,113 @@ namespace Ea.Acting
             if (FailTreating == ActionFailTreating.IgnoreStead || FailTreating == ActionFailTreating.BreakStead)
             {
                 FailTreatingActions?.Execute(runningContext, expressionContext);
+            }
+        }
+
+        #endregion
+
+        #region 异步执行
+
+        /// <summary>
+        /// 执行
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <returns></returns>
+        public async Task ExecuteAsync(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            if (Logger.IsDebugEnabled)
+            {
+                Logger.DebugFormat("Execute action: {0}.", ModelComment ?? Plain.Serialize(Id));
+            }
+
+            if (!Expression.IsNullOrEmpty(Precondition) && !Precondition.Evaluate<bool>(runningContext, expressionContext))
+            {
+                // 不满足先决条件，跳过
+                return;
+            }
+
+            try
+            {
+                if (DataSources.IsMultiple)
+                {
+                    // 多数据
+                    foreach (ExpressionContext eachOneExpressionContext in DataSources.CreateMultiple(runningContext, expressionContext))
+                    {
+                        await ExecuteAsyncImpl(runningContext, eachOneExpressionContext);
+                    }
+
+                }
+                else
+                {
+                    // 单数据
+                    expressionContext = DataSources.Prepare(runningContext, expressionContext);
+                    await ExecuteAsyncImpl(runningContext, expressionContext);
+                }
+            }
+            catch (Exception ex)
+            {
+                switch (FailTreating)
+                {
+                    case ActionFailTreating.Ignore:
+                        // 忽略错误
+                        Logger.Info(this, "执行动作时发生异常，处理方式：忽略错误。", ex);
+                        break;
+
+                    case ActionFailTreating.IgnoreStead:
+                        // 忽略错误并执行替代动作
+                        Logger.Info(this, "执行动作时发生异常，处理方式：忽略错误并执行替代动作。", ex);
+                        await ExecuteFailTreatingActionsAsyncImpl(runningContext, expressionContext);
+                        break;
+
+                    case ActionFailTreating.Break:
+                        // 中断
+                        Logger.Error(this, "执行动作时发生异常，处理方式：中断。", ex);
+                        throw;
+
+                    case ActionFailTreating.BreakStead:
+                        // 中断并执行替代动作
+                        Logger.Error(this, "执行动作时发生异常，处理方式：中断并执行替代动作。", ex);
+                        await ExecuteFailTreatingActionsAsyncImpl(runningContext, expressionContext);
+                        throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 执行本身动作
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <returns></returns>
+        protected virtual async Task ExecuteAsyncImpl(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            await Task.Run(() => ExecuteImpl(runningContext, expressionContext))
+                .ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// 执行子动作集
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <returns></returns>
+        protected virtual async Task ExecuteChildrenAsyncImpl(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            await Children?.ExecuteAsync(runningContext, expressionContext);
+        }
+
+        /// <summary>
+        /// 执行子动作集
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <returns></returns>
+        protected virtual async Task ExecuteFailTreatingActionsAsyncImpl(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            if (FailTreating == ActionFailTreating.IgnoreStead || FailTreating == ActionFailTreating.BreakStead)
+            {
+                await FailTreatingActions?.ExecuteAsync(runningContext, expressionContext);
             }
         }
 

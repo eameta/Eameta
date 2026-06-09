@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Reflection;
+using System.Threading.Tasks;
 using Ea.Caching;
 using Ea.Data.Caching;
 using Ea.Data.Driver;
@@ -251,6 +252,30 @@ namespace Ea.Data.Engine
             return LoadImpl(entityName, EntityConfigurator.Get(entityName).Sn, dataId, true);
         }
 
+        /// <summary>
+        /// 载入指定主键值的数据，找不到时抛出异常。
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <returns></returns>
+        public async Task<Edata> LoadAsync(DataKey dataKey)
+        {
+            ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
+            return await LoadImplAsync(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, true);
+        }
+
+        /// <summary>
+        /// 载入指定主键值的数据，找不到时抛出异常。
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="dataId"></param>
+        /// <returns></returns>
+        public async Task<Edata> LoadAsync(string entityName, Comb dataId)
+        {
+            ArgumentValidation.CheckNull(nameof(entityName), entityName);
+            ArgumentValidation.CheckEmpty(nameof(dataId), dataId);
+            return await LoadImplAsync(entityName, EntityConfigurator.Get(entityName).Sn, dataId, true);
+        }
+
         #endregion
 
         #region 尝试载入指定主键值的数据
@@ -266,6 +291,17 @@ namespace Ea.Data.Engine
             ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
             data = LoadImpl(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, false);
             return data != null;
+        }
+
+        /// <summary>
+        /// 尝试载入指定主键值的数据。
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <returns></returns>
+        public async Task<Edata> TryLoadAsync(DataKey dataKey)
+        {
+            ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
+            return await LoadImplAsync(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, false);
         }
 
         #endregion
@@ -455,6 +491,34 @@ namespace Ea.Data.Engine
             return result;
         }
 
+        /// <summary>
+        /// 加载数据（内部调用，根据参数设置，找不到数据时返回null，或抛出异常）
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="entitySn"></param>
+        /// <param name="id"></param>
+        /// <param name="throwIfNotFound"></param>
+        /// <returns></returns>
+        private async Task<Edata> LoadImplAsync(string entityName, int entitySn, Comb id, bool throwIfNotFound)
+        {
+            CheckIsOpen();
+
+            EntityPersister persister = GetEntityPersister(entityName);
+            Edata result = await persister.LoadAsync(this, id);
+
+            if (result == null)
+            {
+                if (throwIfNotFound)
+                {
+                    throw new NotFoundException(String.Format("Can't found data(Id = {0}.{1}[{2}]).", entityName, id, id.GetLocalDateTime()));
+                }
+                return null;
+            }
+
+            result.Status = DataStatus.Existing;
+            return result;
+        }
+
         #endregion
 
         #endregion
@@ -556,6 +620,32 @@ namespace Ea.Data.Engine
         {
             EntityPersister persister = GetEntityPersister(criteria.EntityName);
             return persister.Update(this, criteria.Alias, fieldNames, (CriteriaImpl) criteria);
+        }
+
+        /// <summary>
+        /// 按条件更新目标数据（单条数据）
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        public int Update(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition)
+        {
+            EntityPersister persister = GetEntityPersister(dataKey);
+            return persister.Update(this, dataKey.Id, fieldNameValues, condition);
+        }
+
+        /// <summary>
+        /// 按条件更新目标数据（单条数据）
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        public async Task<int> UpdateAsync(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition)
+        {
+            EntityPersister persister = GetEntityPersister(dataKey);
+            return await persister.UpdateAsync(this, dataKey.Id, fieldNameValues, condition);
         }
 
         #endregion

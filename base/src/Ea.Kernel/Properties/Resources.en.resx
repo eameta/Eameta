@@ -3116,4 +3116,31 @@
   <data name="Enum_Ea_NullableBoolean_Null" xml:space="preserve">
     <value>未定</value>
   </data>
+  <data name="Property_Ea_AI_AiAgent_SourceDeclaration" xml:space="preserve">
+    <value>Source declaration</value>
+  </data>
+  <data name="TypeRes_Ea_Acting_ActionSet_IsAsync_true" xml:space="preserve">
+    <value>Async</value>
+  </data>
+  <data name="TypeRes_Ea_Acting_ActionSet_IsAsync_false" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="Property_Ea_Acting_Action_ForceTransaction" xml:space="preserve">
+    <value>Force Transaction</value>
+  </data>
+  <data name="Enum_Ea_Security_HashType_Sha3_224" xml:space="preserve">
+    <value>SHA3-224</value>
+  </data>
+  <data name="Enum_Ea_Security_HashType_Sha3_256" xml:space="preserve">
+    <value>SHA3-256</value>
+  </data>
+  <data name="Enum_Ea_Security_HashType_Sha3_384" xml:space="preserve">
+    <value>SHA3-384</value>
+  </data>
+  <data name="Enum_Ea_Security_HashType_Sha3_512" xml:space="preserve">
+    <value>SHA3-512</value>
+  </data>
+  <data name="Enum_Ea_UsualTextTemplate_Slash0_1" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
 </root>

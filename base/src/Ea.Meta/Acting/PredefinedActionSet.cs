@@ -88,6 +88,16 @@ namespace Ea.Acting
         /// <summary>
         /// 
         /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool IsAsync
+        {
+            get => ActionSet.IsAsync;
+            set => ActionSet.IsAsync = value;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public ActionSet ActionSet
         {
             get { return actionSet ?? SetActionSet(new ActionSet()); }

@@ -16,6 +16,7 @@ using System.Data.Common;
 using System.Data.SqlClient;
 using System.Reflection;
 using System.Text;
+using System.Threading.Tasks;
 using Ea.Data.SqlCommand;
 
 namespace Ea.Data.Engine
@@ -354,6 +355,182 @@ namespace Ea.Data.Engine
                 Logger.Stop();
             }
         }
+
+        #region 异步方法
+
+        /// <summary>
+        /// 执行命令并生成 <see cref="DbDataReader"/>。
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        public async Task<DbDataReader> ExecuteReaderAsync(IDbCommand command)
+        {
+            DbCommand dbCommand = command as DbCommand;
+            if (dbCommand == null)
+            {
+                throw new NotSupportedException("当前命令对象不支持异步操作");
+            }
+
+            await PrepareAsync(dbCommand);
+
+            DbDataReader reader;
+            string commandText = dbCommand.CommandText;
+            Logger.Start(commandText, "SqlExecute", "SqlExecute Reader");
+            try
+            {
+                reader = await dbCommand.ExecuteReaderAsync();
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(commandText, ex);
+                throw;
+            }
+            finally
+            {
+                long timeconsuming = Logger.Stop();
+                if (configuration.EnableLog && timeconsuming >= logThresholdTicks)
+                {
+                    Logger.Sql(BuildSql(command), timeconsuming);
+                }
+            }
+
+            unclosedReaders.Add(reader);
+
+            return reader;
+        }
+
+        /// <summary>
+        /// 异步执行 SQL 语句，并返回受影响的行数。
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        public async Task<int> ExecuteNonQueryAsync(IDbCommand command)
+        {
+            DbCommand dbCommand = command as DbCommand;
+            if (dbCommand == null)
+            {
+                throw new NotSupportedException("当前命令对象不支持异步操作");
+            }
+
+            await PrepareAsync(dbCommand);
+            string commandText = dbCommand.CommandText;
+            Logger.Start(commandText, "SqlExecute", "SqlExecute NonQuery");
+            try
+            {
+                int returnCode = await dbCommand.ExecuteNonQueryAsync();
+                if (Logger.IsDebugEnabled)
+                {
+                    Logger.DebugFormat("ExecuteNonQuery return {0}.", returnCode);
+                }
+                return returnCode;
+            }
+            catch (DbException ex)
+            {
+                // 降级处理违反唯一约束异常，仅作为数据验证异常
+                if (factory.Driver.IsUniqueConstraintViolation(ex))
+                {
+                    throw new ValidatingException("已存在相同数据！", ex);
+                }
+
+                Logger.Error(BuildSql(command), ex);
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(BuildSql(command), ex);
+                throw;
+            }
+            finally
+            {
+                long timeconsuming = Logger.Stop();
+                if (configuration.EnableLog && timeconsuming >= logThresholdTicks)
+                {
+                    Logger.Sql(BuildSql(command), timeconsuming);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 执行查询，并返回查询所返回的结果集中第一行的第一列。忽略额外的列或行。 
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        public async Task<object> ExecuteScalarAsync(IDbCommand command)
+        {
+            DbCommand dbCommand = command as DbCommand;
+            if (dbCommand == null)
+            {
+                throw new NotSupportedException("当前命令对象不支持异步操作");
+            }
+
+            await PrepareAsync(dbCommand);
+            string commandText = dbCommand.CommandText;
+            Logger.Start(commandText, "SqlExecute", "SqlExecute NonQuery");
+            try
+            {
+                object result = await dbCommand.ExecuteScalarAsync();
+                if (Logger.IsDebugEnabled)
+                {
+                    Logger.DebugFormat("ExecuteScalar return {0}.", result);
+                }
+                return result;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(commandText, ex);
+                throw;
+            }
+            finally
+            {
+                long timeconsuming = Logger.Stop();
+                if (configuration.EnableLog && timeconsuming >= logThresholdTicks)
+                {
+                    Logger.Sql(BuildSql(command), timeconsuming);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        private async Task PrepareAsync(DbCommand command)
+        {
+            Logger.Start(nameof(Prepare), "SqlExecute", "SqlExecute PrepareCommand");
+            try
+            {
+                command.Connection = (DbConnection)dao.Connection;
+
+                // 设置命令超时时间（与连接超时时间保持一致）
+                int connectionTimeout = command.Connection.ConnectionTimeout;
+                if (connectionTimeout > 0)
+                {
+                    command.CommandTimeout = connectionTimeout;
+                }
+
+                if (dao.Transaction != null)
+                {
+                    dao.Transaction.Enlist(command);
+                }
+
+                if (dao.Factory.Driver.IsSupportPreparingCommand)
+                {
+                    await command.PrepareAsync();
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                Logger.Error(command.CommandText, ex);
+                throw;
+            }
+            finally
+            {
+                Logger.Stop();
+            }
+        }
+
+        #endregion
 
         #region 清理资源
 

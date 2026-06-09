@@ -422,6 +422,23 @@ namespace Ea.Expressive
         #endregion
 
         /// <summary>
+        /// IN
+        /// </summary>
+        /// <param name="variableName"></param>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public static Expression In(string variableName, params object[] values)
+        {
+            ArgumentValidation.CheckNull(nameof(variableName), variableName);
+            Expression[] valueExpressions = new Expression[values.Length];
+            for (int i = 0; i < values.Length; i++)
+            {
+                valueExpressions[i] = ValueExpression.Create(values[i]);
+            }
+            return new InExpression(new VariableExpression(variableName), valueExpressions);
+        }
+
+        /// <summary>
         /// ´óÓÚ
         /// </summary>
         /// <param name="variableName"></param>

@@ -9,16 +9,19 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Reflection;
 using Ea.Data.Driver;
+using Ea.Data.Expressive;
 using Ea.Data.Primitive;
 using Ea.Data.Properties;
 using Ea.Data.Schema;
 using Ea.Data.SqlCommand;
 using Ea.Expressive;
+using Quartz;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Reflection;
+using System.Threading.Tasks;
 
 namespace Ea.Data.Engine
 {
@@ -30,6 +33,7 @@ namespace Ea.Data.Engine
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private readonly AbstractDriver driver;
+        private readonly DaoFactoryImpl factory;
         private readonly Entity entity;
         private readonly SchemaTable schemaTable;
         private readonly string tableName;
@@ -67,6 +71,7 @@ namespace Ea.Data.Engine
 #endif
 
             this.driver = driver;
+            this.factory = factory;
             this.entity = entity;
 
             schemaTable = new SchemaTable(entity.Name);
@@ -342,6 +347,38 @@ namespace Ea.Data.Engine
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="useId">是否使用主键</param>
+        /// <param name="fieldNameValues">待更新字段名和值列表</param>
+        /// <param name="condition">条件表达式</param>
+        /// <returns></returns>
+        private SqlStringOfUpdateBuilder CreateSqlStringOfUpdateBuilder(DaoImpl daoImpl, bool useId, NameObjectCollection fieldNameValues, Expression condition)
+        {
+            SqlStringOfUpdateBuilder builder = new SqlStringOfUpdateBuilder(tableName);
+
+            if (HasIdentifier && useId)
+            {
+                builder.SetIdentityColumn(idColumnName, idField.DataType);
+            }
+
+            foreach (string fieldName in fieldNameValues.Keys)
+            {
+                EntityField field = entity.Fields[fieldName];
+                builder.AddColumn(columnNames[field.Index], field.DataType, false, false);
+            }
+
+            if (!Expression.IsNullOrEmpty(condition))
+            {
+                ICriteria criteria = daoImpl.CreateCriteria(entity.Name);
+                builder.AddWhereFragment(ExpressionSqlAdapterManager.ToSqlString(factory, criteria, SqlOptions.Empty, condition).ToString());
+            }
+
+            return builder;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <returns></returns>
         private SqlString BuildSqlStringOfDelete()
         {
@@ -496,6 +533,52 @@ namespace Ea.Data.Engine
             return index;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="id"></param>
+        /// <param name="command"></param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="condition"></param>
+        private int FillCommand(DaoImpl daoImpl, Comb id, IDbCommand command, NameObjectCollection fieldNameValues, Expression condition)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(command);
+#endif
+
+            DataTypeSqlAdapterManager dataTypeSqlAdapterManager = driver.DataTypes;
+            int index = 0;
+
+            foreach (string fieldName in fieldNameValues.Keys)
+            {
+                EntityField field = entity.Fields[fieldName];
+                dataTypeSqlAdapterManager.NullSafeSetParameter(field.DataType, command, index, fieldNameValues[fieldName]);
+                index++;
+            }
+
+            if (HasIdentifier && !id.IsEmpty)
+            {
+                dataTypeSqlAdapterManager.NullSafeSetParameter(idField.DataType, command, index, id);
+                index++;
+            }
+
+            // 查询条件
+            if (!Expression.IsNullOrEmpty(condition))
+            {
+                ICriteria criteria = daoImpl.CreateCriteria(entity.Name);
+                ICollection<TypedValue> typedValues = ExpressionSqlAdapterManager.GetTypedValues(factory, criteria, SqlOptions.Empty, condition);
+                foreach(TypedValue typedValue in typedValues)
+                {
+                    dataTypeSqlAdapterManager.NullSafeSetParameter(typedValue.Type, command, index, typedValue.Value);
+                    index++;
+
+                }
+            }
+
+            return index;
+        }
+
         #region 查询
 
         #region 数据载入
@@ -507,6 +590,17 @@ namespace Ea.Data.Engine
         /// <param name="daoImpl">数据访问对象</param>
         /// <returns></returns>
         public Edata Load(DaoImpl daoImpl, Comb id)
+        {
+            return loader.Load(daoImpl, id);
+        }
+
+        /// <summary>
+        /// 载入数据实体
+        /// </summary>
+        /// <param name="id">数据标识</param>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <returns></returns>
+        public async Task<Edata> LoadAsync(DaoImpl daoImpl, Comb id)
         {
             return loader.Load(daoImpl, id);
         }
@@ -980,6 +1074,87 @@ namespace Ea.Data.Engine
                 {
                     daoImpl.Batcher.CloseCommand(command);
                     daoImpl.Cache.RemoveByEdata(data);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to update data ({Entity.Name}.{id}) with sql: {sqlString}", ex);
+                throw new QueryException($"Fail to update data ({Entity.Name}.{id}).", ex);
+            }
+        }
+
+        /// <summary>
+        /// 更新指定的数据
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="id">标识列</param>
+        /// <param name="fieldNameValues">待更新字段名和值列表</param>
+        /// <param name="condition"></param>
+        public int Update(DaoImpl daoImpl, Comb id, NameObjectCollection fieldNameValues, Expression condition)
+        {
+            SqlString sqlString = null;
+            try
+            {
+                sqlString = CreateSqlStringOfUpdateBuilder(daoImpl, !id.IsEmpty, fieldNameValues, condition).ToSqlString();
+                IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+
+                try
+                {
+                    FillCommand(daoImpl, id, command, fieldNameValues, condition);
+                    return daoImpl.Batcher.ExecuteNonQuery(command);
+                }
+                finally
+                {
+                    daoImpl.Batcher.CloseCommand(command);
+                    if (id.IsEmpty)
+                    {
+                        daoImpl.Cache.RemoveByEntity(entity.Sn);
+                    }
+                    else
+                    {
+                        daoImpl.Cache.RemoveByDataKey(new DataKey(entity.Sn, id));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to update data ({Entity.Name}.{id}) with sql: {sqlString}", ex);
+                throw new QueryException($"Fail to update data ({Entity.Name}.{id}).", ex);
+            }
+        }
+
+        /// <summary>
+        /// 更新指定的数据
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="id">标识列</param>
+        /// <param name="fieldNameValues">待更新字段名和值列表</param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        public async Task<int> UpdateAsync(DaoImpl daoImpl, Comb id, NameObjectCollection fieldNameValues, Expression condition)
+        {
+            SqlString sqlString = null;
+            try
+            {
+                sqlString = CreateSqlStringOfUpdateBuilder(daoImpl, !id.IsEmpty, fieldNameValues, condition).ToSqlString();
+                IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+
+                try
+                {
+                    FillCommand(daoImpl, id, command, fieldNameValues, condition);
+                    return await daoImpl.Batcher.ExecuteNonQueryAsync(command);
+                }
+                finally
+                {
+                    daoImpl.Batcher.CloseCommand(command);
+                    if (id.IsEmpty)
+                    {
+                        daoImpl.Cache.RemoveByEntity(entity.Sn);
+                    }
+                    else
+                    {
+                        daoImpl.Cache.RemoveByDataKey(new DataKey(entity.Sn, id));
+                    }
                 }
             }
             catch (Exception ex)

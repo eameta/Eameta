@@ -13,8 +13,10 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
 using Ea.Expressive;
 using Ea.Meta;
+using Ea.Properties;
 using Ea.Xml;
 
 namespace Ea.Acting
@@ -26,6 +28,7 @@ namespace Ea.Acting
     [GuidAttribute("bd0e7703-f876-419a-9140-693eb99d8b3b")] //03770ebd76f89a419140693eb99d8b3b
     public sealed class ActionSet : SecondaryMetaModel, IXmlIgnoreDynamic
     {
+        bool? isAsync;
         private ActionCollection actions;
 
         ExpressionResource expressionResourceWithDataSources;
@@ -111,6 +114,43 @@ namespace Ea.Acting
         }
 
         /// <summary>
+        /// 是否异步执行，默认为false，即同步执行
+        /// </summary>
+        [XmlIgnore]
+        public bool IsAsync
+        {
+            get => isAsync ?? (ParentModel is ActionSet parent ? parent.IsAsync : false);
+            set
+            {
+                isAsync = value;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <returns></returns>
+        [XmlIgnore]
+        public string IsAsyncDisplayName
+        {
+            get => IsAsync ? Resources.TypeRes_Ea_Acting_ActionSet_IsAsync_true : Resources.TypeRes_Ea_Acting_ActionSet_IsAsync_false;
+        }
+
+        /// <summary>
+        /// 指定动作类型是否匹配
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="actionType"></param>
+        /// <returns></returns>
+        public bool IsMatch(Kernel kernel, Type actionType)
+        {
+            ArgumentValidation.CheckNull(nameof(kernel), kernel);
+            ArgumentValidation.CheckNull(nameof(actionType), actionType);
+            return IsAsync || !ActionManager.GetManager(kernel).IsAsync(actionType);
+        }
+
+        /// <summary>
         /// 是否为空
         /// </summary>
         /// <returns></returns>
@@ -166,6 +206,8 @@ namespace Ea.Acting
 
         #endregion
 
+        #region 执行
+
         /// <summary>
         /// 
         /// </summary>
@@ -179,6 +221,23 @@ namespace Ea.Acting
                 action.Execute(runningContext, expressionContext);
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <returns></returns>
+        public async Task ExecuteAsync(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            EnsureInitialized(runningContext);
+            foreach (Action action in Actions)
+            {
+                action.Execute(runningContext, expressionContext);
+            }
+        }
+
+        #endregion
 
         /// <summary>
         /// 

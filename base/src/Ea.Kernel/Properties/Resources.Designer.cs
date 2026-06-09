@@ -2149,6 +2149,42 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 SHA3-224 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Security_HashType_Sha3_224 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Security_HashType_Sha3_224", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 SHA3-256 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Security_HashType_Sha3_256 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Security_HashType_Sha3_256", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 SHA3-384 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Security_HashType_Sha3_384 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Security_HashType_Sha3_384", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 SHA3-512 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Security_HashType_Sha3_512 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Security_HashType_Sha3_512", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 SHA384 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Security_HashType_Sha384 {
@@ -4426,6 +4462,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 {0}/{1} 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualTextTemplate_Slash0_1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualTextTemplate_Slash0_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 启动{0} 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_UsualTextTemplate_Start0 {
@@ -5625,6 +5670,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 强制事务 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Acting_Action_ForceTransaction {
+            get {
+                return ResourceManager.GetString("Property_Ea_Acting_Action_ForceTransaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 动作集合 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Acting_ActionSet_Actions {
@@ -5675,6 +5729,15 @@ namespace Ea.Properties {
         internal static string Property_Ea_AI_AiAgent_Activities {
             get {
                 return ResourceManager.GetString("Property_Ea_AI_AiAgent_Activities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数据源声明 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiAgent_SourceDeclaration {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiAgent_SourceDeclaration", resourceCulture);
             }
         }
         
@@ -8690,7 +8753,7 @@ namespace Ea.Properties {
         ///
         ///计算Hash值。
         ///- 返回值：*字节数组*
-        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512、Sm3）
+        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha3_224、Sha3_256、Sha3_384、Sha3_512、Sha384、Sha512、Sm3）
         ///- data *字节数组* 要计算的内容 的本地化字符串。
         /// </summary>
         internal static string TypeDetail_Ea_Security_HashExpression {
@@ -8704,7 +8767,7 @@ namespace Ea.Properties {
         ///
         ///带秘钥的Hash函数。
         ///- 返回值：*字节数组*
-        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha384、Sha512）
+        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha3_224、Sha3_256、Sha3_384、Sha3_512、Sha384、Sha512）
         ///- key *字节数组* 密钥
         ///- data *字节数组* 要计算的内容 的本地化字符串。
         /// </summary>
@@ -8726,6 +8789,24 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Security_Sm2EncryptExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2EncryptExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 同步 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Acting_ActionSet_IsAsync_false {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Acting_ActionSet_IsAsync_false", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 异步 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Acting_ActionSet_IsAsync_true {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Acting_ActionSet_IsAsync_true", resourceCulture);
             }
         }
         

@@ -11,12 +11,15 @@
 
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
+using Org.BouncyCastle.Crypto.Macs;
+using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Utilities.Encoders;
 using System;
 using System.IO;
 using System.Reflection.Metadata;
 using System.Security.Cryptography;
 using System.Text;
+using static QRCoder.PayloadGenerator.SwissQrCode;
 
 namespace Ea.Security
 {
@@ -37,6 +40,22 @@ namespace Ea.Security
             {
                 return Sm3Impl(content);
             }
+            else if (type == HashType.Sha3_256)
+            {
+                return Sha3Impl(256, content);
+            }
+            else if (type == HashType.Sha3_512)
+            {
+                return Sha3Impl(512, content);
+            }
+            else if (type == HashType.Sha3_384)
+            {
+                return Sha3Impl(384, content);
+            }
+            else if (type == HashType.Sha3_224)
+            {
+                return Sha3Impl(224, content);
+            }
             return CreateHashAlgorithm(type).ComputeHash(content);
         }
 
@@ -50,7 +69,23 @@ namespace Ea.Security
         {
             if (type == HashType.Sm3)
             {
-                return Sm3Impl(Util.ReadAllBytes(stream));
+                return Sm3Impl(stream);
+            }
+            else if (type == HashType.Sha3_256)
+            {
+                return Sha3Impl(256, stream);
+            }
+            else if (type == HashType.Sha3_512)
+            {
+                return Sha3Impl(512, stream);
+            }
+            else if (type == HashType.Sha3_384)
+            {
+                return Sha3Impl(384, stream);
+            }
+            else if (type == HashType.Sha3_224)
+            {
+                return Sha3Impl(224, stream);
             }
             return CreateHashAlgorithm(type).ComputeHash(stream);
         }
@@ -210,6 +245,22 @@ namespace Ea.Security
             {
                 return HmacSm3.ComputeHash(key, content);
             }
+            else if (type == HashType.Sha3_256)
+            {
+                return HmacSha3Impl(256, key, content);
+            }
+            else if (type == HashType.Sha3_512)
+            {
+                return HmacSha3Impl(512, key, content);
+            }
+            else if (type == HashType.Sha3_384)
+            {
+                return HmacSha3Impl(384, key, content);
+            }
+            else if (type == HashType.Sha3_224)
+            {
+                return HmacSha3Impl(224, key, content);
+            }
             return CreateHmacHashAlgorithm(type, key).ComputeHash(content);
         }
 
@@ -255,6 +306,22 @@ namespace Ea.Security
             if (type == HashType.Sm3)
             {
                 return HmacSm3.ComputeHash(key, stream);
+            }
+            else if (type == HashType.Sha3_256)
+            {
+                return HmacSha3Impl(256, key, stream);
+            }
+            else if (type == HashType.Sha3_512)
+            {
+                return HmacSha3Impl(512, key, stream);
+            }
+            else if (type == HashType.Sha3_384)
+            {
+                return HmacSha3Impl(384, key, stream);
+            }
+            else if (type == HashType.Sha3_224)
+            {
+                return HmacSha3Impl(224, key, stream);
             }
             return CreateHmacHashAlgorithm(type, key).ComputeHash(stream);
         }
@@ -423,6 +490,103 @@ namespace Ea.Security
             byte[] hash = new byte[digest.GetDigestSize()];
             digest.DoFinal(hash, 0);
 
+            return hash;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="stream"></param>
+        /// <param name="bufferSize"></param>
+        /// <returns></returns>
+        private static byte[] Sm3Impl(Stream stream, int bufferSize = 8192)
+        {
+            // 创建SM3摘要实例  
+            IDigest digest = new SM3Digest();
+            // 计算摘要  
+
+            // 使用缓冲区逐块读取数据
+            byte[] buffer = new byte[bufferSize];
+            int bytesRead;
+            // 循环读取流直到结束，并将每一块数据更新到摘要中
+            while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                digest.BlockUpdate(buffer, 0, bytesRead);
+            }
+            // 获取摘要的字节表示  
+            byte[] hash = new byte[digest.GetDigestSize()];
+            digest.DoFinal(hash, 0);
+
+            return hash;
+        }
+
+        #endregion
+
+        #region SHA3
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="length"></param>
+        /// <param name="content"></param>
+        /// <returns></returns>
+        private static byte[] Sha3Impl(int length, byte[] content)
+        {
+            Sha3Digest sha3Digest = new Sha3Digest(length);
+            sha3Digest.BlockUpdate(content, 0, content.Length);
+            byte[] hash = new byte[sha3Digest.GetDigestSize()];
+            sha3Digest.DoFinal(hash, 0);
+            return hash;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="length"></param>
+        /// <param name="stream"></param>
+        /// <returns></returns>
+        private static byte[] Sha3Impl(int length, Stream stream)
+        {
+            Sha3Digest sha3Digest = new Sha3Digest(length);
+            byte[] content = Util.ReadAllBytes(stream);
+            sha3Digest.BlockUpdate(content, 0, content.Length);
+            byte[] hash = new byte[sha3Digest.GetDigestSize()];
+            sha3Digest.DoFinal(hash, 0);
+            return hash;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="length"></param>
+        /// <param name="key"></param>
+        /// <param name="content"></param>
+        /// <returns></returns>
+        private static byte[] HmacSha3Impl(int length, byte[] key, byte[] content)
+        {
+            var hmac = new HMac(new Sha3Digest(length));
+            hmac.Init(new KeyParameter(key));
+            hmac.BlockUpdate(content, 0, content.Length);
+            byte[] hash = new byte[hmac.GetMacSize()];
+            hmac.DoFinal(hash, 0);
+            return hash;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="length"></param>
+        /// <param name="key"></param>
+        /// <param name="stream"></param>
+        /// <returns></returns>
+        private static byte[] HmacSha3Impl(int length, byte[] key, Stream stream)
+        {
+            var hmac = new HMac(new Sha3Digest(length));
+            hmac.Init(new KeyParameter(key));
+            byte[] content = Util.ReadAllBytes(stream);
+            hmac.BlockUpdate(content, 0, content.Length);
+            byte[] hash = new byte[hmac.GetMacSize()];
+            hmac.DoFinal(hash, 0);
             return hash;
         }
 

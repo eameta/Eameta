@@ -9,15 +9,14 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Json;
+using Ea.Properties;
+using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Xml;
-using Ea.Json;
-using Ea.PlainSerialization;
-using Ea.Properties;
-using Ea.Xml;
 
 namespace Ea.Data
 {
@@ -150,6 +149,8 @@ namespace Ea.Data
             ArgumentValidation.CheckNull(nameof(key), key);
             return dictionary.Remove(key);
         }
+
+        #region IXmlSerialization实现
 
         /// <summary>
         /// 
@@ -295,6 +296,8 @@ namespace Ea.Data
         void IXmlSerialization.FillSample(Kernel kernel, XmlClassPool xmlClassPool, object target)
         {
         }
+
+        #endregion
 
         #region IXmlIgnoreDynamic.IsXmlIgnore
 
