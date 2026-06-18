@@ -89,7 +89,7 @@ sealed class AiAccountGroupService : AbstractPrimaryMetaModelService, IAiAccount
                 if (kernel.SkipMetaError)
                 {
                     result = ex.Message;
-                    Logger.Error(group, $"Fail to initialize {nameof(AiAgent)}.", ex);
+                    Logger.Error(group, $"Fail to initialize {nameof(AiAccountGroup)}.", ex);
                     continue;
                 }
                 throw;

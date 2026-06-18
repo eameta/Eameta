@@ -9,30 +9,42 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Net;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
-using Ea.Meta;
+using System.Threading.Tasks;
 
-namespace Ea.AI;
+namespace Ea.Tasking;
 
 /// <summary>
-/// 智能体服务接口
+/// 
 /// </summary>
-public interface IAiAgentService : IPrimaryMetaModelService
+internal sealed class TaskCommand : AbstractCommand
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
-    AiAgent Get(Comb id);
+    private readonly Comb taskId;
 
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="id"></param>
-    /// <param name="aiAgent"></param>
-    /// <returns></returns>
-    bool TryGet(Comb id, out AiAgent aiAgent);
+    /// <param name="taskId"></param>
+    public TaskCommand(Comb taskId)
+    {
+        this.taskId = taskId;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    protected override void Execute()
+    {
+        Task.Run(() =>
+        {
+            using (IRunningContext rc = Kernel.CreateRunningContext())
+            {
+                new TaskExecutor(rc).ExecuteAsync(rc, taskId);
+            }
+        });
+    }
 }

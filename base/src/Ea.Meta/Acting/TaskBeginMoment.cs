@@ -23,15 +23,11 @@ namespace Ea.Acting;
 public enum TaskBeginMoment
 {
     /// <summary>
-    /// 立即
+    /// 事务后
     /// </summary>
-    Immediately,
+    TransactionEnd,
     /// <summary>
     /// 延时
     /// </summary>
-    Defer,
-    /// <summary>
-    /// 事务后
-    /// </summary>
-    TransactionEnd
+    Defer
 }

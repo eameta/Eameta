@@ -30,6 +30,7 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     AiActivityDataSources dataSources;
     ExpressionResource expressionResource;
     private ActionSet beforeApi;
+    private ActionSet afterApi;
 
     /// <summary>
     /// 
@@ -107,8 +108,37 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
         {
             value.SetParentMetaModel(this);
             value.PropertyName = nameof(BeforeApi);
+            value.IsAsync = true;
         }
         return beforeApi = value;
+    }
+
+    /// <summary>
+    /// API调用后动作集
+    /// </summary>
+    public ActionSet AfterApi
+    {
+        get { return afterApi ?? SetAfterApi(new ActionSet()); }
+        set
+        {
+            SetAfterApi(value);
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    private ActionSet SetAfterApi(ActionSet value)
+    {
+        if (value != null)
+        {
+            value.SetParentMetaModel(this);
+            value.PropertyName = nameof(AfterApi);
+            value.IsAsync = true;
+        }
+        return afterApi = value;
     }
 
     /// <summary>
@@ -140,13 +170,32 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     /// <param name="expressionContext"></param>
     protected virtual async Task Execute(IRunningContext runningContext, ExpressionContext expressionContext)
     {
-        // 准备本步处理
-        BeforeApi?.Execute(runningContext, expressionContext);
+        // API前
+        await BeforeApi?.ExecuteAsync(runningContext, expressionContext);
 
-        // 执行API调用
-        await InvokeApi(runningContext, expressionContext);
+        if (DataSources.IsMultiple)
+        {
+            // 多数据源
+            foreach(ExpressionContext ec in DataSources.CreateMultiple(runningContext, expressionContext))
+            {
+                // 执行API调用
+                await InvokeApiAsync(runningContext, ec);
 
-        // 存入API结果
+                // API后
+                await AfterApi?.ExecuteAsync(runningContext, ec);
+            }
+        }
+        else
+        {
+            // 单数据源
+            ExpressionContext ec = DataSources.Prepare(runningContext, expressionContext);
+
+            // 执行API调用
+            await InvokeApiAsync(runningContext, ec);
+
+            // API后
+            await AfterApi?.ExecuteAsync(runningContext, ec);
+        }
     }
 
     /// <summary>
@@ -155,7 +204,7 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     /// <param name="runningContext"></param>
     /// <param name="expressionContext"></param>
     /// <returns></returns>
-    private async Task InvokeApi(IRunningContext runningContext, ExpressionContext expressionContext)
+    protected async virtual Task InvokeApiAsync(IRunningContext runningContext, ExpressionContext expressionContext)
     {
         await Task.CompletedTask;
     }
@@ -224,7 +273,7 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     /// <returns></returns>
     protected override SecondaryMetaModelPathSegment CreatePathSegment()
     {
-        return new SecondaryMetaModelPathSegment(nameof(AiAgent.Activities), Plain.Serialize(Id));
+        return SecondaryMetaModelPathSegment.Create(nameof(AiAgent.Activities), Plain.Serialize(Id));
     }
 
     /// <summary>

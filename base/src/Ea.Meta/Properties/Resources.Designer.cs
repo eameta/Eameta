@@ -1233,99 +1233,99 @@ namespace Ea.Properties {
         /// <summary>
         ///   查找类似 异步 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSet_IsAsync {
+        internal static string Property_Ea_Acting_PredefinedBehavior_IsAsync {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSet_IsAsync", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehavior_IsAsync", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 模块 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSet_Module {
+        internal static string Property_Ea_Acting_PredefinedBehavior_Module {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSet_Module", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehavior_Module", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 源数据声明 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSet_SourceDeclaration {
+        internal static string Property_Ea_Acting_PredefinedBehavior_SourceDeclaration {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSet_SourceDeclaration", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehavior_SourceDeclaration", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 数据映射 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_DataResourceMapping {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_DataResourceMapping {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_DataResourceMapping", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_DataResourceMapping", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 执行延时 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_InvokingDelay {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_InvokingDelay {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_InvokingDelay", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_InvokingDelay", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 执行时机 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_InvokingMoment {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_InvokingMoment {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_InvokingMoment", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_InvokingMoment", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 异步 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_IsAsynchronous {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_IsAsynchronous {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_IsAsynchronous", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_IsAsynchronous", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 只执行一次 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_OnlyOne {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_OnlyOne {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_OnlyOne", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_OnlyOne", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   查找类似 预定义动作集 的本地化字符串。
+        ///   查找类似 预定义行为 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_PredefinedActionSet {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_PredefinedBehavior {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_PredefinedActionSet", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_PredefinedBehavior", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 唯一标识 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_RunningIdentity {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_RunningIdentity {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_RunningIdentity", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_RunningIdentity", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 任务启动时机 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Acting_PredefinedActionSetAction_TaskBeginMoment {
+        internal static string Property_Ea_Acting_PredefinedBehaviorAction_TaskBeginMoment {
             get {
-                return ResourceManager.GetString("Property_Ea_Acting_PredefinedActionSetAction_TaskBeginMoment", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Acting_PredefinedBehaviorAction_TaskBeginMoment", resourceCulture);
             }
         }
         
@@ -1366,56 +1366,83 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 最大生成长度 的本地化字符串。
+        ///   查找类似 数据源 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_AI_AiNormalActivity_MaxNewTokens {
+        internal static string Property_Ea_AI_AiActivity_DataSources {
             get {
-                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_MaxNewTokens", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_AI_AiActivity_DataSources", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   查找类似 重试次数 的本地化字符串。
+        ///   查找类似 调用后动作集 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_AI_AiNormalActivity_RetryCount {
+        internal static string Property_Ea_AI_AiChatActivity_AfterApi {
             get {
-                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_RetryCount", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_AfterApi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 调用前动作集 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiChatActivity_BeforeApi {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_BeforeApi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大生成长度 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiChatActivity_MaxTokens {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_MaxTokens", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 停止词 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_AI_AiNormalActivity_Stop {
+        internal static string Property_Ea_AI_AiChatActivity_Stop {
             get {
-                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_Stop", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_Stop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 系统提示词 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiChatActivity_SystemInput {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_SystemInput", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 温度temperature 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_AI_AiNormalActivity_Temperature {
+        internal static string Property_Ea_AI_AiChatActivity_Temperature {
             get {
-                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_Temperature", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_Temperature", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 核采样top-p 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_AI_AiNormalActivity_TopP {
+        internal static string Property_Ea_AI_AiChatActivity_TopP {
             get {
-                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_TopP", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_TopP", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 用户输入 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_AI_AiNormalActivity_UserInput {
+        internal static string Property_Ea_AI_AiChatActivity_UserInput {
             get {
-                return ResourceManager.GetString("Property_Ea_AI_AiNormalActivity_UserInput", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_UserInput", resourceCulture);
             }
         }
         
@@ -6434,11 +6461,11 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 预定义动作集服务 的本地化字符串。
+        ///   查找类似 预定义行为服务 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Acting_IPredefinedActionSetService {
+        internal static string Type_Ea_Acting_IPredefinedBehaviorService {
             get {
-                return ResourceManager.GetString("Type_Ea_Acting_IPredefinedActionSetService", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_Acting_IPredefinedBehaviorService", resourceCulture);
             }
         }
         
@@ -6461,11 +6488,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 预定义动作集动作 的本地化字符串。
+        ///   查找类似 预定义行为 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Acting_PredefinedActionSetAction {
+        internal static string Type_Ea_Acting_PredefinedBehavior {
             get {
-                return ResourceManager.GetString("Type_Ea_Acting_PredefinedActionSetAction", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_Acting_PredefinedBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 预定义行为动作 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Acting_PredefinedBehaviorAction {
+            get {
+                return ResourceManager.GetString("Type_Ea_Acting_PredefinedBehaviorAction", resourceCulture);
             }
         }
         
@@ -6497,11 +6533,11 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 AI普通步骤 的本地化字符串。
+        ///   查找类似 AI对话补全步骤 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_AI_AiNormalActivity {
+        internal static string Type_Ea_AI_AiChatActivity {
             get {
-                return ResourceManager.GetString("Type_Ea_AI_AiNormalActivity", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_AI_AiChatActivity", resourceCulture);
             }
         }
         
@@ -7780,6 +7816,24 @@ namespace Ea.Properties {
         internal static string Type_Ea_Data_Expressive_Query_Normal_INormalQueryService {
             get {
                 return ResourceManager.GetString("Type_Ea_Data_Expressive_Query_Normal_INormalQueryService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询筛选条件 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_QueryConditions {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_QueryConditions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询排序条件 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_QueryOrders {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_QueryOrders", resourceCulture);
             }
         }
         

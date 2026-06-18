@@ -169,6 +169,10 @@ namespace Ea
         /// </summary>
         Slash0_1,
         /// <summary>
+        /// {0}/{1}/{2}
+        /// </summary>
+        Slash0_1_2,
+        /// <summary>
         /// 启动{0}
         /// </summary>
         Start0,

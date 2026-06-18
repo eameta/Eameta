@@ -57,36 +57,43 @@
             })
         }
 
-        var lastOffset = {};
+        let ticking = false;
+        let lastOffset = {};
         function scrollHandler(force) {
-            let offset = hasContainer
-                ? { left: container.scrollLeft(), top: container.scrollTop() }
-                : { left: $(document).scrollLeft(), top: $(document).scrollTop() };
-            // 起点，有容器时为0，无容器时为表格的起始坐标
-            let start = hasContainer
-                ? { left: 0, top: 0 }
-                : table.position();
+            if (ticking && !force) return;
+            ticking = true;
 
-            if (offset.top !== lastOffset.top)
-                if (offset.top > start.top) {
-                    head_frozen(thead, offset.top - start.top);
-                    if (hasContainer) foot_frozen(tfoot, offset.top, container, containerScrollHeight);
-                } else {
-                    head_frozen(thead, 0);
-                    if (hasContainer) foot_frozen(tfoot, 0, container, containerScrollHeight);
-                }
+            requestAnimationFrame(() => {
+                let offset = hasContainer
+                    ? { left: container.scrollLeft(), top: container.scrollTop() }
+                    : { left: $(document).scrollLeft(), top: $(document).scrollTop() };
+                // 起点，有容器时为0，无容器时为表格的起始坐标
+                let start = hasContainer
+                    ? { left: 0, top: 0 }
+                    : table.position();
 
-            if ((leftColCount > 0 || rightColCount > 0) && (offset.left !== lastOffset.left || force))
-                //console.log('left');
-                if (offset.left > start.left) {
-                    if (leftColCount > 0) leftCols_frozen(leftColCells, offset.left - start.left);
-                    if (rightColCount > 0) rightCols_frozen(rightColCells, offset.left, container, vScrollbarWidth);
-                } else {
-                    if (leftColCount > 0) leftCols_frozen(leftColCells, 0);
-                    if (rightColCount > 0) rightCols_frozen(rightColCells, 0, container, vScrollbarWidth);
-                }
+                if (offset.top !== lastOffset.top)
+                    if (offset.top > start.top) {
+                        head_frozen(thead, offset.top - start.top);
+                        if (hasContainer) foot_frozen(tfoot, offset.top, container, containerScrollHeight);
+                    } else {
+                        head_frozen(thead, 0);
+                        if (hasContainer) foot_frozen(tfoot, 0, container, containerScrollHeight);
+                    }
 
-            lastOffset = offset;
+                if ((leftColCount > 0 || rightColCount > 0) && (offset.left !== lastOffset.left || force))
+                    //console.log('left');
+                    if (offset.left > start.left) {
+                        if (leftColCount > 0) leftCols_frozen(leftColCells, offset.left - start.left);
+                        if (rightColCount > 0) rightCols_frozen(rightColCells, offset.left, container, vScrollbarWidth);
+                    } else {
+                        if (leftColCount > 0) leftCols_frozen(leftColCells, 0);
+                        if (rightColCount > 0) rightCols_frozen(rightColCells, 0, container, vScrollbarWidth);
+                    }
+
+                lastOffset = offset;
+                ticking = false;
+            });
         }
 
         // 滚动
@@ -151,8 +158,8 @@
     // 冻结左列
     function leftCols_frozen(cells, translateLeft) {
         if (translateLeft > 0) {
-            var translateCss = 'translate(' + translateLeft + 'px,0)';
-            var styles = {
+            const translateCss = 'translate(' + translateLeft + 'px,0)';
+            const styles = {
                 'transform': translateCss,
                 '-webkit-transform': translateCss
             };

@@ -405,6 +405,7 @@ namespace Ea.Web
         {
             writer.RenderBeginTag(HtmlTag.Style);
             writer.WriteLine(@"
+body { margin:0;}
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -427,7 +428,7 @@ namespace Ea.Web
     justify-content: space-between;
     margin-bottom: 0.5rem;
     position: fixed;
-    width: calc(100vw - var(--bs-gutter-x) * 0.5);
+    width: calc(100vw - 0.75rem);
     left: 0;
     box-shadow: 10px 1px 20px 0 #f0f0f0;
     z-index: 2;

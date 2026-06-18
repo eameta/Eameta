@@ -33,7 +33,8 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        public void Execute()
+        /// <returns></returns>
+        public async Task Execute()
         {
             using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(EntityPollingJobExecutor)))
             {

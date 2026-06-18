@@ -24,13 +24,13 @@ using System.Threading.Tasks;
 namespace Ea.Acting
 {
     /// <summary>
-    /// 预定义动作集动作
+    /// 预定义行为动作
     /// </summary>
     [UsualMetaModel]
     [MetaModelRequires(typeof(PredefinedActionSet))]
     [XmlSerializable]
     [GuidAttribute("0ca88803-70c3-4898-beac-cab9b5c5152d")] //0388a80cc3709848beaccab9b5c5152d
-    public sealed class PredefinedActionSetAction : Action
+    public sealed class PredefinedBehaviorAction : Action
     {
         private DataResourceMapping dataResourceMapping;
 
@@ -92,29 +92,29 @@ namespace Ea.Acting
             set;
         }
 
-        #region 预定义动作集及数据资源映射
+        #region 预定义行为及数据资源映射
 
         /// <summary>
-        /// 预定义动作集标识
+        /// 预定义行为标识
         /// </summary>
-        public Comb PredefinedActionSetId
+        public Comb PredefinedBehaviorId
         {
             get;
             set;
         }
 
         /// <summary>
-        /// 
+        /// 预定义行为
         /// </summary>
         [XmlIgnore]
-        public PredefinedActionSet PredefinedActionSet
+        public PredefinedBehavior PredefinedBehavior
         {
             get;
             private set;
         }
 
         /// <summary>
-        /// 数据资源映射，将当前表达式上下文转换为预定义动作集的表达式上下文
+        /// 数据资源映射，将当前表达式上下文转换为预定义行为的表达式上下文
         /// </summary>
         public DataResourceMapping DataResourceMapping
         {
@@ -159,8 +159,8 @@ namespace Ea.Acting
         {
             base.InitializeSelf(runningContext);
 
-            ArgumentValidation.CheckEmpty(nameof(PredefinedActionSetId), PredefinedActionSetId);
-            PredefinedActionSet = runningContext.Service<IPredefinedActionSetService>().Get(PredefinedActionSetId);
+            ArgumentValidation.CheckEmpty(nameof(PredefinedBehaviorId), PredefinedBehaviorId);
+            PredefinedBehavior = runningContext.Service<IPredefinedBehaviorService>().Get(PredefinedBehaviorId);
         }
 
         #endregion
@@ -238,19 +238,43 @@ namespace Ea.Acting
         /// <param name="expressionContext"></param>
         private void ExecuteTask(IRunningContext runningContext, ExpressionContext expressionContext)
         {
+            // 创建任务
+            Comb taskId = Comb.NewComb();
+            TaskInstance taskInstance = new TaskInstance()
+            {
+                Id = taskId,
+                BehaviorId = PredefinedBehaviorId
+                
+            };
+            // 载荷数据
+            ExpressionContext mappedExpressionContext = new ExpressionContext(expressionContext, DataResourceMapping);
+            taskInstance.Payload = PredefinedBehavior.SourceDeclaration.CollectValues(runningContext, mappedExpressionContext);
             // 延迟执行
             double invokingDelaySeconds = 0d;
             if (!Expression.IsNullOrEmpty(InvokingDelay))
             {
                 invokingDelaySeconds = InvokingDelay.Evaluate<double>(runningContext, expressionContext);
+                taskInstance.NextRunTime = DateTimeUtil.PreciseNowUtc().AddSeconds(invokingDelaySeconds);
             }
-            TimeSpan invokingDelay = TimeSpan.FromSeconds(invokingDelaySeconds);
 
-            TaskInstance taskInstance = new TaskInstance()
+            // 登记任务
+            runningContext.Service<ITaskService>().Create(runningContext, taskInstance);
+
+            // 异步执行
+            switch (TaskBeginMoment)
             {
-                //
-            };
+                case TaskBeginMoment.TransactionEnd:
+                    // 事务后执行
+                    if (runningContext.IsInTransaction)
+                    {
+                        runningContext.TranscationEnd(new TaskCommand(taskId));
+                    }
+                    break;
 
+                case TaskBeginMoment.Defer:
+                    // 延时执行，不需要在这里执行
+                    break;
+            }
 
             // 执行后面的子动作集
             ExecuteChildrenImpl(runningContext, expressionContext);
@@ -271,13 +295,13 @@ namespace Ea.Acting
                 // 确保只执行一次
                 if (!runningContext.IsExecuted(runningIdentity))
                 {
-                    PredefinedActionSet.ActionSet.Execute(runningContext, expressionContext);
+                    PredefinedBehavior.Execute(runningContext, expressionContext);
                 }
             }
             else
             {
                 // 不检测唯一问题
-                PredefinedActionSet.ActionSet.Execute(runningContext, expressionContext);
+                PredefinedBehavior.Execute(runningContext, expressionContext);
             }
         }
 
@@ -302,7 +326,7 @@ namespace Ea.Acting
             /// <summary>
             /// 
             /// </summary>
-            public PredefinedActionSetAction Action
+            public PredefinedBehaviorAction Action
             {
                 get;
                 set;
@@ -315,7 +339,7 @@ namespace Ea.Acting
             protected override void Execute()
             {
                 ExpressionContext expressionContext = new ExpressionContext(ExpressionContext, Action.DataResourceMapping);
-                Action.PredefinedActionSet.ActionSet.Execute(RunningContext, expressionContext);
+                Action.PredefinedBehavior.Execute(RunningContext, expressionContext);
             }
         }
 

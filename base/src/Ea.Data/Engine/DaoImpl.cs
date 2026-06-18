@@ -598,6 +598,32 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
+        /// 按条件更新目标数据（单条数据）
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        public int Update(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition)
+        {
+            EntityPersister persister = GetEntityPersister(dataKey);
+            return persister.Update(this, dataKey.Id, fieldNameValues, condition);
+        }
+
+        /// <summary>
+        /// 按条件更新目标数据（单条数据）
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        public async Task<int> UpdateAsync(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition)
+        {
+            EntityPersister persister = GetEntityPersister(dataKey);
+            return await persister.UpdateAsync(this, dataKey.Id, fieldNameValues, condition);
+        }
+
+        /// <summary>
         /// 批量更新
         /// </summary>
         /// <param name="entityAlias">待更新表别名</param>
@@ -623,29 +649,29 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// 按条件更新目标数据（单条数据）
+        /// 批量更新，并返回更新数据的指定字段值
         /// </summary>
-        /// <param name="dataKey"></param>
-        /// <param name="fieldNameValues"></param>
-        /// <param name="condition"></param>
+        /// <param name="fieldNames">待更新的实体项名集合（应与criteria对齐）</param>
+        /// <param name="criteria">实体获取接口</param>
+        /// <param name="returnFieldNames"></param>
         /// <returns></returns>
-        public int Update(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition)
+        public SimpleTable Update(string[] fieldNames, ICriteria criteria, string[] returnFieldNames)
         {
-            EntityPersister persister = GetEntityPersister(dataKey);
-            return persister.Update(this, dataKey.Id, fieldNameValues, condition);
+            EntityPersister persister = GetEntityPersister(criteria.EntityName);
+            return persister.Update(this, criteria.Alias, fieldNames, (CriteriaImpl)criteria, returnFieldNames);
         }
 
         /// <summary>
-        /// 按条件更新目标数据（单条数据）
+        /// 异步批量更新，并返回更新数据的指定字段值
         /// </summary>
-        /// <param name="dataKey"></param>
-        /// <param name="fieldNameValues"></param>
-        /// <param name="condition"></param>
+        /// <param name="fieldNames">待更新的实体项名集合（应与criteria对齐）</param>
+        /// <param name="criteria">实体获取接口</param>
+        /// <param name="returnFieldNames"></param>
         /// <returns></returns>
-        public async Task<int> UpdateAsync(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition)
+        public async Task<SimpleTable> UpdateAsync(string[] fieldNames, ICriteria criteria, string[] returnFieldNames)
         {
-            EntityPersister persister = GetEntityPersister(dataKey);
-            return await persister.UpdateAsync(this, dataKey.Id, fieldNameValues, condition);
+            EntityPersister persister = GetEntityPersister(criteria.EntityName);
+            return await persister.UpdateAsync(this, criteria.Alias, fieldNames, (CriteriaImpl)criteria, returnFieldNames);
         }
 
         #endregion

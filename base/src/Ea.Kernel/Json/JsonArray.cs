@@ -9,13 +9,15 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
+using Ea.Xml;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Ea.Xml;
+using System.Xml.Linq;
 
 namespace Ea.Json
 {
@@ -24,6 +26,7 @@ namespace Ea.Json
     /// </summary>
     [XmlSerializable]
     [Serializable]
+    [TypeAbbreviation(nameof(JsonArray))]
     [GuidAttribute("90d77403-a191-4397-9436-74a566aa127c")] //0374d79091a19743943674a566aa127c
     public sealed class JsonArray : JsonObject, IEnumerable<JsonObject>
     {

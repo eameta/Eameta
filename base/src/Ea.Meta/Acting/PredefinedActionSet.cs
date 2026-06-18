@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data;
+using Ea.Expressive;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -25,71 +26,15 @@ namespace Ea.Acting
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("8d178803-987e-4cfc-b3e1-2088a1ff5b60")] //0388178d7e98fc4cb3e12088a1ff5b60
-    public sealed class PredefinedActionSet: PrimaryMetaModelWithDisplayNameCombIdentified
+    public sealed class PredefinedActionSet: PredefinedBehavior
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        public const string META_PATH_ROOT = $"Acting{MetaUtil.PATH_SEPARATOR}Predefined";
-
-        private DataResourceDeclaration sourceDeclaration;
         private ActionSet actionSet;
-
-        /// <summary>
-        /// 所属模块
-        /// </summary>
-        public Comb ModuleId
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [XmlIgnore]
-        public Module Module
-        {
-            get;
-            private set;
-        }
-
-        /// <summary>
-        /// 数据资源声明，这里有要确保装填目标加入到声明中
-        /// </summary>
-        public DataResourceDeclaration SourceDeclaration
-        {
-            get { return sourceDeclaration ??= InitializeSourceDeclaration(new DataResourceDeclaration()); }
-            set { sourceDeclaration = InitializeSourceDeclaration(value); }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="drd"></param>
-        /// <returns></returns>
-        private DataResourceDeclaration InitializeSourceDeclaration(DataResourceDeclaration drd)
-        {
-            if (drd == null)
-            {
-                return drd;
-            }
-
-            drd.PropertyName = nameof(SourceDeclaration);
-            if (drd.OwnerId.IsEmpty)
-            {
-                drd.OwnerId = Id;
-            }
-            drd.SetParentMetaModel(this);
-            drd.MultiEnable = false;
-            return drd;
-        }
 
         /// <summary>
         /// 
         /// </summary>
         [XmlIgnoreValue(false)]
-        public bool IsAsync
+        public override bool IsAsync
         {
             get => ActionSet.IsAsync;
             set => ActionSet.IsAsync = value;
@@ -125,11 +70,25 @@ namespace Ea.Acting
         /// <summary>
         /// 
         /// </summary>
-        /// <returns></returns>
-        protected override string BuildMetaPath()
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        protected override void ExecuteImpl(IRunningContext runningContext, ExpressionContext expressionContext)
         {
-            return MetaUtil.Combine(META_PATH_ROOT, Id.ToString());
+            ActionSet.Execute(runningContext, expressionContext);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <returns></returns>
+        protected override async Task ExecuteAsyncImpl(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            await ActionSet.ExecuteAsync(runningContext, expressionContext);
+        }
+
+        #region 初始化
 
         /// <summary>
         /// 
@@ -138,21 +97,26 @@ namespace Ea.Acting
         protected override void Initialize(IRunningContext runningContext)
         {
             base.Initialize(runningContext);
-
-            if (!ModuleId.IsEmpty && runningContext.Service<IModuleService>().TryGet(ModuleId, out Module module))
-            {
-                Module = module;
-            }
-            else
-            {
-                Module = Module.Unknow;
-            }
-
-            SourceDeclaration.Initialize(runningContext);
-            SourceDeclaration.AddToResource(runningContext, ExpressionResource);
-            ExpressionResource.ToReadOnly();
-
             ActionSet.Initialize(runningContext);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void InitializeDescendants(HashSet<Comb> descendants)
+        {
+            ActionSet.Recurse(action =>
+            {
+                if (action is PredefinedBehaviorAction predefined)
+                {
+                    foreach (Comb descendant in predefined.PredefinedBehavior.EnsureDescendants())
+                    {
+                        descendants.Add(descendant);
+                    }
+                }
+            });
+        }
+
+        #endregion
     }
 }

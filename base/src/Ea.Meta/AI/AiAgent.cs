@@ -9,8 +9,10 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Acting;
 using Ea.Data;
 using Ea.Expressive;
+using Ea.Json;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -22,64 +24,23 @@ using System.Threading.Tasks;
 namespace Ea.AI;
 
 /// <summary>
-/// 智能体
+/// 智能体（也是一种预定义动作集）
 /// </summary>
 [XmlSerializable]
 [GuidAttribute("185aa003-10b3-4aee-ae08-68a71962f9f4")] //03a05a18b310ee4aae0868a71962f9f4
-public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
+public sealed class AiAgent: PredefinedBehavior
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    internal const string META_PATH_ROOT = @"AiAgent";
-
-    /// <summary>
-    /// 用户文本消息
-    /// </summary>
-    public const string USER_MSG = "UserMsg";
-    /// <summary>
-    /// 用户输入文本
-    /// </summary>
-    public const string USER_INPUT = "UserInput";
-
-    /// <summary>
-    /// AI输出文本
-    /// </summary>
-    public const string AI_OUTPUT = "AiOutput";
-
-    private DataResourceDeclaration sourceDeclaration;
     private AiActivityCollection activities;
     private ExpressionResource expressionResource;
 
     /// <summary>
-    /// 数据资源声明，这里有要确保装填目标加入到声明中
+    /// 异步（智能体必然是异步的动作集）
     /// </summary>
-    public DataResourceDeclaration SourceDeclaration
+    [XmlIgnore]
+    public override bool IsAsync
     {
-        get { return sourceDeclaration ??= InitializeSourceDeclaration(new DataResourceDeclaration()); }
-        set { sourceDeclaration = InitializeSourceDeclaration(value); }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="drd"></param>
-    /// <returns></returns>
-    private DataResourceDeclaration InitializeSourceDeclaration(DataResourceDeclaration drd)
-    {
-        if (drd == null)
-        {
-            return drd;
-        }
-
-        drd.PropertyName = nameof(SourceDeclaration);
-        if (drd.OwnerId.IsEmpty)
-        {
-            drd.OwnerId = Id;
-        }
-        drd.SetParentMetaModel(this);
-        drd.MultiEnable = false;
-        return drd;
+        get => true;
+        set { }
     }
 
     /// <summary>
@@ -110,7 +71,7 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     }
 
     /// <summary>
-    /// 
+    /// 用户文本消息
     /// </summary>
     public DataItemResource UserMsg
     {
@@ -119,7 +80,7 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     }
 
     /// <summary>
-    /// 
+    /// 用户输入文本
     /// </summary>
     public DataItemResource UserInput
     {
@@ -128,9 +89,27 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     }
 
     /// <summary>
-    /// 
+    /// AI输出文本
     /// </summary>
     public DataItemResource AiOutput
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// AI第一个输出项Json
+    /// </summary>
+    public DataItemResource AiFirstChoice
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// AI全部输出项
+    /// </summary>
+    public DataItemResource AiChoices
     {
         get;
         private set;
@@ -165,6 +144,17 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
     /// <param name="runningContext"></param>
     protected override void Initialize(IRunningContext runningContext)
     {
+        UserMsg = DataItemResource.Create<string>(false, Id, nameof(UserMsg)).AddDisplayName("用户消息");
+        UserInput = DataItemResource.Create<string>(false, Id, nameof(UserInput)).AddDisplayName("用户输入");
+        AiOutput = DataItemResource.Create<string>(false, Id, nameof(AiOutput)).AddDisplayName("AI输出");
+        AiFirstChoice = DataItemResource.Create<JsonDictionary>(false, Id, nameof(AiFirstChoice)).AddDisplayName("AI输出首备选");
+        AiChoices = DataItemResource.Create<JsonArray>(false, Id, nameof(AiChoices)).AddDisplayName("AI输出备选集");
+
+        expressionResource = new ExpressionResource(base.ExpressionResource);
+        expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext, null, new string[] {
+            nameof(UserMsg), nameof(UserInput), nameof(AiOutput), nameof(AiFirstChoice), nameof(AiChoices)
+        }));
+        
         base.Initialize(runningContext);
 
         if (runningContext.Service<IAiAccountGroupService>().TryGet(AccountGroupId, out AiAccountGroup group))
@@ -175,25 +165,5 @@ public sealed class AiAgent: PrimaryMetaModelWithDisplayNameCombIdentified
         {
             AccountGroup = AiAccountGroup.Default;
         }
-
-        UserMsg = DataItemResource.Create<string>(false, Id, USER_MSG);
-        UserInput = DataItemResource.Create<string>(false, Id, USER_INPUT);
-        AiOutput = DataItemResource.Create<string>(false, Id, AI_OUTPUT);
-
-        expressionResource = new ExpressionResource(base.ExpressionResource);
-        expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext, null, new string[] { nameof(UserMsg), nameof(UserInput), nameof(AiOutput) }));
-
-        SourceDeclaration.Initialize(runningContext);
-        SourceDeclaration.AddToResource(runningContext, expressionResource);
-        expressionResource.ToReadOnly();
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <returns></returns>
-    protected override string BuildMetaPath()
-    {
-        return MetaUtil.Combine(META_PATH_ROOT, Plain.Serialize(Id));
     }
 }

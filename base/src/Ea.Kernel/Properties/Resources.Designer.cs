@@ -4471,6 +4471,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 {0}/{1}/{2} 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualTextTemplate_Slash0_1_2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualTextTemplate_Slash0_1_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 启动{0} 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_UsualTextTemplate_Start0 {

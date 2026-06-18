@@ -69,6 +69,8 @@ internal sealed class AiAccountService : AbstractService, IAiAccountService
             account.Id = data.Id;
             account.Name = data.GetString(bentitySpec.NameBfield.EntityFieldName);
             account.GroupId = data.GetComb(bentitySpec.GroupBfield.EntityFieldName);
+            account.Url = data.GetString(bentitySpec.UrlBfield.EntityFieldName);
+            account.Model = data.GetString(bentitySpec.ModelBfield.EntityFieldName);
             account.ApiKey = data.GetString(bentitySpec.ApiKeyBfield.EntityFieldName);
             AddAccount(account);
         }

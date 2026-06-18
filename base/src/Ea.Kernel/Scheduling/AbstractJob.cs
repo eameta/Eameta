@@ -33,7 +33,7 @@ namespace Ea.Scheduling
         /// </summary>
         /// <param name="context"></param>
         /// <returns></returns>
-        Task IJob.Execute(IJobExecutionContext context)
+        async Task IJob.Execute(IJobExecutionContext context)
         {
             Comb traceId = TraceIdManager.Instance.Next();
             try
@@ -41,19 +41,19 @@ namespace Ea.Scheduling
                 LogContext.Current.TraceId = traceId;
                 LogContext.Current.SpanId = SpanIdManager.Instance.Next();
 
-                Execute(context);
+                await Execute(context);
             }
             catch(Exception ex)
             {
                 Logger.Error($"Fail to execute schedule job {GetType()}(TraceId={traceId}).", ex);
             }
-            return Task.CompletedTask;
+            await Task.CompletedTask;
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="context"></param>
-        protected abstract void Execute(IJobExecutionContext context);
+        protected abstract Task Execute(IJobExecutionContext context);
     }
 }

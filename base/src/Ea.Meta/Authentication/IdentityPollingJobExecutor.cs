@@ -35,7 +35,8 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
-        public void Execute()
+        /// <returns></returns>
+        public async Task Execute()
         {
             ConcurrentDictionary<Comb, ClassNullable<Identity>> dictionary;
             DateTime now;
@@ -69,6 +70,8 @@ namespace Ea.Authentication
                     Save(identity);
                 }
             }
+
+            await Task.CompletedTask;
         }
 
         /// <summary>

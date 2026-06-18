@@ -43,18 +43,19 @@ namespace Ea.Web.Data.Computing
 
             grid.ColumnModelComment<BentityComputing>(GetPropertyString<BentityComputing>(nameof(BentityComputing.ModelComment)), null);
             grid.ColumnEvalResource<BentityComputing>(GetString(UsualText.Type), null).AddAllCss(TextCssName.TextCenter);
+            grid.ColumnDisplayName<BentityComputing>(GetPropertyString<BentityComputing>(nameof(BentityComputing.SourceBentity)), nameof(BentityComputing.SourceBentity));
+            grid.ColumnDisplayName<BentityComputing>(GetPropertyString<BentityComputing>(nameof(BentityComputing.TargetBentity)), nameof(BentityComputing.TargetBentity));
             if (EnableBentityColumn)
             {
                 grid.ColumnDisplayName<BentityComputing>(GetString<Bentity>(), UsualProperty.SOURCE_BENTITY).AddAllCss(TextCssName.TextCenter);
             }
 
             // 先决条件
-            grid.ColumnWith<PropertyExpressionView<BentityComputing>, BentityComputing>(GetPropertyString<BentityComputing>(UsualProperty.SOURCE_CONDITION),
-                                                                                                                          delegate(PropertyExpressionView<BentityComputing> view, BentityComputing computing)
-                                                                                                                              {
-                                                                                                                                  view.PropertyName = UsualProperty.SOURCE_CONDITION;
-                                                                                                                                  view.EditExpressionResource = computing.ExpressionResource;
-                                                                                                                              });
+            grid.ColumnWith<PropertyExpressionView<BentityComputing>, BentityComputing>(GetPropertyString<BentityComputing>(UsualProperty.SOURCE_CONDITION), (view, computing) =>
+                {
+                    view.PropertyName = UsualProperty.SOURCE_CONDITION;
+                    view.EditExpressionResource = computing.ExpressionResource;
+                });
         }
     }
 }

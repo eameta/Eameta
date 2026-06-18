@@ -9,10 +9,11 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
+using Ea.Properties;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Ea.Properties;
 
 namespace Ea.Expressive
 {
@@ -86,6 +87,19 @@ namespace Ea.Expressive
         {
             ArgumentValidation.CheckNull(nameof(name), name);
 
+            if (owner.Original != null)
+            {
+                DataItemResourceMapping dirm;
+                if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(name, out dirm))
+                {
+                    return owner.Original.Parameters.Get(runningContext, dirm.GlobalName);
+                }
+                else
+                {
+                    return owner.Original.Parameters.Get(runningContext, name);
+                }
+            }
+
             object value;
             if (dictionary.TryGetValue(name, out value))
             {
@@ -125,6 +139,19 @@ namespace Ea.Expressive
         public bool TryGet(IRunningContext runningContext, string name, out object value)
         {
             ArgumentValidation.CheckNull(nameof(name), name);
+
+            if (owner.Original != null)
+            {
+                DataItemResourceMapping dirm;
+                if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(name, out dirm))
+                {
+                    return owner.Original.Parameters.TryGet(runningContext, dirm.GlobalName, out value);
+                }
+                else
+                {
+                    return owner.Original.Parameters.TryGet(runningContext, name, out value);
+                }
+            }
 
             if (dictionary.TryGetValue(name, out value))
             {

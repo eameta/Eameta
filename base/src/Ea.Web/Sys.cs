@@ -109,42 +109,7 @@ public sealed class Sys: AbstractPageControl
         panel.CreateFormContent(new HtmlText(Environment.ProcessorCount));
 
         panel.CreateFormTitle(".NET版本");
-        panel.CreateFormContent(new HtmlText(Environment.Version), new HtmlText(" / "), new HtmlText(Util.GetVersion(typeof(Int32).Assembly)));
-
-        // Mac地址
-        panel.CreateFormTitle("Mac地址");
-        panel.CreateFormContent(new HtmlText().AddDataBinding((dataContext, control) =>
-        {
-            HtmlText htmlText = control.As<HtmlText>();
-            try
-            {
-                var networkInterfaces = NetworkInterface.GetAllNetworkInterfaces();
-                // 遍历网络接口
-                List<string> macs = new List<string>();
-                foreach (var networkInterface in networkInterfaces)
-                {
-                    // 获取MAC地址
-                    byte[] macBytes = networkInterface.GetPhysicalAddress().GetAddressBytes();
-                    if (macBytes.All(@byte => @byte == byte.MinValue))
-                    {
-                        // 排除全0的空值
-                        continue;
-                    }
-
-                    string macAddress = BitConverter.ToString(macBytes);
-                    if (!string.IsNullOrEmpty(macAddress))
-                    {
-                        macs.Add(macAddress);
-                    }
-                }
-                macs.Sort();
-                htmlText.Value = CUtil.Join(macs, ",");
-            }
-            catch (Exception ex)
-            {
-                htmlText.Value = $"获取Mac异常：{ex.Message}";
-            }
-        })).SetColspan(3);
+        panel.CreateFormContent(new HtmlText($"{Environment.Version} / {Util.GetVersion(typeof(int).Assembly)}"));
 
 
         // 运行信息

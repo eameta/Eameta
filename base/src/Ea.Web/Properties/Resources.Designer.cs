@@ -10295,6 +10295,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 分页参数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_PaginationOptions {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_PaginationOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 设置页记录数 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_PaginationSetSize {

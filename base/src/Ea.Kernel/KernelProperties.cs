@@ -746,7 +746,10 @@ namespace Ea
                 {
                     foreach (AddinSourceProperty addinSource in addinSources)
                     {
-                        filePaths.AddRange(Directory.GetFiles(addinSource.Directory));
+                        if (Directory.Exists(addinSource.Directory))
+                        {
+                            filePaths.AddRange(Directory.GetFiles(addinSource.Directory));
+                        }
                     }
                 }
 

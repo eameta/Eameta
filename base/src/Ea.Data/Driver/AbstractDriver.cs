@@ -723,6 +723,62 @@ namespace Ea.Data.Driver
             return table.Name;
         }
 
+        /// <summary>
+        /// 更新返回语句的支持类型
+        /// </summary>
+        public virtual ReturningType ReturningType
+        {
+            get => ReturningType.Returning;
+        }
+
+        /// <summary>
+        /// 锁定语句是否是FROM表后的WITH，否则用最后的FOR语句
+        /// </summary>
+        public virtual bool LockIsWith
+        {
+            get => false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="lockOptions"></param>
+        /// <returns></returns>
+        public virtual SqlString BuildLockStatement(LockOptions lockOptions)
+        {
+            if (lockOptions == null || lockOptions.Type == LockType.None)
+            {
+                // 不加锁
+                return null;
+            }
+
+            SqlStringBuilder builder = new();
+
+            switch (lockOptions.Type)
+            {
+                case LockType.Share:
+                    builder.Add(" FOR SHARE");
+                    break;
+
+                case LockType.Update:
+                    builder.Add(" FOR UPDATE");
+                    break;
+            }
+
+            switch (lockOptions.ConflictSolution)
+            {
+                case LockConflictSolution.Skip:
+                    builder.Add(" SKIP LOCKED");
+                    break;
+
+                case LockConflictSolution.Nowait:
+                    builder.Add(" NOWAIT");
+                    break;
+            }
+
+            return builder.ToSqlString();
+        }
+
         #region 数据库架构类语句
 
         #region 获取判断表是否存在的语句

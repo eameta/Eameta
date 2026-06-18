@@ -25,6 +25,7 @@ namespace Ea.Scheduling
         /// <summary>
         /// 
         /// </summary>
-        void Execute();
+        /// <returns></returns>
+        Task Execute();
     }
 }

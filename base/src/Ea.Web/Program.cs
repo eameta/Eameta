@@ -72,7 +72,7 @@ namespace Ea.Web
         private static IHostApplicationLifetime lifetime;
         private static string error;
 
-        private static readonly AsyncLock runtimePackageUpdaterLocker = new();
+        private static readonly object runtimePackageUpdaterLocker = new();
         private static RuntimePackageUpdater runtimePackageUpdater;
 
         /// <summary>
@@ -129,6 +129,11 @@ namespace Ea.Web
         {
             if (lifetime != null)
             {
+                RuntimePackageUpdater rpu = runtimePackageUpdater;
+                if (rpu != null)
+                {
+                    rpu.Stop("进程关闭，升级被中止！");
+                }
                 Kernel.DisposeCurrent();
                 lifetime.StopApplication();
             }
@@ -151,9 +156,9 @@ namespace Ea.Web
         /// <param name="debug"></param>
         /// <param name="version"></param>
         /// <param name="site"></param>
-        internal static async Task Update(Kernel kernel, bool beta, bool debug, Version version, string site = null)
+        internal static void Update(Kernel kernel, bool beta, bool debug, Version version, string site = null)
         {
-            using (await runtimePackageUpdaterLocker.LockAsync())
+            lock (runtimePackageUpdaterLocker)
             {
                 // 已处于升级中
                 if (runtimePackageUpdater != null && !runtimePackageUpdater.IsCompleted && !runtimePackageUpdater.HasError)
@@ -162,7 +167,21 @@ namespace Ea.Web
                 }
 
                 runtimePackageUpdater = new RuntimePackageUpdater(beta, debug, version, site: site);
-                await runtimePackageUpdater.Start(kernel);
+
+                // 使用 Task.Run 在后台线程启动，避免阻塞调用方
+                // 同时在内部捕获异常，防止 async void 的异常逃逸
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        await runtimePackageUpdater.StartAsync(kernel);
+                    }
+                    catch (Exception ex)
+                    {
+                        // 确保异常被记录，而不是静默丢失
+                        runtimePackageUpdater.Fatal(ex);
+                    }
+                });
             }
         }
 

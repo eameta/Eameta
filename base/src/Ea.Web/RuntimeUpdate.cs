@@ -35,6 +35,20 @@ namespace Ea.Web
         protected internal override void PreRender()
         {
             base.PreRender();
+
+            RuntimePackageUpdater runtimePackageUpdater = Program.PeepUpdate();
+            if (runtimePackageUpdater != null)
+            {
+                // 正在升级中，跳转到升级页面
+                HttpContext.WriteJson4Redirect(UrlBuilder.Create<RuntimeUpdateConfirm>(Kernel)
+                    .Add(RuntimeUpdateConfirm.PARAM_VERSION, runtimePackageUpdater.Version)
+                    .Add(RuntimeUpdateConfirm.PARAM_SITE, runtimePackageUpdater.Site)
+                    .Add(RuntimeUpdateConfirm.PARAM_PROCESS, Environment.ProcessId)
+                    .Add(RuntimeUpdateConfirm.PARAM_CONTINUE, true)
+                    .ToAbsoluteUrl(RunningContext, Request));
+                return;
+            }
+
             EnsureChildControls();
 
             EaConfigurationSection ecs = Kernel.Properties.ConfigurationSection;

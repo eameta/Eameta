@@ -233,7 +233,7 @@ namespace Ea.Acting
             EnsureInitialized(runningContext);
             foreach (Action action in Actions)
             {
-                action.Execute(runningContext, expressionContext);
+                await action.ExecuteAsync(runningContext, expressionContext);
             }
         }
 
@@ -260,6 +260,19 @@ namespace Ea.Acting
                 return runningContext.Resource.GetString(UsualText.Empty);
             }
             return $"{Actions.Count}个动作";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="handler"></param>
+        public void Recurse(Action<Action> handler)
+        {
+            foreach (Action action in Actions)
+            {
+                handler(action);
+                action.Children.Recurse(handler);
+            }
         }
     }
 }

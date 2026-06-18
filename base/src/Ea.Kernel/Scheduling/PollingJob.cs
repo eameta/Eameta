@@ -39,9 +39,9 @@ namespace Ea.Scheduling
         /// </summary>
         /// <param name="context"></param>
         /// <returns></returns>
-        protected override void Execute(IJobExecutionContext context)
+        protected override async Task Execute(IJobExecutionContext context)
         {
-            executor.Execute();
+            await executor.Execute();
         }
     }
 }

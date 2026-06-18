@@ -19,10 +19,10 @@ namespace Ea.Acting
     /// <summary>
     /// 
     /// </summary>
-    [Service(typeof(IPredefinedActionSetService), typeof(IModuleService))]
-    sealed class PredefinedActionSetService : AbstractPrimaryMetaModelService, IPredefinedActionSetService
+    [Service(typeof(IPredefinedBehaviorService), typeof(IModuleService))]
+    sealed class PredefinedBehaviorService : AbstractPrimaryMetaModelService, IPredefinedBehaviorService
     {
-        private Dictionary<Comb, PredefinedActionSet> dictionary;
+        private Dictionary<Comb, PredefinedBehavior> dictionary;
         private Dictionary<string, IPrimaryMetaModel> primaryModels;
 
         /// <summary>
@@ -30,7 +30,7 @@ namespace Ea.Acting
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public PredefinedActionSet Get(Comb id)
+        public PredefinedBehavior Get(Comb id)
         {
             try
             {
@@ -38,7 +38,7 @@ namespace Ea.Acting
             }
             catch(KeyNotFoundException ex)
             {
-                throw new KeyNotFoundException($"Not found PredefinedActionSet by id \"{id}\".", ex);
+                throw new KeyNotFoundException($"Not found PredefinedBehavior by id \"{id}\".", ex);
             }
         }
 
@@ -46,11 +46,11 @@ namespace Ea.Acting
         /// 
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="predefinedActionSet"></param>
+        /// <param name="predefinedBehavior"></param>
         /// <returns></returns>
-        public bool TryGet(Comb id, out PredefinedActionSet predefinedActionSet)
+        public bool TryGet(Comb id, out PredefinedBehavior predefinedBehavior)
         {
-            return dictionary.TryGetValue(id, out predefinedActionSet);
+            return dictionary.TryGetValue(id, out predefinedBehavior);
         }
 
         /// <summary>
@@ -58,15 +58,15 @@ namespace Ea.Acting
         /// </summary>
         /// <param name="moduleId"></param>
         /// <returns></returns>
-        public List<PredefinedActionSet> GetAll(Comb moduleId)
+        public List<PredefinedBehavior> GetAll(Comb moduleId)
         {
-            return CUtil.Filter(dictionary.Values, delegate(PredefinedActionSet predefinedActionSet) { return predefinedActionSet.Module.Id == moduleId; });
+            return CUtil.Filter(dictionary.Values, predefinedBehavior => { return predefinedBehavior.Module.Id == moduleId; });
         }
 
         /// <summary>
         /// 
         /// </summary>
-        public ICollection<PredefinedActionSet> ActionSets
+        public ICollection<PredefinedBehavior> Behaviors
         {
             get { return dictionary.Values; }
         }
@@ -102,25 +102,32 @@ namespace Ea.Acting
         {
             string result = null;
             Kernel kernel = runningContext.Kernel;
-            dictionary = new Dictionary<Comb, PredefinedActionSet>();
+            dictionary = new Dictionary<Comb, PredefinedBehavior>();
             primaryModels = new Dictionary<string, IPrimaryMetaModel>();
-            foreach (MetaItem metaItem in MetaUtil.GetAllEvery(runningContext, PredefinedActionSet.META_PATH_ROOT, MetaSearchDepth.Children, true, false))
+
+            // 先将模型加入，因为初始化过程中可能用到别的模型
+            foreach (MetaItem metaItem in MetaUtil.GetAllEvery(runningContext, PredefinedBehavior.META_PATH_ROOT, MetaSearchDepth.Children, true, false))
             {
-                PredefinedActionSet predefinedActionSet = metaItem.Deserialize<PredefinedActionSet>(kernel);
-                dictionary.Add(predefinedActionSet.Id, predefinedActionSet);
-                primaryModels.Add(predefinedActionSet.MetaPath, predefinedActionSet);
+                PredefinedBehavior predefinedBehavior = metaItem.Deserialize<PredefinedBehavior>(kernel);
+                dictionary.Add(predefinedBehavior.Id, predefinedBehavior);
+                primaryModels.Add(predefinedBehavior.MetaPath, predefinedBehavior);
+            }
+
+            // 初始化
+            foreach (PredefinedBehavior predefinedBehavior in dictionary.Values)
+            {
                 try
                 {
-                    ((IPrimaryMetaModel)predefinedActionSet).Initialize(runningContext);
+                    ((IPrimaryMetaModel)predefinedBehavior).Initialize(runningContext);
                 }
                 catch (Exception ex)
                 {
                     if (kernel.SkipMetaError)
                     {
-                        dictionary.Remove(predefinedActionSet.Id);
-                        primaryModels.Remove(predefinedActionSet.MetaPath);
+                        dictionary.Remove(predefinedBehavior.Id);
+                        primaryModels.Remove(predefinedBehavior.MetaPath);
                         result = ex.Message;
-                        Logger.Error(predefinedActionSet, $"Fail to initialize {nameof(PredefinedActionSet)}.", ex);
+                        Logger.Error(predefinedBehavior, $"Fail to initialize {nameof(PredefinedBehavior)}.", ex);
                         continue;
                     }
                     throw;

@@ -260,7 +260,7 @@ namespace Ea.Data
         int Update(Edata data);
 
         /// <summary>
-        /// 按条件更新指定数据或一批数据
+        /// 按条件更新目标数据（单条数据）
         /// </summary>
         /// <param name="dataKey">数据标识</param>
         /// <param name="fieldNameValues"></param>
@@ -269,7 +269,7 @@ namespace Ea.Data
         int Update(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition);
 
         /// <summary>
-        /// 异步按条件更新指定数据或一批数据
+        /// 按条件更新目标数据（单条数据）
         /// </summary>
         /// <param name="dataKey">数据标识</param>
         /// <param name="fieldNameValues"></param>
@@ -293,6 +293,24 @@ namespace Ea.Data
         /// <param name="criteria"></param>
         /// <returns></returns>
         int Update(string[] fieldNames, ICriteria criteria);
+
+        /// <summary>
+        /// 批量更新，并返回更新数据的指定字段值
+        /// </summary>
+        /// <param name="fieldNames"></param>
+        /// <param name="criteria"></param>
+        /// <param name="returnFieldNames"></param>
+        /// <returns></returns>
+        SimpleTable Update(string[] fieldNames, ICriteria criteria, string[] returnFieldNames);
+
+        /// <summary>
+        /// 异步批量更新，并返回更新数据的指定字段值
+        /// </summary>
+        /// <param name="fieldNames"></param>
+        /// <param name="criteria"></param>
+        /// <param name="returnFieldNames"></param>
+        /// <returns></returns>
+        Task<SimpleTable> UpdateAsync(string[] fieldNames, ICriteria criteria, string[] returnFieldNames);
 
         #endregion
 

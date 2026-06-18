@@ -57,6 +57,18 @@ namespace Ea.Data
         bool IsNothing { get; }
 
         /// <summary>
+        /// 设置锁定选项
+        /// </summary>
+        /// <param name="lockOptions"></param>
+        /// <returns></returns>
+        ICriteria SetLockOptions(LockOptions lockOptions);
+
+        /// <summary>
+        /// 读取锁定选项
+        /// </summary>
+        LockOptions LockOptions { get; }
+
+        /// <summary>
         /// 实体名称
         /// </summary>
         string EntityName { get; }

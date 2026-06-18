@@ -60,6 +60,11 @@ namespace Ea
             {
                 foreach (AddinSourceProperty source in this.properties.ConfigurationSection.AddinSources)
                 {
+                    if (!Directory.Exists(source.Directory))
+                    {
+                        continue;
+                    }
+
                     FileSystemWatcher watcher = new FileSystemWatcher(source.Directory);
                     watcher.NotifyFilter = NotifyFilters.CreationTime | NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.DirectoryName;
                     watcher.Changed += OnAddinChanged;

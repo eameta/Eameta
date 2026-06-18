@@ -52,7 +52,25 @@ public sealed class AiAccount
     /// <summary>
     /// 
     /// </summary>
+    public string Url
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
     public string ApiKey
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public string Model
     {
         get;
         set;

@@ -2388,17 +2388,17 @@
   <data name="Property_Ea_Acting_PredefinedActionSet_ActionSet" xml:space="preserve">
     <value>动作集</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSet_Module" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehavior_Module" xml:space="preserve">
     <value>模块</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSet_SourceDeclaration" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehavior_SourceDeclaration" xml:space="preserve">
     <value>源数据声明</value>
   </data>
   <data name="Property_Ea_Json_JsonBuildingNode_Initial" xml:space="preserve">
     <value>初始内容</value>
   </data>
-  <data name="Type_Ea_Acting_IPredefinedActionSetService" xml:space="preserve">
-    <value>预定义动作集服务</value>
+  <data name="Type_Ea_Acting_IPredefinedBehaviorService" xml:space="preserve">
+    <value>预定义行为服务</value>
   </data>
   <data name="Type_Ea_Acting_PredefinedActionSet" xml:space="preserve">
     <value>预定义动作集</value>
@@ -2418,11 +2418,11 @@
   <data name="Property_Ea_Acting_AbstractExistedEdataAction_Orders" xml:space="preserve">
     <value>排序条件</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_PredefinedActionSet" xml:space="preserve">
-    <value>预定义动作集</value>
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_PredefinedBehavior" xml:space="preserve">
+    <value>预定义行为</value>
   </data>
-  <data name="Type_Ea_Acting_PredefinedActionSetAction" xml:space="preserve">
-    <value>预定义动作集动作</value>
+  <data name="Type_Ea_Acting_PredefinedBehaviorAction" xml:space="preserve">
+    <value>预定义行为动作</value>
   </data>
   <data name="Enum_Ea_Acting_ActionInvokingMoment_Immediately" xml:space="preserve">
     <value>立即执行</value>
@@ -2439,19 +2439,19 @@
   <data name="Enum_Ea_Acting_ActionLimitType_Throttling" xml:space="preserve">
     <value>限流</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_InvokingDelay" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_InvokingDelay" xml:space="preserve">
     <value>执行延时</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_InvokingMoment" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_InvokingMoment" xml:space="preserve">
     <value>执行时机</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_IsAsynchronous" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_IsAsynchronous" xml:space="preserve">
     <value>异步</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_OnlyOne" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_OnlyOne" xml:space="preserve">
     <value>只执行一次</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_RunningIdentity" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_RunningIdentity" xml:space="preserve">
     <value>唯一标识</value>
   </data>
   <data name="Property_Ea_ApplicationCustom_InternetUrl" xml:space="preserve">
@@ -2493,7 +2493,7 @@
   <data name="Type_Ea_Data_Expressive_RecordCountExpression" xml:space="preserve">
     <value>表单记录数</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_DataResourceMapping" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_DataResourceMapping" xml:space="preserve">
     <value>数据映射</value>
   </data>
   <data name="Property_Ea_Data_Source_EdataGroupBuildSource_BuildExpression" xml:space="preserve">
@@ -3435,25 +3435,22 @@
   <data name="Type_Ea_AI_AiAccountGroupBfield" xml:space="preserve">
     <value>AI账号组</value>
   </data>
-  <data name="Type_Ea_AI_AiNormalActivity" xml:space="preserve">
-    <value>AI普通步骤</value>
+  <data name="Type_Ea_AI_AiChatActivity" xml:space="preserve">
+    <value>AI对话补全步骤</value>
   </data>
-  <data name="Property_Ea_AI_AiNormalActivity_Temperature" xml:space="preserve">
+  <data name="Property_Ea_AI_AiChatActivity_Temperature" xml:space="preserve">
     <value>温度temperature</value>
   </data>
-  <data name="Property_Ea_AI_AiNormalActivity_TopP" xml:space="preserve">
+  <data name="Property_Ea_AI_AiChatActivity_TopP" xml:space="preserve">
     <value>核采样top-p</value>
   </data>
-  <data name="Property_Ea_AI_AiNormalActivity_RetryCount" xml:space="preserve">
-    <value>重试次数</value>
-  </data>
-  <data name="Property_Ea_AI_AiNormalActivity_UserInput" xml:space="preserve">
+  <data name="Property_Ea_AI_AiChatActivity_UserInput" xml:space="preserve">
     <value>用户输入</value>
   </data>
-  <data name="Property_Ea_AI_AiNormalActivity_MaxNewTokens" xml:space="preserve">
+  <data name="Property_Ea_AI_AiChatActivity_MaxTokens" xml:space="preserve">
     <value>最大生成长度</value>
   </data>
-  <data name="Property_Ea_AI_AiNormalActivity_Stop" xml:space="preserve">
+  <data name="Property_Ea_AI_AiChatActivity_Stop" xml:space="preserve">
     <value>停止词</value>
   </data>
   <data name="Type_Ea_Data_BfieldBfield" xml:space="preserve">
@@ -3468,10 +3465,31 @@
   <data name="Type_Ea_FileStoring_FileDiskBfield" xml:space="preserve">
     <value>文件区</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSetAction_TaskBeginMoment" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehaviorAction_TaskBeginMoment" xml:space="preserve">
     <value>任务启动时机</value>
   </data>
-  <data name="Property_Ea_Acting_PredefinedActionSet_IsAsync" xml:space="preserve">
+  <data name="Property_Ea_Acting_PredefinedBehavior_IsAsync" xml:space="preserve">
     <value>异步</value>
+  </data>
+  <data name="Type_Ea_Acting_PredefinedBehavior" xml:space="preserve">
+    <value>预定义行为</value>
+  </data>
+  <data name="Property_Ea_AI_AiChatActivity_SystemInput" xml:space="preserve">
+    <value>系统提示词</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_QueryConditions" xml:space="preserve">
+    <value>查询筛选条件</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_QueryOrders" xml:space="preserve">
+    <value>查询排序条件</value>
+  </data>
+  <data name="Property_Ea_AI_AiActivity_DataSources" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="Property_Ea_AI_AiChatActivity_BeforeApi" xml:space="preserve">
+    <value>调用前动作集</value>
+  </data>
+  <data name="Property_Ea_AI_AiChatActivity_AfterApi" xml:space="preserve">
+    <value>调用后动作集</value>
   </data>
 </root>

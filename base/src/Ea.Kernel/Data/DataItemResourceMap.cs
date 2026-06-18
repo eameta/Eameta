@@ -127,7 +127,6 @@ namespace Ea.Data
             /// <summary>
             /// 
             /// </summary>
-            /// <exception cref="NotImplementedException"></exception>
             public void Dispose()
             {
                 enumerator.Dispose();
@@ -137,7 +136,6 @@ namespace Ea.Data
             /// 
             /// </summary>
             /// <returns></returns>
-            /// <exception cref="NotImplementedException"></exception>
             public bool MoveNext()
             {
                 return enumerator.MoveNext();
@@ -146,7 +144,6 @@ namespace Ea.Data
             /// <summary>
             /// 
             /// </summary>
-            /// <exception cref="NotImplementedException"></exception>
             public void Reset()
             {
                 enumerator.Reset();

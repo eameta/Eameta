@@ -70,6 +70,46 @@ public sealed class AiAccountBentitySpec : BentitySpec
     }
 
     /// <summary>
+    /// Url
+    /// </summary>
+    public string UrlBfieldName
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// Url
+    /// </summary>
+    [XmlIgnore]
+    [TextBfieldDescription(255)]
+    public UrlBfield UrlBfield
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// 模型
+    /// </summary>
+    public string ModelBfieldName
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 模型
+    /// </summary>
+    [XmlIgnore]
+    [TextBfieldDescription(100)]
+    public TextBfield ModelBfield
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
     /// API密钥
     /// </summary>
     public string ApiKeyBfieldName

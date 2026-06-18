@@ -20,6 +20,7 @@ using Quartz;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Reflection;
 using System.Threading.Tasks;
 
@@ -240,8 +241,9 @@ namespace Ea.Data.Engine
         /// <param name="criteriaImpl"></param>
         /// <param name="entityAlias"></param>
         /// <param name="targetFieldNames"></param>
+        /// <param name="returnFieldNames"></param>
         /// <returns></returns>
-        private SqlString BuildSqlStringOfUpdateFrom(CriteriaImpl criteriaImpl, string entityAlias, string[] targetFieldNames)
+        private SqlString BuildSqlStringOfUpdateFrom(CriteriaImpl criteriaImpl, string entityAlias, string[] targetFieldNames, string[] returnFieldNames = null)
         {
             SqlStringOfUpdateBuilder builder = new SqlStringOfUpdateBuilder(tableName);
 
@@ -257,11 +259,21 @@ namespace Ea.Data.Engine
                 builder.AddColumn(columnNames[index], criteriaImpl.GetSqlOfSelect(i, new SqlOptions(!driver.IsSupportUpdateFrom)));
             }
 
+            if (returnFieldNames != null)
+            {
+                builder.ReturningType = criteriaImpl.Dao.Driver.ReturningType;
+                foreach(string returnFieldName in returnFieldNames)
+                {
+                    builder.AddReturn(returnFieldName);
+                }
+            }
+
             if (driver.IsSupportUpdateFrom)
             {
                 // 数据库支持UPDATE...FROM...形式的SQL语句
-                //return builder.ToSqlString(criteriaImpl.GetSqlStringOfSelectWithoutFrom(), entityAlias);
                 return builder.ToSqlString(criteriaImpl.GetSqlStringOfList(false), entityAlias);
+                // TODO: PostgreSQL 中，UPDATE 后面的目标表不能在 FROM 中重复
+                // 如果重复出现，必须以子查询的方式出现
             }
 
             // 不支持复杂的针对视图（连接表）的更新
@@ -1019,6 +1031,8 @@ namespace Ea.Data.Engine
 
         #region 更新
 
+        #region 更新指定的数据
+
         /// <summary>
         /// 更新指定的数据
         /// </summary>
@@ -1045,6 +1059,10 @@ namespace Ea.Data.Engine
 
             return Update(daoImpl, id, values, currentDirties, sqlString, data);
         }
+
+        #endregion
+
+        #region 更新指定的数据
 
         /// <summary>
         /// 更新指定的数据
@@ -1083,8 +1101,12 @@ namespace Ea.Data.Engine
             }
         }
 
+        #endregion
+
+        #region 更新指定的数据（带条件）
+
         /// <summary>
-        /// 更新指定的数据
+        /// 更新指定的数据（带条件）
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="id">标识列</param>
@@ -1123,8 +1145,12 @@ namespace Ea.Data.Engine
             }
         }
 
+        #endregion
+
+        #region 异步更新指定的数据（带条件）
+
         /// <summary>
-        /// 更新指定的数据
+        /// 异步更新指定的数据（带条件）
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="id">标识列</param>
@@ -1164,8 +1190,12 @@ namespace Ea.Data.Engine
             }
         }
 
+        #endregion
+
+        #region 使用查询接口批量更新所有指定字段
+
         /// <summary>
-        /// 使用查询结果批量更新所有指定字段
+        /// 使用查询接口批量更新所有指定字段
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="entityAlias"></param>
@@ -1196,6 +1226,118 @@ namespace Ea.Data.Engine
                 daoImpl.Cache.RemoveByEntity(Entity.Sn);
             }
         }
+
+        #endregion
+
+        #region 使用查询接口批量更新所有指定字段，并返回更新数据的指定字段值
+
+        /// <summary>
+        /// 使用查询接口批量更新所有指定字段，并返回更新数据的指定字段值
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="entityAlias"></param>
+        /// <param name="targetFieldNames"></param>
+        /// <param name="criteriaImpl"></param>
+        /// <param name="returnFieldNames"></param>
+        public SimpleTable Update(DaoImpl daoImpl, string entityAlias, string[] targetFieldNames, CriteriaImpl criteriaImpl, string[] returnFieldNames)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(daoImpl);
+            Debug.Assert(Entity.Writable);
+#endif
+
+            SqlString sqlString = BuildSqlStringOfUpdateFrom(criteriaImpl, entityAlias, targetFieldNames, returnFieldNames);
+
+            Entity entity = daoImpl.EntityConfigurator.Get(criteriaImpl.GetEntityNameByAlias(entityAlias));
+            ResultDistribution distribution = new ResultDistribution();
+            foreach(string fieldName in returnFieldNames)
+            {
+                EntityField field = entity.Fields[fieldName];
+                distribution.Add(field.ToExpression(), daoImpl.Factory, criteriaImpl, field.Name, field.DataType, SqlOptions.Empty);
+            }
+
+            SimpleTable table = new SimpleTable(distribution.CreateTypedTableDefine());
+            int maxRows = 9999;
+
+            IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+            criteriaImpl.AddParameters(command);
+            IDataReader reader = daoImpl.Batcher.ExecuteReader(command);
+            try
+            {
+                int count;
+                for (count = 0; count < maxRows && reader.Read(); count++)
+                {
+                    distribution.Fill(daoImpl, table, reader);
+                }
+                return table;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to execute batch update sql: {sqlString}", ex);
+                throw new QueryException($"Fail to execute batch update sql.", ex);
+            }
+            finally
+            {
+                daoImpl.Batcher.CloseQueryCommand(command, reader);
+            }
+        }
+
+        #endregion
+
+        #region 异步使用查询接口批量更新所有指定字段，并返回更新数据的指定字段值
+
+        /// <summary>
+        /// 使用查询接口批量更新所有指定字段，并返回更新数据的指定字段值
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="entityAlias"></param>
+        /// <param name="targetFieldNames"></param>
+        /// <param name="criteriaImpl"></param>
+        /// <param name="returnFieldNames"></param>
+        public async Task<SimpleTable> UpdateAsync(DaoImpl daoImpl, string entityAlias, string[] targetFieldNames, CriteriaImpl criteriaImpl, string[] returnFieldNames)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(daoImpl);
+            Debug.Assert(Entity.Writable);
+#endif
+
+            SqlString sqlString = BuildSqlStringOfUpdateFrom(criteriaImpl, entityAlias, targetFieldNames, returnFieldNames);
+
+            Entity entity = daoImpl.EntityConfigurator.Get(criteriaImpl.GetEntityNameByAlias(entityAlias));
+            ResultDistribution distribution = new ResultDistribution();
+            foreach (string fieldName in returnFieldNames)
+            {
+                EntityField field = entity.Fields[fieldName];
+                distribution.Add(field.ToExpression(), daoImpl.Factory, criteriaImpl, field.Name, field.DataType, SqlOptions.Empty);
+            }
+
+            SimpleTable table = new SimpleTable(distribution.CreateTypedTableDefine());
+            int maxRows = 9999;
+
+            IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
+            criteriaImpl.AddParameters(command);
+            DbDataReader reader = await daoImpl.Batcher.ExecuteReaderAsync(command);
+            try
+            {
+                int count;
+                for (count = 0; count < maxRows && await reader.ReadAsync(); count++)
+                {
+                    distribution.Fill(daoImpl, table, reader);
+                }
+                return table;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"Fail to execute batch update sql: {sqlString}", ex);
+                throw new QueryException($"Fail to execute batch update sql.", ex);
+            }
+            finally
+            {
+                daoImpl.Batcher.CloseQueryCommand(command, reader);
+            }
+        }
+
+        #endregion
 
         #endregion
 

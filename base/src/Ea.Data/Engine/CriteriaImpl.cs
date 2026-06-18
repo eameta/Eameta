@@ -429,6 +429,26 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
+        /// 设置锁定选项
+        /// </summary>
+        /// <param name="lockOptions"></param>
+        /// <returns></returns>
+        public ICriteria SetLockOptions(LockOptions lockOptions)
+        {
+            LockOptions = lockOptions;
+            return this;
+        }
+
+        /// <summary>
+        /// 读取当前锁定选项
+        /// </summary>
+        public LockOptions LockOptions
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public string Key

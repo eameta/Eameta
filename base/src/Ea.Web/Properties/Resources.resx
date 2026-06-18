@@ -3732,4 +3732,7 @@
   <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupTabContent" xml:space="preserve">
     <value>多选引用多表多选标签内容</value>
   </data>
+  <data name="Type_Ea_Web_UI_PaginationOptions" xml:space="preserve">
+    <value>分页参数</value>
+  </data>
 </root>

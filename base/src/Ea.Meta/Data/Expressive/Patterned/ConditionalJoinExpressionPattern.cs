@@ -19,7 +19,7 @@ using System.Threading.Tasks;
 namespace Ea.Data.Expressive.Patterned
 {
     /// <summary>
-    /// 
+    /// 条件关联
     /// </summary>
     public sealed class ConditionalJoinExpressionPattern : AbstractBfieldExpressionPattern<AbstractNativeBfield>
     {

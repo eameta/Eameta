@@ -40,6 +40,8 @@ namespace Ea
         private readonly List<ICommand> executedCommands = new();
         private readonly HashSet<string> executedCommandIdentities = new();
         private readonly List<ICommand> transactedCommands = new();
+        // 事务提交后命令集合
+        private readonly List<ICommand> transactionEndCommands = new();
         private readonly Stack<IDataIsland> dataIslands = new();
         // 正在执行中的命令数（不含后继子命令）
         private int executingCommandWithoutSubsequencesCount = 0;
@@ -256,6 +258,25 @@ namespace Ea
         }
 
         /// <summary>
+        /// 执行或加入事务后命令，当前为非事务时，直接执行
+        /// </summary>
+        /// <param name="command"></param>
+        public void TranscationEnd(ICommand command)
+        {
+            ArgumentValidation.CheckNull(nameof(command), command);
+
+            if (currentTransaction != null)
+            {
+                transactionEndCommands.Add(command);
+            }
+            else
+            {
+                // 立即执行
+                InternalExecute(command);
+            }
+        }
+
+        /// <summary>
         /// 指定标识命令是否已执行
         /// </summary>
         /// <param name="identity"></param>
@@ -335,11 +356,22 @@ namespace Ea
         /// <summary>
         /// 
         /// </summary>
-        private void OnTransactionEnd()
+        /// <param name="executingEndCommand">执行事务后命令</param>
+        private void OnTransactionEnd(bool executingEndCommand)
         {
             // 设置运行上下文为非事务状态
             actuatorManager.Reload();
             currentTransaction = null;
+
+            // 执行事务后命令
+            if (executingEndCommand && transactionEndCommands.Count > 0)
+            {
+                foreach(ICommand command in transactionEndCommands)
+                {
+                    InternalExecute(command);
+                }
+            }
+
             Comment = null;
         }
 
@@ -974,11 +1006,13 @@ namespace Ea
 
                 committed = true;
                 bool rollbackable = true;
+                bool success = false;
                 try
                 {
                     runningContext.ReleaseServices(true);
                     rollbackable = false;
                     runningContext.actuatorManager.Commit();
+                    success = true;
                 }
                 catch (Exception ex)
                 {
@@ -993,7 +1027,7 @@ namespace Ea
                 finally
                 {
                     // 设置运行上下文为非事务状态
-                    runningContext.OnTransactionEnd();
+                    runningContext.OnTransactionEnd(success);
                 }
             }
 
@@ -1079,6 +1113,15 @@ namespace Ea
             void IRunningContext.Execute(params ICommand[] commands)
             {
                 runningContext.Execute(commands);
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="command"></param>
+            void IRunningContext.TranscationEnd(ICommand command)
+            {
+                runningContext.TranscationEnd(command);
             }
 
             /// <summary>
@@ -1371,7 +1414,7 @@ namespace Ea
                     try
                     {
                         // 结束运行上下文的事务状态
-                        runningContext.OnTransactionEnd();
+                        runningContext.OnTransactionEnd(false);
                     }
                     finally
                     {

@@ -590,6 +590,59 @@ namespace Ea.Data.Driver
 
         #endregion
 
+        #region 锁定处理
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override bool LockIsWith => true;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="lockOptions"></param>
+        /// <returns></returns>
+        public override SqlString BuildLockStatement(LockOptions lockOptions)
+        {
+            if (lockOptions == null || lockOptions.Type == LockType.None)
+            {
+                // 不加锁
+                return null;
+            }
+
+            SqlStringBuilder builder = new();
+
+            switch (lockOptions.Type)
+            {
+                case LockType.Share:
+                    builder.Add(" WITH (HOLDLOCK");
+                    break;
+
+                case LockType.Update:
+                    builder.Add(" WITH (UPDLOCK");
+                    break;
+            }
+
+            switch (lockOptions.ConflictSolution)
+            {
+                case LockConflictSolution.Skip:
+                    builder.Add(", READPAST)");
+                    break;
+
+                case LockConflictSolution.Nowait:
+                    builder.Add(", NOWAIT)");
+                    break;
+
+                case LockConflictSolution.None:
+                    builder.Add(")");
+                    break;
+            }
+
+            return builder.ToSqlString();
+        }
+
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>

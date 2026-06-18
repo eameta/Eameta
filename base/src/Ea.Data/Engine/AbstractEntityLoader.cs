@@ -63,7 +63,27 @@ namespace Ea.Data.Engine
         /// <param name="viewCriteriaCreated"></param>
         protected void RenderStatement(DaoImpl daoImpl, SqlString selectClause, SqlString condition, JoinFragment joinFragment, SqlString groupClause, SqlString orderBy, bool distinct, SqlOptions sqlOptions, bool withoutFrom, Action<IDao, ICriteria> viewCriteriaCreated)
         {
-            SqlString = CreateSqlString(daoImpl, selectClause, condition, joinFragment, groupClause, orderBy, distinct, sqlOptions, withoutFrom, viewCriteriaCreated);
+            SqlString = CreateSqlString(daoImpl, selectClause, null, condition, joinFragment, groupClause, orderBy, null, distinct, sqlOptions, withoutFrom, viewCriteriaCreated);
+        }
+
+        /// <summary>
+        /// 生成查询用 <see cref="SqlString"/> 对象。
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="selectClause"></param>
+        /// <param name="afterFrom"></param>
+        /// <param name="condition">条件</param>
+        /// <param name="joinFragment">关联片断</param>
+        /// <param name="groupClause">分组</param>
+        /// <param name="orderBy">排序规则</param>
+        /// <param name="forClause"></param>
+        /// <param name="distinct">是否清除重复项</param>
+        /// <param name="sqlOptions"></param>
+        /// <param name="withoutFrom"></param>
+        /// <param name="viewCriteriaCreated"></param>
+        protected void RenderStatement(DaoImpl daoImpl, SqlString selectClause, SqlString afterFrom, SqlString condition, JoinFragment joinFragment, SqlString groupClause, SqlString orderBy, SqlString forClause, bool distinct, SqlOptions sqlOptions, bool withoutFrom, Action<IDao, ICriteria> viewCriteriaCreated)
+        {
+            SqlString = CreateSqlString(daoImpl, selectClause, afterFrom, condition, joinFragment, groupClause, orderBy, forClause, distinct, sqlOptions, withoutFrom, viewCriteriaCreated);
         }
 
         /// <summary>
@@ -71,16 +91,18 @@ namespace Ea.Data.Engine
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="selectClause"></param>
+        /// <param name="afterFrom"></param>
         /// <param name="condition"></param>
         /// <param name="joinFragment"></param>
         /// <param name="groupClause"></param>
         /// <param name="orderBy"></param>
+        /// <param name="forClause"></param>
         /// <param name="distinct"></param>
         /// <param name="sqlOptions"></param>
         /// <param name="withoutFrom"></param>
         /// <param name="viewCriteriaCreated"></param>
         /// <returns></returns>
-        private SqlString CreateSqlString(DaoImpl daoImpl, SqlString selectClause, SqlString condition, JoinFragment joinFragment, SqlString groupClause, SqlString orderBy, bool distinct, SqlOptions sqlOptions, bool withoutFrom, Action<IDao, ICriteria> viewCriteriaCreated)
+        private SqlString CreateSqlString(DaoImpl daoImpl, SqlString selectClause, SqlString afterFrom, SqlString condition, JoinFragment joinFragment, SqlString groupClause, SqlString orderBy, SqlString forClause, bool distinct, SqlOptions sqlOptions, bool withoutFrom, Action<IDao, ICriteria> viewCriteriaCreated)
         {
             SqlStringOfSelectBuilder select = new SqlStringOfSelectBuilder();
 
@@ -93,6 +115,7 @@ namespace Ea.Data.Engine
 
                 select.Distinct = distinct;
                 SetFromClause(daoImpl, select, sqlOptions, viewCriteriaCreated);
+                select.SetAfterFromClause(afterFrom);
             }
 
             if (joinFragment != null)
@@ -110,6 +133,7 @@ namespace Ea.Data.Engine
             }
 
             select.SetOrderByClause(orderBy);
+            select.SetForClause(forClause);
 
             return select.ToSqlString(selectClause != null, withoutFrom);
         }
@@ -144,7 +168,7 @@ namespace Ea.Data.Engine
 
             SqlStringBuilder fromClause = new SqlStringBuilder();
             fromClause.Add(SqlString.OpenParen);
-            fromClause.Add(CreateSqlString(daoImpl, selectClause, condition, joinFragment, groupClause, orderBy, distinct, sqlOptions, false, viewCriteriaCreated));
+            fromClause.Add(CreateSqlString(daoImpl, selectClause, null, condition, joinFragment, groupClause, orderBy, null, distinct, sqlOptions, false, viewCriteriaCreated));
             fromClause.Add(SqlString.ClosedParen);
             fromClause.Add("AS T1");
             select.SetFromClause(fromClause.ToSqlString());

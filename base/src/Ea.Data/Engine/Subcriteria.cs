@@ -123,6 +123,24 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
+        /// 设置锁定选项
+        /// </summary>
+        /// <param name="lockOptions"></param>
+        /// <returns></returns>
+        public ICriteria SetLockOptions(LockOptions lockOptions)
+        {
+            return parent.SetLockOptions(lockOptions);
+        }
+
+        /// <summary>
+        /// 读取当前锁定选项
+        /// </summary>
+        public LockOptions LockOptions
+        {
+            get => parent.LockOptions;
+        }
+
+        /// <summary>
         /// 实体名称
         /// </summary>
         public string EntityName

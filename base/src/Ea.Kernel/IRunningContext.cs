@@ -145,6 +145,12 @@ namespace Ea
         void Execute(params ICommand[] commands);
 
         /// <summary>
+        /// 执行或加入事务后命令，当前为非事务时，直接执行
+        /// </summary>
+        /// <param name="command"></param>
+        void TranscationEnd(ICommand command);
+
+        /// <summary>
         /// 指定标识命令是否已执行
         /// </summary>
         /// <param name="identity"></param>

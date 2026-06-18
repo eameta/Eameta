@@ -21,6 +21,7 @@ using System.Net.Http;
 using System.Reflection;
 using System.Security.Policy;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
 
@@ -41,6 +42,8 @@ public sealed class RuntimePackageUpdater
     private string downloadFilePath;
     private string downloadUnzipDirectory;
     private string sourceUrl;
+    // 取消令牌源
+    private CancellationTokenSource _cts;
 
     private readonly System.Collections.Concurrent.ConcurrentQueue<(string, bool)> messages = new System.Collections.Concurrent.ConcurrentQueue<(string, bool)>();
 
@@ -224,6 +227,27 @@ public sealed class RuntimePackageUpdater
     }
 
     /// <summary>
+    /// 停止升级
+    /// </summary>
+    /// <param name="message"></param>
+    internal void Stop(string message)
+    {
+        HasError = true;
+        AddMessage(message);
+    }
+
+
+    /// <summary>
+    /// 登记致命错误
+    /// </summary>
+    /// <param name="ex"></param>
+    internal void Fatal(Exception ex)
+    {
+        HasError = true;
+        AddMessage(ex);
+    }
+
+    /// <summary>
     /// 获取可升级版本
     /// </summary>
     /// <param name="kernel"></param>
@@ -327,53 +351,69 @@ public sealed class RuntimePackageUpdater
     }
 
     /// <summary>
+    /// 取消升级
+    /// </summary>
+    public void Cancel()
+    {
+        if (_cts != null && !_cts.IsCancellationRequested)
+        {
+            _cts.Cancel(); // 通知所有绑定了此令牌的操作进行取消
+        }
+    }
+
+    /// <summary>
     /// 
     /// </summary>
     /// <param name="kernel"></param>
-    public async Task Start(Kernel kernel)
+    /// <param name="externalToken"></param>
+    public async Task StartAsync(Kernel kernel, CancellationToken externalToken = default)
     {
+        // 使用 CreateLinkedTokenSource 将外部传入的令牌与内部令牌关联
+        // 这样无论是外部取消还是内部取消，都能生效
+        _cts = CancellationTokenSource.CreateLinkedTokenSource(externalToken);
+        var cancellationToken = _cts.Token;
+
         try
         {
             sourceUrl = GetSourceUrl();
 
             // 开始下载
+            // 开始下载，并等待下载结束
+            AddMessageWithTime("下载运行库开始");
+
             using var client = kernel.CreateHttpClient();
             client.Timeout = new TimeSpan(0, 0, DownloadTimeoutSeconds);
             using var response = await client.GetAsync(sourceUrl, HttpCompletionOption.ResponseHeadersRead);
             response.EnsureSuccessStatusCode();
+
             long contentLength = response.Content.Headers.ContentLength ?? 0L;
-            using var downloadStream = response.Content.ReadAsStreamAsync();
-            Task downloadTask = Task.Run(() =>
+            using var downloadStream = await response.Content.ReadAsStreamAsync(cancellationToken);
+
+            // 先下载到临时文件中，下载完毕后再改名
+            string tempFilePath = Path.Combine(downloadDirectory, "downloading.tmp");
+            if (File.Exists(tempFilePath))
             {
-                // 先下载到临时文件中，下载完毕后再改名
-                string tempFilePath = Path.Combine(downloadDirectory, "downloading.tmp");
-                if (File.Exists(tempFilePath))
+                File.Delete(tempFilePath);
+            }
+
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            using (var fileStream = File.Create(tempFilePath))
+            {
+                var buffer = new byte[1024 * 512];
+                int bytesRead;
+                while ((bytesRead = await downloadStream.ReadAsync(buffer, 0, buffer.Length, cancellationToken)) > 0)
                 {
-                    File.Delete(tempFilePath);
+                    await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
+                    ReportDownloadProgress(stopwatch, contentLength, fileStream.Position);
                 }
+            }
 
-                Stopwatch stopwatch = new Stopwatch();
-                stopwatch.Start();
-                using (var fileStream = File.Create(tempFilePath))
-                {
-                    var buffer = new byte[1024 * 512];
-                    int bytesRead;
-                    while ((bytesRead = downloadStream.Result.Read(buffer, 0, buffer.Length)) > 0)
-                    {
-                        fileStream.Write(buffer, 0, bytesRead);
-                        ReportDownloadProgress(stopwatch, contentLength, fileStream.Position);
-                    }
-                }
-                ReportDownloadProgress(stopwatch, contentLength, contentLength);
-                DownloadIsCompleted = downloadStream.IsCompleted;
-                DownloadSuccess = downloadStream.IsCompletedSuccessfully;
+            ReportDownloadProgress(stopwatch, contentLength, contentLength);
+            DownloadIsCompleted = true;
+            DownloadSuccess = true;
 
-                File.Move(tempFilePath, downloadFilePath);
-            });
+            File.Move(tempFilePath, downloadFilePath);
 
-            // 开始下载，并等待下载结束
-            AddMessageWithTime("下载运行库开始");
-            await downloadTask.WaitAsync(new TimeSpan(0, 0, DownloadTimeoutSeconds));
             AddMessageWithTime("下载运行库结束");
 
             // 解压
@@ -424,7 +464,12 @@ public sealed class RuntimePackageUpdater
                 IsCompleted = true;
             }
         }
-        catch(Exception ex)
+        catch (OperationCanceledException)
+        {
+            HasError = true;
+            AddMessage("升级任务已超时或被取消");
+        }
+        catch (Exception ex)
         {
             HasError = true;
             AddMessage(ex);

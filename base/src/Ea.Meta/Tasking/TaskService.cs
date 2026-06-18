@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data;
+using Ea.Data.Command;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,9 +35,19 @@ internal sealed class TaskService : ITaskService
         ArgumentValidation.CheckNull(nameof(task), task);
         ArgumentValidation.CheckEmpty($"{nameof(task)}.{nameof(task.Id)}", task.Id);
 
+        task.Status = TaskStatus.Created;
+
         TaskBentitySpec bentitySpec = BentitySpec.Get<TaskBentitySpec>(runningContext);
         Edata data = bentitySpec.Bentity.CreateNew(runningContext, task.Id);
+        data[bentitySpec.CommentBfield.EntityFieldName] = task.Comment;
+        data[bentitySpec.StatusBfield.EntityFieldName] = task.Status;
+        data[bentitySpec.CreatedTimeBfield.EntityFieldName] = DateTime.UtcNow;
+        if (task.Payload != null)
+        {
+            data[bentitySpec.PayloadBfield.EntityFieldName] = XmlUtil.Serialize(runningContext.Kernel, task.Payload);
+        }
 
+        runningContext.Transact(EdataAddCommand.Wrap(runningContext, data));
     }
 
     /// <summary>

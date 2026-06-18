@@ -35,18 +35,18 @@ public static class TaskInstanceExtensions
     {
         ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
 
-        PredefinedActionSet predefinedActionSet = runningContext.Service<IPredefinedActionSetService>().Get(taskInstance.ActionSetId);
-        ExpressionContext expressionContext = new ExpressionContext(null, predefinedActionSet.ExpressionResource);
+        PredefinedBehavior predefinedBehavior = runningContext.Service<IPredefinedBehaviorService>().Get(taskInstance.BehaviorId);
+        ExpressionContext expressionContext = new ExpressionContext(null, predefinedBehavior.ExpressionResource);
         // 装填初始数据
         taskInstance.Payload.AssignTo(runningContext, expressionContext);
 
-        if (predefinedActionSet.ActionSet.IsAsync)
+        if (predefinedBehavior.IsAsync)
         {
-            await predefinedActionSet.ActionSet.ExecuteAsync(runningContext, expressionContext);
+            //await predefinedBehavior.ActionSet.ExecuteAsync(runningContext, expressionContext);
         }
         else
         {
-            predefinedActionSet.ActionSet.Execute(runningContext, expressionContext);
+            //predefinedBehavior.ActionSet.Execute(runningContext, expressionContext);
         }
     }
 

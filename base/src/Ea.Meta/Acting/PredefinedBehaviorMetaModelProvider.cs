@@ -10,8 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Collections;
 using Ea.Meta;
 
 namespace Ea.Acting
@@ -19,33 +18,22 @@ namespace Ea.Acting
     /// <summary>
     /// 
     /// </summary>
-    public interface IPredefinedActionSetService: IService, IPrimaryMetaModelService
+    internal sealed class PredefinedBehaviorMetaModelProvider : AbstractPrimaryMetaModelProvider<PredefinedBehavior>
     {
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        PredefinedActionSet Get(Comb id);
+        public PredefinedBehaviorMetaModelProvider()
+            : base(PredefinedBehavior.META_PATH_ROOT, true, MetaSearchDepth.Descendant, 3)
+        {
+        }
 
         /// <summary>
-        /// 
+        /// 模型依赖的服务类型（可以为空引用，表示不依赖任何类型）
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="predefinedActionSet"></param>
-        /// <returns></returns>
-        bool TryGet(Comb id, out PredefinedActionSet predefinedActionSet);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="moduleId"></param>
-        /// <returns></returns>
-        List<PredefinedActionSet> GetAll(Comb moduleId);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        ICollection<PredefinedActionSet> ActionSets { get; }
+        public override Type ServiceType
+        {
+            get { return typeof (IPredefinedBehaviorService); }
+        }
     }
 }

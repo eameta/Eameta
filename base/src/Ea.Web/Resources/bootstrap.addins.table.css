@@ -6,7 +6,8 @@
 
     /* 淡化行（用于筛选突出结果） */
     .table > tbody > tr {
-        transform: translateZ(0);
+        /* 会挡住表格中的下拉框
+            transform: translateZ(0);*/
         transition: opacity 0.3s ease, transform 0.3s ease;
     }
     .table > tbody > tr.subtle {

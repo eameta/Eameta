@@ -28,7 +28,7 @@ namespace Ea.Scheduling
         /// 
         /// </summary>
         /// <param name="context"></param>
-        protected override void Execute(IJobExecutionContext context)
+        protected override async Task Execute(IJobExecutionContext context)
         {
             Comb scheduleId = Plain.DeserializeComb((string)context.MergedJobDataMap[nameof(Schedule.Id)]);
 

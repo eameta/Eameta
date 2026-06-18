@@ -39,10 +39,12 @@ namespace Ea.Data.Engine
         private SqlString anyShortDataItemSelectClause;
         private EntityField anyShortField;
         private SqlString selectClause;
+        private SqlString afterFrom;
         private JoinFragment joinFragment;
         private SqlString condition;
         private SqlString groupBy;
         private SqlString orderBy;
+        private SqlString forClause;
 
         private readonly SqlOptions sqlOptionsForCondition;
         private readonly SqlOptions sqlOptionsForValue;
@@ -93,6 +95,15 @@ namespace Ea.Data.Engine
             }
 
             CreateJoinClause(factory);
+
+            if (factory.Driver.LockIsWith)
+            {
+                afterFrom = factory.Driver.BuildLockStatement(criteria.LockOptions);
+            }
+            else
+            {
+                forClause = factory.Driver.BuildLockStatement(criteria.LockOptions);
+            }
         }
 
         #endregion
@@ -338,14 +349,6 @@ namespace Ea.Data.Engine
         /// <summary>
         /// 
         /// </summary>
-        private DataCache Cache
-        {
-            get { return ((DaoImpl)criteria.Dao).Cache; }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         protected override string PrimaryTableAlias
         {
             get { return criteria.Alias; }
@@ -391,7 +394,7 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         public SqlString GetSqlOfSelectWithoutFrom(DaoImpl daoImpl, Action<IDao, ICriteria> viewCriteriaCreated)
         {
-            RenderStatement(daoImpl, null, condition, joinFragment, groupBy, orderBy, criteria.IsDistinct, sqlOptionsForCondition, true, viewCriteriaCreated);
+            RenderStatement(daoImpl, null, afterFrom, condition, joinFragment, groupBy, orderBy, forClause, criteria.IsDistinct, sqlOptionsForCondition, true, viewCriteriaCreated);
             return SqlString;
         }
 
@@ -461,7 +464,7 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         internal List<Edata> List(DaoImpl daoImpl, Action<IDao, ICriteria> viewCriteriaCreated)
         {
-            RenderStatement(daoImpl, selectClause, condition, joinFragment, groupBy, orderBy, criteria.IsDistinct, sqlOptionsForCondition, false, viewCriteriaCreated);
+            RenderStatement(daoImpl, selectClause, afterFrom, condition, joinFragment, groupBy, orderBy, forClause, criteria.IsDistinct, sqlOptionsForCondition, false, viewCriteriaCreated);
             QueryParameters queryParameters = CreateQueryParameters(daoImpl, true, viewCriteriaCreated);
             CacheHelper cacheHelper = criteria.IsRandomOrder ? null: new CacheHelper(criteria, SqlString, queryParameters);
             return InnerList(daoImpl, cacheHelper, queryParameters, distribution);
@@ -477,7 +480,7 @@ namespace Ea.Data.Engine
         /// <param name="viewCriteriaCreated"></param>
         public void ForEach(DaoImpl daoImpl, Predicate<Edata> predicate, Action<IDao, ICriteria> viewCriteriaCreated)
         {
-            RenderStatement(daoImpl, selectClause, condition, joinFragment, groupBy, orderBy, criteria.IsDistinct, sqlOptionsForCondition, false, viewCriteriaCreated);
+            RenderStatement(daoImpl, selectClause, afterFrom, condition, joinFragment, groupBy, orderBy,forClause, criteria.IsDistinct, sqlOptionsForCondition, false, viewCriteriaCreated);
             QueryParameters queryParameters = CreateQueryParameters(daoImpl, true, viewCriteriaCreated);
             InnerForEach(daoImpl, queryParameters, distribution, predicate);
         }
@@ -490,7 +493,7 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         public SimpleTable Select(DaoImpl daoImpl, Action<IDao, ICriteria> viewCriteriaCreated)
         {
-            RenderStatement(daoImpl, selectClause, condition, joinFragment, groupBy, orderBy, criteria.IsDistinct, sqlOptionsForCondition, false, viewCriteriaCreated);
+            RenderStatement(daoImpl, selectClause, afterFrom, condition, joinFragment, groupBy, orderBy, forClause, criteria.IsDistinct, sqlOptionsForCondition, false, viewCriteriaCreated);
             QueryParameters queryParameters = CreateQueryParameters(daoImpl, true, viewCriteriaCreated);
             // 暂未实现缓存
             return DoSelect(daoImpl, queryParameters, distribution);
@@ -506,7 +509,7 @@ namespace Ea.Data.Engine
         public List<T> ExecuteScalars<T>(DaoImpl daoImpl, Expression expression, bool includeNull)
         {
             SqlString _selectClause = ExpressionSqlAdapterManager.ToSqlString(daoImpl.Factory, criteria, SqlOptions.Empty, expression);
-            RenderStatement(daoImpl, _selectClause, condition, joinFragment, groupBy, orderBy, criteria.IsDistinct, sqlOptionsForCondition, false, null);
+            RenderStatement(daoImpl, _selectClause, afterFrom, condition, joinFragment, groupBy, orderBy, forClause, criteria.IsDistinct, sqlOptionsForCondition, false, null);
             QueryParameters qp = CreateQueryParameters(daoImpl, true);
             CacheHelper cacheHelper = criteria.IsRandomOrder ? null : new CacheHelper(criteria, SqlString, qp);
             return DoScalars<T>(daoImpl, cacheHelper, qp, includeNull);

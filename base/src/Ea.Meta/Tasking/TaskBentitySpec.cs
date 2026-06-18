@@ -31,6 +31,11 @@ namespace Ea.Tasking
     [GuidAttribute("3adba003-2d32-438b-af51-11c6be831e1d")] //03a0db3a322d8b43af5111c6be831e1d
     public sealed class TaskBentitySpec : BentitySpec
     {
+        /// <summary>
+        /// 超时阈值（分钟数）
+        /// </summary>
+        public const int TIMEOUT_THREAHOLD = 5;
+
         #region 备注
 
         /// <summary>
@@ -156,9 +161,9 @@ namespace Ea.Tasking
         }
 
         /// <summary>
-        /// 下次可执行时间字段
+        /// 下次可执行时间字段（默认为最大值，即默认无下次执行时间）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "2999-12-31")]
         public DateTimeBfield NextRunTimeBfield
         {
             get;
@@ -179,9 +184,9 @@ namespace Ea.Tasking
         }
 
         /// <summary>
-        /// 锁定时间（抢占时设置）字段
+        /// 锁定时间（抢占时设置）字段（默认为最小值，即默认不锁定）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "1900-01-01")]
         public DateTimeBfield LockTimeBfield
         {
             get;
@@ -202,9 +207,9 @@ namespace Ea.Tasking
         }
 
         /// <summary>
-        /// 最后心跳时间（长任务续约用）字段
+        /// 最后心跳时间（长任务续约用）字段（默认为最小值，即默认无心跳）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "1900-01-01")]
         public DateTimeBfield HeartbeatTimeBfield
         {
             get;
@@ -225,9 +230,9 @@ namespace Ea.Tasking
         }
 
         /// <summary>
-        /// 完成时间字段
+        /// 完成时间字段（默认为最大值，即默认没有完成）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "2999-12-31")]
         public DateTimeBfield FinishTimeBfield
         {
             get;
@@ -274,7 +279,7 @@ namespace Ea.Tasking
         /// 载荷字段
         /// </summary>
         [TextBfieldDescription(Int32.MaxValue)]
-        public LongTextBfield PayloadMsgBfield
+        public LongTextBfield PayloadBfield
         {
             get;
             private set;

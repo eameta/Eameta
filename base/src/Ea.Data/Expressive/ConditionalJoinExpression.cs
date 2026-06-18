@@ -19,7 +19,7 @@ using System.Threading.Tasks;
 namespace Ea.Data.Expressive
 {
     /// <summary>
-    /// 条件连接，除常规的连接条件外还有补充条件的连接，另外也有针对子句的Where条件
+    /// 条件关联，除常规的连接条件外还有补充条件的连接，另外也有针对子句的Where条件
     /// </summary>
     [FunctionExpression(TOKEN, typeof(bool), Category = FunctionCategory.Data, ArgCount = 3)]
     public class ConditionalJoinExpression : FunctionExpression

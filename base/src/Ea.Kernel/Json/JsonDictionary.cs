@@ -9,13 +9,14 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
+using Ea.Properties;
+using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using Ea.Properties;
-using Ea.Xml;
 
 namespace Ea.Json
 {
@@ -24,6 +25,7 @@ namespace Ea.Json
     /// </summary>
     [XmlSerializable]
     [Serializable]
+    [TypeAbbreviation(nameof(JsonDictionary))]
     [GuidAttribute("90d77403-77b8-4772-9c99-37e08499e274")] //0374d790b87772479c9937e08499e274
     public sealed class JsonDictionary: JsonObject, IEnumerable<KeyValuePair<string, JsonObject>>
     {

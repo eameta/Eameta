@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data.Driver;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -24,6 +25,7 @@ namespace Ea.Data.SqlCommand
         private readonly ArrayList columnNames = new ArrayList();
         private readonly ArrayList columnValues = new ArrayList();
         private readonly ArrayList where = new ArrayList();
+        private readonly ArrayList returns = new ArrayList();
 
         /// <summary>
         /// 更新语句构建工具
@@ -136,6 +138,26 @@ namespace Ea.Data.SqlCommand
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        public ReturningType ReturningType
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 加入返回值
+        /// </summary>
+        /// <param name="columnName"></param>
+        /// <returns></returns>
+        public SqlStringOfUpdateBuilder AddReturn(string columnName)
+        {
+            returns.Add(new DbObjectName(columnName));
+            return this;
+        }
+
+        /// <summary>
         /// 建立 <see cref="SqlString"/> 对象。
         /// </summary>
         /// <param name="select"></param>
@@ -150,6 +172,7 @@ namespace Ea.Data.SqlCommand
             SqlStringBuilder builder = new SqlStringBuilder();
             BuildUpdateSet(builder, tableAlias ?? tableName);
             builder.Add(select);
+            BuildReturning(builder);
             return builder.ToSqlString();
         }
 
@@ -181,6 +204,8 @@ namespace Ea.Data.SqlCommand
                 }
             }
 
+            BuildReturning(builder);
+
             return builder.ToSqlString();
         }
 
@@ -208,6 +233,72 @@ namespace Ea.Data.SqlCommand
                 }
 
                 builder.AddObject(columnNames[i]).Add(" = ").AddObject(columnValues[i]);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="builder"></param>
+        private void BuildReturning(SqlStringBuilder builder)
+        {
+            if (returns.Count == 0)
+            {
+                return;
+            }
+
+            builder.Add(SqlString.WHITESPACE);
+
+            if (ReturningType == ReturningType.Returning)
+            {
+                builder.Add("RETURNING ");
+                bool first = true;
+                foreach (object item in returns)
+                {
+                    if (first)
+                    {
+                        first = false;
+                    }
+                    else
+                    {
+                        builder.Add(SqlString.CommaSpace);
+                    }
+                    builder.AddObject(item);
+                }
+            }
+            else if (ReturningType == ReturningType.OutputInserted)
+            {
+                builder.Add("OUTPUT ");
+                bool first = true;
+                foreach (object item in returns)
+                {
+                    if (first)
+                    {
+                        first = false;
+                    }
+                    else
+                    {
+                        builder.Add(SqlString.CommaSpace);
+                    }
+                    builder.Add("INSERTED.").AddObject(item);
+                }
+            }
+            else if (ReturningType == ReturningType.ReturningOracle)
+            {
+                builder.Add("RETURNING ");
+                bool first = true;
+                foreach (object item in returns)
+                {
+                    if (first)
+                    {
+                        first = false;
+                    }
+                    else
+                    {
+                        builder.Add(SqlString.CommaSpace);
+                    }
+                    builder.AddObject(item).Add(" INTO :variable");
+                }
             }
         }
     }

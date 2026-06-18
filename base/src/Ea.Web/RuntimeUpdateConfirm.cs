@@ -19,18 +19,8 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
-using Ea.Authentication;
 using Ea.Authorization;
-using Ea.Data;
 using Ea.Web.Authorization;
-using Ea.Web.Customization;
-using Ea.Web.Data;
-using Ea.Web.Data.Maintain;
-using Ea.Web.Deployment;
-using Ea.Web.Logging;
-using Ea.Web.Mold;
-using Ea.Web.Scheduling;
-using Ea.Web.UI;
 
 namespace Ea.Web
 {
@@ -42,6 +32,7 @@ namespace Ea.Web
     [QueryString(PARAM_VERSION, typeof(Version), true)]
     [QueryString(PARAM_SITE, typeof(string), true)]
     [QueryString(PARAM_PROCESS, typeof(int), true)]
+    [QueryString(PARAM_CONTINUE, typeof(bool), false)]
     [GuidAttribute("4ea89003-5c5b-45f2-b823-53c4991f7ce8")] //0390a84e5b5cf245b82353c4991f7ce8
     [PageType(PageType.Mdi, FormType.Normal, PageStyle = Responsive.PageStyle.FluidHeight100R)]
     internal sealed class RuntimeUpdateConfirm: AbstractPageControl
@@ -58,6 +49,10 @@ namespace Ea.Web
         /// 当前进程（用于判断是否重启）
         /// </summary>
         internal const string PARAM_PROCESS = "p";
+        /// <summary>
+        /// 继续（用于正在升级时重新进入升级页面）
+        /// </summary>
+        internal const string PARAM_CONTINUE = "continue";
 
         const string JS = @"(function(outputPanel, peepUrl, swithToUpdateUrl, stopUrl, redirectUrl){
   function peep(){
@@ -73,7 +68,12 @@ namespace Ea.Web
             setTimeout(peep, 1000);
           }
         }
-      });
+      })
+      .fail(function(xhr, status, error) {
+        // 处理错误
+        console.error('请求失败:', status, error);
+        addMsgs([`升级发生错误，状态：${xhr.status}，${error}`]);
+    });
   }
 
   function addMsgs(msgs){
@@ -153,7 +153,16 @@ namespace Ea.Web
             base.PreRender();
 
             EnsureChildControls();
-            if (!checkBox.IsChecked())
+
+            // 继续升级（已在升级中，不用重复执行升级，直接显示进度即可）
+            bool _continue = QueryString.Get<bool>(PARAM_CONTINUE, false);
+            if (_continue)
+            {
+                Update(true);
+                checkBox.AddAttribute(HtmlAttribute.Disabled, null);
+            }
+
+            if (!checkBox.IsChecked() && !_continue)
             {
                 button.AddStyle(HtmlStyle.Display, HtmlStyleValue.NONE);
             }
@@ -215,7 +224,7 @@ namespace Ea.Web
             buttonsBar.AddToLeft(checkBox.WrapLabel("我确定要更新运行库", false));
 
             button = new HtmlButton()
-                .AddSubmitAsync(Submit)
+                .AddSubmit(Submit)
                 .SetFollowupAction(ButtonFollowupAction.None)
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnDanger)
                 .SetIsShowClientId(true)
@@ -233,16 +242,30 @@ namespace Ea.Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private async Task Submit(object sender, ButtonEventArgs e)
+        private void Submit(object sender, ButtonEventArgs e)
+        {
+            Update(false);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="_continue"></param>
+        private void Update(bool _continue)
         {
             btnSpinner.Style.Clear();
             button.AddAttribute(HtmlAttribute.Disabled, HtmlAttributeValue.ON);
             btnText.SetContent("正在升级运行库");
-            EaConfigurationSection ecs = Kernel.Properties.ConfigurationSection;
-            await Program.Update(Kernel, ecs.Beta, ecs.Debug, DataContext.Get<Version>(), site: DataContext.Get<string>(PARAM_SITE));
+
+            if (!_continue)
+            {
+                EaConfigurationSection ecs = Kernel.Properties.ConfigurationSection;
+                Program.Update(Kernel, ecs.Beta, ecs.Debug, DataContext.Get<Version>(), site: DataContext.Get<string>(PARAM_SITE));
+            }
+
             Script.RegisterAfterJs(new JavascriptBuilder(JS).Append("(")
                 .JQuery(outputPanel)
-                .CommaString(UrlBuilder.Create<RuntimeUpdatePeep>(Kernel).ToAbsoluteUrl(RunningContext, Request))
+                .CommaString(UrlBuilder.Create<RuntimeUpdatePeep>(Kernel).Add(PARAM_PROCESS, Environment.ProcessId).ToAbsoluteUrl(RunningContext, Request))
                 .CommaString(Environment.OSVersion.Platform == PlatformID.Win32NT
                     ? UrlBuilder.Create<SwithToUpdate>(Kernel).Add(SwithToUpdate.PARAM_AT, Process.GetCurrentProcess().StartTime.Ticks).ToAbsoluteUrl(RunningContext, Request)
                     : null)

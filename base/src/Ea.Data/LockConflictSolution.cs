@@ -10,29 +10,28 @@
 // See the Mulan PSL v2 for more details.
 
 using System;
-using System.Collections;
-using Ea.Meta;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace Ea.AI;
+namespace Ea.Data;
 
 /// <summary>
-/// 
+/// 锁定冲突解决方案
 /// </summary>
-internal sealed class AiAgentMetaModelProvider : AbstractPrimaryMetaModelProvider<AiAgent>
+public enum LockConflictSolution
 {
     /// <summary>
-    /// 
+    /// 不处理（遇锁等待）
     /// </summary>
-    public AiAgentMetaModelProvider()
-        : base(AiAgent.META_PATH_ROOT, true, MetaSearchDepth.Descendant, 2)
-    {
-    }
-
+    None,
     /// <summary>
-    /// 模型依赖的服务类型（可以为空引用，表示不依赖任何类型）
+    /// 跳过（遇锁跳过）
     /// </summary>
-    public override Type ServiceType
-    {
-        get { return typeof(IAiAgentService); }
-    }
+    Skip,
+    /// <summary>
+    /// 不等待（遇锁报错）
+    /// </summary>
+    Nowait
 }

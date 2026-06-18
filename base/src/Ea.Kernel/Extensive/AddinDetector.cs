@@ -120,6 +120,11 @@ namespace Ea.Extensive
             AddAddinFiles(addinFileNames, Directory.GetFiles(baseDirectory, "*.exe", SearchOption.TopDirectoryOnly), true);
             foreach (AddinSourceProperty directoryProperty in addinDirectoryProperties)
             {
+                if (!Directory.Exists(directoryProperty.Directory))
+                {
+                    continue;
+                }
+
                 AddAddinFiles(addinFileNames, Directory.GetFiles(directoryProperty.Directory, "*.dll", SearchOption.TopDirectoryOnly), false);
                 AddAddinFiles(addinFileNames, Directory.GetFiles(directoryProperty.Directory, "*.exe", SearchOption.TopDirectoryOnly), false);
             }

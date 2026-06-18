@@ -120,7 +120,14 @@ namespace Ea.Meta
             string cacheObjectKey = $"Meta-{storeType}.ldb";
             contentCache = (MetaItemContentCache)runningContext.Kernel.ObjectPool.EnsureGet(cacheObjectKey, () =>
             {
-                return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, cacheObjectKey));
+                try
+                {
+                    return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, $"Meta-{storeType}.ldb"));
+                }
+                catch(IOException)
+                {
+                    return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, $"Meta-{storeType}_{Environment.ProcessId}.ldb"));
+                }
             });
 
             transactionVersion = DateTimeUtil.PreciseNow().Ticks;

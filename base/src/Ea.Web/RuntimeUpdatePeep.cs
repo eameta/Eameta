@@ -24,6 +24,7 @@ namespace Ea.Web
     /// </summary>
     [DesignIgnoreAttribute]
     [SystemRoleAdd(SystemRoles.Diagnosticians)]
+    [QueryString(RuntimeUpdateConfirm.PARAM_PROCESS, typeof(int), true)]
     [GuidAttribute("f5a89003-587f-49e3-85ba-b072c86a0244")] //0390a8f57f58e34985bab072c86a0244
     internal sealed class RuntimeUpdatePeep : AbstractHttpHandler
     {
@@ -32,13 +33,23 @@ namespace Ea.Web
         /// </summary>
         protected override void ProcessRequest()
         {
+            int expectedProcess = QueryString.Get<int>(RuntimeUpdateConfirm.PARAM_PROCESS);
             JsonDictionary json = new JsonDictionary();
             try
             {
                 RuntimePackageUpdater updater = Program.PeepUpdate();
                 if (updater == null)
                 {
-                    json.Add("isEnd", true).Add("errcode", 0).Add("msgs", new JsonArray());
+                    if (expectedProcess == Environment.ProcessId)
+                    {
+                        // 运行库升级完成
+                        json.Add("isEnd", true).Add("errcode", 0).Add("msgs", new JsonArray());
+                    }
+                    else
+                    {
+                        // 升级被打断中止
+                        json.Add("isEnd", true).Add("errcode", 1).Add("msgs", BuildMsgs(new List<(string, bool)>() { ("升级被打断中止", true) }));
+                    }
                 }
                 else
                 {
