@@ -61,19 +61,12 @@ namespace Ea.Data.Expressive
                 .Add(SqlString.OpenParen);
 
             bool first = true;
-            bool secondary = true;
-            foreach (Expression child in inExpression.Children)
-            {
+            Expression[] args = AnalyseArgs(factory, criteria, expression);
+            foreach (Expression child in args)
+            {                
                 if (first)
                 {
-                    // 跳过第一个
                     first = false;
-                    continue;
-                }
-                
-                if (secondary)
-                {
-                    secondary = false;
                 }
                 else
                 {
@@ -91,6 +84,34 @@ namespace Ea.Data.Expressive
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
+        /// <returns></returns>
+        private static Expression[] AnalyseArgs(IDaoFactory factory, ICriteria criteria, Expression expression)
+        {
+            InExpression inExpression = (InExpression)expression;
+
+            Expression[] rights = inExpression.GetRights();
+            if (rights.Length == 1)
+            {
+                object rightValue = rights[0].EvaluateInternal(criteria.Dao.RunningContext, criteria.ExpressionContext, typeof(object));
+                if (rightValue is Array array)
+                {
+                    Expression[] args = new Expression[array.Length];
+                    for (int i = 0; i < array.Length; i++)
+                    {
+                        args[i] = ValueExpression.Create(array.GetValue(i));
+                    }
+                    return args;
+                }
+            }
+
+            return rights;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="factory"></param>
+        /// <param name="criteria"></param>
         /// <param name="options"></param>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -100,15 +121,9 @@ namespace Ea.Data.Expressive
 
             List<TypedValue> results = new List<TypedValue>();
             results.AddRange( ExpressionSqlAdapterManager.GetTypedValues( factory, criteria, options, inExpression.Left ) );
-            bool first = true;
-            foreach (Expression child in inExpression.Children)
+            Expression[] args = AnalyseArgs(factory, criteria, expression);
+            foreach (Expression child in args)
             {
-                if (first)
-                {
-                    // 跳过第一个
-                    first = false;
-                    continue;
-                }
                 results.AddRange(ExpressionSqlAdapterManager.GetTypedValues(factory, criteria, options, child));
             }
 

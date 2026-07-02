@@ -22,7 +22,8 @@ namespace Ea.Tasking;
 /// <summary>
 /// 
 /// </summary>
-internal sealed class TaskService : ITaskService
+[Service(typeof(ITaskService), typeof(IBentityService))]
+internal sealed class TaskService : AbstractService, ITaskService
 {
     /// <summary>
     /// 
@@ -39,13 +40,15 @@ internal sealed class TaskService : ITaskService
 
         TaskBentitySpec bentitySpec = BentitySpec.Get<TaskBentitySpec>(runningContext);
         Edata data = bentitySpec.Bentity.CreateNew(runningContext, task.Id);
-        data[bentitySpec.CommentBfield.EntityFieldName] = task.Comment;
+        data[bentitySpec.BehaviorBfield.EntityFieldName] = task.BehaviorId;
         data[bentitySpec.StatusBfield.EntityFieldName] = task.Status;
+        data[bentitySpec.MaxRetryCountBfield.EntityFieldName] = task.MaxRetryCount;
         data[bentitySpec.CreatedTimeBfield.EntityFieldName] = DateTime.UtcNow;
         if (task.Payload != null)
         {
             data[bentitySpec.PayloadBfield.EntityFieldName] = XmlUtil.Serialize(runningContext.Kernel, task.Payload);
         }
+        data[bentitySpec.CommentBfield.EntityFieldName] = task.Comment;
 
         runningContext.Transact(EdataAddCommand.Wrap(runningContext, data));
     }
@@ -66,8 +69,18 @@ internal sealed class TaskService : ITaskService
         return new TaskInstance
         {
             Id = taskId,
-            Comment = data.GetString(bentitySpec.CommentBfield.EntityFieldName),
-            Status = data.GetEnum<TaskStatus>(bentitySpec.StatusBfield.EntityFieldName)
+            BehaviorId = data.GetComb(bentitySpec.BehaviorBfield.EntityFieldName),
+            Status = data.GetEnum<TaskStatus>(bentitySpec.StatusBfield.EntityFieldName),
+            Payload = XmlUtil.Deserialize<PlainDictionary>(runningContext.Kernel, data.GetString(bentitySpec.PayloadBfield.EntityFieldName)),
+            MaxRetryCount = data.GetInt32(bentitySpec.MaxRetryCountBfield.EntityFieldName),
+            RetryCount = data.GetInt32(bentitySpec.RetryCountBfield.EntityFieldName),
+            CreatedTime = data.GetDateTime(bentitySpec.CreatedTimeBfield.EntityFieldName),
+            NextRunTime = data.GetDateTime(bentitySpec.NextRunTimeBfield.EntityFieldName),
+            LockTime = data.GetDateTime(bentitySpec.LockTimeBfield.EntityFieldName),
+            HeartbeatTime = data.GetDateTime(bentitySpec.HeartbeatTimeBfield.EntityFieldName),
+            FinishTime = data.GetDateTime(bentitySpec.FinishTimeBfield.EntityFieldName),
+            ErrorMsg = data.GetString(bentitySpec.ErrorMsgBfield.EntityFieldName),
+            Comment = data.GetString(bentitySpec.CommentBfield.EntityFieldName)
         };
     }
 }

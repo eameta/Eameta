@@ -13,6 +13,7 @@ using Ea.Net;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -23,6 +24,8 @@ namespace Ea.Tasking;
 /// </summary>
 internal sealed class TaskCommand : AbstractCommand
 {
+    private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
     private readonly Comb taskId;
 
     /// <summary>
@@ -39,11 +42,26 @@ internal sealed class TaskCommand : AbstractCommand
     /// </summary>
     protected override void Execute()
     {
-        Task.Run(() =>
+        Task.Run(async () =>
         {
-            using (IRunningContext rc = Kernel.CreateRunningContext())
+            // 注意：这里不能用using语句，原因是Task.Run不是异步调用，
+            // 导致返回的Task被抛弃时，using语句会提前执行释放，导致仍在异步执行的方法失败
+            IRunningContext rc = null;
+
+            try
             {
-                new TaskExecutor(rc).ExecuteAsync(rc, taskId);
+                rc = Kernel.CreateRunningContext();
+                await new TaskExecutor(rc).ExecuteAsync(rc, taskId, false);
+            }
+            catch (Exception ex)
+            {
+                // 记录日志
+                Logger.Error($"执行任务{taskId}发生异常", ex);
+                // 静默失败，不再继续抛出异常
+            }
+            finally
+            {
+                rc?.Dispose();
             }
         });
     }

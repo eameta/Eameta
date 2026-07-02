@@ -319,7 +319,7 @@ namespace Ea.Expressive
             }
             catch (Exception ex)
             {
-                throw new ExpressiveException(Formatter.String(Resources.Ex_Ea_Expressive_Expression_Evaluate_ChangeTypeError, GetType(), value?.GetType(), typeof(T)), ex);
+                throw new ExpressiveException(Formatter.String(Resources.Ex_Ea_Expressive_Expression_Evaluate_ChangeTypeError, this, value?.GetType(), typeof(T)), ex);
             }
         }
 

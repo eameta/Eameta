@@ -1269,11 +1269,11 @@
   <data name="Type_Ea_Operational_IOperationService" xml:space="preserve">
     <value>操作服务</value>
   </data>
-  <data name="Type_Ea_Background_Tasking_BgTaskBentitySpec" xml:space="preserve">
-    <value>后台任务</value>
+  <data name="Type_Ea_Batch_BatchProcessingBentitySpec" xml:space="preserve">
+    <value>批处理</value>
   </data>
-  <data name="Type_Ea_Background_Tasking_BgTaskItemBentitySpec" xml:space="preserve">
-    <value>后台任务子项</value>
+  <data name="Type_Ea_Batch_BatchProcessingItemBentitySpec" xml:space="preserve">
+    <value>批处理子项</value>
   </data>
   <data name="Type_Ea_Authentication_LoginableDataGlobalCorrector" xml:space="preserve">
     <value>补全缺失账号</value>
@@ -1926,73 +1926,73 @@
   <data name="Type_Ea_Data_MillisecondSpanBfield" xml:space="preserve">
     <value>时长(毫秒)</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_CommentBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_CommentBfield" xml:space="preserve">
     <value>备注</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_CurrentItemBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_CurrentItemBfield" xml:space="preserve">
     <value>当前项</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_EndBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_EndBfield" xml:space="preserve">
     <value>结束时间</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ErrorMsgBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_ErrorMsgBfield" xml:space="preserve">
     <value>错误信息</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_FirstItemBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_FirstItemBfield" xml:space="preserve">
     <value>首项</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_IgnoreItemErrorBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_IgnoreItemErrorBfield" xml:space="preserve">
     <value>忽略错误项</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_IsErrorBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_IsErrorBfield" xml:space="preserve">
     <value>有错误</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemCompletedCountBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_ItemCompletedCountBfield" xml:space="preserve">
     <value>完成项数</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemFailureCountBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_ItemFailureCountBfield" xml:space="preserve">
     <value>失败项数</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemTotalBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_ItemTotalBfield" xml:space="preserve">
     <value>项数</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareEndBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_PrepareEndBfield" xml:space="preserve">
     <value>准备结束时间</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareStartBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_PrepareStartBfield" xml:space="preserve">
     <value>准备开始时间</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_StartBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_StartBfield" xml:space="preserve">
     <value>开始时间</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ContentBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_ContentBfield" xml:space="preserve">
     <value>内容</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_EndBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_EndBfield" xml:space="preserve">
     <value>结束时间</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ErrorMsgBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_ErrorMsgBfield" xml:space="preserve">
     <value>错误信息</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsCompletedBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_IsCompletedBfield" xml:space="preserve">
     <value>是否结束</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsErrorBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_IsErrorBfield" xml:space="preserve">
     <value>有错误</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_NextBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_NextBfield" xml:space="preserve">
     <value>下一项</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_OrdinalBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_OrdinalBfield" xml:space="preserve">
     <value>序数</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_StartBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_StartBfield" xml:space="preserve">
     <value>开始时间</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TaskBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_TaskBfield" xml:space="preserve">
     <value>所属任务</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TimeconsumingBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingItemBentitySpec_TimeconsumingBfield" xml:space="preserve">
     <value>耗时</value>
   </data>
   <data name="Property_Ea_Data_Bfield_EnableOrdering" xml:space="preserve">
@@ -2685,7 +2685,7 @@
   <data name="Type_Ea_Authentication_Configuration_PasswordStrength" xml:space="preserve">
     <value>密码强度要求</value>
   </data>
-  <data name="Property_Ea_Background_Tasking_BgTaskBentitySpec_SerializationBfield" xml:space="preserve">
+  <data name="Property_Ea_Batch_BatchProcessingBentitySpec_SerializationBfield" xml:space="preserve">
     <value>序列化内容</value>
   </data>
   <data name="Property_Ea_Acting_RequestAction_ExpectContinue" xml:space="preserve">
@@ -3491,5 +3491,113 @@
   </data>
   <data name="Property_Ea_AI_AiChatActivity_AfterApi" xml:space="preserve">
     <value>调用后动作集</value>
+  </data>
+  <data name="Property_Ea_AI_AiSkill_AccountGroup" xml:space="preserve">
+    <value>账号组</value>
+  </data>
+  <data name="Property_Ea_AI_AiSkill_AccountGroupId" xml:space="preserve">
+    <value>账号组</value>
+  </data>
+  <data name="Property_Ea_AI_AiSkill_Activities" xml:space="preserve">
+    <value>步骤</value>
+  </data>
+  <data name="Property_Ea_AI_AiSkill_SourceDeclaration" xml:space="preserve">
+    <value>数据源声明</value>
+  </data>
+  <data name="Type_Ea_AI_AiActivity" xml:space="preserve">
+    <value>AI步骤</value>
+  </data>
+  <data name="Type_Ea_AI_AiSkill" xml:space="preserve">
+    <value>AI技能</value>
+  </data>
+  <data name="Property_Ea_AI_AiAccountBentitySpec_UrlBfield" xml:space="preserve">
+    <value>URL地址</value>
+  </data>
+  <data name="Property_Ea_AI_AiAccountBentitySpec_ModelBfield" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_CommentBfield" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Type_Ea_Tasking_TaskBentitySpec" xml:space="preserve">
+    <value>任务</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_StatusBfield" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_RetryCountBfield" xml:space="preserve">
+    <value>已重试次数</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_MaxRetryCountBfield" xml:space="preserve">
+    <value>最大重试次数</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_CreatedTimeBfield" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_NextRunTimeBfield" xml:space="preserve">
+    <value>下次可执行时间</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_LockTimeBfield" xml:space="preserve">
+    <value>锁定时间</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_HeartbeatTimeBfield" xml:space="preserve">
+    <value>最后心跳时间</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_FinishTimeBfield" xml:space="preserve">
+    <value>完成时间</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_ErrorMsgBfield" xml:space="preserve">
+    <value>错误内容</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_PayloadBfield" xml:space="preserve">
+    <value>载荷</value>
+  </data>
+  <data name="Property_Ea_Tasking_TaskBentitySpec_BehaviorBfield" xml:space="preserve">
+    <value>预定义行为</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractDateTimeBfield_IsUtc" xml:space="preserve">
+    <value>协调世界时</value>
+  </data>
+  <data name="Property_Ea_AI_AiChatActivity_EnableHistoryChat" xml:space="preserve">
+    <value>插入历史对话</value>
+  </data>
+  <data name="Property_Ea_AI_AiChatActivity_RequiredTool" xml:space="preserve">
+    <value>工具（必选）</value>
+  </data>
+  <data name="Type_Ea_AI_AiFuncTextBuildingTool" xml:space="preserve">
+    <value>AI文本生成函数</value>
+  </data>
+  <data name="Type_Ea_AI_AiFuncTool" xml:space="preserve">
+    <value>AI函数</value>
+  </data>
+  <data name="Type_Ea_AI_AiTool" xml:space="preserve">
+    <value>AI工具</value>
+  </data>
+  <data name="Property_Ea_AI_AiFuncTextBuildingTool_Output" xml:space="preserve">
+    <value>输出文本组装</value>
+  </data>
+  <data name="Property_Ea_AI_AiFuncTool_Args" xml:space="preserve">
+    <value>函数参数集</value>
+  </data>
+  <data name="Property_Ea_AI_AiFuncTool_Name" xml:space="preserve">
+    <value>函数名</value>
+  </data>
+  <data name="Property_Ea_AI_AiTool_Description" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="Type_Ea_AI_AiFuncToolArg" xml:space="preserve">
+    <value>AI函数参数</value>
+  </data>
+  <data name="Property_Ea_AI_AiFuncToolArg_Name" xml:space="preserve">
+    <value>参数名</value>
+  </data>
+  <data name="Property_Ea_AI_AiFuncToolArg_Description" xml:space="preserve">
+    <value>参数说明</value>
+  </data>
+  <data name="Property_Ea_AI_AiFuncToolArg_Required" xml:space="preserve">
+    <value>必填</value>
+  </data>
+  <data name="Property_Ea_AI_AiTool_Module" xml:space="preserve">
+    <value>模块</value>
   </data>
 </root>

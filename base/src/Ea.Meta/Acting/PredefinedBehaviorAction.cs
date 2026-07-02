@@ -149,6 +149,15 @@ namespace Ea.Acting
 
         #endregion
 
+        /// <summary>
+        /// 最大重试次数
+        /// </summary>
+        public Expression MaxRetryCount
+        {
+            get;
+            set;
+        }
+
         #region 初始化
 
         /// <summary>
@@ -244,8 +253,16 @@ namespace Ea.Acting
             {
                 Id = taskId,
                 BehaviorId = PredefinedBehaviorId
-                
             };
+            // 最大重试次数
+            if (!Expression.IsNullOrEmpty(MaxRetryCount))
+            {
+                int maxRetryCount = MaxRetryCount.Evaluate<int>(runningContext, expressionContext);
+                if (maxRetryCount > 0)
+                {
+                    taskInstance.MaxRetryCount = maxRetryCount;
+                }
+            }
             // 载荷数据
             ExpressionContext mappedExpressionContext = new ExpressionContext(expressionContext, DataResourceMapping);
             taskInstance.Payload = PredefinedBehavior.SourceDeclaration.CollectValues(runningContext, mappedExpressionContext);
@@ -265,10 +282,7 @@ namespace Ea.Acting
             {
                 case TaskBeginMoment.TransactionEnd:
                     // 事务后执行
-                    if (runningContext.IsInTransaction)
-                    {
-                        runningContext.TranscationEnd(new TaskCommand(taskId));
-                    }
+                    runningContext.TranscationEnd(new TaskCommand(taskId));
                     break;
 
                 case TaskBeginMoment.Defer:

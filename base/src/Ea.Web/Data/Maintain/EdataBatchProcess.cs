@@ -37,7 +37,7 @@ namespace Ea.Web.Data.Maintain
             ButtonsBar bottom = CreateFoot(body.Controls);
 
             // 重算公式
-            new EdataBgTaskButton<BfieldFormulaRecomputeBgTask>()
+            new EdataBatchProcessingButton<BfieldFormulaRecomputeBatchProcessing>()
                 .AddDataBinding(delegate (Control control, QueryConditions qc)
                 {
                     Bentity bentity = GetBentity(qc.EntityName);
@@ -47,7 +47,7 @@ namespace Ea.Web.Data.Maintain
                         return;
                     }
 
-                    EdataBgTaskButton<BfieldFormulaRecomputeBgTask> button = control.As<EdataBgTaskButton<BfieldFormulaRecomputeBgTask>>();
+                    EdataBatchProcessingButton<BfieldFormulaRecomputeBatchProcessing> button = control.As<EdataBatchProcessingButton<BfieldFormulaRecomputeBatchProcessing>>();
                     button.EntityName = qc.EntityName;
                     button.Condition = qc.BuildCondition();
                 })
@@ -55,7 +55,7 @@ namespace Ea.Web.Data.Maintain
                 .AppendTo(bottom.Right);
 
             // 重算同步主表
-            new EdataBgTaskButton<BfieldSameAsRecomputeBgTask>()
+            new EdataBatchProcessingButton<BfieldSameAsRecomputeBatchProcessing>()
                 .AddDataBinding(delegate (Control control, QueryConditions qc)
                 {
                     Bentity bentity = GetBentity(qc.EntityName);
@@ -65,7 +65,7 @@ namespace Ea.Web.Data.Maintain
                         return;
                     }
 
-                    EdataBgTaskButton<BfieldSameAsRecomputeBgTask> button = control.As<EdataBgTaskButton<BfieldSameAsRecomputeBgTask>>();
+                    EdataBatchProcessingButton<BfieldSameAsRecomputeBatchProcessing> button = control.As<EdataBatchProcessingButton<BfieldSameAsRecomputeBatchProcessing>>();
                     button.EntityName = qc.EntityName;
                     button.Condition = qc.BuildCondition();
                 })
@@ -73,7 +73,7 @@ namespace Ea.Web.Data.Maintain
                 .AppendTo(bottom.Right);
 
             // 重算特征提取
-            new EdataBgTaskButton<FeatureExtractRecomputeBgTask>()
+            new EdataBatchProcessingButton<FeatureExtractRecomputeBatchProcessing>()
                 .AddDataBinding(delegate (Control control, QueryConditions qc)
                 {
                     IEnumerable<FeatureExtractComputing> computings = control.Service<IBentityComputingService>().GetAllByEntity<FeatureExtractComputing>(qc.EntityName);
@@ -83,7 +83,7 @@ namespace Ea.Web.Data.Maintain
                         return;
                     }
 
-                    EdataBgTaskButton<FeatureExtractRecomputeBgTask> button = control.As<EdataBgTaskButton<FeatureExtractRecomputeBgTask>>();
+                    EdataBatchProcessingButton<FeatureExtractRecomputeBatchProcessing> button = control.As<EdataBatchProcessingButton<FeatureExtractRecomputeBatchProcessing>>();
                     button.EntityName = qc.EntityName;
                     button.Condition = qc.BuildCondition();
                 })
@@ -91,7 +91,7 @@ namespace Ea.Web.Data.Maintain
                 .AppendTo(bottom.Right);
 
             // 重算树形码
-            new EdataBgTaskButton<TreecodeRecomputeBgTask>()
+            new EdataBatchProcessingButton<TreecodeRecomputeBatchProcessing>()
                 .AddDataBinding(delegate (Control control, QueryConditions qc)
                 {
                     Bentity bentity = GetBentity(qc.EntityName);
@@ -101,7 +101,7 @@ namespace Ea.Web.Data.Maintain
                         return;
                     }
 
-                    EdataBgTaskButton<TreecodeRecomputeBgTask> button = control.As<EdataBgTaskButton<TreecodeRecomputeBgTask>>();
+                    EdataBatchProcessingButton<TreecodeRecomputeBatchProcessing> button = control.As<EdataBatchProcessingButton<TreecodeRecomputeBatchProcessing>>();
                     button.EntityName = qc.EntityName;
                     button.Condition = qc.BuildCondition();
                 })
@@ -109,7 +109,7 @@ namespace Ea.Web.Data.Maintain
                 .AppendTo(bottom.Right);
 
             // 确保索引文件已存储
-            new EdataBgTaskButton<FileIndexEnsureBgTask>()
+            new EdataBatchProcessingButton<FileIndexEnsureBatchProcessing>()
                 .AddDataBinding(delegate (Control control, QueryConditions qc)
                 {
                     if (qc.EntityName != BentitySpec.Get<FileIndexBentitySpec>(control.RunningContext).EntityName)
@@ -118,7 +118,7 @@ namespace Ea.Web.Data.Maintain
                         return;
                     }
 
-                    EdataBgTaskButton<FileIndexEnsureBgTask> button = control.As<EdataBgTaskButton<FileIndexEnsureBgTask>>();
+                    EdataBatchProcessingButton<FileIndexEnsureBatchProcessing> button = control.As<EdataBatchProcessingButton<FileIndexEnsureBatchProcessing>>();
                     button.EntityName = qc.EntityName;
                     button.Condition = qc.BuildCondition();
                 })

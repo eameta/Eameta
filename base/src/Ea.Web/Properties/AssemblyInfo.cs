@@ -154,7 +154,7 @@ using Ea.Web.Script;
 [assembly: ScriptResource("Ea.Web.Resources.Ea.UI.js", true,
     Requires = new string[] { "Ea.Web.Resources.Ea.js", "Ea.Web.Resources.bootstrap.bundle.js" },
     Children = new string[] {
-        "bgTaskButton",
+        "bpButton",
         "DropdownCheckBoxList",
         "Focus",
         "HtmlEditor",

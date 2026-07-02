@@ -328,7 +328,7 @@ namespace Ea
         /// </summary>
         public bool IsInTransaction
         {
-            get => false;
+            get => currentTransaction != null;
         }
 
         /// <summary>

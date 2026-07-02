@@ -11,11 +11,11 @@
 
 using Ea.Api;
 using Ea.Authorization;
-using Ea.Background.Tasking;
+using Ea.Batch;
 using Ea.Data.Island;
 using Ea.Data.Operational;
 using Ea.Operational;
-using Ea.Web.Background.Tasking;
+using Ea.Web.Batch;
 using Ea.Web.Mold.Entitic;
 using System.Runtime.InteropServices;
 using System.Threading;

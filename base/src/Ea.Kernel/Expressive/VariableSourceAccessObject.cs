@@ -51,7 +51,15 @@ namespace Ea.Expressive
                 DataItemResourceMapping dirm;
                 if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(sourcePrefixOrAlias, out dirm))
                 {
-                    return owner.Original.VariableSources.Get<T>(runningContext, dirm.GlobalName);
+                    if (dirm.IsExpression)
+                    {
+                        // 计算表达式
+                        return dirm.Expression.Evaluate<T>(runningContext, owner.Original);
+                    }
+                    else
+                    {
+                        return owner.Original.VariableSources.Get<T>(runningContext, dirm.GlobalName);
+                    }
                 }
                 else
                 {
@@ -105,7 +113,22 @@ namespace Ea.Expressive
                 DataItemResourceMapping dirm;
                 if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(sourcePrefixOrAlias, out dirm))
                 {
-                    return owner.Original.VariableSources.TryGet(runningContext, dirm.GlobalName, out value);
+                    if (dirm.IsExpression)
+                    {
+                        // 计算表达式
+                        object valueObject = dirm.Expression.Evaluate<object>(runningContext, owner.Original);
+                        if (valueObject is IVariableSource variableSource)
+                        {
+                            value = variableSource;
+                            return true;
+                        }
+                        value = null;
+                        return false;
+                    }
+                    else
+                    {
+                        return owner.Original.VariableSources.TryGet(runningContext, dirm.GlobalName, out value);
+                    }
                 }
                 else
                 {

@@ -50,10 +50,10 @@ namespace Ea.Web.Data.Computing.Dependent
             ButtonsBar bottom = ButtonsBar.CreateBottom();
             body.Controls.Add(bottom);
 
-            DependentEnsureTargetBgTaskButton ensureTargetButton = new DependentEnsureTargetBgTaskButton();
+            DependentEnsureTargetBatchProcessingButton ensureTargetButton = new DependentEnsureTargetBatchProcessingButton();
             ensureTargetButton.AddDataBinding(delegate (Control control, DependentTarget dt)
             {
-                control.As<DependentEnsureTargetBgTaskButton>().EntityName = dt.TargetEntityName;
+                control.As<DependentEnsureTargetBatchProcessingButton>().EntityName = dt.TargetEntityName;
             });
             ensureTargetButton.Append(new HtmlText("确保生成依存目标"));
             bottom.Right.Append(ensureTargetButton);

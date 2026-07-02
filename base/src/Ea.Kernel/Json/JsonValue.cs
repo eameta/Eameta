@@ -28,6 +28,7 @@ namespace Ea.Json
     {
         private object value;
         private bool isRawJs;
+        private bool forceNumeric;
 
         /// <summary>
         /// 
@@ -43,6 +44,17 @@ namespace Ea.Json
         public JsonValue(object value)
         {
             this.value = value;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="forceNumeric">强制按数值</param>
+        public JsonValue(object value, bool forceNumeric)
+        {
+            this.value = value;
+            this.forceNumeric = forceNumeric;
         }
 
         /// <summary>
@@ -160,11 +172,13 @@ namespace Ea.Json
                     break;
 
                 case BaseType.Decimal:
-                    writer.WriteStringValue(Plain.Serialize((decimal) value));
+                    if (forceNumeric) writer.WriteNumberValue((decimal) value);
+                    else writer.WriteStringValue(Plain.Serialize((decimal)value));
                     break;
 
                 case BaseType.Double:
-                    writer.WriteStringValue(Plain.Serialize((double) value));
+                    if (forceNumeric) writer.WriteNumberValue((double)value);
+                    else writer.WriteStringValue(Plain.Serialize((double) value));
                     break;
 
                 case BaseType.Comb:

@@ -42,18 +42,9 @@ public sealed class TaskInstance
     }
 
     /// <summary>
-    /// 预定义
+    /// 预定义行为
     /// </summary>
     public Comb BehaviorId
-    {
-        get;
-        set;
-    }
-
-    /// <summary>
-    /// 任务失败时的预定义
-    /// </summary>
-    public Comb FailBehaviorId
     {
         get;
         set;

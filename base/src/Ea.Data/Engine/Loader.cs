@@ -399,7 +399,11 @@ namespace Ea.Data.Engine
                     {
                         value = default(T);
                     }
-                    results.Add((T) value);
+                    else if (value is Guid guid)
+                    {
+                        value = daoImpl.Driver.FromDbValue(guid);
+                    }
+                    results.Add((T)value);
                 }
             }
             catch (ConnectionException)
@@ -451,6 +455,10 @@ namespace Ea.Data.Engine
             try
             {
                 result = daoImpl.Batcher.ExecuteScalar(command);
+                if (result is Guid guid)
+                {
+                    result = daoImpl.Driver.FromDbValue(guid);
+                }
             }
             catch (ConnectionException)
             {

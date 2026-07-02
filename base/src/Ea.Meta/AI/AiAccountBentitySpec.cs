@@ -14,9 +14,6 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.Field;
-using Ea.Data.Primitive;
-using Ea.Globalization;
-using Ea.Properties;
 using Ea.Xml;
 
 namespace Ea.AI;
@@ -127,6 +124,32 @@ public sealed class AiAccountBentitySpec : BentitySpec
     {
         get;
         private set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public EntityFieldBits ListenFields
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    protected override void Initialize(IRunningContext runningContext)
+    {
+        base.Initialize(runningContext);
+
+        // 侦听字段
+        EntityFieldBits fields = new EntityFieldBits(Bentity.Entity);
+        fields.Set(GroupBfield.EntityFields, true);
+        fields.Set(UrlBfield.EntityFields, true);
+        fields.Set(ModelBfield.EntityFields, true);
+        fields.Set(ApiKeyBfield.EntityFields, true);
+        ListenFields = fields.AsReadOnly();
     }
 }
 

@@ -95,6 +95,8 @@ namespace Ea.Web.UI
             writer.AddAttribute(HtmlAttribute.Class, "title");
             writer.RenderBeginTag(HtmlTag.Div);
 
+            const int SUBTITLE_MAX_LENGTH = 30;
+
             if (leftContainer.Controls.Count == 0)
             {
                 writer.RenderBeginTag(HtmlTag.H2);
@@ -104,8 +106,20 @@ namespace Ea.Web.UI
                 string subtitle = GetSubtitle();
                 if (!String.IsNullOrEmpty(subtitle))
                 {
+                    string text = subtitle;
+                    string title = null;
+                    if (text.Length > SUBTITLE_MAX_LENGTH)
+                    {
+                        title = subtitle;
+                        text = Formatter.Ellipsis(subtitle, SUBTITLE_MAX_LENGTH);
+                    }
+
+                    if (title != null)
+                    {
+                        writer.AddAttribute(HtmlAttribute.Title, title);
+                    }
                     writer.RenderBeginTag(HtmlTag.Small);
-                    HttpUtil.HtmlEncode(subtitle, writer);
+                    HttpUtil.HtmlEncode(text, writer);
                     writer.RenderEndTag();
                 }
                 writer.RenderEndTag();

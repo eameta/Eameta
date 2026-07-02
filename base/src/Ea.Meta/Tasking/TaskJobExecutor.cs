@@ -81,6 +81,7 @@ sealed class TaskJobExecutor : IPollingJobExecutor
                         .AddSelect(ValueExpression.Create(now))
                         .AddSelect(ValueExpression.Create(now))
                         .Add(VariableExpression.In(taskBentitySpec.Bentity.IdBfield.EntityFieldName, ids.ToArray()));
+
                     tasks = await trc.Actuator<IDao>()
                         .UpdateAsync(new string[]
                         {
@@ -88,7 +89,7 @@ sealed class TaskJobExecutor : IPollingJobExecutor
                             taskBentitySpec.LockTimeBfield.EntityFieldName,
                             taskBentitySpec.HeartbeatTimeBfield.EntityFieldName
                         },
-                        criteria,
+                        updateCriteria,
                         new string[] { taskBentitySpec.Bentity.IdBfield.EntityFieldName }
                         );
                 }
@@ -109,7 +110,7 @@ sealed class TaskJobExecutor : IPollingJobExecutor
             foreach (SimpleTableRow row in tasks.Rows)
             {
                 Comb taskId = row.Get<Comb>(tasks.Define.GetField(0).Name);
-                await taskExecutor.ExecuteAsync(runningContext, taskId);
+                await taskExecutor.ExecuteAsync(runningContext, taskId, true);
             }
         }
     }

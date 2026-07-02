@@ -61,6 +61,16 @@ namespace Ea.Data
         } = UsualTime.None;
 
         /// <summary>
+        /// 是否为协调世界时（用于显示和编辑时自动换算）
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public virtual bool IsUtc
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 下限
         /// </summary>
         public Expression LowerLimit
@@ -215,7 +225,8 @@ namespace Ea.Data
             {
                 return dateTime.ToString(formatString);
             }
-            return Formatter.DateTime(DateTimeUtil.ChangeTime(dateTime, FixedTime), EditingPrecise);
+            string result = Formatter.DateTime(DateTimeUtil.ChangeTime(dateTime, FixedTime), EditingPrecise);
+            return IsUtc ? $"{result}Z" : result;
         }
 
         /// <summary>

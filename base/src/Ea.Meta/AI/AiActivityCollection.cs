@@ -23,7 +23,7 @@ namespace Ea.AI;
 [XmlEnumerable(typeof(AiActivity), true)]
 public sealed class AiActivityCollection : IEnumerable<AiActivity>, IXmlEnumerable, ISecondaryMetaModelEnumerable, IReorderable
 {
-    private readonly AiAgent owner;
+    private readonly AiSkill owner;
     private readonly Dictionary<Comb, AiActivity> dictionary = new();
     private readonly List<AiActivity> list = new();
 
@@ -31,7 +31,7 @@ public sealed class AiActivityCollection : IEnumerable<AiActivity>, IXmlEnumerab
     /// 
     /// </summary>
     /// <param name="owner"></param>
-    internal AiActivityCollection(AiAgent owner)
+    internal AiActivityCollection(AiSkill owner)
     {
         this.owner = owner;
     }

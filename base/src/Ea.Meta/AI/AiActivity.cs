@@ -41,7 +41,7 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     /// 
     /// </summary>
     [XmlIgnore]
-    public AiAgent Parent
+    public AiSkill Parent
     {
         get;
         internal set;
@@ -222,6 +222,7 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
         DataSources.Initialize(runningContext);
         InitializeSelf(runningContext);
         InitializeBeforeApi(runningContext);
+        InitializeAfterApi(runningContext);
     }
 
     /// <summary>
@@ -263,6 +264,18 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    protected virtual void InitializeAfterApi(IRunningContext runningContext)
+    {
+        if (AfterApi != null)
+        {
+            AfterApi.Initialize(runningContext);
+        }
+    }
+
     #endregion
 
     #region 模型相关方法
@@ -273,7 +286,7 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     /// <returns></returns>
     protected override SecondaryMetaModelPathSegment CreatePathSegment()
     {
-        return SecondaryMetaModelPathSegment.Create(nameof(AiAgent.Activities), Plain.Serialize(Id));
+        return SecondaryMetaModelPathSegment.Create(nameof(AiSkill.Activities), Plain.Serialize(Id));
     }
 
     /// <summary>

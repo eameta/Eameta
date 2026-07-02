@@ -34,7 +34,6 @@ namespace Ea.Data.Source
         private Expression offset;
         private Expression upperLimit;
 
-        private Bentity bentity;
         private JoinSequence joinSequence;
 
         /// <summary>
@@ -79,7 +78,8 @@ namespace Ea.Data.Source
         [XmlIgnore]
         public Bentity Bentity
         {
-            get { return bentity; }
+            get;
+            private set;
         }
 
         /// <summary>
@@ -208,18 +208,18 @@ namespace Ea.Data.Source
             if (String.IsNullOrEmpty(SourcePrefix))
             {
                 // 直接数据表查询方式
-                bentity = runningContext.Service<IBentityService>().Get(EntityName);
+                Bentity = runningContext.Service<IBentityService>().Get(EntityName);
             }
             else
             {
                 // 已有数据源
                 // 找到起始数据表，并根据关联关系找到目的表
                 ExpressionResource parentExpressionResource = Parent.ExpressionResource;
-                bentity = parentExpressionResource.GetBySourcePrefix(SourcePrefix).GetSpec<Bentity>();
+                Bentity = parentExpressionResource.GetBySourcePrefix(SourcePrefix).GetSpec<Bentity>();
                 if (!String.IsNullOrEmpty(JoinPrefix))
                 {
-                    joinSequence = JoinSequence.Parse(runningContext.Service<IEntityService>().Configurator, bentity.EntityName, JoinPrefix);
-                    bentity = runningContext.Service<IBentityService>().Get(joinSequence.EndEntity.Name);
+                    joinSequence = JoinSequence.Parse(runningContext.Service<IEntityService>().Configurator, Bentity.EntityName, JoinPrefix);
+                    Bentity = runningContext.Service<IBentityService>().Get(joinSequence.EndEntity.Name);
                 }
             }
 

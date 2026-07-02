@@ -13,6 +13,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using Ea.Acting;
 using Ea.Data;
 using Ea.Data.Field;
 using Ea.Data.Spec;
@@ -59,6 +60,30 @@ namespace Ea.Tasking
 
         #endregion
 
+        #region 预定义行为
+
+        /// <summary>
+        /// 预定义行为字段
+        /// </summary>
+        public string BehaviorBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 预定义行为字段
+        /// </summary>
+        [XmlIgnore]
+        [FieldBfieldDescription(IsEmptiable = false)]
+        public PredefinedBehaviorBfield BehaviorBfield
+        {
+            get;
+            private set;
+        }
+
+        #endregion
+
         #region 状态
 
         /// <summary>
@@ -73,7 +98,7 @@ namespace Ea.Tasking
         /// <summary>
         /// 状态字段
         /// </summary>
-        [EnumBfieldDescription(typeof(TaskStatus), InitialValue = "Created", IsEmptiable = true)]
+        [EnumBfieldDescription(typeof(TaskStatus), InitialValue = "0", IsEmptiable = true)]
         public EnumBfield StatusBfield
         {
             get;
@@ -140,7 +165,7 @@ namespace Ea.Tasking
         /// <summary>
         /// 创建时间字段
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, IsUtc = true)]
         public DateTimeBfield CreatedTimeBfield
         {
             get;
@@ -163,7 +188,7 @@ namespace Ea.Tasking
         /// <summary>
         /// 下次可执行时间字段（默认为最大值，即默认无下次执行时间）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "2999-12-31")]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, IsUtc = true, InitialValue = "DateTime(\"2999-01-01\")")]
         public DateTimeBfield NextRunTimeBfield
         {
             get;
@@ -186,7 +211,7 @@ namespace Ea.Tasking
         /// <summary>
         /// 锁定时间（抢占时设置）字段（默认为最小值，即默认不锁定）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "1900-01-01")]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, IsUtc = true, InitialValue = "DateTime(\"1900-01-01\")")]
         public DateTimeBfield LockTimeBfield
         {
             get;
@@ -209,7 +234,7 @@ namespace Ea.Tasking
         /// <summary>
         /// 最后心跳时间（长任务续约用）字段（默认为最小值，即默认无心跳）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "1900-01-01")]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, IsUtc = true, InitialValue = "DateTime(\"1900-01-01\")")]
         public DateTimeBfield HeartbeatTimeBfield
         {
             get;
@@ -232,7 +257,7 @@ namespace Ea.Tasking
         /// <summary>
         /// 完成时间字段（默认为最大值，即默认没有完成）
         /// </summary>
-        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "2999-12-31")]
+        [DateTimeBfieldDescription(DateTimePrecise.Second, IsUtc = true, InitialValue = "DateTime(\"2999-01-01\")")]
         public DateTimeBfield FinishTimeBfield
         {
             get;

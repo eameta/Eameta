@@ -3140,18 +3140,6 @@ AES加密
   <data name="Enum_Ea_UsualText_UsualQuery" xml:space="preserve">
     <value>常用查询</value>
   </data>
-  <data name="Type_Ea_AI_AiAgent" xml:space="preserve">
-    <value>AI智能体</value>
-  </data>
-  <data name="Type_Ea_AI_IAiAgentService" xml:space="preserve">
-    <value>AI智能体服务</value>
-  </data>
-  <data name="Type_Ea_AI_AiActivity" xml:space="preserve">
-    <value>AI步骤</value>
-  </data>
-  <data name="Property_Ea_AI_AiAgent_Activities" xml:space="preserve">
-    <value>步骤</value>
-  </data>
   <data name="Type_Ea_AI_AiTool" xml:space="preserve">
     <value>AI工具</value>
   </data>
@@ -3167,15 +3155,6 @@ AES加密
   <data name="Type_Ea_AI_AiAccountGroup" xml:space="preserve">
     <value>AI账号组</value>
   </data>
-  <data name="Property_Ea_AI_AiAgent_AccountGroup" xml:space="preserve">
-    <value>账号组</value>
-  </data>
-  <data name="Property_Ea_AI_AiAgent_AccountGroupId" xml:space="preserve">
-    <value>账号组</value>
-  </data>
-  <data name="Property_Ea_AI_AiActivity_DataSources" xml:space="preserve">
-    <value>数据源</value>
-  </data>
   <data name="Enum_Ea_NullableBoolean_True" xml:space="preserve">
     <value>真</value>
   </data>
@@ -3184,9 +3163,6 @@ AES加密
   </data>
   <data name="Enum_Ea_NullableBoolean_Null" xml:space="preserve">
     <value>未定</value>
-  </data>
-  <data name="Property_Ea_AI_AiAgent_SourceDeclaration" xml:space="preserve">
-    <value>数据源声明</value>
   </data>
   <data name="TypeRes_Ea_Acting_ActionSet_IsAsync_true" xml:space="preserve">
     <value>异步</value>

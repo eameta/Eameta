@@ -439,6 +439,24 @@ namespace Ea.Expressive
         }
 
         /// <summary>
+        /// IN
+        /// </summary>
+        /// <param name="variableName"></param>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public static Expression In(string variableName, Array values)
+        {
+            ArgumentValidation.CheckNull(nameof(variableName), variableName);
+            ArgumentValidation.CheckNull(nameof(values), values);
+            Expression[] valueExpressions = new Expression[values.Length];
+            for (int i = 0; i < values.Length; i++)
+            {
+                valueExpressions[i] = ValueExpression.Create(values.GetValue(i));
+            }
+            return new InExpression(new VariableExpression(variableName), valueExpressions);
+        }
+
+        /// <summary>
         /// ´óÓÚ
         /// </summary>
         /// <param name="variableName"></param>
@@ -448,6 +466,10 @@ namespace Ea.Expressive
         {
             ArgumentValidation.CheckNull(nameof(variableName), variableName);
             ArgumentValidation.CheckNull(nameof(value), value);
+            if (value is Array array)
+            {
+                return In(variableName, array);
+            }
             return new GtExpression(new VariableExpression(variableName), ValueExpression.Create(value));
         }
 

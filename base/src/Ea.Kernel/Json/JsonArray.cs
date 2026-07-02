@@ -35,6 +35,19 @@ namespace Ea.Json
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="index"></param>
+        /// <param name="jsonObject"></param>
+        /// <returns></returns>
+        public JsonArray Insert(int index, JsonObject jsonObject)
+        {
+            ArgumentValidation.CheckNull(nameof(jsonObject), jsonObject);
+            list.Insert(index, jsonObject);
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="jsonObject"></param>
         /// <returns></returns>
         public JsonArray Add(JsonObject jsonObject)

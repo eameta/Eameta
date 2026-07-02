@@ -470,9 +470,9 @@ namespace Ea
 
             tempDir = new TemporaryDirectoryManager(properties.TempDirectory);
             thumbDir = new ThumbManager(properties.ThumbDirectory);
-            plain = new Plain(this);
             concurrentObjectPool = new ConcurrentObjectPool();
             typeIdCache = new ConcurrentDictionary<Type, Comb>();
+            plain = new Plain(this);
 
             resourceManager = new ResourceManager(this);
             configurationManager = new EaConfigurationManager(properties);
@@ -629,9 +629,8 @@ namespace Ea
         {
             // 忽略Serilog和NLog
             // 忽略资源加载
-            if (assemblyName.Name == "Serilog"
-                || assemblyName.Name == "NLog"
-                || assemblyName.Name.EndsWith(".resources"))
+            if (assemblyName.Name.EndsWith(".resources")
+                || !assemblyName.Name.StartsWith("Ea."))
             {
                 return true;
             }
@@ -795,7 +794,7 @@ namespace Ea
             {
                 throw new CodeException("HttpClientFactory is not set, it can't create HttpClient.");
             }
-            return httpClientFactory.CreateClient();
+            return httpClientFactory.CreateClient(ProductKey);
         }
 
         /// <summary>

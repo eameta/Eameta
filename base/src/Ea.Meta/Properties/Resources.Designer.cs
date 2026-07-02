@@ -1357,11 +1357,29 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 模型 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiAccountBentitySpec_ModelBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiAccountBentitySpec_ModelBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 名称 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_AI_AiAccountBentitySpec_NameBfield {
             get {
                 return ResourceManager.GetString("Property_Ea_AI_AiAccountBentitySpec_NameBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 URL地址 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiAccountBentitySpec_UrlBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiAccountBentitySpec_UrlBfield", resourceCulture);
             }
         }
         
@@ -1393,11 +1411,29 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 插入历史对话 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiChatActivity_EnableHistoryChat {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_EnableHistoryChat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 最大生成长度 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_AI_AiChatActivity_MaxTokens {
             get {
                 return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_MaxTokens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 工具（必选） 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiChatActivity_RequiredTool {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_RequiredTool", resourceCulture);
             }
         }
         
@@ -1443,6 +1479,114 @@ namespace Ea.Properties {
         internal static string Property_Ea_AI_AiChatActivity_UserInput {
             get {
                 return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_UserInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 输出文本组装 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiFuncTextBuildingTool_Output {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiFuncTextBuildingTool_Output", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 函数参数集 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiFuncTool_Args {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiFuncTool_Args", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 函数名 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiFuncTool_Name {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiFuncTool_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 参数说明 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiFuncToolArg_Description {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiFuncToolArg_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 参数名 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiFuncToolArg_Name {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiFuncToolArg_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 必填 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiFuncToolArg_Required {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiFuncToolArg_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 账号组 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiSkill_AccountGroup {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiSkill_AccountGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 账号组 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiSkill_AccountGroupId {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiSkill_AccountGroupId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 步骤 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiSkill_Activities {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiSkill_Activities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数据源声明 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiSkill_SourceDeclaration {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiSkill_SourceDeclaration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 说明 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiTool_Description {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiTool_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模块 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiTool_Module {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiTool_Module", resourceCulture);
             }
         }
         
@@ -2506,216 +2650,216 @@ namespace Ea.Properties {
         /// <summary>
         ///   查找类似 备注 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_CommentBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_CommentBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_CommentBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_CommentBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 当前项 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_CurrentItemBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_CurrentItemBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_CurrentItemBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_CurrentItemBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 结束时间 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_EndBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_EndBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_EndBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_EndBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 错误信息 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_ErrorMsgBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_ErrorMsgBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_ErrorMsgBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_ErrorMsgBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 首项 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_FirstItemBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_FirstItemBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_FirstItemBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_FirstItemBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 忽略错误项 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_IgnoreItemErrorBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_IgnoreItemErrorBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_IgnoreItemErrorBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_IgnoreItemErrorBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 有错误 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_IsErrorBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_IsErrorBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_IsErrorBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_IsErrorBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 完成项数 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemCompletedCountBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_ItemCompletedCountBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemCompletedCountBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_ItemCompletedCountBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 失败项数 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemFailureCountBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_ItemFailureCountBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemFailureCountBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_ItemFailureCountBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 项数 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemTotalBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_ItemTotalBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_ItemTotalBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_ItemTotalBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 准备结束时间 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareEndBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_PrepareEndBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareEndBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_PrepareEndBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 准备开始时间 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareStartBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_PrepareStartBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_PrepareStartBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_PrepareStartBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 序列化内容 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_SerializationBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_SerializationBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_SerializationBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_SerializationBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 开始时间 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskBentitySpec_StartBfield {
+        internal static string Property_Ea_Batch_BatchProcessingBentitySpec_StartBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskBentitySpec_StartBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingBentitySpec_StartBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 内容 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ContentBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_ContentBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ContentBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_ContentBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 结束时间 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_EndBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_EndBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_EndBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_EndBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 错误信息 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ErrorMsgBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_ErrorMsgBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_ErrorMsgBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_ErrorMsgBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 是否结束 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsCompletedBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_IsCompletedBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsCompletedBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_IsCompletedBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 有错误 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsErrorBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_IsErrorBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_IsErrorBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_IsErrorBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 下一项 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_NextBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_NextBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_NextBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_NextBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 序数 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_OrdinalBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_OrdinalBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_OrdinalBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_OrdinalBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 开始时间 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_StartBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_StartBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_StartBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_StartBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 所属任务 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TaskBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_TaskBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TaskBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_TaskBfield", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 耗时 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TimeconsumingBfield {
+        internal static string Property_Ea_Batch_BatchProcessingItemBentitySpec_TimeconsumingBfield {
             get {
-                return ResourceManager.GetString("Property_Ea_Background_Tasking_BgTaskItemBentitySpec_TimeconsumingBfield", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Batch_BatchProcessingItemBentitySpec_TimeconsumingBfield", resourceCulture);
             }
         }
         
@@ -2761,6 +2905,15 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_AbstractDateTimeBfield_FixedTime {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_AbstractDateTimeBfield_FixedTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 协调世界时 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_AbstractDateTimeBfield_IsUtc {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_AbstractDateTimeBfield_IsUtc", resourceCulture);
             }
         }
         
@@ -6254,6 +6407,114 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 预定义行为 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_BehaviorBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_BehaviorBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 备注 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_CommentBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_CommentBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 创建时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_CreatedTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_CreatedTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 错误内容 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_ErrorMsgBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_ErrorMsgBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 完成时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_FinishTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_FinishTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最后心跳时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_HeartbeatTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_HeartbeatTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 锁定时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_LockTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_LockTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大重试次数 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_MaxRetryCountBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_MaxRetryCountBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下次可执行时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_NextRunTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_NextRunTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 载荷 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_PayloadBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_PayloadBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 已重试次数 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_RetryCountBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_RetryCountBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 状态 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Tasking_TaskBentitySpec_StatusBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Tasking_TaskBentitySpec_StatusBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 字段 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Text_TextBuildingBfieldNode_Bfield {
@@ -6533,11 +6794,65 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 AI步骤 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiActivity {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiActivity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 AI对话补全步骤 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_AI_AiChatActivity {
             get {
                 return ResourceManager.GetString("Type_Ea_AI_AiChatActivity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI文本生成函数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiFuncTextBuildingTool {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiFuncTextBuildingTool", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI函数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiFuncTool {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiFuncTool", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI函数参数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiFuncToolArg {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiFuncToolArg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI技能 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiSkill {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiSkill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI工具 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_AI_AiTool {
+            get {
+                return ResourceManager.GetString("Type_Ea_AI_AiTool", resourceCulture);
             }
         }
         
@@ -7046,20 +7361,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 后台任务 的本地化字符串。
+        ///   查找类似 批处理 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Background_Tasking_BgTaskBentitySpec {
+        internal static string Type_Ea_Batch_BatchProcessingBentitySpec {
             get {
-                return ResourceManager.GetString("Type_Ea_Background_Tasking_BgTaskBentitySpec", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_Batch_BatchProcessingBentitySpec", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   查找类似 后台任务子项 的本地化字符串。
+        ///   查找类似 批处理子项 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Background_Tasking_BgTaskItemBentitySpec {
+        internal static string Type_Ea_Batch_BatchProcessingItemBentitySpec {
             get {
-                return ResourceManager.GetString("Type_Ea_Background_Tasking_BgTaskItemBentitySpec", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_Batch_BatchProcessingItemBentitySpec", resourceCulture);
             }
         }
         
@@ -9400,6 +9715,15 @@ namespace Ea.Properties {
         internal static string Type_Ea_Scheduling_ScheduleTime {
             get {
                 return ResourceManager.GetString("Type_Ea_Scheduling_ScheduleTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 任务 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Tasking_TaskBentitySpec {
+            get {
+                return ResourceManager.GetString("Type_Ea_Tasking_TaskBentitySpec", resourceCulture);
             }
         }
         

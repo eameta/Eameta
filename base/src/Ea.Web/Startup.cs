@@ -18,6 +18,7 @@ using Ea.Scheduling;
 using Ea.Web.Authentication;
 using Ea.Web.Authentication.Sso;
 using Ea.Web.Configuration;
+using Ea.Web.Logging;
 using Ea.Web.Mold;
 using Ea.Web.Responsive;
 using Microsoft.AspNetCore.Builder;
@@ -123,8 +124,12 @@ public class Startup
             x.ValueLengthLimit = Int32.MaxValue;
         });
 
-        services.AddHttpClient()
-            .AddScoped<IUrlCheckHelper, UrlCheckHelper>();
+        services.AddTransient<LoggingHttpHandler>();
+
+        services.AddHttpClient(Kernel.ProductKey)
+            .AddHttpMessageHandler<LoggingHttpHandler>();
+
+        services.AddScoped<IUrlCheckHelper, UrlCheckHelper>();
 
         services.AddControllers();
 

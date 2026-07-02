@@ -382,7 +382,7 @@ namespace Ea.Data.Engine
             if (!Expression.IsNullOrEmpty(condition))
             {
                 ICriteria criteria = daoImpl.CreateCriteria(entity.Name);
-                builder.AddWhereFragment(ExpressionSqlAdapterManager.ToSqlString(factory, criteria, SqlOptions.Empty, condition).ToString());
+                builder.AddWhereFragment(ExpressionSqlAdapterManager.ToSqlString(factory, criteria, new SqlOptions(true), condition));
             }
 
             return builder;

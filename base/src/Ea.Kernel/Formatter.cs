@@ -265,6 +265,8 @@ namespace Ea
 
         #endregion
 
+        #region 截短字符串
+
         /// <summary>
         /// 截短字符串
         /// </summary>
@@ -286,6 +288,8 @@ namespace Ea
             }
             return text;
         }
+
+        #endregion
 
         /// <summary>
         /// 

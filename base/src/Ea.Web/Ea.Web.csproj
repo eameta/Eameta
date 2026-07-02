@@ -1702,7 +1702,6 @@
     <None Remove="Resources\Ea.PageLoading.js" />
     <None Remove="Resources\Ea.SourceViewer.js" />
     <None Remove="Resources\Ea.Toast.js" />
-    <None Remove="Resources\Ea.UI.bgTaskButton.js" />
     <None Remove="Resources\Ea.UI.OneDimCellPanel.js" />
     <None Remove="Resources\Ea.UI.SelectTransfer.js" />
     <None Remove="Resources\Ea.UI.Switch.js" />
@@ -3632,7 +3631,7 @@
     <EmbeddedResource Include="Resources\Ea.Data.DecimalBfieldInput.js" />
     <EmbeddedResource Include="Resources\Ea.Data.TextBfieldInput.js" />
     <EmbeddedResource Include="Resources\Ea.PageLoading.js" />
-    <EmbeddedResource Include="Resources\Ea.UI.bgTaskButton.js" />
+    <EmbeddedResource Include="Resources\Ea.UI.bpButton.js" />
     <EmbeddedResource Include="Resources\jedate.css" />
     <EmbeddedResource Include="Resources\jedate.js" />
     <EmbeddedResource Include="Resources\jedate.min.js" />
@@ -4563,6 +4562,8 @@
     <Folder Include="Captcha\" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" Version="6.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="10.0.0" />
     <PackageReference Include="Nito.AsyncEx.Coordination" Version="5.1.2" />
   </ItemGroup>
   <ItemGroup>

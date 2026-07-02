@@ -999,9 +999,9 @@ namespace Ea.Data
                 public bool TryGet(IRunningContext runningContext, string sourcePrefix, out IVariableSource variableSource)
                 {
                     object value;
-                    if(!string.IsNullOrEmpty(sourcePrefix) && dataContext.InternalTryGetByGlobalName(sourcePrefix, out value))
+                    if(!string.IsNullOrEmpty(sourcePrefix) && dataContext.InternalTryGetByGlobalName(sourcePrefix, out value) && value is IVariableSource vs)
                     {
-                        variableSource = (IVariableSource) value;
+                        variableSource = vs;
                         return true;
                     }
 

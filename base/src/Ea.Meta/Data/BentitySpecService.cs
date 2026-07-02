@@ -235,7 +235,14 @@ namespace Ea.Data
                 if (!typeDictionary.ContainsKey(specType))
                 {
                     BentitySpec bentitySpec = kernel.CreateInstance<BentitySpec>(specType);
-                    ((IPrimaryMetaModel)bentitySpec).Initialize(runningContext);
+                    try
+                    {
+                        ((IPrimaryMetaModel)bentitySpec).Initialize(runningContext);
+                    }
+                    catch
+                    {
+                        // 忽略空创建的表规格
+                    }
                     AddBentitySpec(bentitySpec);
                 }
             }

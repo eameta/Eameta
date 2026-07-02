@@ -127,6 +127,21 @@ namespace Ea.Data.SqlCommand
         /// </summary>
         /// <param name="whereSql"></param>
         /// <returns></returns>
+        public SqlStringOfUpdateBuilder AddWhereFragment(SqlString whereSql)
+        {
+            if (whereSql != null)
+            {
+                where.Add(whereSql);
+            }
+
+            return this;
+        }
+
+        /// <summary>
+        /// 加入一个 <c>Where</c> 语句片断
+        /// </summary>
+        /// <param name="whereSql"></param>
+        /// <returns></returns>
         public SqlStringOfUpdateBuilder AddWhereFragment(string whereSql)
         {
             if (!String.IsNullOrEmpty(whereSql))
@@ -171,8 +186,8 @@ namespace Ea.Data.SqlCommand
         {
             SqlStringBuilder builder = new SqlStringBuilder();
             BuildUpdateSet(builder, tableAlias ?? tableName);
-            builder.Add(select);
             BuildReturning(builder);
+            builder.Add(select);
             return builder.ToSqlString();
         }
 
@@ -184,6 +199,8 @@ namespace Ea.Data.SqlCommand
         {
             SqlStringBuilder builder = new SqlStringBuilder();
             BuildUpdateSet(builder, tableName);
+
+            BuildReturning(builder);
 
             bool first = true;
             if (where.Count > 0)
@@ -203,8 +220,6 @@ namespace Ea.Data.SqlCommand
                     builder.Add(whereString, null, null, null, false);
                 }
             }
-
-            BuildReturning(builder);
 
             return builder.ToSqlString();
         }

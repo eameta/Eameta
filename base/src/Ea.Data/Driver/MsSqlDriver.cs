@@ -646,6 +646,11 @@ namespace Ea.Data.Driver
         /// <summary>
         /// 
         /// </summary>
+        public override ReturningType ReturningType => ReturningType.OutputInserted;
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="ex"></param>
         /// <returns></returns>
         public override bool IsUniqueConstraintViolation(DbException ex)

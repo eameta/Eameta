@@ -39,5 +39,14 @@ namespace Ea.Data.Field
         {
             get { return precise; }
         }
+
+        /// <summary>
+        /// 是否为协调世界时
+        /// </summary>
+        public bool IsUtc
+        {
+            get;
+            set;
+        }
     }
 }

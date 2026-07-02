@@ -42,11 +42,11 @@ public static class TaskInstanceExtensions
 
         if (predefinedBehavior.IsAsync)
         {
-            //await predefinedBehavior.ActionSet.ExecuteAsync(runningContext, expressionContext);
+            await predefinedBehavior.ExecuteAsync(runningContext, expressionContext);
         }
         else
         {
-            //predefinedBehavior.ActionSet.Execute(runningContext, expressionContext);
+            predefinedBehavior.Execute(runningContext, expressionContext);
         }
     }
 

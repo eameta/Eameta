@@ -51,19 +51,19 @@ namespace Ea.Web.Data.Computing.NumericOffset
             ButtonsBar bottom = ButtonsBar.CreateBottom();
             body.Controls.Add(bottom);
 
-            NumericOffsetEnsureTargetBgTaskButton ensureTargetButton = new NumericOffsetEnsureTargetBgTaskButton();
+            NumericOffsetEnsureTargetBatchProcessingButton ensureTargetButton = new NumericOffsetEnsureTargetBatchProcessingButton();
             ensureTargetButton.AddDataBinding(delegate (Control control, NumericOffsetTarget not)
             {
-                control.As<NumericOffsetEnsureTargetBgTaskButton>().EntityName = not.TargetEntityName;
+                control.As<NumericOffsetEnsureTargetBatchProcessingButton>().EntityName = not.TargetEntityName;
             });
             ensureTargetButton.Append(new HtmlText("确保生成偏移目标"));
             bottom.Right.Append(ensureTargetButton);
 
             //
-            EdataBgTaskButton<NumericOffsetRecomputeBgTask> recomputeButton = new EdataBgTaskButton<NumericOffsetRecomputeBgTask>();
+            EdataBatchProcessingButton<NumericOffsetRecomputeBatchProcessing> recomputeButton = new EdataBatchProcessingButton<NumericOffsetRecomputeBatchProcessing>();
             recomputeButton.AddDataBinding(delegate(Control control, NumericOffsetTarget not)
             {
-                control.As<EdataBgTaskButton<NumericOffsetRecomputeBgTask>>().EntityName = not.TargetEntityName;
+                control.As<EdataBatchProcessingButton<NumericOffsetRecomputeBatchProcessing>>().EntityName = not.TargetEntityName;
             });
             recomputeButton.Append(new HtmlText("重算偏移"));
             bottom.Right.Append(recomputeButton);

@@ -71,6 +71,29 @@ namespace Ea.Expressive
         }
 
         /// <summary>
+        /// 是否指定参数发源于此
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public bool IsSourceFrom(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return false;
+            }
+
+            foreach (IExpressionResourceProvider provider in owner.Providers)
+            {
+                if (provider.Parameters != null && provider.Parameters.TryGet(name, out _))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>

@@ -43,15 +43,22 @@ public sealed class TaskExecutor
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="taskId"></param>
+    /// <param name="skipAcquiring">是否跳过任务抢占</param>
     /// <returns></returns>
-    public async Task ExecuteAsync(IRunningContext runningContext, Comb taskId)
+    public async Task ExecuteAsync(IRunningContext runningContext, Comb taskId, bool skipAcquiring)
     {
         // ========== 阶段一：抢占任务（短事务）==========
-        var acquired = await TryAcquireTaskAsync(runningContext, taskId);
-        if (!acquired)
+        if (!skipAcquiring)
         {
-            // 未抢占成功，说明已被其他节点处理
-            return;
+            var acquired = await TryAcquireTaskAsync(runningContext, taskId);
+            if (!acquired)
+            {
+                // 未抢占成功，说明已被其他节点处理
+                Logger.Info($"任务抢占失败{taskId}");
+                return;
+            }
+            // 任务抢占成功
+            Logger.Info($"任务抢占成功{taskId}");
         }
 
         // ========== 阶段二：执行业务逻辑（无锁）==========
@@ -70,11 +77,12 @@ public sealed class TaskExecutor
         }
         catch (Exception ex)
         {
+            Logger.Error($"任务执行发生异常{taskId}", ex);
             // 执行失败，根据重试次数决定状态
             var task = await runningContext.Service<ITaskService>().GetAsync(runningContext, taskId);
             if (task.RetryCount >= task.MaxRetryCount)
             {
-                await UpdateTaskStatusAsync(runningContext, taskId, TaskStatus.Dead, ex.Message);
+                await UpdateTaskStatusAsync(runningContext, taskId, TaskStatus.Dead, ex);
             }
             else
             {
@@ -151,7 +159,7 @@ public sealed class TaskExecutor
     /// <param name="status"></param>
     /// <param name="error"></param>
     /// <returns></returns>
-    private async Task UpdateTaskStatusAsync(IRunningContext runningContext, Comb taskId, TaskStatus status, string error)
+    private async Task UpdateTaskStatusAsync(IRunningContext runningContext, Comb taskId, TaskStatus status, Exception error)
     {
         DataKey dataKey = new DataKey(bentitySpec.Bentity.Entity.Sn, taskId);
 
@@ -165,7 +173,7 @@ public sealed class TaskExecutor
         }
         else
         {
-            fieldNameValues[bentitySpec.ErrorMsgBfield.EntityFieldName] = error;
+            fieldNameValues[bentitySpec.ErrorMsgBfield.EntityFieldName] = error != null ? EaException.MessageAndStack(error) : null;
             fieldNameValues[bentitySpec.LockTimeBfield.EntityFieldName] = DateTimeUtil.MinValue;
         }
 
@@ -232,7 +240,7 @@ public sealed class TaskExecutor
         fieldNameValues[bentitySpec.RetryCountBfield.EntityFieldName] = taskInstance.RetryCount + 1;
         fieldNameValues[bentitySpec.NextRunTimeBfield.EntityFieldName] = nextRunTime;
         fieldNameValues[bentitySpec.LockTimeBfield.EntityFieldName] = DateTimeUtil.MinValue;
-        fieldNameValues[bentitySpec.ErrorMsgBfield.EntityFieldName] = ex.Message;
+        fieldNameValues[bentitySpec.ErrorMsgBfield.EntityFieldName] = EaException.MessageAndStack(ex);
 
         await runningContext.Actuator<IDao>().UpdateAsync(dataKey, fieldNameValues, null);
     }

@@ -46,6 +46,34 @@ namespace Ea.Expressive
         }
 
         /// <summary>
+        /// 原位设置参数值（即在参数声明的地方设置）
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        public void SetOriginal(string name, object value)
+        {
+            ArgumentValidation.CheckNull(nameof(name), name);
+            SetOriginalImpl(name, value);
+        }
+
+        /// <summary>
+        /// 原位设置参数值（即在参数声明的地方设置）
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        private void SetOriginalImpl(string name, object value)
+        {
+            if (owner.Resource.Parameters.IsSourceFrom(name))
+            {
+                dictionary[name] = value;
+                return;
+            }
+
+            var parent = owner.Parent?.Parameters;
+            parent?.SetOriginalImpl(name, value);
+        }
+
+        /// <summary>
         /// 替换参数值，找到参数值的源，替换源值
         /// </summary>
         /// <param name="name"></param>
@@ -92,7 +120,15 @@ namespace Ea.Expressive
                 DataItemResourceMapping dirm;
                 if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(name, out dirm))
                 {
-                    return owner.Original.Parameters.Get(runningContext, dirm.GlobalName);
+                    if (dirm.IsExpression)
+                    {
+                        // 计算表达式
+                        return dirm.Expression.Evaluate(runningContext, owner.Original, dirm.MappedType);
+                    }
+                    else
+                    {
+                        return owner.Original.Parameters.Get(runningContext, dirm.GlobalName);
+                    }
                 }
                 else
                 {
@@ -145,7 +181,16 @@ namespace Ea.Expressive
                 DataItemResourceMapping dirm;
                 if (owner.Resource.Mapping.Items.TryGetByMappedGlobalName(name, out dirm))
                 {
-                    return owner.Original.Parameters.TryGet(runningContext, dirm.GlobalName, out value);
+                    if (dirm.IsExpression)
+                    {
+                        // 计算表达式
+                        value = dirm.Expression.Evaluate(runningContext, owner.Original, dirm.MappedType);
+                        return true;
+                    }
+                    else
+                    {
+                        return owner.Original.Parameters.TryGet(runningContext, dirm.GlobalName, out value);
+                    }
                 }
                 else
                 {

@@ -26,12 +26,12 @@ namespace Ea.Data.Expressive.Patterned
         /// <param name="types"></param>
         protected override void AddSupportTypes(List<Type> types)
         {
-            types.Add(typeof (LtExpression));
-            types.Add(typeof (LeExpression));
-            types.Add(typeof (GtExpression));
-            types.Add(typeof (GeExpression));
-            types.Add(typeof (EqExpression));
-            types.Add(typeof (NeExpression));
+            types.Add(typeof(LtExpression));
+            types.Add(typeof(LeExpression));
+            types.Add(typeof(GtExpression));
+            types.Add(typeof(GeExpression));
+            types.Add(typeof(EqExpression));
+            types.Add(typeof(NeExpression));
         }
 
         /// <summary>

@@ -42,11 +42,11 @@ namespace Ea.Web.Data.Maintain
 
             ButtonsBar bottom = CreateFoot(body.Controls);
 
-            new EdataBgTaskButton<EdataBatchDeleteBgTask>()
+            new EdataBatchProcessingButton<EdataBatchDeleteBatchProcessing>()
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnDanger)
                 .AddDataBinding(delegate (Control control, QueryConditions qc)
                 {
-                    EdataBgTaskButton<EdataBatchDeleteBgTask> button = control.As<EdataBgTaskButton<EdataBatchDeleteBgTask>>();
+                    EdataBatchProcessingButton<EdataBatchDeleteBatchProcessing> button = control.As<EdataBatchProcessingButton<EdataBatchDeleteBatchProcessing>>();
                     button.EntityName = qc.EntityName;
                     button.Condition = qc.BuildCondition();
                 })

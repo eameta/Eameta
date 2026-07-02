@@ -9,11 +9,11 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Expressive;
 using Ea.Meta;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
@@ -155,6 +155,23 @@ namespace Ea.Data
         public string GlobalName
         {
             get { return globalName ??= DataItemResource.BuildGlobalName(IsMulti, OwnerId, MappedType, ItemKey); }
+        }
+
+        /// <summary>
+        /// 表达式（与数据资源项任选其一，有表达式时优先用表达式，否则用数据资源项）
+        /// </summary>
+        public Expression Expression
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 是否为表达式
+        /// </summary>
+        public bool IsExpression
+        {
+            get => !Expression.IsNullOrEmpty(Expression);
         }
 
         /// <summary>

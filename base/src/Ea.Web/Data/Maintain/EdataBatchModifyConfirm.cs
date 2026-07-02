@@ -113,16 +113,16 @@ namespace Ea.Web.Data.Maintain
 
             ButtonsBar bottom = CreateFoot(Controls);
 
-            new EdataBgTaskButton<BatchModificationBgTask>()
+            new EdataBatchProcessingButton<BatchModificationBatchProcessing>()
                 .AddDataBinding((dataContext, control) =>
                 {
-                    EdataBgTaskButton<BatchModificationBgTask> button = control.As<EdataBgTaskButton<BatchModificationBgTask>>();
+                    EdataBatchProcessingButton<BatchModificationBatchProcessing> button = control.As<EdataBatchProcessingButton<BatchModificationBatchProcessing>>();
                     QueryConditions qc = dataContext.Get<QueryConditions>();
                     button.EntityName = qc.EntityName;
                     button.Condition = qc.BuildCondition();
 
                     BatchModification batchModification = dataContext.Get<BatchModification>();
-                    BatchModificationBgTask task = EdataBgTask.Create<BatchModificationBgTask>(control.RunningContext, t => t.Modification = batchModification);
+                    BatchModificationBatchProcessing task = EdataBatchProcessing.Create<BatchModificationBatchProcessing>(control.RunningContext, t => t.Modification = batchModification);
                     button.TaskId = task.Id;
                 })
                 .Append(new HtmlText("执行批量修改"))
