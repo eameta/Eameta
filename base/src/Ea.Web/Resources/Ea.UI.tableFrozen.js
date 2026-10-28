@@ -23,10 +23,10 @@
         }
 
         var thead = table.children('thead');
-        // 纵向滚动条宽度
-        let vScrollbarWidth = getVerticalScrollbarWidth(container.get(0));
-        // container.prop('scrollHeight') - table.height() 是table底边距
-        var containerScrollHeight = table.height();
+        // 纵向滚动条宽度（表行数量变化时会变，在 refreshLayout 中重算）
+        let vScrollbarWidth = 0;
+        // 表格高度（表脚冻结的基准，在 refreshLayout 中重算）
+        let containerScrollHeight = 0;
         var tfoot = table.children('tfoot');
         // var tbody = table.children('tbody');
         //debugger;
@@ -47,51 +47,73 @@
 
         var leftColCells = [];
         var rightColCells = [];
-        if (leftColCount > 0 || rightColCount > 0) {
+
+        // 收集冻结格：动态表格（如 Ea.Data.DynamicTable）的行是运行时增删的，因此必须支持重建集合
+        function collectFrozenCells() {
+            leftColCells = [];
+            rightColCells = [];
+            if (leftColCount <= 0 && rightColCount <= 0) return;
             table.children('thead,tbody,tfoot').children('tr').each(function () {
+                // 提示空行只有一个跨列格，不参与冻结列计算
+                if ($(this).hasClass('ea-empty-row')) return;
                 var cells = $(this).children('td,th');
                 cells.each(function (index, cell) {
                     if (index < leftColCount) leftColCells.push(cell);
                     if (index >= cells.length - rightColCount) rightColCells.push(cell);
                 });
-            })
+            });
+        }
+
+        // 重建冻结格集合与相关度量，并按当前滚动位置立即应用冻结
+        // （表格行数变化后由 eatableresize 事件触发）
+        function refreshLayout() {
+            vScrollbarWidth = getVerticalScrollbarWidth(container.get(0));
+            containerScrollHeight = table.height();
+            collectFrozenCells();
+            applyFrozen(true);
         }
 
         let ticking = false;
         let lastOffset = {};
+
+        // 按当前滚动位置应用冻结
+        function applyFrozen(force) {
+            let offset = hasContainer
+                ? { left: container.scrollLeft(), top: container.scrollTop() }
+                : { left: $(document).scrollLeft(), top: $(document).scrollTop() };
+            // 起点，有容器时为0，无容器时为表格的起始坐标
+            let start = hasContainer
+                ? { left: 0, top: 0 }
+                : table.position();
+
+            if (force || offset.top !== lastOffset.top)
+                if (offset.top > start.top) {
+                    head_frozen(thead, offset.top - start.top);
+                    if (hasContainer) foot_frozen(tfoot, offset.top, container, containerScrollHeight);
+                } else {
+                    head_frozen(thead, 0);
+                    if (hasContainer) foot_frozen(tfoot, 0, container, containerScrollHeight);
+                }
+
+            if ((leftColCount > 0 || rightColCount > 0) && (force || offset.left !== lastOffset.left))
+                //console.log('left');
+                if (offset.left > start.left) {
+                    if (leftColCount > 0) leftCols_frozen(leftColCells, offset.left - start.left);
+                    if (rightColCount > 0) rightCols_frozen(rightColCells, offset.left, container, vScrollbarWidth);
+                } else {
+                    if (leftColCount > 0) leftCols_frozen(leftColCells, 0);
+                    if (rightColCount > 0) rightCols_frozen(rightColCells, 0, container, vScrollbarWidth);
+                }
+
+            lastOffset = offset;
+        }
+
         function scrollHandler(force) {
             if (ticking && !force) return;
             ticking = true;
 
             requestAnimationFrame(() => {
-                let offset = hasContainer
-                    ? { left: container.scrollLeft(), top: container.scrollTop() }
-                    : { left: $(document).scrollLeft(), top: $(document).scrollTop() };
-                // 起点，有容器时为0，无容器时为表格的起始坐标
-                let start = hasContainer
-                    ? { left: 0, top: 0 }
-                    : table.position();
-
-                if (offset.top !== lastOffset.top)
-                    if (offset.top > start.top) {
-                        head_frozen(thead, offset.top - start.top);
-                        if (hasContainer) foot_frozen(tfoot, offset.top, container, containerScrollHeight);
-                    } else {
-                        head_frozen(thead, 0);
-                        if (hasContainer) foot_frozen(tfoot, 0, container, containerScrollHeight);
-                    }
-
-                if ((leftColCount > 0 || rightColCount > 0) && (offset.left !== lastOffset.left || force))
-                    //console.log('left');
-                    if (offset.left > start.left) {
-                        if (leftColCount > 0) leftCols_frozen(leftColCells, offset.left - start.left);
-                        if (rightColCount > 0) rightCols_frozen(rightColCells, offset.left, container, vScrollbarWidth);
-                    } else {
-                        if (leftColCount > 0) leftCols_frozen(leftColCells, 0);
-                        if (rightColCount > 0) rightCols_frozen(rightColCells, 0, container, vScrollbarWidth);
-                    }
-
-                lastOffset = offset;
+                applyFrozen(force);
                 ticking = false;
             });
         }
@@ -99,23 +121,19 @@
         // 滚动
         (hasContainer ? container : $(window)).on('scroll', scrollHandler);
         // 调整页面大小
-        $(window).on('resize', function () { scrollHandler(true); });
+        $(window).on('resize', function () { refreshLayout(); });
 
-        // 表脚和右冻结需要先调用一次
+        // 首次应用冻结
         function init() {
-            if (tfoot.length > 0 || rightColCount > 0) {
-                $(function () {
-                    if (tfoot.length > 0) foot_frozen(tfoot, 0, container, containerScrollHeight);
-                    if (rightColCount > 0) rightCols_frozen(rightColCells, 0, container, vScrollbarWidth);
-                });
-            }
+            $(function () {
+                refreshLayout();
+            });
         }
         init();
 
-        // 表大小变化事件
+        // 表大小变化事件（表脚、冻结格集合与度量需要重建）
         table.on('eatableresize', function () {
-            containerScrollHeight = container.prop('scrollHeight') - (container.prop('scrollHeight') - table.height());
-            init();
+            refreshLayout();
         });
 
         return table;

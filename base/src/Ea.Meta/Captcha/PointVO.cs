@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -92,11 +92,11 @@ namespace Ea.Captcha
         /// <returns></returns>
         public String toJsonString()
         {
-            return new JsonDictionary()
-                .Add("secretKey", secretKey)
-                .Add("x", X)
-                .Add("y", Y)
-                .ToString();
+            return new JsonObject()
+                .AddValue("secretKey", secretKey)
+                .AddValue("x", X)
+                .AddValue("y", Y)
+                .ToJsonString();
         }
 
         /// <summary>
@@ -106,10 +106,10 @@ namespace Ea.Captcha
         /// <returns></returns>
         public PointVO parse(String jsonStr)
         {
-            JsonDictionary json = JsonObject.Deserialize(jsonStr).As<JsonDictionary>();
-            X = Convert.ToInt32(Math.Round(decimal.Parse(json.Get<JsonObject>("x").ToString())));
-            Y = Convert.ToInt32(Math.Round(decimal.Parse(json.Get<JsonObject>("y").ToString())));
-            if (json.Contains("secretKey"))
+            JsonObject json = JsonNode.Parse(jsonStr).AsObject();
+            X = Convert.ToInt32(Math.Round(decimal.Parse(json.Get<JsonNode>("x").ToJsonString())));
+            Y = Convert.ToInt32(Math.Round(decimal.Parse(json.Get<JsonNode>("y").ToJsonString())));
+            if (json.ContainsKey("secretKey"))
             {
                 SecretKey = json.GetValue<string>("secretKey");
             }

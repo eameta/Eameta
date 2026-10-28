@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,11 +20,11 @@ namespace Ea.Web.Data.Field
     /// <summary>
     /// 
     /// </summary>
-    [DataControlDescription(DataControlTargets.Edit, typeof(BooleanBfield), IsDefault = true)]
+    [DataControlDescription(DataControlTargets.Edit, typeof(AbstractBooleanBfield), IsDefault = true)]
     [ControlTag(ControlTag.Field, nameof(BfieldControlTag.Boolean))]
     [XmlSerializable(IgnoreProperties = new string[]{nameof(Controls)})]
     [GuidAttribute("71f36c03-393c-4ecf-961d-36d51a92a471")] //036cf3713c39cf4e961d36d51a92a471
-    public sealed class BooleanBfieldCheck : AbstractBfieldHtmlContainerElementControl<BooleanBfield>, IFormControl
+    public sealed class BooleanBfieldCheck : AbstractBfieldHtmlContainerElementControl<AbstractBooleanBfield>, IFormControl
     {
         private readonly HtmlInputCheckBox checkBox;
         private readonly HtmlInputString checkedInput;

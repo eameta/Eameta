@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -81,6 +81,17 @@ public sealed class DashboardPanel: AbstractHtmlContainerElementControl
     } = 100;
 
     /// <summary>
+    /// 锁定坐标（设计时不允许拖动）
+    /// </summary>
+    [XmlIgnoreValue(false)]
+    [PropertyDesigner(InstantSaving = true)]
+    public bool LockCoordinate
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
     /// 不允许设置内嵌样式
     /// </summary>
     [XmlIgnore]
@@ -130,6 +141,11 @@ public sealed class DashboardPanel: AbstractHtmlContainerElementControl
             AddStyle(HtmlStyle.Left, $"{left}px");
             AddStyle(HtmlStyle.Top, $"{top}px");
             writer.AddAttribute("ea-designid", DesignId.ToString());
+            if (LockCoordinate)
+            {
+                // 锁定坐标：设计器据此禁止拖动
+                writer.AddAttribute("ea-lock-coordinate", "true");
+            }
         }
         else
         {

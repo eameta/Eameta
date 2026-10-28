@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -129,7 +129,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// À©Õ¹ÊµÌå±íµÄId
+        /// æ‰©å±•å®ä½“è¡¨çš„Id
         /// </summary>
         public Comb SpreadId
         {
@@ -160,7 +160,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// É¸Ñ¡Ïî
+        /// ç­›é€‰é¡¹
         /// </summary>
         public EntitySicite FilterSicite
         {
@@ -169,7 +169,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// É¸Ñ¡Ïî
+        /// ç­›é€‰é¡¹
         /// </summary>
         public string FilterSiciteName
         {
@@ -194,7 +194,7 @@ namespace Ea.Data
             }
         }
 
-        #region Éú³É»òÖØËãTreecode
+        #region ç”Ÿæˆæˆ–é‡ç®—Treecode
 
         /// <summary>
         /// 
@@ -206,7 +206,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Éú³É»òÖØËãTreecode
+        /// ç”Ÿæˆæˆ–é‡ç®—Treecode
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="node"></param>
@@ -216,7 +216,7 @@ namespace Ea.Data
                 .Add(ParentSicite.LocalIdField.BuildEq(node));
             if (FilterSicite != null)
             {
-                // ¼ÓÈëÉ¸Ñ¡
+                // åŠ å…¥ç­›é€‰
                 criteria.Add(FilterSicite.LocalIdField.BuildEq(node));
             }
             if (node.Status != DataStatus.New)
@@ -245,10 +245,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ÅÅĞò×Ó½Úµã
+        #region æ’åºå­èŠ‚ç‚¹
 
         /// <summary>
-        /// ÅÅĞò×Ó½Úµã
+        /// æ’åºå­èŠ‚ç‚¹
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="parentId"></param>
@@ -282,7 +282,7 @@ namespace Ea.Data
                     Tree<Edata> parentNode = node.Parent;
                     if(node == tree || parentNode == null)
                     {
-                        // Ìø¹ı×ÓÊ÷¸ù½Úµã
+                        // è·³è¿‡å­æ ‘æ ¹èŠ‚ç‚¹
                         continue;
                     }
 
@@ -297,10 +297,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ¼ÆËãÕ¹¿ª
+        #region è®¡ç®—å±•å¼€
 
         /// <summary>
-        /// ĞÂÔöºóÖØËãÕ¹¿ªÊı¾İ
+        /// æ–°å¢åé‡ç®—å±•å¼€æ•°æ®
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="data"></param>
@@ -320,7 +320,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// É¾³ıÇ°ÖØËãÕ¹¿ªÊı¾İ
+        /// åˆ é™¤å‰é‡ç®—å±•å¼€æ•°æ®
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="data"></param>
@@ -333,7 +333,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÖØËãÕ¹¿ª£¨È«²¿£©
+        /// é‡ç®—å±•å¼€ï¼ˆå…¨éƒ¨ï¼‰
         /// </summary>
         /// <param name="dao"></param>
         public void RecalculateSpread(IDao dao)
@@ -345,7 +345,7 @@ namespace Ea.Data
 
             EdataForest forest = dao.CreateTree(Parent.Name).Forest();
             EdataTable spreads = new EdataTable(dao.EntityConfigurator.Get(GetSpreadEntityName()));
-            // ÒÑ´¦ÀíÊı¾İ£¬±ÜÃâÒì³£Êı¾İµ¼ÖÂËÀÑ­»·
+            // å·²å¤„ç†æ•°æ®ï¼Œé¿å…å¼‚å¸¸æ•°æ®å¯¼è‡´æ­»å¾ªç¯
             HashSet<Comb> processed = new HashSet<Comb>();
             foreach(EdataTree tree in forest.Trees)
             {
@@ -375,7 +375,7 @@ namespace Ea.Data
 
             if (processed.Contains(current.Value.Id))
             {
-                throw new EaException($"Êı¾İÒì³££¬´¦ÀíÊı¾İ{current.Value.DataKey}Ê±¼ì²âµ½ÎŞÏŞÑ­»·¡£");
+                throw new EaException($"æ•°æ®å¼‚å¸¸ï¼Œå¤„ç†æ•°æ®{current.Value.DataKey}æ—¶æ£€æµ‹åˆ°æ— é™å¾ªç¯ã€‚");
             }
             processed.Add(current.Value.Id);
 
@@ -395,7 +395,7 @@ namespace Ea.Data
         {
             if (Spread)
             {
-                // È·±£Îª¹ØÏµÀ©Õ¹±íÉú³ÉId
+                // ç¡®ä¿ä¸ºå…³ç³»æ‰©å±•è¡¨ç”ŸæˆId
                 if (SpreadId.IsEmpty)
                 {
                     SpreadId = Comb.NewComb();

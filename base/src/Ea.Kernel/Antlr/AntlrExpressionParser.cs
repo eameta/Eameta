@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-// $ANTLR 3.4 D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g 2025-09-13 09:30:27
+// $ANTLR 3.4 D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g 2026-08-31 11:01:56
 
 // The variable 'variable' is assigned but its value is never used.
 #pragma warning disable 168, 219
@@ -32,7 +32,7 @@ using RewriteRuleITokenStream = Antlr.Runtime.Tree.RewriteRuleTokenStream;
 public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 {
 	internal static readonly string[] tokenNames = new string[] {
-		"<invalid>", "<EOR>", "<DOWN>", "<UP>", "ADD", "ANDAND", "BOOL_FALSE", "BOOL_TRUE", "COMMA", "DECIMAL", "DIV", "DOUBLE", "EMPTY", "EQEQ", "ERROR_CHAR", "ESC_SEQ", "EXPONENT", "FLOAT", "GE", "GT", "HEX_DIGIT", "ID", "IN", "INT", "JOIN_SEQUENCE", "LE", "LIKE", "LONG", "LPAREN", "LT", "MINUS", "MOD", "MUL", "NE", "NID", "NOT", "NULLNULL", "OCTAL_ESC", "OROR", "P", "RPAREN", "STRING", "SUB", "UINT", "ULONG", "UNICODE_ESC", "VAR", "WS"
+		"<invalid>", "<EOR>", "<DOWN>", "<UP>", "ADD", "ANDAND", "BOOL_FALSE", "BOOL_TRUE", "COMMA", "COMMENT", "DECIMAL", "DIV", "DOUBLE", "EMPTY", "EQEQ", "ERROR_CHAR", "ESC_SEQ", "EXPONENT", "FLOAT", "GE", "GT", "HEX_DIGIT", "ID", "IN", "INT", "JOIN_SEQUENCE", "LE", "LIKE", "LONG", "LPAREN", "LT", "MINUS", "MOD", "MUL", "NE", "NID", "NOT", "NULLNULL", "OCTAL_ESC", "OROR", "P", "RPAREN", "STRING", "SUB", "UINT", "ULONG", "UNICODE_ESC", "VAR", "WS"
 	};
 	public const int EOF=-1;
 	public const int ADD=4;
@@ -40,45 +40,46 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	public const int BOOL_FALSE=6;
 	public const int BOOL_TRUE=7;
 	public const int COMMA=8;
-	public const int DECIMAL=9;
-	public const int DIV=10;
-	public const int DOUBLE=11;
-	public const int EMPTY=12;
-	public const int EQEQ=13;
-	public const int ERROR_CHAR=14;
-	public const int ESC_SEQ=15;
-	public const int EXPONENT=16;
-	public const int FLOAT=17;
-	public const int GE=18;
-	public const int GT=19;
-	public const int HEX_DIGIT=20;
-	public const int ID=21;
-	public const int IN=22;
-	public const int INT=23;
-	public const int JOIN_SEQUENCE=24;
-	public const int LE=25;
-	public const int LIKE=26;
-	public const int LONG=27;
-	public const int LPAREN=28;
-	public const int LT=29;
-	public const int MINUS=30;
-	public const int MOD=31;
-	public const int MUL=32;
-	public const int NE=33;
-	public const int NID=34;
-	public const int NOT=35;
-	public const int NULLNULL=36;
-	public const int OCTAL_ESC=37;
-	public const int OROR=38;
-	public const int P=39;
-	public const int RPAREN=40;
-	public const int STRING=41;
-	public const int SUB=42;
-	public const int UINT=43;
-	public const int ULONG=44;
-	public const int UNICODE_ESC=45;
-	public const int VAR=46;
-	public const int WS=47;
+	public const int COMMENT=9;
+	public const int DECIMAL=10;
+	public const int DIV=11;
+	public const int DOUBLE=12;
+	public const int EMPTY=13;
+	public const int EQEQ=14;
+	public const int ERROR_CHAR=15;
+	public const int ESC_SEQ=16;
+	public const int EXPONENT=17;
+	public const int FLOAT=18;
+	public const int GE=19;
+	public const int GT=20;
+	public const int HEX_DIGIT=21;
+	public const int ID=22;
+	public const int IN=23;
+	public const int INT=24;
+	public const int JOIN_SEQUENCE=25;
+	public const int LE=26;
+	public const int LIKE=27;
+	public const int LONG=28;
+	public const int LPAREN=29;
+	public const int LT=30;
+	public const int MINUS=31;
+	public const int MOD=32;
+	public const int MUL=33;
+	public const int NE=34;
+	public const int NID=35;
+	public const int NOT=36;
+	public const int NULLNULL=37;
+	public const int OCTAL_ESC=38;
+	public const int OROR=39;
+	public const int P=40;
+	public const int RPAREN=41;
+	public const int STRING=42;
+	public const int SUB=43;
+	public const int UINT=44;
+	public const int ULONG=45;
+	public const int UNICODE_ESC=46;
+	public const int VAR=47;
+	public const int WS=48;
 
 	#if ANTLR_DEBUG
 		private static readonly bool[] decisionCanBacktrack =
@@ -86,7 +87,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			{
 				false, // invalid decision
 				false, false, false, false, false, false, false, false, false, false, 
-				false, false, false, false, false, false
+				false, false, false, false
 			};
 	#else
 		private static readonly bool[] decisionCanBacktrack = new bool[0];
@@ -129,42 +130,46 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	#region Rules
 
 	[Conditional("ANTLR_TRACE")]
-	protected virtual void EnterRule_expression() {}
+	protected virtual void EnterRule_start() {}
 	[Conditional("ANTLR_TRACE")]
-	protected virtual void LeaveRule_expression() {}
+	protected virtual void LeaveRule_start() {}
 
-	// $ANTLR start "expression"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:9:1: expression : or_expr ;
-	[GrammarRule("expression")]
-	internal AstParserRuleReturnScope<CommonTree, IToken> expression()
+	// $ANTLR start "start"
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:15:1: start : expression EOF !;
+	[GrammarRule("start")]
+	private AstParserRuleReturnScope<CommonTree, IToken> start()
 	{
-		EnterRule_expression();
-		EnterRule("expression", 1);
-		TraceIn("expression", 1);
+		EnterRule_start();
+		EnterRule("start", 1);
+		TraceIn("start", 1);
 	    AstParserRuleReturnScope<CommonTree, IToken> retval = new AstParserRuleReturnScope<CommonTree, IToken>();
 	    retval.Start = (IToken)input.LT(1);
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    AstParserRuleReturnScope<CommonTree, IToken> or_expr1 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken EOF2 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> expression1 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
+	    CommonTree EOF2_tree = default(CommonTree);
 
-		try { DebugEnterRule(GrammarFileName, "expression");
-		DebugLocation(9, 5);
+		try { DebugEnterRule(GrammarFileName, "start");
+		DebugLocation(15, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:10:2: ( or_expr )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:16:5: ( expression EOF !)
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:10:4: or_expr
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:16:7: expression EOF !
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(10, 4);
-			PushFollow(Follow._or_expr_in_expression40);
-			or_expr1=or_expr();
+			DebugLocation(16, 7);
+			PushFollow(Follow._expression_in_start67);
+			expression1=expression();
 			PopFollow();
 
-			adaptor.AddChild(root_0, or_expr1.Tree);
+			adaptor.AddChild(root_0, expression1.Tree);
+			DebugLocation(16, 21);
+			EOF2=(IToken)Match(input,EOF,Follow._EOF_in_start69); 
 
 			}
 
@@ -183,11 +188,78 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 		}
 		finally
 		{
-			TraceOut("expression", 1);
-			LeaveRule("expression", 1);
+			TraceOut("start", 1);
+			LeaveRule("start", 1);
+			LeaveRule_start();
+	    }
+	 	DebugLocation(17, 4);
+		} finally { DebugExitRule(GrammarFileName, "start"); }
+		return retval;
+
+	}
+	// $ANTLR end "start"
+
+
+	[Conditional("ANTLR_TRACE")]
+	protected virtual void EnterRule_expression() {}
+	[Conditional("ANTLR_TRACE")]
+	protected virtual void LeaveRule_expression() {}
+
+	// $ANTLR start "expression"
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:19:1: expression : or_expr ;
+	[GrammarRule("expression")]
+	internal AstParserRuleReturnScope<CommonTree, IToken> expression()
+	{
+		EnterRule_expression();
+		EnterRule("expression", 2);
+		TraceIn("expression", 2);
+	    AstParserRuleReturnScope<CommonTree, IToken> retval = new AstParserRuleReturnScope<CommonTree, IToken>();
+	    retval.Start = (IToken)input.LT(1);
+
+	    CommonTree root_0 = default(CommonTree);
+
+	    AstParserRuleReturnScope<CommonTree, IToken> or_expr3 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+
+
+		try { DebugEnterRule(GrammarFileName, "expression");
+		DebugLocation(19, 4);
+		try
+		{
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:20:5: ( or_expr )
+			DebugEnterAlt(1);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:20:7: or_expr
+			{
+			root_0 = (CommonTree)adaptor.Nil();
+
+			DebugLocation(20, 7);
+			PushFollow(Follow._or_expr_in_expression87);
+			or_expr3=or_expr();
+			PopFollow();
+
+			adaptor.AddChild(root_0, or_expr3.Tree);
+
+			}
+
+			retval.Stop = (IToken)input.LT(-1);
+
+			retval.Tree = (CommonTree)adaptor.RulePostProcessing(root_0);
+			adaptor.SetTokenBoundaries(retval.Tree, retval.Start, retval.Stop);
+
+		}
+		catch (RecognitionException re)
+		{
+			ReportError(re);
+			Recover(input,re);
+		retval.Tree = (CommonTree)adaptor.ErrorNode(input, retval.Start, input.LT(-1), re);
+
+		}
+		finally
+		{
+			TraceOut("expression", 2);
+			LeaveRule("expression", 2);
 			LeaveRule_expression();
 	    }
-	 	DebugLocation(11, 5);
+	 	DebugLocation(21, 4);
 		} finally { DebugExitRule(GrammarFileName, "expression"); }
 		return retval;
 
@@ -201,42 +273,42 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_or_expr() {}
 
 	// $ANTLR start "or_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:13:1: or_expr : and_expr ( OROR ^ and_expr )* ;
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:23:1: or_expr : and_expr ( OROR ^ and_expr )* ;
 	[GrammarRule("or_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> or_expr()
 	{
 		EnterRule_or_expr();
-		EnterRule("or_expr", 2);
-		TraceIn("or_expr", 2);
+		EnterRule("or_expr", 3);
+		TraceIn("or_expr", 3);
 	    AstParserRuleReturnScope<CommonTree, IToken> retval = new AstParserRuleReturnScope<CommonTree, IToken>();
 	    retval.Start = (IToken)input.LT(1);
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken OROR3 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> and_expr2 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken OROR5 = default(IToken);
 	    AstParserRuleReturnScope<CommonTree, IToken> and_expr4 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> and_expr6 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree OROR3_tree = default(CommonTree);
+	    CommonTree OROR5_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "or_expr");
-		DebugLocation(13, 1);
+		DebugLocation(23, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:14:2: ( and_expr ( OROR ^ and_expr )* )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:24:5: ( and_expr ( OROR ^ and_expr )* )
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:14:4: and_expr ( OROR ^ and_expr )*
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:24:7: and_expr ( OROR ^ and_expr )*
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(14, 4);
-			PushFollow(Follow._and_expr_in_or_expr56);
-			and_expr2=and_expr();
+			DebugLocation(24, 7);
+			PushFollow(Follow._and_expr_in_or_expr104);
+			and_expr4=and_expr();
 			PopFollow();
 
-			adaptor.AddChild(root_0, and_expr2.Tree);
-			DebugLocation(14, 13);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:14:13: ( OROR ^ and_expr )*
+			adaptor.AddChild(root_0, and_expr4.Tree);
+			DebugLocation(24, 16);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:24:16: ( OROR ^ and_expr )*
 			try { DebugEnterSubRule(1);
 			while (true)
 			{
@@ -255,19 +327,19 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 				{
 				case 1:
 					DebugEnterAlt(1);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:14:15: OROR ^ and_expr
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:24:18: OROR ^ and_expr
 					{
-					DebugLocation(14, 19);
-					OROR3=(IToken)Match(input,OROR,Follow._OROR_in_or_expr60); 
-					OROR3_tree = (CommonTree)adaptor.Create(OROR3);
-					root_0 = (CommonTree)adaptor.BecomeRoot(OROR3_tree, root_0);
+					DebugLocation(24, 22);
+					OROR5=(IToken)Match(input,OROR,Follow._OROR_in_or_expr108); 
+					OROR5_tree = (CommonTree)adaptor.Create(OROR5);
+					root_0 = (CommonTree)adaptor.BecomeRoot(OROR5_tree, root_0);
 
-					DebugLocation(14, 21);
-					PushFollow(Follow._and_expr_in_or_expr63);
-					and_expr4=and_expr();
+					DebugLocation(24, 24);
+					PushFollow(Follow._and_expr_in_or_expr111);
+					and_expr6=and_expr();
 					PopFollow();
 
-					adaptor.AddChild(root_0, and_expr4.Tree);
+					adaptor.AddChild(root_0, and_expr6.Tree);
 
 					}
 					break;
@@ -300,11 +372,11 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 		}
 		finally
 		{
-			TraceOut("or_expr", 2);
-			LeaveRule("or_expr", 2);
+			TraceOut("or_expr", 3);
+			LeaveRule("or_expr", 3);
 			LeaveRule_or_expr();
 	    }
-	 	DebugLocation(15, 1);
+	 	DebugLocation(25, 4);
 		} finally { DebugExitRule(GrammarFileName, "or_expr"); }
 		return retval;
 
@@ -318,42 +390,42 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_and_expr() {}
 
 	// $ANTLR start "and_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:17:1: and_expr : not_expr ( ANDAND ^ not_expr )* ;
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:27:1: and_expr : not_expr ( ANDAND ^ not_expr )* ;
 	[GrammarRule("and_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> and_expr()
 	{
 		EnterRule_and_expr();
-		EnterRule("and_expr", 3);
-		TraceIn("and_expr", 3);
+		EnterRule("and_expr", 4);
+		TraceIn("and_expr", 4);
 	    AstParserRuleReturnScope<CommonTree, IToken> retval = new AstParserRuleReturnScope<CommonTree, IToken>();
 	    retval.Start = (IToken)input.LT(1);
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken ANDAND6 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> not_expr5 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken ANDAND8 = default(IToken);
 	    AstParserRuleReturnScope<CommonTree, IToken> not_expr7 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> not_expr9 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree ANDAND6_tree = default(CommonTree);
+	    CommonTree ANDAND8_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "and_expr");
-		DebugLocation(17, 1);
+		DebugLocation(27, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:18:2: ( not_expr ( ANDAND ^ not_expr )* )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:28:5: ( not_expr ( ANDAND ^ not_expr )* )
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:18:4: not_expr ( ANDAND ^ not_expr )*
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:28:7: not_expr ( ANDAND ^ not_expr )*
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(18, 4);
-			PushFollow(Follow._not_expr_in_and_expr78);
-			not_expr5=not_expr();
+			DebugLocation(28, 7);
+			PushFollow(Follow._not_expr_in_and_expr131);
+			not_expr7=not_expr();
 			PopFollow();
 
-			adaptor.AddChild(root_0, not_expr5.Tree);
-			DebugLocation(18, 13);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:18:13: ( ANDAND ^ not_expr )*
+			adaptor.AddChild(root_0, not_expr7.Tree);
+			DebugLocation(28, 16);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:28:16: ( ANDAND ^ not_expr )*
 			try { DebugEnterSubRule(2);
 			while (true)
 			{
@@ -372,19 +444,19 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 				{
 				case 1:
 					DebugEnterAlt(1);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:18:15: ANDAND ^ not_expr
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:28:18: ANDAND ^ not_expr
 					{
-					DebugLocation(18, 21);
-					ANDAND6=(IToken)Match(input,ANDAND,Follow._ANDAND_in_and_expr82); 
-					ANDAND6_tree = (CommonTree)adaptor.Create(ANDAND6);
-					root_0 = (CommonTree)adaptor.BecomeRoot(ANDAND6_tree, root_0);
+					DebugLocation(28, 24);
+					ANDAND8=(IToken)Match(input,ANDAND,Follow._ANDAND_in_and_expr135); 
+					ANDAND8_tree = (CommonTree)adaptor.Create(ANDAND8);
+					root_0 = (CommonTree)adaptor.BecomeRoot(ANDAND8_tree, root_0);
 
-					DebugLocation(18, 23);
-					PushFollow(Follow._not_expr_in_and_expr85);
-					not_expr7=not_expr();
+					DebugLocation(28, 26);
+					PushFollow(Follow._not_expr_in_and_expr138);
+					not_expr9=not_expr();
 					PopFollow();
 
-					adaptor.AddChild(root_0, not_expr7.Tree);
+					adaptor.AddChild(root_0, not_expr9.Tree);
 
 					}
 					break;
@@ -417,11 +489,11 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 		}
 		finally
 		{
-			TraceOut("and_expr", 3);
-			LeaveRule("and_expr", 3);
+			TraceOut("and_expr", 4);
+			LeaveRule("and_expr", 4);
 			LeaveRule_and_expr();
 	    }
-	 	DebugLocation(19, 1);
+	 	DebugLocation(29, 4);
 		} finally { DebugExitRule(GrammarFileName, "and_expr"); }
 		return retval;
 
@@ -435,114 +507,82 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_not_expr() {}
 
 	// $ANTLR start "not_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:21:1: not_expr : ( NOT ^ not_expr | ( NOT ^)? logical_expr );
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:31:1: not_expr : ( NOT ^ not_expr | compare_expr );
 	[GrammarRule("not_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> not_expr()
 	{
 		EnterRule_not_expr();
-		EnterRule("not_expr", 4);
-		TraceIn("not_expr", 4);
+		EnterRule("not_expr", 5);
+		TraceIn("not_expr", 5);
 	    AstParserRuleReturnScope<CommonTree, IToken> retval = new AstParserRuleReturnScope<CommonTree, IToken>();
 	    retval.Start = (IToken)input.LT(1);
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken NOT8 = default(IToken);
 	    IToken NOT10 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> not_expr9 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> logical_expr11 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> not_expr11 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> compare_expr12 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree NOT8_tree = default(CommonTree);
 	    CommonTree NOT10_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "not_expr");
-		DebugLocation(21, 1);
+		DebugLocation(31, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:22:2: ( NOT ^ not_expr | ( NOT ^)? logical_expr )
-			int alt4=2;
-			try { DebugEnterDecision(4, decisionCanBacktrack[4]);
-			int LA4_0 = input.LA(1);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:32:5: ( NOT ^ not_expr | compare_expr )
+			int alt3=2;
+			try { DebugEnterDecision(3, decisionCanBacktrack[3]);
+			int LA3_0 = input.LA(1);
 
-			if ((LA4_0==NOT))
+			if ((LA3_0==NOT))
 			{
-				alt4 = 1;
+				alt3 = 1;
 			}
-			else if (((LA4_0>=BOOL_FALSE && LA4_0<=BOOL_TRUE)||LA4_0==DECIMAL||(LA4_0>=DOUBLE && LA4_0<=EMPTY)||LA4_0==FLOAT||LA4_0==ID||LA4_0==INT||(LA4_0>=LONG && LA4_0<=LPAREN)||LA4_0==NULLNULL||LA4_0==P||(LA4_0>=STRING && LA4_0<=ULONG)||LA4_0==VAR))
+			else if (((LA3_0>=BOOL_FALSE && LA3_0<=BOOL_TRUE)||LA3_0==DECIMAL||(LA3_0>=DOUBLE && LA3_0<=EMPTY)||LA3_0==FLOAT||LA3_0==ID||LA3_0==INT||(LA3_0>=LONG && LA3_0<=LPAREN)||LA3_0==NULLNULL||LA3_0==P||(LA3_0>=STRING && LA3_0<=ULONG)||LA3_0==VAR))
 			{
-				alt4 = 2;
+				alt3 = 2;
 			}
 			else
 			{
-				NoViableAltException nvae = new NoViableAltException("", 4, 0, input);
+				NoViableAltException nvae = new NoViableAltException("", 3, 0, input);
 				DebugRecognitionException(nvae);
 				throw nvae;
 			}
-			} finally { DebugExitDecision(4); }
-			switch (alt4)
+			} finally { DebugExitDecision(3); }
+			switch (alt3)
 			{
 			case 1:
 				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:22:4: NOT ^ not_expr
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:32:7: NOT ^ not_expr
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(22, 7);
-				NOT8=(IToken)Match(input,NOT,Follow._NOT_in_not_expr100); 
-				NOT8_tree = (CommonTree)adaptor.Create(NOT8);
-				root_0 = (CommonTree)adaptor.BecomeRoot(NOT8_tree, root_0);
+				DebugLocation(32, 10);
+				NOT10=(IToken)Match(input,NOT,Follow._NOT_in_not_expr158); 
+				NOT10_tree = (CommonTree)adaptor.Create(NOT10);
+				root_0 = (CommonTree)adaptor.BecomeRoot(NOT10_tree, root_0);
 
-				DebugLocation(22, 9);
-				PushFollow(Follow._not_expr_in_not_expr103);
-				not_expr9=not_expr();
+				DebugLocation(32, 12);
+				PushFollow(Follow._not_expr_in_not_expr161);
+				not_expr11=not_expr();
 				PopFollow();
 
-				adaptor.AddChild(root_0, not_expr9.Tree);
+				adaptor.AddChild(root_0, not_expr11.Tree);
 
 				}
 				break;
 			case 2:
 				DebugEnterAlt(2);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:22:20: ( NOT ^)? logical_expr
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:33:7: compare_expr
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(22, 23);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:22:23: ( NOT ^)?
-				int alt3=2;
-				try { DebugEnterSubRule(3);
-				try { DebugEnterDecision(3, decisionCanBacktrack[3]);
-				int LA3_0 = input.LA(1);
-
-				if ((LA3_0==NOT))
-				{
-					alt3 = 1;
-				}
-				} finally { DebugExitDecision(3); }
-				switch (alt3)
-				{
-				case 1:
-					DebugEnterAlt(1);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:22:23: NOT ^
-					{
-					DebugLocation(22, 23);
-					NOT10=(IToken)Match(input,NOT,Follow._NOT_in_not_expr107); 
-					NOT10_tree = (CommonTree)adaptor.Create(NOT10);
-					root_0 = (CommonTree)adaptor.BecomeRoot(NOT10_tree, root_0);
-
-
-					}
-					break;
-
-				}
-				} finally { DebugExitSubRule(3); }
-
-				DebugLocation(22, 26);
-				PushFollow(Follow._logical_expr_in_not_expr111);
-				logical_expr11=logical_expr();
+				DebugLocation(33, 7);
+				PushFollow(Follow._compare_expr_in_not_expr169);
+				compare_expr12=compare_expr();
 				PopFollow();
 
-				adaptor.AddChild(root_0, logical_expr11.Tree);
+				adaptor.AddChild(root_0, compare_expr12.Tree);
 
 				}
 				break;
@@ -563,11 +603,11 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 		}
 		finally
 		{
-			TraceOut("not_expr", 4);
-			LeaveRule("not_expr", 4);
+			TraceOut("not_expr", 5);
+			LeaveRule("not_expr", 5);
 			LeaveRule_not_expr();
 	    }
-	 	DebugLocation(23, 1);
+	 	DebugLocation(34, 4);
 		} finally { DebugExitRule(GrammarFileName, "not_expr"); }
 		return retval;
 
@@ -576,111 +616,12 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 
 	[Conditional("ANTLR_TRACE")]
-	protected virtual void EnterRule_logical_expr() {}
-	[Conditional("ANTLR_TRACE")]
-	protected virtual void LeaveRule_logical_expr() {}
-
-	// $ANTLR start "logical_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:25:1: logical_expr : ( NOT ^)? compare_expr ;
-	[GrammarRule("logical_expr")]
-	private AstParserRuleReturnScope<CommonTree, IToken> logical_expr()
-	{
-		EnterRule_logical_expr();
-		EnterRule("logical_expr", 5);
-		TraceIn("logical_expr", 5);
-	    AstParserRuleReturnScope<CommonTree, IToken> retval = new AstParserRuleReturnScope<CommonTree, IToken>();
-	    retval.Start = (IToken)input.LT(1);
-
-	    CommonTree root_0 = default(CommonTree);
-
-	    IToken NOT12 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> compare_expr13 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-
-	    CommonTree NOT12_tree = default(CommonTree);
-
-		try { DebugEnterRule(GrammarFileName, "logical_expr");
-		DebugLocation(25, 1);
-		try
-		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:26:2: ( ( NOT ^)? compare_expr )
-			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:26:4: ( NOT ^)? compare_expr
-			{
-			root_0 = (CommonTree)adaptor.Nil();
-
-			DebugLocation(26, 7);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:26:7: ( NOT ^)?
-			int alt5=2;
-			try { DebugEnterSubRule(5);
-			try { DebugEnterDecision(5, decisionCanBacktrack[5]);
-			int LA5_0 = input.LA(1);
-
-			if ((LA5_0==NOT))
-			{
-				alt5 = 1;
-			}
-			} finally { DebugExitDecision(5); }
-			switch (alt5)
-			{
-			case 1:
-				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:26:7: NOT ^
-				{
-				DebugLocation(26, 7);
-				NOT12=(IToken)Match(input,NOT,Follow._NOT_in_logical_expr124); 
-				NOT12_tree = (CommonTree)adaptor.Create(NOT12);
-				root_0 = (CommonTree)adaptor.BecomeRoot(NOT12_tree, root_0);
-
-
-				}
-				break;
-
-			}
-			} finally { DebugExitSubRule(5); }
-
-			DebugLocation(26, 10);
-			PushFollow(Follow._compare_expr_in_logical_expr128);
-			compare_expr13=compare_expr();
-			PopFollow();
-
-			adaptor.AddChild(root_0, compare_expr13.Tree);
-
-			}
-
-			retval.Stop = (IToken)input.LT(-1);
-
-			retval.Tree = (CommonTree)adaptor.RulePostProcessing(root_0);
-			adaptor.SetTokenBoundaries(retval.Tree, retval.Start, retval.Stop);
-
-		}
-		catch (RecognitionException re)
-		{
-			ReportError(re);
-			Recover(input,re);
-		retval.Tree = (CommonTree)adaptor.ErrorNode(input, retval.Start, input.LT(-1), re);
-
-		}
-		finally
-		{
-			TraceOut("logical_expr", 5);
-			LeaveRule("logical_expr", 5);
-			LeaveRule_logical_expr();
-	    }
-	 	DebugLocation(27, 1);
-		} finally { DebugExitRule(GrammarFileName, "logical_expr"); }
-		return retval;
-
-	}
-	// $ANTLR end "logical_expr"
-
-
-	[Conditional("ANTLR_TRACE")]
 	protected virtual void EnterRule_compare_expr() {}
 	[Conditional("ANTLR_TRACE")]
 	protected virtual void LeaveRule_compare_expr() {}
 
 	// $ANTLR start "compare_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:29:1: compare_expr : like_expr ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )? ;
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:36:1: compare_expr : like_expr ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )? ;
 	[GrammarRule("compare_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> compare_expr()
 	{
@@ -692,54 +633,54 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken set15 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> like_expr14 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> like_expr16 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken set14 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> like_expr13 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> like_expr15 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree set15_tree = default(CommonTree);
+	    CommonTree set14_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "compare_expr");
-		DebugLocation(29, 1);
+		DebugLocation(36, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:30:2: ( like_expr ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )? )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:37:5: ( like_expr ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )? )
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:30:4: like_expr ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )?
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:37:7: like_expr ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )?
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(30, 4);
-			PushFollow(Follow._like_expr_in_compare_expr139);
-			like_expr14=like_expr();
+			DebugLocation(37, 7);
+			PushFollow(Follow._like_expr_in_compare_expr186);
+			like_expr13=like_expr();
 			PopFollow();
 
-			adaptor.AddChild(root_0, like_expr14.Tree);
-			DebugLocation(30, 14);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:30:14: ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )?
-			int alt6=2;
-			try { DebugEnterSubRule(6);
-			try { DebugEnterDecision(6, decisionCanBacktrack[6]);
-			int LA6_0 = input.LA(1);
+			adaptor.AddChild(root_0, like_expr13.Tree);
+			DebugLocation(37, 17);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:37:17: ( ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr )?
+			int alt4=2;
+			try { DebugEnterSubRule(4);
+			try { DebugEnterDecision(4, decisionCanBacktrack[4]);
+			int LA4_0 = input.LA(1);
 
-			if ((LA6_0==EQEQ||(LA6_0>=GE && LA6_0<=GT)||LA6_0==LE||LA6_0==LT||LA6_0==NE))
+			if ((LA4_0==EQEQ||(LA4_0>=GE && LA4_0<=GT)||LA4_0==LE||LA4_0==LT||LA4_0==NE))
 			{
-				alt6 = 1;
+				alt4 = 1;
 			}
-			} finally { DebugExitDecision(6); }
-			switch (alt6)
+			} finally { DebugExitDecision(4); }
+			switch (alt4)
 			{
 			case 1:
 				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:30:16: ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:37:19: ( LT | GT | EQEQ | LE | GE | NE ) ^ like_expr
 				{
-				DebugLocation(30, 49);
+				DebugLocation(37, 52);
 
-				set15=(IToken)input.LT(1);
-				set15=(IToken)input.LT(1);
+				set14=(IToken)input.LT(1);
+				set14=(IToken)input.LT(1);
 				if (input.LA(1)==EQEQ||(input.LA(1)>=GE && input.LA(1)<=GT)||input.LA(1)==LE||input.LA(1)==LT||input.LA(1)==NE)
 				{
 					input.Consume();
-					root_0 = (CommonTree)adaptor.BecomeRoot((CommonTree)adaptor.Create(set15), root_0);
+					root_0 = (CommonTree)adaptor.BecomeRoot((CommonTree)adaptor.Create(set14), root_0);
 					state.errorRecovery=false;
 				}
 				else
@@ -749,18 +690,18 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 					throw mse;
 				}
 
-				DebugLocation(30, 51);
-				PushFollow(Follow._like_expr_in_compare_expr170);
-				like_expr16=like_expr();
+				DebugLocation(37, 54);
+				PushFollow(Follow._like_expr_in_compare_expr217);
+				like_expr15=like_expr();
 				PopFollow();
 
-				adaptor.AddChild(root_0, like_expr16.Tree);
+				adaptor.AddChild(root_0, like_expr15.Tree);
 
 				}
 				break;
 
 			}
-			} finally { DebugExitSubRule(6); }
+			} finally { DebugExitSubRule(4); }
 
 
 			}
@@ -784,7 +725,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			LeaveRule("compare_expr", 6);
 			LeaveRule_compare_expr();
 	    }
-	 	DebugLocation(31, 1);
+	 	DebugLocation(38, 4);
 		} finally { DebugExitRule(GrammarFileName, "compare_expr"); }
 		return retval;
 
@@ -798,7 +739,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_like_expr() {}
 
 	// $ANTLR start "like_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:33:1: like_expr : in_expr ( LIKE ^ in_expr )? ;
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:40:1: like_expr : in_expr ( LIKE ^ in_expr )? ;
 	[GrammarRule("like_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> like_expr()
 	{
@@ -810,63 +751,63 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken LIKE18 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> in_expr17 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> in_expr19 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken LIKE17 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> in_expr16 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> in_expr18 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree LIKE18_tree = default(CommonTree);
+	    CommonTree LIKE17_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "like_expr");
-		DebugLocation(33, 1);
+		DebugLocation(40, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:34:2: ( in_expr ( LIKE ^ in_expr )? )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:41:5: ( in_expr ( LIKE ^ in_expr )? )
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:34:4: in_expr ( LIKE ^ in_expr )?
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:41:7: in_expr ( LIKE ^ in_expr )?
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(34, 4);
-			PushFollow(Follow._in_expr_in_like_expr184);
-			in_expr17=in_expr();
+			DebugLocation(41, 7);
+			PushFollow(Follow._in_expr_in_like_expr237);
+			in_expr16=in_expr();
 			PopFollow();
 
-			adaptor.AddChild(root_0, in_expr17.Tree);
-			DebugLocation(34, 12);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:34:12: ( LIKE ^ in_expr )?
-			int alt7=2;
-			try { DebugEnterSubRule(7);
-			try { DebugEnterDecision(7, decisionCanBacktrack[7]);
-			int LA7_0 = input.LA(1);
+			adaptor.AddChild(root_0, in_expr16.Tree);
+			DebugLocation(41, 15);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:41:15: ( LIKE ^ in_expr )?
+			int alt5=2;
+			try { DebugEnterSubRule(5);
+			try { DebugEnterDecision(5, decisionCanBacktrack[5]);
+			int LA5_0 = input.LA(1);
 
-			if ((LA7_0==LIKE))
+			if ((LA5_0==LIKE))
 			{
-				alt7 = 1;
+				alt5 = 1;
 			}
-			} finally { DebugExitDecision(7); }
-			switch (alt7)
+			} finally { DebugExitDecision(5); }
+			switch (alt5)
 			{
 			case 1:
 				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:34:14: LIKE ^ in_expr
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:41:17: LIKE ^ in_expr
 				{
-				DebugLocation(34, 18);
-				LIKE18=(IToken)Match(input,LIKE,Follow._LIKE_in_like_expr188); 
-				LIKE18_tree = (CommonTree)adaptor.Create(LIKE18);
-				root_0 = (CommonTree)adaptor.BecomeRoot(LIKE18_tree, root_0);
+				DebugLocation(41, 21);
+				LIKE17=(IToken)Match(input,LIKE,Follow._LIKE_in_like_expr241); 
+				LIKE17_tree = (CommonTree)adaptor.Create(LIKE17);
+				root_0 = (CommonTree)adaptor.BecomeRoot(LIKE17_tree, root_0);
 
-				DebugLocation(34, 20);
-				PushFollow(Follow._in_expr_in_like_expr191);
-				in_expr19=in_expr();
+				DebugLocation(41, 23);
+				PushFollow(Follow._in_expr_in_like_expr244);
+				in_expr18=in_expr();
 				PopFollow();
 
-				adaptor.AddChild(root_0, in_expr19.Tree);
+				adaptor.AddChild(root_0, in_expr18.Tree);
 
 				}
 				break;
 
 			}
-			} finally { DebugExitSubRule(7); }
+			} finally { DebugExitSubRule(5); }
 
 
 			}
@@ -890,7 +831,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			LeaveRule("like_expr", 7);
 			LeaveRule_like_expr();
 	    }
-	 	DebugLocation(35, 1);
+	 	DebugLocation(42, 4);
 		} finally { DebugExitRule(GrammarFileName, "like_expr"); }
 		return retval;
 
@@ -904,7 +845,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_in_expr() {}
 
 	// $ANTLR start "in_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:37:1: in_expr : add_expr ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )? ;
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:44:1: in_expr : add_expr ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )? ;
 	[GrammarRule("in_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> in_expr()
 	{
@@ -916,179 +857,179 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken IN21 = default(IToken);
-	    IToken LPAREN22 = default(IToken);
-	    IToken COMMA24 = default(IToken);
-	    IToken RPAREN26 = default(IToken);
-	    IToken LPAREN27 = default(IToken);
-	    IToken RPAREN28 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> add_expr20 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> add_expr23 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> add_expr25 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken IN20 = default(IToken);
+	    IToken LPAREN21 = default(IToken);
+	    IToken COMMA23 = default(IToken);
+	    IToken RPAREN25 = default(IToken);
+	    IToken LPAREN26 = default(IToken);
+	    IToken RPAREN27 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> add_expr19 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> add_expr22 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> add_expr24 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree IN21_tree = default(CommonTree);
-	    CommonTree LPAREN22_tree = default(CommonTree);
-	    CommonTree COMMA24_tree = default(CommonTree);
-	    CommonTree RPAREN26_tree = default(CommonTree);
-	    CommonTree LPAREN27_tree = default(CommonTree);
-	    CommonTree RPAREN28_tree = default(CommonTree);
+	    CommonTree IN20_tree = default(CommonTree);
+	    CommonTree LPAREN21_tree = default(CommonTree);
+	    CommonTree COMMA23_tree = default(CommonTree);
+	    CommonTree RPAREN25_tree = default(CommonTree);
+	    CommonTree LPAREN26_tree = default(CommonTree);
+	    CommonTree RPAREN27_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "in_expr");
-		DebugLocation(37, 1);
+		DebugLocation(44, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:2: ( add_expr ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )? )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:5: ( add_expr ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )? )
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:4: add_expr ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )?
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:7: add_expr ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )?
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(38, 4);
-			PushFollow(Follow._add_expr_in_in_expr206);
-			add_expr20=add_expr();
+			DebugLocation(45, 7);
+			PushFollow(Follow._add_expr_in_in_expr264);
+			add_expr19=add_expr();
 			PopFollow();
 
-			adaptor.AddChild(root_0, add_expr20.Tree);
-			DebugLocation(38, 13);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:13: ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )?
-			int alt10=2;
-			try { DebugEnterSubRule(10);
-			try { DebugEnterDecision(10, decisionCanBacktrack[10]);
-			int LA10_0 = input.LA(1);
+			adaptor.AddChild(root_0, add_expr19.Tree);
+			DebugLocation(45, 16);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:16: ( IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !) )?
+			int alt8=2;
+			try { DebugEnterSubRule(8);
+			try { DebugEnterDecision(8, decisionCanBacktrack[8]);
+			int LA8_0 = input.LA(1);
 
-			if ((LA10_0==IN))
+			if ((LA8_0==IN))
 			{
-				alt10 = 1;
+				alt8 = 1;
 			}
-			} finally { DebugExitDecision(10); }
-			switch (alt10)
+			} finally { DebugExitDecision(8); }
+			switch (alt8)
 			{
 			case 1:
 				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:15: IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !)
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:18: IN ^ ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !)
 				{
-				DebugLocation(38, 17);
-				IN21=(IToken)Match(input,IN,Follow._IN_in_in_expr210); 
-				IN21_tree = (CommonTree)adaptor.Create(IN21);
-				root_0 = (CommonTree)adaptor.BecomeRoot(IN21_tree, root_0);
+				DebugLocation(45, 20);
+				IN20=(IToken)Match(input,IN,Follow._IN_in_in_expr268); 
+				IN20_tree = (CommonTree)adaptor.Create(IN20);
+				root_0 = (CommonTree)adaptor.BecomeRoot(IN20_tree, root_0);
 
-				DebugLocation(38, 19);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:19: ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !)
-				int alt9=2;
-				try { DebugEnterSubRule(9);
-				try { DebugEnterDecision(9, decisionCanBacktrack[9]);
-				int LA9_0 = input.LA(1);
+				DebugLocation(45, 22);
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:22: ( LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !| LPAREN ! RPAREN !)
+				int alt7=2;
+				try { DebugEnterSubRule(7);
+				try { DebugEnterDecision(7, decisionCanBacktrack[7]);
+				int LA7_0 = input.LA(1);
 
-				if ((LA9_0==LPAREN))
+				if ((LA7_0==LPAREN))
 				{
-					int LA9_1 = input.LA(2);
+					int LA7_1 = input.LA(2);
 
-					if ((LA9_1==RPAREN))
+					if ((LA7_1==RPAREN))
 					{
-						alt9 = 2;
+						alt7 = 2;
 					}
-					else if (((LA9_1>=BOOL_FALSE && LA9_1<=BOOL_TRUE)||LA9_1==DECIMAL||(LA9_1>=DOUBLE && LA9_1<=EMPTY)||LA9_1==FLOAT||LA9_1==ID||LA9_1==INT||(LA9_1>=LONG && LA9_1<=LPAREN)||LA9_1==NULLNULL||LA9_1==P||(LA9_1>=STRING && LA9_1<=ULONG)||LA9_1==VAR))
+					else if (((LA7_1>=BOOL_FALSE && LA7_1<=BOOL_TRUE)||LA7_1==DECIMAL||(LA7_1>=DOUBLE && LA7_1<=EMPTY)||LA7_1==FLOAT||LA7_1==ID||LA7_1==INT||(LA7_1>=LONG && LA7_1<=LPAREN)||LA7_1==NULLNULL||LA7_1==P||(LA7_1>=STRING && LA7_1<=ULONG)||LA7_1==VAR))
 					{
-						alt9 = 1;
+						alt7 = 1;
 					}
 					else
 					{
-						NoViableAltException nvae = new NoViableAltException("", 9, 1, input);
+						NoViableAltException nvae = new NoViableAltException("", 7, 1, input);
 						DebugRecognitionException(nvae);
 						throw nvae;
 					}
 				}
 				else
 				{
-					NoViableAltException nvae = new NoViableAltException("", 9, 0, input);
+					NoViableAltException nvae = new NoViableAltException("", 7, 0, input);
 					DebugRecognitionException(nvae);
 					throw nvae;
 				}
-				} finally { DebugExitDecision(9); }
-				switch (alt9)
+				} finally { DebugExitDecision(7); }
+				switch (alt7)
 				{
 				case 1:
 					DebugEnterAlt(1);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:21: LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:24: LPAREN ! add_expr ( COMMA ! add_expr )* RPAREN !
 					{
-					DebugLocation(38, 27);
-					LPAREN22=(IToken)Match(input,LPAREN,Follow._LPAREN_in_in_expr215); 
-					DebugLocation(38, 29);
-					PushFollow(Follow._add_expr_in_in_expr218);
-					add_expr23=add_expr();
+					DebugLocation(45, 30);
+					LPAREN21=(IToken)Match(input,LPAREN,Follow._LPAREN_in_in_expr273); 
+					DebugLocation(45, 32);
+					PushFollow(Follow._add_expr_in_in_expr276);
+					add_expr22=add_expr();
 					PopFollow();
 
-					adaptor.AddChild(root_0, add_expr23.Tree);
-					DebugLocation(38, 38);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:38: ( COMMA ! add_expr )*
-					try { DebugEnterSubRule(8);
+					adaptor.AddChild(root_0, add_expr22.Tree);
+					DebugLocation(45, 41);
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:41: ( COMMA ! add_expr )*
+					try { DebugEnterSubRule(6);
 					while (true)
 					{
-						int alt8=2;
-						try { DebugEnterDecision(8, decisionCanBacktrack[8]);
-						int LA8_0 = input.LA(1);
+						int alt6=2;
+						try { DebugEnterDecision(6, decisionCanBacktrack[6]);
+						int LA6_0 = input.LA(1);
 
-						if ((LA8_0==COMMA))
+						if ((LA6_0==COMMA))
 						{
-							alt8 = 1;
+							alt6 = 1;
 						}
 
 
-						} finally { DebugExitDecision(8); }
-						switch ( alt8 )
+						} finally { DebugExitDecision(6); }
+						switch ( alt6 )
 						{
 						case 1:
 							DebugEnterAlt(1);
-							// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:40: COMMA ! add_expr
+							// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:43: COMMA ! add_expr
 							{
-							DebugLocation(38, 45);
-							COMMA24=(IToken)Match(input,COMMA,Follow._COMMA_in_in_expr222); 
-							DebugLocation(38, 47);
-							PushFollow(Follow._add_expr_in_in_expr225);
-							add_expr25=add_expr();
+							DebugLocation(45, 48);
+							COMMA23=(IToken)Match(input,COMMA,Follow._COMMA_in_in_expr280); 
+							DebugLocation(45, 50);
+							PushFollow(Follow._add_expr_in_in_expr283);
+							add_expr24=add_expr();
 							PopFollow();
 
-							adaptor.AddChild(root_0, add_expr25.Tree);
+							adaptor.AddChild(root_0, add_expr24.Tree);
 
 							}
 							break;
 
 						default:
-							goto loop8;
+							goto loop6;
 						}
 					}
 
-					loop8:
+					loop6:
 						;
 
-					} finally { DebugExitSubRule(8); }
+					} finally { DebugExitSubRule(6); }
 
-					DebugLocation(38, 65);
-					RPAREN26=(IToken)Match(input,RPAREN,Follow._RPAREN_in_in_expr230); 
+					DebugLocation(45, 68);
+					RPAREN25=(IToken)Match(input,RPAREN,Follow._RPAREN_in_in_expr288); 
 
 					}
 					break;
 				case 2:
 					DebugEnterAlt(2);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:38:69: LPAREN ! RPAREN !
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:46:24: LPAREN ! RPAREN !
 					{
-					DebugLocation(38, 75);
-					LPAREN27=(IToken)Match(input,LPAREN,Follow._LPAREN_in_in_expr235); 
-					DebugLocation(38, 83);
-					RPAREN28=(IToken)Match(input,RPAREN,Follow._RPAREN_in_in_expr238); 
+					DebugLocation(46, 30);
+					LPAREN26=(IToken)Match(input,LPAREN,Follow._LPAREN_in_in_expr314); 
+					DebugLocation(46, 38);
+					RPAREN27=(IToken)Match(input,RPAREN,Follow._RPAREN_in_in_expr317); 
 
 					}
 					break;
 
 				}
-				} finally { DebugExitSubRule(9); }
+				} finally { DebugExitSubRule(7); }
 
 
 				}
 				break;
 
 			}
-			} finally { DebugExitSubRule(10); }
+			} finally { DebugExitSubRule(8); }
 
 
 			}
@@ -1112,7 +1053,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			LeaveRule("in_expr", 8);
 			LeaveRule_in_expr();
 	    }
-	 	DebugLocation(39, 1);
+	 	DebugLocation(47, 4);
 		} finally { DebugExitRule(GrammarFileName, "in_expr"); }
 		return retval;
 
@@ -1126,7 +1067,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_add_expr() {}
 
 	// $ANTLR start "add_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:41:1: add_expr : mul_expr ( ( ADD | SUB ) ^ mul_expr )* ;
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:49:1: add_expr : mul_expr ( ( ADD | SUB ) ^ mul_expr )* ;
 	[GrammarRule("add_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> add_expr()
 	{
@@ -1138,58 +1079,58 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken set30 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> mul_expr29 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> mul_expr31 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken set29 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> mul_expr28 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> mul_expr30 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree set30_tree = default(CommonTree);
+	    CommonTree set29_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "add_expr");
-		DebugLocation(41, 4);
+		DebugLocation(49, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:42:6: ( mul_expr ( ( ADD | SUB ) ^ mul_expr )* )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:50:5: ( mul_expr ( ( ADD | SUB ) ^ mul_expr )* )
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:42:8: mul_expr ( ( ADD | SUB ) ^ mul_expr )*
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:50:7: mul_expr ( ( ADD | SUB ) ^ mul_expr )*
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(42, 8);
-			PushFollow(Follow._mul_expr_in_add_expr260);
-			mul_expr29=mul_expr();
+			DebugLocation(50, 7);
+			PushFollow(Follow._mul_expr_in_add_expr340);
+			mul_expr28=mul_expr();
 			PopFollow();
 
-			adaptor.AddChild(root_0, mul_expr29.Tree);
-			DebugLocation(42, 17);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:42:17: ( ( ADD | SUB ) ^ mul_expr )*
-			try { DebugEnterSubRule(11);
+			adaptor.AddChild(root_0, mul_expr28.Tree);
+			DebugLocation(50, 16);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:50:16: ( ( ADD | SUB ) ^ mul_expr )*
+			try { DebugEnterSubRule(9);
 			while (true)
 			{
-				int alt11=2;
-				try { DebugEnterDecision(11, decisionCanBacktrack[11]);
-				int LA11_0 = input.LA(1);
+				int alt9=2;
+				try { DebugEnterDecision(9, decisionCanBacktrack[9]);
+				int LA9_0 = input.LA(1);
 
-				if ((LA11_0==ADD||LA11_0==SUB))
+				if ((LA9_0==ADD||LA9_0==SUB))
 				{
-					alt11 = 1;
+					alt9 = 1;
 				}
 
 
-				} finally { DebugExitDecision(11); }
-				switch ( alt11 )
+				} finally { DebugExitDecision(9); }
+				switch ( alt9 )
 				{
 				case 1:
 					DebugEnterAlt(1);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:42:19: ( ADD | SUB ) ^ mul_expr
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:50:18: ( ADD | SUB ) ^ mul_expr
 					{
-					DebugLocation(42, 32);
+					DebugLocation(50, 31);
 
-					set30=(IToken)input.LT(1);
-					set30=(IToken)input.LT(1);
+					set29=(IToken)input.LT(1);
+					set29=(IToken)input.LT(1);
 					if (input.LA(1)==ADD||input.LA(1)==SUB)
 					{
 						input.Consume();
-						root_0 = (CommonTree)adaptor.BecomeRoot((CommonTree)adaptor.Create(set30), root_0);
+						root_0 = (CommonTree)adaptor.BecomeRoot((CommonTree)adaptor.Create(set29), root_0);
 						state.errorRecovery=false;
 					}
 					else
@@ -1199,25 +1140,25 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 						throw mse;
 					}
 
-					DebugLocation(42, 34);
-					PushFollow(Follow._mul_expr_in_add_expr275);
-					mul_expr31=mul_expr();
+					DebugLocation(50, 33);
+					PushFollow(Follow._mul_expr_in_add_expr355);
+					mul_expr30=mul_expr();
 					PopFollow();
 
-					adaptor.AddChild(root_0, mul_expr31.Tree);
+					adaptor.AddChild(root_0, mul_expr30.Tree);
 
 					}
 					break;
 
 				default:
-					goto loop11;
+					goto loop9;
 				}
 			}
 
-			loop11:
+			loop9:
 				;
 
-			} finally { DebugExitSubRule(11); }
+			} finally { DebugExitSubRule(9); }
 
 
 			}
@@ -1241,7 +1182,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			LeaveRule("add_expr", 9);
 			LeaveRule_add_expr();
 	    }
-	 	DebugLocation(43, 4);
+	 	DebugLocation(51, 4);
 		} finally { DebugExitRule(GrammarFileName, "add_expr"); }
 		return retval;
 
@@ -1255,7 +1196,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_mul_expr() {}
 
 	// $ANTLR start "mul_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:45:1: mul_expr : minus_expr ( ( MUL | DIV | MOD ) ^ minus_expr )* ;
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:53:1: mul_expr : unary_expr ( ( MUL | DIV | MOD ) ^ unary_expr )* ;
 	[GrammarRule("mul_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> mul_expr()
 	{
@@ -1267,58 +1208,58 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken set33 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> minus_expr32 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> minus_expr34 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken set32 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> unary_expr31 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> unary_expr33 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree set33_tree = default(CommonTree);
+	    CommonTree set32_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "mul_expr");
-		DebugLocation(45, 4);
+		DebugLocation(53, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:46:5: ( minus_expr ( ( MUL | DIV | MOD ) ^ minus_expr )* )
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:54:5: ( unary_expr ( ( MUL | DIV | MOD ) ^ unary_expr )* )
 			DebugEnterAlt(1);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:46:7: minus_expr ( ( MUL | DIV | MOD ) ^ minus_expr )*
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:54:7: unary_expr ( ( MUL | DIV | MOD ) ^ unary_expr )*
 			{
 			root_0 = (CommonTree)adaptor.Nil();
 
-			DebugLocation(46, 7);
-			PushFollow(Follow._minus_expr_in_mul_expr303);
-			minus_expr32=minus_expr();
+			DebugLocation(54, 7);
+			PushFollow(Follow._unary_expr_in_mul_expr375);
+			unary_expr31=unary_expr();
 			PopFollow();
 
-			adaptor.AddChild(root_0, minus_expr32.Tree);
-			DebugLocation(46, 18);
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:46:18: ( ( MUL | DIV | MOD ) ^ minus_expr )*
-			try { DebugEnterSubRule(12);
+			adaptor.AddChild(root_0, unary_expr31.Tree);
+			DebugLocation(54, 18);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:54:18: ( ( MUL | DIV | MOD ) ^ unary_expr )*
+			try { DebugEnterSubRule(10);
 			while (true)
 			{
-				int alt12=2;
-				try { DebugEnterDecision(12, decisionCanBacktrack[12]);
-				int LA12_0 = input.LA(1);
+				int alt10=2;
+				try { DebugEnterDecision(10, decisionCanBacktrack[10]);
+				int LA10_0 = input.LA(1);
 
-				if ((LA12_0==DIV||(LA12_0>=MOD && LA12_0<=MUL)))
+				if ((LA10_0==DIV||(LA10_0>=MOD && LA10_0<=MUL)))
 				{
-					alt12 = 1;
+					alt10 = 1;
 				}
 
 
-				} finally { DebugExitDecision(12); }
-				switch ( alt12 )
+				} finally { DebugExitDecision(10); }
+				switch ( alt10 )
 				{
 				case 1:
 					DebugEnterAlt(1);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:46:20: ( MUL | DIV | MOD ) ^ minus_expr
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:54:20: ( MUL | DIV | MOD ) ^ unary_expr
 					{
-					DebugLocation(46, 39);
+					DebugLocation(54, 39);
 
-					set33=(IToken)input.LT(1);
-					set33=(IToken)input.LT(1);
+					set32=(IToken)input.LT(1);
+					set32=(IToken)input.LT(1);
 					if (input.LA(1)==DIV||(input.LA(1)>=MOD && input.LA(1)<=MUL))
 					{
 						input.Consume();
-						root_0 = (CommonTree)adaptor.BecomeRoot((CommonTree)adaptor.Create(set33), root_0);
+						root_0 = (CommonTree)adaptor.BecomeRoot((CommonTree)adaptor.Create(set32), root_0);
 						state.errorRecovery=false;
 					}
 					else
@@ -1328,25 +1269,25 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 						throw mse;
 					}
 
-					DebugLocation(46, 41);
-					PushFollow(Follow._minus_expr_in_mul_expr322);
-					minus_expr34=minus_expr();
+					DebugLocation(54, 41);
+					PushFollow(Follow._unary_expr_in_mul_expr394);
+					unary_expr33=unary_expr();
 					PopFollow();
 
-					adaptor.AddChild(root_0, minus_expr34.Tree);
+					adaptor.AddChild(root_0, unary_expr33.Tree);
 
 					}
 					break;
 
 				default:
-					goto loop12;
+					goto loop10;
 				}
 			}
 
-			loop12:
+			loop10:
 				;
 
-			} finally { DebugExitSubRule(12); }
+			} finally { DebugExitSubRule(10); }
 
 
 			}
@@ -1370,7 +1311,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			LeaveRule("mul_expr", 10);
 			LeaveRule_mul_expr();
 	    }
-	 	DebugLocation(47, 4);
+	 	DebugLocation(55, 4);
 		} finally { DebugExitRule(GrammarFileName, "mul_expr"); }
 		return retval;
 
@@ -1379,90 +1320,75 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 
 	[Conditional("ANTLR_TRACE")]
-	protected virtual void EnterRule_minus_expr() {}
+	protected virtual void EnterRule_unary_expr() {}
 	[Conditional("ANTLR_TRACE")]
-	protected virtual void LeaveRule_minus_expr() {}
+	protected virtual void LeaveRule_unary_expr() {}
 
-	// $ANTLR start "minus_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:49:1: minus_expr : ( atom | '-' atom -> ^( MINUS atom ) );
-	[GrammarRule("minus_expr")]
-	private AstParserRuleReturnScope<CommonTree, IToken> minus_expr()
+	// $ANTLR start "unary_expr"
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:57:1: unary_expr : ( SUB unary_expr -> ^( MINUS unary_expr ) | atom );
+	[GrammarRule("unary_expr")]
+	private AstParserRuleReturnScope<CommonTree, IToken> unary_expr()
 	{
-		EnterRule_minus_expr();
-		EnterRule("minus_expr", 11);
-		TraceIn("minus_expr", 11);
+		EnterRule_unary_expr();
+		EnterRule("unary_expr", 11);
+		TraceIn("unary_expr", 11);
 	    AstParserRuleReturnScope<CommonTree, IToken> retval = new AstParserRuleReturnScope<CommonTree, IToken>();
 	    retval.Start = (IToken)input.LT(1);
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken char_literal36 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> atom35 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> atom37 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken SUB34 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> unary_expr35 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> atom36 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree char_literal36_tree = default(CommonTree);
+	    CommonTree SUB34_tree = default(CommonTree);
 	    RewriteRuleITokenStream stream_SUB=new RewriteRuleITokenStream(adaptor,"token SUB");
-	    RewriteRuleSubtreeStream stream_atom=new RewriteRuleSubtreeStream(adaptor,"rule atom");
-		try { DebugEnterRule(GrammarFileName, "minus_expr");
-		DebugLocation(49, 1);
+	    RewriteRuleSubtreeStream stream_unary_expr=new RewriteRuleSubtreeStream(adaptor,"rule unary_expr");
+		try { DebugEnterRule(GrammarFileName, "unary_expr");
+		DebugLocation(57, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:50:2: ( atom | '-' atom -> ^( MINUS atom ) )
-			int alt13=2;
-			try { DebugEnterDecision(13, decisionCanBacktrack[13]);
-			int LA13_0 = input.LA(1);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:58:5: ( SUB unary_expr -> ^( MINUS unary_expr ) | atom )
+			int alt11=2;
+			try { DebugEnterDecision(11, decisionCanBacktrack[11]);
+			int LA11_0 = input.LA(1);
 
-			if (((LA13_0>=BOOL_FALSE && LA13_0<=BOOL_TRUE)||LA13_0==DECIMAL||(LA13_0>=DOUBLE && LA13_0<=EMPTY)||LA13_0==FLOAT||LA13_0==ID||LA13_0==INT||(LA13_0>=LONG && LA13_0<=LPAREN)||LA13_0==NULLNULL||LA13_0==P||LA13_0==STRING||(LA13_0>=UINT && LA13_0<=ULONG)||LA13_0==VAR))
+			if ((LA11_0==SUB))
 			{
-				alt13 = 1;
+				alt11 = 1;
 			}
-			else if ((LA13_0==SUB))
+			else if (((LA11_0>=BOOL_FALSE && LA11_0<=BOOL_TRUE)||LA11_0==DECIMAL||(LA11_0>=DOUBLE && LA11_0<=EMPTY)||LA11_0==FLOAT||LA11_0==ID||LA11_0==INT||(LA11_0>=LONG && LA11_0<=LPAREN)||LA11_0==NULLNULL||LA11_0==P||LA11_0==STRING||(LA11_0>=UINT && LA11_0<=ULONG)||LA11_0==VAR))
 			{
-				alt13 = 2;
+				alt11 = 2;
 			}
 			else
 			{
-				NoViableAltException nvae = new NoViableAltException("", 13, 0, input);
+				NoViableAltException nvae = new NoViableAltException("", 11, 0, input);
 				DebugRecognitionException(nvae);
 				throw nvae;
 			}
-			} finally { DebugExitDecision(13); }
-			switch (alt13)
+			} finally { DebugExitDecision(11); }
+			switch (alt11)
 			{
 			case 1:
 				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:50:4: atom
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:58:7: SUB unary_expr
 				{
-				root_0 = (CommonTree)adaptor.Nil();
+				DebugLocation(58, 7);
+				SUB34=(IToken)Match(input,SUB,Follow._SUB_in_unary_expr414);  
+				stream_SUB.Add(SUB34);
 
-				DebugLocation(50, 4);
-				PushFollow(Follow._atom_in_minus_expr341);
-				atom35=atom();
+				DebugLocation(58, 11);
+				PushFollow(Follow._unary_expr_in_unary_expr416);
+				unary_expr35=unary_expr();
 				PopFollow();
 
-				adaptor.AddChild(root_0, atom35.Tree);
-
-				}
-				break;
-			case 2:
-				DebugEnterAlt(2);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:51:4: '-' atom
-				{
-				DebugLocation(51, 4);
-				char_literal36=(IToken)Match(input,SUB,Follow._SUB_in_minus_expr346);  
-				stream_SUB.Add(char_literal36);
-
-				DebugLocation(51, 8);
-				PushFollow(Follow._atom_in_minus_expr348);
-				atom37=atom();
-				PopFollow();
-
-				stream_atom.Add(atom37.Tree);
+				stream_unary_expr.Add(unary_expr35.Tree);
 
 
 				{
 				// AST REWRITE
-				// elements: atom
+				// elements: unary_expr
 				// token labels: 
 				// rule labels: retval
 				// token list labels: 
@@ -1472,17 +1398,17 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 				RewriteRuleSubtreeStream stream_retval=new RewriteRuleSubtreeStream(adaptor,"rule retval",retval!=null?retval.Tree:null);
 
 				root_0 = (CommonTree)adaptor.Nil();
-				// 51:13: -> ^( MINUS atom )
+				// 58:22: -> ^( MINUS unary_expr )
 				{
-					DebugLocation(51, 16);
-					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:51:16: ^( MINUS atom )
+					DebugLocation(58, 25);
+					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:58:25: ^( MINUS unary_expr )
 					{
 					CommonTree root_1 = (CommonTree)adaptor.Nil();
-					DebugLocation(51, 18);
+					DebugLocation(58, 27);
 					root_1 = (CommonTree)adaptor.BecomeRoot((CommonTree)adaptor.Create(MINUS, "MINUS"), root_1);
 
-					DebugLocation(51, 24);
-					adaptor.AddChild(root_1, stream_atom.NextTree());
+					DebugLocation(58, 33);
+					adaptor.AddChild(root_1, stream_unary_expr.NextTree());
 
 					adaptor.AddChild(root_0, root_1);
 					}
@@ -1491,6 +1417,21 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 				retval.Tree = root_0;
 				}
+
+				}
+				break;
+			case 2:
+				DebugEnterAlt(2);
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:59:7: atom
+				{
+				root_0 = (CommonTree)adaptor.Nil();
+
+				DebugLocation(59, 7);
+				PushFollow(Follow._atom_in_unary_expr432);
+				atom36=atom();
+				PopFollow();
+
+				adaptor.AddChild(root_0, atom36.Tree);
 
 				}
 				break;
@@ -1511,16 +1452,16 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 		}
 		finally
 		{
-			TraceOut("minus_expr", 11);
-			LeaveRule("minus_expr", 11);
-			LeaveRule_minus_expr();
+			TraceOut("unary_expr", 11);
+			LeaveRule("unary_expr", 11);
+			LeaveRule_unary_expr();
 	    }
-	 	DebugLocation(52, 1);
-		} finally { DebugExitRule(GrammarFileName, "minus_expr"); }
+	 	DebugLocation(60, 4);
+		} finally { DebugExitRule(GrammarFileName, "unary_expr"); }
 		return retval;
 
 	}
-	// $ANTLR end "minus_expr"
+	// $ANTLR end "unary_expr"
 
 
 	[Conditional("ANTLR_TRACE")]
@@ -1529,7 +1470,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_func_expr() {}
 
 	// $ANTLR start "func_expr"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:54:1: func_expr : ( ID ^ LPAREN ! or_expr ( COMMA ! or_expr )* RPAREN !| ID ^ LPAREN ! RPAREN !);
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:62:1: func_expr : ( ID ^ LPAREN ! or_expr ( COMMA ! or_expr )* RPAREN !| ID ^ LPAREN ! RPAREN !);
 	[GrammarRule("func_expr")]
 	private AstParserRuleReturnScope<CommonTree, IToken> func_expr()
 	{
@@ -1541,155 +1482,155 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken ID38 = default(IToken);
-	    IToken LPAREN39 = default(IToken);
-	    IToken COMMA41 = default(IToken);
-	    IToken RPAREN43 = default(IToken);
-	    IToken ID44 = default(IToken);
-	    IToken LPAREN45 = default(IToken);
-	    IToken RPAREN46 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> or_expr40 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> or_expr42 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken ID37 = default(IToken);
+	    IToken LPAREN38 = default(IToken);
+	    IToken COMMA40 = default(IToken);
+	    IToken RPAREN42 = default(IToken);
+	    IToken ID43 = default(IToken);
+	    IToken LPAREN44 = default(IToken);
+	    IToken RPAREN45 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> or_expr39 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> or_expr41 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree ID38_tree = default(CommonTree);
-	    CommonTree LPAREN39_tree = default(CommonTree);
-	    CommonTree COMMA41_tree = default(CommonTree);
-	    CommonTree RPAREN43_tree = default(CommonTree);
-	    CommonTree ID44_tree = default(CommonTree);
-	    CommonTree LPAREN45_tree = default(CommonTree);
-	    CommonTree RPAREN46_tree = default(CommonTree);
+	    CommonTree ID37_tree = default(CommonTree);
+	    CommonTree LPAREN38_tree = default(CommonTree);
+	    CommonTree COMMA40_tree = default(CommonTree);
+	    CommonTree RPAREN42_tree = default(CommonTree);
+	    CommonTree ID43_tree = default(CommonTree);
+	    CommonTree LPAREN44_tree = default(CommonTree);
+	    CommonTree RPAREN45_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "func_expr");
-		DebugLocation(54, 1);
+		DebugLocation(62, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:55:2: ( ID ^ LPAREN ! or_expr ( COMMA ! or_expr )* RPAREN !| ID ^ LPAREN ! RPAREN !)
-			int alt15=2;
-			try { DebugEnterDecision(15, decisionCanBacktrack[15]);
-			int LA15_0 = input.LA(1);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:63:5: ( ID ^ LPAREN ! or_expr ( COMMA ! or_expr )* RPAREN !| ID ^ LPAREN ! RPAREN !)
+			int alt13=2;
+			try { DebugEnterDecision(13, decisionCanBacktrack[13]);
+			int LA13_0 = input.LA(1);
 
-			if ((LA15_0==ID))
+			if ((LA13_0==ID))
 			{
-				int LA15_1 = input.LA(2);
+				int LA13_1 = input.LA(2);
 
-				if ((LA15_1==LPAREN))
+				if ((LA13_1==LPAREN))
 				{
-					int LA15_2 = input.LA(3);
+					int LA13_2 = input.LA(3);
 
-					if ((LA15_2==RPAREN))
+					if ((LA13_2==RPAREN))
 					{
-						alt15 = 2;
+						alt13 = 2;
 					}
-					else if (((LA15_2>=BOOL_FALSE && LA15_2<=BOOL_TRUE)||LA15_2==DECIMAL||(LA15_2>=DOUBLE && LA15_2<=EMPTY)||LA15_2==FLOAT||LA15_2==ID||LA15_2==INT||(LA15_2>=LONG && LA15_2<=LPAREN)||(LA15_2>=NOT && LA15_2<=NULLNULL)||LA15_2==P||(LA15_2>=STRING && LA15_2<=ULONG)||LA15_2==VAR))
+					else if (((LA13_2>=BOOL_FALSE && LA13_2<=BOOL_TRUE)||LA13_2==DECIMAL||(LA13_2>=DOUBLE && LA13_2<=EMPTY)||LA13_2==FLOAT||LA13_2==ID||LA13_2==INT||(LA13_2>=LONG && LA13_2<=LPAREN)||(LA13_2>=NOT && LA13_2<=NULLNULL)||LA13_2==P||(LA13_2>=STRING && LA13_2<=ULONG)||LA13_2==VAR))
 					{
-						alt15 = 1;
+						alt13 = 1;
 					}
 					else
 					{
-						NoViableAltException nvae = new NoViableAltException("", 15, 2, input);
+						NoViableAltException nvae = new NoViableAltException("", 13, 2, input);
 						DebugRecognitionException(nvae);
 						throw nvae;
 					}
 				}
 				else
 				{
-					NoViableAltException nvae = new NoViableAltException("", 15, 1, input);
+					NoViableAltException nvae = new NoViableAltException("", 13, 1, input);
 					DebugRecognitionException(nvae);
 					throw nvae;
 				}
 			}
 			else
 			{
-				NoViableAltException nvae = new NoViableAltException("", 15, 0, input);
+				NoViableAltException nvae = new NoViableAltException("", 13, 0, input);
 				DebugRecognitionException(nvae);
 				throw nvae;
 			}
-			} finally { DebugExitDecision(15); }
-			switch (alt15)
+			} finally { DebugExitDecision(13); }
+			switch (alt13)
 			{
 			case 1:
 				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:55:4: ID ^ LPAREN ! or_expr ( COMMA ! or_expr )* RPAREN !
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:63:7: ID ^ LPAREN ! or_expr ( COMMA ! or_expr )* RPAREN !
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(55, 6);
-				ID38=(IToken)Match(input,ID,Follow._ID_in_func_expr367); 
-				ID38_tree = (CommonTree)adaptor.Create(ID38);
-				root_0 = (CommonTree)adaptor.BecomeRoot(ID38_tree, root_0);
+				DebugLocation(63, 9);
+				ID37=(IToken)Match(input,ID,Follow._ID_in_func_expr449); 
+				ID37_tree = (CommonTree)adaptor.Create(ID37);
+				root_0 = (CommonTree)adaptor.BecomeRoot(ID37_tree, root_0);
 
-				DebugLocation(55, 14);
-				LPAREN39=(IToken)Match(input,LPAREN,Follow._LPAREN_in_func_expr370); 
-				DebugLocation(55, 16);
-				PushFollow(Follow._or_expr_in_func_expr373);
-				or_expr40=or_expr();
+				DebugLocation(63, 17);
+				LPAREN38=(IToken)Match(input,LPAREN,Follow._LPAREN_in_func_expr452); 
+				DebugLocation(63, 19);
+				PushFollow(Follow._or_expr_in_func_expr455);
+				or_expr39=or_expr();
 				PopFollow();
 
-				adaptor.AddChild(root_0, or_expr40.Tree);
-				DebugLocation(55, 24);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:55:24: ( COMMA ! or_expr )*
-				try { DebugEnterSubRule(14);
+				adaptor.AddChild(root_0, or_expr39.Tree);
+				DebugLocation(63, 27);
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:63:27: ( COMMA ! or_expr )*
+				try { DebugEnterSubRule(12);
 				while (true)
 				{
-					int alt14=2;
-					try { DebugEnterDecision(14, decisionCanBacktrack[14]);
-					int LA14_0 = input.LA(1);
+					int alt12=2;
+					try { DebugEnterDecision(12, decisionCanBacktrack[12]);
+					int LA12_0 = input.LA(1);
 
-					if ((LA14_0==COMMA))
+					if ((LA12_0==COMMA))
 					{
-						alt14 = 1;
+						alt12 = 1;
 					}
 
 
-					} finally { DebugExitDecision(14); }
-					switch ( alt14 )
+					} finally { DebugExitDecision(12); }
+					switch ( alt12 )
 					{
 					case 1:
 						DebugEnterAlt(1);
-						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:55:25: COMMA ! or_expr
+						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:63:29: COMMA ! or_expr
 						{
-						DebugLocation(55, 30);
-						COMMA41=(IToken)Match(input,COMMA,Follow._COMMA_in_func_expr376); 
-						DebugLocation(55, 32);
-						PushFollow(Follow._or_expr_in_func_expr379);
-						or_expr42=or_expr();
+						DebugLocation(63, 34);
+						COMMA40=(IToken)Match(input,COMMA,Follow._COMMA_in_func_expr459); 
+						DebugLocation(63, 36);
+						PushFollow(Follow._or_expr_in_func_expr462);
+						or_expr41=or_expr();
 						PopFollow();
 
-						adaptor.AddChild(root_0, or_expr42.Tree);
+						adaptor.AddChild(root_0, or_expr41.Tree);
 
 						}
 						break;
 
 					default:
-						goto loop14;
+						goto loop12;
 					}
 				}
 
-				loop14:
+				loop12:
 					;
 
-				} finally { DebugExitSubRule(14); }
+				} finally { DebugExitSubRule(12); }
 
-				DebugLocation(55, 48);
-				RPAREN43=(IToken)Match(input,RPAREN,Follow._RPAREN_in_func_expr383); 
+				DebugLocation(63, 53);
+				RPAREN42=(IToken)Match(input,RPAREN,Follow._RPAREN_in_func_expr467); 
 
 				}
 				break;
 			case 2:
 				DebugEnterAlt(2);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:56:4: ID ^ LPAREN ! RPAREN !
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:64:7: ID ^ LPAREN ! RPAREN !
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(56, 6);
-				ID44=(IToken)Match(input,ID,Follow._ID_in_func_expr389); 
-				ID44_tree = (CommonTree)adaptor.Create(ID44);
-				root_0 = (CommonTree)adaptor.BecomeRoot(ID44_tree, root_0);
+				DebugLocation(64, 9);
+				ID43=(IToken)Match(input,ID,Follow._ID_in_func_expr476); 
+				ID43_tree = (CommonTree)adaptor.Create(ID43);
+				root_0 = (CommonTree)adaptor.BecomeRoot(ID43_tree, root_0);
 
-				DebugLocation(56, 14);
-				LPAREN45=(IToken)Match(input,LPAREN,Follow._LPAREN_in_func_expr392); 
-				DebugLocation(56, 22);
-				RPAREN46=(IToken)Match(input,RPAREN,Follow._RPAREN_in_func_expr395); 
+				DebugLocation(64, 17);
+				LPAREN44=(IToken)Match(input,LPAREN,Follow._LPAREN_in_func_expr479); 
+				DebugLocation(64, 25);
+				RPAREN45=(IToken)Match(input,RPAREN,Follow._RPAREN_in_func_expr482); 
 
 				}
 				break;
@@ -1714,7 +1655,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			LeaveRule("func_expr", 12);
 			LeaveRule_func_expr();
 	    }
-	 	DebugLocation(57, 1);
+	 	DebugLocation(65, 4);
 		} finally { DebugExitRule(GrammarFileName, "func_expr"); }
 		return retval;
 
@@ -1728,7 +1669,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	protected virtual void LeaveRule_atom() {}
 
 	// $ANTLR start "atom"
-	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:59:1: atom : ( BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | func_expr | INT | UINT | LONG | ULONG | FLOAT | DOUBLE | DECIMAL | P | STRING | VAR | LPAREN ! expression RPAREN !);
+	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:67:1: atom : ( BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | func_expr | INT | UINT | LONG | ULONG | FLOAT | DOUBLE | DECIMAL | P | STRING | VAR | LPAREN ! expression RPAREN !);
 	[GrammarRule("atom")]
 	private AstParserRuleReturnScope<CommonTree, IToken> atom()
 	{
@@ -1740,369 +1681,369 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 
 	    CommonTree root_0 = default(CommonTree);
 
-	    IToken BOOL_TRUE47 = default(IToken);
-	    IToken BOOL_FALSE48 = default(IToken);
-	    IToken NULLNULL49 = default(IToken);
-	    IToken EMPTY50 = default(IToken);
-	    IToken INT52 = default(IToken);
-	    IToken UINT53 = default(IToken);
-	    IToken LONG54 = default(IToken);
-	    IToken ULONG55 = default(IToken);
-	    IToken FLOAT56 = default(IToken);
-	    IToken DOUBLE57 = default(IToken);
-	    IToken DECIMAL58 = default(IToken);
-	    IToken P59 = default(IToken);
-	    IToken STRING60 = default(IToken);
-	    IToken VAR61 = default(IToken);
-	    IToken LPAREN62 = default(IToken);
-	    IToken RPAREN64 = default(IToken);
-	    AstParserRuleReturnScope<CommonTree, IToken> func_expr51 = default(AstParserRuleReturnScope<CommonTree, IToken>);
-	    AstParserRuleReturnScope<CommonTree, IToken> expression63 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    IToken BOOL_TRUE46 = default(IToken);
+	    IToken BOOL_FALSE47 = default(IToken);
+	    IToken NULLNULL48 = default(IToken);
+	    IToken EMPTY49 = default(IToken);
+	    IToken INT51 = default(IToken);
+	    IToken UINT52 = default(IToken);
+	    IToken LONG53 = default(IToken);
+	    IToken ULONG54 = default(IToken);
+	    IToken FLOAT55 = default(IToken);
+	    IToken DOUBLE56 = default(IToken);
+	    IToken DECIMAL57 = default(IToken);
+	    IToken P58 = default(IToken);
+	    IToken STRING59 = default(IToken);
+	    IToken VAR60 = default(IToken);
+	    IToken LPAREN61 = default(IToken);
+	    IToken RPAREN63 = default(IToken);
+	    AstParserRuleReturnScope<CommonTree, IToken> func_expr50 = default(AstParserRuleReturnScope<CommonTree, IToken>);
+	    AstParserRuleReturnScope<CommonTree, IToken> expression62 = default(AstParserRuleReturnScope<CommonTree, IToken>);
 
-	    CommonTree BOOL_TRUE47_tree = default(CommonTree);
-	    CommonTree BOOL_FALSE48_tree = default(CommonTree);
-	    CommonTree NULLNULL49_tree = default(CommonTree);
-	    CommonTree EMPTY50_tree = default(CommonTree);
-	    CommonTree INT52_tree = default(CommonTree);
-	    CommonTree UINT53_tree = default(CommonTree);
-	    CommonTree LONG54_tree = default(CommonTree);
-	    CommonTree ULONG55_tree = default(CommonTree);
-	    CommonTree FLOAT56_tree = default(CommonTree);
-	    CommonTree DOUBLE57_tree = default(CommonTree);
-	    CommonTree DECIMAL58_tree = default(CommonTree);
-	    CommonTree P59_tree = default(CommonTree);
-	    CommonTree STRING60_tree = default(CommonTree);
-	    CommonTree VAR61_tree = default(CommonTree);
-	    CommonTree LPAREN62_tree = default(CommonTree);
-	    CommonTree RPAREN64_tree = default(CommonTree);
+	    CommonTree BOOL_TRUE46_tree = default(CommonTree);
+	    CommonTree BOOL_FALSE47_tree = default(CommonTree);
+	    CommonTree NULLNULL48_tree = default(CommonTree);
+	    CommonTree EMPTY49_tree = default(CommonTree);
+	    CommonTree INT51_tree = default(CommonTree);
+	    CommonTree UINT52_tree = default(CommonTree);
+	    CommonTree LONG53_tree = default(CommonTree);
+	    CommonTree ULONG54_tree = default(CommonTree);
+	    CommonTree FLOAT55_tree = default(CommonTree);
+	    CommonTree DOUBLE56_tree = default(CommonTree);
+	    CommonTree DECIMAL57_tree = default(CommonTree);
+	    CommonTree P58_tree = default(CommonTree);
+	    CommonTree STRING59_tree = default(CommonTree);
+	    CommonTree VAR60_tree = default(CommonTree);
+	    CommonTree LPAREN61_tree = default(CommonTree);
+	    CommonTree RPAREN63_tree = default(CommonTree);
 
 		try { DebugEnterRule(GrammarFileName, "atom");
-		DebugLocation(59, 5);
+		DebugLocation(67, 4);
 		try
 		{
-			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:60:6: ( BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | func_expr | INT | UINT | LONG | ULONG | FLOAT | DOUBLE | DECIMAL | P | STRING | VAR | LPAREN ! expression RPAREN !)
-			int alt16=16;
-			try { DebugEnterDecision(16, decisionCanBacktrack[16]);
+			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:68:5: ( BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | func_expr | INT | UINT | LONG | ULONG | FLOAT | DOUBLE | DECIMAL | P | STRING | VAR | LPAREN ! expression RPAREN !)
+			int alt14=16;
+			try { DebugEnterDecision(14, decisionCanBacktrack[14]);
 			switch (input.LA(1))
 			{
 			case BOOL_TRUE:
 				{
-				alt16 = 1;
+				alt14 = 1;
 				}
 				break;
 			case BOOL_FALSE:
 				{
-				alt16 = 2;
+				alt14 = 2;
 				}
 				break;
 			case NULLNULL:
 				{
-				alt16 = 3;
+				alt14 = 3;
 				}
 				break;
 			case EMPTY:
 				{
-				alt16 = 4;
+				alt14 = 4;
 				}
 				break;
 			case ID:
 				{
-				alt16 = 5;
+				alt14 = 5;
 				}
 				break;
 			case INT:
 				{
-				alt16 = 6;
+				alt14 = 6;
 				}
 				break;
 			case UINT:
 				{
-				alt16 = 7;
+				alt14 = 7;
 				}
 				break;
 			case LONG:
 				{
-				alt16 = 8;
+				alt14 = 8;
 				}
 				break;
 			case ULONG:
 				{
-				alt16 = 9;
+				alt14 = 9;
 				}
 				break;
 			case FLOAT:
 				{
-				alt16 = 10;
+				alt14 = 10;
 				}
 				break;
 			case DOUBLE:
 				{
-				alt16 = 11;
+				alt14 = 11;
 				}
 				break;
 			case DECIMAL:
 				{
-				alt16 = 12;
+				alt14 = 12;
 				}
 				break;
 			case P:
 				{
-				alt16 = 13;
+				alt14 = 13;
 				}
 				break;
 			case STRING:
 				{
-				alt16 = 14;
+				alt14 = 14;
 				}
 				break;
 			case VAR:
 				{
-				alt16 = 15;
+				alt14 = 15;
 				}
 				break;
 			case LPAREN:
 				{
-				alt16 = 16;
+				alt14 = 16;
 				}
 				break;
 			default:
 				{
-					NoViableAltException nvae = new NoViableAltException("", 16, 0, input);
+					NoViableAltException nvae = new NoViableAltException("", 14, 0, input);
 					DebugRecognitionException(nvae);
 					throw nvae;
 				}
 			}
 
-			} finally { DebugExitDecision(16); }
-			switch (alt16)
+			} finally { DebugExitDecision(14); }
+			switch (alt14)
 			{
 			case 1:
 				DebugEnterAlt(1);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:60:8: BOOL_TRUE
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:68:7: BOOL_TRUE
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(60, 8);
-				BOOL_TRUE47=(IToken)Match(input,BOOL_TRUE,Follow._BOOL_TRUE_in_atom414); 
-				BOOL_TRUE47_tree = (CommonTree)adaptor.Create(BOOL_TRUE47);
-				adaptor.AddChild(root_0, BOOL_TRUE47_tree);
+				DebugLocation(68, 7);
+				BOOL_TRUE46=(IToken)Match(input,BOOL_TRUE,Follow._BOOL_TRUE_in_atom500); 
+				BOOL_TRUE46_tree = (CommonTree)adaptor.Create(BOOL_TRUE46);
+				adaptor.AddChild(root_0, BOOL_TRUE46_tree);
 
 
 				}
 				break;
 			case 2:
 				DebugEnterAlt(2);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:61:8: BOOL_FALSE
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:69:7: BOOL_FALSE
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(61, 8);
-				BOOL_FALSE48=(IToken)Match(input,BOOL_FALSE,Follow._BOOL_FALSE_in_atom423); 
-				BOOL_FALSE48_tree = (CommonTree)adaptor.Create(BOOL_FALSE48);
-				adaptor.AddChild(root_0, BOOL_FALSE48_tree);
+				DebugLocation(69, 7);
+				BOOL_FALSE47=(IToken)Match(input,BOOL_FALSE,Follow._BOOL_FALSE_in_atom508); 
+				BOOL_FALSE47_tree = (CommonTree)adaptor.Create(BOOL_FALSE47);
+				adaptor.AddChild(root_0, BOOL_FALSE47_tree);
 
 
 				}
 				break;
 			case 3:
 				DebugEnterAlt(3);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:62:8: NULLNULL
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:70:7: NULLNULL
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(62, 8);
-				NULLNULL49=(IToken)Match(input,NULLNULL,Follow._NULLNULL_in_atom432); 
-				NULLNULL49_tree = (CommonTree)adaptor.Create(NULLNULL49);
-				adaptor.AddChild(root_0, NULLNULL49_tree);
+				DebugLocation(70, 7);
+				NULLNULL48=(IToken)Match(input,NULLNULL,Follow._NULLNULL_in_atom516); 
+				NULLNULL48_tree = (CommonTree)adaptor.Create(NULLNULL48);
+				adaptor.AddChild(root_0, NULLNULL48_tree);
 
 
 				}
 				break;
 			case 4:
 				DebugEnterAlt(4);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:63:8: EMPTY
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:71:7: EMPTY
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(63, 8);
-				EMPTY50=(IToken)Match(input,EMPTY,Follow._EMPTY_in_atom441); 
-				EMPTY50_tree = (CommonTree)adaptor.Create(EMPTY50);
-				adaptor.AddChild(root_0, EMPTY50_tree);
+				DebugLocation(71, 7);
+				EMPTY49=(IToken)Match(input,EMPTY,Follow._EMPTY_in_atom524); 
+				EMPTY49_tree = (CommonTree)adaptor.Create(EMPTY49);
+				adaptor.AddChild(root_0, EMPTY49_tree);
 
 
 				}
 				break;
 			case 5:
 				DebugEnterAlt(5);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:64:8: func_expr
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:72:7: func_expr
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(64, 8);
-				PushFollow(Follow._func_expr_in_atom450);
-				func_expr51=func_expr();
+				DebugLocation(72, 7);
+				PushFollow(Follow._func_expr_in_atom532);
+				func_expr50=func_expr();
 				PopFollow();
 
-				adaptor.AddChild(root_0, func_expr51.Tree);
+				adaptor.AddChild(root_0, func_expr50.Tree);
 
 				}
 				break;
 			case 6:
 				DebugEnterAlt(6);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:65:8: INT
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:73:7: INT
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(65, 8);
-				INT52=(IToken)Match(input,INT,Follow._INT_in_atom459); 
-				INT52_tree = (CommonTree)adaptor.Create(INT52);
-				adaptor.AddChild(root_0, INT52_tree);
+				DebugLocation(73, 7);
+				INT51=(IToken)Match(input,INT,Follow._INT_in_atom540); 
+				INT51_tree = (CommonTree)adaptor.Create(INT51);
+				adaptor.AddChild(root_0, INT51_tree);
 
 
 				}
 				break;
 			case 7:
 				DebugEnterAlt(7);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:66:8: UINT
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:74:7: UINT
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(66, 8);
-				UINT53=(IToken)Match(input,UINT,Follow._UINT_in_atom468); 
-				UINT53_tree = (CommonTree)adaptor.Create(UINT53);
-				adaptor.AddChild(root_0, UINT53_tree);
+				DebugLocation(74, 7);
+				UINT52=(IToken)Match(input,UINT,Follow._UINT_in_atom548); 
+				UINT52_tree = (CommonTree)adaptor.Create(UINT52);
+				adaptor.AddChild(root_0, UINT52_tree);
 
 
 				}
 				break;
 			case 8:
 				DebugEnterAlt(8);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:67:8: LONG
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:75:7: LONG
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(67, 8);
-				LONG54=(IToken)Match(input,LONG,Follow._LONG_in_atom477); 
-				LONG54_tree = (CommonTree)adaptor.Create(LONG54);
-				adaptor.AddChild(root_0, LONG54_tree);
+				DebugLocation(75, 7);
+				LONG53=(IToken)Match(input,LONG,Follow._LONG_in_atom556); 
+				LONG53_tree = (CommonTree)adaptor.Create(LONG53);
+				adaptor.AddChild(root_0, LONG53_tree);
 
 
 				}
 				break;
 			case 9:
 				DebugEnterAlt(9);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:68:8: ULONG
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:76:7: ULONG
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(68, 8);
-				ULONG55=(IToken)Match(input,ULONG,Follow._ULONG_in_atom486); 
-				ULONG55_tree = (CommonTree)adaptor.Create(ULONG55);
-				adaptor.AddChild(root_0, ULONG55_tree);
+				DebugLocation(76, 7);
+				ULONG54=(IToken)Match(input,ULONG,Follow._ULONG_in_atom564); 
+				ULONG54_tree = (CommonTree)adaptor.Create(ULONG54);
+				adaptor.AddChild(root_0, ULONG54_tree);
 
 
 				}
 				break;
 			case 10:
 				DebugEnterAlt(10);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:69:8: FLOAT
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:77:7: FLOAT
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(69, 8);
-				FLOAT56=(IToken)Match(input,FLOAT,Follow._FLOAT_in_atom496); 
-				FLOAT56_tree = (CommonTree)adaptor.Create(FLOAT56);
-				adaptor.AddChild(root_0, FLOAT56_tree);
+				DebugLocation(77, 7);
+				FLOAT55=(IToken)Match(input,FLOAT,Follow._FLOAT_in_atom572); 
+				FLOAT55_tree = (CommonTree)adaptor.Create(FLOAT55);
+				adaptor.AddChild(root_0, FLOAT55_tree);
 
 
 				}
 				break;
 			case 11:
 				DebugEnterAlt(11);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:70:8: DOUBLE
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:78:7: DOUBLE
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(70, 8);
-				DOUBLE57=(IToken)Match(input,DOUBLE,Follow._DOUBLE_in_atom505); 
-				DOUBLE57_tree = (CommonTree)adaptor.Create(DOUBLE57);
-				adaptor.AddChild(root_0, DOUBLE57_tree);
+				DebugLocation(78, 7);
+				DOUBLE56=(IToken)Match(input,DOUBLE,Follow._DOUBLE_in_atom580); 
+				DOUBLE56_tree = (CommonTree)adaptor.Create(DOUBLE56);
+				adaptor.AddChild(root_0, DOUBLE56_tree);
 
 
 				}
 				break;
 			case 12:
 				DebugEnterAlt(12);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:71:8: DECIMAL
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:79:7: DECIMAL
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(71, 8);
-				DECIMAL58=(IToken)Match(input,DECIMAL,Follow._DECIMAL_in_atom515); 
-				DECIMAL58_tree = (CommonTree)adaptor.Create(DECIMAL58);
-				adaptor.AddChild(root_0, DECIMAL58_tree);
+				DebugLocation(79, 7);
+				DECIMAL57=(IToken)Match(input,DECIMAL,Follow._DECIMAL_in_atom588); 
+				DECIMAL57_tree = (CommonTree)adaptor.Create(DECIMAL57);
+				adaptor.AddChild(root_0, DECIMAL57_tree);
 
 
 				}
 				break;
 			case 13:
 				DebugEnterAlt(13);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:72:8: P
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:80:7: P
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(72, 8);
-				P59=(IToken)Match(input,P,Follow._P_in_atom524); 
-				P59_tree = (CommonTree)adaptor.Create(P59);
-				adaptor.AddChild(root_0, P59_tree);
+				DebugLocation(80, 7);
+				P58=(IToken)Match(input,P,Follow._P_in_atom596); 
+				P58_tree = (CommonTree)adaptor.Create(P58);
+				adaptor.AddChild(root_0, P58_tree);
 
 
 				}
 				break;
 			case 14:
 				DebugEnterAlt(14);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:73:8: STRING
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:81:7: STRING
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(73, 8);
-				STRING60=(IToken)Match(input,STRING,Follow._STRING_in_atom533); 
-				STRING60_tree = (CommonTree)adaptor.Create(STRING60);
-				adaptor.AddChild(root_0, STRING60_tree);
+				DebugLocation(81, 7);
+				STRING59=(IToken)Match(input,STRING,Follow._STRING_in_atom604); 
+				STRING59_tree = (CommonTree)adaptor.Create(STRING59);
+				adaptor.AddChild(root_0, STRING59_tree);
 
 
 				}
 				break;
 			case 15:
 				DebugEnterAlt(15);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:74:8: VAR
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:82:7: VAR
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(74, 8);
-				VAR61=(IToken)Match(input,VAR,Follow._VAR_in_atom542); 
-				VAR61_tree = (CommonTree)adaptor.Create(VAR61);
-				adaptor.AddChild(root_0, VAR61_tree);
+				DebugLocation(82, 7);
+				VAR60=(IToken)Match(input,VAR,Follow._VAR_in_atom612); 
+				VAR60_tree = (CommonTree)adaptor.Create(VAR60);
+				adaptor.AddChild(root_0, VAR60_tree);
 
 
 				}
 				break;
 			case 16:
 				DebugEnterAlt(16);
-				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:75:8: LPAREN ! expression RPAREN !
+				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:83:7: LPAREN ! expression RPAREN !
 				{
 				root_0 = (CommonTree)adaptor.Nil();
 
-				DebugLocation(75, 14);
-				LPAREN62=(IToken)Match(input,LPAREN,Follow._LPAREN_in_atom551); 
-				DebugLocation(75, 16);
-				PushFollow(Follow._expression_in_atom554);
-				expression63=expression();
+				DebugLocation(83, 13);
+				LPAREN61=(IToken)Match(input,LPAREN,Follow._LPAREN_in_atom620); 
+				DebugLocation(83, 15);
+				PushFollow(Follow._expression_in_atom623);
+				expression62=expression();
 				PopFollow();
 
-				adaptor.AddChild(root_0, expression63.Tree);
-				DebugLocation(75, 33);
-				RPAREN64=(IToken)Match(input,RPAREN,Follow._RPAREN_in_atom556); 
+				adaptor.AddChild(root_0, expression62.Tree);
+				DebugLocation(83, 32);
+				RPAREN63=(IToken)Match(input,RPAREN,Follow._RPAREN_in_atom625); 
 
 				}
 				break;
@@ -2127,7 +2068,7 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 			LeaveRule("atom", 13);
 			LeaveRule_atom();
 	    }
-	 	DebugLocation(76, 5);
+	 	DebugLocation(84, 4);
 		} finally { DebugExitRule(GrammarFileName, "atom"); }
 		return retval;
 
@@ -2139,70 +2080,69 @@ public partial class AntlrExpressionParser : Antlr.Runtime.Parser
 	#region Follow sets
 	private static class Follow
 	{
-		public static readonly BitSet _or_expr_in_expression40 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _and_expr_in_or_expr56 = new BitSet(new ulong[]{0x4000000002UL});
-		public static readonly BitSet _OROR_in_or_expr60 = new BitSet(new ulong[]{0x5E9818A21AC0UL});
-		public static readonly BitSet _and_expr_in_or_expr63 = new BitSet(new ulong[]{0x4000000002UL});
-		public static readonly BitSet _not_expr_in_and_expr78 = new BitSet(new ulong[]{0x22UL});
-		public static readonly BitSet _ANDAND_in_and_expr82 = new BitSet(new ulong[]{0x5E9818A21AC0UL});
-		public static readonly BitSet _not_expr_in_and_expr85 = new BitSet(new ulong[]{0x22UL});
-		public static readonly BitSet _NOT_in_not_expr100 = new BitSet(new ulong[]{0x5E9818A21AC0UL});
-		public static readonly BitSet _not_expr_in_not_expr103 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _NOT_in_not_expr107 = new BitSet(new ulong[]{0x5E9818A21AC0UL});
-		public static readonly BitSet _logical_expr_in_not_expr111 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _NOT_in_logical_expr124 = new BitSet(new ulong[]{0x5E9018A21AC0UL});
-		public static readonly BitSet _compare_expr_in_logical_expr128 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _like_expr_in_compare_expr139 = new BitSet(new ulong[]{0x2220C2002UL});
-		public static readonly BitSet _set_in_compare_expr143 = new BitSet(new ulong[]{0x5E9018A21AC0UL});
-		public static readonly BitSet _like_expr_in_compare_expr170 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _in_expr_in_like_expr184 = new BitSet(new ulong[]{0x4000002UL});
-		public static readonly BitSet _LIKE_in_like_expr188 = new BitSet(new ulong[]{0x5E9018A21AC0UL});
-		public static readonly BitSet _in_expr_in_like_expr191 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _add_expr_in_in_expr206 = new BitSet(new ulong[]{0x400002UL});
-		public static readonly BitSet _IN_in_in_expr210 = new BitSet(new ulong[]{0x10000000UL});
-		public static readonly BitSet _LPAREN_in_in_expr215 = new BitSet(new ulong[]{0x5E9018A21AC0UL});
-		public static readonly BitSet _add_expr_in_in_expr218 = new BitSet(new ulong[]{0x10000000100UL});
-		public static readonly BitSet _COMMA_in_in_expr222 = new BitSet(new ulong[]{0x5E9018A21AC0UL});
-		public static readonly BitSet _add_expr_in_in_expr225 = new BitSet(new ulong[]{0x10000000100UL});
-		public static readonly BitSet _RPAREN_in_in_expr230 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _LPAREN_in_in_expr235 = new BitSet(new ulong[]{0x10000000000UL});
-		public static readonly BitSet _RPAREN_in_in_expr238 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _mul_expr_in_add_expr260 = new BitSet(new ulong[]{0x40000000012UL});
-		public static readonly BitSet _set_in_add_expr264 = new BitSet(new ulong[]{0x5E9018A21AC0UL});
-		public static readonly BitSet _mul_expr_in_add_expr275 = new BitSet(new ulong[]{0x40000000012UL});
-		public static readonly BitSet _minus_expr_in_mul_expr303 = new BitSet(new ulong[]{0x180000402UL});
-		public static readonly BitSet _set_in_mul_expr307 = new BitSet(new ulong[]{0x5E9018A21AC0UL});
-		public static readonly BitSet _minus_expr_in_mul_expr322 = new BitSet(new ulong[]{0x180000402UL});
-		public static readonly BitSet _atom_in_minus_expr341 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _SUB_in_minus_expr346 = new BitSet(new ulong[]{0x5A9018A21AC0UL});
-		public static readonly BitSet _atom_in_minus_expr348 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _ID_in_func_expr367 = new BitSet(new ulong[]{0x10000000UL});
-		public static readonly BitSet _LPAREN_in_func_expr370 = new BitSet(new ulong[]{0x5E9818A21AC0UL});
-		public static readonly BitSet _or_expr_in_func_expr373 = new BitSet(new ulong[]{0x10000000100UL});
-		public static readonly BitSet _COMMA_in_func_expr376 = new BitSet(new ulong[]{0x5E9818A21AC0UL});
-		public static readonly BitSet _or_expr_in_func_expr379 = new BitSet(new ulong[]{0x10000000100UL});
-		public static readonly BitSet _RPAREN_in_func_expr383 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _ID_in_func_expr389 = new BitSet(new ulong[]{0x10000000UL});
-		public static readonly BitSet _LPAREN_in_func_expr392 = new BitSet(new ulong[]{0x10000000000UL});
-		public static readonly BitSet _RPAREN_in_func_expr395 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _BOOL_TRUE_in_atom414 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _BOOL_FALSE_in_atom423 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _NULLNULL_in_atom432 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _EMPTY_in_atom441 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _func_expr_in_atom450 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _INT_in_atom459 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _UINT_in_atom468 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _LONG_in_atom477 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _ULONG_in_atom486 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _FLOAT_in_atom496 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _DOUBLE_in_atom505 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _DECIMAL_in_atom515 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _P_in_atom524 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _STRING_in_atom533 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _VAR_in_atom542 = new BitSet(new ulong[]{0x2UL});
-		public static readonly BitSet _LPAREN_in_atom551 = new BitSet(new ulong[]{0x5E9818A21AC0UL});
-		public static readonly BitSet _expression_in_atom554 = new BitSet(new ulong[]{0x10000000000UL});
-		public static readonly BitSet _RPAREN_in_atom556 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _expression_in_start67 = new BitSet(new ulong[]{0x0UL});
+		public static readonly BitSet _EOF_in_start69 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _or_expr_in_expression87 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _and_expr_in_or_expr104 = new BitSet(new ulong[]{0x8000000002UL});
+		public static readonly BitSet _OROR_in_or_expr108 = new BitSet(new ulong[]{0xBD30314434C0UL});
+		public static readonly BitSet _and_expr_in_or_expr111 = new BitSet(new ulong[]{0x8000000002UL});
+		public static readonly BitSet _not_expr_in_and_expr131 = new BitSet(new ulong[]{0x22UL});
+		public static readonly BitSet _ANDAND_in_and_expr135 = new BitSet(new ulong[]{0xBD30314434C0UL});
+		public static readonly BitSet _not_expr_in_and_expr138 = new BitSet(new ulong[]{0x22UL});
+		public static readonly BitSet _NOT_in_not_expr158 = new BitSet(new ulong[]{0xBD30314434C0UL});
+		public static readonly BitSet _not_expr_in_not_expr161 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _compare_expr_in_not_expr169 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _like_expr_in_compare_expr186 = new BitSet(new ulong[]{0x444184002UL});
+		public static readonly BitSet _set_in_compare_expr190 = new BitSet(new ulong[]{0xBD20314434C0UL});
+		public static readonly BitSet _like_expr_in_compare_expr217 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _in_expr_in_like_expr237 = new BitSet(new ulong[]{0x8000002UL});
+		public static readonly BitSet _LIKE_in_like_expr241 = new BitSet(new ulong[]{0xBD20314434C0UL});
+		public static readonly BitSet _in_expr_in_like_expr244 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _add_expr_in_in_expr264 = new BitSet(new ulong[]{0x800002UL});
+		public static readonly BitSet _IN_in_in_expr268 = new BitSet(new ulong[]{0x20000000UL});
+		public static readonly BitSet _LPAREN_in_in_expr273 = new BitSet(new ulong[]{0xBD20314434C0UL});
+		public static readonly BitSet _add_expr_in_in_expr276 = new BitSet(new ulong[]{0x20000000100UL});
+		public static readonly BitSet _COMMA_in_in_expr280 = new BitSet(new ulong[]{0xBD20314434C0UL});
+		public static readonly BitSet _add_expr_in_in_expr283 = new BitSet(new ulong[]{0x20000000100UL});
+		public static readonly BitSet _RPAREN_in_in_expr288 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _LPAREN_in_in_expr314 = new BitSet(new ulong[]{0x20000000000UL});
+		public static readonly BitSet _RPAREN_in_in_expr317 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _mul_expr_in_add_expr340 = new BitSet(new ulong[]{0x80000000012UL});
+		public static readonly BitSet _set_in_add_expr344 = new BitSet(new ulong[]{0xBD20314434C0UL});
+		public static readonly BitSet _mul_expr_in_add_expr355 = new BitSet(new ulong[]{0x80000000012UL});
+		public static readonly BitSet _unary_expr_in_mul_expr375 = new BitSet(new ulong[]{0x300000802UL});
+		public static readonly BitSet _set_in_mul_expr379 = new BitSet(new ulong[]{0xBD20314434C0UL});
+		public static readonly BitSet _unary_expr_in_mul_expr394 = new BitSet(new ulong[]{0x300000802UL});
+		public static readonly BitSet _SUB_in_unary_expr414 = new BitSet(new ulong[]{0xBD20314434C0UL});
+		public static readonly BitSet _unary_expr_in_unary_expr416 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _atom_in_unary_expr432 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _ID_in_func_expr449 = new BitSet(new ulong[]{0x20000000UL});
+		public static readonly BitSet _LPAREN_in_func_expr452 = new BitSet(new ulong[]{0xBD30314434C0UL});
+		public static readonly BitSet _or_expr_in_func_expr455 = new BitSet(new ulong[]{0x20000000100UL});
+		public static readonly BitSet _COMMA_in_func_expr459 = new BitSet(new ulong[]{0xBD30314434C0UL});
+		public static readonly BitSet _or_expr_in_func_expr462 = new BitSet(new ulong[]{0x20000000100UL});
+		public static readonly BitSet _RPAREN_in_func_expr467 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _ID_in_func_expr476 = new BitSet(new ulong[]{0x20000000UL});
+		public static readonly BitSet _LPAREN_in_func_expr479 = new BitSet(new ulong[]{0x20000000000UL});
+		public static readonly BitSet _RPAREN_in_func_expr482 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _BOOL_TRUE_in_atom500 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _BOOL_FALSE_in_atom508 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _NULLNULL_in_atom516 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _EMPTY_in_atom524 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _func_expr_in_atom532 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _INT_in_atom540 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _UINT_in_atom548 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _LONG_in_atom556 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _ULONG_in_atom564 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _FLOAT_in_atom572 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _DOUBLE_in_atom580 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _DECIMAL_in_atom588 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _P_in_atom596 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _STRING_in_atom604 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _VAR_in_atom612 = new BitSet(new ulong[]{0x2UL});
+		public static readonly BitSet _LPAREN_in_atom620 = new BitSet(new ulong[]{0xBD30314434C0UL});
+		public static readonly BitSet _expression_in_atom623 = new BitSet(new ulong[]{0x20000000000UL});
+		public static readonly BitSet _RPAREN_in_atom625 = new BitSet(new ulong[]{0x2UL});
 	}
 	#endregion Follow sets
 }

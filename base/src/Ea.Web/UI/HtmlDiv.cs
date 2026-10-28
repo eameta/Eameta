@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -33,33 +33,6 @@ namespace Ea.Web.UI
         public HtmlDiv()
             : base( HtmlTag.Div )
         {
-        }
-
-        /// <summary>
-        /// 启用Masonry布局 https://github.com/desandro/masonry
-        /// </summary>
-        [AdvancedProperty]
-        [XmlIgnoreValue(false)]
-        public bool EnableMasonry
-        {
-            get; set;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        protected internal override void PreRender()
-        {
-            base.PreRender();
-
-            if (EnableMasonry)
-            {
-                AddAttribute("data-masonry", "{\"percentPosition\":true}");
-                if (!CssName.Contains(LayoutCssName.Row))
-                {
-                    CssName.Add(LayoutCssName.Row);
-                }
-            }
         }
     }
 }

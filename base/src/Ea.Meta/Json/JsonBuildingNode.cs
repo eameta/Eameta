@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -208,9 +208,9 @@ namespace Ea.Json
         /// <param name="expressionContext"></param>
         /// <param name="parentJson"></param>
         /// <returns></returns>
-        internal JsonObject BuildInternal(IRunningContext runningContext, ExpressionContext expressionContext, JsonObject parentJson)
+        internal JsonNode BuildInternal(IRunningContext runningContext, ExpressionContext expressionContext, JsonNode parentJson)
         {
-            JsonObject result = null;
+            JsonNode result = null;
 
             List<ExpressionContext> childrenExpressionContexts = null;
             if (DataSources != null && !DataSources.IsEmpty)
@@ -249,7 +249,7 @@ namespace Ea.Json
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
         /// <param name="parentJson"></param>
-        private void BuildValue(IRunningContext runningContext, ExpressionContext expressionContext, JsonObject parentJson)
+        private void BuildValue(IRunningContext runningContext, ExpressionContext expressionContext, JsonNode parentJson)
         {
             object value = GetValue(runningContext, expressionContext);
             AddToParent(runningContext, expressionContext, parentJson, new JsonValue(value));
@@ -273,7 +273,7 @@ namespace Ea.Json
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
         /// <returns></returns>
-        private T Create<T>(IRunningContext runningContext, ExpressionContext expressionContext) where T: JsonObject, new()
+        private T Create<T>(IRunningContext runningContext, ExpressionContext expressionContext) where T: JsonNode, new()
         {
             if (string.IsNullOrEmpty(Initial))
             {
@@ -286,7 +286,7 @@ namespace Ea.Json
                 json = InitialDynamicText.Evaluate(runningContext, expressionContext);
             }
 
-            return JsonObject.Deserialize(json).As<T>();
+            return (T)JsonNode.Parse(json);
         }
 
         /// <summary>
@@ -297,9 +297,9 @@ namespace Ea.Json
         /// <param name="parentJson"></param>
         /// <param name="childrenExpressionContexts"></param>
         /// <returns></returns>
-        private JsonDictionary BuildDictionary(IRunningContext runningContext, ExpressionContext expressionContext, JsonObject parentJson, List<ExpressionContext> childrenExpressionContexts)
+        private JsonObject BuildDictionary(IRunningContext runningContext, ExpressionContext expressionContext, JsonNode parentJson, List<ExpressionContext> childrenExpressionContexts)
         {
-            JsonDictionary childrenJson = Create<JsonDictionary>(runningContext, expressionContext);
+            JsonObject childrenJson = Create<JsonObject>(runningContext, expressionContext);
             AddToParent(runningContext, expressionContext, parentJson, childrenJson);
 
             if (childrenExpressionContexts == null)
@@ -331,7 +331,7 @@ namespace Ea.Json
         /// <param name="parentJson"></param>
         /// <param name="childrenExpressionContexts"></param>
         /// <returns></returns>
-        private JsonArray BuildArray(IRunningContext runningContext, ExpressionContext expressionContext, JsonObject parentJson, List<ExpressionContext> childrenExpressionContexts)
+        private JsonArray BuildArray(IRunningContext runningContext, ExpressionContext expressionContext, JsonNode parentJson, List<ExpressionContext> childrenExpressionContexts)
         {
             JsonArray childrenJson = Create<JsonArray>(runningContext, expressionContext);
             AddToParent(runningContext, expressionContext, parentJson, childrenJson);
@@ -363,14 +363,14 @@ namespace Ea.Json
         /// <param name="expressionContext"></param>
         /// <param name="parentJson"></param>
         /// <param name="currentJson"></param>
-        private void AddToParent(IRunningContext runningContext, ExpressionContext expressionContext, JsonObject parentJson, JsonObject currentJson)
+        private void AddToParent(IRunningContext runningContext, ExpressionContext expressionContext, JsonNode parentJson, JsonNode currentJson)
         {
             if (parent == null)
             {
                 return;
             }
 
-            if (parentJson is JsonDictionary)
+            if (parentJson is JsonObject)
             {
                 string propertyName;
                 if (!String.IsNullOrEmpty(Property))
@@ -381,11 +381,11 @@ namespace Ea.Json
                 {
                     propertyName = ExpressionProperty.Evaluate<string>(runningContext, expressionContext);
                 }
-                parentJson.As<JsonDictionary>().Set(propertyName, currentJson);
+                parentJson.AsObject().Set(propertyName, currentJson);
             }
             else
             {
-                parentJson.As<JsonArray>().Add(currentJson);
+                parentJson.AsArray().Add(currentJson);
             }
         }
 

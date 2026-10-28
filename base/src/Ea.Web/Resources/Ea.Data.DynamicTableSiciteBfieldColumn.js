@@ -1,4 +1,4 @@
-﻿
+
 /**
 动态表格引用单表字段列基类
 @namespace Ea
@@ -28,7 +28,7 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
             },
             // 设置当前值（由弹出页面选中数据时调用）
             set: function (value, token, arg) {
-                //Ea.log(value, token);
+                //log.debug(value, token);
                 //debugger;
                 var cell = $this.find(arg),
                     tokenInput = cell.find('input[type=\'text\']'),
@@ -61,7 +61,11 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
     /**
     */
     renderBodyContent: function (td, dataId, data) {
-        var options = this.options,
+        // 记录各行的回车消费标记（供 processEnterKey 使用）
+        this.$enterConsumed = this.$enterConsumed || {};
+
+        var self = this,
+            options = this.options,
             table = this.table,
             hostField = this.fields[0],
             hostBfield = options.hostBfield,
@@ -72,14 +76,19 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
 
         var siciteDataId = data.get(hostField);
         var popHandler = window[this.popupHandlerName];
-        var tokenInput, idInput, selectButton, unselectButton;
-        $('<div/>', { 'class': 'input-group' })
+        var tokenInput, idInput, selectButton, unselectButton, dropdownMenuEl;
+        var hostToken;
+        // position-static：不在格子里建立定位上下文，
+        // 否则快捷下拉会被单元格（响应式表格的 overflow）裁剪，并撑出格子滚动条
+        $('<div/>', { 'class': 'input-group position-static ea-cite-input flex-nowrap' })
             .appendTo(td)
             // 输入框
             .append(tokenInput = $('<input/>', {
                 'type': 'text',
                 'class': 'form-control'
             }))
+            // 快捷下拉菜单（紧随输入框，供 bootstrap.Dropdown 定位）
+            .append(dropdownMenuEl = $('<ul/>', { 'class': 'dropdown-menu' }))
             // 主键
             .append(idInput = $('<input/>', { 'type': 'hidden', 'value': siciteDataId }))
             // 取消选择图标
@@ -97,17 +106,63 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
             .append(selectButton = $('<button/>', {
                     'type': 'button',
                     'class': 'btn btn-form-control',
-                    'html': '<svg viewBox="0 0 32 32" width="16" height="16" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 8 L28 8 M4 16 L28 16 M4 24 L28 24"></path></svg>',
+                'html': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="10" height="10" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="7" cy="16" r="2"></circle><circle cx="16" cy="16" r="2"></circle><circle cx="25" cy="16" r="2"></circle></svg>',
                     'click': function () {
                         popHandler(table.island.id, data.id);
                     }
                 }));
 
         if (siciteDataId !== Ea.Data.COMB_EMPTY) {
-            tokenInput.val(this.table.island.dataTokenPool.get(this.options.targetEntitySn, siciteDataId));
+            tokenInput.val(island.dataTokenPool.get(targetEntitySn, siciteDataId));
         }
+        hostToken = tokenInput.val() || '';
         toggleButton(siciteDataId !== Ea.Data.COMB_EMPTY);
+        toggleInput(siciteDataId);
         this.$renderInputEvents(tokenInput, dataId);
+
+        // 快捷下拉选择（按关键词查询目标表数据）
+        var inquiryParams = {
+            op: options.targetOperation,
+            bf: hostBfield,
+            hos: hostEntitySn,
+            hosi: hostDataId
+        };
+        if (island) inquiryParams[$Ea.islandParamName] = island.id;
+
+        var dropdown = new Ea.Data.CiteDropdown(dropdownMenuEl, {
+            // 快捷项选中
+            onSelect: function (value, token) {
+                setSelected(value, token);
+            },
+            // 当前关键词
+            keywordGetter: function () {
+                return tokenInput.val();
+            },
+            // 当前选中数据Id
+            currentIdGetter: function () {
+                return idInput.val();
+            },
+            // 关键词查询
+            query: function (keyword) {
+                inquiry.query(keyword);
+            }
+        });
+        var inquiry = new Ea.Data.SiciteInquiry($Ea.getIdTokensUrl, inquiryParams, function (result, isChanged) {
+            dropdown.applyResult(result, isChanged);
+        });
+
+        dropdown.bind(tokenInput, {
+            // 回车已由下拉选中时，阻止表格的光标移动或新增行
+            onEnter: function (selected) {
+                if (selected) self.$enterConsumed[dataId] = true;
+            },
+            // 失焦时，没做任何改变则恢复原来的Token
+            onBlur: function () {
+                if (idInput.val() != Ea.Data.COMB_EMPTY) {
+                    tokenInput.val(hostToken);
+                }
+            }
+        });
 
         // 切换按钮
         function toggleButton(enableUnselect) {
@@ -124,7 +179,25 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
             idInput.val(dataId);
             if (dataId === Ea.Data.COMB_EMPTY) tokenInput.val('');
             else tokenInput.val(island.dataTokenPool.get(targetEntitySn, dataId));
+            hostToken = tokenInput.val() || '';
             toggleButton(dataId !== Ea.Data.COMB_EMPTY);
+            toggleInput(dataId);
+        }
+
+        // 设置当前选中值与标志
+        function setSelected(value, token) {
+            if (island) island.dataTokenPool.set(Ea.Data.toDataKey(targetEntitySn, value), token);
+            idInput.val(value).change();
+            tokenInput.val(token || '');
+            hostToken = tokenInput.val();
+            toggleButton(value !== Ea.Data.COMB_EMPTY);
+            toggleInput(value);
+        }
+
+        // 切换空值样式
+        function toggleInput(value) {
+            if (value === Ea.Data.COMB_EMPTY) tokenInput.addClass('ea-cite-null');
+            else tokenInput.removeClass('ea-cite-null');
         }
 
         // 切换可编辑性
@@ -140,6 +213,7 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
                 selectButton.prop("disabled", true);
                 unselectButton.prop("disabled", true);
             }
+            dropdown.setEnabled(editable);
         }
         toggleEditable(dataId, options.dynamicEditable ? data.getEditable(hostBfield) : options.writable);
 
@@ -185,6 +259,17 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
     },
 
     /**
+    指定单元格是否可激活（显示值输入框存在且非只读）
+    @method isActivable
+    @param dataId {String} 数据Id
+    @return {Boolean} 是否可激活
+    */
+    isActivable: function (dataId) {
+        var input = this.find(dataId, 'input[type=\'text\']');
+        return input.length > 0 && !input.prop('readonly');
+    },
+
+    /**
     处理回车键
     @method processEnterKey
     @param event {jQuery.Event} 事件对象
@@ -192,6 +277,11 @@ Ea.Data.DynamicTableSiciteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn,
     @return {Boolean} 是否已进行处理
     */
     processEnterKey: function (event, dataId) {
+        // 回车已被快捷下拉消费，不再移动光标或新增行
+        if (this.$enterConsumed && this.$enterConsumed[dataId]) {
+            this.$enterConsumed[dataId] = false;
+            return true;
+        }
         if (this.find(dataId, 'input[type=\'hidden\']').val() !== Ea.Data.COMB_EMPTY) return false;
         event.preventDefault();
         window[this.popupHandlerName](this.table.island.id, dataId);

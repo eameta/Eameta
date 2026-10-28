@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,15 +11,18 @@
 
 using Ea.Expressive;
 using Ea.Meta;
+using Ea.Xml;
 using System;
 using System.Drawing;
-using System.Xml.Serialization;
+using System.Runtime.InteropServices;
 
 namespace Ea.Data.Importable
 {
     /// <summary>
     /// 导入数据参数项
     /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901")] //03706f5e4d3c824193a4b5c6d7e8f901
     public sealed class ImportPlanParameterItem : SecondaryMetaModelWithCombIdentified
     {
         private string parameterName;
@@ -39,6 +42,11 @@ namespace Ea.Data.Importable
             get;
             internal set;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override IMetaModel ParentModel => Plan;
 
         /// <summary>
         /// 
@@ -240,11 +248,9 @@ namespace Ea.Data.Importable
         /// 创建装填用的参数
         /// </summary>
         /// <returns></returns>
-        [Obsolete]
-        public AbstractVariableParameter CreateParameter()
+        internal void SetParameterValue(ParameterAccessObject parameters, object value)
         {
-            throw new NotImplementedException();
-            //return new SimpleSpecialParameter(ParameterName, ShowName, NetType);
+            parameters.Set(DataItemResource.GlobalName, value);
         }
 
         /// <summary>

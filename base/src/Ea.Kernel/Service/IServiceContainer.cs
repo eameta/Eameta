@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,17 +21,17 @@ namespace Ea.Service
     public interface IServiceContainer : IDisposable
     {
         /// <summary>
-        /// ÒÑ×¢²á·şÎñÊıÁ¿
+        /// å·²æ³¨å†ŒæœåŠ¡æ•°é‡
         /// </summary>
         int Count { get; }
 
         /// <summary>
-        /// ÒÑ×¢²á·şÎñÀàĞÍ
+        /// å·²æ³¨å†ŒæœåŠ¡ç±»å‹
         /// </summary>
         ICollection<Type> ServiceTypes { get; }
 
         /// <summary>
-        /// ×¢²á·şÎñÀàĞÍ
+        /// æ³¨å†ŒæœåŠ¡ç±»å‹
         /// </summary>
         /// <param name="serviceType"></param>
         /// <param name="implementType"></param>
@@ -39,21 +39,21 @@ namespace Ea.Service
         void Register(Type serviceType, Type implementType, Type[] requires);
 
         /// <summary>
-        /// Ö¸¶¨ÀàĞÍÊÇ·ñÒÑ×¢²á
+        /// æŒ‡å®šç±»å‹æ˜¯å¦å·²æ³¨å†Œ
         /// </summary>
         /// <param name="serviceType"></param>
         /// <returns></returns>
         bool IsRegistered( Type serviceType );
 
         /// <summary>
-        /// ³¢ÊÔÈ¡µÃÖ¸¶¨·şÎñ£¬Ã»ÓĞÊ±·µ»Ø¿Õ
+        /// å°è¯•å–å¾—æŒ‡å®šæœåŠ¡ï¼Œæ²¡æœ‰æ—¶è¿”å›ç©º
         /// </summary>
         /// <param name="serviceType"></param>
         /// <returns></returns>
         IService Peep( Type serviceType );
 
         /// <summary>
-        /// È·±£»ñÈ¡Ö¸¶¨ÀàĞÍµÄ·şÎñ£¬Ã»ÓĞÊ±×Ô¶¯´´½¨
+        /// ç¡®ä¿è·å–æŒ‡å®šç±»å‹çš„æœåŠ¡ï¼Œæ²¡æœ‰æ—¶è‡ªåŠ¨åˆ›å»º
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="serviceType"></param>
@@ -61,21 +61,21 @@ namespace Ea.Service
         IService EnsureGet( IRunningContext runningContext, Type serviceType );
 
         /// <summary>
-        /// ÊÍ·ÅÖ¸¶¨ÀàĞÍµÄ·şÎñ
+        /// é‡Šæ”¾æŒ‡å®šç±»å‹çš„æœåŠ¡
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="serviceType"></param>
         void Release( IRunningContext runningContext, Type serviceType );
 
         /// <summary>
-        /// »ñÈ¡¾²Ì¬ÒÀÀµ¹ØÏµ
+        /// è·å–é™æ€ä¾èµ–å…³ç³»
         /// </summary>
         /// <param name="serviceType"></param>
         /// <returns></returns>
         ICollection<Type> GetStaticRequires(Type serviceType);
 
         /// <summary>
-        /// ¸ù¾İÒÀÀµ¹ØÏµÅÅĞò
+        /// æ ¹æ®ä¾èµ–å…³ç³»æ’åº
         /// </summary>
         /// <returns></returns>
         IList<ServiceInfo> SortByRequires();
@@ -88,7 +88,7 @@ namespace Ea.Service
         ServiceInfo GetInfo(Type serviceType);
 
         /// <summary>
-        /// »ñÈ¡È«²¿·şÎñµÄ×´Ì¬£¨ÒÔ×î²îµÄ×´Ì¬Îª×¼£©
+        /// è·å–å…¨éƒ¨æœåŠ¡çš„çŠ¶æ€ï¼ˆä»¥æœ€å·®çš„çŠ¶æ€ä¸ºå‡†ï¼‰
         /// </summary>
         /// <returns></returns>
         ServiceStatus GetAllStatus();

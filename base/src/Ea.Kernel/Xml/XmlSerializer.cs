@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,7 +19,7 @@ using System.Xml;
 namespace Ea.Xml
 {
     /// <summary>
-    /// Xml序列化器
+    /// Xml搴忓垪鍖栧櫒
     /// </summary>
     public sealed class XmlSerializer
     {
@@ -29,7 +29,7 @@ namespace Ea.Xml
         private readonly IXmlSerializingListener listener;
 
         private string comment;
-        // 存放已序列化过的对象
+        // 瀛樻斁宸插簭鍒楀寲杩囩殑瀵硅薄
         private readonly HashSet<object> instances = new HashSet<object>();
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Ea.Xml
                 throw new NotSupportedException();
             }
 
-            // 写入备注
+            // 鍐欏叆澶囨敞
             if (!string.IsNullOrEmpty(comment))
             {
                 writer.WriteComment(comment);

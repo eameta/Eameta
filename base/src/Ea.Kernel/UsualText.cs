@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -241,6 +241,10 @@ namespace Ea
         /// </summary>
         EnumDivider,
         /// <summary>
+        /// 等于
+        /// </summary>
+        Equal,
+        /// <summary>
         /// 错误
         /// </summary>
         Error,
@@ -276,6 +280,10 @@ namespace Ea
         /// 筛选条件
         /// </summary>
         FilterCondition,
+        /// <summary>
+        /// &lt;跟随全局&gt;
+        /// </summary>
+        FollowGlobalBrackets,
         /// <summary>
         /// 高度
         /// </summary>
@@ -421,6 +429,10 @@ namespace Ea
         /// </summary>
         Nonuse,
         /// <summary>
+        /// 普通
+        /// </summary>
+        Normal,
+        /// <summary>
         /// &lt;未找到&gt;
         /// </summary>
         NotFoundBrackets,
@@ -436,6 +448,10 @@ namespace Ea
         /// 确定
         /// </summary>
         Ok,
+        /// <summary>
+        /// 或者
+        /// </summary>
+        Or,
         /// <summary>
         /// 操作
         /// </summary>
@@ -496,6 +512,10 @@ namespace Ea
         /// 上一步
         /// </summary>
         PreviousStep,
+        /// <summary>
+        /// 打印
+        /// </summary>
+        Print,
         /// <summary>
         /// 进程开始时间
         /// </summary>
@@ -560,6 +580,10 @@ namespace Ea
         /// 重置条件
         /// </summary>
         ResetCondition,
+        /// <summary>
+        /// 重启
+        /// </summary>
+        Restart,
         /// <summary>
         /// 结果
         /// </summary>

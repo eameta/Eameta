@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -265,12 +265,14 @@ namespace Ea.Web.UI
                 }
             }
 
-            JsonDictionary formsJson = new JsonDictionary();
+            JsonObject formsJson = new JsonObject();
             foreach(string name in Forms.Keys)
             {
                 object value = Forms[name];
-                formsJson.Add(name, Kernel.Plain.Serialize(value));
+                formsJson.AddValue(name, Kernel.Plain.Serialize(value));
             }
+            // 加上csrf
+            formsJson.AddValue(HtmlForm.CSRF_INPUT_NAME, CsrfToken.Create(RunningContext));
 
             JavascriptBuilder jsBuilder = new JavascriptBuilder().Append("javascript:");
             if (EnableHistory)

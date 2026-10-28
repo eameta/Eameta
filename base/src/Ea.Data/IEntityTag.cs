@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,6 +25,11 @@ namespace Ea.Data
         /// 标签名称
         /// </summary>
         string Name { get; }
+
+        /// <summary>
+        /// 短键（面向AI暴露，隐藏真实标签名）
+        /// </summary>
+        string ShortKey { get; }
 
         /// <summary>
         /// 获取显示名

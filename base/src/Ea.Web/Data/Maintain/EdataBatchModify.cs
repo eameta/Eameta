@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -148,12 +148,12 @@ namespace Ea.Web.Data.Maintain
                 // 不提交事务，回滚
             }
 
-            JsonDictionary postBody = new JsonDictionary();
-            postBody.Add(PARAM_QUERY, XmlUtil.Serialize(Kernel, DataContext.Get<QueryConditions>()))
-                .Add(PARM_EXPRESSION_RESOURCE, Kernel.Plain.Serialize(DataContext.Get<ExpressionResource>()))
-                .Add(PARM_COUNT, DataContext.Get<int>(PARM_COUNT))
-                .Add(PARM_FIRST, DataContext.Get<DataKey>(PARM_FIRST).ToString())
-                .Add(EdataBatchModifyConfirm.PARM_BATCH_MODIFICATION, XmlUtil.Serialize(Kernel, batchModification));
+            JsonObject postBody = new JsonObject();
+            postBody.AddValue(PARAM_QUERY, XmlUtil.Serialize(Kernel, DataContext.Get<QueryConditions>()))
+                .AddValue(PARM_EXPRESSION_RESOURCE, Kernel.Plain.Serialize(DataContext.Get<ExpressionResource>()))
+                .AddValue(PARM_COUNT, DataContext.Get<int>(PARM_COUNT))
+                .AddValue(PARM_FIRST, DataContext.Get<DataKey>(PARM_FIRST).ToString())
+                .AddValue(EdataBatchModifyConfirm.PARM_BATCH_MODIFICATION, XmlUtil.Serialize(Kernel, batchModification));
 
             HttpContext.WriteJson4Redirect(UrlBuilder.Create<EdataBatchModifyConfirm>(Kernel).Add(PARAM_ENTITY, Bentity.EntityName).ToAbsoluteUrl(RunningContext, Request),
                 false, postBody);

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,19 +21,19 @@ namespace Ea.Expressive
     public enum LikeMatchMode
     {
         /// <summary>
-        /// 指定字符串在任意位置
+        /// 鎸囧畾瀛楃涓插湪浠绘剰浣嶇疆
         /// </summary>
         Any,
         /// <summary>
-        /// 以指定字符串起始
+        /// 浠ユ寚瀹氬瓧绗︿覆璧峰
         /// </summary>
         Start,
         /// <summary>
-        /// 以指定字符串结束
+        /// 浠ユ寚瀹氬瓧绗︿覆缁撴潫
         /// </summary>
         End,
         /// <summary>
-        /// 高级匹配模式
+        /// 楂樼骇鍖归厤妯″紡
         /// </summary>
         Advance
     }

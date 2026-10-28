@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,7 +24,7 @@ using System.Xml;
 namespace Ea
 {
     /// <summary>
-    /// ÄÚºËÔËĞĞÊôĞÔ
+    /// å†…æ ¸è¿è¡Œå±æ€§
     /// </summary>
     public sealed class KernelProperties
     {
@@ -58,13 +58,13 @@ namespace Ea
         private string eraConfigAddinsDirectoryRoot;
         private string eraConfigAddinsDirectory;
 
-        // ÄÚºË×´Ì¬
+        // å†…æ ¸çŠ¶æ€
         private string kernelFilePath;
         private KernelStatus kernelStatus;
         private KernelErrorType kernelErrorType;
         private string kernelErrorBrief;
         private string kernalErrorDetail;
-        // ÄÚºËÉÏÒ»´Î×´Ì¬£¨ÓÃÓÚÕï¶ÏÒì³££©
+        // å†…æ ¸ä¸Šä¸€æ¬¡çŠ¶æ€ï¼ˆç”¨äºè¯Šæ–­å¼‚å¸¸ï¼‰
         private string kernelPreviousFilePath;
         private KernelStatus kernelPreviousStatus;
         private KernelErrorType kernelPreviousErrorType;
@@ -96,7 +96,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´ò¿ªµ÷ÊÔ
+        /// æ‰“å¼€è°ƒè¯•
         /// </summary>
         public bool Debug
         {
@@ -129,7 +129,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Çå³ı1Ğ¡Ê±Ö®Ç°µÄÔËĞĞÊı¾İ
+        /// æ¸…é™¤1å°æ—¶ä¹‹å‰çš„è¿è¡Œæ•°æ®
         /// </summary>
         /// <param name="current"></param>
         private void ClearEach(DateTimeOffset current)
@@ -152,7 +152,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ³õÊ¼»¯
+        /// åˆå§‹åŒ–
         /// </summary>
         internal void Initialize()
         {
@@ -171,11 +171,11 @@ namespace Ea
             EnsureDirectory(eachDirectory);
             ClearEach(startingTime);
 
-            // ¼ÍÔª
+            // çºªå…ƒ
             eraManager = new KernelEraManager(this);
             string eraFriendlyKey = eraManager.Key;
 
-            // ¼ÍÔª¼°ÅäÖÃ
+            // çºªå…ƒåŠé…ç½®
             eraConfigHash = String.Concat(eraFriendlyKey, "_", CalculateConfigHash());
             eraConfigDirectoryRoot = Path.Combine(runDirectory, "erac");
             eraConfigDirectory = Path.Combine(eraConfigDirectoryRoot, eraConfigHash);
@@ -186,11 +186,11 @@ namespace Ea
             EnsureDirectory(eraConfigLogsAddinsDirectory);
             RedeleteFailures(eraConfigDirectoryRoot);
 
-            // Ó°×Ó¿½±´µØÖ·
+            // å½±å­æ‹·è´åœ°å€
             shadowCopyDirectory = Path.Combine(runDirectory, "shadowc");
             EnsureDirectory(shadowCopyDirectory);
 
-            // ¼ÍÔª¡¢ÅäÖÃ¼°²å¼ş£¨ÁíÍâ»¹¶ÁÈ¡Æ½Ì¨×´Ì¬£©
+            // çºªå…ƒã€é…ç½®åŠæ’ä»¶ï¼ˆå¦å¤–è¿˜è¯»å–å¹³å°çŠ¶æ€ï¼‰
             loadingFilePath = Path.Combine(eraConfigDirectory, KernelLoading.FILE_NAME);
             loading = GetLoading();
 
@@ -224,7 +224,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÔËĞĞ¿ªÊ¼Ê±¼ä
+        /// è¿è¡Œå¼€å§‹æ—¶é—´
         /// </summary>
         public DateTimeOffset StartingTime
         {
@@ -232,7 +232,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÔËĞĞÄ¿Â¼
+        /// è¿è¡Œç›®å½•
         /// </summary>
         public string RunDirectory
         {
@@ -240,7 +240,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÁÙÊ±ÎÄ¼ş¸ùÄ¿Â¼
+        /// ä¸´æ—¶æ–‡ä»¶æ ¹ç›®å½•
         /// </summary>
         internal string TempDirectory
         {
@@ -248,7 +248,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ËõÂÔÍ¼»º´æ¸ùÄ¿Â¼
+        /// ç¼©ç•¥å›¾ç¼“å­˜æ ¹ç›®å½•
         /// </summary>
         internal string ThumbDirectory
         {
@@ -256,7 +256,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ã¿Æô¶¯»º´æ¸ùÄ¿Â¼
+        /// æ¯å¯åŠ¨ç¼“å­˜æ ¹ç›®å½•
         /// </summary>
         internal string EachDirectory
         {
@@ -264,17 +264,17 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ã¿Æô¶¯ÈÕÖ¾¸ùÄ¿Â¼
+        /// æ¯å¯åŠ¨æ—¥å¿—æ ¹ç›®å½•
         /// </summary>
         internal string EachLogsDirectory
         {
             get { return eachLogsDirectory; }
         }
 
-        #region ÄÚºË¼ÍÔª
+        #region å†…æ ¸çºªå…ƒ
 
         /// <summary>
-        /// ÄÚºË¼ÍÔª¹ÜÀíÆ÷£¨»ñÈ¡¡¢Éú³É¼°Ë¢ĞÂÄÚºË¼ÍÔª£©
+        /// å†…æ ¸çºªå…ƒç®¡ç†å™¨ï¼ˆè·å–ã€ç”ŸæˆåŠåˆ·æ–°å†…æ ¸çºªå…ƒï¼‰
         /// </summary>
         internal KernelEraManager EraManager
         {
@@ -282,7 +282,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ë¢ĞÂÄÚºË¼ÍÔª£¨Ë¢ĞÂºóÔÚÏÂ´ÎÆô¶¯Ê±¾Í»áÊ¹ÓÃĞÂ¼ÍÔªÀ´Æô¶¯£©
+        /// åˆ·æ–°å†…æ ¸çºªå…ƒï¼ˆåˆ·æ–°ååœ¨ä¸‹æ¬¡å¯åŠ¨æ—¶å°±ä¼šä½¿ç”¨æ–°çºªå…ƒæ¥å¯åŠ¨ï¼‰
         /// </summary>
         public void FlushEra()
         {
@@ -290,7 +290,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÄÚºËµÄ¼ÍÔªÆğÊ¼Ê±¼ä
+        /// è·å–å†…æ ¸çš„çºªå…ƒèµ·å§‹æ—¶é—´
         /// </summary>
         /// <returns></returns>
         public DateTime DateTime
@@ -300,7 +300,7 @@ namespace Ea
 
         #endregion
 
-        #region ¼ÍÔª¼°ÅäÖÃ
+        #region çºªå…ƒåŠé…ç½®
 
         /// <summary>
         /// 
@@ -316,7 +316,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Æ½Ì¨¼ÍÔª¼°ÊôĞÔÅäÖÃµÄHashÖµ
+        /// å¹³å°çºªå…ƒåŠå±æ€§é…ç½®çš„Hashå€¼
         /// </summary>
         public string EraConfigHash
         {
@@ -324,7 +324,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÍÔª¼°ÅäÖÃ»º´æ¸ùÄ¿Â¼
+        /// çºªå…ƒåŠé…ç½®ç¼“å­˜æ ¹ç›®å½•
         /// </summary>
         public string EraConfigDirectory
         {
@@ -332,7 +332,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÍÔª¼°ÅäÖÃÏÂµÄÈÕÖ¾¸ùÄ¿Â¼
+        /// çºªå…ƒåŠé…ç½®ä¸‹çš„æ—¥å¿—æ ¹ç›®å½•
         /// </summary>
         public string EraConfigLogsDirectory
         {
@@ -340,7 +340,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÍÔª¼°ÅäÖÃÏÂµÄ²å¼şÈÕÖ¾¸ùÄ¿Â¼£¨KernelµÄ³ÌĞò¼¯¼ÓÔØÊÂ¼şÖĞ»áÓÃµ½±¾Ä¿Â¼£¬Òò´ËÌØ±ğÔÚÕâÀïÉùÃ÷´´½¨£©
+        /// çºªå…ƒåŠé…ç½®ä¸‹çš„æ’ä»¶æ—¥å¿—æ ¹ç›®å½•ï¼ˆKernelçš„ç¨‹åºé›†åŠ è½½äº‹ä»¶ä¸­ä¼šç”¨åˆ°æœ¬ç›®å½•ï¼Œå› æ­¤ç‰¹åˆ«åœ¨è¿™é‡Œå£°æ˜åˆ›å»ºï¼‰
         /// </summary>
         public string EraConfigLogsAddinsDirectory
         {
@@ -348,7 +348,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ²å¼şÓ°×Ó¿½±´Ä¿Â¼
+        /// æ’ä»¶å½±å­æ‹·è´ç›®å½•
         /// </summary>
         internal string ShadowCopyDirectory
         {
@@ -357,7 +357,7 @@ namespace Ea
 
         #endregion
 
-        #region ¼ÍÔª¡¢ÅäÖÃ¼°²å¼ş
+        #region çºªå…ƒã€é…ç½®åŠæ’ä»¶
 
         /// <summary>
         /// 
@@ -368,7 +368,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÍÔª¡¢ÅäÖÃ¼°²å¼ş»º´æ¸ùÄ¿Â¼
+        /// çºªå…ƒã€é…ç½®åŠæ’ä»¶ç¼“å­˜æ ¹ç›®å½•
         /// </summary>
         public string EraConfigAddinsDirectory
         {
@@ -378,7 +378,7 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ÄÚºË×´Ì¬
+        /// å†…æ ¸çŠ¶æ€
         /// </summary>
         public KernelStatus KernelStatus
         {
@@ -386,7 +386,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÄÚºË´íÎóÀàĞÍ
+        /// å†…æ ¸é”™è¯¯ç±»å‹
         /// </summary>
         public KernelErrorType KernelErrorType
         {
@@ -394,7 +394,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÄÚºË´íÎó¼ò½é
+        /// å†…æ ¸é”™è¯¯ç®€ä»‹
         /// </summary>
         public string KernelErrorBrief
         {
@@ -402,7 +402,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÄÚºË´íÎóÏêÇé
+        /// å†…æ ¸é”™è¯¯è¯¦æƒ…
         /// </summary>
         public string KernelErrorDetail
         {
@@ -410,7 +410,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÉÏÒ»´ÎÄÚºË×´Ì¬
+        /// ä¸Šä¸€æ¬¡å†…æ ¸çŠ¶æ€
         /// </summary>
         public KernelStatus KernelPreviousStatus
         {
@@ -418,7 +418,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÉÏÒ»´ÎÄÚºË´íÎóÀàĞÍ
+        /// ä¸Šä¸€æ¬¡å†…æ ¸é”™è¯¯ç±»å‹
         /// </summary>
         public KernelErrorType KernelPreviousErrorType
         {
@@ -426,7 +426,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÉÏÒ»´ÎÄÚºË´íÎó¼ò½é
+        /// ä¸Šä¸€æ¬¡å†…æ ¸é”™è¯¯ç®€ä»‹
         /// </summary>
         public string KernelPreviousErrorBrief
         {
@@ -434,7 +434,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÉÏÒ»´ÎÄÚºË´íÎóÏêÇé
+        /// ä¸Šä¸€æ¬¡å†…æ ¸é”™è¯¯è¯¦æƒ…
         /// </summary>
         public string KernelPreviousErrorDetail
         {
@@ -458,13 +458,13 @@ namespace Ea
         }
 
         /// <summary>
-        /// Çå³ıµ±Ç°×´Ì¬
+        /// æ¸…é™¤å½“å‰çŠ¶æ€
         /// </summary>
         internal void ClearKernelStatus()
         {
-            // ¼ÇÂ¼µ±Ç°×´Ì¬ÎªÉÏÒ»´Î
+            // è®°å½•å½“å‰çŠ¶æ€ä¸ºä¸Šä¸€æ¬¡
             WriteKernelStatus(kernelPreviousFilePath, KernelStatus, KernelErrorType, KernelErrorBrief, KernelErrorDetail);
-            // Çå³ıµ±Ç°
+            // æ¸…é™¤å½“å‰
             FileUtil.MutexDelete(kernelFilePath);
         }
 
@@ -501,7 +501,7 @@ namespace Ea
             }
             catch(Exception ex)
             {
-                // ¶ÁÈ¡´íÎóÊ±£¬ºöÂÔ¸ÃÎÄ¼ş£¬°´³õ´ÎÆô¶¯´¦Àí
+                // è¯»å–é”™è¯¯æ—¶ï¼Œå¿½ç•¥è¯¥æ–‡ä»¶ï¼ŒæŒ‰åˆæ¬¡å¯åŠ¨å¤„ç†
                 Logger.Error($"Fail to read {filePath}.", ex);
                 status = KernelStatus.Initial;
                 errorType = KernelErrorType.None;
@@ -542,7 +542,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ²å¼ş¼ÓÔØÎÄ¼şÂ·¾¶
+        /// æ’ä»¶åŠ è½½æ–‡ä»¶è·¯å¾„
         /// </summary>
         public string LoadingFilePath
         {
@@ -550,7 +550,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÓÔØÏî
+        /// åŠ è½½é¡¹
         /// </summary>
         public KernelLoading Loading
         {
@@ -558,7 +558,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÓÔØÏîÖĞµÄ²å¼ş¼ÓÔØÏî
+        /// åŠ è½½é¡¹ä¸­çš„æ’ä»¶åŠ è½½é¡¹
         /// </summary>
         public AddinLoading AddinLoading
         {
@@ -566,7 +566,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ·¢ĞĞÉÌÊôĞÔ
+        /// å‘è¡Œå•†å±æ€§
         /// </summary>
         public EaPublisherProperties Publisher
         {
@@ -574,7 +574,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Æ½Ì¨Ö¤ÊéÊôĞÔ
+        /// å¹³å°è¯ä¹¦å±æ€§
         /// </summary>
         public DigitalIdentityCredentialProperties Credential
         {
@@ -616,7 +616,7 @@ namespace Ea
             }
             catch(Exception ex)
             {
-                // É¾³ı¼ÍÔªÅäÖÃÄ¿Â¼Ê±·¢Éú´íÎó
+                // åˆ é™¤çºªå…ƒé…ç½®ç›®å½•æ—¶å‘ç”Ÿé”™è¯¯
                 Logger.Warn("Delete EraConfigDirectory Failed.", ex);
             }
 
@@ -629,7 +629,7 @@ namespace Ea
             }
             catch(Exception ex)
             {
-                // É¾³ı¼ÍÔªÅäÖÃ²å¼şÄ¿Â¼Ê±·¢Éú´íÎó
+                // åˆ é™¤çºªå…ƒé…ç½®æ’ä»¶ç›®å½•æ—¶å‘ç”Ÿé”™è¯¯
                 Logger.Warn("Delete EraConfigAddinsDirectory Failed.", ex);
             }
         }
@@ -662,7 +662,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÇÂ¼É¾³ıÊ§°ÜµÄÄ¿Â¼£¬·½±ãÓÚºóÀ´ÇåÀí
+        /// è®°å½•åˆ é™¤å¤±è´¥çš„ç›®å½•ï¼Œæ–¹ä¾¿äºåæ¥æ¸…ç†
         /// </summary>
         /// <param name="directoryPath"></param>
         private static void LogDeleteDirectory(string directoryPath)
@@ -687,7 +687,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÖØĞÂÉ¾³ıÖ®Ç°É¾³ıÊ§°ÜµÄÄ¿Â¼
+        /// é‡æ–°åˆ é™¤ä¹‹å‰åˆ é™¤å¤±è´¥çš„ç›®å½•
         /// </summary>
         /// <param name="rootPath"></param>
         private static void RedeleteFailures(string rootPath)
@@ -711,16 +711,16 @@ namespace Ea
                 }
                 catch(Exception ex)
                 {
-                    // ºöÂÔÈÎºÎ´íÎó
+                    // å¿½ç•¥ä»»ä½•é”™è¯¯
                     Logger.Error(String.Format("Fail To Redelete Directory : {0}", directoryPath), ex);
                 }
             }
         }
 
-        #region ÄÚÇ¶Àà - ¼ÓÔØÏî¹şÏ£Öµ¼ÆËãÆ÷
+        #region å†…åµŒç±» - åŠ è½½é¡¹å“ˆå¸Œå€¼è®¡ç®—å™¨
 
         /// <summary>
-        /// ¼ÓÔØÏî¹şÏ£Öµ¼ÆËãÆ÷
+        /// åŠ è½½é¡¹å“ˆå¸Œå€¼è®¡ç®—å™¨
         /// </summary>
         private sealed class LoadingHashCalculator
         {
@@ -728,7 +728,7 @@ namespace Ea
             private readonly KernelLoading loading;
 
             /// <summary>
-            /// ¼ÓÔØÏî¹şÏ£Öµ¼ÆËãÆ÷
+            /// åŠ è½½é¡¹å“ˆå¸Œå€¼è®¡ç®—å™¨
             /// </summary>
             /// <param name="addinSources"></param>
             /// <param name="loading"></param>
@@ -738,17 +738,17 @@ namespace Ea
 
                 filePaths = new List<string>();
 
-                // ¼ÓÈëÄ¬ÈÏÄ¿Â¼ÏÂµÄËùÓĞÎÄ¼ş
+                // åŠ å…¥é»˜è®¤ç›®å½•ä¸‹çš„æ‰€æœ‰æ–‡ä»¶
                 filePaths.AddRange(Directory.GetFiles(Util.GetKernelAssemblyDirectory()));
 
-                // ¼ÓÈë²å¼şÔ´ÏÂµÄ·ûºÏÌõ¼şµÄ²å¼şÎÄ¼ş
+                // åŠ å…¥æ’ä»¶æºä¸‹çš„ç¬¦åˆæ¡ä»¶çš„æ’ä»¶æ–‡ä»¶
                 if (addinSources != null)
                 {
                     foreach (AddinSourceProperty addinSource in addinSources)
                     {
-                        if (Directory.Exists(addinSource.Directory))
+                        if (Directory.Exists(addinSource.GetDirectoryFullPath()))
                         {
-                            filePaths.AddRange(Directory.GetFiles(addinSource.Directory));
+                            filePaths.AddRange(Directory.GetFiles(addinSource.GetDirectoryFullPath()));
                         }
                     }
                 }
@@ -757,7 +757,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// ¼ÆËãHashÖµ
+            /// è®¡ç®—Hashå€¼
             /// </summary>
             /// <returns></returns>
             public string Calculate()
@@ -792,10 +792,10 @@ namespace Ea
             return new KernelProperties(EaConfigurationSection.GetCurrent());
         }
 
-        #region ÇåÀíÀúÊ·Ä¿Â¼
+        #region æ¸…ç†å†å²ç›®å½•
 
         /// <summary>
-        /// ÇåÀíÀúÊ·Ä¿Â¼
+        /// æ¸…ç†å†å²ç›®å½•
         /// </summary>
         internal void ClearHistoricalDir()
         {
@@ -808,7 +808,7 @@ namespace Ea
                     try
                     {
                         long era = long.Parse(parts[0]);
-                        // ¼ÍÔªĞ¡ÓÚµ±Ç°¼ÍÔª60·ÖÖÓÒÔÉÏ£¬Ö´ĞĞÇåÀí£¨¼ä¸ô60·ÖÖÓÊÇ·ÀÖ¹ÄÚºË¶à´ÎÇĞ»»£¬±»ÇĞ»»µÄÄÚºËÕıÔÚÖ´ĞĞ»ØÊÕ£©
+                        // çºªå…ƒå°äºå½“å‰çºªå…ƒ60åˆ†é’Ÿä»¥ä¸Šï¼Œæ‰§è¡Œæ¸…ç†ï¼ˆé—´éš”60åˆ†é’Ÿæ˜¯é˜²æ­¢å†…æ ¸å¤šæ¬¡åˆ‡æ¢ï¼Œè¢«åˆ‡æ¢çš„å†…æ ¸æ­£åœ¨æ‰§è¡Œå›æ”¶ï¼‰
                         if (era < EraManager.Ticks && new TimeSpan(EraManager.Ticks - era).TotalMinutes > 60)
                         {
                             DeleteIgnoreIoException(directoryPath);
@@ -822,7 +822,7 @@ namespace Ea
             }
             catch (Exception ex)
             {
-                // É¾³ı¼ÍÔªÅäÖÃÄ¿Â¼Ê±·¢Éú´íÎó
+                // åˆ é™¤çºªå…ƒé…ç½®ç›®å½•æ—¶å‘ç”Ÿé”™è¯¯
                 Logger.Warn("Delete EraConfigDirectory Failed.", ex);
             }
 
@@ -835,7 +835,7 @@ namespace Ea
                     try
                     {
                         long era = long.Parse(parts[0]);
-                        // ¼ÍÔªĞ¡ÓÚµ±Ç°¼ÍÔª60·ÖÖÓÒÔÉÏ£¬Ö´ĞĞÇåÀí£¨¼ä¸ô60·ÖÖÓÊÇ·ÀÖ¹ÄÚºË¶à´ÎÇĞ»»£¬±»ÇĞ»»µÄÄÚºËÕıÔÚÖ´ĞĞ»ØÊÕ£©
+                        // çºªå…ƒå°äºå½“å‰çºªå…ƒ60åˆ†é’Ÿä»¥ä¸Šï¼Œæ‰§è¡Œæ¸…ç†ï¼ˆé—´éš”60åˆ†é’Ÿæ˜¯é˜²æ­¢å†…æ ¸å¤šæ¬¡åˆ‡æ¢ï¼Œè¢«åˆ‡æ¢çš„å†…æ ¸æ­£åœ¨æ‰§è¡Œå›æ”¶ï¼‰
                         if (era < EraManager.Ticks && new TimeSpan(EraManager.Ticks - era).TotalMinutes > 60)
                         {
                             DeleteIgnoreIoException(directoryPath);
@@ -849,7 +849,7 @@ namespace Ea
             }
             catch (Exception ex)
             {
-                // É¾³ı¼ÍÔªÅäÖÃ²å¼şÄ¿Â¼Ê±·¢Éú´íÎó
+                // åˆ é™¤çºªå…ƒé…ç½®æ’ä»¶ç›®å½•æ—¶å‘ç”Ÿé”™è¯¯
                 Logger.Warn("Delete EraConfigAddinsDirectory Failed.", ex);
             }
 

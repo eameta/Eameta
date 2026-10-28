@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -34,7 +34,7 @@ namespace Ea.Extensive
         private readonly CowDictionary<string, Lazy<Extension>> cache = new CowDictionary<string, Lazy<Extension>>();
 
         /// <summary>
-        /// À©Õ¹¹ÜÀíÆ÷
+        /// æ‰©å±•ç®¡ç†å™¨
         /// </summary>
         /// <param name="kernel"></param>
         public ExtensionManager(Kernel kernel)
@@ -43,7 +43,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// »ñÈ¡±í´ïÊ½¶ÔÓ¦µÄÀ©Õ¹
+        /// è·å–è¡¨è¾¾å¼å¯¹åº”çš„æ‰©å±•
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -54,7 +54,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// »ñÈ¡±í´ïÊ½¶ÔÓ¦µÄÀ©Õ¹
+        /// è·å–è¡¨è¾¾å¼å¯¹åº”çš„æ‰©å±•
         /// </summary>
         /// <param name="addinTypes"></param>
         /// <param name="expression"></param>
@@ -66,7 +66,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇĞéµÄ¾ßÓĞÈ±Ê¡¹¹Ôìº¯ÊıµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàĞÍµÄÀàĞÍ£¨¶à¸öÀàĞÍÎªÓë¹ØÏµ£©
+        /// éè™šçš„å…·æœ‰ç¼ºçœæ„é€ å‡½æ•°çš„ä¸”å®ç°äº†æŒ‡å®šç±»å‹çš„ç±»å‹ï¼ˆå¤šä¸ªç±»å‹ä¸ºä¸å…³ç³»ï¼‰
         /// </summary>
         /// <param name="addinTypes"></param>
         /// <param name="baseTypes"></param>
@@ -77,7 +77,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇĞéµÄ¾ßÓĞÈ±Ê¡¹¹Ôìº¯ÊıµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàĞÍµÄÀàĞÍ£¨¶à¸öÀàĞÍÎªÓë¹ØÏµ£©
+        /// éè™šçš„å…·æœ‰ç¼ºçœæ„é€ å‡½æ•°çš„ä¸”å®ç°äº†æŒ‡å®šç±»å‹çš„ç±»å‹ï¼ˆå¤šä¸ªç±»å‹ä¸ºä¸å…³ç³»ï¼‰
         /// </summary>
         /// <param name="baseTypes"></param>
         /// <returns></returns>
@@ -87,7 +87,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇĞéµÄ¾ßÓĞÈ±Ê¡¹¹Ôìº¯ÊıµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàĞÍµÄÀàĞÍ£¨¶à¸öÀàĞÍÎª»òÕß¹ØÏµ£©
+        /// éè™šçš„å…·æœ‰ç¼ºçœæ„é€ å‡½æ•°çš„ä¸”å®ç°äº†æŒ‡å®šç±»å‹çš„ç±»å‹ï¼ˆå¤šä¸ªç±»å‹ä¸ºæˆ–è€…å…³ç³»ï¼‰
         /// </summary>
         /// <param name="baseTypes"></param>
         /// <returns></returns>
@@ -97,7 +97,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇĞéµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàĞÍµÄÀàĞÍ£¨¶à¸öÀàĞÍÎªÓë¹ØÏµ£©
+        /// éè™šçš„ä¸”å®ç°äº†æŒ‡å®šç±»å‹çš„ç±»å‹ï¼ˆå¤šä¸ªç±»å‹ä¸ºä¸å…³ç³»ï¼‰
         /// </summary>
         /// <param name="addinTypes"></param>
         /// <param name="baseTypes"></param>
@@ -108,7 +108,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇĞéµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàĞÍµÄÀàĞÍ£¨¶à¸öÀàĞÍÎªÓë¹ØÏµ£©
+        /// éè™šçš„ä¸”å®ç°äº†æŒ‡å®šç±»å‹çš„ç±»å‹ï¼ˆå¤šä¸ªç±»å‹ä¸ºä¸å…³ç³»ï¼‰
         /// </summary>
         /// <param name="baseTypes"></param>
         /// <returns></returns>
@@ -197,7 +197,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ÔØÈëÀ©Õ¹ĞÅÏ¢£¨´Ó»º´æÎÄ¼ş»òÖ±½Ó·ÖÎöµÃµ½£©
+        /// è½½å…¥æ‰©å±•ä¿¡æ¯ï¼ˆä»ç¼“å­˜æ–‡ä»¶æˆ–ç›´æ¥åˆ†æå¾—åˆ°ï¼‰
         /// </summary>
         /// <param name="addinTypes"></param>
         /// <param name="expression"></param>
@@ -209,7 +209,7 @@ namespace Ea.Extensive
 
             try
             {
-                // ·´Éä²éÕÒ£¬²¢¼ÇÂ¼ºÄÊ±
+                // åå°„æŸ¥æ‰¾ï¼Œå¹¶è®°å½•è€—æ—¶
                 Stopwatch stopwatch = new Stopwatch();
                 stopwatch.Start();
                 List<Type> types = new ExtensionFinder(kernel.Addin, addinTypes).Find(expression);

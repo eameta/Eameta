@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ using Ea.Expressive;
 namespace Ea.Data.Grouping
 {
     /// <summary>
-    /// ×ÜºÏ¼Æ£¬½öÓÃÓÚ·Ö×é±¨±í£¨Èç£º¼ÆËãÕ¼±È£©
+    /// æ€»åˆè®¡ï¼Œä»…ç”¨äºåˆ†ç»„æŠ¥è¡¨ï¼ˆå¦‚ï¼šè®¡ç®—å æ¯”ï¼‰
     /// </summary>
     [FunctionExpression(TOKEN, Category = FunctionCategory.Report, ArgCount = 1)]
     public sealed class SumAllExpression: FunctionExpression

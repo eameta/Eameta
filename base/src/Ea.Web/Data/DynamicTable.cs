@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,6 @@ using Ea.Data.Expressive;
 using Ea.Expressive;
 using Ea.Json;
 using Ea.Net;
-using Ea.Web.Data.Field;
 using Ea.Web.Data.Island;
 using Ea.Web.Mold.Entitic;
 using Ea.Web.UI;
@@ -28,6 +27,7 @@ namespace Ea.Web.Data
     /// <summary>
     /// 动态表格基类
     /// </summary>
+    [Children(typeof(DynamicTableColumn), true)]
     public abstract class DynamicTable: AbstractHtmlElementControl
     {
         /// <summary>
@@ -66,6 +66,16 @@ namespace Ea.Web.Data
         } = true;
 
         /// <summary>
+        /// 行号列启用
+        /// </summary>
+        [XmlIgnoreValue(true)]
+        public bool RowNumberColumnEnable
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
         /// 操作列前置
         /// </summary>
         [XmlIgnoreValue(true)]
@@ -74,6 +84,69 @@ namespace Ea.Web.Data
             get;
             set;
         } = true;
+
+        /// <summary>
+        /// 冻结启用（横向列锁定）
+        /// </summary>
+        [XmlIgnoreValue(true)]
+        public bool FrozenEnable
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
+        /// 冻结的左侧数据列数（不含行号列与操作列，二者自动计入）
+        /// </summary>
+        [XmlIgnoreValue(0)]
+        public int FrozenLeftColCount
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 冻结的右侧数据列数（不含操作列，操作列在末尾时自动计入）
+        /// </summary>
+        [XmlIgnoreValue(0)]
+        public int FrozenRightColCount
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 表格最大高度（当前页面高度的百分比，0 表示不限制）
+        /// </summary>
+        [XmlIgnoreValue(60)]
+        public int MaxHeightPercent
+        {
+            get;
+            set;
+        } = 60;
+
+        /// <summary>
+        /// 左侧冻结列偏移（行号列、前置操作列）
+        /// </summary>
+        private int FrozenLeftColOffset
+        {
+            get
+            {
+                return (RowNumberColumnEnable ? 1 : 0)
+                    + ((OperationColumnEnable && OperationColumnStart) ? 1 : 0);
+            }
+        }
+
+        /// <summary>
+        /// 右侧冻结列偏移（后置操作列）
+        /// </summary>
+        private int FrozenRightColOffset
+        {
+            get
+            {
+                return (OperationColumnEnable && !OperationColumnStart) ? 1 : 0;
+            }
+        }
 
         /// <summary>
         /// 删除先决条件
@@ -116,7 +189,15 @@ namespace Ea.Web.Data
                 Initialize(RunningContext);
             }
 
-            JsonDictionary dynamicGridOptions = new JsonDictionary();
+            // 冻结列（横向列锁定）：行号列、操作列自动计入，数据列由属性额外指定
+            if (FrozenEnable)
+            {
+                AddAttribute("ea-frozen", Plain.Serialize(FrozenEnable));
+                AddAttribute("ea-frozen-left", Plain.Serialize(FrozenLeftColCount + FrozenLeftColOffset));
+                AddAttribute("ea-frozen-right", Plain.Serialize(FrozenRightColCount + FrozenRightColOffset));
+            }
+
+            JsonObject dynamicGridOptions = new JsonObject();
             BuildDynamicTableOptions(dynamicGridOptions);
 
             BentityRuntimeAccess bentityRuntimeAccess = GetBentityRuntimeAccess();
@@ -128,27 +209,27 @@ namespace Ea.Web.Data
             }
 
             JsonArray dataJsonList = new JsonArray();
-            JsonDictionary tokenJsons = new JsonDictionary();
+            JsonObject tokenJsons = new JsonObject();
             foreach(Edata data in GetDataList())
             {
                 JsonArray dataJson = data.ToJson(Kernel);
 
                 ExpressionContext expressionContext = new ExpressionContext(CreateExpressionContext(), EditingExpressionResource);
                 expressionContext.VariableSources.Set(string.Empty, data);
-                JsonDictionary dataFieldsJson = dataJson[dataJson.Count - 1].As<JsonDictionary>();
+                JsonObject dataFieldsJson = dataJson[dataJson.Count - 1].AsObject();
                 // 计算初始值
                 Expression deletingPrecondition = Expression.And(DeletingPrecondition, EditingBentity.DeletingPrecondition);
                 if (!Expression.IsNullOrEmpty(deletingPrecondition))
                 {
                     bool deletingValue = deletingPrecondition.Evaluate<bool>(RunningContext, expressionContext);
-                    dataFieldsJson.Add(deletingPrecondition.ToString(), deletingValue);
+                    dataFieldsJson.AddValue(deletingPrecondition.ToString(), deletingValue);
                 }
                 // 动态编辑性
                 foreach (Bfield bfield in EditingBentity.Fields)
                 {
                     if (bfield.HasEditingDynamicCondition())
                     {
-                        dataFieldsJson.Add("#" + bfield.Name, bfield.GetEditingDynamicCondition().Evaluate<bool>(RunningContext, expressionContext));
+                        dataFieldsJson.AddValue("#" + bfield.Name, bfield.GetEditingDynamicCondition().Evaluate<bool>(RunningContext, expressionContext));
                     }
                 }
 
@@ -156,11 +237,11 @@ namespace Ea.Web.Data
 
                 foreach (DataToken dataToken in new DataIslandInquiry(RunningContext).GetTokens(RunningContext, data))
                 {
-                    tokenJsons.Set(dataToken.DataKey.ToString(), dataToken.Token);
+                    tokenJsons.Set(dataToken.DataKey.ToString(), JsonValue.Create(dataToken.Token));
                 }
                 foreach (DataIntToken dataIntToken in new DataIslandInquiry(RunningContext).GetIntTokens(RunningContext, data))
                 {
-                    tokenJsons.Set(dataIntToken.DataIntKey.ToString(), dataIntToken.Token);
+                    tokenJsons.Set(dataIntToken.DataIntKey.ToString(), JsonValue.Create(dataIntToken.Token));
                 }
             }
 
@@ -178,17 +259,26 @@ namespace Ea.Web.Data
                 .Comma(GetCreateInitials())
                 .Append(").render();");
             Script.RegisterAfterJs(js);
+
+            // 表体呈现完成后启用冻结，动态表格的行是运行时增删的，
+            // 冻结逻辑需支持行变化后重建冻结列集合（见 Ea.UI.tableFrozen.js）
+            if (FrozenEnable)
+            {
+                Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".tableFrozen();"));
+            }
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="dynamicGridOptions"></param>
-        protected virtual void BuildDynamicTableOptions(JsonDictionary dynamicGridOptions)
+        protected virtual void BuildDynamicTableOptions(JsonObject dynamicGridOptions)
         {
+            dynamicGridOptions.AddValue("rowNumberColumn", RowNumberColumnEnable);
+
             if (OperationColumnEnable)
             {
-                dynamicGridOptions.Add("operationColumn", new JsonDictionary().Add("first", OperationColumnStart));
+                dynamicGridOptions.Add("operationColumn", new JsonObject().AddValue("first", OperationColumnStart));
             }
 
             // 删除先决条件，不符合则不显示删除按钮
@@ -198,8 +288,8 @@ namespace Ea.Web.Data
                 EntityConfigurator entityConfigurator = Service<IEntityService>().Configurator;
                 ExpressionResource expressionResource = EditingBentity.ExpressionResource;
                 JoinFieldBits dependentFields = EntityVariable.GetFieldBits(entityConfigurator, expressionResource, string.Empty, deletingPreconditon);
-                dynamicGridOptions.Add("deleting", new JsonDictionary()
-                    .Add("condition", deletingPreconditon.ToString())
+                dynamicGridOptions.Add("deleting", new JsonObject()
+                    .AddValue("condition", deletingPreconditon.ToString())
                     .Add("dependentFields", new JsonArray().AddRange(dependentFields.EnsureRoot().Bits.GetFieldNames())));
             }
         } 
@@ -208,9 +298,9 @@ namespace Ea.Web.Data
         /// 
         /// </summary>
         /// <returns></returns>
-        protected virtual JsonDictionary GetCreateInitials()
+        protected virtual JsonObject GetCreateInitials()
         {
-            return new JsonDictionary();
+            return new JsonObject();
         }
 
         #region 呈现
@@ -221,8 +311,53 @@ namespace Ea.Web.Data
         /// <param name="writer"></param>
         protected override void Render(HtmlWriter writer)
         {
-            base.Render(writer);
-            writer.RenderInputHidden(JoinUniqueId(UniqueId, "a"), null);
+            bool responsive = RenderResponsiveBegin(writer);
+            try
+            {
+                base.Render(writer);
+                writer.RenderInputHidden(JoinUniqueId(UniqueId, "a"), null);
+            }
+            finally
+            {
+                if (responsive) writer.RenderEndTag();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected internal override void RenderOnDesigning(HtmlWriter writer)
+        {
+            bool responsive = RenderResponsiveBegin(writer);
+            try
+            {
+                base.RenderOnDesigning(writer);
+            }
+            finally
+            {
+                if (responsive) writer.RenderEndTag();
+            }
+        }
+
+        /// <summary>
+        /// 呈现滚动容器：横向滚动（归由 table-responsive）与最大高度限制（当前页面高度的百分比）
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <returns>是否已开始容器标签（调用方负责结束标签）</returns>
+        private bool RenderResponsiveBegin(HtmlWriter writer)
+        {
+            if (MaxHeightPercent <= 0)
+            {
+                return false;
+            }
+
+            writer.AddAttribute(HtmlAttribute.Id, JoinClientId(ClientId, "c"));
+            writer.AddAttribute(HtmlAttribute.Class, "table-responsive");
+            writer.AddStyleAttribute(HtmlStyle.MaxHeight, $"{MaxHeightPercent}vh");
+            writer.AddStyleAttribute(HtmlStyle.Overflow, HtmlStyleValue.AUTO);
+            writer.RenderBeginTag(HtmlTag.Div);
+            return true;
         }
 
         /// <summary>
@@ -252,6 +387,11 @@ namespace Ea.Web.Data
             writer.RenderBeginTag(HtmlTag.Thead);
             writer.RenderBeginTag(HtmlTag.Tr);
 
+            if (RowNumberColumnEnable)
+            {
+                RenderRowNumberHead(writer);
+            }
+
             if (OperationColumnEnable && OperationColumnStart)
             {
                 RenderOperationHead(writer);
@@ -270,6 +410,31 @@ namespace Ea.Web.Data
             // </tr>
             writer.RenderEndTag();
             // </thead>
+            writer.RenderEndTag();
+        }
+
+        /// <summary>
+        /// 呈现行号列表头格
+        /// </summary>
+        /// <param name="writer"></param>
+        private void RenderRowNumberHead(HtmlWriter writer)
+        {
+            writer.AddAttribute(HtmlAttribute.Class, "row-number-column");
+            writer.RenderBeginTag(HtmlTag.Td);
+            writer.Write("№");
+            writer.RenderEndTag();
+        }
+
+        /// <summary>
+        /// 呈现行号列格（设计时占位等）
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <param name="content"></param>
+        private void RenderRowNumberCell(HtmlWriter writer, string content)
+        {
+            writer.AddAttribute(HtmlAttribute.Class, "row-number-column");
+            writer.RenderBeginTag(HtmlTag.Td);
+            writer.Write(content);
             writer.RenderEndTag();
         }
 
@@ -392,6 +557,11 @@ namespace Ea.Web.Data
             writer.RenderBeginTag(HtmlTag.Thead);
             writer.RenderBeginTag(HtmlTag.Tr);
 
+            if (RowNumberColumnEnable)
+            {
+                RenderRowNumberHead(writer);
+            }
+
             if (OperationColumnEnable && OperationColumnStart)
             {
                 RenderOperationHead(writer);
@@ -442,6 +612,11 @@ namespace Ea.Web.Data
             writer.RenderBeginTag(HtmlTag.Tbody);
             writer.RenderBeginTag(HtmlTag.Tr);
 
+            if (RowNumberColumnEnable)
+            {
+                RenderRowNumberCell(writer, "1");
+            }
+
             if (OperationColumnEnable && OperationColumnStart)
             {
                 RenderOperationBodyOnDesigning(writer);
@@ -471,6 +646,11 @@ namespace Ea.Web.Data
         {
             writer.RenderBeginTag(HtmlTag.Tfoot);
             writer.RenderBeginTag(HtmlTag.Tr);
+
+            if (RowNumberColumnEnable)
+            {
+                RenderRowNumberCell(writer, "&nbsp;");
+            }
 
             if (OperationColumnEnable && OperationColumnStart)
             {
@@ -513,12 +693,12 @@ namespace Ea.Web.Data
                 return dataList;
             }
 
-            JsonArray entityJsons = JsonObject.Deserialize(jsonString).As<JsonArray>();
+            JsonArray entityJsons = JsonNode.Parse(jsonString).AsArray();
             Entity entity = EditingBentity.Entity;
             foreach(JsonArray entityJson in entityJsons)
             {
-                DataStatus dataStatus = (DataStatus)Enum.ToObject(typeof(DataStatus), entityJson[0].As<JsonValue>().Value);
-                JsonDictionary itemsJson = entityJson[1].As<JsonDictionary>();
+                DataStatus dataStatus = (DataStatus)Enum.ToObject(typeof(DataStatus), entityJson[0].AsValue().Value);
+                JsonObject itemsJson = entityJson[1].AsObject();
                 DataKey dataKey = new DataKey(entity.Sn, Plain.DeserializeComb(itemsJson.GetValue<string>(entity.IdFieldName)));
 
                 // TODO: 考虑在客户端对比，减少数据查询

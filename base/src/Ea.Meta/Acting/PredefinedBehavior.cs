@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,6 +26,7 @@ namespace Ea.Acting;
 /// 行为预案
 /// </summary>
 [XmlSerializable]
+[GuidAttribute("6322a303-bf5d-4d1e-89ba-23115baa70f6")] //03a322635dbf1e4d89ba23115baa70f6
 public abstract class PredefinedBehavior: PrimaryMetaModelWithDisplayNameCombIdentified
 {
     /// <summary>
@@ -33,6 +34,7 @@ public abstract class PredefinedBehavior: PrimaryMetaModelWithDisplayNameCombIde
     /// </summary>
     public const string META_PATH_ROOT = $"Acting{MetaUtil.PATH_SEPARATOR}Predefined";
 
+    private ExpressionResource expressionResource;
     private DataResourceDeclaration sourceDeclaration;
 
     /// <summary>
@@ -102,6 +104,12 @@ public abstract class PredefinedBehavior: PrimaryMetaModelWithDisplayNameCombIde
         get;
         private set;
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlIgnore]
+    public override ExpressionResource ExpressionResource => expressionResource ?? base.ExpressionResource;
 
     #region 执行
 
@@ -178,9 +186,11 @@ public abstract class PredefinedBehavior: PrimaryMetaModelWithDisplayNameCombIde
             Module = Module.Unknow;
         }
 
+        expressionResource = ExpressionResource.Create(runningContext, true);
+
         SourceDeclaration.Initialize(runningContext);
-        SourceDeclaration.AddToResource(runningContext, ExpressionResource);
-        ExpressionResource.ToReadOnly();
+        SourceDeclaration.AddToResource(runningContext, expressionResource);
+        expressionResource.ToReadOnly();
     }
 
     /// <summary>

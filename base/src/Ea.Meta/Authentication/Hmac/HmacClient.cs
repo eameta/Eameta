@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
 using Ea.Data;
 using Ea.Security;
 using System;
@@ -84,7 +85,7 @@ public sealed class HmacClient
     }
 
     /// <summary>
-    /// 
+    /// 获取当前客户端对应的会话，已登录时复用已有会话
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="ipAddress"></param>
@@ -92,22 +93,14 @@ public sealed class HmacClient
     public Identity EnsureIdentity(IRunningContext runningContext, IPAddress ipAddress)
     {
         IIdentityService service = runningContext.Service<IIdentityService>();
-        Identity identity;
+        HmacVisitorClient client = ClientManager.GetInstance(runningContext.Kernel).Get<HmacVisitorClient>();
 
-        if (!IdentityId.IsEmpty)
-        {
-            if (service.TryGet(runningContext, IdentityId, out identity))
-            {
-                // 返回已有会话
-                return identity;
-            }
-
-            // 清空会话重新创建
-            IdentityId = Comb.Empty;
-        }
-
-        IClient client = new HmacVisitorClient(ipAddress, false);
-        identity = service.EnsureByLoginable(runningContext, client, LoginableId);
+        /*
+         * 以AccessKey作为补充键：同一个登录账号下，不同的HMAC客户端各自持有独立会话，互不挤占。
+         * isAuthenticated为true：签名已在此之前校验通过。
+         * forceNew为false：已有会话时直接复用，避免每次接口调用都产生一条新的会话数据。
+         */
+        Identity identity = service.Login(runningContext, LoginableId, client, AccessKey.ToString(), true, false, ipAddress, false);
         IdentityId = identity.Id;
         return identity;
     }

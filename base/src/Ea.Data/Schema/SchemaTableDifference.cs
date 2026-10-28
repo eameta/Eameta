@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -29,6 +29,7 @@ namespace Ea.Data.Schema
 
         private readonly List<SchemaFieldAddition> fieldAdditions = new List<SchemaFieldAddition>();
         private readonly List<SchemaFieldAlteration> fieldAlterations = new List<SchemaFieldAlteration>();
+        private readonly List<SchemaDefaultAlteration> defaultAlterations = new List<SchemaDefaultAlteration>();
         private readonly List<SchemaColumnDeletion> columnDeletions = new List<SchemaColumnDeletion>();
         private readonly List<SchemaUniqueAddition> uniqueAdditions = new List<SchemaUniqueAddition>();
         private readonly List<SchemaUniqueDeletion> uniqueDeletions = new List<SchemaUniqueDeletion>();
@@ -53,58 +54,78 @@ namespace Ea.Data.Schema
                 return;
             }
 
-            // È±Ê§µÄ×Ö¶Î »ò ÓĞ±ä»¯µÄ×Ö¶Î
+            // ç¼ºå¤±çš„å­—æ®µ æˆ– æœ‰å˜åŒ–çš„å­—æ®µ
             foreach (EntityField targetField in target.Fields)
             {
                 SchemaColumn actualColumn;
                 if (actualTable.Columns.TryGetValue(target.ColumnNames[targetField.Index], out actualColumn))
                 {
-                    // ÅĞ¶ÏÁĞµÄÊı¾İÀàĞÍÊÇ·ñÒ»ÖÂ£¬»òÕß²îÒìÊÇ·ñ»áÔì³ÉÊı¾İËğÊ§
+                    // åˆ¤æ–­åˆ—çš„æ•°æ®ç±»å‹æ˜¯å¦ä¸€è‡´ï¼Œæˆ–è€…å·®å¼‚æ˜¯å¦ä¼šé€ æˆæ•°æ®æŸå¤±
                     DriverDbType targetDriverDbType = driver.DbTypeRegistry.GetDriverDbType(driver, targetField.DataType);
                     if (targetDriverDbType != actualColumn.DriverDbType)
                     {
-                        // ²»Ò»ÖÂÊ±£¬ÅĞ¶ÏÊÇ·ñÖ§³ÖÀàĞÍ×ª»»£¬ÇÒÊÇ·ñÊÇÎŞËğ×ª»»µÄÀàĞÍ
+                        // ä¸ä¸€è‡´æ—¶ï¼Œåˆ¤æ–­æ˜¯å¦æ”¯æŒç±»å‹è½¬æ¢ï¼Œä¸”æ˜¯å¦æ˜¯æ— æŸè½¬æ¢çš„ç±»å‹
                         if (driver.IsSupportAlterColumnType)
                         {
-                            // ÎŞËğ×ª»»
+                            // æ— æŸè½¬æ¢
                             if (driver.IsLossless(actualColumn.DriverDbType, targetDriverDbType))
                             {
                                 string brief = String.Format("Alter field \"{0}\"[{1}] from {2} to {3}.", targetField.GetFullName(), targetField.DataType, actualColumn.DriverDbType, targetDriverDbType);
-                                fieldAlterations.Add(new SchemaFieldAlteration(targetField, brief));
+                                fieldAlterations.Add(new SchemaFieldAlteration(targetField, brief, actualColumn));
                             }
                             else
                             {
-                                // ÓĞËğ×ª»»£¨±ÈÈç£º¾«¶È½µµÍ¡¢³¤¶È¼õÉÙµÈ£©,´¦ÀíÎªÈ±Ê§ºÍÈßÓà
-                                fieldAdditions.Add(new SchemaFieldAddition(targetField, String.Format("Add column \"{0}\"[{1}], because cannot convert {2} to {3}.", targetField.GetFullName(), targetField.DataType, actualColumn.DriverDbType, targetDriverDbType)));
+                                // æœ‰æŸè½¬æ¢ï¼ˆæ¯”å¦‚ï¼šç²¾åº¦é™ä½ã€é•¿åº¦å‡å°‘ç­‰ï¼‰,å¤„ç†ä¸ºç¼ºå¤±å’Œå†—ä½™
+                                fieldAdditions.Add(new SchemaFieldAddition(targetField, String.Format("AddValue column \"{0}\"[{1}], because cannot convert {2} to {3}.", targetField.GetFullName(), targetField.DataType, actualColumn.DriverDbType, targetDriverDbType)));
                                 columnDeletions.Add(new SchemaColumnDeletion(actualColumn, String.Format("Delete column \"{0}.{1}\"[{2}], because cannot convert {3} to {4}.", actualTable.Name, actualColumn.Name, actualColumn.DataType, actualColumn.DriverDbType, targetDriverDbType)));
                             }
                         }
                         else
                         {
-                            // Êı¾İ¿â²»Ö§³ÖÀàĞÍ×ª»»£¬´¦ÀíÎªÈ±Ê§ºÍÈßÓà
-                            fieldAdditions.Add(new SchemaFieldAddition(targetField, String.Format("Add column \"{0}\"[{1}], because cannot convert {2} to {3}.", targetField.GetFullName(), targetField.DataType, actualColumn.DriverDbType, targetDriverDbType)));
+                            // æ•°æ®åº“ä¸æ”¯æŒç±»å‹è½¬æ¢ï¼Œå¤„ç†ä¸ºç¼ºå¤±å’Œå†—ä½™
+                            fieldAdditions.Add(new SchemaFieldAddition(targetField, String.Format("AddValue column \"{0}\"[{1}], because cannot convert {2} to {3}.", targetField.GetFullName(), targetField.DataType, actualColumn.DriverDbType, targetDriverDbType)));
                             columnDeletions.Add(new SchemaColumnDeletion(actualColumn, String.Format("Delete column \"{0}.{1}\"[{2}], because cannot convert {3} to {4}.", actualTable.Name, actualColumn.Name, actualColumn.DataType, actualColumn.DriverDbType, targetDriverDbType)));
+                        }
+                    }
+
+                    // é»˜è®¤å€¼å·®å¼‚ï¼ˆä»…éç©ºåˆ—æ‰æœ‰é»˜è®¤å€¼çº¦æŸï¼›é©±åŠ¨ä¸æ”¯æŒæˆ–è¯»ä¸åˆ°å®é™…é»˜è®¤å€¼æ—¶è·³è¿‡ï¼‰
+                    if (driver.IsSupportAlterDefault && !actualColumn.CheckNullable(driver))
+                    {
+                        SchemaColumn targetColumn = new SchemaColumn(driver, targetField);
+                        try
+                        {
+                            string expectedDefaultValue = driver.DataTypes.ObjectToSql(targetColumn.DataType, targetColumn.DefaultValue);
+
+                            if (!SchemaColumn.IsSameDefaultValue(actualColumn.DatabaseDefaultValue, expectedDefaultValue))
+                            {
+                                defaultAlterations.Add(new SchemaDefaultAlteration(targetField, expectedDefaultValue,
+                                    String.Format("Alter default value of field \"{0}\"[{1}]: {2} -> {3}.", targetField.GetFullName(), targetField.DataType, actualColumn.DatabaseDefaultValue, expectedDefaultValue)));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            throw new EntityException($"å¤„ç†å®ä½“å­—æ®µ{targetField.GetFullName()}çš„é»˜è®¤å€¼æ—¶å‘ç”Ÿå¼‚å¸¸ã€‚", ex);
                         }
                     }
                 }
                 else
                 {
-                    // Ôö¼ÓÈ±Ê§µÄ×Ö¶Î
-                    fieldAdditions.Add(new SchemaFieldAddition(targetField, String.Format("Add column \"{0}\"[{1}].", targetField.GetFullName(), targetField.DataType)));
+                    // å¢åŠ ç¼ºå¤±çš„å­—æ®µ
+                    fieldAdditions.Add(new SchemaFieldAddition(targetField, String.Format("AddValue column \"{0}\"[{1}].", targetField.GetFullName(), targetField.DataType)));
                 }
             }
 
-            // É¾³ıÈßÓà×Ö¶Î
+            // åˆ é™¤å†—ä½™å­—æ®µ
             foreach(SchemaColumn column in actualTable.Columns.Values)
             {
-                // ÈßÓàµÄ×Ö¶Î
+                // å†—ä½™çš„å­—æ®µ
                 if (!target.Entity.Fields.Contains(column.Name))
                 {
                     columnDeletions.Add(new SchemaColumnDeletion(column, String.Format("Delete column \"{0}.{1}\" [{2}], because redundant.", actualTable.Name, column.Name, column.DriverDbType)));
                 }
             }
 
-            // É¾³ı×Ö¶ÎÉæ¼°µÄÎ¨Ò»Ô¼Êø
+            // åˆ é™¤å­—æ®µæ¶‰åŠçš„å”¯ä¸€çº¦æŸ
             HashSet<string> deletingIndexNames = new();
             foreach(SchemaColumnDeletion scd in columnDeletions)
             {
@@ -124,24 +145,24 @@ namespace Ea.Data.Schema
                 }
             }
 
-            // ¶Ô±ÈÔ¼Êø
-            // ²¹ÉÏÈ±Ê§µÄÎ¨Ò»Ô¼Êø
+            // å¯¹æ¯”çº¦æŸ
+            // è¡¥ä¸Šç¼ºå¤±çš„å”¯ä¸€çº¦æŸ
             foreach(KeyValuePair<string, (IList<string>, string)> unique in target.UniqueFields)
             {
                 if (actualTable.Uniques.ContainsKey(unique.Key))
                 {
-                    // Ô¼ÊøÒÑ´æÔÚ
+                    // çº¦æŸå·²å­˜åœ¨
                     EntityField entityField = target.Entity.Fields[unique.Value.Item2];
                     entityField.UniqueIsCreated = true;
                     entityField.UniqueCheckedAt = DateTime.Now;
                 }
                 else
                 {
-                    uniqueAdditions.Add(new SchemaUniqueAddition(unique.Key, unique.Value.Item1, target.Entity.Name, $"Add unique constraint {unique.Key}: {CUtil.Join(unique.Value.Item1, Formatter.COMMA_SPACE)}."));
+                    uniqueAdditions.Add(new SchemaUniqueAddition(unique.Key, unique.Value.Item1, target.Entity.Name, $"AddValue unique constraint {unique.Key}: {CUtil.Join(unique.Value.Item1, Formatter.COMMA_SPACE)}."));
                 }
             }
 
-            // È¥µôÈßÓàµÄÎ¨Ò»Ô¼Êø
+            // å»æ‰å†—ä½™çš„å”¯ä¸€çº¦æŸ
             foreach(KeyValuePair<string, List<string>> unique in actualTable.Uniques)
             {
                 if (!target.UniqueFields.ContainsKey(unique.Key))
@@ -173,10 +194,10 @@ namespace Ea.Data.Schema
             get { return actualTable != null ? actualTable.Name : target.TableName; }
         }
 
-        #region ¼Ü¹¹Í¬²½Ïà¹Ø·½·¨
+        #region æ¶æ„åŒæ­¥ç›¸å…³æ–¹æ³•
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚ¼Ü¹¹²»Ò»ÖÂ
+        /// æ˜¯å¦å­˜åœ¨æ¶æ„ä¸ä¸€è‡´
         /// </summary>
         /// <returns></returns>
         public bool IsSchemaInequality()
@@ -184,14 +205,15 @@ namespace Ea.Data.Schema
             return actualTable == null 
                 || fieldAdditions.Count > 0 
                 || columnDeletions.Count > 0 
-                || fieldAlterations.Count > 0 
-                // ºöÂÔÎ¨Ò»Ë÷ÒıµÄĞÂÔö£¬ÒòÎªÕâ¸ö²»»áÊµÊ±ÔËĞĞ
+                || fieldAlterations.Count > 0
+                || defaultAlterations.Count > 0 
+                // å¿½ç•¥å”¯ä¸€ç´¢å¼•çš„æ–°å¢ï¼Œå› ä¸ºè¿™ä¸ªä¸ä¼šå®æ—¶è¿è¡Œ
                 //|| uniqueAdditions.Count > 0 
                 || uniqueDeletions.Count > 0;
         }
 
         /// <summary>
-        /// ÊÇ·ñÎªÓĞËğ×ª»»
+        /// æ˜¯å¦ä¸ºæœ‰æŸè½¬æ¢
         /// </summary>
         /// <returns></returns>
         public bool IsLoss()
@@ -227,7 +249,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// Íê³ÉÎŞËğ¼Ü¹¹Éı¼¶Ê±µ÷ÓÃ
+        /// å®Œæˆæ— æŸæ¶æ„å‡çº§æ—¶è°ƒç”¨
         /// </summary>
         /// <param name="includeLoss"></param>
         public void UpdatedSchema(bool includeLoss)
@@ -280,6 +302,10 @@ namespace Ea.Data.Schema
             {
                 builder.AppendLine(fieldAlteration.Brief);
             }
+            foreach (SchemaDefaultAlteration defaultAlteration in defaultAlterations)
+            {
+                builder.AppendLine(defaultAlteration.Brief);
+            }
             return builder.ToString();
         }
 
@@ -304,7 +330,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// Éú³ÉÍ¬²½¼Ü¹¹µÄSQLÓï¾ä
+        /// ç”ŸæˆåŒæ­¥æ¶æ„çš„SQLè¯­å¥
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="sqlStrings"></param>
@@ -313,7 +339,7 @@ namespace Ea.Data.Schema
         {
             if (actualTable == null)
             {
-                // ´´½¨Êı¾İ¿â±í
+                // åˆ›å»ºæ•°æ®åº“è¡¨
                 comments.AppendLine(String.Format("Create table \"{0}\".", target.TableName));
                 CreateTable(dao.EntityConfigurator.DaoFactoryImpl.Driver, sqlStrings);
                 return;
@@ -322,39 +348,62 @@ namespace Ea.Data.Schema
             AbstractDriver driver = dao.EntityConfigurator.DaoFactoryImpl.Driver;
             if (columnDeletions.Count > 0 && !driver.IsSupportDropColumn)
             {
-                // ÒÑÓĞÈßÓà×Ö¶Î£¬µ«Êı¾İ¿â²»Ö§³ÖÉ¾³ı×Ö¶ÎÊ±£¬²ÉÓÃĞÂ´´½¨±í£¬²¢¸´ÖÆÊı¾İµÄ·½Ê½
+                // å·²æœ‰å†—ä½™å­—æ®µï¼Œä½†æ•°æ®åº“ä¸æ”¯æŒåˆ é™¤å­—æ®µæ—¶ï¼Œé‡‡ç”¨æ–°åˆ›å»ºè¡¨ï¼Œå¹¶å¤åˆ¶æ•°æ®çš„æ–¹å¼
                 RenameCreateCopyDrop(driver, actualTable, target.Table, sqlStrings);
                 return;
             }
 
-            // É¾³ıÎ¨Ò»Ô¼Êø
+            // åˆ é™¤å”¯ä¸€çº¦æŸ
             foreach (SchemaUniqueDeletion uniqueDeletion in uniqueDeletions)
             {
                 comments.AppendLine(uniqueDeletion.Brief);
                 sqlStrings.Add(target.Table.BuildDropUniqueSqlString(driver, uniqueDeletion.Name, null));
             }
 
-            // É¾³ı×Ö¶Î
+            // åˆ é™¤å­—æ®µ
             foreach (SchemaColumnDeletion columnDeletion in columnDeletions)
             {
                 comments.AppendLine(columnDeletion.Brief);
                 sqlStrings.Add(target.Table.BuildDropColumnSqlString(driver, columnDeletion.Column, null));
             }
 
-            // ²¹ÉÏÈ±Ê§µÄ×Ö¶Î
+            // è¡¥ä¸Šç¼ºå¤±çš„å­—æ®µ
             foreach (SchemaFieldAddition fieldAddition in fieldAdditions)
             {
                 comments.AppendLine(fieldAddition.Brief);
-                SchemaColumn column = target.Table.Columns[fieldAddition.Field.Index];
+                // åˆ—ç±»å‹ä»¥å­—æ®µå®šä¹‰çš„å½“å‰ç±»å‹ä¸ºå‡†ï¼šEntityPersister çš„ SchemaTable æ˜¯æ„é€ æ—¶çš„å¿«ç…§ï¼Œ
+                // å­—æ®µå®šä¹‰ï¼ˆEntityField.DataTypeï¼‰å¯èƒ½åœ¨å…¶åè¢«è°ƒæ•´ï¼ˆå¦‚ç»å¯¹æ—¶é—´ç±»å‹è¿ç§»ï¼‰ï¼Œæ­¤å¤„æŒ‰å½“å‰å®šä¹‰æ„é€ åˆ—
+                SchemaColumn column = new SchemaColumn(driver, fieldAddition.Field);
                 sqlStrings.AddRange(target.Table.BuildAddColumnSqlStrings(driver, column, null));
             }
 
-            // ĞŞ¸ÄÎŞËğµÄ±ä»¯×Ö¶Î
+            // ä¿®æ”¹æ— æŸçš„å˜åŒ–å­—æ®µ
             foreach (SchemaFieldAlteration fieldAlteration in fieldAlterations)
             {
                 comments.AppendLine(fieldAlteration.Brief);
-                SchemaColumn column = target.Table.Columns[fieldAlteration.Field.Index];
-                sqlStrings.Add(driver.BuildAlterColumnTypeSqlString(actualTable.Name, column.Name, column.DriverDbType));
+                // åŒä¸Šï¼šå¿…é¡»ç”¨å­—æ®µå®šä¹‰çš„ç›®æ ‡ç±»å‹ç”Ÿæˆ ALTERï¼Œç”¨ SchemaTable å¿«ç…§ä¼šé€€åŒ–ä¸ºã€Œæ”¹æˆåŸç±»å‹ã€è€Œæ°¸è¿œæ— æ³•ç”Ÿæ•ˆ
+                DriverDbType targetDriverDbType = driver.DbTypeRegistry.GetDriverDbType(driver, fieldAlteration.Field.DataType);
+                sqlStrings.Add(driver.BuildAlterColumnTypeSqlString(actualTable.Name, fieldAlteration.Field.Name, targetDriverDbType, fieldAlteration.ActualColumn));
+            }
+
+            // ä¿®æ­£é»˜è®¤å€¼å·®å¼‚
+            foreach (SchemaDefaultAlteration defaultAlteration in defaultAlterations)
+            {
+                comments.AppendLine(defaultAlteration.Brief);
+
+                SchemaColumn column = new SchemaColumn(driver, defaultAlteration.Field);
+
+                SqlString dropDefault = driver.BuildDropDefaultSqlString(actualTable.Name, column, null);
+                if (dropDefault != null)
+                {
+                    sqlStrings.Add(dropDefault);
+                }
+
+                SqlString addDefault = driver.BuildAddDefaultSqlString(actualTable.Name, column.Name, defaultAlteration.ExpectedValue, null);
+                if (addDefault != null)
+                {
+                    sqlStrings.Add(addDefault);
+                }
             }
         }
 
@@ -368,10 +417,10 @@ namespace Ea.Data.Schema
             sqlStrings.Add(target.Table.BuildCreateSqlString(driver, null, true));
         }
 
-        #region ÖØÃüÃû¾É±í¡¢´´½¨ĞÂ±í¡¢¸´ÖÆ¾É±íÊı¾İµ½ĞÂ±í²¢É¾³ı¾É±í£¨ĞÔÄÜ²î£¬½öÓÃÓÚ²»Ö§³Ö¸üĞÂ»òÉ¾³ı±í×Ö¶ÎµÄÊı¾İ¿â£©
+        #region é‡å‘½åæ—§è¡¨ã€åˆ›å»ºæ–°è¡¨ã€å¤åˆ¶æ—§è¡¨æ•°æ®åˆ°æ–°è¡¨å¹¶åˆ é™¤æ—§è¡¨ï¼ˆæ€§èƒ½å·®ï¼Œä»…ç”¨äºä¸æ”¯æŒæ›´æ–°æˆ–åˆ é™¤è¡¨å­—æ®µçš„æ•°æ®åº“ï¼‰
 
         /// <summary>
-        /// ÖØÃüÃû¾É±í¡¢´´½¨ĞÂ±í¡¢¸´ÖÆ¾É±íÊı¾İµ½ĞÂ±í²¢É¾³ı¾É±í
+        /// é‡å‘½åæ—§è¡¨ã€åˆ›å»ºæ–°è¡¨ã€å¤åˆ¶æ—§è¡¨æ•°æ®åˆ°æ–°è¡¨å¹¶åˆ é™¤æ—§è¡¨
         /// </summary>
         /// <param name="driver"></param>
         /// <param name="oldTable"></param>
@@ -380,10 +429,10 @@ namespace Ea.Data.Schema
         private void RenameCreateCopyDrop(AbstractDriver driver, SchemaTable oldTable, SchemaTable newTable, ICollection<SqlString> sqlStrings)
         {
             /*
-             * 1. ½«Ô­ÓĞ±í¸üÃûÎªTableName_old_renamed
-             * 2. ¸ù¾İ±í½á¹¹Éú³ÉĞÂ±íTableName
-             * 3. ´ÓTableName_old_renamed ÖĞÅúÁ¿¸´ÖÆÊı¾İµ½ĞÂ±íTableName
-             * 4. É¾³ıÃûÎªTableName_old_renamedµÄ±í
+             * 1. å°†åŸæœ‰è¡¨æ›´åä¸ºTableName_old_renamed
+             * 2. æ ¹æ®è¡¨ç»“æ„ç”Ÿæˆæ–°è¡¨TableName
+             * 3. ä»TableName_old_renamed ä¸­æ‰¹é‡å¤åˆ¶æ•°æ®åˆ°æ–°è¡¨TableName
+             * 4. åˆ é™¤åä¸ºTableName_old_renamedçš„è¡¨
              */
 
             if (newTable.Columns.Count == 0)
@@ -410,7 +459,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// »ñÈ¡´Ó¾É±íµ½ĞÂ±í¿ÉÒÔ¼æÈİµÄÁĞÃû¼¯ºÏ£¬¿ÉÓÃÓÚ¸´ÖÆÊı¾İ
+        /// è·å–ä»æ—§è¡¨åˆ°æ–°è¡¨å¯ä»¥å…¼å®¹çš„åˆ—åé›†åˆï¼Œå¯ç”¨äºå¤åˆ¶æ•°æ®
         /// </summary>
         /// <param name="driver"></param>
         /// <param name="oldTable"></param>

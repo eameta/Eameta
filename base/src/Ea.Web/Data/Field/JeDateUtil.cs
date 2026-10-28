@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -33,11 +33,18 @@ namespace Ea.Web.Data.Field
         /// <param name="bfield"></param>
         /// <param name="format"></param>
         /// <param name="onClose">选中日期后自动关闭</param>
-        internal static void ParseOptions(AbstractDateTimeBfield bfield, out string format, out bool onClose)
+        internal static void ParseOptions(AbstractNativeBfield bfield, out string format, out bool onClose)
         {
             onClose = true;
 
-            switch (bfield.EditingPrecise)
+            // 绝对时间（高精度）无编辑精度概念，按完整精度显示
+            if (!(bfield is AbstractDateTimeBfield dateTimeBfield))
+            {
+                format = "YYYY-MM-DD hh:mm:ss";
+                return;
+            }
+
+            switch (dateTimeBfield.EditingPrecise)
             {
                 case DateTimePrecise.Year:
                     format = "YYYY";

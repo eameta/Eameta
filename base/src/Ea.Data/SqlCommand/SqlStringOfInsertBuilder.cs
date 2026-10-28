@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -29,7 +29,7 @@ namespace Ea.Data.SqlCommand
         private readonly ArrayList columnValueList = new ArrayList();
 
         /// <summary>
-        /// ´´½¨ <see cref="SqlStringOfInsertBuilder"/> ¶ÔÏóµÄĞÂÊµÀı¡£
+        /// åˆ›å»º <see cref="SqlStringOfInsertBuilder"/> å¯¹è±¡çš„æ–°å®ä¾‹ã€‚
         /// </summary>
         /// <param name="tableName"></param>
         public SqlStringOfInsertBuilder(string tableName)
@@ -39,7 +39,7 @@ namespace Ea.Data.SqlCommand
         }
 
         /// <summary>
-        /// ÉèÖÃ²Ù×÷µÄ±íÃû³Æ
+        /// è®¾ç½®æ“ä½œçš„è¡¨åç§°
         /// </summary>
         /// <param name="value"></param>
         public void SetTable(string value)
@@ -48,10 +48,10 @@ namespace Ea.Data.SqlCommand
         }
 
         /// <summary>
-        /// ¼ÓÈëÒ»¸öÊı¾İÁĞ
+        /// åŠ å…¥ä¸€ä¸ªæ•°æ®åˆ—
         /// </summary>
-        /// <param name="columnName">ÁĞÃû³Æ</param>
-        /// <param name="dataType">ÁĞµÄÊı¾İÀàĞÍ</param>
+        /// <param name="columnName">åˆ—åç§°</param>
+        /// <param name="dataType">åˆ—çš„æ•°æ®ç±»å‹</param>
         /// <returns></returns>
         public SqlStringOfInsertBuilder AddColumn(string columnName, DataType dataType)
         {
@@ -64,7 +64,7 @@ namespace Ea.Data.SqlCommand
         }
 
         /// <summary>
-        /// INSERT INTO ... SELECT Óï¾ä
+        /// INSERT INTO ... SELECT è¯­å¥
         /// </summary>
         /// <returns></returns>
         public SqlString ToSqlString(SqlString selectSqlString)
@@ -84,7 +84,7 @@ namespace Ea.Data.SqlCommand
         }
 
         /// <summary>
-        /// ½¨Á¢ <see cref="SqlString"/> ¶ÔÏó¡£
+        /// å»ºç«‹ <see cref="SqlString"/> å¯¹è±¡ã€‚
         /// </summary>
         /// <returns></returns>
         public SqlString ToSqlString()
@@ -122,7 +122,7 @@ namespace Ea.Data.SqlCommand
         }
 
         /// <summary>
-        /// ¼ÓÈë VALUES Ö®Ç°µÄ²¿·ÖÓï¾ä
+        /// åŠ å…¥ VALUES ä¹‹å‰çš„éƒ¨åˆ†è¯­å¥
         /// </summary>
         /// <param name="builder"></param>
         private void AddBeforeValues(SqlStringBuilder builder)

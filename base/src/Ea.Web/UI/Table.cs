@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -421,18 +421,18 @@ namespace Ea.Web.UI
                 // 行数
                 writer.RenderInputHidden(UniqueId, Plain.Serialize(BodyRowGroupCount));
 
-                JsonDictionary options = new JsonDictionary();
+                JsonObject options = new JsonObject();
 
                 if (DataContext.Contains<BatchChoice>())
                 {
                     BatchChoice edataChoice = DataContext.Get<BatchChoice>();
                     if (edataChoice.Multiple)
                     {
-                        options.Add("BatchChoice", new JsonDictionary()
-                            .Add(nameof(BatchChoice.CheckboxName), edataChoice.CheckboxName)
-                            .Add(nameof(BatchChoice.InputClientId), edataChoice.InputClientId)
-                            .Add(nameof(BatchChoice.InputUniqueId), edataChoice.InputUniqueId)
-                            .Add("ClassName", ROW_CHECKBOX_CLASS));
+                        options.Add("BatchChoice", new JsonObject()
+                            .AddValue(nameof(BatchChoice.CheckboxName), edataChoice.CheckboxName)
+                            .AddValue(nameof(BatchChoice.InputClientId), edataChoice.InputClientId)
+                            .AddValue(nameof(BatchChoice.InputUniqueId), edataChoice.InputUniqueId)
+                            .AddValue("ClassName", ROW_CHECKBOX_CLASS));
                     }
                 }
 
@@ -1028,6 +1028,7 @@ namespace Ea.Web.UI
         {
             TableColumn column;
             Controls.Add(column = TableColumn.EvalModelComment<T>(headerTitle, evalStatement));
+            column.AddBodyCss(TextCssName.TextWrap).AddHeadStyle(HtmlStyle.MinWidth, 10);
             return column;
         }
 
@@ -1056,6 +1057,7 @@ namespace Ea.Web.UI
         {
             TableColumn column;
             Controls.Add(column = TableColumn.EvalDesigningPrompt<T>(headerTitle, evalStatement));
+            column.AddBodyCss(TextCssName.TextWrap);
             return column;
         }
 

@@ -250,6 +250,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 数据全键 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_BaseType_DataKey {
+            get {
+                return ResourceManager.GetString("Enum_Ea_BaseType_DataKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 日期时间 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_BaseType_DateTime {
@@ -390,6 +399,15 @@ namespace Ea.Properties {
         internal static string Enum_Ea_Data_AggregateMethod_Customized {
             get {
                 return ResourceManager.GetString("Enum_Ea_Data_AggregateMethod_Customized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 取值 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_AggregateMethod_Fetch {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_AggregateMethod_Fetch", resourceCulture);
             }
         }
         
@@ -772,6 +790,33 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 离线/在线 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_BooleanMeaning_OfflineOnline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_BooleanMeaning_OfflineOnline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 在线 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_BooleanMeaning_OfflineOnline_false {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_BooleanMeaning_OfflineOnline_false", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 离线 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_BooleanMeaning_OfflineOnline_true {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_BooleanMeaning_OfflineOnline_true", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 开启/关闭 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Data_BooleanMeaning_OpenClose {
@@ -1150,6 +1195,33 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 四舍五入 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_DecimalRounding_HalfAwayFromZero {
+            get {
+                return ResourceManager.GetString("Enum_Ea_DecimalRounding_HalfAwayFromZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 银行家舍入（中点取偶） 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_DecimalRounding_HalfEven {
+            get {
+                return ResourceManager.GetString("Enum_Ea_DecimalRounding_HalfEven", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 截断（向零舍入） 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_DecimalRounding_Truncate {
+            get {
+                return ResourceManager.GetString("Enum_Ea_DecimalRounding_Truncate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 常量数据 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Deployment_DeploymentExportStage_DataConstant {
@@ -1402,6 +1474,24 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 设计 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Expressive_FunctionCategory_Design {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Expressive_FunctionCategory_Design", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Expressive_FunctionCategory_Json {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Expressive_FunctionCategory_Json", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 数值 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Expressive_FunctionCategory_Numeric {
@@ -1429,7 +1519,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 高级报表 的本地化字符串。
+        ///   查找类似 报表 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Expressive_FunctionCategory_Report {
             get {
@@ -2248,11 +2338,65 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 已创建 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_SysTasking_SysTaskStatus_Created {
+            get {
+                return ResourceManager.GetString("Enum_Ea_SysTasking_SysTaskStatus_Created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 失败 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_SysTasking_SysTaskStatus_Dead {
+            get {
+                return ResourceManager.GetString("Enum_Ea_SysTasking_SysTaskStatus_Dead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 重试中 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_SysTasking_SysTaskStatus_FailedRetrying {
+            get {
+                return ResourceManager.GetString("Enum_Ea_SysTasking_SysTaskStatus_FailedRetrying", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 执行中 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_SysTasking_SysTaskStatus_Processing {
+            get {
+                return ResourceManager.GetString("Enum_Ea_SysTasking_SysTaskStatus_Processing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_SysTasking_SysTaskStatus_Success {
+            get {
+                return ResourceManager.GetString("Enum_Ea_SysTasking_SysTaskStatus_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 HTML 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Text_TextFormatting_Html {
             get {
                 return ResourceManager.GetString("Enum_Ea_Text_TextFormatting_Html", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Text_TextFormatting_Json {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Text_TextFormatting_Json", resourceCulture);
             }
         }
         
@@ -2541,15 +2685,6 @@ namespace Ea.Properties {
         internal static string Enum_Ea_UsualNas_Special {
             get {
                 return ResourceManager.GetString("Enum_Ea_UsualNas_Special", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 主要 的本地化字符串。
-        /// </summary>
-        internal static string Enum_Ea_UsualText_ {
-            get {
-                return ResourceManager.GetString("Enum_Ea_UsualText_", resourceCulture);
             }
         }
         
@@ -3040,6 +3175,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 等于 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_Equal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_Equal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 错误 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_UsualText_Error {
@@ -3117,6 +3261,15 @@ namespace Ea.Properties {
         internal static string Enum_Ea_UsualText_FilterCondition {
             get {
                 return ResourceManager.GetString("Enum_Ea_UsualText_FilterCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 &lt;跟随全局&gt; 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_FollowGlobalBrackets {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_FollowGlobalBrackets", resourceCulture);
             }
         }
         
@@ -3261,6 +3414,15 @@ namespace Ea.Properties {
         internal static string Enum_Ea_UsualText_LowerLimit {
             get {
                 return ResourceManager.GetString("Enum_Ea_UsualText_LowerLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 主要 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_Main {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_Main", resourceCulture);
             }
         }
         
@@ -3436,6 +3598,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 普通 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 &lt;未找到&gt; 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_UsualText_NotFoundBrackets {
@@ -3477,6 +3648,15 @@ namespace Ea.Properties {
         internal static string Enum_Ea_UsualText_Operation {
             get {
                 return ResourceManager.GetString("Enum_Ea_UsualText_Operation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 或者 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_Or {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_Or", resourceCulture);
             }
         }
         
@@ -3603,6 +3783,15 @@ namespace Ea.Properties {
         internal static string Enum_Ea_UsualText_PreviousStep {
             get {
                 return ResourceManager.GetString("Enum_Ea_UsualText_PreviousStep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 打印 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_Print {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_Print", resourceCulture);
             }
         }
         
@@ -3747,6 +3936,15 @@ namespace Ea.Properties {
         internal static string Enum_Ea_UsualText_ResetCondition {
             get {
                 return ResourceManager.GetString("Enum_Ea_UsualText_ResetCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 重启 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualText_Restart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualText_Restart", resourceCulture);
             }
         }
         
@@ -4408,6 +4606,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 {0} - 推荐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_UsualTextTemplate_Recommended0HyphenEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_UsualTextTemplate_Recommended0HyphenEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 {0}条 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_UsualTextTemplate_Records {
@@ -4512,6 +4719,24 @@ namespace Ea.Properties {
         internal static string Ex_Ea_AbstractPrimaryMetaModel_MetaPathNotMatch {
             get {
                 return ResourceManager.GetString("Ex_Ea_AbstractPrimaryMetaModel_MetaPathNotMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 异步动作不支持同步执行 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Acting_AsyncAction_CannotExecuteSync {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Acting_AsyncAction_CannotExecuteSync", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 请在派生类中重写ExecuteAsyncImpl方法 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Acting_AsyncAction_MustOverrideExecuteAsyncImpl {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Acting_AsyncAction_MustOverrideExecuteAsyncImpl", resourceCulture);
             }
         }
         
@@ -4710,6 +4935,15 @@ namespace Ea.Properties {
         internal static string Ex_Ea_Data_DataContext_ItemNotFound {
             get {
                 return ResourceManager.GetString("Ex_Ea_Data_DataContext_ItemNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件{0}({1})缺少必须的上级数据上下文。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_DataContext_MissingParentDataContext {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_DataContext_MissingParentDataContext", resourceCulture);
             }
         }
         
@@ -6381,11 +6615,29 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 小数舍入方式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Global_DecimalRounding {
+            get {
+                return ResourceManager.GetString("Property_Ea_Global_DecimalRounding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 表输入字符过滤器 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Global_EdataCharInputFilterType {
             get {
                 return ResourceManager.GetString("Property_Ea_Global_EdataCharInputFilterType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 短ID 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_ILocalIdMetaModel_LocalId {
+            get {
+                return ResourceManager.GetString("Property_Ea_ILocalIdMetaModel_LocalId", resourceCulture);
             }
         }
         
@@ -6849,7 +7101,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 日历模型 的本地化字符串。
+        ///   查找类似 日历设置 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_CalendarSettings {
             get {
@@ -7137,20 +7389,11 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 应用包配置 的本地化字符串。
+        ///   查找类似 小数舍入方式 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Deployment_ApplicationSpecification {
+        internal static string Type_Ea_DecimalRounding {
             get {
-                return ResourceManager.GetString("Type_Ea_Deployment_ApplicationSpecification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 应用设计规格服务 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Deployment_IApplicationSpecificationService {
-            get {
-                return ResourceManager.GetString("Type_Ea_Deployment_IApplicationSpecificationService", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_DecimalRounding", resourceCulture);
             }
         }
         
@@ -7182,11 +7425,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取给的数值的绝对值（支持整数、高精度、双精度等） 的本地化字符串。
+        ///   查找类似 绝对值 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_AbsExpression {
             get {
                 return ResourceManager.GetString("Type_Ea_Expressive_AbsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 条件与判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_AndIfExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_AndIfExpression", resourceCulture);
             }
         }
         
@@ -7196,6 +7448,15 @@ namespace Ea.Properties {
         internal static string Type_Ea_Expressive_AnyExpression {
             get {
                 return ResourceManager.GetString("Type_Ea_Expressive_AnyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Base64解码 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_Base64ToBytesExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_Base64ToBytesExpression", resourceCulture);
             }
         }
         
@@ -7218,6 +7479,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Base64编码 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_BytesToBase64Expression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_BytesToBase64Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 条件式 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_CaseExpression {
@@ -7227,7 +7497,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 返回不小于输入参数的最小整数 的本地化字符串。
+        ///   查找类似 天花板整数 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_CeilingExpression {
             get {
@@ -7250,6 +7520,15 @@ namespace Ea.Properties {
         internal static string Type_Ea_Expressive_CombinedFun {
             get {
                 return ResourceManager.GetString("Type_Ea_Expressive_CombinedFun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 新建数据键 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_CombNewExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_CombNewExpression", resourceCulture);
             }
         }
         
@@ -7290,7 +7569,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取两个日期时间的差额，并转换为指定单位 的本地化字符串。
+        ///   查找类似 日期时间差额并转单位 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_DateDiff2TimeSpanExpression {
             get {
@@ -7299,7 +7578,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取两个日期时间的差额 的本地化字符串。
+        ///   查找类似 日期时间差额 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_DateDiffExpression {
             get {
@@ -7308,7 +7587,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取日期时间的指定部分值，结果为整数 的本地化字符串。
+        ///   查找类似 获取日期时间部分值 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_DatePartExpression {
             get {
@@ -7317,7 +7596,16 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 安全除法，除数为零时结果按零处理 的本地化字符串。
+        ///   查找类似 数字身份凭证校验 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_DigitalIdentityCredentialIsValidExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_DigitalIdentityCredentialIsValidExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 安全除法 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_Div0Expression {
             get {
@@ -7371,7 +7659,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 返回小于或等于给定数值的最大整数值 的本地化字符串。
+        ///   查找类似 获取地板整数 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_FloorExpression {
             get {
@@ -7398,7 +7686,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 从Unix时间戳（单位秒）转为日期时间 的本地化字符串。
+        ///   查找类似 转Unix秒时间戳为日期时间 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_FromUnixTimestampExpression {
             get {
@@ -7416,7 +7704,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取日期时间的日期部分（类型为DateTime类型） 的本地化字符串。
+        ///   查找类似 获取日期时间的日期 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetDateExpression {
             get {
@@ -7425,7 +7713,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 提取Comb中的日期时间 的本地化字符串。
+        ///   查找类似 提取数据键的日期时间 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetDateTimeFromCombExpression {
             get {
@@ -7443,7 +7731,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取数据全键中的表序部分（类型为Int32类型） 的本地化字符串。
+        ///   查找类似 取数据全键的表序 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetEntitySnFromDataKeyExpression {
             get {
@@ -7452,11 +7740,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取数据全键中的数据键部分（类型为Comb类型） 的本地化字符串。
+        ///   查找类似 取数据全键的数据键 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetIdFromDataKeyExpression {
             get {
                 return ResourceManager.GetString("Type_Ea_Expressive_GetIdFromDataKeyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 提取数据键日期时间 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_GetLocalDateTimeFromCombExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_GetLocalDateTimeFromCombExpression", resourceCulture);
             }
         }
         
@@ -7479,7 +7776,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取Unix时间戳（单位秒） 的本地化字符串。
+        ///   查找类似 Unix秒时间戳 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetUnixTimestampExpression {
             get {
@@ -7488,7 +7785,25 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取指定日期时间的当周初 的本地化字符串。
+        ///   查找类似 Unix秒时间戳 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_GetUnixTimestampExpression1 {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_GetUnixTimestampExpression1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 提取数据键UTC时间 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_GetUtcDateTimeFromCombExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_GetUtcDateTimeFromCombExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 周初 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetWeekStartExpression {
             get {
@@ -7497,7 +7812,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取指定日期时间的当年末 的本地化字符串。
+        ///   查找类似 年末 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetYearEndExpression {
             get {
@@ -7506,7 +7821,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取指定日期时间的当年初 的本地化字符串。
+        ///   查找类似 年初 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_GetYearStartExpression {
             get {
@@ -7542,11 +7857,38 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 判空或空串 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_IsNullOrEmptyExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_IsNullOrEmptyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 相似 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_LikeExpression {
             get {
                 return ResourceManager.GetString("Type_Ea_Expressive_LikeExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取名值对值 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_NameValuesGetExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_NameValuesGetExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 解析名值对 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_NameValuesParseExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_NameValuesParseExpression", resourceCulture);
             }
         }
         
@@ -7578,6 +7920,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 随机字节数组 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_RandomBytesExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_RandomBytesExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 随机高精度数 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_RandomDecimalExpression {
@@ -7592,6 +7943,15 @@ namespace Ea.Properties {
         internal static string Type_Ea_Expressive_RandomInt32Expression {
             get {
                 return ResourceManager.GetString("Type_Ea_Expressive_RandomInt32Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 正则匹配 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_RegexMatchExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_RegexMatchExpression", resourceCulture);
             }
         }
         
@@ -7623,11 +7983,101 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 包含判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringContainsExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringContainsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结尾判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringEndsWithExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringEndsWithExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查找子串位置 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringIndexOfExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringIndexOfExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查找子串最后位置 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringLastIndexOfExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringLastIndexOfExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文本长度 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringLengthExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringLengthExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左侧填充 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringPadLeftExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringPadLeftExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右侧填充 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringPadRightExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringPadRightExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字符串替换 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringReplaceExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringReplaceExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 开头判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_StringStartsWithExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_StringStartsWithExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 去掉文本首尾的空白字符 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_StringTrimExpression {
             get {
                 return ResourceManager.GetString("Type_Ea_Expressive_StringTrimExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 截取文本 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_SubstringExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_SubstringExpression", resourceCulture);
             }
         }
         
@@ -7902,6 +8352,42 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 转32位整数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_ToInt32Expression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_ToInt32Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 转64位整数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_ToInt64Expression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_ToInt64Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 反格式化字节数组 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_UnformatBytesExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_UnformatBytesExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Brotli解压 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_UnzipBrotliExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_UnzipBrotliExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 编码URL的路径、查询参数值、片段等部分，严格遵循URI规范，确保URL格式合法性 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_UriEscapeDataStringExpression {
@@ -7911,7 +8397,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表单数据编码，且%后的十六进制数为小写 的本地化字符串。
+        ///   查找类似 表单数据小写编码 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_UrlEncodeLowerExpression {
             get {
@@ -7920,7 +8406,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表单数据编码，且%后的十六进制数为大写 的本地化字符串。
+        ///   查找类似 表单数据大写编码 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Expressive_UrlEncodeUpperExpression {
             get {
@@ -7929,7 +8415,97 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 全局模型 的本地化字符串。
+        ///   查找类似 Brotli压缩 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Expressive_ZipBrotliExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Expressive_ZipBrotliExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型可赋值判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeAssignableFromExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeAssignableFromExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型特征判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeAttributeExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeAttributeExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型构造函数判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeConstructorExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeConstructorExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型是否抽象 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeIsAbstractExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeIsAbstractExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型是否类 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeIsClassExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeIsClassExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型是否枚举 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeIsEnumExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeIsEnumExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型是否接口 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeIsInterfaceExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeIsInterfaceExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型是否嵌套 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeIsNestedExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeIsNestedExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 类型是否公开 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Extensive_TypeIsPublicExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Extensive_TypeIsPublicExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 全局设置 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Global {
             get {
@@ -7938,7 +8514,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 获取出生日期（从中国身份证号） 的本地化字符串。
+        ///   查找类似 中国身份证号读取出生日期 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Globalization_Chinese_GetBirthdayFromChineseIdExpression {
             get {
@@ -7965,7 +8541,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 是否男性（从中国身份证号） 的本地化字符串。
+        ///   查找类似 中国身份证号是否男性 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Globalization_Chinese_IsMaleFromChineseIdExpression {
             get {
@@ -7974,7 +8550,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 转换为中文数字 的本地化字符串。
+        ///   查找类似 转为中文数字 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Globalization_Chinese_ToCnNumberExpression {
             get {
@@ -7983,7 +8559,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 转换为人民币大小 的本地化字符串。
+        ///   查找类似 转为人民币大写 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Globalization_Chinese_ToRmbExpression {
             get {
@@ -8046,6 +8622,105 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 JSON包含判断 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonContainsExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonContainsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON取值 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonPeekExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonPeekExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON选择 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonSelectExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonSelectExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON转高精度数组 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonToDecimalArrayExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonToDecimalArrayExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON转高精度 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonToDecimalExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonToDecimalExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON转32位整数数组 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonToInt32ArrayExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonToInt32ArrayExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON转32位整数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonToInt32Expression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonToInt32Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON转64位整数数组 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonToInt64ArrayExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonToInt64ArrayExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JSON转64位整数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_JsonToInt64Expression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_JsonToInt64Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 解析JSON 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_ToJsonExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_ToJsonExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 XML取值 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Json_XmlPeekExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Json_XmlPeekExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 内核配置 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_KernelConfiguration {
@@ -8082,6 +8757,24 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 元模型文本 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_MetaModelText {
+            get {
+                return ResourceManager.GetString("Type_Ea_MetaModelText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取IP地理位置 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Net_GetIpPlaceExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Net_GetIpPlaceExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 任务调度器服务 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Scheduling_ISchedulerService {
@@ -8109,7 +8802,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 AES解密（采用GCM） 的本地化字符串。
+        ///   查找类似 AES采用GCM解密 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Security_AesGcmDecryptExpression {
             get {
@@ -8118,7 +8811,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 AES加密（采用GCM） 的本地化字符串。
+        ///   查找类似 AES采用GCM加密 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Security_AesGcmEncryptExpression {
             get {
@@ -8127,11 +8820,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 Java方式生成随机密钥 的本地化字符串。
+        ///   查找类似 Java方式随机密钥 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Security_AesJavaSecureRandomKeyExpression {
             get {
                 return ResourceManager.GetString("Type_Ea_Security_AesJavaSecureRandomKeyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 计算多数据哈希值 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_HashAnyExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_HashAnyExpression", resourceCulture);
             }
         }
         
@@ -8145,11 +8847,47 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 计算哈希值(密钥) 的本地化字符串。
+        ///   查找类似 计算带密钥哈希值 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Security_HmacExpression {
             get {
                 return ResourceManager.GetString("Type_Ea_Security_HmacExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 RSA签名 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_RsaSignExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_RsaSignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 RSA验签 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_RsaVerifySignExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_RsaVerifySignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 SM2签名ASN.1转原始 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_Sm2Asn1ToRawExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_Sm2Asn1ToRawExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 SM2生成密钥对 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_Sm2CreateKeyPairExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_Sm2CreateKeyPairExpression", resourceCulture);
             }
         }
         
@@ -8172,7 +8910,25 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 国密Sm2签名算法，符合GM/T 0003-2012），返回格式为原始(r,s) 的本地化字符串。
+        ///   查找类似 SM2签名原始转ASN.1 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_Sm2RawToAsn1Expression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_Sm2RawToAsn1Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 SM2签名 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_Sm2SignExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_Sm2SignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 国密Sm2签名 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Security_Sm2SignGmExpression {
             get {
@@ -8181,7 +8937,16 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 国密Sm2验签算法，符合GM/T 0003-2012），支持原始(r,s)格式和ASN.1格式 的本地化字符串。
+        ///   查找类似 SM2验签 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Security_Sm2VerifySignExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Security_Sm2VerifySignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 国密Sm2验签 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Security_Sm2VerifySignGmExpression {
             get {
@@ -8244,6 +9009,47 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 HTML转Markdown 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Html2MarkdownExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Html2MarkdownExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 HTML摘要 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_HtmlDigestExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_HtmlDigestExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取给的数值的绝对值（支持整数、高精度、双精度等） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_AbsExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_AbsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **AndIf**(*case1*, *case2*, ..., *caseN*)
+        ///
+        ///依次判断各个条件分支，所有条件都为真时才返回真，任何一个条件为假则返回假。
+        ///- 返回值：*布尔* 全部条件为真时为true，否则为false
+        ///- case1 *Case表达式* 条件分支（条件及结果表达式）
+        ///- caseN *Case表达式* 条件分支（条件及结果表达式） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_AndIfExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_AndIfExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **Any**(*case1*, *case2*, ..., *defaultExpression*)
         ///
         ///选取符合条件的第一个表达式（即*case1*、...、*caseN*），如果没有找到符合条件的表达式，则使用最后的缺省表达式（即：*defaultExpression*）。
@@ -8254,6 +9060,19 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Expressive_AnyExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Expressive_AnyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Base64ToBytes**(*text*)
+        ///
+        ///将Base64编码的文本解码为字节数组。
+        ///- 返回值：*字节数组* 解码得到的字节数组
+        ///- text *文本* 要解码的Base64文本 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_Base64ToBytesExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_Base64ToBytesExpression", resourceCulture);
             }
         }
         
@@ -8273,6 +9092,35 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **BytesResize**(*bytes*, *start*, *length*)
+        ///
+        ///截断字节数组，从起始位置截取指定长度的字节。
+        ///- 返回值：*字节数组* 截取得到的字节数组
+        ///- bytes *字节数组* 要截断的字节数组
+        ///- start *整数* 起始位置（从0开始）
+        ///- length *整数* 截取的长度 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_BytesResizeExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_BytesResizeExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **BytesToBase64**(*bytes*[, *options*])
+        ///
+        ///将字节数组编码为Base64文本。
+        ///- 返回值：*文本* Base64编码后的文本
+        ///- bytes *字节数组* 要编码的字节数组
+        ///- options *文本* 编码选项，可选；填InsertLineBreaks时在输出中插入换行符 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_BytesToBase64Expression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_BytesToBase64Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **Case**(*condition*, *expression*)
         ///
         ///可与Any同用，可以表示Any的成员项，表示一个条件分支。也可以单独使用，表示有先决条件的表达式。
@@ -8283,6 +9131,41 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Expressive_CaseExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Expressive_CaseExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 返回不小于输入参数的最小整数 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_CeilingExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_CeilingExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **CombNew**()
+        ///
+        ///获取一个新的Comb值。
+        ///- 返回值：*数据键* 新的Comb值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_CombNewExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_CombNewExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **DataKeyBuild**(*entity*, *id*)
+        ///
+        ///组装数据全键，根据表序号和数据键生成DataKey。
+        ///- 返回值：*数据全键* 组装得到的数据全键
+        ///- entity *整数* 表序号（EntitySn）
+        ///- id *数据键* 数据键值（Comb） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_DataKeyBuildExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_DataKeyBuildExpression", resourceCulture);
             }
         }
         
@@ -8345,6 +9228,20 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **DigitalIdentityCredentialIsValid**(*credential*, *licensee*)
+        ///
+        ///校验数字身份凭证是否有效且被授权方与指定被授权方一致。
+        ///- 返回值：*布尔* 凭证有效且被授权方匹配时为true，否则为false
+        ///- credential *文本* 数字身份凭证
+        ///- licensee *文本* 被授权方标识 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_DigitalIdentityCredentialIsValidExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_DigitalIdentityCredentialIsValidExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **Div0**(*dividend*, *divisor*)
         ///
         ///安全除法，除数为零时结果按零处理。
@@ -8387,6 +9284,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 获取小于等于给定数值的最大整数值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_FloorExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_FloorExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **FormatBytes**(*bytes*, *format*)
         ///
         ///格式化字节数组。
@@ -8398,6 +9304,20 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Expressive_FormatBytesExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Expressive_FormatBytesExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Format**(*data*, *format*)
+        ///
+        ///按格式字符串格式化数据（支持日期时间、数值、Guid、时间跨度等类型），格式为空时返回数据的文本序列化结果。
+        ///- 返回值：*文本* 格式化后的文本
+        ///- data *任何值* 要格式化的数据
+        ///- format *文本* 格式字符串（为空时序列化为文本） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_FormatExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_FormatExpression", resourceCulture);
             }
         }
         
@@ -8494,6 +9414,98 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **GetLocalDateTimeFromComb**(*comb*)
+        ///
+        ///提取Comb中嵌入的日期时间。
+        ///- 返回值：*日期时间* Comb中携带的日期时间
+        ///- comb *数据键* 要提取的Comb值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetLocalDateTimeFromCombExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetLocalDateTimeFromCombExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **GetMonthEnd**(*dateTime*)
+        ///
+        ///获取指定日期时间所在月份的最后一天。
+        ///- 返回值：*日期时间* 指定日期时间所在月份的月末
+        ///- dateTime *日期时间* 指定日期时间 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetMonthEndExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetMonthEndExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **GetMonthStart**(*dateTime*)
+        ///
+        ///获取指定日期时间所在月份的第一天。
+        ///- 返回值：*日期时间* 指定日期时间所在月份的月初
+        ///- dateTime *日期时间* 指定日期时间 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetMonthStartExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetMonthStartExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **GetUnixTimestamp**(*dateTime*)
+        ///
+        ///将指定日期时间转换为Unix秒时间戳。
+        ///- 返回值：*64位整数* Unix秒时间戳
+        ///- dateTime *日期时间* 指定日期时间 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetUnixTimestampExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetUnixTimestampExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **GetUtcDateTimeFromComb**(*comb*)
+        ///
+        ///提取Comb中嵌入的UTC日期时间。
+        ///- 返回值：*日期时间* Comb中携带的UTC日期时间
+        ///- comb *数据键* 要提取的Comb值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetUtcDateTimeFromCombExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetUtcDateTimeFromCombExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取指定日期时间的当周初 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetWeekStartExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetWeekStartExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取指定日期时间的当年末 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetYearEndExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetYearEndExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取指定日期时间的当年初 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_GetYearStartExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_GetYearStartExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **If**(*condition*, *trueExpression*, *falseExpression*)
         ///
         ///简单条件表达式，符合条件就用*trueExpression*，否则就用*falseExpression*。
@@ -8525,6 +9537,19 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **IsNullOrEmpty**(*argument*)
+        ///
+        ///判断值是否为null或空字符串。
+        ///- 返回值：*布尔* 值为null或空字符串时为true，否则为false
+        ///- argument *任何值* 要判断的值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_IsNullOrEmptyExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_IsNullOrEmptyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 *target* **like** *pattern*
         ///
         ///==待判断值==是否符合==pattern==的值。
@@ -8535,6 +9560,85 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Expressive_LikeExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Expressive_LikeExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **NameValuesGet**(*nameValues*, *name*)
+        ///
+        ///从名值对集合中获取指定名称对应的值。
+        ///- 返回值：*文本* 指定名称对应的值
+        ///- nameValues *文本* 名值对集合（序列化文本）
+        ///- name *文本* 要获取的名称 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_NameValuesGetExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_NameValuesGetExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **NameValuesParse**(*text*, *nameValueSeparator*, *groupSeparator*)
+        ///
+        ///将文本按指定的名称-值分隔符和组分隔符解析成名值对集合。
+        ///- 返回值：*任何值* 解析得到的名值对集合
+        ///- text *文本* 要解析的文本
+        ///- nameValueSeparator *文本* 名称与值之间的分隔符
+        ///- groupSeparator *文本* 各名称值对之间的分隔符 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_NameValuesParseExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_NameValuesParseExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **NextSecond**(*dateTime*)
+        ///
+        ///获取指定日期时间的下一秒。
+        ///- 返回值：*日期时间* 指定日期时间的下一秒
+        ///- dateTime *日期时间* 指定日期时间 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_NextSecondExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_NextSecondExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Now**()
+        ///
+        ///获取当前日期时间。
+        ///- 返回值：*日期时间* 当前日期时间 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_NowExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_NowExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **NowPrecise**()
+        ///
+        ///获取高精度的当前日期时间。
+        ///- 返回值：*日期时间* 高精度的当前日期时间 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_NowPreciseExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_NowPreciseExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **RandomBytes**(*length*)
+        ///
+        ///生成指定长度的随机字节数组。
+        ///- 返回值：*字节数组* 随机生成的字节数组
+        ///- length *整数* 字节数组的长度 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_RandomBytesExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_RandomBytesExpression", resourceCulture);
             }
         }
         
@@ -8563,6 +9667,22 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Expressive_RandomInt32Expression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Expressive_RandomInt32Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **RegexMatch**(*text*, *pattern*, *index*, *group*)
+        ///
+        ///使用正则表达式匹配文本，返回指定索引、指定分组的匹配结果。
+        ///- 返回值：*文本* 匹配结果
+        ///- text *文本* 要匹配的文本
+        ///- pattern *文本* 正则表达式
+        ///- index *整数* 匹配结果的索引（第几个匹配）
+        ///- group *文本* 要获取的分组名或分组号 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_RegexMatchExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_RegexMatchExpression", resourceCulture);
             }
         }
         
@@ -8611,6 +9731,229 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **StringConcat**(*text1*, *text2*, ..., *textN*)
+        ///
+        ///将多个文本连接为一个文本。
+        ///- 返回值：*文本* 连接后的文本
+        ///- text1 *文本* 要连接的文本
+        ///- textN *文本* 要连接的文本 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringConcatExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringConcatExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringContains**(*text*, *target*)
+        ///
+        ///判断文本是否包含指定子串。
+        ///- 返回值：*布尔* 包含指定子串时为true，否则为false
+        ///- text *文本* 要判断的文本
+        ///- target *文本* 要查找的子串 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringContainsExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringContainsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringEndsWith**(*text*, *target*)
+        ///
+        ///判断文本是否以指定子串结尾。
+        ///- 返回值：*布尔* 以指定子串结尾时为true，否则为false
+        ///- text *文本* 要判断的文本
+        ///- target *文本* 结尾的子串 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringEndsWithExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringEndsWithExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringIndexOf**(*text*, *target*)
+        ///
+        ///查找指定子串在文本中首次出现的位置。
+        ///- 返回值：*整数* 子串首次出现的位置（从0开始），未找到时为-1
+        ///- text *文本* 原始文本
+        ///- target *文本* 要查找的子串 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringIndexOfExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringIndexOfExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringLastIndexOf**(*text*, *target*)
+        ///
+        ///查找指定子串在文本中最后出现的位置。
+        ///- 返回值：*整数* 子串最后出现的位置（从0开始），未找到时为-1
+        ///- text *文本* 原始文本
+        ///- target *文本* 要查找的子串 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringLastIndexOfExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringLastIndexOfExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringLength**(*text*)
+        ///
+        ///获取文本的长度（字符数）。
+        ///- 返回值：*整数* 文本长度
+        ///- text *文本* 要计算长度的文本 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringLengthExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringLengthExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringPadLeft**(*text*, *totalWidth*, *paddingChar*)
+        ///
+        ///在文本左侧填充指定字符至指定总宽度。
+        ///- 返回值：*文本* 填充后的文本
+        ///- text *文本* 原始文本
+        ///- totalWidth *整数* 填充后的总宽度
+        ///- paddingChar *文本* 用于填充的字符 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringPadLeftExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringPadLeftExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringPadRight**(*text*, *totalWidth*, *paddingChar*)
+        ///
+        ///在文本右侧填充指定字符至指定总宽度。
+        ///- 返回值：*文本* 填充后的文本
+        ///- text *文本* 原始文本
+        ///- totalWidth *整数* 填充后的总宽度
+        ///- paddingChar *文本* 用于填充的字符 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringPadRightExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringPadRightExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringReplace**(*text*, *oldValue*, *newValue*)
+        ///
+        ///将文本中的指定子串替换为新的内容。
+        ///- 返回值：*文本* 替换后的文本
+        ///- text *文本* 原始文本
+        ///- oldValue *文本* 要被替换的子串
+        ///- newValue *文本* 替换后的新内容 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringReplaceExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringReplaceExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringStartsWith**(*text*, *target*)
+        ///
+        ///判断文本是否以指定子串开头。
+        ///- 返回值：*布尔* 以指定子串开头时为true，否则为false
+        ///- text *文本* 要判断的文本
+        ///- target *文本* 开头的子串 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringStartsWithExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringStartsWithExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **StringTrim**(*text*)
+        ///
+        ///去掉文本首尾的空白字符。
+        ///- 返回值：*文本* 去除首尾空白后的文本
+        ///- text *文本* 要处理的文本 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_StringTrimExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_StringTrimExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Substring**(*text*, *start*, *length*)
+        ///
+        ///从文本的指定位置开始截取指定长度的子串。
+        ///- 返回值：*文本* 截取得到的子串
+        ///- text *文本* 原始文本
+        ///- start *整数* 起始位置（从0开始）
+        ///- length *整数* 截取的长度 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_SubstringExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_SubstringExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **ToInt32**(*arg*)
+        ///
+        ///将值转换为32位整数。
+        ///- 返回值：*整数* 转换后的32位整数
+        ///- arg *任何值* 要转换的值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_ToInt32Expression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_ToInt32Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **ToInt64**(*arg*)
+        ///
+        ///将值转换为64位整数。
+        ///- 返回值：*64位整数* 转换后的64位整数
+        ///- arg *任何值* 要转换的值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_ToInt64Expression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_ToInt64Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **UnformatBytes**(*text*, *format*)
+        ///
+        ///将指定格式的文本解析为字节数组（FormatBytes的反操作）。
+        ///- 返回值：*字节数组* 解析得到的字节数组
+        ///- text *文本* 要解析的文本
+        ///- format *文本* 格式类型（有ZBase32、Hex、HexUpper、Base64、Base64UrlSafe、Base32、Base32Zero），为空默认取Hex 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_UnformatBytesExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_UnformatBytesExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **UnzipBrotli**(*input*)
+        ///
+        ///Brotli解压缩。
+        ///- 返回值：*字节数组* 解压缩后的字节数组
+        ///- input *字节数组* 要解压缩的数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_UnzipBrotliExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_UnzipBrotliExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **UriEscapeDataString**(*text*)
         ///
         ///遵循 RFC 3986 标准，仅对 URL 中不允许直接出现的字符进行编码。允许保留的字符包括：A-Za-z0-9-._~（连字符、下划线、句点、波浪号），以及部分具有特殊含义的符号（如/在路径中、?在查询参数前等，视上下文而定）。将空格编码为%20（符合标准 URL 编码规范）。编码后的十六进制部分为大写（如%E4%BD%A0）。适用于编码 URL 的路径、查询参数值、片段等部分，严格遵循 URI 规范，确保 URL 格式合法性。
@@ -8646,6 +9989,370 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Expressive_UrlEncodeUpperExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Expressive_UrlEncodeUpperExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **ZipBrotli**(*input*)
+        ///
+        ///Brotli压缩。
+        ///- 返回值：*字节数组* 压缩后的字节数组
+        ///- input *字节数组* 要压缩的数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Expressive_ZipBrotliExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Expressive_ZipBrotliExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeAssignableFrom**(*baseType*)
+        ///
+        ///判断指定的类型是否可从给定基类型赋值。
+        ///- 返回值：*布尔* 可赋值时为true，否则为false
+        ///- type *类型* 要判断的类型（主语）
+        ///- baseType *类型* 基类型 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeAssignableFromExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeAssignableFromExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeAttribute**(*attributeType*, *inherit*)
+        ///
+        ///判断指定的类型是否声明了给定类型的特征（Attribute）。
+        ///- 返回值：*布尔* 声明了该特征时为true，否则为false
+        ///- type *类型* 要判断的类型（主语）
+        ///- attributeType *类型* 特征类型
+        ///- inherit *布尔* 是否沿继承链查找 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeAttributeExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeAttributeExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeConstructor**(*parameterType1*, *parameterType2*, ...)
+        ///
+        ///判断指定的类型是否具有给定参数类型的构造函数。
+        ///- 返回值：*布尔* 存在该构造函数时为true，否则为false
+        ///- type *类型* 要判断的类型（主语）
+        ///- parameterType1 *类型* 构造函数的参数类型 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeConstructorExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeConstructorExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeIsAbstract**
+        ///
+        ///判断指定的类型是否为抽象类型。
+        ///- 返回值：*布尔* 是抽象类型时为true，否则为false
+        ///- type *类型* 要判断的类型（主语） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeIsAbstractExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeIsAbstractExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeIsClass**
+        ///
+        ///判断指定的类型是否为类（class）。
+        ///- 返回值：*布尔* 是类时为true，否则为false
+        ///- type *类型* 要判断的类型（主语） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeIsClassExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeIsClassExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeIsEnum**
+        ///
+        ///判断指定的类型是否为枚举类型。
+        ///- 返回值：*布尔* 是枚举类型时为true，否则为false
+        ///- type *类型* 要判断的类型（主语） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeIsEnumExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeIsEnumExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeIsInterface**
+        ///
+        ///判断指定的类型是否为接口。
+        ///- 返回值：*布尔* 是接口时为true，否则为false
+        ///- type *类型* 要判断的类型（主语） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeIsInterfaceExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeIsInterfaceExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeIsNested**
+        ///
+        ///判断指定的类型是否为嵌套类型。
+        ///- 返回值：*布尔* 是嵌套类型时为true，否则为false
+        ///- type *类型* 要判断的类型（主语） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeIsNestedExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeIsNestedExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **TypeIsPublic**
+        ///
+        ///判断指定的类型是否为公开（public）类型。
+        ///- 返回值：*布尔* 是公开类型时为true，否则为false
+        ///- type *类型* 要判断的类型（主语） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Extensive_TypeIsPublicExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Extensive_TypeIsPublicExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取出生日期（从中国身份证号） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Globalization_Chinese_GetBirthdayFromChineseIdExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Globalization_Chinese_GetBirthdayFromChineseIdExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **GetPinyinFirst**(*text*)
+        ///
+        ///获取文本中每个汉字的拼音首字母。
+        ///- 返回值：*文本* 拼音首字母串
+        ///- text *文本* 要转换的文本 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Globalization_Chinese_GetPinyinFirstExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Globalization_Chinese_GetPinyinFirstExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **IsChineseId**(*idNo*)
+        ///
+        ///判断指定的文本是否为有效的中国身份证号。
+        ///- 返回值：*布尔* 是有效身份证号时为true，否则为false
+        ///- idNo *文本* 待判断的身份证号 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Globalization_Chinese_IsChineseIdExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Globalization_Chinese_IsChineseIdExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 是否男性（从中国身份证号） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Globalization_Chinese_IsMaleFromChineseIdExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Globalization_Chinese_IsMaleFromChineseIdExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **ToCnNumber**(*value*)
+        ///
+        ///将数值转换为中文数字表示。
+        ///- 返回值：*文本* 中文数字
+        ///- value *任何值* 要转换的数值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Globalization_Chinese_ToCnNumberExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Globalization_Chinese_ToCnNumberExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **ToRmb**(*value*)
+        ///
+        ///将金额数值转换为人民币大写形式。
+        ///- 返回值：*文本* 人民币大写金额
+        ///- value *任何值* 要转换的金额 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Globalization_Chinese_ToRmbExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Globalization_Chinese_ToRmbExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonContains**(*jsonObject*, *path*)
+        ///
+        ///判断JSON对象中指定路径（JSONPath）是否存在。
+        ///- 返回值：*布尔* 路径存在时为true，否则为false
+        ///- jsonObject *文本* JSON对象
+        ///- path *文本* JSONPath路径 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonContainsExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonContainsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonPeek**(*jsonObject*, *path*)
+        ///
+        ///从JSON对象中按指定路径（JSONPath）取值并返回文本。
+        ///- 返回值：*文本* 路径对应的值（文本形式）
+        ///- jsonObject *文本* JSON对象
+        ///- path *文本* JSONPath路径 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonPeekExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonPeekExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonSelect**(*jsonObject*, *path*)
+        ///
+        ///从JSON对象中按指定路径（JSONPath）选择节点。
+        ///- 返回值：*JSON节点* 选中的JSON节点
+        ///- jsonObject *文本* JSON对象
+        ///- path *文本* JSONPath路径 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonSelectExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonSelectExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonToDecimalArray**(*arg*)
+        ///
+        ///将JSON数组转换为高精度（decimal）数组。
+        ///- 返回值：*高精度数组* 转换得到的数组
+        ///- arg *任何值* JSON数组 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonToDecimalArrayExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonToDecimalArrayExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonToDecimal**(*arg*)
+        ///
+        ///将JSON数值转换为高精度（decimal）。
+        ///- 返回值：*高精度* 转换得到的数值
+        ///- arg *任何值* JSON数值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonToDecimalExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonToDecimalExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonToInt32Array**(*arg*)
+        ///
+        ///将JSON数组转换为32位整数数组。
+        ///- 返回值：*整数数组* 转换得到的数组
+        ///- arg *任何值* JSON数组 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonToInt32ArrayExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonToInt32ArrayExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonToInt32**(*arg*)
+        ///
+        ///将JSON数值转换为32位整数。
+        ///- 返回值：*整数* 转换得到的数值
+        ///- arg *任何值* JSON数值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonToInt32Expression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonToInt32Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonToInt64Array**(*arg*)
+        ///
+        ///将JSON数组转换为64位整数数组。
+        ///- 返回值：*64位整数数组* 转换得到的数组
+        ///- arg *任何值* JSON数组 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonToInt64ArrayExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonToInt64ArrayExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **JsonToInt64**(*arg*)
+        ///
+        ///将JSON数值转换为64位整数。
+        ///- 返回值：*64位整数* 转换得到的数值
+        ///- arg *任何值* JSON数值 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_JsonToInt64Expression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_JsonToInt64Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **ToJson**(*jsonString*)
+        ///
+        ///将JSON文本解析为JSON节点。
+        ///- 返回值：*JSON节点* 解析得到的JSON节点
+        ///- jsonString *文本* JSON文本 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_ToJsonExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_ToJsonExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **XmlPeek**(*xmlNode*, *xpath*)
+        ///
+        ///从XML节点中按XPath路径取值并返回文本。
+        ///- 返回值：*文本* 路径对应的值（文本形式）
+        ///- xmlNode *文本* XML节点（文本）
+        ///- xpath *文本* XPath路径 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Json_XmlPeekExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Json_XmlPeekExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **GetIpPlace**(*ip*)
+        ///
+        ///获取指定IP地址的地理位置信息。
+        ///- 返回值：*文本* IP地理位置描述
+        ///- ip *文本* IP地址 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Net_GetIpPlaceExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Net_GetIpPlaceExpression", resourceCulture);
             }
         }
         
@@ -8686,6 +10393,47 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 AES解密（采用GCM） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_AesGcmDecryptExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_AesGcmDecryptExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AES加密（采用GCM） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_AesGcmEncryptExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_AesGcmEncryptExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Java方式生成随机密钥 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_AesJavaSecureRandomKeyExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_AesJavaSecureRandomKeyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **HashAny**(*hashType*, *data1*, ...,*dataN*)
+        ///
+        ///计算多个不同类型参数的Hash值。
+        ///- 返回值：*字节数组*
+        ///- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha3_224、Sha3_256、Sha3_384、Sha3_512、Sha384、Sha512、Sm3）
+        ///- data1...dataN *多个参数* 要计算的内容，可以是非byte[]类型的其它基础类型，函数按照标准方式转换处理 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_HashAnyExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_HashAnyExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **Hash**(*hashType*, *data*)
         ///
         ///计算Hash值。
@@ -8715,6 +10463,79 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **RsaSign**(*hashAlgorithmName*, *padding*, *privateKey*, *data*)
+        ///
+        ///使用RSA私钥对数据进行签名。
+        ///- 返回值：*字节数组* 签名结果
+        ///- hashAlgorithmName *文本* 哈希算法名（如SHA256）
+        ///- padding *文本* 填充方式
+        ///- privateKey *文本* RSA私钥
+        ///- data *字节数组* 待签名的数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_RsaSignExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_RsaSignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **RsaVerifySign**(*hashAlgorithmName*, *padding*, *publicKey*, *data*, *signature*)
+        ///
+        ///使用RSA公钥验证数据的签名。
+        ///- 返回值：*布尔* 签名有效时为true，否则为false
+        ///- hashAlgorithmName *文本* 哈希算法名（如SHA256）
+        ///- padding *文本* 填充方式
+        ///- publicKey *文本* RSA公钥
+        ///- data *字节数组* 被签名的数据
+        ///- signature *字节数组* 待验证的签名 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_RsaVerifySignExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_RsaVerifySignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm2Asn1ToRaw**(*asn1*)
+        ///
+        ///将SM2的ASN.1格式签名转换为原始（r,s）格式。
+        ///- 返回值：*字节数组* 原始格式签名
+        ///- asn1 *字节数组* ASN.1格式的签名 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2Asn1ToRawExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2Asn1ToRawExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm2CreateKeyPair**()
+        ///
+        ///生成SM2密钥对。
+        ///- 返回值：*任何值* SM2密钥对 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2CreateKeyPairExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2CreateKeyPairExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm2Decrypt**(*mode*, *privateKey*, *data*)
+        ///
+        ///使用SM2私钥解密数据。
+        ///- 返回值：*字节数组* 解密后的数据
+        ///- mode *文本* 解密模式
+        ///- privateKey *文本* SM2私钥
+        ///- data *字节数组* 待解密的数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2DecryptExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2DecryptExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **Sm2Encrypt**(*mode*, *publicKey*, *data*)
         ///
         ///国密SM2加密算法。
@@ -8726,6 +10547,125 @@ namespace Ea.Properties {
         internal static string TypeDetail_Ea_Security_Sm2EncryptExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2EncryptExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm2RawToAsn1**(*raw*)
+        ///
+        ///将SM2的原始（r,s）格式签名转换为ASN.1格式。
+        ///- 返回值：*字节数组* ASN.1格式签名
+        ///- raw *字节数组* 原始格式的签名 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2RawToAsn1Expression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2RawToAsn1Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm2Sign**(*privateKey*, *id*, *data*)
+        ///
+        ///使用SM2私钥对数据进行签名。
+        ///- 返回值：*字节数组* 签名结果
+        ///- privateKey *文本* SM2私钥
+        ///- id *文本* 用户ID
+        ///- data *字节数组* 待签名的数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2SignExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2SignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 国密Sm2签名算法，符合GM/T 0003-2012），返回格式为原始(r,s) 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2SignGmExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2SignGmExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm2VerifySign**(*publicKey*, *id*, *data*, *signature*)
+        ///
+        ///使用SM2公钥验证数据的签名。
+        ///- 返回值：*布尔* 签名有效时为true，否则为false
+        ///- publicKey *文本* SM2公钥
+        ///- id *文本* 用户ID
+        ///- data *字节数组* 被签名的数据
+        ///- signature *字节数组* 待验证的签名 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2VerifySignExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2VerifySignExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 国密Sm2验签算法，符合GM/T 0003-2012），支持原始(r,s)格式和ASN.1格式 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm2VerifySignGmExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm2VerifySignGmExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm4Decrypt**(*algorithm*, *key*, *data*)
+        ///
+        ///使用SM4对称密钥解密数据。
+        ///- 返回值：*字节数组* 解密后的数据
+        ///- algorithm *文本* 算法串（如SM4/ECB/NoPadding）
+        ///- key *字节数组* SM4密钥
+        ///- data *字节数组* 待解密的数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm4DecryptExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm4DecryptExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sm4Encrypt**(*algorithm*, *key*, *data*)
+        ///
+        ///使用SM4对称密钥加密数据。
+        ///- 返回值：*字节数组* 加密后的数据
+        ///- algorithm *文本* 算法串（如SM4/ECB/NoPadding）
+        ///- key *字节数组* SM4密钥
+        ///- data *字节数组* 待加密的数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Security_Sm4EncryptExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Security_Sm4EncryptExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Html2Markdown**(*html*)
+        ///
+        ///将HTML文本转换为Markdown格式。
+        ///- 返回值：*文本* Markdown文本
+        ///- html *文本* 待转换的HTML 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Web_Html2MarkdownExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Web_Html2MarkdownExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **HtmlDigest**(*html*, *length*)
+        ///
+        ///提取HTML的纯文本摘要（去除标签、注释等），并截取指定长度。
+        ///- 返回值：*文本* 摘要文本
+        ///- html *文本* 待提取的HTML
+        ///- length *整数* 摘要最大长度 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Web_HtmlDigestExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Web_HtmlDigestExpression", resourceCulture);
             }
         }
         

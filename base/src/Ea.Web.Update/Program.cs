@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -110,13 +110,26 @@ namespace Ea.Web.Update
 
             string sourceWebPath = Path.Combine(unzipPath, "web");
             string targetWebPath = Path.Combine(targetPath, "web");
+            string targetRobotsTxtFilePath = Path.Combine(Path.Combine(targetWebPath, "wwwroot"), "robots.txt");
+            bool hasRobotsTxt = File.Exists(targetRobotsTxtFilePath);
 
             try
             {
                 // 处理文件复制
-                Log("开始复制主程序文件");
-                CopyFilesTo(sourceWebPath, targetWebPath, null);
-                Log("结束复制主程序文件");
+                try
+                {
+                    Log("开始复制主程序文件");
+                    CopyFilesTo(sourceWebPath, targetWebPath, null);
+                    Log("结束复制主程序文件");
+                }
+                finally
+                {
+                    // 确保删除robots.txt
+                    if (!hasRobotsTxt && File.Exists(targetRobotsTxtFilePath))
+                    {
+                        File.Delete(targetRobotsTxtFilePath);
+                    }
+                }
 
                 string sourceAddinsPath = Path.Combine(unzipPath, "addins");
                 string targetAddinsPath = Path.Combine(targetPath, "addins");

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -37,6 +37,7 @@ namespace Ea.Authentication.Configuration
         public LoginableSpecializationItem(XmlNode section, ILogger logger)
         {
             LoginableId = Plain.DeserializeComb(XmlUtil.ReadAttr(section, nameof(LoginableId)));
+            UserKey = Plain.DeserializeDataKey(XmlUtil.ReadAttr(section, nameof(UserKey)));
             PasswordLocked = Plain.DeserializeBoolean(XmlUtil.ReadAttr(section, nameof(PasswordLocked)));
             SessionSharing = Plain.DeserializeBoolean(XmlUtil.ReadAttr(section, nameof(SessionSharing)));
             IsDesigners = Plain.DeserializeBoolean(XmlUtil.ReadAttr(section, nameof(IsDesigners)));
@@ -72,6 +73,36 @@ namespace Ea.Authentication.Configuration
             }
 
             return LoginableId.ToString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public DataKey GetUserKeyByLoginable(IRunningContext runningContext)
+        {
+            if (LoginableId.IsEmpty)
+            {
+                return DataKey.Empty;
+            }
+
+            LoginableBentitySpec bentitySpec = BentitySpec.Get<LoginableBentitySpec>(runningContext);
+            if (bentitySpec.TryGet(runningContext, LoginableId, out Edata data))
+            {
+                return data.GetDataKey(bentitySpec.UserBfield.EntityBicite);
+            }
+
+            return DataKey.Empty;
+        }
+
+        /// <summary>
+        /// 用户全键
+        /// </summary>
+        public DataKey UserKey
+        {
+            get;
+            set;
         }
 
         /// <summary>
@@ -129,6 +160,7 @@ namespace Ea.Authentication.Configuration
             XmlNode rootNode = XmlUtil.CreateChildElement(parentNode, nameof(LoginableSpecializationItem));
 
             XmlUtil.AddAttribute(rootNode, nameof(LoginableId), Plain.Serialize(LoginableId));
+            XmlUtil.AddAttribute(rootNode, nameof(UserKey), Plain.Serialize(UserKey));
             XmlUtil.AddAttribute(rootNode, nameof(IsDesigners), Plain.Serialize(IsDesigners));
             XmlUtil.AddAttribute(rootNode, nameof(IsSuperAdministrators), Plain.Serialize(IsSuperAdministrators));
             XmlUtil.AddAttribute(rootNode, nameof(IsAdministrators), Plain.Serialize(IsAdministrators));

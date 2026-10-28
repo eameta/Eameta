@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -62,7 +62,7 @@ namespace Ea.Web.Data.Field
                 JsonArray depentdentFields = new JsonArray().AddRange<string>(intercomputation.DependentFields.EnsureRoot().Bits.GetFieldNames());
                 if (depentdentFields.Count > 0)
                 {
-                    AddAttribute("data-dependent-fields", depentdentFields.ToString());
+                    AddAttribute("data-dependent-fields", depentdentFields.ToJsonString());
                 }
             }
 
@@ -96,6 +96,8 @@ namespace Ea.Web.Data.Field
                 {
                     Options.Add(new ControlDataItem<int>(GetString(UsualText.EmptyBrackets), Bfield.TargetBentity.Entity.IntIdEmpty));
                 }
+                // 注册空值，当选项更新时根据该空值保留空值选项
+                AddAttribute(HtmlAttribute.DataEmpty, Plain.Serialize(Bfield.TargetBentity.Entity.IntIdEmpty));
             }
             else
             {

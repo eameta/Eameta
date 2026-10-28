@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -22,7 +22,7 @@ namespace Ea.Security
     public static class RsaCrypt
     {
         /// <summary>
-        /// RSA¼ÓÃÜ
+        /// RSAåŠ å¯†
         /// </summary>
         /// <param name="dataToEncrypt"></param>
         /// <param name="keyXml"></param>
@@ -39,7 +39,7 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// ½âÃÜ
+        /// è§£å¯†
         /// </summary>
         /// <param name="dataToDecrypt"></param>
         /// <param name="keyXml"></param>
@@ -104,7 +104,7 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// Ç©Ãû£¨SHA256+Pkcs1,Ç©ÃûÎªbase64¸ñÊ½£©
+        /// ç­¾åï¼ˆSHA256+Pkcs1,ç­¾åä¸ºbase64æ ¼å¼ï¼‰
         /// </summary>
         /// <param name="data"></param>
         /// <param name="keyXml"></param>
@@ -115,7 +115,7 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// Ç©Ãû
+        /// ç­¾å
         /// </summary>
         /// <param name="hashAlgorithmName"></param>
         /// <param name="padding"></param>
@@ -135,7 +135,7 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// ÑéÖ¤Ç©ÃûĞÅÏ¢£¨SHA256+Pkcs1,Ç©ÃûÎªbase64¸ñÊ½£©
+        /// éªŒè¯ç­¾åä¿¡æ¯ï¼ˆSHA256+Pkcs1,ç­¾åä¸ºbase64æ ¼å¼ï¼‰
         /// </summary>
         /// <param name="keyXml"></param>
         /// <param name="data"></param>
@@ -147,7 +147,7 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// ÑéÖ¤Ç©ÃûĞÅÏ¢
+        /// éªŒè¯ç­¾åä¿¡æ¯
         /// </summary>
         /// <param name="hashAlgorithmName"></param>
         /// <param name="padding"></param>

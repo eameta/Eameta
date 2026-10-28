@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,7 +25,7 @@ namespace Ea.Data
     public interface IDao : IDisposable
     {
         /// <summary>
-        /// µ±Ç°ÔËĞĞÉÏÏÂÎÄ
+        /// å½“å‰è¿è¡Œä¸Šä¸‹æ–‡
         /// </summary>
         IRunningContext RunningContext { get; }
 
@@ -35,7 +35,7 @@ namespace Ea.Data
         AbstractDriver Driver { get; }
 
         /// <summary>
-        /// »ñÈ¡µ±Ç°Êı¾İ·ÃÎÊÆ÷µÄÊı¾İ¿âÁ¬½Ó¶ÔÏó
+        /// è·å–å½“å‰æ•°æ®è®¿é—®å™¨çš„æ•°æ®åº“è¿æ¥å¯¹è±¡
         /// </summary>
         IDbConnection Connection { get; }
 
@@ -45,81 +45,81 @@ namespace Ea.Data
         EntityConfigurator EntityConfigurator { get; }
 
         /// <summary>
-        /// Êı¾İ·ÃÎÊÆ÷ÊÇ·ñÒÑ¾­´ò¿ª
+        /// æ•°æ®è®¿é—®å™¨æ˜¯å¦å·²ç»æ‰“å¼€
         /// </summary>
         bool IsOpen { get; }
 
         /// <summary>
-        /// Êı¾İ·ÃÎÊÆ÷ÊÇ·ñÒÑ¾­Á¬½Ó
+        /// æ•°æ®è®¿é—®å™¨æ˜¯å¦å·²ç»è¿æ¥
         /// </summary>
         bool IsConnected { get; }
 
         /// <summary>
-        /// ¶Ï¿ªÊı¾İ¿âÁ¬½Ó
+        /// æ–­å¼€æ•°æ®åº“è¿æ¥
         /// </summary>
         /// <returns></returns>
         IDbConnection Disconnect();
 
         /// <summary>
-        /// ÖØĞÂÁ¬½ÓÊı¾İ¿â
+        /// é‡æ–°è¿æ¥æ•°æ®åº“
         /// </summary>
         void Reconnect();
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄÊı¾İ¿âÁ¬½Ó¶ÔÏóÖØĞÂÁ¬½Óµ½Êı¾İÔ´
+        /// ä½¿ç”¨æŒ‡å®šçš„æ•°æ®åº“è¿æ¥å¯¹è±¡é‡æ–°è¿æ¥åˆ°æ•°æ®æº
         /// </summary>
         /// <param name="connection"></param>
         void Reconnect(IDbConnection connection);
 
         /// <summary>
-        /// ¹Ø±ÕÊı¾İ¿âÁ¬½Ó
+        /// å…³é—­æ•°æ®åº“è¿æ¥
         /// </summary>
         /// <returns></returns>
         IDbConnection Close();
 
         /// <summary>
-        /// ¿ªÊ¼½øĞĞÊÂÎñ´¦Àí
+        /// å¼€å§‹è¿›è¡Œäº‹åŠ¡å¤„ç†
         /// </summary>
         /// <returns></returns>
         ITransaction BeginTransaction();
 
         /// <summary>
-        /// ¿ªÊ¼½øĞĞÊÂÎñ´¦Àí
+        /// å¼€å§‹è¿›è¡Œäº‹åŠ¡å¤„ç†
         /// </summary>
-        /// <param name="isolationLevel">ÊÂÎñ¸ôÀë¼¶±ğ</param>
+        /// <param name="isolationLevel">äº‹åŠ¡éš”ç¦»çº§åˆ«</param>
         /// <returns></returns>
         ITransaction BeginTransaction(IsolationLevel isolationLevel);
 
         /// <summary>
-        /// ÈÎÎñ¹ÜÀíÆ÷
+        /// ä»»åŠ¡ç®¡ç†å™¨
         /// </summary>
         IDaoTaskManager Tasks { get; }
 
-        #region Êı¾İ²éÑ¯²Ù×÷
+        #region æ•°æ®æŸ¥è¯¢æ“ä½œ
 
         /// <summary>
-        /// ´ÖÂÔ»ñÈ¡Êı¾İ±íµÄ¼ÇÂ¼Êı
+        /// ç²—ç•¥è·å–æ•°æ®è¡¨çš„è®°å½•æ•°
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
         int RoughCount(string entityName);
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ±íµÄ¼ÇÂ¼Êı
+        /// è·å–æ•°æ®è¡¨çš„è®°å½•æ•°
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
         int Count(string entityName);
 
         /// <summary>
-        /// ÅĞ¶Ï <see cref="DataKey"/> ËùÖ¸¶¨µÄÊı¾İÊÇ·ñ´æÔÚ¡£
+        /// åˆ¤æ–­ <see cref="DataKey"/> æ‰€æŒ‡å®šçš„æ•°æ®æ˜¯å¦å­˜åœ¨ã€‚
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
         bool Contains(DataKey dataKey);
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄ <see cref="DataKey"/> ´ÓÊı¾İÔ´ÖĞÔØÈëÒ»¸ö <see cref="Edata"/>¡£
+        /// ä½¿ç”¨æŒ‡å®šçš„ <see cref="DataKey"/> ä»æ•°æ®æºä¸­è½½å…¥ä¸€ä¸ª <see cref="Edata"/>ã€‚
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
@@ -134,7 +134,7 @@ namespace Ea.Data
         Edata Load(string entityName, Comb dataId);
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄ <see cref="DataKey"/> ´ÓÊı¾İÔ´ÖĞÔØÈëÒ»¸ö <see cref="Edata"/>¡£
+        /// ä½¿ç”¨æŒ‡å®šçš„ <see cref="DataKey"/> ä»æ•°æ®æºä¸­è½½å…¥ä¸€ä¸ª <see cref="Edata"/>ã€‚
         /// </summary>
         /// <param name="dataKey"></param>
         /// <param name="data"></param>
@@ -142,7 +142,7 @@ namespace Ea.Data
         bool TryLoad(DataKey dataKey, out Edata data);
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄ <see cref="DataKey"/> ´ÓÊı¾İÔ´ÖĞÔØÈëÒ»¸ö <see cref="Edata"/>¡£
+        /// ä½¿ç”¨æŒ‡å®šçš„ <see cref="DataKey"/> ä»æ•°æ®æºä¸­è½½å…¥ä¸€ä¸ª <see cref="Edata"/>ã€‚
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
@@ -157,21 +157,21 @@ namespace Ea.Data
         Task<Edata> LoadAsync(string entityName, Comb dataId);
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄ <see cref="DataKey"/> ´ÓÊı¾İÔ´ÖĞÔØÈëÒ»¸ö <see cref="Edata"/>¡£
+        /// ä½¿ç”¨æŒ‡å®šçš„ <see cref="DataKey"/> ä»æ•°æ®æºä¸­è½½å…¥ä¸€ä¸ª <see cref="Edata"/>ã€‚
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
         Task<Edata> TryLoadAsync(DataKey dataKey);
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ±êÖ¾
+        /// è·å–æ•°æ®æ ‡å¿—
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
         string GetToken(DataKey dataKey);
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ±êÖ¾
+        /// è·å–æ•°æ®æ ‡å¿—
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="dataId"></param>
@@ -179,7 +179,7 @@ namespace Ea.Data
         string GetToken(string entityName, Comb dataId);
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Êı¾İ±êÖ¾
+        /// å°è¯•è·å–æ•°æ®æ ‡å¿—
         /// </summary>
         /// <param name="dataKey"></param>
         /// <param name="token"></param>
@@ -187,7 +187,7 @@ namespace Ea.Data
         bool TryGetToken(DataKey dataKey, out string token);
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Êı¾İ±êÖ¾
+        /// å°è¯•è·å–æ•°æ®æ ‡å¿—
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="dataId"></param>
@@ -196,14 +196,14 @@ namespace Ea.Data
         bool TryGetToken(string entityName, Comb dataId, out string token);
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ±êÖ¾
+        /// è·å–æ•°æ®æ ‡å¿—
         /// </summary>
         /// <param name="dataIntKey"></param>
         /// <returns></returns>
         string GetToken(DataIntKey dataIntKey);
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ±êÖ¾
+        /// è·å–æ•°æ®æ ‡å¿—
         /// </summary>
         /// <param name="dataIntKey"></param>
         /// <param name="token"></param>
@@ -212,30 +212,30 @@ namespace Ea.Data
 
         #endregion
 
-        #region Êı¾İ¸üĞÂ²Ù×÷
+        #region æ•°æ®æ›´æ–°æ“ä½œ
 
-        #region ±£´æÊı¾İ£¨¸ù¾İÊı¾İ×´Ì¬£¬¿ÉÄÜÊÇĞÂÔö¡¢ĞŞ¸Ä»òÉ¾³ı£©
+        #region ä¿å­˜æ•°æ®ï¼ˆæ ¹æ®æ•°æ®çŠ¶æ€ï¼Œå¯èƒ½æ˜¯æ–°å¢ã€ä¿®æ”¹æˆ–åˆ é™¤ï¼‰
 
         /// <summary>
-        /// ±£´æÊı¾İ£¨¸ù¾İÊı¾İ×´Ì¬£¬¿ÉÄÜÊÇĞÂÔö¡¢ĞŞ¸Ä»òÉ¾³ı£©
+        /// ä¿å­˜æ•°æ®ï¼ˆæ ¹æ®æ•°æ®çŠ¶æ€ï¼Œå¯èƒ½æ˜¯æ–°å¢ã€ä¿®æ”¹æˆ–åˆ é™¤ï¼‰
         /// </summary>
         /// <param name="data"></param>
-        /// <returns>Ó°Ïì¼ÇÂ¼Êı</returns>
+        /// <returns>å½±å“è®°å½•æ•°</returns>
         int Save(Edata data);
 
         #endregion
 
-        #region ²åÈëÊı¾İ
+        #region æ’å…¥æ•°æ®
 
         /// <summary>
-        /// ÅúÁ¿²åÈëÈ«²¿²éÑ¯½á¹û
+        /// æ‰¹é‡æ’å…¥å…¨éƒ¨æŸ¥è¯¢ç»“æœ
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="criteria"></param>
         int Insert(string entityName, ICriteria criteria);
 
         /// <summary>
-        /// ÅúÁ¿²åÈëÈ«²¿²éÑ¯½á¹û
+        /// æ‰¹é‡æ’å…¥å…¨éƒ¨æŸ¥è¯¢ç»“æœ
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="fieldNames"></param>
@@ -243,42 +243,42 @@ namespace Ea.Data
         int Insert(string entityName, string[] fieldNames, ICriteria criteria);
 
         /// <summary>
-        /// ÅúÁ¿²åÈëÊı¾İ£¨ÔÚÖ§³ÖÅúÁ¿²åÈëµÄÊı¾İ¿âÖĞ²ÉÓÃ¸ßĞ§µÄ²åÈë·½Ê½£©
+        /// æ‰¹é‡æ’å…¥æ•°æ®ï¼ˆåœ¨æ”¯æŒæ‰¹é‡æ’å…¥çš„æ•°æ®åº“ä¸­é‡‡ç”¨é«˜æ•ˆçš„æ’å…¥æ–¹å¼ï¼‰
         /// </summary>
         /// <param name="table"></param>
         void Insert(EdataTable table);
 
         #endregion
 
-        #region ¸üĞÂÊı¾İ
+        #region æ›´æ–°æ•°æ®
 
         /// <summary>
-        /// ¸üĞÂÖ¸¶¨Êı¾İ
+        /// æ›´æ–°æŒ‡å®šæ•°æ®
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
         int Update(Edata data);
 
         /// <summary>
-        /// °´Ìõ¼ş¸üĞÂÄ¿±êÊı¾İ£¨µ¥ÌõÊı¾İ£©
+        /// æŒ‰æ¡ä»¶æ›´æ–°ç›®æ ‡æ•°æ®ï¼ˆå•æ¡æ•°æ®ï¼‰
         /// </summary>
-        /// <param name="dataKey">Êı¾İ±êÊ¶</param>
+        /// <param name="dataKey">æ•°æ®æ ‡è¯†</param>
         /// <param name="fieldNameValues"></param>
         /// <param name="condition"></param>
         /// <returns></returns>
         int Update(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition);
 
         /// <summary>
-        /// °´Ìõ¼ş¸üĞÂÄ¿±êÊı¾İ£¨µ¥ÌõÊı¾İ£©
+        /// æŒ‰æ¡ä»¶æ›´æ–°ç›®æ ‡æ•°æ®ï¼ˆå•æ¡æ•°æ®ï¼‰
         /// </summary>
-        /// <param name="dataKey">Êı¾İ±êÊ¶</param>
+        /// <param name="dataKey">æ•°æ®æ ‡è¯†</param>
         /// <param name="fieldNameValues"></param>
         /// <param name="condition"></param>
         /// <returns></returns>
         Task<int> UpdateAsync(DataKey dataKey, NameObjectCollection fieldNameValues, Expression condition);
 
         /// <summary>
-        /// ÅúÁ¿¸üĞÂ
+        /// æ‰¹é‡æ›´æ–°
         /// </summary>
         /// <param name="entityAlias"></param>
         /// <param name="fieldNames"></param>
@@ -287,7 +287,7 @@ namespace Ea.Data
         int Update(string entityAlias, string[] fieldNames, ICriteria criteria);
 
         /// <summary>
-        /// ÅúÁ¿¸üĞÂ
+        /// æ‰¹é‡æ›´æ–°
         /// </summary>
         /// <param name="fieldNames"></param>
         /// <param name="criteria"></param>
@@ -295,7 +295,7 @@ namespace Ea.Data
         int Update(string[] fieldNames, ICriteria criteria);
 
         /// <summary>
-        /// ÅúÁ¿¸üĞÂ£¬²¢·µ»Ø¸üĞÂÊı¾İµÄÖ¸¶¨×Ö¶ÎÖµ
+        /// æ‰¹é‡æ›´æ–°ï¼Œå¹¶è¿”å›æ›´æ–°æ•°æ®çš„æŒ‡å®šå­—æ®µå€¼
         /// </summary>
         /// <param name="fieldNames"></param>
         /// <param name="criteria"></param>
@@ -304,7 +304,7 @@ namespace Ea.Data
         SimpleTable Update(string[] fieldNames, ICriteria criteria, string[] returnFieldNames);
 
         /// <summary>
-        /// Òì²½ÅúÁ¿¸üĞÂ£¬²¢·µ»Ø¸üĞÂÊı¾İµÄÖ¸¶¨×Ö¶ÎÖµ
+        /// å¼‚æ­¥æ‰¹é‡æ›´æ–°ï¼Œå¹¶è¿”å›æ›´æ–°æ•°æ®çš„æŒ‡å®šå­—æ®µå€¼
         /// </summary>
         /// <param name="fieldNames"></param>
         /// <param name="criteria"></param>
@@ -314,19 +314,19 @@ namespace Ea.Data
 
         #endregion
 
-        #region É¾³ıÊı¾İ
+        #region åˆ é™¤æ•°æ®
 
-        #region É¾³ıµ¥ÌõÊı¾İ
+        #region åˆ é™¤å•æ¡æ•°æ®
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨Êı¾İ£¨Êı¾İ²»´æÔÚÊ±ºöÂÔ£¬²»Å×Òì³££©
+        /// åˆ é™¤æŒ‡å®šæ•°æ®ï¼ˆæ•°æ®ä¸å­˜åœ¨æ—¶å¿½ç•¥ï¼Œä¸æŠ›å¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
         int Delete(DataKey dataKey);
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨Êı¾İ£¨Êı¾İ²»´æÔÚÊ±ºöÂÔ£¬²»Å×Òì³££©
+        /// åˆ é™¤æŒ‡å®šæ•°æ®ï¼ˆæ•°æ®ä¸å­˜åœ¨æ—¶å¿½ç•¥ï¼Œä¸æŠ›å¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="dataId"></param>
@@ -334,7 +334,7 @@ namespace Ea.Data
         int Delete(string entityName, Comb dataId);
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨Êı¾İ
+        /// åˆ é™¤æŒ‡å®šæ•°æ®
         /// </summary>
         /// <param name="dataKey"></param>
         /// <param name="throwIfNotFound"></param>
@@ -342,7 +342,7 @@ namespace Ea.Data
         int Delete(DataKey dataKey, bool throwIfNotFound);
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨Êı¾İ
+        /// åˆ é™¤æŒ‡å®šæ•°æ®
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="dataId"></param>
@@ -353,15 +353,15 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
-        /// ÅúÁ¿É¾³ı
+        /// æ‰¹é‡åˆ é™¤
         /// </summary>
-        /// <param name="entityAlias">´ıÉ¾³ı±í±ğÃû</param>
+        /// <param name="entityAlias">å¾…åˆ é™¤è¡¨åˆ«å</param>
         /// <param name="criteria"></param>
         /// <returns></returns>
         int Delete(string entityAlias, ICriteria criteria);
 
         /// <summary>
-        /// ÅúÁ¿É¾³ı£¨É¾³ıµ±Ç°ÕıÔÚ²éÑ¯µÄ±í£©
+        /// æ‰¹é‡åˆ é™¤ï¼ˆåˆ é™¤å½“å‰æ­£åœ¨æŸ¥è¯¢çš„è¡¨ï¼‰
         /// </summary>
         /// <param name="criteria"></param>
         /// <returns></returns>
@@ -370,35 +370,35 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
-        /// Çå¿ÕÖ¸¶¨±íµÄËùÓĞÊı¾İ
+        /// æ¸…ç©ºæŒ‡å®šè¡¨çš„æ‰€æœ‰æ•°æ®
         /// </summary>
         /// <param name="entityName"></param>
         void ClearUp(string entityName);
 
-        #region Êı¾İÉ¾³ıÔ¤±¨£¨ÓÃÓÚÔÚÅĞ¶Ï¹ØÁªÊ±ÅÅ³ı¼´½«É¾³ıµÄÊı¾İ£¬±ãÓÚ½â¿ªË«Ïò¹ØÁª£©
+        #region æ•°æ®åˆ é™¤é¢„æŠ¥ï¼ˆç”¨äºåœ¨åˆ¤æ–­å…³è”æ—¶æ’é™¤å³å°†åˆ é™¤çš„æ•°æ®ï¼Œä¾¿äºè§£å¼€åŒå‘å…³è”ï¼‰
 
         /// <summary>
-        /// Ô¤±¨½«ÒªÉ¾³ıµÄÊı¾İ£¨ÓÃÓÚÔÚÅĞ¶Ï¹ØÁªÊ±½øĞĞÅÅ³ı£©
+        /// é¢„æŠ¥å°†è¦åˆ é™¤çš„æ•°æ®ï¼ˆç”¨äºåœ¨åˆ¤æ–­å…³è”æ—¶è¿›è¡Œæ’é™¤ï¼‰
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
         void ForecastDeleting(DataKey dataKey);
 
         /// <summary>
-        /// È¡ÏûÔ¤±¨½«ÒªÉ¾³ıµÄÊı¾İ£¨ÓÃÓÚÔÚÅĞ¶Ï¹ØÁªÊ±½øĞĞÅÅ³ı£©
+        /// å–æ¶ˆé¢„æŠ¥å°†è¦åˆ é™¤çš„æ•°æ®ï¼ˆç”¨äºåœ¨åˆ¤æ–­å…³è”æ—¶è¿›è¡Œæ’é™¤ï¼‰
         /// </summary>
         /// <param name="dataKey"></param>
         void UnforecastDeleting(DataKey dataKey);
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚÊı¾İµÄÉ¾³ıÔ¤±¨
+        /// æ˜¯å¦å­˜åœ¨æ•°æ®çš„åˆ é™¤é¢„æŠ¥
         /// </summary>
         /// <param name="dataKey"></param>
         /// <returns></returns>
         bool HasForecastDeleting(DataKey dataKey);
 
         /// <summary>
-        /// »ñÈ¡ËùÓĞ¼´½«É¾³ıµÄÊı¾İ±êÊ¶¼¯ºÏ
+        /// è·å–æ‰€æœ‰å³å°†åˆ é™¤çš„æ•°æ®æ ‡è¯†é›†åˆ
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
@@ -408,68 +408,68 @@ namespace Ea.Data
 
         #endregion
 
-        #region ´´½¨Êı¾İ²éÑ¯½Ó¿Ú
+        #region åˆ›å»ºæ•°æ®æŸ¥è¯¢æ¥å£
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö±ê×¼²éÑ¯¶ÔÏó½Ó¿Ú£¨È±Ê¡²»°üº¬¶ş½øÖÆ´óÊı¾İ£©
+        /// å»ºç«‹ä¸€ä¸ªæ ‡å‡†æŸ¥è¯¢å¯¹è±¡æ¥å£ï¼ˆç¼ºçœä¸åŒ…å«äºŒè¿›åˆ¶å¤§æ•°æ®ï¼‰
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
         ICriteria CreateCriteria(string entityName);
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö±ê×¼²éÑ¯¶ÔÏó½Ó¿Ú
+        /// å»ºç«‹ä¸€ä¸ªæ ‡å‡†æŸ¥è¯¢å¯¹è±¡æ¥å£
         /// </summary>
         /// <param name="entityName"></param>
-        /// <param name="includeLob">È±Ê¡ÊÇ·ñ°üº¬¶ş½øÖÆ´óÊı¾İ</param>
+        /// <param name="includeLob">ç¼ºçœæ˜¯å¦åŒ…å«äºŒè¿›åˆ¶å¤§æ•°æ®</param>
         /// <returns></returns>
         ICriteria CreateCriteria(string entityName, bool includeLob);
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö±ê×¼²éÑ¯¶ÔÏó½Ó¿Ú
+        /// å»ºç«‹ä¸€ä¸ªæ ‡å‡†æŸ¥è¯¢å¯¹è±¡æ¥å£
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="temporaryTableName"></param>
-        /// <param name="includeLob">È±Ê¡ÊÇ·ñ°üº¬´óÊı¾İ´óÊı¾İ£¨¶ş½øÖÆ»òÎÄ±¾£©</param>
+        /// <param name="includeLob">ç¼ºçœæ˜¯å¦åŒ…å«å¤§æ•°æ®å¤§æ•°æ®ï¼ˆäºŒè¿›åˆ¶æˆ–æ–‡æœ¬ï¼‰</param>
         /// <returns></returns>
         ICriteria CreateCriteria(string entityName, string temporaryTableName, bool includeLob);
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö±ê×¼²éÑ¯¶ÔÏó½Ó¿Ú
+        /// å»ºç«‹ä¸€ä¸ªæ ‡å‡†æŸ¥è¯¢å¯¹è±¡æ¥å£
         /// </summary>
         /// <param name="expressionResource"></param>
-        /// <param name="includeLob">È±Ê¡ÊÇ·ñ°üº¬´óÊı¾İ£¨¶ş½øÖÆ»òÎÄ±¾£©</param>
+        /// <param name="includeLob">ç¼ºçœæ˜¯å¦åŒ…å«å¤§æ•°æ®ï¼ˆäºŒè¿›åˆ¶æˆ–æ–‡æœ¬ï¼‰</param>
         /// <returns></returns>
         ICriteria CreateCriteria(ExpressionResource expressionResource, bool includeLob);
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö±ê×¼²éÑ¯¶ÔÏó½Ó¿Ú
+        /// å»ºç«‹ä¸€ä¸ªæ ‡å‡†æŸ¥è¯¢å¯¹è±¡æ¥å£
         /// </summary>
         /// <param name="expressionResource"></param>
         /// <param name="temporaryTableName"></param>
-        /// <param name="includeLob">È±Ê¡ÊÇ·ñ°üº¬¶ş½øÖÆ´óÊı¾İ</param>
+        /// <param name="includeLob">ç¼ºçœæ˜¯å¦åŒ…å«äºŒè¿›åˆ¶å¤§æ•°æ®</param>
         /// <returns></returns>
         ICriteria CreateCriteria(ExpressionResource expressionResource, string temporaryTableName, bool includeLob);
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö±ê×¼²éÑ¯¶ÔÏó½Ó¿Ú
+        /// å»ºç«‹ä¸€ä¸ªæ ‡å‡†æŸ¥è¯¢å¯¹è±¡æ¥å£
         /// </summary>
         /// <param name="expressionContext"></param>
-        /// <param name="includeLob">È±Ê¡ÊÇ·ñ°üº¬´óÊı¾İ£¨¶ş½øÖÆ»òÎÄ±¾£©</param>
+        /// <param name="includeLob">ç¼ºçœæ˜¯å¦åŒ…å«å¤§æ•°æ®ï¼ˆäºŒè¿›åˆ¶æˆ–æ–‡æœ¬ï¼‰</param>
         /// <returns></returns>
         ICriteria CreateCriteria(ExpressionContext expressionContext, bool includeLob);
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö±ê×¼²éÑ¯¶ÔÏó½Ó¿Ú
+        /// å»ºç«‹ä¸€ä¸ªæ ‡å‡†æŸ¥è¯¢å¯¹è±¡æ¥å£
         /// </summary>
         /// <param name="expressionContext"></param>
         /// <param name="temporaryTableName"></param>
-        /// <param name="includeLob">È±Ê¡ÊÇ·ñ°üº¬¶ş½øÖÆ´óÊı¾İ</param>
+        /// <param name="includeLob">ç¼ºçœæ˜¯å¦åŒ…å«äºŒè¿›åˆ¶å¤§æ•°æ®</param>
         /// <returns></returns>
         ICriteria CreateCriteria(ExpressionContext expressionContext, string temporaryTableName, bool includeLob);
 
         /// <summary>
-        /// »ñÈ¡²ã´ÎĞÍÊı¾İ²éÑ¯½Ó¿Ú
+        /// è·å–å±‚æ¬¡å‹æ•°æ®æŸ¥è¯¢æ¥å£
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
@@ -477,10 +477,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ÁÙÊ±±íÏà¹Ø·½·¨
+        #region ä¸´æ—¶è¡¨ç›¸å…³æ–¹æ³•
 
         /// <summary>
-        /// ×¢²áÁÙÊ±±í£¨ÏµÍ³»áÈ·±£ÁÙÊ±±íÒÑÉú³É£©
+        /// æ³¨å†Œä¸´æ—¶è¡¨ï¼ˆç³»ç»Ÿä¼šç¡®ä¿ä¸´æ—¶è¡¨å·²ç”Ÿæˆï¼‰
         /// </summary>
         /// <param name="table"></param>
         bool RegisterTemporary(SchemaTable table);
@@ -488,28 +488,28 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
-        /// »ñÈ¡±íĞÅÏ¢
+        /// è·å–è¡¨ä¿¡æ¯
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
         TableInfo GetTableInfo(string entityName);
 
         /// <summary>
-        /// Ö±½ÓÖ´ĞĞSQLÓï¾ä
+        /// ç›´æ¥æ‰§è¡ŒSQLè¯­å¥
         /// </summary>
         /// <param name="sql"></param>
-        /// <returns>ÊÜÓ°ÏìµÄĞĞÊı</returns>
+        /// <returns>å—å½±å“çš„è¡Œæ•°</returns>
         int ExecuteSql(string sql);
 
         /// <summary>
-        /// ÅĞ¶ÏÊı¾İÔ´ÖĞÊÇ·ñ´æÔÚÖ¸¶¨µÄ±í
+        /// åˆ¤æ–­æ•°æ®æºä¸­æ˜¯å¦å­˜åœ¨æŒ‡å®šçš„è¡¨
         /// </summary>
         /// <param name="tableName"></param>
         /// <returns></returns>
         bool TableIsExists(string tableName);
 
         /// <summary>
-        /// ÅĞ¶ÏÊı¾İÔ´ÖĞµÄÖ¸¶¨±íÖĞÊÇ·ñ´æÔÚÖ¸¶¨µÄ×Ö¶Î¡£
+        /// åˆ¤æ–­æ•°æ®æºä¸­çš„æŒ‡å®šè¡¨ä¸­æ˜¯å¦å­˜åœ¨æŒ‡å®šçš„å­—æ®µã€‚
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="columnName"></param>

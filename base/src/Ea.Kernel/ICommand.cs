@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ namespace Ea
     public interface ICommand
     {
         /// <summary>
-        /// ÉèÖÃÃüÁîµÄÔËĞĞÊ±
+        /// è®¾ç½®å‘½ä»¤çš„è¿è¡Œæ—¶
         /// </summary>
         IRunningContext RunningContext
         {
@@ -29,25 +29,25 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×¢²áÃüÁîµ½ºó¼ÌÃüÁî¼¯£¬ÒÔ±ãÔÚµ±Ç°ÃüÁîÖ®ºó£¬°´¼ÓÈëµÄÏÈºóË³ĞòÔËĞĞ
+        /// æ³¨å†Œå‘½ä»¤åˆ°åç»§å‘½ä»¤é›†ï¼Œä»¥ä¾¿åœ¨å½“å‰å‘½ä»¤ä¹‹åï¼ŒæŒ‰åŠ å…¥çš„å…ˆåé¡ºåºè¿è¡Œ
         /// </summary>
         /// <param name="command"></param>
         void AddSubsequence(ICommand command);
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚÖ¸¶¨±êÊ¶µÄºó¼ÌÃüÁî
+        /// æ˜¯å¦å­˜åœ¨æŒ‡å®šæ ‡è¯†çš„åç»§å‘½ä»¤
         /// </summary>
         /// <param name="identity"></param>
         /// <returns></returns>
         bool ContainsSubsequence(string identity);
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî
+        /// æ‰§è¡Œå‘½ä»¤
         /// </summary>
         void Execute();
 
         /// <summary>
-        /// Î¨Ò»±êÊ¶£¨¿ÉÓÃÓÚÊµÏÖÏŞÖÆ¹¦ÄÜ£¬Èç£ºÎ¨Ò»¡¢·À¶¶¡¢ÏŞÁ÷µÈ£©
+        /// å”¯ä¸€æ ‡è¯†ï¼ˆå¯ç”¨äºå®ç°é™åˆ¶åŠŸèƒ½ï¼Œå¦‚ï¼šå”¯ä¸€ã€é˜²æŠ–ã€é™æµç­‰ï¼‰
         /// </summary>
         string Identity
         {

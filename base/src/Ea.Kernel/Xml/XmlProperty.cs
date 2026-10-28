@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -89,7 +89,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇNullableµÄ·ºĞÍÀàĞÍ
+        /// æ˜¯å¦æ˜¯Nullableçš„æ³›å‹ç±»å‹
         /// </summary>
         public bool IsNullable
         {
@@ -105,7 +105,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊµÏÖ <see cref="IXmlIgnoreStaticPredict"/> ½Ó¿ÚÀàĞÍ
+        /// å®ç° <see cref="IXmlIgnoreStaticPredict"/> æ¥å£ç±»å‹
         /// </summary>
         public Type IgnorePredictType
         {
@@ -113,7 +113,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊµÏÖ <see cref="IXmlIgnoreDynamicPredict"/> ½Ó¿ÚÀàĞÍ
+        /// å®ç° <see cref="IXmlIgnoreDynamicPredict"/> æ¥å£ç±»å‹
         /// </summary>
         public Type IgnoreDynamicPredictType
         {
@@ -121,7 +121,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// µÈÓÚ±¾ÖµÊ±ºöÂÔÊôĞÔ£¨²»ĞòÁĞ»¯£©
+        /// ç­‰äºæœ¬å€¼æ—¶å¿½ç•¥å±æ€§ï¼ˆä¸åºåˆ—åŒ–ï¼‰
         /// </summary>
         public object IgnoreValue
         {
@@ -149,12 +149,12 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ¼ÓÈë×¢ÊÍ£¬Ö÷ÒªÓÃÓÚÎÄµµËµÃ÷
+        /// åŠ å…¥æ³¨é‡Šï¼Œä¸»è¦ç”¨äºæ–‡æ¡£è¯´æ˜
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="serializer"></param>
         /// <param name="json"></param>
-        protected void AddJsonComment(Kernel kernel, JsonSerializer serializer, JsonDictionary json)
+        protected void AddJsonComment(Kernel kernel, JsonSerializer serializer, JsonObject json)
         {
             if (serializer.EnableComment)
             {
@@ -163,11 +163,11 @@ namespace Ea.Xml
                 string comment = kernel.Resource.GetPropertyComment(XmlClass.Type, Name);
                 if (comment != null)
                 {
-                    json.Add("?" + Name, string.Format("{0} {1} {2}", displayName, typeName, comment));
+                    json.AddValue("?" + Name, string.Format("{0} {1} {2}", displayName, typeName, comment));
                 }
                 else
                 {
-                    json.Add("?" + Name, string.Format("{0} {1}", displayName, typeName));
+                    json.AddValue("?" + Name, string.Format("{0} {1}", displayName, typeName));
                 }
             }
         }
@@ -232,7 +232,7 @@ namespace Ea.Xml
         /// <param name="serializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal abstract void Serialize(Kernel kernel, JsonSerializer serializer, JsonDictionary json, object instance);
+        internal abstract void Serialize(Kernel kernel, JsonSerializer serializer, JsonObject json, object instance);
 
         /// <summary>
         /// 
@@ -251,7 +251,7 @@ namespace Ea.Xml
         /// <param name="deserializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal abstract void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonObject json, object instance);
+        internal abstract void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonNode json, object instance);
 
         /// <summary>
         /// 
@@ -263,7 +263,7 @@ namespace Ea.Xml
         internal abstract void Clone(Kernel kernel, XmlCloner cloner, object source, object target);
 
         /// <summary>
-        /// Ìî³ä·¶ÀıÊı¾İ
+        /// å¡«å……èŒƒä¾‹æ•°æ®
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="xmlClassPool"></param>
@@ -331,6 +331,9 @@ namespace Ea.Xml
 
                 case BaseType.UInt64:
                     return (UInt64)1;
+
+                case BaseType.DataKey:
+                    return DataKey.Empty;
 
                 default:
                     return DataType.IsValueType ? Activator.CreateInstance(DataType) : null;

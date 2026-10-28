@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -148,6 +148,27 @@ public abstract class AiActivity: SecondaryMetaModelWithCombIdentified
     {
         get;
         private set;
+    }
+    
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <returns></returns>
+    protected override sealed string InnerGetDesigningPrompt(IRunningContext runningContext)
+    {
+        List<string> segments = new List<string>();
+        AddDesigningPromptSegments(runningContext, segments);
+        return CUtil.Join(segments, Formatter.COMMA_SPACE);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="segments"></param>
+    protected virtual void AddDesigningPromptSegments(IRunningContext runningContext, List<string> segments)
+    {
     }
 
     #region 执行

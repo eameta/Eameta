@@ -1,4 +1,4 @@
-﻿/*
+/*
  * 表单字段表达式新增标签面板
  * 表单、关联、字段
  */
@@ -72,7 +72,7 @@ Ea.ExpressionInsert.BentityTab = function (ul, tabContent, isActived, expression
         }))
         .appendTo(formPanel);
     function refreshBfields(bfields) {
-        //Ea.log('refreshBfields');
+        //log.debug('refreshBfields');
         bfieldSelect.empty();
         // refresh方式有bug，所以直接销毁后重建
         bfieldSelect.selectpicker('destroy');
@@ -98,7 +98,7 @@ Ea.ExpressionInsert.BentityTab = function (ul, tabContent, isActived, expression
         .appendTo(formPanel);
     // 刷新模式
     function refreshPatterns(bfieldName) {
-        //Ea.log('refreshPatterns');
+        //log.debug('refreshPatterns');
         patternSelect.empty();
         var patterns = bfieldMap[bfieldName].patterns;
         if (!patterns) return;

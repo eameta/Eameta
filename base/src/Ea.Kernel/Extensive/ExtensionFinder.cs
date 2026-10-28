@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -29,7 +29,7 @@ namespace Ea.Extensive
         private readonly Addin[] addins;
 
         /// <summary>
-        /// À©Õ¹²éÕÒÆ÷
+        /// æ‰©å±•æŸ¥æ‰¾å™¨
         /// </summary>
         /// <param name="addinManager"></param>
         /// <param name="addinTypes"></param>
@@ -41,7 +41,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// À©Õ¹²éÕÒÆ÷
+        /// æ‰©å±•æŸ¥æ‰¾å™¨
         /// </summary>
         /// <param name="addins"></param>
         internal ExtensionFinder(params Addin[] addins)
@@ -50,7 +50,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// À©Õ¹µã²éÕÒÆ÷
+        /// æ‰©å±•ç‚¹æŸ¥æ‰¾å™¨
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -73,7 +73,7 @@ namespace Ea.Extensive
                 {
                     if (addinTypes == AddinTypes.None)
                     {
-                        // ¡°ÎŞÀàĞÍ¡±½öÆ¥Åä¡°ÎŞÀàĞÍ¡±
+                        // â€œæ— ç±»å‹â€ä»…åŒ¹é…â€œæ— ç±»å‹â€
                         if (addinTypes != AddinTypes.None)
                         {
                             continue;
@@ -81,7 +81,7 @@ namespace Ea.Extensive
                     }
                     else
                     {
-                        // Ö¸¶¨ÀàĞÍÊ±£¬°´ÀàĞÍÆ¥ÅäÈÎÒ»
+                        // æŒ‡å®šç±»å‹æ—¶ï¼ŒæŒ‰ç±»å‹åŒ¹é…ä»»ä¸€
                         if (addinTypes != AddinTypes.All && (addin.AddinTypes & addinTypes) == 0)
                         {
                             continue;

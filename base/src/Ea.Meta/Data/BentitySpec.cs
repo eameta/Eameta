@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace Ea.Data
@@ -25,6 +26,7 @@ namespace Ea.Data
     /// <summary>
     /// 表规格基类，用于描述符合指定要求的表结构
     /// </summary>
+    [GuidAttribute("4d22a303-8505-4d33-ba0b-3b823f0465ac")] //03a3224d0585334dba0b3b823f0465ac
     public abstract class BentitySpec : PrimaryMetaModel
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);

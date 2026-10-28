@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -208,20 +208,9 @@ namespace Ea.Web.Responsive.RequestParams
         /// <param name="expressionContext"></param>
         public void InitializeExpressionContext(IRunningContext runningContext, HttpContext httpContext, ExpressionContext expressionContext)
         {
-            object itemValue;
             foreach(RequestParameter requestParameter in this)
             {
-                if (requestParameter.TryGetValue(runningContext, httpContext, out itemValue))
-                {
-                    expressionContext.Parameters.Set(requestParameter.DataItemResource.GlobalName, itemValue);
-                }
-                else
-                {
-                    if (requestParameter.IsRequired)
-                    {
-                        throw new ValidatingException($"{requestParameter.Name} is required.");
-                    }
-                }
+                expressionContext.Parameters.Set(requestParameter.DataItemResource.GlobalName, requestParameter.GetValue(runningContext, httpContext));
             }
         }
 
@@ -233,21 +222,10 @@ namespace Ea.Web.Responsive.RequestParams
         /// <param name="httpContext"></param>
         public void InitializeDataContext(IRunningContext runningContext, DataContext dataContext, HttpContext httpContext)
         {
-            object itemValue;
             foreach (RequestParameter requestParameter in this)
             {
-                if (requestParameter.TryGetValue(runningContext, httpContext, out itemValue))
-                {
-                    DataItemResource dir = requestParameter.DataItemResource;
-                    dataContext.Set(dir.Type, dir.ItemKey, itemValue);
-                }
-                else
-                {
-                    if (requestParameter.IsRequired)
-                    {
-                        throw new ValidatingException($"{requestParameter.Name} is required.");
-                    }
-                }
+                DataItemResource dir = requestParameter.DataItemResource;
+                dataContext.Set(dir.Type, dir.ItemKey, requestParameter.GetValue(runningContext, httpContext));
             }
         }
 

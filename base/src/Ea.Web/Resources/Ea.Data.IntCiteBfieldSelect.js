@@ -1,4 +1,4 @@
-﻿/**
+/**
 字典字段下拉选择
 @class $.IntCiteBfieldSelect
 */
@@ -6,21 +6,23 @@
 
     $.fn.IntCiteBfieldSelect = function (options) {
 
-        var settings = $.extend({
+        const settings = $.extend({
             //
         }, options);
 
         return this.each(function () {
 
-            var island = Ea.Island,
+            let island = Ea.Island,
                 $this = $(this),
                 dataEntitySn = parseInt($this.attr('data-entity'), 10),
                 bfield = $this.attr('data-bfield'),
                 dataId = $this.attr('data-id'),
                 field = $this.attr('data-field'),
-                getOptionsUrl = $this.attr('data-get-options');
+                emptyValue = $this.attr('data-empty'),
+                getOptionsUrl = $this.attr('data-get-options'),
+                dependentFields = null;
             if (getOptionsUrl && $this.attr('data-dependent-fields')) {
-                var dependentFields = JSON.parse($this.attr('data-dependent-fields'));
+                dependentFields = JSON.parse($this.attr('data-dependent-fields'));
             }
 
             // 数据变化后处理
@@ -45,12 +47,21 @@
                 Ea.api({
                     url: getOptionsUrl,
                     apiSuccess: function (data) {
-                        var value = $this.val();
+                        let value = $this.val();
+                        // 清空前把空选项存起来
+                        let emptyOption = null;
+                        if (emptyValue != null) {
+                            emptyOption = Ea.Select.getOption($this, emptyValue);
+                        }
                         $this.empty();
                         $this.selectpicker('destroy');
                         $.each(data.Items, function () {
                             Ea.Select.add($this, this.Token, this.IntId);
                         });
+                        // 恢复空选项
+                        if (emptyOption) {
+                            Ea.Select.add($this, emptyOption);
+                        }
                         $this.val(value);
                         $this.selectpicker();
                     }

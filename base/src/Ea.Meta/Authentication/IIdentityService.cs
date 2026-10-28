@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Text;
 using Ea.Meta;
 
@@ -31,42 +32,39 @@ namespace Ea.Authentication
         bool TryGet(IRunningContext runningContext, Comb id, out Identity identity);
 
         /// <summary>
-        /// 根据指定客户端和登录账号创建会话（即登录）
+        /// 根据登录账号登录，如果已登录（直接返回已有会话 或 先注销旧会话再登录）
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="client"></param>
         /// <param name="loginableId"></param>
-        /// <param name="loginName"></param>
-        /// <param name="userKey"></param>
+        /// <param name="client"></param>
+        /// <param name="appendixKey">补充键</param>
+        /// <param name="isAuthenticated"></param>
+        /// <param name="forceNew"></param>
+        /// <param name="ip"></param>
+        /// <param name="isLocal"></param>
         /// <returns></returns>
-        Identity CreateByLoginable(IRunningContext runningContext, IClient client, Comb loginableId, string loginName, DataKey userKey);
+        Identity Login(IRunningContext runningContext, Comb loginableId, IClient client, string appendixKey, bool isAuthenticated, bool forceNew, IPAddress ip, bool isLocal);
 
         /// <summary>
-        /// 根据指定客户端和登录账号创建会话（即登录）
+        /// 仅根据用户登录，如果已登录直接返回已有会话（注意本方法无需用户有登录账号，仅用于后台执行时模拟身份）
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="client"></param>
-        /// <param name="loginableId"></param>
-        /// <returns></returns>
-        Identity EnsureByLoginable(IRunningContext runningContext, IClient client, Comb loginableId);
-
-        /// <summary>
-        /// 根据指定客户端和用户创建会话（即登录）
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="client"></param>
         /// <param name="userKey"></param>
+        /// <param name="client"></param>
+        /// <param name="appendixKey">补充键</param>
         /// <returns></returns>
-        Identity EnsureByUser(IRunningContext runningContext, IClient client, DataKey userKey);
+        Identity LoginByUser(IRunningContext runningContext, DataKey userKey, IClient client, string appendixKey);
 
         /// <summary>
-        /// 根据指定客户端和API密钥创建会话
+        /// 根据指定客户端和API密钥登录
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="client"></param>
         /// <param name="apiKey"></param>
+        /// <param name="ip"></param>
+        /// <param name="isLocal"></param>
         /// <returns></returns>
-        Identity EnsureByApiKey(IRunningContext runningContext, IClient client, Comb apiKey);
+        Identity LoginByApiKey(IRunningContext runningContext, IClient client, Comb apiKey, IPAddress ip, bool isLocal);
 
         /// <summary>
         /// 删除指定标识的会话

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,7 +13,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Text;
 using Ea.Json;
 using Ea.Security;
 using Ea.FileStoring;
@@ -26,14 +25,8 @@ namespace Ea.Web.UI
     /// 文件上传处理页面基类
     /// </summary>
     [DesignIgnore]
-    [QueryString(PARAM_CALLBACK, typeof(String), true)]
     public abstract class FileUpload: AbstractAsyncHttpHandler
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        public const string PARAM_CALLBACK = "callback";
-
         /// <summary>
         /// 
         /// </summary>
@@ -41,15 +34,7 @@ namespace Ea.Web.UI
         protected override async Task ProcessRequestAsync()
         {
             JsonArray uploadFilesJson = await Process();
-            JavascriptBuilder jsBuilder = new JavascriptBuilder()
-                .Append("parent[").String(QueryString.Get<string>(PARAM_CALLBACK)).Append("](")
-                .Append(uploadFilesJson)
-                .Append(");");
-
-            StringBuilder builder = new StringBuilder(@"<!doctype html><html><head></head><body><script>")
-                .Append(jsBuilder.ToString())
-                .Append("</script></body></html>");
-            await ReturnHtml(builder.ToString());
+            await ReturnJson(uploadFilesJson);
         }
 
         /// <summary>

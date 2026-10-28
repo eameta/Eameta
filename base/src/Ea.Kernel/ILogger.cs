@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,34 +24,34 @@ namespace Ea
         #region Debug
 
         /// <summary>
-        /// ¼ÇÂ¼µ÷ÊÔĞÅÏ¢
+        /// è®°å½•è°ƒè¯•ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         void Debug(string message);
 
         /// <summary>
-        /// ¼ÇÂ¼µ÷ÊÔĞÅÏ¢
+        /// è®°å½•è°ƒè¯•ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         /// <param name="exception"></param>
         void Debug(string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼µ÷ÊÔĞÅÏ¢
+        /// è®°å½•è°ƒè¯•ä¿¡æ¯
         /// </summary>
         /// <param name="format"></param>
         /// <param name="args"></param>
         void DebugFormat(string format, params object[] args);
 
         /// <summary>
-        /// ¼ÇÂ¼µ÷ÊÔĞÅÏ¢
+        /// è®°å½•è°ƒè¯•ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
         void Debug(IMetaModel model, string message);
 
         /// <summary>
-        /// ¼ÇÂ¼µ÷ÊÔĞÅÏ¢
+        /// è®°å½•è°ƒè¯•ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
@@ -59,7 +59,7 @@ namespace Ea
         void Debug(IMetaModel model, string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼µ÷ÊÔĞÅÏ¢
+        /// è®°å½•è°ƒè¯•ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="format"></param>
@@ -67,7 +67,7 @@ namespace Ea
         void DebugFormat(IMetaModel model, string format, params object[] args);
 
         /// <summary>
-        /// ÊÇ·ñÔÊĞí¼ÇÂ¼µ÷ÊÔĞÅÏ¢
+        /// æ˜¯å¦å…è®¸è®°å½•è°ƒè¯•ä¿¡æ¯
         /// </summary>
         bool IsDebugEnabled { get; }
 
@@ -76,34 +76,34 @@ namespace Ea
         #region Info
 
         /// <summary>
-        /// ¼ÇÂ¼Í¨ÖªĞÅÏ¢
+        /// è®°å½•é€šçŸ¥ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         void Info(string message);
 
         /// <summary>
-        /// ¼ÇÂ¼Í¨ÖªĞÅÏ¢
+        /// è®°å½•é€šçŸ¥ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         /// <param name="exception"></param>
         void Info(string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼Í¨ÖªĞÅÏ¢
+        /// è®°å½•é€šçŸ¥ä¿¡æ¯
         /// </summary>
         /// <param name="format"></param>
         /// <param name="args"></param>
         void InfoFormat(string format, params object[] args);
 
         /// <summary>
-        /// ¼ÇÂ¼Í¨ÖªĞÅÏ¢
+        /// è®°å½•é€šçŸ¥ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
         void Info(IMetaModel model, string message);
 
         /// <summary>
-        /// ¼ÇÂ¼Í¨ÖªĞÅÏ¢
+        /// è®°å½•é€šçŸ¥ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
@@ -111,7 +111,7 @@ namespace Ea
         void Info(IMetaModel model, string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼Í¨ÖªĞÅÏ¢
+        /// è®°å½•é€šçŸ¥ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="format"></param>
@@ -119,7 +119,7 @@ namespace Ea
         void InfoFormat(IMetaModel model, string format, params object[] args);
 
         /// <summary>
-        /// ÊÇ·ñÔÊĞí¼ÇÂ¼Í¨ÖªĞÅÏ¢
+        /// æ˜¯å¦å…è®¸è®°å½•é€šçŸ¥ä¿¡æ¯
         /// </summary>
         bool IsInfoEnabled { get; }
 
@@ -128,34 +128,34 @@ namespace Ea
         #region Warn
 
         /// <summary>
-        /// ¼ÇÂ¼¾¯¸æĞÅÏ¢
+        /// è®°å½•è­¦å‘Šä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         void Warn(string message);
 
         /// <summary>
-        /// ¼ÇÂ¼¾¯¸æĞÅÏ¢
+        /// è®°å½•è­¦å‘Šä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         /// <param name="exception"></param>
         void Warn(string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼¾¯¸æĞÅÏ¢
+        /// è®°å½•è­¦å‘Šä¿¡æ¯
         /// </summary>
         /// <param name="format"></param>
         /// <param name="args"></param>
         void WarnFormat(string format, params object[] args);
 
         /// <summary>
-        /// ¼ÇÂ¼¾¯¸æĞÅÏ¢
+        /// è®°å½•è­¦å‘Šä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
         void Warn(IMetaModel model, string message);
 
         /// <summary>
-        /// ¼ÇÂ¼¾¯¸æĞÅÏ¢
+        /// è®°å½•è­¦å‘Šä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
@@ -163,7 +163,7 @@ namespace Ea
         void Warn(IMetaModel model, string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼¾¯¸æĞÅÏ¢
+        /// è®°å½•è­¦å‘Šä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="format"></param>
@@ -171,7 +171,7 @@ namespace Ea
         void WarnFormat(IMetaModel model, string format, params object[] args);
 
         /// <summary>
-        /// ÊÇ·ñÔÊĞí¼ÇÂ¼¾¯¸æĞÅÏ¢
+        /// æ˜¯å¦å…è®¸è®°å½•è­¦å‘Šä¿¡æ¯
         /// </summary>
         bool IsWarnEnabled { get; }
 
@@ -180,26 +180,26 @@ namespace Ea
         #region Error
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         void Error(string message);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="exception"></param>
         void Error(Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         /// <param name="exception"></param>
         void Error(string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         /// <param name="exception"></param>
@@ -207,28 +207,28 @@ namespace Ea
         void Error(string message, Exception exception, StackTrace stackTrace);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="format"></param>
         /// <param name="args"></param>
         void ErrorFormat(string format, params object[] args);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
         void Error(IMetaModel model, string message);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="exception"></param>
         void Error(IMetaModel model, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
@@ -236,7 +236,7 @@ namespace Ea
         void Error(IMetaModel model, string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
@@ -245,7 +245,7 @@ namespace Ea
         void Error(IMetaModel model, string message, Exception exception, StackTrace stackTrace);
 
         /// <summary>
-        /// ¼ÇÂ¼´íÎóĞÅÏ¢
+        /// è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="format"></param>
@@ -253,7 +253,7 @@ namespace Ea
         void ErrorFormat(IMetaModel model, string format, params object[] args);
 
         /// <summary>
-        /// ÊÇ·ñÔÊĞí¼ÇÂ¼´íÎóĞÅÏ¢
+        /// æ˜¯å¦å…è®¸è®°å½•é”™è¯¯ä¿¡æ¯
         /// </summary>
         bool IsErrorEnabled { get; }
 
@@ -262,20 +262,20 @@ namespace Ea
         #region Fatal
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         void Fatal(string message);
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         /// <param name="exception"></param>
         void Fatal(string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="message"></param>
         /// <param name="exception"></param>
@@ -283,21 +283,21 @@ namespace Ea
         void Fatal(string message, Exception exception, StackTrace stackTrace);
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="format"></param>
         /// <param name="args"></param>
         void FatalFormat(string format, params object[] args);
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
         void Fatal(IMetaModel model, string message);
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
@@ -305,7 +305,7 @@ namespace Ea
         void Fatal(IMetaModel model, string message, Exception exception);
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="message"></param>
@@ -314,7 +314,7 @@ namespace Ea
         void Fatal(IMetaModel model, string message, Exception exception, StackTrace stackTrace);
 
         /// <summary>
-        /// ¼ÇÂ¼ÖÂÃü´íÎóĞÅÏ¢
+        /// è®°å½•è‡´å‘½é”™è¯¯ä¿¡æ¯
         /// </summary>
         /// <param name="model"></param>
         /// <param name="format"></param>
@@ -322,74 +322,75 @@ namespace Ea
         void FatalFormat(IMetaModel model, string format, params object[] args);
 
         /// <summary>
-        /// ÊÇ·ñÔÊĞí¼ÇÂ¼ÖÂÃü´íÎó
+        /// æ˜¯å¦å…è®¸è®°å½•è‡´å‘½é”™è¯¯
         /// </summary>
         bool IsFatalEnabled { get; }
 
         #endregion
 
         /// <summary>
-        /// ÈÕÖ¾ÉÏÏÂÎÄ£¬ÓÃÓÚ´æ´¢µ±Ç°ÓëÈÕÖ¾Ïà¹ØµÄĞÅÏ¢
+        /// æ—¥å¿—ä¸Šä¸‹æ–‡ï¼Œç”¨äºå­˜å‚¨å½“å‰ä¸æ—¥å¿—ç›¸å…³çš„ä¿¡æ¯
         /// </summary>
         LogContext Context { get; }
 
-        #region ĞÔÄÜÏà¹Ø
+        #region æ€§èƒ½ç›¸å…³
 
         /// <summary>
-        /// ¿ªÊ¼¼ÆÊ±
+        /// å¼€å§‹è®¡æ—¶
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="tags"></param>
         void Start(string comment, params string[] tags);
 
         /// <summary>
-        /// ½áÊø¼ÆÊ±
+        /// ç»“æŸè®¡æ—¶
         /// </summary>
-        /// <returns>ºÄÊ±£¨µ¥Î»Ticks£©</returns>
+        /// <returns>è€—æ—¶ï¼ˆå•ä½Ticksï¼‰</returns>
         long Stop();
 
         /// <summary>
-        /// ¿ªÊ¼ÇÒ½áÊø¼ÆÊ±£¨½öÓÃÓÚ´òµãÊ±¼ä£©
+        /// å¼€å§‹ä¸”ç»“æŸè®¡æ—¶ï¼ˆä»…ç”¨äºæ‰“ç‚¹æ—¶é—´ï¼‰
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="tags"></param>
         void StartStop(string comment, params string[] tags);
 
         /// <summary>
-        /// ºÄÊ±¼ÇÂ¼£¨ÓëStart¡¢StopÅäºÏÊ¹ÓÃ£©
+        /// è€—æ—¶è®°å½•ï¼ˆä¸Startã€Stopé…åˆä½¿ç”¨ï¼‰
         /// </summary>
         /// <param name="comment"></param>
+        [Obsolete]
         void Timeconsuming(string comment);
 
         #endregion
 
-        #region ¸ú×Ù
+        #region è·Ÿè¸ª
 
         /// <summary>
-        /// ¸ú×Ù¿ªÊ¼
+        /// è·Ÿè¸ªå¼€å§‹
         /// </summary>
         /// <param name="brief"></param>
         void TraceStart(string brief);
 
         /// <summary>
-        /// ¸ú×Ù½áÊø
+        /// è·Ÿè¸ªç»“æŸ
         /// </summary>
         void TraceEnd();
 
         /// <summary>
-        /// ¸ú×ÙÇëÇó
+        /// è·Ÿè¸ªè¯·æ±‚
         /// </summary>
         /// <param name="request"></param>
         void TraceRequest(string request);
 
         /// <summary>
-        /// ¸ú×ÙÏìÓ¦
+        /// è·Ÿè¸ªå“åº”
         /// </summary>
         /// <param name="response"></param>
         void TraceResponse(string response);
 
         /// <summary>
-        /// ÇëÇó
+        /// è¯·æ±‚
         /// </summary>
         /// <param name="path"></param>
         /// <param name="method"></param>
@@ -400,10 +401,10 @@ namespace Ea
 
         #endregion
 
-        #region Êı¾İÔöÉ¾¸Ä
+        #region æ•°æ®å¢åˆ æ”¹
 
         /// <summary>
-        /// Êı¾İ²Ù×İ£¬¼´Êı¾İµÄÔöÉ¾¸Ä
+        /// æ•°æ®æ“çºµï¼Œå³æ•°æ®çš„å¢åˆ æ”¹
         /// </summary>
         /// <param name="dataKey"></param>
         /// <param name="dataStatus"></param>
@@ -412,7 +413,7 @@ namespace Ea
 
         #endregion
 
-        #region ²éÑ¯
+        #region æŸ¥è¯¢
 
         /// <summary>
         /// 

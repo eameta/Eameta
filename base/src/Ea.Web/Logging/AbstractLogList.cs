@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,16 +9,17 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Net;
-using System.Runtime.InteropServices;
 using Ea.Authorization;
 using Ea.Data;
+using Ea.Data.Primitive;
 using Ea.Logging;
 using Ea.Net;
 using Ea.Web.Authorization;
 using Ea.Web.Data;
 using Ea.Web.UI;
+using System;
+using System.Net;
+using System.Runtime.InteropServices;
 
 namespace Ea.Web.Logging
 {
@@ -43,7 +44,9 @@ namespace Ea.Web.Logging
 
             HtmlDiv body = new HtmlDiv()
                 .AddCss(TableCssName.TableResponsive, SpacingCssName.MB1, FlexCssName.FlexGrow1)
+                .SetIsShowClientId(true)
                 .AppendTo<HtmlDiv>(Controls);
+
             Table table = Table.CreateFirst();
             body.Controls.Add(table);
             table.Responsive = false;
@@ -86,11 +89,23 @@ namespace Ea.Web.Logging
             // Start、End
             HtmlDiv dateInputGroup = new HtmlDiv().AddCss(InputGroupCssName.InputGroup, PositionCssName.PositionRelative)
                 .AppendTo<HtmlDiv>(Create<HtmlDiv>().AddCss(LayoutCssName.ColAuto).AppendTo(formInlinePanel.Controls).Controls);
-            new PropertyDateTimeInput<T>(nameof(AbstractLogFiltercondition.Start)) { EmptyInputEnable = true, EmptyInputValue = DateTimeUtil.MinValue }
+            new PropertyDateTimeInput<T>(nameof(AbstractLogFiltercondition.Start))
+                {
+                    EnableTime = true,
+                    Format = "yyyy-MM-dd HH:mm",
+                    EmptyInputEnable = true,
+                    EmptyInputValue = DateTimeType.Default.MinValue
+                }
                 .SetPlaceHolder(GetPropertyString<T>(nameof(AbstractLogFiltercondition.Start)))
                 .AppendTo(dateInputGroup.Controls);
             new HtmlSpan() { Content = "-" }.AddCss(InputGroupCssName.InputGroupText).AppendTo(dateInputGroup.Controls);
-            new PropertyDateTimeInput<T>(nameof(AbstractLogFiltercondition.End)) { EmptyInputEnable = true, EmptyInputValue = DateTimeUtil.MaxValue }
+            new PropertyDateTimeInput<T>(nameof(AbstractLogFiltercondition.End))
+                {
+                    EnableTime = true,
+                    Format = "yyyy-MM-dd HH:mm",
+                    EmptyInputEnable = true,
+                    EmptyInputValue = DateTimeType.Default.MaxValue
+                }
                 .SetPlaceHolder(GetPropertyString<T>(nameof(AbstractLogFiltercondition.End)))
                 .AppendTo(dateInputGroup.Controls);
 

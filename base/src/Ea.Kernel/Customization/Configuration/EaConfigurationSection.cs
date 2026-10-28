@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,11 +25,11 @@ namespace Ea.Customization.Configuration
         /// <summary>
         /// 
         /// </summary>
-        public DateTime ModifyTime
+        public DateTimeOffset ModifyTime
         {
             get;
             private set;
-        }
+        } = DateTimeOffset.MaxValue;
 
         /// <summary>
         /// 
@@ -38,7 +38,7 @@ namespace Ea.Customization.Configuration
         protected override sealed void DeserializeSection(XmlReader reader)
         {
             XmlElement xmlElement = XmlUtil.GetXmlElement(reader);
-            ModifyTime = XmlUtil.ReadAttrDateTime(xmlElement, nameof(ModifyTime), DateTime.MinValue);
+            ModifyTime = XmlUtil.ReadAttrDateTimeOffset(xmlElement, nameof(ModifyTime), DateTime.MaxValue);
             Load(xmlElement);
         }
 
@@ -67,7 +67,7 @@ namespace Ea.Customization.Configuration
             XmlNode rootNode = manager.EnsureNode(GetType(), SectionName);
             rootNode.RemoveAll();
 
-            ModifyTime = DateTimeUtil.Now();
+            ModifyTime = DateTimeOffset.Now;
             XmlUtil.AddAttribute(rootNode, nameof(ModifyTime), Plain.Serialize(ModifyTime));
             Serialize(runningContext, rootNode);
 

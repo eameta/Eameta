@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -65,7 +65,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¸¸½Úµã
+        /// çˆ¶èŠ‚ç‚¹
         /// </summary>
         public KeyTree<K, V> Parent
         {
@@ -99,7 +99,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡±¾½ÚµãÒÔÏÂ·ûºÏÌõ¼şµÄÈ«²¿½ÚµãÊıÁ¿
+        /// è·å–æœ¬èŠ‚ç‚¹ä»¥ä¸‹ç¬¦åˆæ¡ä»¶çš„å…¨éƒ¨èŠ‚ç‚¹æ•°é‡
         /// </summary>
         public int GetTotal(Predicate<KeyTree<K, V>> predicate)
         {
@@ -135,11 +135,11 @@ namespace Ea.Data
             {
                 return result;
             }
-            throw new ArgumentException(String.Format("ÕÒ²»µ½±êÊ¶Îª¡°{0}¡±µÄ½Úµã¡£", Util.ToString(keys)));
+            throw new ArgumentException(String.Format("æ‰¾ä¸åˆ°æ ‡è¯†ä¸ºâ€œ{0}â€çš„èŠ‚ç‚¹ã€‚", Util.ToString(keys)));
         }
 
         /// <summary>
-        /// ĞÂÔö
+        /// æ–°å¢
         /// </summary>
         /// <param name="value"></param>
         /// <param name="keys"></param>
@@ -153,12 +153,12 @@ namespace Ea.Data
                 return;
             }
 
-            // È·±£½ÚµãÉú³É
+            // ç¡®ä¿èŠ‚ç‚¹ç”Ÿæˆ
             EnsureGet(keys).Value = value;
         }
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨±êÊ¶µÄ½Úµã
+        /// åˆ é™¤æŒ‡å®šæ ‡è¯†çš„èŠ‚ç‚¹
         /// </summary>
         /// <param name="keys"></param>
         public void Remove(params K[] keys)
@@ -167,7 +167,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨±êÊ¶µÄ½Úµã
+        /// åˆ é™¤æŒ‡å®šæ ‡è¯†çš„èŠ‚ç‚¹
         /// </summary>
         /// <param name="keys"></param>
         public void Remove(IEnumerable<K> keys)
@@ -192,7 +192,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶µÄ½Úµã£¬ÕÒ²»µ½Ê±×Ô¶¯´´½¨
+        /// è·å–æŒ‡å®šè·¯å¾„çš„èŠ‚ç‚¹ï¼Œæ‰¾ä¸åˆ°æ—¶è‡ªåŠ¨åˆ›å»º
         /// </summary>
         /// <param name="keys"></param>
         /// <returns></returns>
@@ -209,7 +209,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Ö¸¶¨Â·¾¶µÄ½Úµã
+        /// å°è¯•è·å–æŒ‡å®šè·¯å¾„çš„èŠ‚ç‚¹
         /// </summary>
         /// <param name="keys"></param>
         /// <param name="tree"></param>
@@ -232,7 +232,7 @@ namespace Ea.Data
             return true;
         }
 
-        #region IEnumerable<KeyTree<K,V>> ³ÉÔ±
+        #region IEnumerable<KeyTree<K,V>> æˆå‘˜
 
         IEnumerator<KeyTree<K, V>> IEnumerable<KeyTree<K, V>>.GetEnumerator()
         {
@@ -241,7 +241,7 @@ namespace Ea.Data
 
         #endregion
 
-        #region IEnumerable ³ÉÔ±
+        #region IEnumerable æˆå‘˜
 
         IEnumerator IEnumerable.GetEnumerator()
         {
@@ -250,10 +250,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region Ê÷µÄÖĞĞò±éÀúÆ÷
+        #region æ ‘çš„ä¸­åºéå†å™¨
 
         /// <summary>
-        /// Ê÷µÄÖĞĞò±éÀúÆ÷
+        /// æ ‘çš„ä¸­åºéå†å™¨
         /// </summary>
         private sealed class Enumerator : IEnumerator<KeyTree<K, V>>
         {

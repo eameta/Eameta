@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -40,7 +40,7 @@ namespace Ea.Web.Responsive
         /// <param name="kernel"></param>
         internal ResponderMoldManager(Kernel kernel)
         {
-            // ÏìÓ¦ÕßÄ£¿é¹ÜÀíÆ÷ºÜÖØÒª£¬¾¡Á¿È·±£ÄÜÆô¶¯£¬·¢Éú´íÎóÊ±¼ÇÂ¼ÈÕÖ¾£¬È»ºóºöÂÔ
+            // å“åº”è€…æ¨¡å—ç®¡ç†å™¨å¾ˆé‡è¦ï¼Œå°½é‡ç¡®ä¿èƒ½å¯åŠ¨ï¼Œå‘ç”Ÿé”™è¯¯æ—¶è®°å½•æ—¥å¿—ï¼Œç„¶åå¿½ç•¥
             foreach (Type handlerType in kernel.Extension.SimpleClassOr(typeof(AbstractPageControl), typeof(AbstractHttpHandler), typeof(AbstractAsyncHttpHandler)).Types)
             {
                 try
@@ -56,7 +56,7 @@ namespace Ea.Web.Responsive
             pageDesignEntryType = kernel.Extension.SimpleClass(AddinTypes.Design | AddinTypes.Web, typeof (IPageDesignEntry)).GetFirst();
             presencePageCreationType = kernel.Extension.SimpleClass(AddinTypes.Design | AddinTypes.Web, typeof (IResponderPresencePageCreation)).GetFirst();
 
-            // °´ÏÔÊ¾ÃûÅÅĞò¿ÉÅäÖÃµÄÒ³ÃæÄ£°æ
+            // æŒ‰æ˜¾ç¤ºåæ’åºå¯é…ç½®çš„é¡µé¢æ¨¡ç‰ˆ
             ((List<ResponderMold>) configurables).Sort(delegate(ResponderMold mold1, ResponderMold mold2)
                                                         {
                                                             return string.Compare(mold1.GetDisplayName(kernel), mold2.GetDisplayName(kernel), true, CultureInfo.CurrentCulture);
@@ -97,7 +97,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨±êÊ¶µÄÏìÓ¦ÕßÄ£°æ£¬ÕÒ²»µ½Ê±Å×³öÒì³£
+        /// è·å–æŒ‡å®šæ ‡è¯†çš„å“åº”è€…æ¨¡ç‰ˆï¼Œæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="id"></param>
         internal ResponderMold Get(Comb id)
@@ -115,9 +115,9 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨ÀàĞÍµÄÏìÓ¦ÕßÄ£°æ£¬ÕÒ²»µ½Ê±Å×³öÒì³£
+        /// è·å–æŒ‡å®šç±»å‹çš„å“åº”è€…æ¨¡ç‰ˆï¼Œæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
-        /// <param name="type">Ò³ÃæÀàĞÍ</param>
+        /// <param name="type">é¡µé¢ç±»å‹</param>
         /// <returns></returns>
         internal ResponderMold Get(Type type)
         {
@@ -131,7 +131,7 @@ namespace Ea.Web.Responsive
                 return mold;
             }
 
-            // ¼ì²éÊÇ·ñÊÇ·ºĞÍÀàĞÍµÄÄÚÇ¶Àà£¬¸ø³ö¸üÃ÷È·µÄ´íÎóÌáÊ¾
+            // æ£€æŸ¥æ˜¯å¦æ˜¯æ³›å‹ç±»å‹çš„å†…åµŒç±»ï¼Œç»™å‡ºæ›´æ˜ç¡®çš„é”™è¯¯æç¤º
             if (type.IsNested && type.DeclaringType.IsGenericType)
             {
                 throw new CodeException(string.Format("{0} shoudn't be nested in generic type {1}.", type, type.DeclaringType));
@@ -152,7 +152,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Ö¸¶¨±¾µØÂ·¾¶µÄÏìÓ¦ÕßÄ£°æ£¬ÕÒ²»µ½Ê±·µ»Ø¼Ù
+        /// å°è¯•è·å–æŒ‡å®šæœ¬åœ°è·¯å¾„çš„å“åº”è€…æ¨¡ç‰ˆï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›å‡
         /// </summary>
         /// <param name="responderType"></param>
         /// <param name="mold"></param>
@@ -166,7 +166,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Ö¸¶¨±¾µØÂ·¾¶µÄÏìÓ¦ÕßÄ£°æ£¬ÕÒ²»µ½Ê±·µ»Ø¼Ù
+        /// å°è¯•è·å–æŒ‡å®šæœ¬åœ°è·¯å¾„çš„å“åº”è€…æ¨¡ç‰ˆï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›å‡
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="mold"></param>
@@ -189,7 +189,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// »ñÈ¡ËùÓĞ¿ÉÅäÖÃµÄÒ³ÃæÄ£°æ
+        /// è·å–æ‰€æœ‰å¯é…ç½®çš„é¡µé¢æ¨¡ç‰ˆ
         /// </summary>
         /// <value> </value>
         internal IList<ResponderMold> Configurables
@@ -198,7 +198,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// »ñÈ¡ËùÓĞAPIÒ³ÃæÄ£°æ
+        /// è·å–æ‰€æœ‰APIé¡µé¢æ¨¡ç‰ˆ
         /// </summary>
         /// <value> </value>
         internal IList<ResponderMold> Apis
@@ -207,7 +207,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// »ñÈ¡ËùÓĞµ¥Êı¾İÒ³Ãæ¶¨Î»
+        /// è·å–æ‰€æœ‰å•æ•°æ®é¡µé¢å®šä½
         /// </summary>
         /// <value> </value>
         internal IList<ResponderMold> EdataLocalizers

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -68,11 +68,12 @@ public sealed class MemoryCache : ITaggedCache
     /// <param name="key"></param>
     /// <param name="data"></param>
     /// <param name="tags"></param>
-    public void Set(string key, byte[] data, ICollection<string> tags)
+    /// <param name="expiration"></param>
+    public void Set(string key, byte[] data, ICollection<string> tags, TimeSpan? expiration = null)
     {
         ArgumentValidation.CheckNull(nameof(key), key);
         ArgumentValidation.CheckNull(nameof(data), data);
-        impl.Set(key, data, data.Length, tags);
+        impl.Set(key, data, data.Length, tags, expiration);
     }
 
     /// <summary>

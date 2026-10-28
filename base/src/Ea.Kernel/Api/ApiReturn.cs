@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -40,15 +40,6 @@ namespace Ea.Api
     public abstract class ApiReturn
     {
         /// <summary>
-        /// 是否有错误
-        /// </summary>
-        public bool HasErr
-        {
-            get { return ErrId != Comb.Empty || !String.IsNullOrEmpty(ErrMsg); }
-            set { }
-        }
-
-        /// <summary>
         /// 错误主键
         /// </summary>
         public Comb ErrId
@@ -60,7 +51,18 @@ namespace Ea.Api
         /// <summary>
         /// 错误信息
         /// </summary>
+        [XmlIgnoreValue("")]
         public string ErrMsg
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 错误详情
+        /// </summary>
+        [XmlIgnoreValue("")]
+        public string ErrDetail
         {
             get;
             set;
@@ -87,52 +89,26 @@ namespace Ea.Api
         /// <returns></returns>
         public static string BuildJsonErrorWithoutKenerl(Exception ex)
         {
-            JsonDictionary root = new JsonDictionary();
-            root.Add(nameof(HasErr), true);
-            root.Add(nameof(ErrMsg), ex.Message);
+            JsonObject root = new JsonObject();
+            root.AddValue(nameof(ErrMsg), ex.Message);
             Comb exceptionId;
             if (Util.TryGetTypeFixedId(ex.GetType(), out exceptionId))
             {
-                root.Add(nameof(ErrId), exceptionId.ToString());
+                root.AddValue(nameof(ErrId), exceptionId.ToString());
             }
-            return root.ToString();
+            return root.ToJsonString();
         }
 
         /// <summary>
-        /// 在不依赖Kernel情况下构建一个异常信息返回
+        /// 构建一个异常信息返回
         /// </summary>
-        /// <param name="ex"></param>
+        /// <param name="msg"></param>
         /// <returns></returns>
-        public static string BuildXmlErrorWithoutKenerl(Exception ex)
+        public static JsonObject BuildJsonError(string msg)
         {
-            EncodingStringWriter actualWriter = new EncodingStringWriter();
-            XmlWriter writer = XmlUtil.CreateWriter(actualWriter, 0);
-
-            writer.WriteStartElement(nameof(ApiStringReturn));
-
-            // HasErr
-            writer.WriteStartElement(nameof(HasErr));
-            writer.WriteString(true.ToString());
-            writer.WriteEndElement();
-
-            // ErrMsg
-            writer.WriteStartElement(nameof(ErrMsg));
-            writer.WriteCData(ex.Message);
-            writer.WriteEndElement();
-
-            // ErrId
-            Comb exceptionId;
-            if (Util.TryGetTypeFixedId(ex.GetType(), out exceptionId))
-            {
-                writer.WriteStartElement(nameof(ErrId));
-                writer.WriteCData(exceptionId.ToString());
-                writer.WriteEndElement();
-            }
-
-            writer.WriteEndElement();
-
-            writer.Flush();
-            return actualWriter.ToString();
+            JsonObject root = new JsonObject();
+            root.AddValue(nameof(ErrMsg), msg);
+            return root;
         }
 
         /// <summary>
@@ -162,5 +138,24 @@ namespace Ea.Api
             return builder.ToString();
         }
 
+        /// <summary>
+        /// 构建一个异常信息返回
+        /// </summary>
+        /// <param name="msg"></param>
+        /// <returns></returns>
+        public static string BuildHtmlError(string msg)
+        {
+            StringBuilder builder = new StringBuilder().AppendLine("<!DOCTYPE html>");
+            builder.Append("<html><head><title>")
+                .Append(HttpUtil.HtmlEncode(msg))
+                .Append("</title></head><body>");
+
+            // ErrMsg
+            builder.Append("<p>").Append("异常描述：").Append(HttpUtil.HtmlEncode(msg)).AppendLine("</p>");
+
+            builder.Append("</body></html>");
+
+            return builder.ToString();
+        }
     }
 }

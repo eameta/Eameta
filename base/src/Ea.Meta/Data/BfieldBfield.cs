@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,6 +39,10 @@ public sealed class BfieldBfield : AbstractCombBfield
     protected override string InnerFormat(IRunningContext runningContext, Edata data, string formatString)
     {
         Comb bfieldId = data.GetComb(EntityFieldName);
-        return runningContext.Service<IBentityService>().GetBfield<Bfield>(bfieldId).GetFullDisplayName(runningContext);
+        if (bfieldId.IsEmpty || !runningContext.Service<IBentityService>().TryGetBfield(bfieldId, out Bfield bfield))
+        {
+            return runningContext.GetString(UsualText.NotFoundBrackets);
+        }
+        return bfield.GetFullDisplayName(runningContext);
     }
 }

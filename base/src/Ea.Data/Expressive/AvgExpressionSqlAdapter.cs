@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,7 +25,7 @@ namespace Ea.Data.Expressive
     sealed class AvgExpressionSqlAdapter: AbstractExpressionSqlAdapter
     {
         /// <summary>
-        /// 获取基础数据类型
+        /// 鑾峰彇鍩虹鏁版嵁绫诲瀷
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -37,7 +37,7 @@ namespace Ea.Data.Expressive
         }
 
         /// <summary>
-        /// 生成SQL语句
+        /// 鐢熸垚SQL璇彞
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>

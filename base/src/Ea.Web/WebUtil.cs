@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -31,6 +31,11 @@ namespace Ea.Web
         /// 常用参数 - 局部刷新面板(PartialPanel)的ClientId
         /// </summary>
         public const string QUERY_PARAM_PPCI = "_ppci_";
+
+        /// <summary>
+        /// 常用参数 - 用于内嵌script和style的nonce值
+        /// </summary>
+        public const string QUERY_PARAM_NONCE = "_noncea_";
 
         /// <summary>
         /// 常用参数 - 历史页，允许多个（为当前页增加历史，当返回时会转到历史页）

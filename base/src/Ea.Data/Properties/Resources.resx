@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -287,6 +287,9 @@
   <data name="Property_Ea_Data_DataConfiguration_LogThresholdMilliseconds" xml:space="preserve">
     <value>SQL日志阈值(ms)</value>
   </data>
+  <data name="Property_Ea_Data_DataConfigurationSection_SkipSchemaSynchronization" xml:space="preserve">
+    <value>跳过数据架构同步</value>
+  </data>
   <data name="Property_Ea_Data_Driver_AbstractConnectionString_CommandTimeout" xml:space="preserve">
     <value>命令超时时长(秒)</value>
   </data>
@@ -349,6 +352,9 @@
   </data>
   <data name="Property_Ea_Data_EntityField_Name" xml:space="preserve">
     <value>字段名</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Rounding" xml:space="preserve">
+    <value>小数舍入方式</value>
   </data>
   <data name="Property_Ea_Data_EntityField_Unique" xml:space="preserve">
     <value>唯一约束</value>
@@ -469,7 +475,7 @@
     <value>表数据</value>
   </data>
   <data name="Type_Ea_Data_EdataTable" xml:space="preserve">
-    <value>表列数据</value>
+    <value>表数据表</value>
   </data>
   <data name="Type_Ea_Data_Entity" xml:space="preserve">
     <value>实体</value>
@@ -576,4 +582,320 @@
   <data name="Property_Ea_Data_TableInfo_UnusedSpace" xml:space="preserve">
     <value>未用空间大小</value>
   </data>
+  <data name="Type_Ea_Data_EdataTree" xml:space="preserve">
+    <value>表数据树</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_AvgExpression" xml:space="preserve">
+    <value>平均值</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_AvgExpression" xml:space="preserve">
+    <value>**Avg**(*argument*)
+
+对一组数据求平均值（聚合汇总），返回所有记录中指定表达式值的平均值。
+- 返回值：*高精度* 聚合求得的平均值
+- argument *表达式* 参与求平均值的表达式</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_ConditionalJoinExpression" xml:space="preserve">
+    <value>条件关联</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_ConditionalJoinExpression" xml:space="preserve">
+    <value>**ConditionalJoin**(*joinPrefix*, *joinCondition*, *condition*)
+
+条件关联，除常规的连接条件外还有补充条件的连接，另外也有针对子句的Where条件。该表达式不支持运行时估值，仅用于查询。
+- 返回值：*布尔* 关联条件结果（仅用于查询，不支持估值）
+- joinPrefix *文本* 关联前缀
+- joinCondition *表达式* 关联补充条件
+- condition *表达式* Where条件</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_CountExpression" xml:space="preserve">
+    <value>计数</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_CountExpression" xml:space="preserve">
+    <value>**Count**
+
+对一组数据计数（聚合汇总），返回记录总数。
+- 返回值：*整数* 聚合得到的记录数</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_MaxExpression" xml:space="preserve">
+    <value>最大值</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_MaxExpression" xml:space="preserve">
+    <value>**Max**(*argument*)
+
+对一组数据求最大值（聚合汇总），返回所有记录中指定表达式值的最大值。
+- 返回值：*任何值* 聚合得到的最大值（类型与参数一致）
+- argument *表达式* 参与求最大值的表达式</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_MinExpression" xml:space="preserve">
+    <value>最小值</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_MinExpression" xml:space="preserve">
+    <value>**Min**(*argument*)
+
+对一组数据求最小值（聚合汇总），返回所有记录中指定表达式值的最小值。
+- 返回值：*任何值* 聚合得到的最小值（类型与参数一致）
+- argument *表达式* 参与求最小值的表达式</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_SumExpression" xml:space="preserve">
+    <value>求和</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_SumExpression" xml:space="preserve">
+    <value>**Sum**(*argument*)
+
+对一组数据求和（聚合汇总），返回所有记录中指定表达式值的总和。
+- 返回值：*高精度* 聚合得到的总和
+- argument *表达式* 参与求和的表达式</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_DataLoad" xml:space="preserve">
+    <value>默认加载数据</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_OrdinalFieldName" xml:space="preserve">
+    <value>顺序字段</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_OrdinalField" xml:space="preserve">
+    <value>顺序字段</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTagManager_NotFoundByName" xml:space="preserve">
+    <value>找不到名称为“{0}”的表标签。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Entity_Schema" xml:space="preserve">
+    <value>实体：平台元数据的表单元，一个实体对应数据库里的一张表或视图。
+字段（Fields）定义列；连接（Sicites/Bicites/IntCites）、子表（Children）、树形配置（Tree）与索引挂在实体下。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdFieldName_Schema" xml:space="preserve">
+    <value>整数主键字段名，用于需要紧凑整数键的表；与 IdFieldName 不同时配置。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdEmpty_Schema" xml:space="preserve">
+    <value>整数主键的空值，默认 0（即不允许空值）。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdLowerLimit_Schema" xml:space="preserve">
+    <value>整数键下限值，即分配整数主键时的起始值。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdUpperLimit_Schema" xml:space="preserve">
+    <value>整数键上限值，超过后不再分配，用于控制取值范围。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_TokenFieldName_Schema" xml:space="preserve">
+    <value>标志字段名（体现数据版本的字段），与 IsUpdatingWithCheckVersion 配合用于更新时的并发校验。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberFieldName_Schema" xml:space="preserve">
+    <value>流水号字段名，承载自动增长的流水号，最大流水号由平台维护。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberRecycling_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时流水号随运行上下文结束被释放，下次重新查询。会频繁查询数据库，数据量大的表不建议启用。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IsConstant_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时该表作为只读常量，数据不可编辑且会随元数据一起导出。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ConstantIgnoreFieldNames_Schema" xml:space="preserve">
+    <value>只读例外字段集合：导出常量数据时这些字段的值为空。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_EnableLogger_Schema" xml:space="preserve">
+    <value>是否记录该表的数据变更日志；省略即不记录。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Type_Schema" xml:space="preserve">
+    <value>实体类型，取值域为 EntityType；决定该实体是物理表还是视图，以及能否承载连接与子表。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Tags_Schema" xml:space="preserve">
+    <value>所属标签集合，按 EntityTag 的标签名引用。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_DefaultOrders_Schema" xml:space="preserve">
+    <value>默认排序；查询未指定排序时按此排序。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Fields_Schema" xml:space="preserve">
+    <value>字段集合，即该实体在数据库中对应的列定义。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Sicites_Schema" xml:space="preserve">
+    <value>单表连接集合（多对一 / 一对一）。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Bicites_Schema" xml:space="preserve">
+    <value>多表连接集合（一对多）。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntCites_Schema" xml:space="preserve">
+    <value>整数键连接集合，用于字典类目标表。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Children_Schema" xml:space="preserve">
+    <value>子表集合，定义该实体与子实体的从属关系。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Tree_Schema" xml:space="preserve">
+    <value>树形配置，本实体作为树形表时的树编码与层级设置。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Writable_Schema" xml:space="preserve">
+    <value>省略即 false；为 false 时该表只读，平台不会写出数据。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryEntityName_Schema" xml:space="preserve">
+    <value>视图主表实体名，视图数据按该主表的一对多关系展开。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryCondition_Schema" xml:space="preserve">
+    <value>视图主表条件表达式，用于筛选视图的来源数据。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ShortKey_Schema" xml:space="preserve">
+    <value>短键：面向 AI 暴露的别名，用来隐藏真实表名。没有短键表示该表是自动生成的，可忽略；Id 太长，Sn 会暴露表的数量。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityItem_Schema" xml:space="preserve">
+    <value>实体项：实体下各类成员的公共基类，提供名称（Name）与所属实体（Parent）等公共信息。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityItem_Name_Schema" xml:space="preserve">
+    <value>名称：同一父级下必须唯一；实体字段的名称同时就是数据库列名。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityField_Schema" xml:space="preserve">
+    <value>实体字段：DataType 决定该字段对应的数据库列类型，Nullable 决定该列是否可空（NOT NULL）。
+字段名（Name）与所属实体共同决定列名，同一实体下字段名必须唯一。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_DataType_Schema" xml:space="preserve">
+    <value>字段的数据类型；平台按 DataType.ToString 写出字面量，例如 Comb、String(50)、Decimal(19,2)、DateTime(High)。当前站点可用的类型有：{0}。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Nullable_Schema" xml:space="preserve">
+    <value>省略即 false；为 false 时该列不可空（NOT NULL）。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_InitialValue_Schema" xml:space="preserve">
+    <value>省略即空字符串：该列没有初始值。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Unique_Schema" xml:space="preserve">
+    <value>省略即 false；为 false 时该字段不参与唯一约束，配合 UniquePartners 可组成联合唯一。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniquePartners_Schema" xml:space="preserve">
+    <value>唯一约束的补充成员字段名集合，与 Unique 一起构成联合唯一约束。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_IsUpdatingWithOffset_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时更新按偏移方式累加，只能用于数值字段。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_IsUpdatingWithCheckVersion_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时更新会校验数据版本（有版本号时校验版本号，没有版本号时比对旧数据）。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_IsTrim_Schema" xml:space="preserve">
+    <value>省略即 true；为 true 时去掉首尾空白，只针对短文本。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_CharInputFilterType_Schema" xml:space="preserve">
+    <value>字符过滤器类型名，决定该字段对非法字符的过滤方式；留空取短字符串的默认过滤。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Rounding_Schema" xml:space="preserve">
+    <value>小数舍入方式；留空时取全局设置（Global.DecimalRounding），最后退回平台默认的银行家舍入。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_ForceMultiple_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时短文本也强制支持多行输入，长数据默认支持。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_LinkedFieldName_Schema" xml:space="preserve">
+    <value>同步存储的实体字段名：该字段的值跟随目标字段一起写入。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_ShortKey_Schema" xml:space="preserve">
+    <value>短键：面向 AI 暴露的别名，用来隐藏真实列名。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Expression_Schema" xml:space="preserve">
+    <value>表达式：字段的值由表达式计算得到，视图字段常见。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityIndex_Schema" xml:space="preserve">
+    <value>实体索引：在实体的物理表上建立索引；键字段与包含列都按实体字段名引用。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_EntityName_Schema" xml:space="preserve">
+    <value>所属实体名：索引建立在该实体的物理表上。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Fields_Schema" xml:space="preserve">
+    <value>索引键字段集合，逐项按实体字段名引用。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Includes_Schema" xml:space="preserve">
+    <value>包含列（非键列）名称集合，按实体字段名引用。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityTree_Schema" xml:space="preserve">
+    <value>树形配置：把实体当作树形表使用，树编码、层级与子节点计数都存放在实体字段中。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_ParentSiciteName_Schema" xml:space="preserve">
+    <value>父级单表连接名：指向本实体中表示上级节点的连接。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_TreecodeFieldName_Schema" xml:space="preserve">
+    <value>树编码字段名，即承载层级编码的实体字段。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_ChildCountFieldName_Schema" xml:space="preserve">
+    <value>子节点计数字段名，即承载直接子节点数量的实体字段。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_LevelFieldName_Schema" xml:space="preserve">
+    <value>层级字段名，即承载节点层级序号的实体字段。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_MaxLevel_Schema" xml:space="preserve">
+    <value>最大层级数，超过后不再向下建树。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_TreecodeSectionSize_Schema" xml:space="preserve">
+    <value>树编码每层的位数，编码按层切分。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_Spread_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时把树形数据展开到扩展实体表，扩展实体由 SpreadEntityName 指定。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_SpreadId_Schema" xml:space="preserve">
+    <value>扩展实体（承载展开后数据）的标识。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_SpreadEntityName_Schema" xml:space="preserve">
+    <value>扩展实体名：树形数据展开后写入该实体。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_FilterSiciteName_Schema" xml:space="preserve">
+    <value>筛选项（单表连接名）：树只显示该连接筛选后的节点。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityTag_Schema" xml:space="preserve">
+    <value>实体标签：给实体分类用的层级标签，实体通过 Tags 按标签名引用。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_LocalName_Schema" xml:space="preserve">
+    <value>本地名称，即与显示名对应的本语言名称。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_Parent_Schema" xml:space="preserve">
+    <value>父标签名称，用来组成标签树；根标签留空。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_ShortKey_Schema" xml:space="preserve">
+    <value>短键：面向 AI 暴露的别名，用来隐藏标签标识。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityChild_Schema" xml:space="preserve">
+    <value>子实体：主表与子表之间的从属关系，子表数据随主表一起加载与编辑。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildEntityName_Schema" xml:space="preserve">
+    <value>子实体名：本关系指向的子表实体。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildSiciteName_Schema" xml:space="preserve">
+    <value>子表连接名：主表到子表所使用的连接。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_DataLoad_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时不整体加载子表数据（不改用子表编辑，改用查询方式取数，避免在内存中处理大子表）。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_OrdinalFieldName_Schema" xml:space="preserve">
+    <value>顺序数字段名：子表实体中承载顺序数的字段，建议 decimal(30,15)。顺序数从 1 开始升序，插入或移动时可在相邻顺序数之间取均值，因此字段要支持小数。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityCite_Schema" xml:space="preserve">
+    <value>实体连接：主表与目标表之间的连接关系，包括单表连接、多表连接与整数键连接。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityCite_SkipCitingCheck_Schema" xml:space="preserve">
+    <value>省略即 false；为 true 时跳过引用检查，删除目标数据时不做引用校验。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityIdCite_Schema" xml:space="preserve">
+    <value>标识连接：按标识（Id）关联目标表的连接。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIdCite_LocalIdFieldName_Schema" xml:space="preserve">
+    <value>本地标识字段名：主表上承载目标标识的字段。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntitySicite_Schema" xml:space="preserve">
+    <value>单表连接：主表的一条数据对应目标表的一条数据，即多对一或一对一。</value>
+  </data>
+  <data name="Property_Ea_Data_EntitySicite_TargetEntityName_Schema" xml:space="preserve">
+    <value>目标实体名：连接指向的实体。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityBicite_Schema" xml:space="preserve">
+    <value>多表连接：主表的一条数据按连接项集合（Items）对应目标表的多条数据。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_Items_Schema" xml:space="preserve">
+    <value>连接项集合：逐项给出本地目标字段与目标表字段的对应关系。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_LocalTargetFieldName_Schema" xml:space="preserve">
+    <value>本地目标字段名：主表上参与该连接的字段。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_TargetTags_Schema" xml:space="preserve">
+    <value>目标标签集合：按标签筛选该连接的目标表数据。</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityIntCite_Schema" xml:space="preserve">
+    <value>整数键连接：按整数键关联目标表的连接，用于字典类目标表。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIntCite_LocalIdFieldName_Schema" xml:space="preserve">
+    <value>本地标识字段名：主表上承载目标整数键的字段。</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIntCite_TargetEntityName_Schema" xml:space="preserve">
+    <value>目标实体名：连接指向的字典实体。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IdFieldName_Schema" xml:space="preserve">
+    <value>主键字段名，取本实体 Fields 中的字段名；视图或只读表可以留空，此时平台不自动分配主键。</value>
+  </data>
+
 </root>

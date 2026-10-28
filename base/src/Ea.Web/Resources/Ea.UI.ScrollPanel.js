@@ -1,5 +1,5 @@
 ﻿/**
-滚动面板，支持table、ul和ol
+自动滚动面板，用于大屏展示，支持table、ul和ol
 @class $.eaScrollPanel
 */
 (function ($) {

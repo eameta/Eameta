@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,6 +13,7 @@ using Ea.Authentication;
 using Ea.Data.Driver;
 using Ea.Web.UI;
 using System;
+using System.Text.Json.Nodes;
 using System.Xml;
 
 namespace Ea.Web
@@ -119,10 +120,10 @@ namespace Ea.Web
                 .JQuery(diagnosisAccessCodeInput).Append(".val(Ea.shuffle(").String(Comb.NewComb().ToString()).Append("))")
                 .ToString());
 
-            XmlDocument xmlDoc = DataContext.Get<XmlDocument>();
-            XmlElement root = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME);
+            JsonObject jsonRoot = DataContext.Get<JsonObject>();
+            JsonObject jsonEa = jsonRoot[EaConfigurationSection.SECTION_NAME].AsObject();
 
-            EaConfigurationSection section = new EaConfigurationSection(root);
+            EaConfigurationSection section = new EaConfigurationSection(jsonEa);
 
             designableInput.InitialChecked = section.Designable;
             skipMetaErrorInput.InitialChecked = section.SkipMetaError;
@@ -138,17 +139,26 @@ namespace Ea.Web
         /// <param name="prodromal"></param>
         protected override void CollectControl(bool prodromal)
         {
-            XmlDocument xmlDoc = DataContext.Get<XmlDocument>();
-            XmlElement root = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME);
+            JsonObject jsonRoot = DataContext.Get<JsonObject>();
+            JsonObject jsonEa = jsonRoot[EaConfigurationSection.SECTION_NAME].AsObject();
 
-            XmlUtil.SetAttribute(root, nameof(EaConfigurationSection.Designable), designableInput.IsChecked().ToString().ToLower());
-            XmlUtil.SetAttribute(root, nameof(EaConfigurationSection.SkipMetaError), skipMetaErrorInput.IsChecked().ToString().ToLower());
-            XmlUtil.SetAttribute(root, nameof(EaConfigurationSection.Beta), betaInput.IsChecked().ToString().ToLower());
-            XmlUtil.SetAttribute(root, nameof(EaConfigurationSection.Debug), debugInput.IsChecked().ToString().ToLower());
+            jsonEa[nameof(EaConfigurationSection.Designable)] = JsonValue.Create(designableInput.IsChecked());
+            jsonEa[nameof(EaConfigurationSection.SkipMetaError)] = JsonValue.Create(skipMetaErrorInput.IsChecked());
+            jsonEa[nameof(EaConfigurationSection.Beta)] = JsonValue.Create(betaInput.IsChecked());
+            jsonEa[nameof(EaConfigurationSection.Debug)] = JsonValue.Create(debugInput.IsChecked());
             // 备注
-            XmlUtil.SetAttribute(root, nameof(EaConfigurationSection.Comment), commentInput.GetPostBackValue());
+            jsonEa[nameof(EaConfigurationSection.Comment)] = JsonValue.Create(commentInput.GetPostBackValue());
 
-            XmlElement authentication = XmlUtil.EnsureElement(root, nameof(EaConfigurationSection.Authentication));
+            JsonObject jsonAuthentication;
+            if (jsonEa.ContainsKey(nameof(EaConfigurationSection.Authentication)))
+            {
+                jsonAuthentication = jsonEa[nameof(EaConfigurationSection.Authentication)].AsObject();
+            }
+            else
+            {
+                jsonEa[nameof(EaConfigurationSection.Authentication)] = (jsonAuthentication = new JsonObject());
+            }
+
             string diagnosisAccessCode = diagnosisAccessCodeInput.GetPostBackValue();
             if (!string.IsNullOrEmpty(diagnosisAccessCode))
             {
@@ -157,7 +167,7 @@ namespace Ea.Web
                     throw new ValidatingException("诊断码至少4位，请重新设置！");
                 }
             }
-            XmlUtil.SetAttribute(authentication, nameof(AuthenticationProperties.DiagnosisAccessCode), diagnosisAccessCode);
+            jsonAuthentication[nameof(AuthenticationProperties.DiagnosisAccessCode)] = JsonValue.Create(diagnosisAccessCode);
         }
     }
 }

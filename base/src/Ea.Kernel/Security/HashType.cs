@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,43 +21,43 @@ namespace Ea.Security
     public enum HashType
     {
         /// <summary>
-        /// Êä³ö128bits£¬16bytes£¬ÓÃBase32Ñ¹ËõÎª26×Ö·û£¨128/5£©
+        /// è¾“å‡º128bitsï¼Œ16bytesï¼Œç”¨Base32å‹ç¼©ä¸º26å­—ç¬¦ï¼ˆ128/5ï¼‰
         /// </summary>
         Md5,
         /// <summary>
-        /// Êä³ö160bits£¬20bytes£¬ÓÃBase32Ñ¹ËõÎª32×Ö·û£¨160/5£©
+        /// è¾“å‡º160bitsï¼Œ20bytesï¼Œç”¨Base32å‹ç¼©ä¸º32å­—ç¬¦ï¼ˆ160/5ï¼‰
         /// </summary>
         Sha1,
         /// <summary>
-        /// Êä³ö256bits£¬32bytes£¬ÓÃBase32Ñ¹ËõÎª52×Ö·û£¨256/5£©
+        /// è¾“å‡º256bitsï¼Œ32bytesï¼Œç”¨Base32å‹ç¼©ä¸º52å­—ç¬¦ï¼ˆ256/5ï¼‰
         /// </summary>
         Sha256,
         /// <summary>
-        /// Êä³ö224bits£¬28bytes£¬ÓÃBase32Ñ¹ËõÎª45×Ö·û£¨224/5£©
+        /// è¾“å‡º224bitsï¼Œ28bytesï¼Œç”¨Base32å‹ç¼©ä¸º45å­—ç¬¦ï¼ˆ224/5ï¼‰
         /// </summary>
         Sha3_224,
         /// <summary>
-        /// Êä³ö256bits£¬32bytes£¬ÓÃBase32Ñ¹ËõÎª52×Ö·û£¨256/5£©
+        /// è¾“å‡º256bitsï¼Œ32bytesï¼Œç”¨Base32å‹ç¼©ä¸º52å­—ç¬¦ï¼ˆ256/5ï¼‰
         /// </summary>
         Sha3_256,
         /// <summary>
-        /// Êä³ö384bits£¬48bytes£¬ÓÃBase32Ñ¹ËõÎª77×Ö·û£¨384/5£©
+        /// è¾“å‡º384bitsï¼Œ48bytesï¼Œç”¨Base32å‹ç¼©ä¸º77å­—ç¬¦ï¼ˆ384/5ï¼‰
         /// </summary>
         Sha3_384,
         /// <summary>
-        /// Êä³ö512bits£¬64bytes£¬ÓÃBase32Ñ¹ËõÎª103×Ö·û£¨512/5£©
+        /// è¾“å‡º512bitsï¼Œ64bytesï¼Œç”¨Base32å‹ç¼©ä¸º103å­—ç¬¦ï¼ˆ512/5ï¼‰
         /// </summary>
         Sha3_512,
         /// <summary>
-        /// Êä³ö384bits£¬48bytes£¬ÓÃBase32Ñ¹ËõÎª77×Ö·û£¨384/5£©
+        /// è¾“å‡º384bitsï¼Œ48bytesï¼Œç”¨Base32å‹ç¼©ä¸º77å­—ç¬¦ï¼ˆ384/5ï¼‰
         /// </summary>
         Sha384,
         /// <summary>
-        /// Êä³ö512bits£¬64bytes£¬ÓÃBase32Ñ¹ËõÎª103×Ö·û£¨512/5£©
+        /// è¾“å‡º512bitsï¼Œ64bytesï¼Œç”¨Base32å‹ç¼©ä¸º103å­—ç¬¦ï¼ˆ512/5ï¼‰
         /// </summary>
         Sha512,
         /// <summary>
-        /// ¹úÃÜSM3£¬Êä³ö256bits£¬32bytes£¬ÓÃBase32Ñ¹ËõÎª52×Ö·û£¨256/5£©
+        /// å›½å¯†SM3ï¼Œè¾“å‡º256bitsï¼Œ32bytesï¼Œç”¨Base32å‹ç¼©ä¸º52å­—ç¬¦ï¼ˆ256/5ï¼‰
         /// </summary>
         Sm3
     }

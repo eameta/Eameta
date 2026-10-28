@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Text;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ÓÃÓÚ±í´ïÊ½×ª»»µÄ×ª»»Æ÷
+    /// ç”¨äºè¡¨è¾¾å¼è½¬æ¢çš„è½¬æ¢å™¨
     /// </summary>
     public sealed class ExpressionResourceChanging
     {
@@ -37,11 +37,11 @@ namespace Ea.Expressive
         /// <returns></returns>
         public Expression Change(Expression expression)
         {
-            // ´¦Àí±äÁ¿
+            // å¤„ç†å˜é‡
             VariableExpression variableExpression = expression as VariableExpression;
             if (variableExpression != null)
             {
-                // À´Ô´¸ÄÃû
+                // æ¥æºæ”¹å
                 string newSourcePrefix;
                 if (SourceChangings.TryGetValue(variableExpression.VariableName.SourcePrefix, out newSourcePrefix))
                 {

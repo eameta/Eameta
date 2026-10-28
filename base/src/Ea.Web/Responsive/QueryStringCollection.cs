@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -78,10 +78,10 @@ namespace Ea.Web.Responsive
             return name != null && dictionary.ContainsKey(name);
         }
 
-        #region ³õÊ¼»¯Êı¾İ×ÊÔ´
+        #region åˆå§‹åŒ–æ•°æ®èµ„æº
 
         /// <summary>
-        /// ³õÊ¼»¯Êı¾İ×ÊÔ´
+        /// åˆå§‹åŒ–æ•°æ®èµ„æº
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="responderMold"></param>
@@ -148,7 +148,7 @@ namespace Ea.Web.Responsive
             }
         }
 
-        #region IEnumerable<QueryString> ³ÉÔ±
+        #region IEnumerable<QueryString> æˆå‘˜
 
         /// <summary>
         /// 
@@ -161,7 +161,7 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region IEnumerable ³ÉÔ±
+        #region IEnumerable æˆå‘˜
 
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
         {

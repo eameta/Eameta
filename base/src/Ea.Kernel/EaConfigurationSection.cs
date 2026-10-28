@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,19 +18,21 @@ using Ea.Properties;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
+using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Serialization;
 
 namespace Ea
 {
     /// <summary>
-    /// »ù±¾ÅäÖÃ
+    /// åŸºæœ¬é…ç½®
     /// </summary>
     /// <remarks>
-    /// ±¾ÀàĞÍµÄ±àĞ´ĞèÒªÌØ±ğ×¢ÒâÒ»µã£º
-    /// ±¾ÀàĞÍÒÔ¼°³ÉÔ±ÀàĞÍÖĞ¶¼²»Òªµ÷ÓÃEa.Log£¨¾²Ì¬µ÷ÓÃÒ²²»ĞĞ£©£¬Ò²²»Òªµ÷ÓÃÈÎºÎº¬ÓĞEa.LogµÄÀàĞÍ¡£
-    /// ÒòÎªEa.LogÒÀÀµ±¾ÀàĞÍ£¬Èç¹û±¾ÀàĞÍµ÷ÓÃEa.Log»òµ÷ÓÃÁËº¬ÓĞLog£¨¾²Ì¬µ÷ÓÃ£©µÄÆäËüÀàĞÍ£¬¾Íµ¼ÖÂ¾²Ì¬³õÊ¼»¯Ê±µÄÑ­»·ÒÀÀµ´íÎó¡£
+    /// æœ¬ç±»å‹çš„ç¼–å†™éœ€è¦ç‰¹åˆ«æ³¨æ„ä¸€ç‚¹ï¼š
+    /// æœ¬ç±»å‹ä»¥åŠæˆå‘˜ç±»å‹ä¸­éƒ½ä¸è¦è°ƒç”¨Ea.Logï¼ˆé™æ€è°ƒç”¨ä¹Ÿä¸è¡Œï¼‰ï¼Œä¹Ÿä¸è¦è°ƒç”¨ä»»ä½•å«æœ‰Ea.Logçš„ç±»å‹ã€‚
+    /// å› ä¸ºEa.Logä¾èµ–æœ¬ç±»å‹ï¼Œå¦‚æœæœ¬ç±»å‹è°ƒç”¨Ea.Logæˆ–è°ƒç”¨äº†å«æœ‰Logï¼ˆé™æ€è°ƒç”¨ï¼‰çš„å…¶å®ƒç±»å‹ï¼Œå°±å¯¼è‡´é™æ€åˆå§‹åŒ–æ—¶çš„å¾ªç¯ä¾èµ–é”™è¯¯ã€‚
     /// </remarks>
     public sealed class EaConfigurationSection: IConfigurationInitialization
     {
@@ -76,61 +78,50 @@ namespace Ea
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="section"></param>
-        public EaConfigurationSection(XmlNode section)
+        /// <param name="jsonRoot"></param>
+        public EaConfigurationSection(JsonObject jsonRoot)
         {
-            if (section.Attributes != null)
+            if (jsonRoot == null)
             {
-                Beta = section.Attributes[nameof(Beta)] != null
-                          && string.Equals(section.Attributes[nameof(Beta)].Value, Boolean.TrueString, StringComparison.InvariantCultureIgnoreCase);
-
-                Debug = section.Attributes[nameof(Debug)] != null
-                          && string.Equals(section.Attributes[nameof(Debug)].Value, Boolean.TrueString, StringComparison.InvariantCultureIgnoreCase);
-
-                UnitTest = section.Attributes[nameof(UnitTest)] != null
-                              && string.Equals(section.Attributes[nameof(UnitTest)].Value, Boolean.TrueString, StringComparison.InvariantCultureIgnoreCase);
-
-                SkipMetaError = section.Attributes[nameof(SkipMetaError)] != null
-                                      && string.Equals(section.Attributes[nameof(SkipMetaError)].Value, Boolean.TrueString, StringComparison.InvariantCultureIgnoreCase);
-
-                // ÊÇ·ñ¿ÉÉè¼Æ
-                Designable = section.Attributes[nameof(Designable)] != null
-                                  && string.Equals(section.Attributes[nameof(Designable)].Value, Boolean.TrueString, StringComparison.InvariantCultureIgnoreCase);
-                // ±¸×¢
-                Comment = section.Attributes[nameof(Comment)]?.Value;
-
+                return;
             }
 
-            RunDirectory = ReadRunDirectory(section);
-            AddinSources = ReadAddinSources(section);
+            Beta = jsonRoot.ContainsKey(nameof(Beta)) ? jsonRoot[nameof(Beta)].GetValue<bool>() : false;
+            Debug = jsonRoot.ContainsKey(nameof(Debug)) ? jsonRoot[nameof(Debug)].GetValue<bool>() : false;
+            UnitTest = jsonRoot.ContainsKey(nameof(UnitTest)) ? jsonRoot[nameof(UnitTest)].GetValue<bool>() : false;
+            SkipMetaError = jsonRoot.ContainsKey(nameof(SkipMetaError)) ? jsonRoot[nameof(SkipMetaError)].GetValue<bool>() : false;
+            // æ˜¯å¦å¯è®¾è®¡
+            Designable = jsonRoot.ContainsKey(nameof(Designable)) ? jsonRoot[nameof(Designable)].GetValue<bool>() : false;
+            // å¤‡æ³¨
+            Comment = jsonRoot.ContainsKey(nameof(Comment)) ? jsonRoot[nameof(Comment)].GetValue<string>() : null;
+            // è¿è¡Œç›®å½•
+            RunDirectory = jsonRoot.ContainsKey(nameof(RunDirectory)) ? jsonRoot[nameof(RunDirectory)].GetValue<string>() : RUN_DIRECTORY;
+
+            AddinSources = ReadAddinSources(jsonRoot[nameof(AddinSources)].AsArray());
+
+            Authentication = new AuthenticationProperties();
+            if (jsonRoot.ContainsKey(nameof(Authentication)))
+            {
+                JsonObject jsonAuthentication = jsonRoot[nameof(Authentication)].AsObject();
+                Authentication.DiagnosisAccessCode = jsonAuthentication.ContainsKey(nameof(Authentication.DiagnosisAccessCode))
+                    ? jsonAuthentication[nameof(Authentication.DiagnosisAccessCode)].GetValue<string>()
+                    : null;
+                Authentication.DiagnosisAccesses = new DiagnosisAccessCollection(jsonAuthentication[nameof(Authentication.DiagnosisAccesses)]);
+            }
         }
 
-        #region ÔØÈë
+        #region è½½å…¥
 
         /// <summary>
-        /// ¶ÁÈ¡ÔËĞĞÊ±Ä¿Â¼
+        /// è¯»å–æ’ä»¶æ¥æº
         /// </summary>
-        /// <param name="section"></param>
-        private static string ReadRunDirectory(XmlNode section)
-        {
-            string rd = XmlUtil.ReadAttrByPath(section, $"{nameof(RunDirectory)}/Value", null);
-            return string.IsNullOrEmpty(rd) ? RUN_DIRECTORY : rd;
-        }
-
-        /// <summary>
-        /// ¶ÁÈ¡²å¼şÀ´Ô´
-        /// </summary>
-        /// <param name="section"></param>
-        private static List<AddinSourceProperty> ReadAddinSources(XmlNode section)
+        /// <param name="jsonRoot"></param>
+        private static List<AddinSourceProperty> ReadAddinSources(JsonArray jsonRoot)
         {
             List<AddinSourceProperty> list = new List<AddinSourceProperty>();
-            XmlNodeList addinSources = section.SelectNodes($"{nameof(AddinSources)}/AddinSource");
-            if (addinSources != null)
+            foreach(JsonObject childNode in jsonRoot)
             {
-                foreach (XmlNode childNode in addinSources)
-                {
-                    list.Add(new AddinSourceProperty(childNode));
-                }
+                list.Add(new AddinSourceProperty(childNode));
             }
             return list;
         }
@@ -138,9 +129,8 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ÔËĞĞÄ¿Â¼
+        /// è¿è¡Œç›®å½•
         /// </summary>
-        [ConfigurationKeyName($"{nameof(RunDirectory)}:Value")]
         public string RunDirectory
         {
             get;
@@ -164,12 +154,12 @@ namespace Ea
         {
             if (!initialized)
             {
-                throw new EaException(ExceptionLevel.Fatal, "ÇëÏÈµ÷ÓÃÅäÖÃµÄ³õÊ¼»¯£¡");
+                throw new EaException(ExceptionLevel.Fatal, "è¯·å…ˆè°ƒç”¨é…ç½®çš„åˆå§‹åŒ–ï¼");
             }
         }
 
         /// <summary>
-        /// È·±£ÒÑ³õÊ¼»¯
+        /// ç¡®ä¿å·²åˆå§‹åŒ–
         /// </summary>
         /// <param name="section"></param>
         /// <returns></returns>
@@ -187,34 +177,19 @@ namespace Ea
                 Directory.CreateDirectory(runDirectoryFullPath);
             }
 
-            // ×ÓÊôĞÔ
+            // å­å±æ€§
 
-            // ÈÕÖ¾
+            // æ—¥å¿—
             Log.Initialize(runDirectoryFullPath);
 
-            // ²å¼şÀ´Ô´
-            if (AddinSources != null)
-            {
-                AddinSourceProperty[] addinSourceProperties = section.GetSection("AddinSources:AddinSource").Get<AddinSourceProperty[]>();
-                if (addinSourceProperties != null)
-                {
-                    // ĞŞÕıÄ¬ÈÏ°ó¶¨Ö»ÄÜ°óÒ»¸öµÄ´íÎó
-                    if (addinSourceProperties.Length > AddinSources.Count)
-                    {
-                        AddinSources.Clear();
-                        AddinSources.AddRange(addinSourceProperties);
-                    }
-                }
-
-                // ³õÊ¼»¯
-                foreach (AddinSourceProperty addinSource in AddinSources)
-                {
-                    addinSource.Initialize(runDirectoryFullPath);
-                }
-            }
-            else
+            // æ’ä»¶æº
+            if (AddinSources == null)
             {
                 AddinSources = new List<AddinSourceProperty>();
+            }
+            foreach (AddinSourceProperty addinSource in AddinSources)
+            {
+                addinSource.Initialize(runDirectoryFullPath);
             }
 
             if (Authentication != null)
@@ -230,7 +205,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ²å¼şÊôĞÔ¼¯ºÏ
+        /// æ’ä»¶å±æ€§é›†åˆ
         /// </summary>
         public List<AddinSourceProperty> AddinSources
         {
@@ -239,7 +214,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ²ÉÓÃ¿ª·¢°æ
+        /// é‡‡ç”¨å¼€å‘ç‰ˆ
         /// </summary>
         public bool Beta
         {
@@ -248,7 +223,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´ò¿ªµ÷ÊÔ×´Ì¬
+        /// æ‰“å¼€è°ƒè¯•çŠ¶æ€
         /// </summary>
         public bool Debug
         {
@@ -257,7 +232,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ìø¹ı£¨ºöÂÔ£©ÔªÄ£ĞÍ´íÎó£¬Ä¬ÈÏÎª¿ªÆô¡£
+        /// è·³è¿‡ï¼ˆå¿½ç•¥ï¼‰å…ƒæ¨¡å‹é”™è¯¯ï¼Œé»˜è®¤ä¸ºå¼€å¯ã€‚
         /// </summary>
         public bool SkipMetaError
         {
@@ -266,7 +241,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñ´¦ÓÚµ¥Ôª²âÊÔÖ®ÏÂ£¨±ãÓÚÔÚµ¥Ôª²âÊÔÏÂ½øĞĞÒ»Ğ©ÌØÊâµÄÅĞ¶Ï´¦Àí£©
+        /// æ˜¯å¦å¤„äºå•å…ƒæµ‹è¯•ä¹‹ä¸‹ï¼ˆä¾¿äºåœ¨å•å…ƒæµ‹è¯•ä¸‹è¿›è¡Œä¸€äº›ç‰¹æ®Šçš„åˆ¤æ–­å¤„ç†ï¼‰
         /// </summary>
         public bool UnitTest
         {
@@ -275,7 +250,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¿ÉÉè¼Æ
+        /// å¯è®¾è®¡
         /// </summary>
         public bool Designable
         {
@@ -284,7 +259,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ±¸×¢
+        /// å¤‡æ³¨
         /// </summary>
         public string Comment
         {
@@ -293,7 +268,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´íÎóĞÅÏ¢
+        /// é”™è¯¯ä¿¡æ¯
         /// </summary>
         public string Error
         {
@@ -311,7 +286,7 @@ namespace Ea
         } = new LogProperties();
 
         /// <summary>
-        /// ·¢ĞĞÉÌÊôĞÔ
+        /// å‘è¡Œå•†å±æ€§
         /// </summary>
         public EaPublisherProperties Publisher
         {

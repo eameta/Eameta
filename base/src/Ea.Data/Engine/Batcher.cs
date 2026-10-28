@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -37,9 +37,9 @@ namespace Ea.Data.Engine
         private readonly long logThresholdTicks;
 
         /// <summary>
-        /// ´´½¨ <see cref="Batcher"/> ¶ÔÏóµÄĞÂÊµÀı¡£
+        /// åˆ›å»º <see cref="Batcher"/> å¯¹è±¡çš„æ–°å®ä¾‹ã€‚
         /// </summary>
-        /// <param name="dao">Êı¾İ²Ù×÷Æ÷</param>
+        /// <param name="dao">æ•°æ®æ“ä½œå™¨</param>
         internal Batcher(DaoImpl dao)
         {
             this.dao = dao;
@@ -49,7 +49,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ×¼±¸ <see cref="IDbCommand"/>¶ÔÏó¡£
+        /// å‡†å¤‡ <see cref="IDbCommand"/>å¯¹è±¡ã€‚
         /// </summary>
         /// <param name="sqlString"></param>
         /// <returns></returns>
@@ -59,7 +59,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ×¼±¸ <see cref="IDbCommand"/> ¶ÔÏó¡£
+        /// å‡†å¤‡ <see cref="IDbCommand"/> å¯¹è±¡ã€‚
         /// </summary>
         /// <param name="sql"></param>
         /// <returns></returns>
@@ -69,7 +69,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî²¢Éú³É <see cref="IDataReader"/>¡£
+        /// æ‰§è¡Œå‘½ä»¤å¹¶ç”Ÿæˆ <see cref="IDataReader"/>ã€‚
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>
@@ -79,6 +79,7 @@ namespace Ea.Data.Engine
 
             IDataReader reader;
             string commandText = command.CommandText;
+            using var al = Log.Sources.Ea.CreateActivity("SqlExecute Reader", System.Diagnostics.ActivityKind.Server);
             Logger.Start(commandText, "SqlExecute", "SqlExecute Reader");
             try
             {
@@ -91,6 +92,7 @@ namespace Ea.Data.Engine
             }
             finally
             {
+                //Log.Timeconsuming(Logger, commandText);
                 long timeconsuming = Logger.Stop();
                 if (configuration.EnableLog && timeconsuming >= logThresholdTicks)
                 {
@@ -104,7 +106,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ö´ĞĞ SQL Óï¾ä£¬²¢·µ»ØÊÜÓ°ÏìµÄĞĞÊı¡£
+        /// æ‰§è¡Œ SQL è¯­å¥ï¼Œå¹¶è¿”å›å—å½±å“çš„è¡Œæ•°ã€‚
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>
@@ -124,10 +126,10 @@ namespace Ea.Data.Engine
             }
             catch(DbException ex)
             {
-                // ½µ¼¶´¦ÀíÎ¥·´Î¨Ò»Ô¼ÊøÒì³££¬½ö×÷ÎªÊı¾İÑéÖ¤Òì³£
+                // é™çº§å¤„ç†è¿åå”¯ä¸€çº¦æŸå¼‚å¸¸ï¼Œä»…ä½œä¸ºæ•°æ®éªŒè¯å¼‚å¸¸
                 if (factory.Driver.IsUniqueConstraintViolation(ex))
                 {
-                    throw new ValidatingException("ÒÑ´æÔÚÏàÍ¬Êı¾İ£¡", ex);
+                    throw new ValidatingException("å·²å­˜åœ¨ç›¸åŒæ•°æ®ï¼", ex);
                 }
 
                 Logger.Error(BuildSql(command), ex);
@@ -149,7 +151,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ö´ĞĞ²éÑ¯£¬²¢·µ»Ø²éÑ¯Ëù·µ»ØµÄ½á¹û¼¯ÖĞµÚÒ»ĞĞµÄµÚÒ»ÁĞ¡£ºöÂÔ¶îÍâµÄÁĞ»òĞĞ¡£ 
+        /// æ‰§è¡ŒæŸ¥è¯¢ï¼Œå¹¶è¿”å›æŸ¥è¯¢æ‰€è¿”å›çš„ç»“æœé›†ä¸­ç¬¬ä¸€è¡Œçš„ç¬¬ä¸€åˆ—ã€‚å¿½ç•¥é¢å¤–çš„åˆ—æˆ–è¡Œã€‚ 
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>
@@ -182,10 +184,10 @@ namespace Ea.Data.Engine
             }
         }
 
-        #region ¹Ø±Õ
+        #region å…³é—­
 
         /// <summary>
-        /// ¹Ø±ÕÃüÁî¶ÔÏó
+        /// å…³é—­å‘½ä»¤å¯¹è±¡
         /// </summary>
         /// <param name="command"></param>
         public void CloseCommand(IDbCommand command)
@@ -194,7 +196,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¹Ø±ÕÃüÁî¶ÔÏó
+        /// å…³é—­å‘½ä»¤å¯¹è±¡
         /// </summary>
         /// <param name="command"></param>
         /// <param name="reader"></param>
@@ -204,7 +206,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¹Ø±ÕËùÓĞÃüÁî¶ÔÏó
+        /// å…³é—­æ‰€æœ‰å‘½ä»¤å¯¹è±¡
         /// </summary>
         public void CloseCommands()
         {
@@ -237,7 +239,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³É <see cref="IDbCommand"/> ¶ÔÏó¡£
+        /// ç”Ÿæˆ <see cref="IDbCommand"/> å¯¹è±¡ã€‚
         /// </summary>
         /// <param name="sql"></param>
         /// <returns></returns>
@@ -249,7 +251,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³É <see cref="IDbCommand"/> ¶ÔÏó¡£
+        /// ç”Ÿæˆ <see cref="IDbCommand"/> å¯¹è±¡ã€‚
         /// </summary>
         /// <param name="sqlString"></param>
         /// <returns></returns>
@@ -328,7 +330,7 @@ namespace Ea.Data.Engine
             {
                 command.Connection = dao.Connection;
 
-                // ÉèÖÃÃüÁî³¬Ê±Ê±¼ä£¨ÓëÁ¬½Ó³¬Ê±Ê±¼ä±£³ÖÒ»ÖÂ£©
+                // è®¾ç½®å‘½ä»¤è¶…æ—¶æ—¶é—´ï¼ˆä¸è¿æ¥è¶…æ—¶æ—¶é—´ä¿æŒä¸€è‡´ï¼‰
                 int connectionTimeout = command.Connection.ConnectionTimeout;
                 if (connectionTimeout > 0)
                 {
@@ -356,10 +358,10 @@ namespace Ea.Data.Engine
             }
         }
 
-        #region Òì²½·½·¨
+        #region å¼‚æ­¥æ–¹æ³•
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî²¢Éú³É <see cref="DbDataReader"/>¡£
+        /// æ‰§è¡Œå‘½ä»¤å¹¶ç”Ÿæˆ <see cref="DbDataReader"/>ã€‚
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>
@@ -368,7 +370,7 @@ namespace Ea.Data.Engine
             DbCommand dbCommand = command as DbCommand;
             if (dbCommand == null)
             {
-                throw new NotSupportedException("µ±Ç°ÃüÁî¶ÔÏó²»Ö§³ÖÒì²½²Ù×÷");
+                throw new NotSupportedException("å½“å‰å‘½ä»¤å¯¹è±¡ä¸æ”¯æŒå¼‚æ­¥æ“ä½œ");
             }
 
             await PrepareAsync(dbCommand);
@@ -400,7 +402,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Òì²½Ö´ĞĞ SQL Óï¾ä£¬²¢·µ»ØÊÜÓ°ÏìµÄĞĞÊı¡£
+        /// å¼‚æ­¥æ‰§è¡Œ SQL è¯­å¥ï¼Œå¹¶è¿”å›å—å½±å“çš„è¡Œæ•°ã€‚
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>
@@ -409,7 +411,7 @@ namespace Ea.Data.Engine
             DbCommand dbCommand = command as DbCommand;
             if (dbCommand == null)
             {
-                throw new NotSupportedException("µ±Ç°ÃüÁî¶ÔÏó²»Ö§³ÖÒì²½²Ù×÷");
+                throw new NotSupportedException("å½“å‰å‘½ä»¤å¯¹è±¡ä¸æ”¯æŒå¼‚æ­¥æ“ä½œ");
             }
 
             await PrepareAsync(dbCommand);
@@ -426,10 +428,10 @@ namespace Ea.Data.Engine
             }
             catch (DbException ex)
             {
-                // ½µ¼¶´¦ÀíÎ¥·´Î¨Ò»Ô¼ÊøÒì³££¬½ö×÷ÎªÊı¾İÑéÖ¤Òì³£
+                // é™çº§å¤„ç†è¿åå”¯ä¸€çº¦æŸå¼‚å¸¸ï¼Œä»…ä½œä¸ºæ•°æ®éªŒè¯å¼‚å¸¸
                 if (factory.Driver.IsUniqueConstraintViolation(ex))
                 {
-                    throw new ValidatingException("ÒÑ´æÔÚÏàÍ¬Êı¾İ£¡", ex);
+                    throw new ValidatingException("å·²å­˜åœ¨ç›¸åŒæ•°æ®ï¼", ex);
                 }
 
                 Logger.Error(BuildSql(command), ex);
@@ -451,7 +453,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ö´ĞĞ²éÑ¯£¬²¢·µ»Ø²éÑ¯Ëù·µ»ØµÄ½á¹û¼¯ÖĞµÚÒ»ĞĞµÄµÚÒ»ÁĞ¡£ºöÂÔ¶îÍâµÄÁĞ»òĞĞ¡£ 
+        /// æ‰§è¡ŒæŸ¥è¯¢ï¼Œå¹¶è¿”å›æŸ¥è¯¢æ‰€è¿”å›çš„ç»“æœé›†ä¸­ç¬¬ä¸€è¡Œçš„ç¬¬ä¸€åˆ—ã€‚å¿½ç•¥é¢å¤–çš„åˆ—æˆ–è¡Œã€‚ 
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>
@@ -460,7 +462,7 @@ namespace Ea.Data.Engine
             DbCommand dbCommand = command as DbCommand;
             if (dbCommand == null)
             {
-                throw new NotSupportedException("µ±Ç°ÃüÁî¶ÔÏó²»Ö§³ÖÒì²½²Ù×÷");
+                throw new NotSupportedException("å½“å‰å‘½ä»¤å¯¹è±¡ä¸æ”¯æŒå¼‚æ­¥æ“ä½œ");
             }
 
             await PrepareAsync(dbCommand);
@@ -502,7 +504,7 @@ namespace Ea.Data.Engine
             {
                 command.Connection = (DbConnection)dao.Connection;
 
-                // ÉèÖÃÃüÁî³¬Ê±Ê±¼ä£¨ÓëÁ¬½Ó³¬Ê±Ê±¼ä±£³ÖÒ»ÖÂ£©
+                // è®¾ç½®å‘½ä»¤è¶…æ—¶æ—¶é—´ï¼ˆä¸è¿æ¥è¶…æ—¶æ—¶é—´ä¿æŒä¸€è‡´ï¼‰
                 int connectionTimeout = command.Connection.ConnectionTimeout;
                 if (connectionTimeout > 0)
                 {
@@ -532,10 +534,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ÇåÀí×ÊÔ´
+        #region æ¸…ç†èµ„æº
 
         ///<summary>
-        ///Ö´ĞĞÓëÊÍ·Å»òÖØÖÃ·ÇÍĞ¹Ü×ÊÔ´Ïà¹ØµÄÓ¦ÓÃ³ÌĞò¶¨ÒåµÄÈÎÎñ¡£
+        ///æ‰§è¡Œä¸é‡Šæ”¾æˆ–é‡ç½®éæ‰˜ç®¡èµ„æºç›¸å…³çš„åº”ç”¨ç¨‹åºå®šä¹‰çš„ä»»åŠ¡ã€‚
         ///</summary>
         public void Dispose()
         {
@@ -544,9 +546,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊÍ·Å·ÇÍĞ¹Ü×ÊÔ´
+        /// é‡Šæ”¾éæ‰˜ç®¡èµ„æº
         /// </summary>
-        /// <param name="disposing">ÊÇ·ñÊÍ·Å·ÇÍĞ¹Ü×ÊÔ´</param>
+        /// <param name="disposing">æ˜¯å¦é‡Šæ”¾éæ‰˜ç®¡èµ„æº</param>
         private void Dispose(bool disposing)
         {
             if (disposing)
@@ -557,10 +559,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ¹¤¾ßÀà
+        #region å·¥å…·ç±»
 
         /// <summary>
-        /// ¸ù¾İÃüÁî´´½¨SqlÓï¾ä
+        /// æ ¹æ®å‘½ä»¤åˆ›å»ºSqlè¯­å¥
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>

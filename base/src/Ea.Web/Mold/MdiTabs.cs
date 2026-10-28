@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -48,13 +48,13 @@ namespace Ea.Web.Mold
             MdiControllerOptions options = DataContext.Get<MdiControllerOptions>();
             MenuRegionInstance mri = DataContext.Get<MenuRegionInstance>();
 
-            JsonDictionary tabsOptions = new JsonDictionary()
-                .Add("region", mri.Item.Id.ToString());
+            JsonObject tabsOptions = new JsonObject()
+                .AddValue("region", mri.Item.Id.ToString());
             IconKey iconKey = ((IMenuRegion)mri.Item).StartIconKey;
             Icon icon;
             if (iconKey != null && Service<IIconService>().TryGet(iconKey, out icon))
             {
-                tabsOptions.Add("startIcon", icon.GetHtml());
+                tabsOptions.AddValue("startIcon", icon.GetHtml());
             }
 
             JavascriptBuilder jsBuilder = new JavascriptBuilder("new Ea.Mdi.Tabs(")

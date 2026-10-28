@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -27,7 +27,7 @@ namespace Ea.Web.Expressive.Normal
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("2d248303-1cc1-4eea-84cb-d093469c90ad")] //0383242dc11cea4e84cbd093469c90ad
-    [Product(typeof(BooleanBfield))]
+    [Product(typeof(AbstractBooleanBfield))]
     [ControlTag(ControlTag.Query)]
     public sealed class QueryItemBooleanBfieldControl : QueryItemBfieldControl
     {
@@ -50,7 +50,7 @@ namespace Ea.Web.Expressive.Normal
         {
             base.PreRender();
 
-            BooleanBfield bfield = QueryItemBfield.Bfield.As<BooleanBfield>();
+            AbstractBooleanBfield bfield = QueryItemBfield.Bfield.As<AbstractBooleanBfield>();
             select.NonselectOptionText = GetString(UsualText.NotTakenBrackets);
             select.AddOption(bfield.GetTrueText(RunningContext), 1);
             select.AddOption(bfield.GetFalseText(RunningContext), -1);

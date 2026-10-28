@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -144,9 +144,71 @@ namespace Ea.Data.Island
                 data.BatchSet(runningContext.Kernel, fieldNameValues);
             }
 
+            // 子表行新增且未显式提供顺序数时，自动按主表下当前最大顺序数 + 1 装填（从 1 开始）
+            FillChildOrdinalIfAbsent(dataKey, fieldNameValues, data);
+
             IDataIsland dataIsland = runningContext.GetDataIsland();
             dataIsland.Create(dataKey);
             dataIsland.Set(dataKey, data.Diff());
+        }
+
+        /// <summary>
+        /// 新增的子表数据若配置了顺序数字段且未显式提供顺序数，自动装填
+        /// （已显式提供则保持不动，客户端插入/移动时计算的 0、负数、小数等会被尊重）
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="fieldNameValues"></param>
+        /// <param name="data"></param>
+        private void FillChildOrdinalIfAbsent(DataKey dataKey, IEnumerable<KeyValuePair<string, object>> fieldNameValues, Edata data)
+        {
+            Bentity bentity = runningContext.Service<IBentityService>().Get(dataKey.EntitySn);
+            AbstractChildBfield childBfield = bentity.GetChildBfield();
+            if (childBfield == null)
+            {
+                return;
+            }
+
+            // 顺序字段配置于实体关系 EntityChild.OrdinalFieldName（子表实体顺序字段的实体字段名）；
+            // 键名比较、Edata 读写、查询均使用该实体字段名，与前端 currents 键保持一致
+            if (childBfield.EntityChild.OrdinalField == null)
+            {
+                return;
+            }
+
+            // 显式提供了有效顺序数时不覆盖；提供了 0/null/空字符串（页面未填）视为未提供，
+            // 因为顺序数从 1 开始（前端插入到首行之前取 0 与首值的中间值，不会产生 0）
+            string ordinalFieldName = childBfield.EntityChild.OrdinalFieldName;
+            if (fieldNameValues != null)
+            {
+                foreach (KeyValuePair<string, object> fieldNameValue in fieldNameValues)
+                {
+                    if (string.Equals(fieldNameValue.Key, ordinalFieldName, StringComparison.OrdinalIgnoreCase)
+                        && !EdataReorder.IsEmptyOrdinal(fieldNameValue.Value))
+                    {
+                        return;
+                    }
+                }
+            }
+
+            // 顺序数已非空（防御）也不覆盖
+            object current = data[ordinalFieldName];
+            if (!EdataReorder.IsEmptyOrdinal(current))
+            {
+                return;
+            }
+
+            // 主表外键缺失（游离数据）无法确定所属分组，不装填
+            Comb hostId = data.GetComb(childBfield.HostIdFieldName);
+            if (hostId.IsEmpty)
+            {
+                return;
+            }
+
+            object appended = childBfield.GetAppendedOrdinal(runningContext, hostId);
+            if (appended != null)
+            {
+                data[ordinalFieldName] = appended;
+            }
         }
 
         #endregion
@@ -285,8 +347,8 @@ namespace Ea.Data.Island
             if (bentity.IsChild)
             {
                 // 子表优先用子表字段的顺序数
-                AbstractFieldBfield ordinalBfield = bentity.GetChildOrdinalBfield(runningContext);
-                if (ordinalBfield == null)
+                EntityField ordinalField = bentity.GetChildBfield().EntityChild.OrdinalField;
+                if (ordinalField == null)
                 {
                     // 没有顺序数字段
                     return;
@@ -300,7 +362,7 @@ namespace Ea.Data.Island
                     dataList.Add(data);
                 }
 
-                new EdataReorder(ordinalBfield.EntityField, dataList);
+                new EdataReorder(ordinalField, dataList);
                 IDataIsland dataIsland = runningContext.GetDataIsland();
                 foreach(Edata data in dataList)
                 {

@@ -1,2 +1,10 @@
 [*.cs]
 file_header_template = Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）\nEameta Middleware Platform is licensed under Mulan PSL v2.\nSee www.eameta.com for more details.\nYou can use this software according to the terms and conditions of the Mulan PSL v2.\nYou may obtain a copy of Mulan PSL v2 at:\n         http://license.coscl.org.cn/MulanPSL2\nTHIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY\nKIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO\nNON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.\nSee the Mulan PSL v2 for more details.
+
+# JavaScript 编码规范（本文件为 UTF-8 编码）
+[*.js]
+# 服务端以 charset=utf-8 输出资源，JS 文件必须保存为 UTF-8（无 BOM），禁止 GB2312/GBK
+charset = utf-8
+# 变量声明：优先 const；需要重新赋值时用 let；禁止使用 var
+# 说明：此条为团队约定，依赖 IDE/静态检查落实（如 ESLint 的 prefer-const 规则）
+# 缩进风格：与文件现有风格保持一致（本组件 jquery.sortable.js 为 4 空格缩进）

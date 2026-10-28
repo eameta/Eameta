@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -268,7 +268,7 @@ namespace Ea.Deployment
                 foreach (string content in contents)
                 {
                     Edata data = new Edata(entity);
-                    JsonDictionary json = JsonObject.Deserialize(content).As<JsonDictionary>();
+                    JsonObject json = JsonNode.Parse(content).AsObject();
                     data.LoadJson(runningContext.Kernel, json, true);
                     dt.Add(data);
                 }
@@ -304,7 +304,7 @@ namespace Ea.Deployment
                 foreach (string content in contents)
                 {
                     Edata data = new Edata(entity);
-                    JsonDictionary json = JsonObject.Deserialize(content).As<JsonDictionary>();
+                    JsonObject json = JsonNode.Parse(content).AsObject();
                     data.LoadJson(runningContext.Kernel, json, true);
                     dt.Add(data);
                 }

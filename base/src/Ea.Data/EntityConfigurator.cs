@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -27,7 +27,7 @@ namespace Ea.Data
     public sealed class EntityConfigurator
     {
         /// <summary>
-        /// ×Ô¶¨ÒåÊµÌåSNµÄÉÏÏŞ£¨×Ô¶¯Éú³ÉµÄÊµÌåSN»á³¬¹ıÕâ¸öÉÏÏŞ£©
+        /// è‡ªå®šä¹‰å®ä½“SNçš„ä¸Šé™ï¼ˆè‡ªåŠ¨ç”Ÿæˆçš„å®ä½“SNä¼šè¶…è¿‡è¿™ä¸ªä¸Šé™ï¼‰
         /// </summary>
         public const int ENTITY_SN_MAX = 80000;
 
@@ -56,8 +56,8 @@ namespace Ea.Data
         /// <param name="runningContext"></param>
         /// <param name="configurationSection"></param>
         /// <param name="entities"></param>
-        /// <param name="enableCache">ÆôÓÃ»º´æ</param>
-        /// <param name="enableTag">ÆôÓÃÊµÌå±êÇ©</param>
+        /// <param name="enableCache">å¯ç”¨ç¼“å­˜</param>
+        /// <param name="enableTag">å¯ç”¨å®ä½“æ ‡ç­¾</param>
         public EntityConfigurator(IRunningContext runningContext, DataConfigurationSection configurationSection, IEnumerable<Entity> entities, bool enableCache, bool enableTag)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
@@ -71,14 +71,14 @@ namespace Ea.Data
             EnableCache = enableCache;
             daoFactory = new DaoFactoryImpl(AbstractDriver.Create(runningContext.Kernel, configurationSection.Type), this);
 
-            // Ö´ĞĞ´¦ÀíÆ÷¼ÓÔØÇ°·½·¨
+            // æ‰§è¡Œå¤„ç†å™¨åŠ è½½å‰æ–¹æ³•
             foreach (IEntityConfiguratorHandler handler in GetHandlers(runningContext.Kernel))
             {
                 IEnumerable<Entity> appendixs = handler.OnBeforeAdding(runningContext, configurationSection, entities, enableCache);
                 allEntities.AddRange(appendixs);
             }
 
-            // ¼ÓÈëÊµÌå
+            // åŠ å…¥å®ä½“
             foreach (Entity entity in allEntities)
             {
                 try
@@ -93,7 +93,7 @@ namespace Ea.Data
                 }
             }
 
-            // ³õÊ¼»¯ÊµÌå
+            // åˆå§‹åŒ–å®ä½“
             foreach (Entity entity in entityDictionary.Values)
             {
                 try
@@ -115,7 +115,7 @@ namespace Ea.Data
                 tagManager = new EntityTagManager();
             }
 
-            // ºó³õÊ¼»¯ÊµÌå£¬²¢×¢²áµ½¹¤³§
+            // ååˆå§‹åŒ–å®ä½“ï¼Œå¹¶æ³¨å†Œåˆ°å·¥å‚
             foreach (Entity entity in entityDictionary.Values)
             {
                 entity.PostInitialize(runningContext, this);
@@ -167,19 +167,19 @@ namespace Ea.Data
             private set;
         }
 
-        #region Ö´ĞĞÒ»ÌõĞÂÔö×Ö¶ÎÎ¨Ò»Ô¼Êø
+        #region æ‰§è¡Œä¸€æ¡æ–°å¢å­—æ®µå”¯ä¸€çº¦æŸ
 
         /// <summary>
-        /// Ö´ĞĞÒ»ÌõĞÂÔö×Ö¶ÎÎ¨Ò»Ô¼Êø
+        /// æ‰§è¡Œä¸€æ¡æ–°å¢å­—æ®µå”¯ä¸€çº¦æŸ
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="connection">Êı¾İ¿âÁ¬½Ó£¬¿ÉÒÔÎª¿Õ</param>
-        /// <returns>ÊÇ·ñ»¹ÓĞÎ´Ö´ĞĞÔ¼Êø</returns>
+        /// <param name="connection">æ•°æ®åº“è¿æ¥ï¼Œå¯ä»¥ä¸ºç©º</param>
+        /// <returns>æ˜¯å¦è¿˜æœ‰æœªæ‰§è¡Œçº¦æŸ</returns>
         public bool ExecuteOneSchemaUniqueAddition(IRunningContext runningContext, IDbConnection connection)
         {
             if (uniqueAdditions.Count == 0)
             {
-                // ÒÑÖ´ĞĞÍê±Ï
+                // å·²æ‰§è¡Œå®Œæ¯•
                 return false;
             }
 
@@ -197,7 +197,7 @@ namespace Ea.Data
                     AbstractDriver driver = DaoFactoryImpl.Driver;
                     EntityPersister entityPersister = daoFactory.GetPersister(entity.Name);
 
-                    // Ôö¼ÓÎ¨Ò»Ô¼Êø
+                    // å¢åŠ å”¯ä¸€çº¦æŸ
                     string sql = entityPersister.Table.BuildAddUniqueSqlString(driver, uniqueAddition.Name, uniqueAddition.FieldNames, null).ToString();
                     IDbCommand command = ((DaoImpl)dao).Batcher.PrepareCommand(sql);
                     command.CommandType = CommandType.Text;
@@ -267,6 +267,17 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="sn"></param>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        public bool TryGet(int sn, out Entity entity)
+        {
+            return snEntities.TryGetValue(sn, out entity);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <returns></returns>
         public int GetNextSn()
         {
@@ -275,7 +286,7 @@ namespace Ea.Data
             {
                 if (entity.Sn > ENTITY_SN_MAX)
                 {
-                    // ºöÂÔ×Ô¶¯Éú³ÉµÄÊµÌå±íµÄSN
+                    // å¿½ç•¥è‡ªåŠ¨ç”Ÿæˆçš„å®ä½“è¡¨çš„SN
                     continue;
                 }
                 max = Math.Max(max, entity.Sn);
@@ -300,7 +311,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ±êÇ©¹ÜÀíÆ÷
+        /// æ ‡ç­¾ç®¡ç†å™¨
         /// </summary>
         public EntityTagManager TagManager
         {
@@ -308,7 +319,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ×¼±¸ÊµÌå±íµÄÊı¾İ
+        /// å‡†å¤‡å®ä½“è¡¨çš„æ•°æ®
         /// </summary>
         /// <param name="runningContext"></param>
         public void PrepareDataOfEntities(IRunningContext runningContext)
@@ -334,7 +345,7 @@ namespace Ea.Data
             EntityTree tree = entity.Tree;
             if (tree != null && tree.Spread)
             {
-                // È·±£Õ¹¿ª±íÓĞÊı¾İ
+                // ç¡®ä¿å±•å¼€è¡¨æœ‰æ•°æ®
                 if (runningContext.Actuator<IDao>().RoughCount(tree.GetSpreadEntityName()) == 0)
                 {
                     tree.RecalculateSpread(runningContext.Actuator<IDao>());
@@ -342,13 +353,13 @@ namespace Ea.Data
             }
         }
 
-        #region ¼Ü¹¹Í¬²½
+        #region æ¶æ„åŒæ­¥
 
         /// <summary>
-        /// Í¬²½Êı¾İ¼Ü¹¹
+        /// åŒæ­¥æ•°æ®æ¶æ„
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="connection">Êı¾İ¿âÁ¬½Ó£¬¿ÉÒÔÎª¿Õ</param>
+        /// <param name="connection">æ•°æ®åº“è¿æ¥ï¼Œå¯ä»¥ä¸ºç©º</param>
         /// <param name="includeLoss"></param>
         public void SynchronizeSchema(IRunningContext runningContext, IDbConnection connection, bool includeLoss)
         {
@@ -365,7 +376,7 @@ namespace Ea.Data
                 databaseDifference.SynchronizeSchema(dao, includeLoss);
             }
 
-            // ÊÕ¼¯È«²¿ĞÂÔö×Ö¶ÎÎ¨Ò»Ô¼Êø
+            // æ”¶é›†å…¨éƒ¨æ–°å¢å­—æ®µå”¯ä¸€çº¦æŸ
             foreach(SchemaTableDifference tableDifference in databaseDifference.Tables)
             {
                 if (tableDifference.HasUniqueAddition())
@@ -379,7 +390,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚÊı¾İ±íÄ£ĞÍºÍÎïÀí±í¼Ü¹¹ÓĞËğĞÔ²»Ò»ÖÂ
+        /// æ˜¯å¦å­˜åœ¨æ•°æ®è¡¨æ¨¡å‹å’Œç‰©ç†è¡¨æ¶æ„æœ‰æŸæ€§ä¸ä¸€è‡´
         /// </summary>
         /// <returns></returns>
         public bool HasSchemaLossInequality()
@@ -396,7 +407,7 @@ namespace Ea.Data
 
         #endregion
 
-        #region ´¦ÀíÆ÷
+        #region å¤„ç†å™¨
 
         /// <summary>
         /// 

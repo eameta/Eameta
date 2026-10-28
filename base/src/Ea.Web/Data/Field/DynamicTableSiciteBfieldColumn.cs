@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,7 @@
 using System;
 using System.Runtime.InteropServices;
 using Ea.Data;
+using Ea.Data.Operational;
 using Ea.Json;
 using Ea.Web.Mold;
 using Ea.Web.Responsive;
@@ -31,6 +32,12 @@ namespace Ea.Web.Data.Field
     public class DynamicTableSiciteBfieldColumn : DynamicTableBfieldColumn<AbstractSiciteBfield>
     {
         /// <summary>
+        /// 目标表查询操作
+        /// </summary>
+        [AdvancedProperty]
+        public Comb TargetOperationId { get; set; }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
@@ -44,13 +51,24 @@ namespace Ea.Web.Data.Field
         /// </summary>
         /// <param name="columnOptions"></param>
         /// <param name="bentityRuntimeAccess"></param>
-        protected override void BuildColumnOptions(JsonDictionary columnOptions, BentityRuntimeAccess bentityRuntimeAccess)
+        protected override void BuildColumnOptions(JsonObject columnOptions, BentityRuntimeAccess bentityRuntimeAccess)
         {
             base.BuildColumnOptions(columnOptions, bentityRuntimeAccess);
 
-            columnOptions.Add("targetEntitySn", Bfield.EntitySicite.TargetEntity.Sn)
-                .Add("hostEntitySn", Bfield.Parent.Entity.Sn)
-                .Add("hostBfield", Bfield.Name);
+            columnOptions.AddValue("targetEntitySn", Bfield.EntitySicite.TargetEntity.Sn)
+                .AddValue("hostEntitySn", Bfield.Parent.Entity.Sn)
+                .AddValue("hostBfield", Bfield.Name);
+
+            // 目标表查询操作（未指定时取目标表默认的查询操作）
+            Comb? targetOperationId = TargetOperationId;
+            if (targetOperationId == null || targetOperationId.Value.IsEmpty)
+            {
+                targetOperationId = BentityOperation.NullSafeGetDefault<QueryOperation>(RunningContext, Bfield.TargetBentity.EntityName)?.Id;
+            }
+            if (targetOperationId != null && !targetOperationId.Value.IsEmpty)
+            {
+                columnOptions.AddValue("targetOperation", targetOperationId.Value.ToString());
+            }
 
             string popupUrl = String.Empty;
             Responder popupResponder;
@@ -58,7 +76,7 @@ namespace Ea.Web.Data.Field
             {
                 popupUrl = UrlBuilder.Create(RunningContext, popupResponder.Key).ToAbsoluteUrl(RunningContext, Request);
             }
-            columnOptions.Add("popupUrl", popupUrl);
+            columnOptions.AddValue("popupUrl", popupUrl);
         }
     }
 }

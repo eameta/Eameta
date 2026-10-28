@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -181,7 +181,7 @@ namespace Ea
             }
         }
 
-        #region ÑéÖ¤±äÁ¿Ãû³Æ
+        #region éªŒè¯å˜é‡åç§°
 
         /// <summary>
         /// 
@@ -189,7 +189,7 @@ namespace Ea
         private static readonly Regex VariableNameRegex = new Regex("^[a-zA-Z][_a-zA-Z0-9]*$", RegexOptions.Compiled);
 
         /// <summary>
-        /// ¼ì²é±äÁ¿Ãû³ÆÊÇ·ñºÏ·¨
+        /// æ£€æŸ¥å˜é‡åç§°æ˜¯å¦åˆæ³•
         /// </summary>
         /// <param name="variableName"></param>
         /// <returns></returns>
@@ -199,7 +199,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ì²é±äÁ¿Ãû³ÆÊÇ·ñºÏ·¨£¬²»ºÏ·¨Ê±Å×³öÒì³£
+        /// æ£€æŸ¥å˜é‡åç§°æ˜¯å¦åˆæ³•ï¼Œä¸åˆæ³•æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="argName"></param>
         /// <param name="variableName"></param>

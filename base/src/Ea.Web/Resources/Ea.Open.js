@@ -1,4 +1,4 @@
-﻿/**
+/**
 @class Ea
 */
 $.extend(Ea, {
@@ -32,7 +32,7 @@ $.extend(Ea, {
         features = features || {};
         if (features.scrollbars) featureBuilder.push(',scrollbars=', features.scrollbars);
         featureBuilder.push(',location=', features.location || 'no', ',menubar=', features.menubar || 'no', ',resizable=', features.resizable || 'yes', ',titlebar=', features.titlebar || 'yes', ',toolbar=', features.toolbar || 'no', ',status=', features.status || 'yes');
-        //Ea.log(featureBuilder.join(''));
+        //log.debug(featureBuilder.join(''));
         return window.open(url, '_blank', featureBuilder.join(''));
     },
 

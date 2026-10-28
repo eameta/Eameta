@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +18,7 @@ using Ea.Acting;
 using Ea.Data.Expressive;
 using Ea.Data.Triggering;
 using Ea.Expressive;
+using Ea.Meta;
 using Ea.Properties;
 using Ea.Xml;
 
@@ -45,7 +46,8 @@ namespace Ea.Data.Listening
 
         private string listenedSourcePrefix;
         private string listenedOriginalSourcePrefix;
-        private DataItemResourceMap dataItemResources; 
+        private DataItemResourceMap dataItemResources;
+        private ExpressionResource expressionResource;
         private Bentity bentity;
         private JoinFieldBits listenedSourceFieldBits;
 
@@ -206,6 +208,11 @@ namespace Ea.Data.Listening
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        public override ExpressionResource ExpressionResource => expressionResource ?? base.ExpressionResource;
+
+        /// <summary>
         /// 估值侦听约束条件表达式
         /// </summary>
         /// <param name="runningContext"></param>
@@ -322,7 +329,8 @@ namespace Ea.Data.Listening
 
             bentity = runningContext.Service<IBentityService>().Get(EntityName);
 
-            ExpressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext));
+            expressionResource = new ExpressionResource(base.ExpressionResource);
+            expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext));
             InitializeExpressionResource(runningContext);
 
             if (ActionSet != null)
@@ -406,6 +414,54 @@ namespace Ea.Data.Listening
             }
 
             return builder.ToString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            var (level, model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            // 与侦听表强依赖
+            if (MetaUtil.IsSameKey(targetModel, Bentity) || MetaUtil.IsSameKey(targetModel, Bentity.Entity))
+            {
+                return (MetaModelDependentLevel.Strong, this);
+            }
+
+            // 
+            var (level2, model2) = (MetaModelDependentLevel.None, this);
+            var (level3, model3) = (MetaModelDependentLevel.None, this);
+            if (targetModel is Bfield bfield)
+            {
+                if (bfield.Parent.EntityName == EntityName)
+                {
+                    if (bfield.ContainsFields(ListenFieldNames))
+                    {
+                        (level2, model2) = (MetaModelDependentLevel.Breakable, this);
+                    }
+                }
+
+                if (!Expression.IsNullOrEmpty(Condition) && bfield.Contains(runningContext, ExpressionResource, Condition))
+                {
+                    (level3, model3) = (MetaModelDependentLevel.Breakable, this);
+                }
+            }
+
+            var (level4, model4) = (MetaModelDependentLevel.None, (IMetaModel)this);
+            if (!ActionSet.IsEmpty)
+            {
+                (level4, model4) = ((ISecondaryMetaModel)ActionSet).ParseDependant(runningContext, targetModel);
+            }
+
+            return Max((level, model), (level2, model2), (level3, model3), (level4, model4));
         }
 
         #endregion

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -120,12 +120,12 @@ namespace Ea.Dxl
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
         /// <param name="value"></param>
-        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonObject json, object value)
+        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonNode json, object value)
         {
             foreach (KeyValuePair<string, Emr> pair in dictionary)
             {
-                JsonDictionary itemJson = new JsonDictionary();
-                json.As<JsonDictionary>().Add(pair.Key, itemJson);
+                JsonObject itemJson = new JsonObject();
+                json.AsObject().Add(pair.Key, itemJson);
                 serializer.Serialize(kernel, itemJson, pair.Value);
             }
         }
@@ -137,7 +137,7 @@ namespace Ea.Dxl
         /// <param name="deserializer"></param>
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
-        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonObject json)
+        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonNode json)
         {
             throw new NotImplementedException();
         }

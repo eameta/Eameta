@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -22,23 +22,25 @@ using Ea.Xml;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ±í´ïÊ½»ùÀà
+    /// è¡¨è¾¾å¼åŸºç±»
     /// </summary>
     [TypeAbbreviation(nameof(Expression))]
     public abstract class Expression : IEnumerable<Expression>, IXmlIgnoreDynamic
     {
         /// <summary>
-        /// ¿Õ±í´ïÊ½
+        /// ç©ºè¡¨è¾¾å¼
         /// </summary>
         public static readonly Expression Empty = new EmptyExpression();
 
         /// <summary>
-        /// ¿Õ±í´ïÊ½ÎÄ±¾
+        /// ç©ºè¡¨è¾¾å¼æ–‡æœ¬
         /// </summary>
         public const string EmptyExpressionString = EmptyExpression.TOKEN;
 
         private ExpressionCollection children;
         private string stringCache;
+        // åŸå§‹è¡¨è¾¾å¼æ–‡æœ¬ï¼ˆå«æ³¨é‡Šä¸ç©ºç™½ï¼‰ï¼Œç”± ExpressionParser åœ¨è§£ææ—¶è®°å½•
+        private string rawText;
 
         /// <summary>
         /// 
@@ -65,7 +67,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ²Ù×÷·ûÓÅÏÈ¼¶
+        /// æ“ä½œç¬¦ä¼˜å…ˆçº§
         /// </summary>
         internal virtual OperatorPriority Priority
         {
@@ -73,7 +75,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ¸¸±í´ïÊ½
+        /// çˆ¶è¡¨è¾¾å¼
         /// </summary>
         public Expression Parent
         {
@@ -91,7 +93,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ×Ó±í´ïÊ½¼¯ºÏ
+        /// å­è¡¨è¾¾å¼é›†åˆ
         /// </summary>
         public ExpressionCollection Children
         {
@@ -105,7 +107,7 @@ namespace Ea.Expressive
         public void Serialize(StringBuilder builder)
         {
             ArgumentValidation.CheckNull(nameof(builder), builder);
-            // È·±£±í´ïÊ½ÒÑ¾­ÑéÖ¤
+            // ç¡®ä¿è¡¨è¾¾å¼å·²ç»éªŒè¯
             InnerSerialize(builder);
         }
 
@@ -116,6 +118,22 @@ namespace Ea.Expressive
         protected abstract void InnerSerialize(StringBuilder builder);
 
         /// <summary>
+        /// åŸå§‹è¡¨è¾¾å¼æ–‡æœ¬ï¼ˆå«æ³¨é‡Šä¸ç©ºç™½ï¼‰ã€‚ç”± ExpressionParser åœ¨è§£ææ—¶è®°å½•ï¼Œ
+        /// ç”¨äºåœ¨åºåˆ—åŒ–å¾€è¿”ä¸­ä¿ç•™æ³¨é‡Šä¸æ¢è¡Œï¼Œå®ç°æ— æŸå¾€è¿”ã€‚
+        /// ä¸ºç©ºæ—¶ ToString å›é€€åˆ°ç”±å¯¹è±¡æ ‘é‡å»ºçš„è§„èŒƒåŒ–æ–‡æœ¬ã€‚
+        /// </summary>
+        internal string RawText
+        {
+            get { return rawText; }
+            set
+            {
+                rawText = value;
+                // åŸæ–‡å˜åŒ–åï¼Œè§„èŒƒæ–‡æœ¬ç¼“å­˜å¤±æ•ˆ
+                stringCache = null;
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
@@ -123,14 +141,23 @@ namespace Ea.Expressive
         {
             if (stringCache == null)
             {
-                StringBuilder builder = new StringBuilder();
-                Serialize(builder);
-                stringCache = builder.ToString();
+                // ä¼˜å…ˆè¿”å›åŸå§‹è¡¨è¾¾å¼æ–‡æœ¬ï¼ˆå«æ³¨é‡Šä¸ç©ºç™½ï¼‰ï¼Œå®ç°æ— æŸåºåˆ—åŒ–å¾€è¿”ï¼›
+                // å¦åˆ™å›é€€åˆ°ç”±å¯¹è±¡æ ‘é‡å»ºçš„è§„èŒƒåŒ–æ–‡æœ¬
+                if (!string.IsNullOrEmpty(rawText))
+                {
+                    stringCache = rawText;
+                }
+                else
+                {
+                    StringBuilder builder = new StringBuilder();
+                    Serialize(builder);
+                    stringCache = builder.ToString();
+                }
             }
             return stringCache;
         }
 
-        #region ÖØÔØµÈÓÚ
+        #region é‡è½½ç­‰äº
 
         /// <summary>
         /// 
@@ -162,7 +189,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÖØÔØ²Ù×÷·û==
+        /// é‡è½½æ“ä½œç¬¦==
         /// </summary>
         /// <param name="op1"></param>
         /// <param name="op2"></param>
@@ -173,7 +200,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÖØÔØ²Ù×÷·û!=
+        /// é‡è½½æ“ä½œç¬¦!=
         /// </summary>
         /// <param name="op1"></param>
         /// <param name="op2"></param>
@@ -185,7 +212,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ¼òµ¥¹ÀÖµ
+        #region ç®€å•ä¼°å€¼
 
         /// <summary>
         /// 
@@ -218,10 +245,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ±í´ïÊ½¹ÀÖµ
+        #region è¡¨è¾¾å¼ä¼°å€¼
 
         /// <summary>
-        /// ±í´ïÊ½¹ÀÖµ
+        /// è¡¨è¾¾å¼ä¼°å€¼
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="runningContext"></param>
@@ -235,7 +262,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±í´ïÊ½¹ÀÖµ
+        /// è¡¨è¾¾å¼ä¼°å€¼
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -249,7 +276,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±í´ïÊ½¹ÀÖµ£¨ÄÚ²¿µ÷ÓÃ£¬¼õÉÙ²ÎÊıÑéÖ¤£¬Ìá¸ßĞ§ÂÊ£©
+        /// è¡¨è¾¾å¼ä¼°å€¼ï¼ˆå†…éƒ¨è°ƒç”¨ï¼Œå‡å°‘å‚æ•°éªŒè¯ï¼Œæé«˜æ•ˆç‡ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -266,7 +293,7 @@ namespace Ea.Expressive
                     return value;
                 }
 
-                // ×ª»»Îª»ùÀàĞÍ
+                // è½¬æ¢ä¸ºåŸºç±»å‹
                 if (value.GetType().IsAssignableTo(resultType))
                 {
                     return value;
@@ -281,7 +308,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±í´ïÊ½¹ÀÖµ£¨ÄÚ²¿µ÷ÓÃ£¬¼õÉÙ²ÎÊıÑéÖ¤£¬Ìá¸ßĞ§ÂÊ£©
+        /// è¡¨è¾¾å¼ä¼°å€¼ï¼ˆå†…éƒ¨è°ƒç”¨ï¼Œå‡å°‘å‚æ•°éªŒè¯ï¼Œæé«˜æ•ˆç‡ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -305,7 +332,7 @@ namespace Ea.Expressive
                 return default(T);
             }
 
-            // ×ª»»Îª»ùÀàĞÍ
+            // è½¬æ¢ä¸ºåŸºç±»å‹
             if (value.GetType().IsAssignableTo(typeof(T)))
             {
                 return (T)value;
@@ -324,7 +351,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±í´ïÊ½¹ÀÖµ
+        /// è¡¨è¾¾å¼ä¼°å€¼
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -333,7 +360,7 @@ namespace Ea.Expressive
         protected abstract object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType);
 
         /// <summary>
-        /// µ±Ç°±í´ïÊ½ÊÇ·ñ¿ÉÒÔ¹ÀÖµ£¨¼´²»º¬²éÑ¯Á¿£©
+        /// å½“å‰è¡¨è¾¾å¼æ˜¯å¦å¯ä»¥ä¼°å€¼ï¼ˆå³ä¸å«æŸ¥è¯¢é‡ï¼‰
         /// </summary>
         /// <param name="expressionResource"></param>
         /// <returns></returns>
@@ -343,7 +370,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µ±Ç°ËùÓĞµÄ×Ó±í´ïÊ½ÊÇ·ñ¿ÉÒÔ¹ÀÖµ£¨¼´²»º¬²éÑ¯Á¿£©
+        /// å½“å‰æ‰€æœ‰çš„å­è¡¨è¾¾å¼æ˜¯å¦å¯ä»¥ä¼°å€¼ï¼ˆå³ä¸å«æŸ¥è¯¢é‡ï¼‰
         /// </summary>
         /// <param name="expressionResource"></param>
         /// <returns></returns>
@@ -364,10 +391,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region Ìæ»»
+        #region æ›¿æ¢
 
         /// <summary>
-        /// Ìæ»»·ûºÏÌõ¼şµÄ±í´ïÊ½Îª¸ø¶¨µÄ±í´ïÊ½
+        /// æ›¿æ¢ç¬¦åˆæ¡ä»¶çš„è¡¨è¾¾å¼ä¸ºç»™å®šçš„è¡¨è¾¾å¼
         /// </summary>
         /// <param name="handler"></param>
         /// <param name="replace"></param>
@@ -381,20 +408,20 @@ namespace Ea.Expressive
                 return replace;
             }
 
-            // ¸´ÖÆÕû¸ö±í´ïÊ½Ê÷
+            // å¤åˆ¶æ•´ä¸ªè¡¨è¾¾å¼æ ‘
             Expression copy = CreateExpression();
             ReplaceOrClone(copy, null, match, replace);
             return copy;
         }
 
         /// <summary>
-        /// ÒÀ´ÎÍ¨¹ıÌæ»»Æ÷Ò»Ò»Ìæ»»
+        /// ä¾æ¬¡é€šè¿‡æ›¿æ¢å™¨ä¸€ä¸€æ›¿æ¢
         /// </summary>
         /// <param name="replacer"></param>
         /// <returns></returns>
         public Expression Replace(Func<Expression, Expression> replacer)
         {
-            // ¿ìËÙ´¦Àí¸ù±í´ïÊ½µÄÌæ»»
+            // å¿«é€Ÿå¤„ç†æ ¹è¡¨è¾¾å¼çš„æ›¿æ¢
             Expression replaced = replacer(this);
             if (replaced != this)
             {
@@ -408,10 +435,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region »¯¼ò
+        #region åŒ–ç®€
 
         /// <summary>
-        /// »¯¼ò
+        /// åŒ–ç®€
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -422,7 +449,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// »¯¼ò
+        /// åŒ–ç®€
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -434,10 +461,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ¹¹½¨ÓÑºÃ±í´ïÊ½ÎÄ±¾
+        #region æ„å»ºå‹å¥½è¡¨è¾¾å¼æ–‡æœ¬
 
         /// <summary>
-        /// ¹¹½¨ÓÑºÃ±í´ïÊ½ÎÄ±¾
+        /// æ„å»ºå‹å¥½è¡¨è¾¾å¼æ–‡æœ¬
         /// </summary>
         /// <param name="builder"></param>
         /// <param name="options"></param>
@@ -447,7 +474,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ¹¹½¨ÓÑºÃ±í´ïÊ½ÎÄ±¾
+        /// æ„å»ºå‹å¥½è¡¨è¾¾å¼æ–‡æœ¬
         /// </summary>
         /// <param name="builder"></param>
         /// <param name="options"></param>
@@ -455,7 +482,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ±í´ïÊ÷·ÖÎö
+        #region è¡¨è¾¾æ ‘åˆ†æ
 
         /// <summary>
         /// 
@@ -495,21 +522,21 @@ namespace Ea.Expressive
                 ExpressionParsePositionException eppe;
                 if (ExpressionParser.TrySyntaxError(tree, ex.Message, ex, out eppe))
                 {
-                    // ¿ÉÒÔ·ÖÎöÏ¸½ÚĞÅÏ¢£¬Ôò·â×°ºóÅ×³ö
+                    // å¯ä»¥åˆ†æç»†èŠ‚ä¿¡æ¯ï¼Œåˆ™å°è£…åæŠ›å‡º
                     throw eppe;
                 }
 
-                // ·ñÔòÖ±½ÓÅ×³ö
+                // å¦åˆ™ç›´æ¥æŠ›å‡º
                 throw;
             }
         }
 
         #endregion
 
-        #region Ë½ÓĞ°ïÖú·½·¨£¨Ìæ»»¡¢²éÕÒ¡¢¿ËÂ¡¡¢³õÊ¼»¯£©
+        #region ç§æœ‰å¸®åŠ©æ–¹æ³•ï¼ˆæ›¿æ¢ã€æŸ¥æ‰¾ã€å…‹éš†ã€åˆå§‹åŒ–ï¼‰
 
         /// <summary>
-        /// Ìæ»»»ò¿ËÂ¡
+        /// æ›¿æ¢æˆ–å…‹éš†
         /// </summary>
         /// <param name="copy"></param>
         /// <param name="copyParent"></param>
@@ -525,12 +552,12 @@ namespace Ea.Expressive
                 {
                     if (ReferenceEquals(child, match))
                     {
-                        // Æ¥ÅäÊ±½øĞĞÌæ»»
+                        // åŒ¹é…æ—¶è¿›è¡Œæ›¿æ¢
                         copyChildren.Add(replace.DeeplyClone(copy));
                     }
                     else
                     {
-                        // Ìæ»» »ò ¸´ÖÆ
+                        // æ›¿æ¢ æˆ– å¤åˆ¶
                         Expression copyChild = child.CreateExpression();
                         child.ReplaceOrClone(copyChild, copy, match, replace);
                         copyChildren.Add(copyChild);
@@ -545,7 +572,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// Ìæ»»»ò¿ËÂ¡
+        /// æ›¿æ¢æˆ–å…‹éš†
         /// </summary>
         /// <param name="copy"></param>
         /// <param name="copyParent"></param>
@@ -561,23 +588,23 @@ namespace Ea.Expressive
                     Expression replaced = replacer == null ? child : replacer(child);
                     if (ReferenceEquals(child, replaced))
                     {
-                        // ÏàµÈÊ±½øĞĞÉî¶È¸´ÖÆ£¬²¢´¦ÀíÏÂ¼¶±í´ïÊ½µÄÌæ»»
+                        // ç›¸ç­‰æ—¶è¿›è¡Œæ·±åº¦å¤åˆ¶ï¼Œå¹¶å¤„ç†ä¸‹çº§è¡¨è¾¾å¼çš„æ›¿æ¢
                         Expression copyChild = child.CreateExpression();
                         if (this is INewExpressionResource)
                         {
-                            // ±í´ïÊ½ÄÚ²¿ÓĞĞÂ±í´ïÊ½×ÊÔ´Ê±£¬²»Ö´ĞĞÌæ»»£¬½ö¿ËÂ¡
+                            // è¡¨è¾¾å¼å†…éƒ¨æœ‰æ–°è¡¨è¾¾å¼èµ„æºæ—¶ï¼Œä¸æ‰§è¡Œæ›¿æ¢ï¼Œä»…å…‹éš†
                             child.ReplaceOrClone(copyChild, copy, null);
                         }
                         else
                         {
-                            // ¼ÌĞøÖ´ĞĞÌæ»»»ò¿ËÂ¡
+                            // ç»§ç»­æ‰§è¡Œæ›¿æ¢æˆ–å…‹éš†
                             child.ReplaceOrClone(copyChild, copy, replacer);
                         }
                         copyChildren.Add(copyChild);
                     }
                     else
                     {
-                        // ²»ÏàµÈ±íÃ÷ĞèÒª½øĞĞÌæ»»
+                        // ä¸ç›¸ç­‰è¡¨æ˜éœ€è¦è¿›è¡Œæ›¿æ¢
                         copyChildren.Add(replaced.DeeplyClone(copy));
                     }
                 }
@@ -602,7 +629,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ³õÊ¼»¯Ê±¼ì²éÉÏ¼¶ºÍ×Ó¼¶
+        /// åˆå§‹åŒ–æ—¶æ£€æŸ¥ä¸Šçº§å’Œå­çº§
         /// </summary>
         /// <param name="_parent"></param>
         /// <param name="_children"></param>
@@ -709,7 +736,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ·â×°ÎªÑ¹Ëõ±í´ïÊ½
+        /// å°è£…ä¸ºå‹ç¼©è¡¨è¾¾å¼
         /// </summary>
         /// <returns></returns>
         public ExpressionCompressed ToCompressed()
@@ -717,7 +744,7 @@ namespace Ea.Expressive
             return new ExpressionCompressed(this);
         }
 
-        #region IXmlIgnoreDynamic ³ÉÔ±
+        #region IXmlIgnoreDynamic æˆå‘˜
 
         /// <summary>
         /// 
@@ -726,7 +753,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ÖĞĞò±éÀú
+        #region ä¸­åºéå†
 
         #region IEnumerator<Expression>
 
@@ -779,7 +806,7 @@ namespace Ea.Expressive
                 }
                 else if (ReferenceEquals(current, root))
                 {
-                    // Ö»ÓĞÒ»¸ö¸ù½Úµã£¬ÇÒ¸ù½ÚµãÃ»ÓĞ×Ó½ÚµãµÄÇé¿ö
+                    // åªæœ‰ä¸€ä¸ªæ ¹èŠ‚ç‚¹ï¼Œä¸”æ ¹èŠ‚ç‚¹æ²¡æœ‰å­èŠ‚ç‚¹çš„æƒ…å†µ
                     return false;
                 }
                 else if (HasNextSibling())
@@ -792,8 +819,8 @@ namespace Ea.Expressive
                     {
                         if (current.Parent == null)
                         {
-                            // ·Ç¸ù±í´ïÊ½±ØĞë¾ßÓĞÉÏ¼¶±í´ïÊ½
-                            throw new EaException(String.Format("ÔÚ±í´ïÊ½{0}µÄ×Ó±í´ïÊ½{1}Ã»ÓĞÉèÖÃÉÏ¼¶±í´ïÊ½¡£", root, current));
+                            // éæ ¹è¡¨è¾¾å¼å¿…é¡»å…·æœ‰ä¸Šçº§è¡¨è¾¾å¼
+                            throw new EaException(String.Format("åœ¨è¡¨è¾¾å¼{0}çš„å­è¡¨è¾¾å¼{1}æ²¡æœ‰è®¾ç½®ä¸Šçº§è¡¨è¾¾å¼ã€‚", root, current));
                         }
                         current = current.Parent;
                         siblingStack.Pop();
@@ -815,7 +842,7 @@ namespace Ea.Expressive
             }
 
             /// <summary>
-            /// ÊÇ·ñÓĞÏÂÒ»¸ö½Úµã
+            /// æ˜¯å¦æœ‰ä¸‹ä¸€ä¸ªèŠ‚ç‚¹
             /// </summary>
             /// <returns></returns>
             private bool HasNextSibling()
@@ -824,14 +851,14 @@ namespace Ea.Expressive
                 int index = IndexOf(siblings, current);
                 if (index < 0)
                 {
-                    // ³öÏÖÁË²»´æÔÚµÄ±í´ïÊ½
-                    throw new EaException(String.Format("ÔÚ±í´ïÊ½{0}ÖĞ²»´æÔÚ×Ó±í´ïÊ½{1}¡£", root, current));
+                    // å‡ºç°äº†ä¸å­˜åœ¨çš„è¡¨è¾¾å¼
+                    throw new EaException(String.Format("åœ¨è¡¨è¾¾å¼{0}ä¸­ä¸å­˜åœ¨å­è¡¨è¾¾å¼{1}ã€‚", root, current));
                 }
                 return index + 1 < siblings.Count;
             }
 
             /// <summary>
-            /// »ñÈ¡ÏÂÒ»¸ö×Ó½Úµã
+            /// è·å–ä¸‹ä¸€ä¸ªå­èŠ‚ç‚¹
             /// </summary>
             /// <returns></returns>
             private Expression GetNextSibling()
@@ -885,7 +912,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ¹¤¾ß·½·¨
+        #region å·¥å…·æ–¹æ³•
 
         /// <summary>
         /// 
@@ -897,10 +924,10 @@ namespace Ea.Expressive
             return expression == null || expression.IsEmpty;
         }
 
-        #region ÂÖÑ¯
+        #region è½®è¯¢
 
         /// <summary>
-        /// ÂÖÑ¯¸ø¶¨±í´ïÊ½ÖĞµÄËùÓĞ±í´ïÊ½
+        /// è½®è¯¢ç»™å®šè¡¨è¾¾å¼ä¸­çš„æ‰€æœ‰è¡¨è¾¾å¼
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="action"></param>
@@ -912,7 +939,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÂÖÑ¯¸ø¶¨±í´ïÊ½ÖĞµÄËùÓĞ±í´ïÊ½
+        /// è½®è¯¢ç»™å®šè¡¨è¾¾å¼ä¸­çš„æ‰€æœ‰è¡¨è¾¾å¼
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="action"></param>
@@ -926,7 +953,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÂÖÑ¯¸ø¶¨±í´ïÊ½ÖĞµÄËùÓĞ±í´ïÊ½£¬ÈÎÒ»Îª¼Ù·µ»Ø¼Ù£¬·ñÔò·µ»ØÕæ
+        /// è½®è¯¢ç»™å®šè¡¨è¾¾å¼ä¸­çš„æ‰€æœ‰è¡¨è¾¾å¼ï¼Œä»»ä¸€ä¸ºå‡è¿”å›å‡åˆ™åœæ­¢è½®è¯¢ï¼Œå¦åˆ™è¿”å›çœŸ
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="predicate"></param>
@@ -939,7 +966,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÂÖÑ¯¸ø¶¨±í´ïÊ½ÖĞµÄËùÓĞ±í´ïÊ½
+        /// è½®è¯¢ç»™å®šè¡¨è¾¾å¼ä¸­çš„æ‰€æœ‰è¡¨è¾¾å¼
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="predicate"></param>
@@ -962,7 +989,53 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region Âß¼­±í´ïÊ½
+        #region é«˜çº§è½®è¯¢ï¼ˆå¸¦è¡¨è¾¾å¼èµ„æºè½¬æ¢ï¼‰
+
+        /// <summary>
+        /// é«˜çº§è½®è¯¢ï¼ˆå¸¦è¡¨è¾¾å¼èµ„æºè½¬æ¢ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="handler">å¤„ç†å‡½æ•°ï¼Œè¿”å›çœŸç»§ç»­è½®è¯¢ï¼Œè¿”å›å‡åˆ™åœæ­¢è½®è¯¢</param>
+        /// <returns>æ˜¯å¦ç»§ç»­è½®è¯¢</returns>
+        public bool Recurse(IRunningContext runningContext, ExpressionResource expressionResource, Func<IRunningContext, ExpressionResource, Expression, bool> handler)
+        {
+            ArgumentNullException.ThrowIfNull(runningContext);
+            ArgumentNullException.ThrowIfNull(expressionResource);
+            ArgumentNullException.ThrowIfNull(handler);
+            return RecurseImpl(runningContext, expressionResource, handler);
+        }
+
+        /// <summary>
+        /// é«˜çº§è½®è¯¢ï¼ˆå¸¦è¡¨è¾¾å¼èµ„æºè½¬æ¢ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="handler">å¤„ç†å‡½æ•°ï¼Œè¿”å›çœŸç»§ç»­è½®è¯¢ï¼Œè¿”å›å‡åˆ™åœæ­¢è½®è¯¢</param>
+        /// <returns>æ˜¯å¦ç»§ç»­è½®è¯¢</returns>
+        protected virtual bool RecurseImpl(IRunningContext runningContext, ExpressionResource expressionResource, Func<IRunningContext, ExpressionResource, Expression, bool> handler)
+        {
+            bool result = handler(runningContext, expressionResource, this);
+            if (!result)
+            {
+                return false;
+            }
+
+            foreach(Expression child in Children)
+            {
+                result = child.RecurseImpl(runningContext, expressionResource, handler);
+                if (!result)
+                {
+                    return false;
+                }
+            }
+
+            return result;
+        }
+
+        #endregion
+
+        #region é€»è¾‘è¡¨è¾¾å¼
 
         /// <summary>
         /// 
@@ -979,7 +1052,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ½«×óÓÒÌõ¼şÓÃOrÁ¬½ÓÆğÀ´£¬ÔÊĞí²ÎÊıÎª¿Õ£¨×óÓÒÈ«¿ÕÒ²ÔÊĞí£©
+        /// å°†å·¦å³æ¡ä»¶ç”¨Orè¿æ¥èµ·æ¥ï¼Œå…è®¸å‚æ•°ä¸ºç©ºï¼ˆå·¦å³å…¨ç©ºä¹Ÿå…è®¸ï¼‰
         /// </summary>
         /// <param name="left"></param>
         /// <param name="right"></param>
@@ -994,7 +1067,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ½«¼¯ºÏÖĞµÄÌõ¼şÓÃOrÁ¬½ÓÆğÀ´£¬¼¯ºÏÎª¿ÕÊ±£¬·µ»Ø¿Õ
+        /// å°†é›†åˆä¸­çš„æ¡ä»¶ç”¨Orè¿æ¥èµ·æ¥ï¼Œé›†åˆä¸ºç©ºæ—¶ï¼Œè¿”å›ç©º
         /// </summary>
         /// <param name="enumerable"></param>
         /// <returns></returns>
@@ -1009,7 +1082,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ½«×óÓÒÌõ¼şÓÃAndÁ¬½ÓÆğÀ´£¬ÔÊĞí²ÎÊıÎª¿Õ£¨×óÓÒÈ«¿ÕÒ²ÔÊĞí£©
+        /// å°†å·¦å³æ¡ä»¶ç”¨Andè¿æ¥èµ·æ¥ï¼Œå…è®¸å‚æ•°ä¸ºç©ºï¼ˆå·¦å³å…¨ç©ºä¹Ÿå…è®¸ï¼‰
         /// </summary>
         /// <param name="left"></param>
         /// <param name="right"></param>
@@ -1024,7 +1097,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ½«¼¯ºÏÖĞµÄÌõ¼şÓÃAndÁ¬½ÓÆğÀ´£¬¼¯ºÏÎª¿ÕÊ±£¬·µ»Ø¿ÕÖµ
+        /// å°†é›†åˆä¸­çš„æ¡ä»¶ç”¨Andè¿æ¥èµ·æ¥ï¼Œé›†åˆä¸ºç©ºæ—¶ï¼Œè¿”å›ç©ºå€¼
         /// </summary>
         /// <param name="expressions"></param>
         /// <returns></returns>
@@ -1034,7 +1107,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ½«¼¯ºÏÖĞµÄÌõ¼şÓÃAndÁ¬½ÓÆğÀ´£¬µ±¼¯ºÏÎª¿ÕÊ±£¬·µ»Ø¿ÕÖµ
+        /// å°†é›†åˆä¸­çš„æ¡ä»¶ç”¨Andè¿æ¥èµ·æ¥ï¼Œå½“é›†åˆä¸ºç©ºæ—¶ï¼Œè¿”å›ç©ºå€¼
         /// </summary>
         /// <param name="enumerable"></param>
         /// <returns></returns>
@@ -1051,7 +1124,7 @@ namespace Ea.Expressive
         #endregion
 
         /// <summary>
-        /// ´´½¨±ä»¯Ö´ĞĞ¾ä±ú
+        /// åˆ›å»ºå˜åŒ–æ‰§è¡Œå¥æŸ„
         /// </summary>
         /// <param name="changing"></param>
         /// <returns></returns>
@@ -1060,7 +1133,7 @@ namespace Ea.Expressive
             return new Changer(changing).Change;
         }
 
-        #region ±ä»¯Ö´ĞĞÆ÷
+        #region å˜åŒ–æ‰§è¡Œå™¨
 
         /// <summary>
         /// 
@@ -1098,10 +1171,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ¿Õ±í´ïÊ½
+        #region ç©ºè¡¨è¾¾å¼
 
         /// <summary>
-        /// ¿Õ±í´ïÊ½
+        /// ç©ºè¡¨è¾¾å¼
         /// </summary>
         private sealed class EmptyExpression: ValueExpression
         {
@@ -1125,7 +1198,7 @@ namespace Ea.Expressive
             }
 
             /// <summary>
-            /// ±í´ïÊ½¹ÀÖµ
+            /// è¡¨è¾¾å¼ä¼°å€¼
             /// </summary>
             /// <param name="runningContext"></param>
             /// <param name="expressionContext"></param>
@@ -1137,7 +1210,7 @@ namespace Ea.Expressive
             }
 
             /// <summary>
-            /// ¹¹½¨ÓÑºÃ±í´ïÊ½ÎÄ±¾
+            /// æ„å»ºå‹å¥½è¡¨è¾¾å¼æ–‡æœ¬
             /// </summary>
             /// <param name="builder"></param>
             /// <param name="options"></param>
@@ -1157,10 +1230,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ÆÓËØ±í´ïÊ½
+        #region æœ´ç´ è¡¨è¾¾å¼
 
         /// <summary>
-        /// ÊÇ·ñÊÇÆÓËØ±í´ïÊ½£¬¼´²»º¬±äÁ¿£¨³ı²éÑ¯Á¿£©ºÍ·ÇÈ«¾Ö²ÎÊı
+        /// æ˜¯å¦æ˜¯æœ´ç´ è¡¨è¾¾å¼ï¼Œå³ä¸å«å˜é‡ï¼ˆé™¤æŸ¥è¯¢é‡ï¼‰å’Œéå…¨å±€å‚æ•°
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionResource"></param>
@@ -1193,7 +1266,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ×ª»»µ±Ç°±í´ïÊ½ÎªÆÓËØ±í´ïÊ½£¨´¦ÀíÌõ¼ş£¬·Ç²éÑ¯Á¿µÄ±äÁ¿ºÍ¾Ö²¿²ÎÊıÌáÇ°¹ÀÖµ£©
+        /// è½¬æ¢å½“å‰è¡¨è¾¾å¼ä¸ºæœ´ç´ è¡¨è¾¾å¼ï¼ˆå¤„ç†æ¡ä»¶ï¼ŒéæŸ¥è¯¢é‡çš„å˜é‡å’Œå±€éƒ¨å‚æ•°æå‰ä¼°å€¼ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -1204,7 +1277,7 @@ namespace Ea.Expressive
             ArgumentValidation.CheckNull(nameof(expressionContext), expressionContext);
 
             ExpressionResource expressionResource = expressionContext.Resource;
-            // ´¦ÀíÌõ¼ş£¬·Ç²éÑ¯Á¿µÄ±äÁ¿ºÍ¾Ö²¿²ÎÊıÌáÇ°¹ÀÖµ
+            // å¤„ç†æ¡ä»¶ï¼ŒéæŸ¥è¯¢é‡çš„å˜é‡å’Œå±€éƒ¨å‚æ•°æå‰ä¼°å€¼
             return Replace(expression =>
             {
                 if (expression is VariableExpression variable)
@@ -1229,15 +1302,15 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ½âÎö´íÎóÎ»ÖÃÒì³£
+        #region è§£æé”™è¯¯ä½ç½®å¼‚å¸¸
 
         /// <summary>
-        /// ±í´ïÊ½½âÎöÎ»ÖÃÒì³£
+        /// è¡¨è¾¾å¼è§£æä½ç½®å¼‚å¸¸
         /// </summary>
         internal sealed class ExpressionParsePositionException : EaException
         {
             /// <summary>
-            /// ±í´ïÊ½½âÎöÎ»ÖÃÒì³£
+            /// è¡¨è¾¾å¼è§£æä½ç½®å¼‚å¸¸
             /// </summary>
             /// <param name="message"></param>
             /// <param name="line"></param>
@@ -1250,7 +1323,7 @@ namespace Ea.Expressive
             }
 
             /// <summary>
-            /// ĞĞÊı
+            /// è¡Œæ•°
             /// </summary>
             public int Line
             {
@@ -1258,7 +1331,7 @@ namespace Ea.Expressive
             }
 
             /// <summary>
-            /// ĞĞÄÚ×Ö·ûÎ»ÖÃ
+            /// è¡Œå†…å­—ç¬¦ä½ç½®
             /// </summary>
             public int CharPositionInLine
             {

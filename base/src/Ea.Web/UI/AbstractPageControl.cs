@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,12 +15,13 @@ using System.Text;
 using Ea.Acting;
 using Ea.Data;
 using Ea.Globalization;
+using Ea.Json;
 using Ea.Web.Responsive;
 
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// Ò³ÃæĞÍ¿Ø¼ş»ùÀà
+    /// é¡µé¢å‹æ§ä»¶åŸºç±»
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public abstract class AbstractPageControl<T> : AbstractPageControl where T : ResponderExtension
@@ -28,7 +29,7 @@ namespace Ea.Web.UI
         private T responderExtension;
 
         /// <summary>
-        /// »ñÈ¡ÏìÓ¦ÕßÀ©Õ¹
+        /// è·å–å“åº”è€…æ‰©å±•
         /// </summary>
         public T GetResponderExtension()
         {
@@ -47,19 +48,19 @@ namespace Ea.Web.UI
     }
 
     /// <summary>
-    /// Ò³ÃæĞÍ¿Ø¼ş»ùÀà
+    /// é¡µé¢å‹æ§ä»¶åŸºç±»
     /// </summary>
     public abstract class AbstractPageControl : Control, INamingContainer
     {
         /// <summary>
-        /// Ò³ÃæĞÍ¿Ø¼ş»ùÀà
+        /// é¡µé¢å‹æ§ä»¶åŸºç±»
         /// </summary>
         protected AbstractPageControl() : base(DataResourceCreatingType.Inherit)
         {
         }
 
         /// <summary>
-        /// Ò³ÃæĞÍ¿Ø¼ş»ùÀà
+        /// é¡µé¢å‹æ§ä»¶åŸºç±»
         /// </summary>
         /// <param name="dataResourceCreatingType"></param>
         protected AbstractPageControl(DataResourceCreatingType dataResourceCreatingType)
@@ -86,11 +87,11 @@ namespace Ea.Web.UI
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            current.Add<ActSequence>(String.Empty, new PlainMultilingualText("¶¯×÷ÊÕ¼¯ÈİÆ÷"));
+            current.Add<ActSequence>(String.Empty, new PlainMultilingualText("åŠ¨ä½œæ”¶é›†å®¹å™¨"));
         }
 
         /// <summary>
-        /// ³ÊÏÖÇ°´¦Àí
+        /// å‘ˆç°å‰å¤„ç†
         /// </summary>
         protected internal override void PreRender()
         {
@@ -98,15 +99,15 @@ namespace Ea.Web.UI
             {
                 base.PreRender();
 
-                // È·±£Ò³ÃæµÄ×Ó¿Ø¼şÒÑ±»´´½¨¡£
-                // ÌØ±ğÊÇ×Ô¶¨Òå²¼¾ÖµÄÒ³Ãæ£¬Ò³Ãæ±¾Éí¾ÍÊÇ²¼¾ÖµÄ¸ù¿Ø¼ş£¬
-                // ÔÚ¼ÓÔØ×Ô¶¨Òå²¼¾ÖÊ±£¬Í¬Ê±»á¼ÓÔØ¸ù¿Ø¼ş£¨Ò³Ãæ£©µÄÊôĞÔÖµ£¬ËùÒÔ±ØĞëÈ·±£Ò³ÃæµÄÊôĞÔÖµÒÑ±»¼ÓÔØ¡£
-                // ·²ÊÇÓĞ¼ÓÔØ²¼¾ÖĞĞÎªµÄ¿Ø¼ş£¬¶¼Ó¦¸ÃÔÚÊ¹ÓÃÈÎºÎ²¼¾ÖÊôĞÔÒÔ¼°×Ó¿Ø¼şÇ°£¬È·±£²¼¾ÖÒÑ±»¼ÓÔØ¡£
+                // ç¡®ä¿é¡µé¢çš„å­æ§ä»¶å·²è¢«åˆ›å»ºã€‚
+                // ç‰¹åˆ«æ˜¯è‡ªå®šä¹‰å¸ƒå±€çš„é¡µé¢ï¼Œé¡µé¢æœ¬èº«å°±æ˜¯å¸ƒå±€çš„æ ¹æ§ä»¶ï¼Œ
+                // åœ¨åŠ è½½è‡ªå®šä¹‰å¸ƒå±€æ—¶ï¼ŒåŒæ—¶ä¼šåŠ è½½æ ¹æ§ä»¶ï¼ˆé¡µé¢ï¼‰çš„å±æ€§å€¼ï¼Œæ‰€ä»¥å¿…é¡»ç¡®ä¿é¡µé¢çš„å±æ€§å€¼å·²è¢«åŠ è½½ã€‚
+                // å‡¡æ˜¯æœ‰åŠ è½½å¸ƒå±€è¡Œä¸ºçš„æ§ä»¶ï¼Œéƒ½åº”è¯¥åœ¨ä½¿ç”¨ä»»ä½•å¸ƒå±€å±æ€§ä»¥åŠå­æ§ä»¶å‰ï¼Œç¡®ä¿å¸ƒå±€å·²è¢«åŠ è½½ã€‚
                 EnsureChildControls();
             }
             finally
             {
-                // ¾¡Á¿È·±£Ò³Ãæ±êÌâ¼°Â·¾¶Õ»Õı³£
+                // å°½é‡ç¡®ä¿é¡µé¢æ ‡é¢˜åŠè·¯å¾„æ ˆæ­£å¸¸
                 PageTitle = Responder.GetPageTitle(RunningContext);
             }
         }
@@ -119,7 +120,7 @@ namespace Ea.Web.UI
         {
             base.RenderChildren(writer);
 
-            // ·Ö¿ª´¦Àí£¬ÊÇÒòÎªPageTitle¿ÉÄÜÊÇÔÚPreRenderÖ®ºó²Å»áÈ·¶¨
+            // åˆ†å¼€å¤„ç†ï¼Œæ˜¯å› ä¸ºPageTitleå¯èƒ½æ˜¯åœ¨PreRenderä¹‹åæ‰ä¼šç¡®å®š
             if (!Responder.Mold.DisableJs)
             {
                 switch (Responder.Mold.PageType)
@@ -143,7 +144,7 @@ namespace Ea.Web.UI
             JavascriptBuilder afterJs = new JavascriptBuilder()
                 .Append("let p=Ea.Pages;");
 
-            // ×¢²áÀúÊ·Ò³
+            // æ³¨å†Œå†å²é¡µ
             if (QueryString.TryGetString(WebUtil.QUERY_PARAM_HISTORIES, out string historisDecoded))
             {
                 (string Src, string Title)[] histories = WebUtil.DecodeHistories(historisDecoded);
@@ -161,7 +162,7 @@ namespace Ea.Web.UI
             }
             else
             {
-                // ·Ç»Ø·¢Ê±£¬´¦Àí¿Ø¼ş¾Û½¹
+                // éå›å‘æ—¶ï¼Œå¤„ç†æ§ä»¶èšç„¦
                 if (typeof(WebFormResponderExtension).IsAssignableFrom(Responder.Mold.ExtensionType))
                 {
                     WebFormResponderExtension wfre = (WebFormResponderExtension)Responder.GetExtension(RunningContext);
@@ -175,12 +176,13 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ×¢²áFormÊı¾İ£¬ÓÃÓÚÒ³Ãæ»ØÍËÊ±»Ö¸´ÏÖ³¡
+        /// æ³¨å†ŒFormæ•°æ®ï¼Œç”¨äºé¡µé¢å›é€€æ—¶æ¢å¤ç°åœº
         /// </summary>
         /// <param name="jsBuilder"></param>
         private void RegisterFormData(JavascriptBuilder jsBuilder)
         {
             bool hasData = false;
+            JsonObject json = new JsonObject();
             foreach(string key in Form.AllKeys)
             {
                 if (key == HtmlForm.EVENT_INPUT_NAME)
@@ -194,19 +196,15 @@ namespace Ea.Web.UI
                     hasData = true;
                 }
 
-                string escapedKey = JsUtil.Escape(key);
-                foreach(string value in Form.GetValues(key))
+                string value = Form.NullableGetString(key);
+                if (value != null)
                 {
-                    if (string.IsNullOrEmpty(value))
-                    {
-                        continue;
-                    }
-                    jsBuilder.Append(".form(").String(escapedKey).CommaString(value).Append(")");
+                    json.AddValue(key, value);
                 }
             }
             if (hasData)
             {
-                jsBuilder.Append(";");
+                jsBuilder.Append(".form(").Append(json).Append(");");
             }
         }
 
@@ -222,10 +220,10 @@ namespace Ea.Web.UI
             Script.RegisterAfterJs(afterJs);
         }
 
-        #region ¾²Ì¬¹¤¾ß·½·¨
+        #region é™æ€å·¥å…·æ–¹æ³•
 
         /// <summary>
-        /// ´´½¨MDIÒ³ÃæµÄÒ³Í·
+        /// åˆ›å»ºMDIé¡µé¢çš„é¡µå¤´
         /// </summary>
         /// <param name="container"></param>
         /// <param name="cssName"></param>
@@ -236,7 +234,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨MDIÒ³ÃæµÄÒ³Í·
+        /// åˆ›å»ºMDIé¡µé¢çš„é¡µå¤´
         /// </summary>
         /// <param name="container"></param>
         /// <param name="cssName"></param>
@@ -259,7 +257,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨MDIÒ³ÃæµÄÒ³Í·
+        /// åˆ›å»ºMDIé¡µé¢çš„é¡µå¤´
         /// </summary>
         /// <param name="container"></param>
         /// <returns></returns>
@@ -272,7 +270,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨MDIÒ³ÃæµÄÒ³Í·
+        /// åˆ›å»ºMDIé¡µé¢çš„é¡µå¤´
         /// </summary>
         /// <param name="container"></param>
         /// <returns></returns>
@@ -285,7 +283,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨MDIÒ³ÃæµÄ²éÑ¯Çø
+        /// åˆ›å»ºMDIé¡µé¢çš„æŸ¥è¯¢åŒº
         /// </summary>
         /// <param name="container"></param>
         /// <returns></returns>
@@ -298,7 +296,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨Ò³ÃæÖ÷Ìå
+        /// åˆ›å»ºé¡µé¢ä¸»ä½“
         /// </summary>
         /// <param name="container"></param>
         /// <returns></returns>
@@ -311,7 +309,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨MDIÒ³ÃæµÄÒ³½Å
+        /// åˆ›å»ºMDIé¡µé¢çš„é¡µè„š
         /// </summary>
         /// <param name="container"></param>
         /// <returns></returns>
@@ -321,7 +319,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨MDIÒ³ÃæµÄÒ³½Å
+        /// åˆ›å»ºMDIé¡µé¢çš„é¡µè„š
         /// </summary>
         /// <param name="container"></param>
         /// <param name="cssName"></param>

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,12 +16,14 @@ using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace Ea.Data.Interactive
 {
     /// <summary>
     /// 字段交互计算基类
     /// </summary>
+    [GuidAttribute("6522a303-b8f0-42f7-8a94-63b31046ed9a")] //03a32265f0b8f7428a9463b31046ed9a
     public abstract class BfieldIntercomputation : AbstractIntercomputation
     {
         /// <summary>
@@ -140,9 +142,10 @@ namespace Ea.Data.Interactive
                     {
                         updatedFields.Or(current.GetUpdatedFields());
                     }
-                    if (fillingSettings.FillingIsland && runningContext.HasDataIsland())
+                    // 正式装填时确保自动加载结果写入数据岛；无岛时自动创建，避免后续保存取不到
+                    if (fillingSettings.FillingIsland)
                     {
-                        runningContext.GetDataIsland().Set(current.DataKey, current.Diff());
+                        runningContext.EnsureDataIsland().Set(current.DataKey, current.Diff());
                     }
                     // 自动加载时已经处理了补充数据装填，所以直接跳过即可
                     return;

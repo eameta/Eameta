@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -78,6 +78,7 @@ namespace Ea.Web.Data.Maintain
 
             HtmlDiv body = new HtmlDiv()
                 .AddCss(TableCssName.TableResponsive, SpacingCssName.MB1, FlexCssName.FlexGrow1)
+                .SetIsShowClientId(true)
                 .AppendTo<HtmlDiv>(Controls);
 
             Table table = Table.CreateFirst();
@@ -114,10 +115,7 @@ namespace Ea.Web.Data.Maintain
                 {
                     htmlText.AddDataBinding<EntityIndex>((control, entityIndex) =>
                     {
-                        if (DateTimeUtil.IsActual(entityIndex.CheckAt))
-                        {
-                            htmlText.Value = entityIndex.CheckAt.ToString("HH:mm:ss");
-                        }
+                        htmlText.Value = entityIndex.CheckAt?.ToString("HH:mm:ss");
                     });
                 })
                 .AddAllCss(TextCssName.TextCenter);
@@ -126,10 +124,7 @@ namespace Ea.Web.Data.Maintain
                 {
                     htmlText.AddDataBinding<EntityIndex>((control, entityIndex) =>
                     {
-                        if (entityIndex.Timeconsuming > TimeSpan.Zero)
-                        {
-                            htmlText.Value = entityIndex.Timeconsuming.ToString();
-                        }
+                        htmlText.Value = entityIndex.Timeconsuming?.ToString();
                     });
                 })
                 .AddAllCss(TextCssName.TextCenter);

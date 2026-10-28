@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-// $ANTLR 3.4 D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g 2025-09-13 09:30:27
+// $ANTLR 3.4 D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g 2026-08-31 11:01:56
 
 // The variable 'variable' is assigned but its value is never used.
 #pragma warning disable 168, 219
@@ -33,45 +33,46 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 	public const int BOOL_FALSE=6;
 	public const int BOOL_TRUE=7;
 	public const int COMMA=8;
-	public const int DECIMAL=9;
-	public const int DIV=10;
-	public const int DOUBLE=11;
-	public const int EMPTY=12;
-	public const int EQEQ=13;
-	public const int ERROR_CHAR=14;
-	public const int ESC_SEQ=15;
-	public const int EXPONENT=16;
-	public const int FLOAT=17;
-	public const int GE=18;
-	public const int GT=19;
-	public const int HEX_DIGIT=20;
-	public const int ID=21;
-	public const int IN=22;
-	public const int INT=23;
-	public const int JOIN_SEQUENCE=24;
-	public const int LE=25;
-	public const int LIKE=26;
-	public const int LONG=27;
-	public const int LPAREN=28;
-	public const int LT=29;
-	public const int MINUS=30;
-	public const int MOD=31;
-	public const int MUL=32;
-	public const int NE=33;
-	public const int NID=34;
-	public const int NOT=35;
-	public const int NULLNULL=36;
-	public const int OCTAL_ESC=37;
-	public const int OROR=38;
-	public const int P=39;
-	public const int RPAREN=40;
-	public const int STRING=41;
-	public const int SUB=42;
-	public const int UINT=43;
-	public const int ULONG=44;
-	public const int UNICODE_ESC=45;
-	public const int VAR=46;
-	public const int WS=47;
+	public const int COMMENT=9;
+	public const int DECIMAL=10;
+	public const int DIV=11;
+	public const int DOUBLE=12;
+	public const int EMPTY=13;
+	public const int EQEQ=14;
+	public const int ERROR_CHAR=15;
+	public const int ESC_SEQ=16;
+	public const int EXPONENT=17;
+	public const int FLOAT=18;
+	public const int GE=19;
+	public const int GT=20;
+	public const int HEX_DIGIT=21;
+	public const int ID=22;
+	public const int IN=23;
+	public const int INT=24;
+	public const int JOIN_SEQUENCE=25;
+	public const int LE=26;
+	public const int LIKE=27;
+	public const int LONG=28;
+	public const int LPAREN=29;
+	public const int LT=30;
+	public const int MINUS=31;
+	public const int MOD=32;
+	public const int MUL=33;
+	public const int NE=34;
+	public const int NID=35;
+	public const int NOT=36;
+	public const int NULLNULL=37;
+	public const int OCTAL_ESC=38;
+	public const int OROR=39;
+	public const int P=40;
+	public const int RPAREN=41;
+	public const int STRING=42;
+	public const int SUB=43;
+	public const int UINT=44;
+	public const int ULONG=45;
+	public const int UNICODE_ESC=46;
+	public const int VAR=47;
+	public const int WS=48;
 
     // delegates
     // delegators
@@ -119,11 +120,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = LPAREN;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:78:9: ( '(' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:88:9: ( '(' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:78:13: '('
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:88:11: '('
     		{
-    		DebugLocation(78, 13);
+    		DebugLocation(88, 11);
     		Match('('); 
 
     		}
@@ -156,11 +157,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = RPAREN;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:81:9: ( ')' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:89:9: ( ')' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:81:13: ')'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:89:11: ')'
     		{
-    		DebugLocation(81, 13);
+    		DebugLocation(89, 11);
     		Match(')'); 
 
     		}
@@ -193,11 +194,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = COMMA;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:84:9: ( ',' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:90:9: ( ',' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:84:13: ','
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:90:11: ','
     		{
-    		DebugLocation(84, 13);
+    		DebugLocation(90, 11);
     		Match(','); 
 
     		}
@@ -230,11 +231,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = ADD;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:87:5: ( '+' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:92:9: ( '+' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:87:9: '+'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:92:11: '+'
     		{
-    		DebugLocation(87, 9);
+    		DebugLocation(92, 11);
     		Match('+'); 
 
     		}
@@ -267,11 +268,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = SUB;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:90:5: ( '-' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:93:9: ( '-' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:90:9: '-'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:93:11: '-'
     		{
-    		DebugLocation(90, 9);
+    		DebugLocation(93, 11);
     		Match('-'); 
 
     		}
@@ -304,11 +305,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = MUL;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:93:5: ( '*' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:94:9: ( '*' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:93:9: '*'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:94:11: '*'
     		{
-    		DebugLocation(93, 9);
+    		DebugLocation(94, 11);
     		Match('*'); 
 
     		}
@@ -341,11 +342,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = DIV;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:96:5: ( '/' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:95:9: ( '/' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:96:9: '/'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:95:11: '/'
     		{
-    		DebugLocation(96, 9);
+    		DebugLocation(95, 11);
     		Match('/'); 
 
     		}
@@ -378,11 +379,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = MOD;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:99:5: ( '%' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:96:9: ( '%' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:99:9: '%'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:96:11: '%'
     		{
-    		DebugLocation(99, 9);
+    		DebugLocation(96, 11);
     		Match('%'); 
 
     		}
@@ -400,27 +401,27 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     // $ANTLR end "MOD"
 
     [Conditional("ANTLR_TRACE")]
-    protected virtual void EnterRule_EQEQ() {}
+    protected virtual void EnterRule_LE() {}
     [Conditional("ANTLR_TRACE")]
-    protected virtual void LeaveRule_EQEQ() {}
+    protected virtual void LeaveRule_LE() {}
 
-    // $ANTLR start "EQEQ"
-    [GrammarRule("EQEQ")]
-    private void mEQEQ()
+    // $ANTLR start "LE"
+    [GrammarRule("LE")]
+    private void mLE()
     {
-    	EnterRule_EQEQ();
-    	EnterRule("EQEQ", 9);
-    	TraceIn("EQEQ", 9);
+    	EnterRule_LE();
+    	EnterRule("LE", 9);
+    	TraceIn("LE", 9);
     		try
     		{
-    		int _type = EQEQ;
+    		int _type = LE;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:102:9: ( '==' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:98:9: ( '<=' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:102:13: '=='
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:98:11: '<='
     		{
-    		DebugLocation(102, 13);
-    		Match("=="); 
+    		DebugLocation(98, 11);
+    		Match("<="); 
 
 
     		}
@@ -430,35 +431,35 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	}
     	finally
     	{
-    		TraceOut("EQEQ", 9);
-    		LeaveRule("EQEQ", 9);
-    		LeaveRule_EQEQ();
+    		TraceOut("LE", 9);
+    		LeaveRule("LE", 9);
+    		LeaveRule_LE();
         }
     }
-    // $ANTLR end "EQEQ"
+    // $ANTLR end "LE"
 
     [Conditional("ANTLR_TRACE")]
-    protected virtual void EnterRule_NE() {}
+    protected virtual void EnterRule_GE() {}
     [Conditional("ANTLR_TRACE")]
-    protected virtual void LeaveRule_NE() {}
+    protected virtual void LeaveRule_GE() {}
 
-    // $ANTLR start "NE"
-    [GrammarRule("NE")]
-    private void mNE()
+    // $ANTLR start "GE"
+    [GrammarRule("GE")]
+    private void mGE()
     {
-    	EnterRule_NE();
-    	EnterRule("NE", 10);
-    	TraceIn("NE", 10);
+    	EnterRule_GE();
+    	EnterRule("GE", 10);
+    	TraceIn("GE", 10);
     		try
     		{
-    		int _type = NE;
+    		int _type = GE;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:105:5: ( '!=' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:99:9: ( '>=' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:105:9: '!='
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:99:11: '>='
     		{
-    		DebugLocation(105, 9);
-    		Match("!="); 
+    		DebugLocation(99, 11);
+    		Match(">="); 
 
 
     		}
@@ -468,12 +469,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	}
     	finally
     	{
-    		TraceOut("NE", 10);
-    		LeaveRule("NE", 10);
-    		LeaveRule_NE();
+    		TraceOut("GE", 10);
+    		LeaveRule("GE", 10);
+    		LeaveRule_GE();
         }
     }
-    // $ANTLR end "NE"
+    // $ANTLR end "GE"
 
     [Conditional("ANTLR_TRACE")]
     protected virtual void EnterRule_LT() {}
@@ -491,11 +492,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = LT;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:108:5: ( '<' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:100:9: ( '<' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:108:9: '<'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:100:11: '<'
     		{
-    		DebugLocation(108, 9);
+    		DebugLocation(100, 11);
     		Match('<'); 
 
     		}
@@ -513,44 +514,6 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     // $ANTLR end "LT"
 
     [Conditional("ANTLR_TRACE")]
-    protected virtual void EnterRule_LE() {}
-    [Conditional("ANTLR_TRACE")]
-    protected virtual void LeaveRule_LE() {}
-
-    // $ANTLR start "LE"
-    [GrammarRule("LE")]
-    private void mLE()
-    {
-    	EnterRule_LE();
-    	EnterRule("LE", 12);
-    	TraceIn("LE", 12);
-    		try
-    		{
-    		int _type = LE;
-    		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:111:5: ( '<=' )
-    		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:111:9: '<='
-    		{
-    		DebugLocation(111, 9);
-    		Match("<="); 
-
-
-    		}
-
-    		state.type = _type;
-    		state.channel = _channel;
-    	}
-    	finally
-    	{
-    		TraceOut("LE", 12);
-    		LeaveRule("LE", 12);
-    		LeaveRule_LE();
-        }
-    }
-    // $ANTLR end "LE"
-
-    [Conditional("ANTLR_TRACE")]
     protected virtual void EnterRule_GT() {}
     [Conditional("ANTLR_TRACE")]
     protected virtual void LeaveRule_GT() {}
@@ -560,17 +523,17 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     private void mGT()
     {
     	EnterRule_GT();
-    	EnterRule("GT", 13);
-    	TraceIn("GT", 13);
+    	EnterRule("GT", 12);
+    	TraceIn("GT", 12);
     		try
     		{
     		int _type = GT;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:114:5: ( '>' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:101:9: ( '>' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:114:9: '>'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:101:11: '>'
     		{
-    		DebugLocation(114, 9);
+    		DebugLocation(101, 11);
     		Match('>'); 
 
     		}
@@ -580,35 +543,35 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	}
     	finally
     	{
-    		TraceOut("GT", 13);
-    		LeaveRule("GT", 13);
+    		TraceOut("GT", 12);
+    		LeaveRule("GT", 12);
     		LeaveRule_GT();
         }
     }
     // $ANTLR end "GT"
 
     [Conditional("ANTLR_TRACE")]
-    protected virtual void EnterRule_GE() {}
+    protected virtual void EnterRule_EQEQ() {}
     [Conditional("ANTLR_TRACE")]
-    protected virtual void LeaveRule_GE() {}
+    protected virtual void LeaveRule_EQEQ() {}
 
-    // $ANTLR start "GE"
-    [GrammarRule("GE")]
-    private void mGE()
+    // $ANTLR start "EQEQ"
+    [GrammarRule("EQEQ")]
+    private void mEQEQ()
     {
-    	EnterRule_GE();
-    	EnterRule("GE", 14);
-    	TraceIn("GE", 14);
+    	EnterRule_EQEQ();
+    	EnterRule("EQEQ", 13);
+    	TraceIn("EQEQ", 13);
     		try
     		{
-    		int _type = GE;
+    		int _type = EQEQ;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:117:5: ( '>=' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:102:9: ( '==' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:117:9: '>='
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:102:11: '=='
     		{
-    		DebugLocation(117, 9);
-    		Match(">="); 
+    		DebugLocation(102, 11);
+    		Match("=="); 
 
 
     		}
@@ -618,12 +581,50 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	}
     	finally
     	{
-    		TraceOut("GE", 14);
-    		LeaveRule("GE", 14);
-    		LeaveRule_GE();
+    		TraceOut("EQEQ", 13);
+    		LeaveRule("EQEQ", 13);
+    		LeaveRule_EQEQ();
         }
     }
-    // $ANTLR end "GE"
+    // $ANTLR end "EQEQ"
+
+    [Conditional("ANTLR_TRACE")]
+    protected virtual void EnterRule_NE() {}
+    [Conditional("ANTLR_TRACE")]
+    protected virtual void LeaveRule_NE() {}
+
+    // $ANTLR start "NE"
+    [GrammarRule("NE")]
+    private void mNE()
+    {
+    	EnterRule_NE();
+    	EnterRule("NE", 14);
+    	TraceIn("NE", 14);
+    		try
+    		{
+    		int _type = NE;
+    		int _channel = DefaultTokenChannel;
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:103:9: ( '!=' )
+    		DebugEnterAlt(1);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:103:11: '!='
+    		{
+    		DebugLocation(103, 11);
+    		Match("!="); 
+
+
+    		}
+
+    		state.type = _type;
+    		state.channel = _channel;
+    	}
+    	finally
+    	{
+    		TraceOut("NE", 14);
+    		LeaveRule("NE", 14);
+    		LeaveRule_NE();
+        }
+    }
+    // $ANTLR end "NE"
 
     [Conditional("ANTLR_TRACE")]
     protected virtual void EnterRule_NOT() {}
@@ -641,11 +642,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = NOT;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:120:5: ( '!' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:105:9: ( '!' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:120:9: '!'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:105:11: '!'
     		{
-    		DebugLocation(120, 9);
+    		DebugLocation(105, 11);
     		Match('!'); 
 
     		}
@@ -678,11 +679,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = ANDAND;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:9: ( '&&' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:106:9: ( '&&' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:13: '&&'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:106:11: '&&'
     		{
-    		DebugLocation(123, 13);
+    		DebugLocation(106, 11);
     		Match("&&"); 
 
 
@@ -716,11 +717,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = OROR;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:126:9: ( '||' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:107:9: ( '||' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:126:13: '||'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:107:11: '||'
     		{
-    		DebugLocation(126, 13);
+    		DebugLocation(107, 11);
     		Match("||"); 
 
 
@@ -754,14 +755,14 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = P;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:129:3: ( '@' ( ID ':' )? NID )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:110:9: ( '@' ( ID ':' )? NID )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:129:5: '@' ( ID ':' )? NID
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:110:11: '@' ( ID ':' )? NID
     		{
-    		DebugLocation(129, 5);
+    		DebugLocation(110, 11);
     		Match('@'); 
-    		DebugLocation(129, 9);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:129:9: ( ID ':' )?
+    		DebugLocation(110, 15);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:110:15: ( ID ':' )?
     		int alt1=2;
     		try { DebugEnterSubRule(1);
     		try { DebugEnterDecision(1, decisionCanBacktrack[1]);
@@ -779,11 +780,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		case 1:
     			DebugEnterAlt(1);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:129:10: ID ':'
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:110:16: ID ':'
     			{
-    			DebugLocation(129, 10);
+    			DebugLocation(110, 16);
     			mID(); 
-    			DebugLocation(129, 12);
+    			DebugLocation(110, 19);
     			Match(':'); 
 
     			}
@@ -792,7 +793,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		}
     		} finally { DebugExitSubRule(1); }
 
-    		DebugLocation(129, 18);
+    		DebugLocation(110, 25);
     		mNID(); 
 
     		}
@@ -825,15 +826,15 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = VAR;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:2: ( '${' ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )? ID '}' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:114:5: ( '${' ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )? ID '}' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:4: '${' ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )? ID '}'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:114:7: '${' ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )? ID '}'
     		{
-    		DebugLocation(132, 4);
+    		DebugLocation(114, 7);
     		Match("${"); 
 
-    		DebugLocation(132, 9);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:9: ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )?
+    		DebugLocation(114, 12);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:114:12: ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )?
     		int alt2=4;
     		try { DebugEnterSubRule(2);
     		try { DebugEnterDecision(2, decisionCanBacktrack[2]);
@@ -851,39 +852,39 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		case 1:
     			DebugEnterAlt(1);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:10: '[' JOIN_SEQUENCE ']'
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:114:14: '[' JOIN_SEQUENCE ']'
     			{
-    			DebugLocation(132, 10);
+    			DebugLocation(114, 14);
     			Match('['); 
-    			DebugLocation(132, 14);
+    			DebugLocation(114, 18);
     			mJOIN_SEQUENCE(); 
-    			DebugLocation(132, 28);
+    			DebugLocation(114, 32);
     			Match(']'); 
 
     			}
     			break;
     		case 2:
     			DebugEnterAlt(2);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:34: ID '[' JOIN_SEQUENCE ']'
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:115:14: ID '[' JOIN_SEQUENCE ']'
     			{
-    			DebugLocation(132, 34);
+    			DebugLocation(115, 14);
     			mID(); 
-    			DebugLocation(132, 36);
+    			DebugLocation(115, 17);
     			Match('['); 
-    			DebugLocation(132, 40);
+    			DebugLocation(115, 21);
     			mJOIN_SEQUENCE(); 
-    			DebugLocation(132, 54);
+    			DebugLocation(115, 35);
     			Match(']'); 
 
     			}
     			break;
     		case 3:
     			DebugEnterAlt(3);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:60: ID ':'
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:116:14: ID ':'
     			{
-    			DebugLocation(132, 60);
+    			DebugLocation(116, 14);
     			mID(); 
-    			DebugLocation(132, 62);
+    			DebugLocation(116, 17);
     			Match(':'); 
 
     			}
@@ -892,9 +893,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		}
     		} finally { DebugExitSubRule(2); }
 
-    		DebugLocation(132, 68);
+    		DebugLocation(117, 15);
     		mID(); 
-    		DebugLocation(132, 71);
+    		DebugLocation(117, 18);
     		Match('}'); 
 
     		}
@@ -925,12 +926,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	TraceIn("JOIN_SEQUENCE", 20);
     		try
     		{
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:15: ( ( '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? | '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')' )+ )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:5: ( ( '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? | '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')' )+ )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:17: ( '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? | '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')' )+
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:7: ( '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? | '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')' )+
     		{
-    		DebugLocation(136, 17);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:17: ( '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? | '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')' )+
+    		DebugLocation(123, 7);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:7: ( '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? | '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')' )+
     		int cnt9=0;
     		try { DebugEnterSubRule(9);
     		while (true)
@@ -954,12 +955,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:19: '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )?
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:9: '+' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )?
     				{
-    				DebugLocation(136, 19);
+    				DebugLocation(123, 9);
     				Match('+'); 
-    				DebugLocation(136, 23);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:23: ( ( 'f' | 'i' | 'l' | 'r' ) '!' )?
+    				DebugLocation(123, 13);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:13: ( ( 'f' | 'i' | 'l' | 'r' ) '!' )?
     				int alt3=2;
     				try { DebugEnterSubRule(3);
     				try { DebugEnterDecision(3, decisionCanBacktrack[3]);
@@ -979,12 +980,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				{
     				case 1:
     					DebugEnterAlt(1);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:24: ( 'f' | 'i' | 'l' | 'r' ) '!'
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:14: ( 'f' | 'i' | 'l' | 'r' ) '!'
     					{
-    					DebugLocation(136, 24);
+    					DebugLocation(123, 14);
     					input.Consume();
 
-    					DebugLocation(136, 41);
+    					DebugLocation(123, 31);
     					Match('!'); 
 
     					}
@@ -993,10 +994,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				}
     				} finally { DebugExitSubRule(3); }
 
-    				DebugLocation(136, 47);
+    				DebugLocation(123, 37);
     				mID(); 
-    				DebugLocation(136, 50);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:50: ( '#' ( ID )? )?
+    				DebugLocation(123, 40);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:40: ( '#' ( ID )? )?
     				int alt5=2;
     				try { DebugEnterSubRule(5);
     				try { DebugEnterDecision(5, decisionCanBacktrack[5]);
@@ -1011,12 +1012,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				{
     				case 1:
     					DebugEnterAlt(1);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:51: '#' ( ID )?
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:41: '#' ( ID )?
     					{
-    					DebugLocation(136, 51);
+    					DebugLocation(123, 41);
     					Match('#'); 
-    					DebugLocation(136, 55);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:55: ( ID )?
+    					DebugLocation(123, 45);
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:45: ( ID )?
     					int alt4=2;
     					try { DebugEnterSubRule(4);
     					try { DebugEnterDecision(4, decisionCanBacktrack[4]);
@@ -1031,9 +1032,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					{
     					case 1:
     						DebugEnterAlt(1);
-    						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:55: ID
+    						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:123:45: ID
     						{
-    						DebugLocation(136, 55);
+    						DebugLocation(123, 45);
     						mID(); 
 
     						}
@@ -1054,12 +1055,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				break;
     			case 2:
     				DebugEnterAlt(2);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:63: '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')'
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:124:9: '-' ( ( 'f' | 'i' | 'l' | 'r' ) '!' )? ID ( '#' ( ID )? )? '(' ID ')'
     				{
-    				DebugLocation(136, 63);
+    				DebugLocation(124, 9);
     				Match('-'); 
-    				DebugLocation(136, 67);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:67: ( ( 'f' | 'i' | 'l' | 'r' ) '!' )?
+    				DebugLocation(124, 13);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:124:13: ( ( 'f' | 'i' | 'l' | 'r' ) '!' )?
     				int alt6=2;
     				try { DebugEnterSubRule(6);
     				try { DebugEnterDecision(6, decisionCanBacktrack[6]);
@@ -1079,12 +1080,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				{
     				case 1:
     					DebugEnterAlt(1);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:68: ( 'f' | 'i' | 'l' | 'r' ) '!'
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:124:14: ( 'f' | 'i' | 'l' | 'r' ) '!'
     					{
-    					DebugLocation(136, 68);
+    					DebugLocation(124, 14);
     					input.Consume();
 
-    					DebugLocation(136, 85);
+    					DebugLocation(124, 31);
     					Match('!'); 
 
     					}
@@ -1093,10 +1094,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				}
     				} finally { DebugExitSubRule(6); }
 
-    				DebugLocation(136, 91);
+    				DebugLocation(124, 37);
     				mID(); 
-    				DebugLocation(136, 94);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:94: ( '#' ( ID )? )?
+    				DebugLocation(124, 40);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:124:40: ( '#' ( ID )? )?
     				int alt8=2;
     				try { DebugEnterSubRule(8);
     				try { DebugEnterDecision(8, decisionCanBacktrack[8]);
@@ -1111,12 +1112,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				{
     				case 1:
     					DebugEnterAlt(1);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:95: '#' ( ID )?
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:124:41: '#' ( ID )?
     					{
-    					DebugLocation(136, 95);
+    					DebugLocation(124, 41);
     					Match('#'); 
-    					DebugLocation(136, 99);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:99: ( ID )?
+    					DebugLocation(124, 45);
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:124:45: ( ID )?
     					int alt7=2;
     					try { DebugEnterSubRule(7);
     					try { DebugEnterDecision(7, decisionCanBacktrack[7]);
@@ -1131,9 +1132,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					{
     					case 1:
     						DebugEnterAlt(1);
-    						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:136:99: ID
+    						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:124:45: ID
     						{
-    						DebugLocation(136, 99);
+    						DebugLocation(124, 45);
     						mID(); 
 
     						}
@@ -1149,11 +1150,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				}
     				} finally { DebugExitSubRule(8); }
 
-    				DebugLocation(136, 105);
+    				DebugLocation(124, 51);
     				Match('('); 
-    				DebugLocation(136, 109);
+    				DebugLocation(124, 55);
     				mID(); 
-    				DebugLocation(136, 112);
+    				DebugLocation(124, 58);
     				Match(')'); 
 
     				}
@@ -1203,11 +1204,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = BOOL_TRUE;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:137:11: ( 'true' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:127:13: ( 'true' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:137:13: 'true'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:127:15: 'true'
     		{
-    		DebugLocation(137, 13);
+    		DebugLocation(127, 15);
     		Match("true"); 
 
 
@@ -1241,11 +1242,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = BOOL_FALSE;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:140:12: ( 'false' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:128:13: ( 'false' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:140:14: 'false'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:128:15: 'false'
     		{
-    		DebugLocation(140, 14);
+    		DebugLocation(128, 15);
     		Match("false"); 
 
 
@@ -1279,11 +1280,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = NULLNULL;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:143:10: ( 'null' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:129:13: ( 'null' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:143:12: 'null'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:129:15: 'null'
     		{
-    		DebugLocation(143, 12);
+    		DebugLocation(129, 15);
     		Match("null"); 
 
 
@@ -1317,11 +1318,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = EMPTY;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:146:7: ( 'empty' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:130:13: ( 'empty' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:146:9: 'empty'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:130:15: 'empty'
     		{
-    		DebugLocation(146, 9);
+    		DebugLocation(130, 15);
     		Match("empty"); 
 
 
@@ -1355,11 +1356,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = IN;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:149:4: ( ( 'i' | 'I' ) ( 'n' | 'N' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:9: ( ( 'i' | 'I' ) ( 'n' | 'N' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:149:6: ( 'i' | 'I' ) ( 'n' | 'N' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:132:11: ( 'i' | 'I' ) ( 'n' | 'N' )
     		{
-    		DebugLocation(149, 6);
+    		DebugLocation(132, 11);
     		if (input.LA(1)=='I'||input.LA(1)=='i')
     		{
     			input.Consume();
@@ -1372,7 +1373,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			throw mse;
     		}
 
-    		DebugLocation(149, 15);
+    		DebugLocation(132, 20);
     		if (input.LA(1)=='N'||input.LA(1)=='n')
     		{
     			input.Consume();
@@ -1416,11 +1417,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = LIKE;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:152:6: ( ( 'l' | 'L' ) ( 'i' | 'I' ) ( 'k' | 'K' ) ( 'e' | 'E' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:133:9: ( ( 'l' | 'L' ) ( 'i' | 'I' ) ( 'k' | 'K' ) ( 'e' | 'E' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:152:8: ( 'l' | 'L' ) ( 'i' | 'I' ) ( 'k' | 'K' ) ( 'e' | 'E' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:133:11: ( 'l' | 'L' ) ( 'i' | 'I' ) ( 'k' | 'K' ) ( 'e' | 'E' )
     		{
-    		DebugLocation(152, 8);
+    		DebugLocation(133, 11);
     		if (input.LA(1)=='L'||input.LA(1)=='l')
     		{
     			input.Consume();
@@ -1433,7 +1434,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			throw mse;
     		}
 
-    		DebugLocation(152, 17);
+    		DebugLocation(133, 20);
     		if (input.LA(1)=='I'||input.LA(1)=='i')
     		{
     			input.Consume();
@@ -1446,7 +1447,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			throw mse;
     		}
 
-    		DebugLocation(152, 26);
+    		DebugLocation(133, 29);
     		if (input.LA(1)=='K'||input.LA(1)=='k')
     		{
     			input.Consume();
@@ -1459,7 +1460,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			throw mse;
     		}
 
-    		DebugLocation(152, 35);
+    		DebugLocation(133, 38);
     		if (input.LA(1)=='E'||input.LA(1)=='e')
     		{
     			input.Consume();
@@ -1503,11 +1504,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = ID;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:155:5: ( ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )* )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:135:9: ( ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )* )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:155:7: ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:135:11: ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
     		{
-    		DebugLocation(155, 7);
+    		DebugLocation(135, 11);
     		if ((input.LA(1)>='A' && input.LA(1)<='Z')||input.LA(1)=='_'||(input.LA(1)>='a' && input.LA(1)<='z'))
     		{
     			input.Consume();
@@ -1520,8 +1521,8 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			throw mse;
     		}
 
-    		DebugLocation(155, 31);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:155:31: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
+    		DebugLocation(135, 35);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:135:35: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
     		try { DebugEnterSubRule(10);
     		while (true)
     		{
@@ -1542,7 +1543,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(155, 31);
+    				DebugLocation(135, 35);
     				input.Consume();
 
 
@@ -1590,12 +1591,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = INT;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:158:5: ( ( '0' .. '9' )+ )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:138:9: ( ( '0' .. '9' )+ )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:158:7: ( '0' .. '9' )+
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:138:11: ( '0' .. '9' )+
     		{
-    		DebugLocation(158, 7);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:158:7: ( '0' .. '9' )+
+    		DebugLocation(138, 11);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:138:11: ( '0' .. '9' )+
     		int cnt11=0;
     		try { DebugEnterSubRule(11);
     		while (true)
@@ -1617,7 +1618,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(158, 7);
+    				DebugLocation(138, 11);
     				input.Consume();
 
 
@@ -1670,12 +1671,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = UINT;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:6: ( ( '0' .. '9' )+ ( 'U' | 'u' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:139:9: ( ( '0' .. '9' )+ ( 'U' | 'u' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:8: ( '0' .. '9' )+ ( 'U' | 'u' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:139:11: ( '0' .. '9' )+ ( 'U' | 'u' )
     		{
-    		DebugLocation(161, 8);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:8: ( '0' .. '9' )+
+    		DebugLocation(139, 11);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:139:11: ( '0' .. '9' )+
     		int cnt12=0;
     		try { DebugEnterSubRule(12);
     		while (true)
@@ -1697,7 +1698,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(161, 8);
+    				DebugLocation(139, 11);
     				input.Consume();
 
 
@@ -1719,7 +1720,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     		} finally { DebugExitSubRule(12); }
 
-    		DebugLocation(161, 17);
+    		DebugLocation(139, 23);
     		if (input.LA(1)=='U'||input.LA(1)=='u')
     		{
     			input.Consume();
@@ -1763,12 +1764,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = LONG;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:164:6: ( ( '0' .. '9' )+ ( 'L' | 'l' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:140:9: ( ( '0' .. '9' )+ ( 'L' | 'l' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:164:8: ( '0' .. '9' )+ ( 'L' | 'l' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:140:11: ( '0' .. '9' )+ ( 'L' | 'l' )
     		{
-    		DebugLocation(164, 8);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:164:8: ( '0' .. '9' )+
+    		DebugLocation(140, 11);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:140:11: ( '0' .. '9' )+
     		int cnt13=0;
     		try { DebugEnterSubRule(13);
     		while (true)
@@ -1790,7 +1791,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(164, 8);
+    				DebugLocation(140, 11);
     				input.Consume();
 
 
@@ -1812,7 +1813,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     		} finally { DebugExitSubRule(13); }
 
-    		DebugLocation(164, 17);
+    		DebugLocation(140, 23);
     		if (input.LA(1)=='L'||input.LA(1)=='l')
     		{
     			input.Consume();
@@ -1856,12 +1857,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = ULONG;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:167:7: ( ( '0' .. '9' )+ ( 'U' | 'u' ) ( 'L' | 'l' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:141:9: ( ( '0' .. '9' )+ ( 'U' | 'u' ) ( 'L' | 'l' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:167:9: ( '0' .. '9' )+ ( 'U' | 'u' ) ( 'L' | 'l' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:141:11: ( '0' .. '9' )+ ( 'U' | 'u' ) ( 'L' | 'l' )
     		{
-    		DebugLocation(167, 9);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:167:9: ( '0' .. '9' )+
+    		DebugLocation(141, 11);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:141:11: ( '0' .. '9' )+
     		int cnt14=0;
     		try { DebugEnterSubRule(14);
     		while (true)
@@ -1883,7 +1884,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(167, 9);
+    				DebugLocation(141, 11);
     				input.Consume();
 
 
@@ -1905,7 +1906,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     		} finally { DebugExitSubRule(14); }
 
-    		DebugLocation(167, 18);
+    		DebugLocation(141, 23);
     		if (input.LA(1)=='U'||input.LA(1)=='u')
     		{
     			input.Consume();
@@ -1918,7 +1919,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			throw mse;
     		}
 
-    		DebugLocation(167, 27);
+    		DebugLocation(141, 33);
     		if (input.LA(1)=='L'||input.LA(1)=='l')
     		{
     			input.Consume();
@@ -1962,7 +1963,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = DECIMAL;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:5: ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT ) ( 'M' | 'm' )? | ( '0' | '1' .. '9' ( '0' .. '9' )* ) ( 'M' | 'm' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:5: ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT ) ( 'M' | 'm' )? | ( '0' | ( '1' .. '9' ) ( '0' .. '9' )* ) ( 'M' | 'm' ) )
     		int alt25=2;
     		try { DebugEnterDecision(25, decisionCanBacktrack[25]);
     		try
@@ -1979,10 +1980,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		case 1:
     			DebugEnterAlt(1);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT ) ( 'M' | 'm' )?
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT ) ( 'M' | 'm' )?
     			{
-    			DebugLocation(171, 9);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT )
+    			DebugLocation(145, 9);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT )
     			int alt21=3;
     			try { DebugEnterSubRule(21);
     			try { DebugEnterDecision(21, decisionCanBacktrack[21]);
@@ -2000,10 +2001,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:10: ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )?
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:11: ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )?
     				{
-    				DebugLocation(171, 10);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:10: ( '0' .. '9' )+
+    				DebugLocation(145, 11);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:11: ( '0' .. '9' )+
     				int cnt15=0;
     				try { DebugEnterSubRule(15);
     				while (true)
@@ -2025,7 +2026,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     						DebugEnterAlt(1);
     						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     						{
-    						DebugLocation(171, 10);
+    						DebugLocation(145, 11);
     						input.Consume();
 
 
@@ -2047,10 +2048,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     				} finally { DebugExitSubRule(15); }
 
-    				DebugLocation(171, 22);
+    				DebugLocation(145, 23);
     				Match('.'); 
-    				DebugLocation(171, 26);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:26: ( '0' .. '9' )*
+    				DebugLocation(145, 27);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:27: ( '0' .. '9' )*
     				try { DebugEnterSubRule(16);
     				while (true)
     				{
@@ -2071,7 +2072,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     						DebugEnterAlt(1);
     						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     						{
-    						DebugLocation(171, 26);
+    						DebugLocation(145, 27);
     						input.Consume();
 
 
@@ -2088,8 +2089,8 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     				} finally { DebugExitSubRule(16); }
 
-    				DebugLocation(171, 38);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:38: ( EXPONENT )?
+    				DebugLocation(145, 39);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:39: ( EXPONENT )?
     				int alt17=2;
     				try { DebugEnterSubRule(17);
     				try { DebugEnterDecision(17, decisionCanBacktrack[17]);
@@ -2104,9 +2105,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				{
     				case 1:
     					DebugEnterAlt(1);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:171:38: EXPONENT
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:145:39: EXPONENT
     					{
-    					DebugLocation(171, 38);
+    					DebugLocation(145, 39);
     					mEXPONENT(); 
 
     					}
@@ -2120,12 +2121,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				break;
     			case 2:
     				DebugEnterAlt(2);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:172:9: '.' ( '0' .. '9' )+ ( EXPONENT )?
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:146:11: '.' ( '0' .. '9' )+ ( EXPONENT )?
     				{
-    				DebugLocation(172, 9);
+    				DebugLocation(146, 11);
     				Match('.'); 
-    				DebugLocation(172, 13);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:172:13: ( '0' .. '9' )+
+    				DebugLocation(146, 15);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:146:15: ( '0' .. '9' )+
     				int cnt18=0;
     				try { DebugEnterSubRule(18);
     				while (true)
@@ -2147,7 +2148,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     						DebugEnterAlt(1);
     						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     						{
-    						DebugLocation(172, 13);
+    						DebugLocation(146, 15);
     						input.Consume();
 
 
@@ -2169,8 +2170,8 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     				} finally { DebugExitSubRule(18); }
 
-    				DebugLocation(172, 25);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:172:25: ( EXPONENT )?
+    				DebugLocation(146, 27);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:146:27: ( EXPONENT )?
     				int alt19=2;
     				try { DebugEnterSubRule(19);
     				try { DebugEnterDecision(19, decisionCanBacktrack[19]);
@@ -2185,9 +2186,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				{
     				case 1:
     					DebugEnterAlt(1);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:172:25: EXPONENT
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:146:27: EXPONENT
     					{
-    					DebugLocation(172, 25);
+    					DebugLocation(146, 27);
     					mEXPONENT(); 
 
     					}
@@ -2201,10 +2202,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				break;
     			case 3:
     				DebugEnterAlt(3);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:173:9: ( '0' .. '9' )+ EXPONENT
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:147:11: ( '0' .. '9' )+ EXPONENT
     				{
-    				DebugLocation(173, 9);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:173:9: ( '0' .. '9' )+
+    				DebugLocation(147, 11);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:147:11: ( '0' .. '9' )+
     				int cnt20=0;
     				try { DebugEnterSubRule(20);
     				while (true)
@@ -2226,7 +2227,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     						DebugEnterAlt(1);
     						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     						{
-    						DebugLocation(173, 9);
+    						DebugLocation(147, 11);
     						input.Consume();
 
 
@@ -2248,7 +2249,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     				} finally { DebugExitSubRule(20); }
 
-    				DebugLocation(173, 21);
+    				DebugLocation(147, 23);
     				mEXPONENT(); 
 
     				}
@@ -2257,8 +2258,8 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			}
     			} finally { DebugExitSubRule(21); }
 
-    			DebugLocation(173, 31);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:173:31: ( 'M' | 'm' )?
+    			DebugLocation(148, 11);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:148:11: ( 'M' | 'm' )?
     			int alt22=2;
     			try { DebugEnterSubRule(22);
     			try { DebugEnterDecision(22, decisionCanBacktrack[22]);
@@ -2275,7 +2276,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(173, 31);
+    				DebugLocation(148, 11);
     				input.Consume();
 
 
@@ -2290,10 +2291,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			break;
     		case 2:
     			DebugEnterAlt(2);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:9: ( '0' | '1' .. '9' ( '0' .. '9' )* ) ( 'M' | 'm' )
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:149:9: ( '0' | ( '1' .. '9' ) ( '0' .. '9' )* ) ( 'M' | 'm' )
     			{
-    			DebugLocation(174, 9);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:9: ( '0' | '1' .. '9' ( '0' .. '9' )* )
+    			DebugLocation(149, 9);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:149:9: ( '0' | ( '1' .. '9' ) ( '0' .. '9' )* )
     			int alt24=2;
     			try { DebugEnterSubRule(24);
     			try { DebugEnterDecision(24, decisionCanBacktrack[24]);
@@ -2318,21 +2319,22 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:10: '0'
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:149:10: '0'
     				{
-    				DebugLocation(174, 10);
+    				DebugLocation(149, 10);
     				Match('0'); 
 
     				}
     				break;
     			case 2:
     				DebugEnterAlt(2);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:16: '1' .. '9' ( '0' .. '9' )*
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:149:16: ( '1' .. '9' ) ( '0' .. '9' )*
     				{
-    				DebugLocation(174, 16);
-    				MatchRange('1','9'); 
-    				DebugLocation(174, 25);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:25: ( '0' .. '9' )*
+    				DebugLocation(149, 16);
+    				input.Consume();
+
+    				DebugLocation(149, 27);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:149:27: ( '0' .. '9' )*
     				try { DebugEnterSubRule(23);
     				while (true)
     				{
@@ -2353,7 +2355,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     						DebugEnterAlt(1);
     						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     						{
-    						DebugLocation(174, 25);
+    						DebugLocation(149, 27);
     						input.Consume();
 
 
@@ -2377,7 +2379,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			}
     			} finally { DebugExitSubRule(24); }
 
-    			DebugLocation(174, 35);
+    			DebugLocation(149, 40);
     			input.Consume();
 
 
@@ -2413,33 +2415,33 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = FLOAT;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:5: ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) ) ( 'F' | 'f' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:5: ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* ) ( 'F' | 'f' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) ) ( 'F' | 'f' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* ) ( 'F' | 'f' )
     		{
-    		DebugLocation(178, 9);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) )
-    		int alt34=4;
-    		try { DebugEnterSubRule(34);
-    		try { DebugEnterDecision(34, decisionCanBacktrack[34]);
+    		DebugLocation(153, 9);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* )
+    		int alt33=5;
+    		try { DebugEnterSubRule(33);
+    		try { DebugEnterDecision(33, decisionCanBacktrack[33]);
     		try
     		{
-    			alt34 = dfa34.Predict(input);
+    			alt33 = dfa33.Predict(input);
     		}
     		catch (NoViableAltException nvae)
     		{
     			DebugRecognitionException(nvae);
     			throw;
     		}
-    		} finally { DebugExitDecision(34); }
-    		switch (alt34)
+    		} finally { DebugExitDecision(33); }
+    		switch (alt33)
     		{
     		case 1:
     			DebugEnterAlt(1);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:10: ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )?
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:11: ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )?
     			{
-    			DebugLocation(178, 10);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:10: ( '0' .. '9' )+
+    			DebugLocation(153, 11);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:11: ( '0' .. '9' )+
     			int cnt26=0;
     			try { DebugEnterSubRule(26);
     			while (true)
@@ -2461,7 +2463,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					DebugEnterAlt(1);
     					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    					DebugLocation(178, 10);
+    					DebugLocation(153, 11);
     					input.Consume();
 
 
@@ -2483,10 +2485,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     			} finally { DebugExitSubRule(26); }
 
-    			DebugLocation(178, 22);
+    			DebugLocation(153, 23);
     			Match('.'); 
-    			DebugLocation(178, 26);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:26: ( '0' .. '9' )*
+    			DebugLocation(153, 27);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:27: ( '0' .. '9' )*
     			try { DebugEnterSubRule(27);
     			while (true)
     			{
@@ -2507,7 +2509,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					DebugEnterAlt(1);
     					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    					DebugLocation(178, 26);
+    					DebugLocation(153, 27);
     					input.Consume();
 
 
@@ -2524,8 +2526,8 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     			} finally { DebugExitSubRule(27); }
 
-    			DebugLocation(178, 38);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:38: ( EXPONENT )?
+    			DebugLocation(153, 39);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:39: ( EXPONENT )?
     			int alt28=2;
     			try { DebugEnterSubRule(28);
     			try { DebugEnterDecision(28, decisionCanBacktrack[28]);
@@ -2540,9 +2542,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:178:38: EXPONENT
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:153:39: EXPONENT
     				{
-    				DebugLocation(178, 38);
+    				DebugLocation(153, 39);
     				mEXPONENT(); 
 
     				}
@@ -2556,12 +2558,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			break;
     		case 2:
     			DebugEnterAlt(2);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:179:9: '.' ( '0' .. '9' )+ ( EXPONENT )?
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:154:11: '.' ( '0' .. '9' )+ ( EXPONENT )?
     			{
-    			DebugLocation(179, 9);
+    			DebugLocation(154, 11);
     			Match('.'); 
-    			DebugLocation(179, 13);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:179:13: ( '0' .. '9' )+
+    			DebugLocation(154, 15);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:154:15: ( '0' .. '9' )+
     			int cnt29=0;
     			try { DebugEnterSubRule(29);
     			while (true)
@@ -2583,7 +2585,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					DebugEnterAlt(1);
     					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    					DebugLocation(179, 13);
+    					DebugLocation(154, 15);
     					input.Consume();
 
 
@@ -2605,8 +2607,8 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     			} finally { DebugExitSubRule(29); }
 
-    			DebugLocation(179, 25);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:179:25: ( EXPONENT )?
+    			DebugLocation(154, 27);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:154:27: ( EXPONENT )?
     			int alt30=2;
     			try { DebugEnterSubRule(30);
     			try { DebugEnterDecision(30, decisionCanBacktrack[30]);
@@ -2621,9 +2623,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:179:25: EXPONENT
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:154:27: EXPONENT
     				{
-    				DebugLocation(179, 25);
+    				DebugLocation(154, 27);
     				mEXPONENT(); 
 
     				}
@@ -2637,10 +2639,10 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			break;
     		case 3:
     			DebugEnterAlt(3);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:180:9: ( '0' .. '9' )+ EXPONENT
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:155:11: ( '0' .. '9' )+ EXPONENT
     			{
-    			DebugLocation(180, 9);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:180:9: ( '0' .. '9' )+
+    			DebugLocation(155, 11);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:155:11: ( '0' .. '9' )+
     			int cnt31=0;
     			try { DebugEnterSubRule(31);
     			while (true)
@@ -2662,7 +2664,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					DebugEnterAlt(1);
     					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    					DebugLocation(180, 9);
+    					DebugLocation(155, 11);
     					input.Consume();
 
 
@@ -2684,108 +2686,74 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     			} finally { DebugExitSubRule(31); }
 
-    			DebugLocation(180, 21);
+    			DebugLocation(155, 23);
     			mEXPONENT(); 
 
     			}
     			break;
     		case 4:
     			DebugEnterAlt(4);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:181:9: ( '0' | '1' .. '9' ( '0' .. '9' )* )
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:156:11: '0'
     			{
-    			DebugLocation(181, 9);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:181:9: ( '0' | '1' .. '9' ( '0' .. '9' )* )
-    			int alt33=2;
-    			try { DebugEnterSubRule(33);
-    			try { DebugEnterDecision(33, decisionCanBacktrack[33]);
-    			int LA33_0 = input.LA(1);
+    			DebugLocation(156, 11);
+    			Match('0'); 
 
-    			if ((LA33_0=='0'))
-    			{
-    				alt33 = 1;
     			}
-    			else if (((LA33_0>='1' && LA33_0<='9')))
+    			break;
+    		case 5:
+    			DebugEnterAlt(5);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:156:17: ( '1' .. '9' ) ( '0' .. '9' )*
     			{
-    				alt33 = 2;
-    			}
-    			else
+    			DebugLocation(156, 17);
+    			input.Consume();
+
+    			DebugLocation(156, 28);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:156:28: ( '0' .. '9' )*
+    			try { DebugEnterSubRule(32);
+    			while (true)
     			{
-    				NoViableAltException nvae = new NoViableAltException("", 33, 0, input);
-    				DebugRecognitionException(nvae);
-    				throw nvae;
-    			}
-    			} finally { DebugExitDecision(33); }
-    			switch (alt33)
-    			{
-    			case 1:
-    				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:181:10: '0'
+    				int alt32=2;
+    				try { DebugEnterDecision(32, decisionCanBacktrack[32]);
+    				int LA32_0 = input.LA(1);
+
+    				if (((LA32_0>='0' && LA32_0<='9')))
     				{
-    				DebugLocation(181, 10);
-    				Match('0'); 
-
+    					alt32 = 1;
     				}
-    				break;
-    			case 2:
-    				DebugEnterAlt(2);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:181:16: '1' .. '9' ( '0' .. '9' )*
-    				{
-    				DebugLocation(181, 16);
-    				MatchRange('1','9'); 
-    				DebugLocation(181, 25);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:181:25: ( '0' .. '9' )*
-    				try { DebugEnterSubRule(32);
-    				while (true)
-    				{
-    					int alt32=2;
-    					try { DebugEnterDecision(32, decisionCanBacktrack[32]);
-    					int LA32_0 = input.LA(1);
 
-    					if (((LA32_0>='0' && LA32_0<='9')))
+
+    				} finally { DebugExitDecision(32); }
+    				switch ( alt32 )
+    				{
+    				case 1:
+    					DebugEnterAlt(1);
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    						alt32 = 1;
+    					DebugLocation(156, 28);
+    					input.Consume();
+
+
     					}
+    					break;
 
-
-    					} finally { DebugExitDecision(32); }
-    					switch ( alt32 )
-    					{
-    					case 1:
-    						DebugEnterAlt(1);
-    						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
-    						{
-    						DebugLocation(181, 25);
-    						input.Consume();
-
-
-    						}
-    						break;
-
-    					default:
-    						goto loop32;
-    					}
+    				default:
+    					goto loop32;
     				}
-
-    				loop32:
-    					;
-
-    				} finally { DebugExitSubRule(32); }
-
-
-    				}
-    				break;
-
     			}
-    			} finally { DebugExitSubRule(33); }
+
+    			loop32:
+    				;
+
+    			} finally { DebugExitSubRule(32); }
 
 
     			}
     			break;
 
     		}
-    		} finally { DebugExitSubRule(34); }
+    		} finally { DebugExitSubRule(33); }
 
-    		DebugLocation(181, 37);
+    		DebugLocation(157, 11);
     		if (input.LA(1)=='F'||input.LA(1)=='f')
     		{
     			input.Consume();
@@ -2829,34 +2797,80 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = DOUBLE;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:5: ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) ) ( 'D' | 'd' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:5: ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* ) ( 'D' | 'd' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) ) ( 'D' | 'd' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* ) ( 'D' | 'd' )
     		{
-    		DebugLocation(185, 9);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) )
-    		int alt43=4;
-    		try { DebugEnterSubRule(43);
-    		try { DebugEnterDecision(43, decisionCanBacktrack[43]);
+    		DebugLocation(161, 9);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* )
+    		int alt41=5;
+    		try { DebugEnterSubRule(41);
+    		try { DebugEnterDecision(41, decisionCanBacktrack[41]);
     		try
     		{
-    			alt43 = dfa43.Predict(input);
+    			alt41 = dfa41.Predict(input);
     		}
     		catch (NoViableAltException nvae)
     		{
     			DebugRecognitionException(nvae);
     			throw;
     		}
-    		} finally { DebugExitDecision(43); }
-    		switch (alt43)
+    		} finally { DebugExitDecision(41); }
+    		switch (alt41)
     		{
     		case 1:
     			DebugEnterAlt(1);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:10: ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )?
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:11: ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )?
     			{
-    			DebugLocation(185, 10);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:10: ( '0' .. '9' )+
-    			int cnt35=0;
+    			DebugLocation(161, 11);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:11: ( '0' .. '9' )+
+    			int cnt34=0;
+    			try { DebugEnterSubRule(34);
+    			while (true)
+    			{
+    				int alt34=2;
+    				try { DebugEnterDecision(34, decisionCanBacktrack[34]);
+    				int LA34_0 = input.LA(1);
+
+    				if (((LA34_0>='0' && LA34_0<='9')))
+    				{
+    					alt34 = 1;
+    				}
+
+
+    				} finally { DebugExitDecision(34); }
+    				switch (alt34)
+    				{
+    				case 1:
+    					DebugEnterAlt(1);
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
+    					{
+    					DebugLocation(161, 11);
+    					input.Consume();
+
+
+    					}
+    					break;
+
+    				default:
+    					if (cnt34 >= 1)
+    						goto loop34;
+
+    					EarlyExitException eee34 = new EarlyExitException( 34, input );
+    					DebugRecognitionException(eee34);
+    					throw eee34;
+    				}
+    				cnt34++;
+    			}
+    			loop34:
+    				;
+
+    			} finally { DebugExitSubRule(34); }
+
+    			DebugLocation(161, 23);
+    			Match('.'); 
+    			DebugLocation(161, 27);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:27: ( '0' .. '9' )*
     			try { DebugEnterSubRule(35);
     			while (true)
     			{
@@ -2871,13 +2885,13 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
 
     				} finally { DebugExitDecision(35); }
-    				switch (alt35)
+    				switch ( alt35 )
     				{
     				case 1:
     					DebugEnterAlt(1);
     					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    					DebugLocation(185, 10);
+    					DebugLocation(161, 27);
     					input.Consume();
 
 
@@ -2885,121 +2899,75 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					break;
 
     				default:
-    					if (cnt35 >= 1)
-    						goto loop35;
-
-    					EarlyExitException eee35 = new EarlyExitException( 35, input );
-    					DebugRecognitionException(eee35);
-    					throw eee35;
+    					goto loop35;
     				}
-    				cnt35++;
     			}
+
     			loop35:
     				;
 
     			} finally { DebugExitSubRule(35); }
 
-    			DebugLocation(185, 22);
-    			Match('.'); 
-    			DebugLocation(185, 26);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:26: ( '0' .. '9' )*
+    			DebugLocation(161, 39);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:39: ( EXPONENT )?
+    			int alt36=2;
     			try { DebugEnterSubRule(36);
-    			while (true)
+    			try { DebugEnterDecision(36, decisionCanBacktrack[36]);
+    			int LA36_0 = input.LA(1);
+
+    			if ((LA36_0=='E'||LA36_0=='e'))
     			{
-    				int alt36=2;
-    				try { DebugEnterDecision(36, decisionCanBacktrack[36]);
-    				int LA36_0 = input.LA(1);
-
-    				if (((LA36_0>='0' && LA36_0<='9')))
-    				{
-    					alt36 = 1;
-    				}
-
-
-    				} finally { DebugExitDecision(36); }
-    				switch ( alt36 )
-    				{
-    				case 1:
-    					DebugEnterAlt(1);
-    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
-    					{
-    					DebugLocation(185, 26);
-    					input.Consume();
-
-
-    					}
-    					break;
-
-    				default:
-    					goto loop36;
-    				}
+    				alt36 = 1;
     			}
-
-    			loop36:
-    				;
-
-    			} finally { DebugExitSubRule(36); }
-
-    			DebugLocation(185, 38);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:38: ( EXPONENT )?
-    			int alt37=2;
-    			try { DebugEnterSubRule(37);
-    			try { DebugEnterDecision(37, decisionCanBacktrack[37]);
-    			int LA37_0 = input.LA(1);
-
-    			if ((LA37_0=='E'||LA37_0=='e'))
-    			{
-    				alt37 = 1;
-    			}
-    			} finally { DebugExitDecision(37); }
-    			switch (alt37)
+    			} finally { DebugExitDecision(36); }
+    			switch (alt36)
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:38: EXPONENT
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:161:39: EXPONENT
     				{
-    				DebugLocation(185, 38);
+    				DebugLocation(161, 39);
     				mEXPONENT(); 
 
     				}
     				break;
 
     			}
-    			} finally { DebugExitSubRule(37); }
+    			} finally { DebugExitSubRule(36); }
 
 
     			}
     			break;
     		case 2:
     			DebugEnterAlt(2);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:186:9: '.' ( '0' .. '9' )+ ( EXPONENT )?
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:162:11: '.' ( '0' .. '9' )+ ( EXPONENT )?
     			{
-    			DebugLocation(186, 9);
+    			DebugLocation(162, 11);
     			Match('.'); 
-    			DebugLocation(186, 13);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:186:13: ( '0' .. '9' )+
-    			int cnt38=0;
-    			try { DebugEnterSubRule(38);
+    			DebugLocation(162, 15);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:162:15: ( '0' .. '9' )+
+    			int cnt37=0;
+    			try { DebugEnterSubRule(37);
     			while (true)
     			{
-    				int alt38=2;
-    				try { DebugEnterDecision(38, decisionCanBacktrack[38]);
-    				int LA38_0 = input.LA(1);
+    				int alt37=2;
+    				try { DebugEnterDecision(37, decisionCanBacktrack[37]);
+    				int LA37_0 = input.LA(1);
 
-    				if (((LA38_0>='0' && LA38_0<='9')))
+    				if (((LA37_0>='0' && LA37_0<='9')))
     				{
-    					alt38 = 1;
+    					alt37 = 1;
     				}
 
 
-    				} finally { DebugExitDecision(38); }
-    				switch (alt38)
+    				} finally { DebugExitDecision(37); }
+    				switch (alt37)
     				{
     				case 1:
     					DebugEnterAlt(1);
     					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    					DebugLocation(186, 13);
+    					DebugLocation(162, 15);
     					input.Consume();
 
 
@@ -3007,57 +2975,122 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					break;
 
     				default:
-    					if (cnt38 >= 1)
-    						goto loop38;
+    					if (cnt37 >= 1)
+    						goto loop37;
 
-    					EarlyExitException eee38 = new EarlyExitException( 38, input );
-    					DebugRecognitionException(eee38);
-    					throw eee38;
+    					EarlyExitException eee37 = new EarlyExitException( 37, input );
+    					DebugRecognitionException(eee37);
+    					throw eee37;
     				}
-    				cnt38++;
+    				cnt37++;
     			}
-    			loop38:
+    			loop37:
     				;
 
-    			} finally { DebugExitSubRule(38); }
+    			} finally { DebugExitSubRule(37); }
 
-    			DebugLocation(186, 25);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:186:25: ( EXPONENT )?
-    			int alt39=2;
-    			try { DebugEnterSubRule(39);
-    			try { DebugEnterDecision(39, decisionCanBacktrack[39]);
-    			int LA39_0 = input.LA(1);
+    			DebugLocation(162, 27);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:162:27: ( EXPONENT )?
+    			int alt38=2;
+    			try { DebugEnterSubRule(38);
+    			try { DebugEnterDecision(38, decisionCanBacktrack[38]);
+    			int LA38_0 = input.LA(1);
 
-    			if ((LA39_0=='E'||LA39_0=='e'))
+    			if ((LA38_0=='E'||LA38_0=='e'))
     			{
-    				alt39 = 1;
+    				alt38 = 1;
     			}
-    			} finally { DebugExitDecision(39); }
-    			switch (alt39)
+    			} finally { DebugExitDecision(38); }
+    			switch (alt38)
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:186:25: EXPONENT
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:162:27: EXPONENT
     				{
-    				DebugLocation(186, 25);
+    				DebugLocation(162, 27);
     				mEXPONENT(); 
 
     				}
     				break;
 
     			}
-    			} finally { DebugExitSubRule(39); }
+    			} finally { DebugExitSubRule(38); }
 
 
     			}
     			break;
     		case 3:
     			DebugEnterAlt(3);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:187:9: ( '0' .. '9' )+ EXPONENT
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:163:11: ( '0' .. '9' )+ EXPONENT
     			{
-    			DebugLocation(187, 9);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:187:9: ( '0' .. '9' )+
-    			int cnt40=0;
+    			DebugLocation(163, 11);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:163:11: ( '0' .. '9' )+
+    			int cnt39=0;
+    			try { DebugEnterSubRule(39);
+    			while (true)
+    			{
+    				int alt39=2;
+    				try { DebugEnterDecision(39, decisionCanBacktrack[39]);
+    				int LA39_0 = input.LA(1);
+
+    				if (((LA39_0>='0' && LA39_0<='9')))
+    				{
+    					alt39 = 1;
+    				}
+
+
+    				} finally { DebugExitDecision(39); }
+    				switch (alt39)
+    				{
+    				case 1:
+    					DebugEnterAlt(1);
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
+    					{
+    					DebugLocation(163, 11);
+    					input.Consume();
+
+
+    					}
+    					break;
+
+    				default:
+    					if (cnt39 >= 1)
+    						goto loop39;
+
+    					EarlyExitException eee39 = new EarlyExitException( 39, input );
+    					DebugRecognitionException(eee39);
+    					throw eee39;
+    				}
+    				cnt39++;
+    			}
+    			loop39:
+    				;
+
+    			} finally { DebugExitSubRule(39); }
+
+    			DebugLocation(163, 23);
+    			mEXPONENT(); 
+
+    			}
+    			break;
+    		case 4:
+    			DebugEnterAlt(4);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:164:11: '0'
+    			{
+    			DebugLocation(164, 11);
+    			Match('0'); 
+
+    			}
+    			break;
+    		case 5:
+    			DebugEnterAlt(5);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:164:17: ( '1' .. '9' ) ( '0' .. '9' )*
+    			{
+    			DebugLocation(164, 17);
+    			input.Consume();
+
+    			DebugLocation(164, 28);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:164:28: ( '0' .. '9' )*
     			try { DebugEnterSubRule(40);
     			while (true)
     			{
@@ -3072,13 +3105,13 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
 
     				} finally { DebugExitDecision(40); }
-    				switch (alt40)
+    				switch ( alt40 )
     				{
     				case 1:
     					DebugEnterAlt(1);
     					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     					{
-    					DebugLocation(187, 9);
+    					DebugLocation(164, 28);
     					input.Consume();
 
 
@@ -3086,122 +3119,23 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     					break;
 
     				default:
-    					if (cnt40 >= 1)
-    						goto loop40;
-
-    					EarlyExitException eee40 = new EarlyExitException( 40, input );
-    					DebugRecognitionException(eee40);
-    					throw eee40;
+    					goto loop40;
     				}
-    				cnt40++;
     			}
+
     			loop40:
     				;
 
     			} finally { DebugExitSubRule(40); }
-
-    			DebugLocation(187, 21);
-    			mEXPONENT(); 
-
-    			}
-    			break;
-    		case 4:
-    			DebugEnterAlt(4);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:188:9: ( '0' | '1' .. '9' ( '0' .. '9' )* )
-    			{
-    			DebugLocation(188, 9);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:188:9: ( '0' | '1' .. '9' ( '0' .. '9' )* )
-    			int alt42=2;
-    			try { DebugEnterSubRule(42);
-    			try { DebugEnterDecision(42, decisionCanBacktrack[42]);
-    			int LA42_0 = input.LA(1);
-
-    			if ((LA42_0=='0'))
-    			{
-    				alt42 = 1;
-    			}
-    			else if (((LA42_0>='1' && LA42_0<='9')))
-    			{
-    				alt42 = 2;
-    			}
-    			else
-    			{
-    				NoViableAltException nvae = new NoViableAltException("", 42, 0, input);
-    				DebugRecognitionException(nvae);
-    				throw nvae;
-    			}
-    			} finally { DebugExitDecision(42); }
-    			switch (alt42)
-    			{
-    			case 1:
-    				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:188:10: '0'
-    				{
-    				DebugLocation(188, 10);
-    				Match('0'); 
-
-    				}
-    				break;
-    			case 2:
-    				DebugEnterAlt(2);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:188:16: '1' .. '9' ( '0' .. '9' )*
-    				{
-    				DebugLocation(188, 16);
-    				MatchRange('1','9'); 
-    				DebugLocation(188, 25);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:188:25: ( '0' .. '9' )*
-    				try { DebugEnterSubRule(41);
-    				while (true)
-    				{
-    					int alt41=2;
-    					try { DebugEnterDecision(41, decisionCanBacktrack[41]);
-    					int LA41_0 = input.LA(1);
-
-    					if (((LA41_0>='0' && LA41_0<='9')))
-    					{
-    						alt41 = 1;
-    					}
-
-
-    					} finally { DebugExitDecision(41); }
-    					switch ( alt41 )
-    					{
-    					case 1:
-    						DebugEnterAlt(1);
-    						// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
-    						{
-    						DebugLocation(188, 25);
-    						input.Consume();
-
-
-    						}
-    						break;
-
-    					default:
-    						goto loop41;
-    					}
-    				}
-
-    				loop41:
-    					;
-
-    				} finally { DebugExitSubRule(41); }
-
-
-    				}
-    				break;
-
-    			}
-    			} finally { DebugExitSubRule(42); }
 
 
     			}
     			break;
 
     		}
-    		} finally { DebugExitSubRule(43); }
+    		} finally { DebugExitSubRule(41); }
 
-    		DebugLocation(188, 37);
+    		DebugLocation(165, 11);
     		if (input.LA(1)=='D'||input.LA(1)=='d')
     		{
     			input.Consume();
@@ -3245,34 +3179,34 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = NID;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:191:6: ( ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )+ )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:9: ( ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )+ )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:191:8: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )+
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:11: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )+
     		{
-    		DebugLocation(191, 8);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:191:8: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )+
-    		int cnt44=0;
-    		try { DebugEnterSubRule(44);
+    		DebugLocation(174, 11);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:174:11: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )+
+    		int cnt42=0;
+    		try { DebugEnterSubRule(42);
     		while (true)
     		{
-    			int alt44=2;
-    			try { DebugEnterDecision(44, decisionCanBacktrack[44]);
-    			int LA44_0 = input.LA(1);
+    			int alt42=2;
+    			try { DebugEnterDecision(42, decisionCanBacktrack[42]);
+    			int LA42_0 = input.LA(1);
 
-    			if (((LA44_0>='0' && LA44_0<='9')||(LA44_0>='A' && LA44_0<='Z')||LA44_0=='_'||(LA44_0>='a' && LA44_0<='z')))
+    			if (((LA42_0>='0' && LA42_0<='9')||(LA42_0>='A' && LA42_0<='Z')||LA42_0=='_'||(LA42_0>='a' && LA42_0<='z')))
     			{
-    				alt44 = 1;
+    				alt42 = 1;
     			}
 
 
-    			} finally { DebugExitDecision(44); }
-    			switch (alt44)
+    			} finally { DebugExitDecision(42); }
+    			switch (alt42)
     			{
     			case 1:
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(191, 8);
+    				DebugLocation(174, 11);
     				input.Consume();
 
 
@@ -3280,19 +3214,19 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				break;
 
     			default:
-    				if (cnt44 >= 1)
-    					goto loop44;
+    				if (cnt42 >= 1)
+    					goto loop42;
 
-    				EarlyExitException eee44 = new EarlyExitException( 44, input );
-    				DebugRecognitionException(eee44);
-    				throw eee44;
+    				EarlyExitException eee42 = new EarlyExitException( 42, input );
+    				DebugRecognitionException(eee42);
+    				throw eee42;
     			}
-    			cnt44++;
+    			cnt42++;
     		}
-    		loop44:
+    		loop42:
     			;
 
-    		} finally { DebugExitSubRule(44); }
+    		} finally { DebugExitSubRule(42); }
 
 
     		}
@@ -3325,48 +3259,48 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		{
     		int _type = STRING;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:195:5: ( '\"' ( ESC_SEQ |~ ( '\\\\' | '\"' ) )* '\"' )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:177:5: ( '\"' ( ESC_SEQ |~ ( '\\\\' | '\"' ) )* '\"' )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:195:8: '\"' ( ESC_SEQ |~ ( '\\\\' | '\"' ) )* '\"'
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:177:8: '\"' ( ESC_SEQ |~ ( '\\\\' | '\"' ) )* '\"'
     		{
-    		DebugLocation(195, 8);
+    		DebugLocation(177, 8);
     		Match('\"'); 
-    		DebugLocation(195, 12);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:195:12: ( ESC_SEQ |~ ( '\\\\' | '\"' ) )*
-    		try { DebugEnterSubRule(45);
+    		DebugLocation(177, 12);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:177:12: ( ESC_SEQ |~ ( '\\\\' | '\"' ) )*
+    		try { DebugEnterSubRule(43);
     		while (true)
     		{
-    			int alt45=3;
-    			try { DebugEnterDecision(45, decisionCanBacktrack[45]);
-    			int LA45_0 = input.LA(1);
+    			int alt43=3;
+    			try { DebugEnterDecision(43, decisionCanBacktrack[43]);
+    			int LA43_0 = input.LA(1);
 
-    			if ((LA45_0=='\\'))
+    			if ((LA43_0=='\\'))
     			{
-    				alt45 = 1;
+    				alt43 = 1;
     			}
-    			else if (((LA45_0>='\u0000' && LA45_0<='!')||(LA45_0>='#' && LA45_0<='[')||(LA45_0>=']' && LA45_0<='\uFFFF')))
+    			else if (((LA43_0>='\u0000' && LA43_0<='!')||(LA43_0>='#' && LA43_0<='[')||(LA43_0>=']' && LA43_0<='\uFFFF')))
     			{
-    				alt45 = 2;
+    				alt43 = 2;
     			}
 
 
-    			} finally { DebugExitDecision(45); }
-    			switch ( alt45 )
+    			} finally { DebugExitDecision(43); }
+    			switch ( alt43 )
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:195:14: ESC_SEQ
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:177:14: ESC_SEQ
     				{
-    				DebugLocation(195, 14);
+    				DebugLocation(177, 14);
     				mESC_SEQ(); 
 
     				}
     				break;
     			case 2:
     				DebugEnterAlt(2);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:195:24: ~ ( '\\\\' | '\"' )
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:177:24: ~ ( '\\\\' | '\"' )
     				{
-    				DebugLocation(195, 24);
+    				DebugLocation(177, 24);
     				input.Consume();
 
 
@@ -3374,16 +3308,16 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				break;
 
     			default:
-    				goto loop45;
+    				goto loop43;
     			}
     		}
 
-    		loop45:
+    		loop43:
     			;
 
-    		} finally { DebugExitSubRule(45); }
+    		} finally { DebugExitSubRule(43); }
 
-    		DebugLocation(195, 39);
+    		DebugLocation(177, 39);
     		Match('\"'); 
 
     		}
@@ -3414,11 +3348,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	TraceIn("EXPONENT", 37);
     		try
     		{
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:10: ( ( 'e' | 'E' ) ( '+' | '-' )? ( '0' .. '9' )+ )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:180:20: ( ( 'e' | 'E' ) ( '+' | '-' )? ( '0' .. '9' )+ )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:12: ( 'e' | 'E' ) ( '+' | '-' )? ( '0' .. '9' )+
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:180:22: ( 'e' | 'E' ) ( '+' | '-' )? ( '0' .. '9' )+
     		{
-    		DebugLocation(200, 12);
+    		DebugLocation(180, 22);
     		if (input.LA(1)=='E'||input.LA(1)=='e')
     		{
     			input.Consume();
@@ -3431,25 +3365,25 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			throw mse;
     		}
 
-    		DebugLocation(200, 22);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:22: ( '+' | '-' )?
-    		int alt46=2;
-    		try { DebugEnterSubRule(46);
-    		try { DebugEnterDecision(46, decisionCanBacktrack[46]);
-    		int LA46_0 = input.LA(1);
+    		DebugLocation(180, 32);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:180:32: ( '+' | '-' )?
+    		int alt44=2;
+    		try { DebugEnterSubRule(44);
+    		try { DebugEnterDecision(44, decisionCanBacktrack[44]);
+    		int LA44_0 = input.LA(1);
 
-    		if ((LA46_0=='+'||LA46_0=='-'))
+    		if ((LA44_0=='+'||LA44_0=='-'))
     		{
-    			alt46 = 1;
+    			alt44 = 1;
     		}
-    		} finally { DebugExitDecision(46); }
-    		switch (alt46)
+    		} finally { DebugExitDecision(44); }
+    		switch (alt44)
     		{
     		case 1:
     			DebugEnterAlt(1);
     			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     			{
-    			DebugLocation(200, 22);
+    			DebugLocation(180, 32);
     			input.Consume();
 
 
@@ -3457,32 +3391,32 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			break;
 
     		}
-    		} finally { DebugExitSubRule(46); }
+    		} finally { DebugExitSubRule(44); }
 
-    		DebugLocation(200, 33);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:33: ( '0' .. '9' )+
-    		int cnt47=0;
-    		try { DebugEnterSubRule(47);
+    		DebugLocation(180, 43);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:180:43: ( '0' .. '9' )+
+    		int cnt45=0;
+    		try { DebugEnterSubRule(45);
     		while (true)
     		{
-    			int alt47=2;
-    			try { DebugEnterDecision(47, decisionCanBacktrack[47]);
-    			int LA47_0 = input.LA(1);
+    			int alt45=2;
+    			try { DebugEnterDecision(45, decisionCanBacktrack[45]);
+    			int LA45_0 = input.LA(1);
 
-    			if (((LA47_0>='0' && LA47_0<='9')))
+    			if (((LA45_0>='0' && LA45_0<='9')))
     			{
-    				alt47 = 1;
+    				alt45 = 1;
     			}
 
 
-    			} finally { DebugExitDecision(47); }
-    			switch (alt47)
+    			} finally { DebugExitDecision(45); }
+    			switch (alt45)
     			{
     			case 1:
     				DebugEnterAlt(1);
     				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     				{
-    				DebugLocation(200, 33);
+    				DebugLocation(180, 43);
     				input.Consume();
 
 
@@ -3490,19 +3424,19 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     				break;
 
     			default:
-    				if (cnt47 >= 1)
-    					goto loop47;
+    				if (cnt45 >= 1)
+    					goto loop45;
 
-    				EarlyExitException eee47 = new EarlyExitException( 47, input );
-    				DebugRecognitionException(eee47);
-    				throw eee47;
+    				EarlyExitException eee45 = new EarlyExitException( 45, input );
+    				DebugRecognitionException(eee45);
+    				throw eee45;
     			}
-    			cnt47++;
+    			cnt45++;
     		}
-    		loop47:
+    		loop45:
     			;
 
-    		} finally { DebugExitSubRule(47); }
+    		} finally { DebugExitSubRule(45); }
 
 
     		}
@@ -3531,11 +3465,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	TraceIn("HEX_DIGIT", 38);
     		try
     		{
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:203:11: ( ( '0' .. '9' | 'a' .. 'f' | 'A' .. 'F' ) )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:181:20: ( ( '0' .. '9' | 'a' .. 'f' | 'A' .. 'F' ) )
     		DebugEnterAlt(1);
     		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
     		{
-    		DebugLocation(203, 11);
+    		DebugLocation(181, 20);
     		if ((input.LA(1)>='0' && input.LA(1)<='9')||(input.LA(1)>='A' && input.LA(1)<='F')||(input.LA(1)>='a' && input.LA(1)<='f'))
     		{
     			input.Consume();
@@ -3575,12 +3509,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	TraceIn("ESC_SEQ", 39);
     		try
     		{
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:207:5: ( '\\\\' ( 'b' | 't' | 'n' | 'f' | 'r' | '\\\"' | '\\\\' ) | UNICODE_ESC | OCTAL_ESC )
-    		int alt48=3;
-    		try { DebugEnterDecision(48, decisionCanBacktrack[48]);
-    		int LA48_0 = input.LA(1);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:184:5: ( '\\\\' ( 'b' | 't' | 'n' | 'f' | 'r' | '\\\"' | '\\\\' ) | UNICODE_ESC | OCTAL_ESC )
+    		int alt46=3;
+    		try { DebugEnterDecision(46, decisionCanBacktrack[46]);
+    		int LA46_0 = input.LA(1);
 
-    		if ((LA48_0=='\\'))
+    		if ((LA46_0=='\\'))
     		{
     			switch (input.LA(2))
     			{
@@ -3592,12 +3526,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			case 'r':
     			case 't':
     				{
-    				alt48 = 1;
+    				alt46 = 1;
     				}
     				break;
     			case 'u':
     				{
-    				alt48 = 2;
+    				alt46 = 2;
     				}
     				break;
     			case '0':
@@ -3609,12 +3543,12 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			case '6':
     			case '7':
     				{
-    				alt48 = 3;
+    				alt46 = 3;
     				}
     				break;
     			default:
     				{
-    					NoViableAltException nvae = new NoViableAltException("", 48, 1, input);
+    					NoViableAltException nvae = new NoViableAltException("", 46, 1, input);
     					DebugRecognitionException(nvae);
     					throw nvae;
     				}
@@ -3623,20 +3557,20 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		}
     		else
     		{
-    			NoViableAltException nvae = new NoViableAltException("", 48, 0, input);
+    			NoViableAltException nvae = new NoViableAltException("", 46, 0, input);
     			DebugRecognitionException(nvae);
     			throw nvae;
     		}
-    		} finally { DebugExitDecision(48); }
-    		switch (alt48)
+    		} finally { DebugExitDecision(46); }
+    		switch (alt46)
     		{
     		case 1:
     			DebugEnterAlt(1);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:207:9: '\\\\' ( 'b' | 't' | 'n' | 'f' | 'r' | '\\\"' | '\\\\' )
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:184:9: '\\\\' ( 'b' | 't' | 'n' | 'f' | 'r' | '\\\"' | '\\\\' )
     			{
-    			DebugLocation(207, 9);
+    			DebugLocation(184, 9);
     			Match('\\'); 
-    			DebugLocation(207, 14);
+    			DebugLocation(184, 14);
     			input.Consume();
 
 
@@ -3644,18 +3578,18 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			break;
     		case 2:
     			DebugEnterAlt(2);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:208:9: UNICODE_ESC
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:185:9: UNICODE_ESC
     			{
-    			DebugLocation(208, 9);
+    			DebugLocation(185, 9);
     			mUNICODE_ESC(); 
 
     			}
     			break;
     		case 3:
     			DebugEnterAlt(3);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:209:9: OCTAL_ESC
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:186:9: OCTAL_ESC
     			{
-    			DebugLocation(209, 9);
+    			DebugLocation(186, 9);
     			mOCTAL_ESC(); 
 
     			}
@@ -3686,79 +3620,79 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	TraceIn("OCTAL_ESC", 40);
     		try
     		{
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:214:5: ( '\\\\' ( '0' .. '3' ) ( '0' .. '7' ) ( '0' .. '7' ) | '\\\\' ( '0' .. '7' ) ( '0' .. '7' ) | '\\\\' ( '0' .. '7' ) )
-    		int alt49=3;
-    		try { DebugEnterDecision(49, decisionCanBacktrack[49]);
-    		int LA49_0 = input.LA(1);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:190:5: ( '\\\\' ( '0' .. '3' ) ( '0' .. '7' ) ( '0' .. '7' ) | '\\\\' ( '0' .. '7' ) ( '0' .. '7' ) | '\\\\' ( '0' .. '7' ) )
+    		int alt47=3;
+    		try { DebugEnterDecision(47, decisionCanBacktrack[47]);
+    		int LA47_0 = input.LA(1);
 
-    		if ((LA49_0=='\\'))
+    		if ((LA47_0=='\\'))
     		{
-    			int LA49_1 = input.LA(2);
+    			int LA47_1 = input.LA(2);
 
-    			if (((LA49_1>='0' && LA49_1<='3')))
+    			if (((LA47_1>='0' && LA47_1<='3')))
     			{
-    				int LA49_2 = input.LA(3);
+    				int LA47_2 = input.LA(3);
 
-    				if (((LA49_2>='0' && LA49_2<='7')))
+    				if (((LA47_2>='0' && LA47_2<='7')))
     				{
-    					int LA49_4 = input.LA(4);
+    					int LA47_4 = input.LA(4);
 
-    					if (((LA49_4>='0' && LA49_4<='7')))
+    					if (((LA47_4>='0' && LA47_4<='7')))
     					{
-    						alt49 = 1;
+    						alt47 = 1;
     					}
     					else
     					{
-    						alt49 = 2;
+    						alt47 = 2;
     					}
     				}
     				else
     				{
-    					alt49 = 3;
+    					alt47 = 3;
     				}
     			}
-    			else if (((LA49_1>='4' && LA49_1<='7')))
+    			else if (((LA47_1>='4' && LA47_1<='7')))
     			{
-    				int LA49_3 = input.LA(3);
+    				int LA47_3 = input.LA(3);
 
-    				if (((LA49_3>='0' && LA49_3<='7')))
+    				if (((LA47_3>='0' && LA47_3<='7')))
     				{
-    					alt49 = 2;
+    					alt47 = 2;
     				}
     				else
     				{
-    					alt49 = 3;
+    					alt47 = 3;
     				}
     			}
     			else
     			{
-    				NoViableAltException nvae = new NoViableAltException("", 49, 1, input);
+    				NoViableAltException nvae = new NoViableAltException("", 47, 1, input);
     				DebugRecognitionException(nvae);
     				throw nvae;
     			}
     		}
     		else
     		{
-    			NoViableAltException nvae = new NoViableAltException("", 49, 0, input);
+    			NoViableAltException nvae = new NoViableAltException("", 47, 0, input);
     			DebugRecognitionException(nvae);
     			throw nvae;
     		}
-    		} finally { DebugExitDecision(49); }
-    		switch (alt49)
+    		} finally { DebugExitDecision(47); }
+    		switch (alt47)
     		{
     		case 1:
     			DebugEnterAlt(1);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:214:9: '\\\\' ( '0' .. '3' ) ( '0' .. '7' ) ( '0' .. '7' )
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:190:9: '\\\\' ( '0' .. '3' ) ( '0' .. '7' ) ( '0' .. '7' )
     			{
-    			DebugLocation(214, 9);
+    			DebugLocation(190, 9);
     			Match('\\'); 
-    			DebugLocation(214, 14);
+    			DebugLocation(190, 14);
     			input.Consume();
 
-    			DebugLocation(214, 25);
+    			DebugLocation(190, 25);
     			input.Consume();
 
-    			DebugLocation(214, 36);
+    			DebugLocation(190, 36);
     			input.Consume();
 
 
@@ -3766,14 +3700,14 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			break;
     		case 2:
     			DebugEnterAlt(2);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:215:9: '\\\\' ( '0' .. '7' ) ( '0' .. '7' )
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:191:9: '\\\\' ( '0' .. '7' ) ( '0' .. '7' )
     			{
-    			DebugLocation(215, 9);
+    			DebugLocation(191, 9);
     			Match('\\'); 
-    			DebugLocation(215, 14);
+    			DebugLocation(191, 14);
     			input.Consume();
 
-    			DebugLocation(215, 25);
+    			DebugLocation(191, 25);
     			input.Consume();
 
 
@@ -3781,11 +3715,11 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     			break;
     		case 3:
     			DebugEnterAlt(3);
-    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:216:9: '\\\\' ( '0' .. '7' )
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:192:9: '\\\\' ( '0' .. '7' )
     			{
-    			DebugLocation(216, 9);
+    			DebugLocation(192, 9);
     			Match('\\'); 
-    			DebugLocation(216, 14);
+    			DebugLocation(192, 14);
     			input.Consume();
 
 
@@ -3817,21 +3751,21 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	TraceIn("UNICODE_ESC", 41);
     		try
     		{
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:221:5: ( '\\\\' 'u' HEX_DIGIT HEX_DIGIT HEX_DIGIT HEX_DIGIT )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:196:5: ( '\\\\' 'u' HEX_DIGIT HEX_DIGIT HEX_DIGIT HEX_DIGIT )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:221:9: '\\\\' 'u' HEX_DIGIT HEX_DIGIT HEX_DIGIT HEX_DIGIT
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:196:9: '\\\\' 'u' HEX_DIGIT HEX_DIGIT HEX_DIGIT HEX_DIGIT
     		{
-    		DebugLocation(221, 9);
+    		DebugLocation(196, 9);
     		Match('\\'); 
-    		DebugLocation(221, 14);
+    		DebugLocation(196, 14);
     		Match('u'); 
-    		DebugLocation(221, 18);
+    		DebugLocation(196, 18);
     		mHEX_DIGIT(); 
-    		DebugLocation(221, 28);
+    		DebugLocation(196, 28);
     		mHEX_DIGIT(); 
-    		DebugLocation(221, 38);
+    		DebugLocation(196, 38);
     		mHEX_DIGIT(); 
-    		DebugLocation(221, 48);
+    		DebugLocation(196, 48);
     		mHEX_DIGIT(); 
 
     		}
@@ -3847,71 +3781,209 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     // $ANTLR end "UNICODE_ESC"
 
     [Conditional("ANTLR_TRACE")]
-    protected virtual void EnterRule_WS() {}
+    protected virtual void EnterRule_COMMENT() {}
     [Conditional("ANTLR_TRACE")]
-    protected virtual void LeaveRule_WS() {}
+    protected virtual void LeaveRule_COMMENT() {}
 
-    // $ANTLR start "WS"
-    [GrammarRule("WS")]
-    private void mWS()
+    // $ANTLR start "COMMENT"
+    [GrammarRule("COMMENT")]
+    private void mCOMMENT()
     {
-    	EnterRule_WS();
-    	EnterRule("WS", 42);
-    	TraceIn("WS", 42);
+    	EnterRule_COMMENT();
+    	EnterRule("COMMENT", 42);
+    	TraceIn("COMMENT", 42);
     		try
     		{
-    		int _type = WS;
+    		int _type = COMMENT;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:223:5: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:5: ( ( '//' (~ ( '\\n' | '\\r' ) )* ( '\\r' )? '\\n' | '/*' ( options {greedy=false; } : . )* '*/' ) )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:223:9: ( ' ' | '\\t' | '\\r' | '\\n' )+
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:7: ( '//' (~ ( '\\n' | '\\r' ) )* ( '\\r' )? '\\n' | '/*' ( options {greedy=false; } : . )* '*/' )
     		{
-    		DebugLocation(223, 9);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:223:9: ( ' ' | '\\t' | '\\r' | '\\n' )+
-    		int cnt50=0;
-    		try { DebugEnterSubRule(50);
-    		while (true)
-    		{
-    			int alt50=2;
-    			try { DebugEnterDecision(50, decisionCanBacktrack[50]);
-    			int LA50_0 = input.LA(1);
+    		DebugLocation(200, 7);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:7: ( '//' (~ ( '\\n' | '\\r' ) )* ( '\\r' )? '\\n' | '/*' ( options {greedy=false; } : . )* '*/' )
+    		int alt51=2;
+    		try { DebugEnterSubRule(51);
+    		try { DebugEnterDecision(51, decisionCanBacktrack[51]);
+    		int LA51_0 = input.LA(1);
 
-    			if (((LA50_0>='\t' && LA50_0<='\n')||LA50_0=='\r'||LA50_0==' '))
+    		if ((LA51_0=='/'))
+    		{
+    			int LA51_1 = input.LA(2);
+
+    			if ((LA51_1=='/'))
     			{
-    				alt50 = 1;
+    				alt51 = 1;
+    			}
+    			else if ((LA51_1=='*'))
+    			{
+    				alt51 = 2;
+    			}
+    			else
+    			{
+    				NoViableAltException nvae = new NoViableAltException("", 51, 1, input);
+    				DebugRecognitionException(nvae);
+    				throw nvae;
+    			}
+    		}
+    		else
+    		{
+    			NoViableAltException nvae = new NoViableAltException("", 51, 0, input);
+    			DebugRecognitionException(nvae);
+    			throw nvae;
+    		}
+    		} finally { DebugExitDecision(51); }
+    		switch (alt51)
+    		{
+    		case 1:
+    			DebugEnterAlt(1);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:9: '//' (~ ( '\\n' | '\\r' ) )* ( '\\r' )? '\\n'
+    			{
+    			DebugLocation(200, 9);
+    			Match("//"); 
+
+    			DebugLocation(200, 14);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:14: (~ ( '\\n' | '\\r' ) )*
+    			try { DebugEnterSubRule(48);
+    			while (true)
+    			{
+    				int alt48=2;
+    				try { DebugEnterDecision(48, decisionCanBacktrack[48]);
+    				int LA48_0 = input.LA(1);
+
+    				if (((LA48_0>='\u0000' && LA48_0<='\t')||(LA48_0>='\u000B' && LA48_0<='\f')||(LA48_0>='\u000E' && LA48_0<='\uFFFF')))
+    				{
+    					alt48 = 1;
+    				}
+
+
+    				} finally { DebugExitDecision(48); }
+    				switch ( alt48 )
+    				{
+    				case 1:
+    					DebugEnterAlt(1);
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
+    					{
+    					DebugLocation(200, 14);
+    					input.Consume();
+
+
+    					}
+    					break;
+
+    				default:
+    					goto loop48;
+    				}
     			}
 
+    			loop48:
+    				;
 
-    			} finally { DebugExitDecision(50); }
-    			switch (alt50)
+    			} finally { DebugExitSubRule(48); }
+
+    			DebugLocation(200, 28);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:28: ( '\\r' )?
+    			int alt49=2;
+    			try { DebugEnterSubRule(49);
+    			try { DebugEnterDecision(49, decisionCanBacktrack[49]);
+    			int LA49_0 = input.LA(1);
+
+    			if ((LA49_0=='\r'))
+    			{
+    				alt49 = 1;
+    			}
+    			} finally { DebugExitDecision(49); }
+    			switch (alt49)
     			{
     			case 1:
     				DebugEnterAlt(1);
-    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:200:28: '\\r'
     				{
-    				DebugLocation(223, 9);
-    				input.Consume();
-
+    				DebugLocation(200, 28);
+    				Match('\r'); 
 
     				}
     				break;
 
-    			default:
-    				if (cnt50 >= 1)
-    					goto loop50;
-
-    				EarlyExitException eee50 = new EarlyExitException( 50, input );
-    				DebugRecognitionException(eee50);
-    				throw eee50;
     			}
-    			cnt50++;
+    			} finally { DebugExitSubRule(49); }
+
+    			DebugLocation(200, 34);
+    			Match('\n'); 
+
+    			}
+    			break;
+    		case 2:
+    			DebugEnterAlt(2);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:201:9: '/*' ( options {greedy=false; } : . )* '*/'
+    			{
+    			DebugLocation(201, 9);
+    			Match("/*"); 
+
+    			DebugLocation(201, 14);
+    			// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:201:14: ( options {greedy=false; } : . )*
+    			try { DebugEnterSubRule(50);
+    			while (true)
+    			{
+    				int alt50=2;
+    				try { DebugEnterDecision(50, decisionCanBacktrack[50]);
+    				int LA50_0 = input.LA(1);
+
+    				if ((LA50_0=='*'))
+    				{
+    					int LA50_1 = input.LA(2);
+
+    					if ((LA50_1=='/'))
+    					{
+    						alt50 = 2;
+    					}
+    					else if (((LA50_1>='\u0000' && LA50_1<='.')||(LA50_1>='0' && LA50_1<='\uFFFF')))
+    					{
+    						alt50 = 1;
+    					}
+
+
+    				}
+    				else if (((LA50_0>='\u0000' && LA50_0<=')')||(LA50_0>='+' && LA50_0<='\uFFFF')))
+    				{
+    					alt50 = 1;
+    				}
+
+
+    				} finally { DebugExitDecision(50); }
+    				switch ( alt50 )
+    				{
+    				case 1:
+    					DebugEnterAlt(1);
+    					// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:201:42: .
+    					{
+    					DebugLocation(201, 42);
+    					MatchAny(); 
+
+    					}
+    					break;
+
+    				default:
+    					goto loop50;
+    				}
+    			}
+
+    			loop50:
+    				;
+
+    			} finally { DebugExitSubRule(50); }
+
+    			DebugLocation(201, 47);
+    			Match("*/"); 
+
+
+    			}
+    			break;
+
     		}
-    		loop50:
-    			;
+    		} finally { DebugExitSubRule(51); }
 
-    		} finally { DebugExitSubRule(50); }
-
-    		DebugLocation(223, 31);
+    		DebugLocation(202, 9);
     		 Skip(); 
 
     		}
@@ -3921,8 +3993,90 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	}
     	finally
     	{
-    		TraceOut("WS", 42);
-    		LeaveRule("WS", 42);
+    		TraceOut("COMMENT", 42);
+    		LeaveRule("COMMENT", 42);
+    		LeaveRule_COMMENT();
+        }
+    }
+    // $ANTLR end "COMMENT"
+
+    [Conditional("ANTLR_TRACE")]
+    protected virtual void EnterRule_WS() {}
+    [Conditional("ANTLR_TRACE")]
+    protected virtual void LeaveRule_WS() {}
+
+    // $ANTLR start "WS"
+    [GrammarRule("WS")]
+    private void mWS()
+    {
+    	EnterRule_WS();
+    	EnterRule("WS", 43);
+    	TraceIn("WS", 43);
+    		try
+    		{
+    		int _type = WS;
+    		int _channel = DefaultTokenChannel;
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:205:5: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
+    		DebugEnterAlt(1);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:205:9: ( ' ' | '\\t' | '\\r' | '\\n' )+
+    		{
+    		DebugLocation(205, 9);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:205:9: ( ' ' | '\\t' | '\\r' | '\\n' )+
+    		int cnt52=0;
+    		try { DebugEnterSubRule(52);
+    		while (true)
+    		{
+    			int alt52=2;
+    			try { DebugEnterDecision(52, decisionCanBacktrack[52]);
+    			int LA52_0 = input.LA(1);
+
+    			if (((LA52_0>='\t' && LA52_0<='\n')||LA52_0=='\r'||LA52_0==' '))
+    			{
+    				alt52 = 1;
+    			}
+
+
+    			} finally { DebugExitDecision(52); }
+    			switch (alt52)
+    			{
+    			case 1:
+    				DebugEnterAlt(1);
+    				// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:
+    				{
+    				DebugLocation(205, 9);
+    				input.Consume();
+
+
+    				}
+    				break;
+
+    			default:
+    				if (cnt52 >= 1)
+    					goto loop52;
+
+    				EarlyExitException eee52 = new EarlyExitException( 52, input );
+    				DebugRecognitionException(eee52);
+    				throw eee52;
+    			}
+    			cnt52++;
+    		}
+    		loop52:
+    			;
+
+    		} finally { DebugExitSubRule(52); }
+
+    		DebugLocation(205, 31);
+    		 Skip(); 
+
+    		}
+
+    		state.type = _type;
+    		state.channel = _channel;
+    	}
+    	finally
+    	{
+    		TraceOut("WS", 43);
+    		LeaveRule("WS", 43);
     		LeaveRule_WS();
         }
     }
@@ -3938,17 +4092,17 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     private void mERROR_CHAR()
     {
     	EnterRule_ERROR_CHAR();
-    	EnterRule("ERROR_CHAR", 43);
-    	TraceIn("ERROR_CHAR", 43);
+    	EnterRule("ERROR_CHAR", 44);
+    	TraceIn("ERROR_CHAR", 44);
     		try
     		{
     		int _type = ERROR_CHAR;
     		int _channel = DefaultTokenChannel;
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:226:12: ( . )
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:208:12: ( . )
     		DebugEnterAlt(1);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:226:14: .
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:208:14: .
     		{
-    		DebugLocation(226, 14);
+    		DebugLocation(208, 14);
     		MatchAny(); 
 
     		}
@@ -3958,8 +4112,8 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     	}
     	finally
     	{
-    		TraceOut("ERROR_CHAR", 43);
-    		LeaveRule("ERROR_CHAR", 43);
+    		TraceOut("ERROR_CHAR", 44);
+    		LeaveRule("ERROR_CHAR", 44);
     		LeaveRule_ERROR_CHAR();
         }
     }
@@ -3967,20 +4121,20 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 
     public override void mTokens()
     {
-    	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:8: ( LPAREN | RPAREN | COMMA | ADD | SUB | MUL | DIV | MOD | EQEQ | NE | LT | LE | GT | GE | NOT | ANDAND | OROR | P | VAR | BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | IN | LIKE | ID | INT | UINT | LONG | ULONG | DECIMAL | FLOAT | DOUBLE | NID | STRING | WS | ERROR_CHAR )
-    	int alt51=37;
-    	try { DebugEnterDecision(51, decisionCanBacktrack[51]);
+    	// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:8: ( LPAREN | RPAREN | COMMA | ADD | SUB | MUL | DIV | MOD | LE | GE | LT | GT | EQEQ | NE | NOT | ANDAND | OROR | P | VAR | BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | IN | LIKE | ID | INT | UINT | LONG | ULONG | DECIMAL | FLOAT | DOUBLE | NID | STRING | COMMENT | WS | ERROR_CHAR )
+    	int alt53=38;
+    	try { DebugEnterDecision(53, decisionCanBacktrack[53]);
     	try
     	{
-    		alt51 = dfa51.Predict(input);
+    		alt53 = dfa53.Predict(input);
     	}
     	catch (NoViableAltException nvae)
     	{
     		DebugRecognitionException(nvae);
     		throw;
     	}
-    	} finally { DebugExitDecision(51); }
-    	switch (alt51)
+    	} finally { DebugExitDecision(53); }
+    	switch (alt53)
     	{
     	case 1:
     		DebugEnterAlt(1);
@@ -4056,55 +4210,55 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		break;
     	case 9:
     		DebugEnterAlt(9);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:50: EQEQ
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:50: LE
     		{
     		DebugLocation(1, 50);
-    		mEQEQ(); 
+    		mLE(); 
 
     		}
     		break;
     	case 10:
     		DebugEnterAlt(10);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:55: NE
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:53: GE
     		{
-    		DebugLocation(1, 55);
-    		mNE(); 
+    		DebugLocation(1, 53);
+    		mGE(); 
 
     		}
     		break;
     	case 11:
     		DebugEnterAlt(11);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:58: LT
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:56: LT
     		{
-    		DebugLocation(1, 58);
+    		DebugLocation(1, 56);
     		mLT(); 
 
     		}
     		break;
     	case 12:
     		DebugEnterAlt(12);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:61: LE
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:59: GT
     		{
-    		DebugLocation(1, 61);
-    		mLE(); 
+    		DebugLocation(1, 59);
+    		mGT(); 
 
     		}
     		break;
     	case 13:
     		DebugEnterAlt(13);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:64: GT
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:62: EQEQ
     		{
-    		DebugLocation(1, 64);
-    		mGT(); 
+    		DebugLocation(1, 62);
+    		mEQEQ(); 
 
     		}
     		break;
     	case 14:
     		DebugEnterAlt(14);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:67: GE
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:67: NE
     		{
     		DebugLocation(1, 67);
-    		mGE(); 
+    		mNE(); 
 
     		}
     		break;
@@ -4299,18 +4453,27 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
     		break;
     	case 36:
     		DebugEnterAlt(36);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:191: WS
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:191: COMMENT
     		{
     		DebugLocation(1, 191);
-    		mWS(); 
+    		mCOMMENT(); 
 
     		}
     		break;
     	case 37:
     		DebugEnterAlt(37);
-    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:194: ERROR_CHAR
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:199: WS
     		{
-    		DebugLocation(1, 194);
+    		DebugLocation(1, 199);
+    		mWS(); 
+
+    		}
+    		break;
+    	case 38:
+    		DebugEnterAlt(38);
+    		// D:\\Workspace\\Ea\\Eameta.External\\ANTLR\\3.1\\other\\AntlrExpression.g:1:202: ERROR_CHAR
+    		{
+    		DebugLocation(1, 202);
     		mERROR_CHAR(); 
 
     		}
@@ -4326,9 +4489,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 	DFA2 dfa2;
 	DFA25 dfa25;
 	DFA21 dfa21;
-	DFA34 dfa34;
-	DFA43 dfa43;
-	DFA51 dfa51;
+	DFA33 dfa33;
+	DFA41 dfa41;
+	DFA53 dfa53;
 
 	protected override void InitDFAs()
 	{
@@ -4337,9 +4500,9 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 		dfa2 = new DFA2(this);
 		dfa25 = new DFA25(this);
 		dfa21 = new DFA21(this);
-		dfa34 = new DFA34(this);
-		dfa43 = new DFA43(this);
-		dfa51 = new DFA51(this, SpecialStateTransition51);
+		dfa33 = new DFA33(this);
+		dfa41 = new DFA41(this);
+		dfa53 = new DFA53(this, SpecialStateTransition53);
 	}
 
 	private class DFA1 : DFA
@@ -4396,7 +4559,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 			this.transition = DFA1_transition;
 		}
 
-		public override string Description { get { return "129:9: ( ID ':' )?"; } }
+		public override string Description { get { return "110:15: ( ID ':' )?"; } }
 
 		public override void Error(NoViableAltException nvae)
 		{
@@ -4462,7 +4625,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 			this.transition = DFA2_transition;
 		}
 
-		public override string Description { get { return "132:9: ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )?"; } }
+		public override string Description { get { return "114:12: ( '[' JOIN_SEQUENCE ']' | ID '[' JOIN_SEQUENCE ']' | ID ':' )?"; } }
 
 		public override void Error(NoViableAltException nvae)
 		{
@@ -4528,7 +4691,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 			this.transition = DFA25_transition;
 		}
 
-		public override string Description { get { return "170:1: DECIMAL : ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT ) ( 'M' | 'm' )? | ( '0' | '1' .. '9' ( '0' .. '9' )* ) ( 'M' | 'm' ) );"; } }
+		public override string Description { get { return "144:1: DECIMAL : ( ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT ) ( 'M' | 'm' )? | ( '0' | ( '1' .. '9' ) ( '0' .. '9' )* ) ( 'M' | 'm' ) );"; } }
 
 		public override void Error(NoViableAltException nvae)
 		{
@@ -4590,7 +4753,7 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 			this.transition = DFA21_transition;
 		}
 
-		public override string Description { get { return "171:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT )"; } }
+		public override string Description { get { return "145:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT )"; } }
 
 		public override void Error(NoViableAltException nvae)
 		{
@@ -4598,65 +4761,66 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 		}
 	}
 
-	private class DFA34 : DFA
+	private class DFA33 : DFA
 	{
-		private const string DFA34_eotS =
-			"\x9\xFFFF";
-		private const string DFA34_eofS =
-			"\x9\xFFFF";
-		private const string DFA34_minS =
-			"\x2\x2E\x1\xFFFF\x1\x2E\x1\xFFFF\x1\x2E\x2\xFFFF\x1\x2E";
-		private const string DFA34_maxS =
-			"\x1\x39\x1\x66\x1\xFFFF\x1\x66\x1\xFFFF\x1\x65\x2\xFFFF\x1\x66";
-		private const string DFA34_acceptS =
-			"\x2\xFFFF\x1\x2\x1\xFFFF\x1\x1\x1\xFFFF\x1\x3\x1\x4\x1\xFFFF";
-		private const string DFA34_specialS =
-			"\x9\xFFFF}>";
-		private static readonly string[] DFA34_transitionS =
+		private const string DFA33_eotS =
+			"\xA\xFFFF";
+		private const string DFA33_eofS =
+			"\xA\xFFFF";
+		private const string DFA33_minS =
+			"\x2\x2E\x1\xFFFF\x1\x2E\x1\xFFFF\x1\x2E\x2\xFFFF\x1\x2E\x1\xFFFF";
+		private const string DFA33_maxS =
+			"\x1\x39\x1\x66\x1\xFFFF\x1\x66\x1\xFFFF\x1\x65\x2\xFFFF\x1\x66\x1\xFFFF";
+		private const string DFA33_acceptS =
+			"\x2\xFFFF\x1\x2\x1\xFFFF\x1\x1\x1\xFFFF\x1\x3\x1\x4\x1\xFFFF\x1\x5";
+		private const string DFA33_specialS =
+			"\xA\xFFFF}>";
+		private static readonly string[] DFA33_transitionS =
 			{
 				"\x1\x2\x1\xFFFF\x1\x1\x9\x3",
 				"\x1\x4\x1\xFFFF\xA\x5\xB\xFFFF\x1\x6\x1\x7\x1E\xFFFF\x1\x6\x1\x7",
 				"",
-				"\x1\x4\x1\xFFFF\xA\x8\xB\xFFFF\x1\x6\x1\x7\x1E\xFFFF\x1\x6\x1\x7",
+				"\x1\x4\x1\xFFFF\xA\x8\xB\xFFFF\x1\x6\x1\x9\x1E\xFFFF\x1\x6\x1\x9",
 				"",
 				"\x1\x4\x1\xFFFF\xA\x5\xB\xFFFF\x1\x6\x1F\xFFFF\x1\x6",
 				"",
 				"",
-				"\x1\x4\x1\xFFFF\xA\x8\xB\xFFFF\x1\x6\x1\x7\x1E\xFFFF\x1\x6\x1\x7"
+				"\x1\x4\x1\xFFFF\xA\x8\xB\xFFFF\x1\x6\x1\x9\x1E\xFFFF\x1\x6\x1\x9",
+				""
 			};
 
-		private static readonly short[] DFA34_eot = DFA.UnpackEncodedString(DFA34_eotS);
-		private static readonly short[] DFA34_eof = DFA.UnpackEncodedString(DFA34_eofS);
-		private static readonly char[] DFA34_min = DFA.UnpackEncodedStringToUnsignedChars(DFA34_minS);
-		private static readonly char[] DFA34_max = DFA.UnpackEncodedStringToUnsignedChars(DFA34_maxS);
-		private static readonly short[] DFA34_accept = DFA.UnpackEncodedString(DFA34_acceptS);
-		private static readonly short[] DFA34_special = DFA.UnpackEncodedString(DFA34_specialS);
-		private static readonly short[][] DFA34_transition;
+		private static readonly short[] DFA33_eot = DFA.UnpackEncodedString(DFA33_eotS);
+		private static readonly short[] DFA33_eof = DFA.UnpackEncodedString(DFA33_eofS);
+		private static readonly char[] DFA33_min = DFA.UnpackEncodedStringToUnsignedChars(DFA33_minS);
+		private static readonly char[] DFA33_max = DFA.UnpackEncodedStringToUnsignedChars(DFA33_maxS);
+		private static readonly short[] DFA33_accept = DFA.UnpackEncodedString(DFA33_acceptS);
+		private static readonly short[] DFA33_special = DFA.UnpackEncodedString(DFA33_specialS);
+		private static readonly short[][] DFA33_transition;
 
-		static DFA34()
+		static DFA33()
 		{
-			int numStates = DFA34_transitionS.Length;
-			DFA34_transition = new short[numStates][];
+			int numStates = DFA33_transitionS.Length;
+			DFA33_transition = new short[numStates][];
 			for ( int i=0; i < numStates; i++ )
 			{
-				DFA34_transition[i] = DFA.UnpackEncodedString(DFA34_transitionS[i]);
+				DFA33_transition[i] = DFA.UnpackEncodedString(DFA33_transitionS[i]);
 			}
 		}
 
-		public DFA34( BaseRecognizer recognizer )
+		public DFA33( BaseRecognizer recognizer )
 		{
 			this.recognizer = recognizer;
-			this.decisionNumber = 34;
-			this.eot = DFA34_eot;
-			this.eof = DFA34_eof;
-			this.min = DFA34_min;
-			this.max = DFA34_max;
-			this.accept = DFA34_accept;
-			this.special = DFA34_special;
-			this.transition = DFA34_transition;
+			this.decisionNumber = 33;
+			this.eot = DFA33_eot;
+			this.eof = DFA33_eof;
+			this.min = DFA33_min;
+			this.max = DFA33_max;
+			this.accept = DFA33_accept;
+			this.special = DFA33_special;
+			this.transition = DFA33_transition;
 		}
 
-		public override string Description { get { return "178:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) )"; } }
+		public override string Description { get { return "153:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* )"; } }
 
 		public override void Error(NoViableAltException nvae)
 		{
@@ -4664,65 +4828,66 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 		}
 	}
 
-	private class DFA43 : DFA
+	private class DFA41 : DFA
 	{
-		private const string DFA43_eotS =
-			"\x9\xFFFF";
-		private const string DFA43_eofS =
-			"\x9\xFFFF";
-		private const string DFA43_minS =
-			"\x2\x2E\x1\xFFFF\x1\x2E\x1\xFFFF\x1\x2E\x2\xFFFF\x1\x2E";
-		private const string DFA43_maxS =
-			"\x1\x39\x1\x65\x1\xFFFF\x1\x65\x1\xFFFF\x1\x65\x2\xFFFF\x1\x65";
-		private const string DFA43_acceptS =
-			"\x2\xFFFF\x1\x2\x1\xFFFF\x1\x1\x1\xFFFF\x1\x3\x1\x4\x1\xFFFF";
-		private const string DFA43_specialS =
-			"\x9\xFFFF}>";
-		private static readonly string[] DFA43_transitionS =
+		private const string DFA41_eotS =
+			"\xA\xFFFF";
+		private const string DFA41_eofS =
+			"\xA\xFFFF";
+		private const string DFA41_minS =
+			"\x2\x2E\x1\xFFFF\x1\x2E\x1\xFFFF\x1\x2E\x2\xFFFF\x1\x2E\x1\xFFFF";
+		private const string DFA41_maxS =
+			"\x1\x39\x1\x65\x1\xFFFF\x1\x65\x1\xFFFF\x1\x65\x2\xFFFF\x1\x65\x1\xFFFF";
+		private const string DFA41_acceptS =
+			"\x2\xFFFF\x1\x2\x1\xFFFF\x1\x1\x1\xFFFF\x1\x3\x1\x4\x1\xFFFF\x1\x5";
+		private const string DFA41_specialS =
+			"\xA\xFFFF}>";
+		private static readonly string[] DFA41_transitionS =
 			{
 				"\x1\x2\x1\xFFFF\x1\x1\x9\x3",
 				"\x1\x4\x1\xFFFF\xA\x5\xA\xFFFF\x1\x7\x1\x6\x1E\xFFFF\x1\x7\x1\x6",
 				"",
-				"\x1\x4\x1\xFFFF\xA\x8\xA\xFFFF\x1\x7\x1\x6\x1E\xFFFF\x1\x7\x1\x6",
+				"\x1\x4\x1\xFFFF\xA\x8\xA\xFFFF\x1\x9\x1\x6\x1E\xFFFF\x1\x9\x1\x6",
 				"",
 				"\x1\x4\x1\xFFFF\xA\x5\xB\xFFFF\x1\x6\x1F\xFFFF\x1\x6",
 				"",
 				"",
-				"\x1\x4\x1\xFFFF\xA\x8\xA\xFFFF\x1\x7\x1\x6\x1E\xFFFF\x1\x7\x1\x6"
+				"\x1\x4\x1\xFFFF\xA\x8\xA\xFFFF\x1\x9\x1\x6\x1E\xFFFF\x1\x9\x1\x6",
+				""
 			};
 
-		private static readonly short[] DFA43_eot = DFA.UnpackEncodedString(DFA43_eotS);
-		private static readonly short[] DFA43_eof = DFA.UnpackEncodedString(DFA43_eofS);
-		private static readonly char[] DFA43_min = DFA.UnpackEncodedStringToUnsignedChars(DFA43_minS);
-		private static readonly char[] DFA43_max = DFA.UnpackEncodedStringToUnsignedChars(DFA43_maxS);
-		private static readonly short[] DFA43_accept = DFA.UnpackEncodedString(DFA43_acceptS);
-		private static readonly short[] DFA43_special = DFA.UnpackEncodedString(DFA43_specialS);
-		private static readonly short[][] DFA43_transition;
+		private static readonly short[] DFA41_eot = DFA.UnpackEncodedString(DFA41_eotS);
+		private static readonly short[] DFA41_eof = DFA.UnpackEncodedString(DFA41_eofS);
+		private static readonly char[] DFA41_min = DFA.UnpackEncodedStringToUnsignedChars(DFA41_minS);
+		private static readonly char[] DFA41_max = DFA.UnpackEncodedStringToUnsignedChars(DFA41_maxS);
+		private static readonly short[] DFA41_accept = DFA.UnpackEncodedString(DFA41_acceptS);
+		private static readonly short[] DFA41_special = DFA.UnpackEncodedString(DFA41_specialS);
+		private static readonly short[][] DFA41_transition;
 
-		static DFA43()
+		static DFA41()
 		{
-			int numStates = DFA43_transitionS.Length;
-			DFA43_transition = new short[numStates][];
+			int numStates = DFA41_transitionS.Length;
+			DFA41_transition = new short[numStates][];
 			for ( int i=0; i < numStates; i++ )
 			{
-				DFA43_transition[i] = DFA.UnpackEncodedString(DFA43_transitionS[i]);
+				DFA41_transition[i] = DFA.UnpackEncodedString(DFA41_transitionS[i]);
 			}
 		}
 
-		public DFA43( BaseRecognizer recognizer )
+		public DFA41( BaseRecognizer recognizer )
 		{
 			this.recognizer = recognizer;
-			this.decisionNumber = 43;
-			this.eot = DFA43_eot;
-			this.eof = DFA43_eof;
-			this.min = DFA43_min;
-			this.max = DFA43_max;
-			this.accept = DFA43_accept;
-			this.special = DFA43_special;
-			this.transition = DFA43_transition;
+			this.decisionNumber = 41;
+			this.eot = DFA41_eot;
+			this.eof = DFA41_eof;
+			this.min = DFA41_min;
+			this.max = DFA41_max;
+			this.accept = DFA41_accept;
+			this.special = DFA41_special;
+			this.transition = DFA41_transition;
 		}
 
-		public override string Description { get { return "185:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | ( '0' | '1' .. '9' ( '0' .. '9' )* ) )"; } }
+		public override string Description { get { return "161:9: ( ( '0' .. '9' )+ '.' ( '0' .. '9' )* ( EXPONENT )? | '.' ( '0' .. '9' )+ ( EXPONENT )? | ( '0' .. '9' )+ EXPONENT | '0' | ( '1' .. '9' ) ( '0' .. '9' )* )"; } }
 
 		public override void Error(NoViableAltException nvae)
 		{
@@ -4730,44 +4895,45 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 		}
 	}
 
-	private class DFA51 : DFA
+	private class DFA53 : DFA
 	{
-		private const string DFA51_eotS =
-			"\x9\xFFFF\x1\x1D\x1\x28\x1\x2A\x1\x2C\x4\x1D\x7\x33\x1\x39\x1\x1D\x1"+
-			"\x39\x1\x1D\x15\xFFFF\x2\x33\x1\xFFFF\x3\x33\x1\x4B\x1\x33\x1\xFFFF\x1"+
-			"\x39\x1\x4E\x1\x4F\x1\x52\x1\x42\x1\x52\x1\x53\x1\x54\x1\xFFFF\x1\x52"+
-			"\x1\x39\x2\xFFFF\x4\x33\x1\xFFFF\x1\x33\x1\x5D\x2\xFFFF\x1\x52\x5\xFFFF"+
-			"\x1\x52\x1\xFFFF\x1\x64\x1\x33\x1\x66\x1\x33\x1\x68\x2\xFFFF\x3\x52\x1"+
-			"\xFFFF\x1\x52\x1\xFFFF\x1\x69\x1\xFFFF\x1\x6A\x3\xFFFF";
-		private const string DFA51_eofS =
-			"\x6B\xFFFF";
-		private const string DFA51_minS =
-			"\x1\x0\x8\xFFFF\x4\x3D\x1\x26\x1\x7C\x1\x30\x1\x7B\x7\x30\x1\x2E\x1\x30"+
-			"\x1\x2E\x1\x0\x15\xFFFF\x2\x30\x1\xFFFF\x5\x30\x1\xFFFF\x1\x2E\x3\x30"+
-			"\x1\x2B\x3\x30\x1\xFFFF\x1\x30\x1\x2E\x2\xFFFF\x4\x30\x1\xFFFF\x2\x30"+
-			"\x2\xFFFF\x1\x30\x1\x2B\x3\xFFFF\x2\x30\x1\x2B\x5\x30\x1\xFFFF\x6\x30"+
-			"\x1\xFFFF\x1\x30\x1\xFFFF\x1\x30\x3\xFFFF";
-		private const string DFA51_maxS =
-			"\x1\xFFFF\x8\xFFFF\x4\x3D\x1\x26\x1\x7C\x1\x7A\x1\x7B\x8\x7A\x1\x39\x1"+
-			"\x7A\x1\xFFFF\x15\xFFFF\x2\x7A\x1\xFFFF\x5\x7A\x1\xFFFF\x3\x7A\x1\x66"+
-			"\x1\x39\x3\x7A\x1\xFFFF\x1\x66\x1\x7A\x2\xFFFF\x4\x7A\x1\xFFFF\x2\x7A"+
-			"\x2\xFFFF\x1\x66\x1\x39\x3\xFFFF\x1\x39\x1\x7A\x1\x39\x5\x7A\x1\xFFFF"+
-			"\x1\x39\x2\x66\x1\x7A\x1\x39\x1\x66\x1\xFFFF\x1\x7A\x1\xFFFF\x1\x7A\x3"+
-			"\xFFFF";
-		private const string DFA51_acceptS =
-			"\x1\xFFFF\x1\x1\x1\x2\x1\x3\x1\x4\x1\x5\x1\x6\x1\x7\x1\x8\x13\xFFFF\x1"+
-			"\x24\x1\x25\x1\x1\x1\x2\x1\x3\x1\x4\x1\x5\x1\x6\x1\x7\x1\x8\x1\x9\x1"+
-			"\xA\x1\xF\x1\xC\x1\xB\x1\xE\x1\xD\x1\x10\x1\x11\x1\x12\x1\x13\x2\xFFFF"+
-			"\x1\x1A\x5\xFFFF\x1\x1B\x8\xFFFF\x1\x22\x2\xFFFF\x1\x23\x1\x24\x4\xFFFF"+
-			"\x1\x18\x2\xFFFF\x1\x1C\x1\x1D\x2\xFFFF\x1\x1F\x1\x20\x1\x21\x8\xFFFF"+
-			"\x1\x1E\x6\xFFFF\x1\x14\x1\xFFFF\x1\x16\x1\xFFFF\x1\x19\x1\x15\x1\x17";
-		private const string DFA51_specialS =
-			"\x1\x0\x1A\xFFFF\x1\x1\x4F\xFFFF}>";
-		private static readonly string[] DFA51_transitionS =
+		private const string DFA53_eotS =
+			"\x7\xFFFF\x1\x25\x1\xFFFF\x1\x28\x1\x2A\x1\x1D\x1\x2D\x4\x1D\x7\x34\x1"+
+			"\x3A\x1\x1D\x1\x3A\x1\x1D\x16\xFFFF\x2\x34\x1\xFFFF\x3\x34\x1\x4C\x1"+
+			"\x34\x1\xFFFF\x1\x3A\x1\x4F\x1\x50\x1\x53\x1\x43\x1\x53\x1\x54\x1\x55"+
+			"\x1\xFFFF\x1\x53\x1\x3A\x2\xFFFF\x4\x34\x1\xFFFF\x1\x34\x1\x5E\x2\xFFFF"+
+			"\x1\x53\x5\xFFFF\x1\x53\x1\xFFFF\x1\x65\x1\x34\x1\x67\x1\x34\x1\x69\x2"+
+			"\xFFFF\x3\x53\x1\xFFFF\x1\x53\x1\xFFFF\x1\x6A\x1\xFFFF\x1\x6B\x3\xFFFF";
+		private const string DFA53_eofS =
+			"\x6C\xFFFF";
+		private const string DFA53_minS =
+			"\x1\x0\x6\xFFFF\x1\x2A\x1\xFFFF\x4\x3D\x1\x26\x1\x7C\x1\x30\x1\x7B\x7"+
+			"\x30\x1\x2E\x1\x30\x1\x2E\x1\x0\x16\xFFFF\x2\x30\x1\xFFFF\x5\x30\x1\xFFFF"+
+			"\x1\x2E\x3\x30\x1\x2B\x3\x30\x1\xFFFF\x1\x30\x1\x2E\x2\xFFFF\x4\x30\x1"+
+			"\xFFFF\x2\x30\x2\xFFFF\x1\x30\x1\x2B\x3\xFFFF\x2\x30\x1\x2B\x5\x30\x1"+
+			"\xFFFF\x6\x30\x1\xFFFF\x1\x30\x1\xFFFF\x1\x30\x3\xFFFF";
+		private const string DFA53_maxS =
+			"\x1\xFFFF\x6\xFFFF\x1\x2F\x1\xFFFF\x4\x3D\x1\x26\x1\x7C\x1\x7A\x1\x7B"+
+			"\x8\x7A\x1\x39\x1\x7A\x1\xFFFF\x16\xFFFF\x2\x7A\x1\xFFFF\x5\x7A\x1\xFFFF"+
+			"\x3\x7A\x1\x66\x1\x39\x3\x7A\x1\xFFFF\x1\x66\x1\x7A\x2\xFFFF\x4\x7A\x1"+
+			"\xFFFF\x2\x7A\x2\xFFFF\x1\x66\x1\x39\x3\xFFFF\x1\x39\x1\x7A\x1\x39\x5"+
+			"\x7A\x1\xFFFF\x1\x39\x2\x66\x1\x7A\x1\x39\x1\x66\x1\xFFFF\x1\x7A\x1\xFFFF"+
+			"\x1\x7A\x3\xFFFF";
+		private const string DFA53_acceptS =
+			"\x1\xFFFF\x1\x1\x1\x2\x1\x3\x1\x4\x1\x5\x1\x6\x1\xFFFF\x1\x8\x13\xFFFF"+
+			"\x1\x25\x1\x26\x1\x1\x1\x2\x1\x3\x1\x4\x1\x5\x1\x6\x1\x24\x1\x7\x1\x8"+
+			"\x1\x9\x1\xB\x1\xA\x1\xC\x1\xD\x1\xE\x1\xF\x1\x10\x1\x11\x1\x12\x1\x13"+
+			"\x2\xFFFF\x1\x1A\x5\xFFFF\x1\x1B\x8\xFFFF\x1\x22\x2\xFFFF\x1\x23\x1\x25"+
+			"\x4\xFFFF\x1\x18\x2\xFFFF\x1\x1C\x1\x1D\x2\xFFFF\x1\x1F\x1\x20\x1\x21"+
+			"\x8\xFFFF\x1\x1E\x6\xFFFF\x1\x14\x1\xFFFF\x1\x16\x1\xFFFF\x1\x19\x1\x15"+
+			"\x1\x17";
+		private const string DFA53_specialS =
+			"\x1\x1\x1A\xFFFF\x1\x0\x50\xFFFF}>";
+		private static readonly string[] DFA53_transitionS =
 			{
-				"\x9\x1D\x2\x1C\x2\x1D\x1\x1C\x12\x1D\x1\x1C\x1\xA\x1\x1B\x1\x1D\x1\x10"+
+				"\x9\x1D\x2\x1C\x2\x1D\x1\x1C\x12\x1D\x1\x1C\x1\xC\x1\x1B\x1\x1D\x1\x10"+
 				"\x1\x8\x1\xD\x1\x1D\x1\x1\x1\x2\x1\x6\x1\x4\x1\x3\x1\x5\x1\x19\x1\x7"+
-				"\x1\x18\x9\x1A\x2\x1D\x1\xB\x1\x9\x1\xC\x1\x1D\x1\xF\x8\x17\x1\x15\x2"+
+				"\x1\x18\x9\x1A\x2\x1D\x1\x9\x1\xB\x1\xA\x1\x1D\x1\xF\x8\x17\x1\x15\x2"+
 				"\x17\x1\x16\xE\x17\x4\x1D\x1\x17\x1\x1D\x4\x17\x1\x14\x1\x12\x2\x17"+
 				"\x1\x15\x2\x17\x1\x16\x1\x17\x1\x13\x5\x17\x1\x11\x6\x17\x1\x1D\x1\xE"+
 				"\xFF83\x1D",
@@ -4777,36 +4943,36 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 				"",
 				"",
 				"",
+				"\x1\x24\x4\xFFFF\x1\x24",
 				"",
-				"",
-				"\x1\x26",
 				"\x1\x27",
 				"\x1\x29",
 				"\x1\x2B",
-				"\x1\x2D",
+				"\x1\x2C",
 				"\x1\x2E",
-				"\xA\x2F\x7\xFFFF\x1A\x2F\x4\xFFFF\x1\x2F\x1\xFFFF\x1A\x2F",
-				"\x1\x30",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x11\x32\x1\x31\x8"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1\x34\x19\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x14\x32\x1\x35\x5"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\xC\x32\x1\x36\xD"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\xD\x32\x1\x37\xC\x32\x4\xFFFF\x1\x32\x1\xFFFF\xD\x32"+
-				"\x1\x37\xC\x32",
-				"\xA\x32\x7\xFFFF\x8\x32\x1\x38\x11\x32\x4\xFFFF\x1\x32\x1\xFFFF\x8"+
-				"\x32\x1\x38\x11\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
-				"\x1\x3D\x1\xFFFF\xA\x3A\x7\xFFFF\x3\x42\x1\x41\x1\x3E\x1\x40\x5\x42"+
-				"\x1\x3C\x1\x3F\x7\x42\x1\x3B\x5\x42\x4\xFFFF\x1\x42\x1\xFFFF\x3\x42"+
-				"\x1\x41\x1\x3E\x1\x40\x5\x42\x1\x3C\x1\x3F\x7\x42\x1\x3B\x5\x42",
-				"\xA\x43",
-				"\x1\x3D\x1\xFFFF\xA\x44\x7\xFFFF\x3\x42\x1\x41\x1\x3E\x1\x40\x5\x42"+
-				"\x1\x3C\x1\x3F\x7\x42\x1\x3B\x5\x42\x4\xFFFF\x1\x42\x1\xFFFF\x3\x42"+
-				"\x1\x41\x1\x3E\x1\x40\x5\x42\x1\x3C\x1\x3F\x7\x42\x1\x3B\x5\x42",
-				"\x0\x45",
+				"\x1\x2F",
+				"\xA\x30\x7\xFFFF\x1A\x30\x4\xFFFF\x1\x30\x1\xFFFF\x1A\x30",
+				"\x1\x31",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x11\x33\x1\x32\x8"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1\x35\x19\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x14\x33\x1\x36\x5"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\xC\x33\x1\x37\xD"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\xD\x33\x1\x38\xC\x33\x4\xFFFF\x1\x33\x1\xFFFF\xD\x33"+
+				"\x1\x38\xC\x33",
+				"\xA\x33\x7\xFFFF\x8\x33\x1\x39\x11\x33\x4\xFFFF\x1\x33\x1\xFFFF\x8"+
+				"\x33\x1\x39\x11\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
+				"\x1\x3E\x1\xFFFF\xA\x3B\x7\xFFFF\x3\x43\x1\x42\x1\x3F\x1\x41\x5\x43"+
+				"\x1\x3D\x1\x40\x7\x43\x1\x3C\x5\x43\x4\xFFFF\x1\x43\x1\xFFFF\x3\x43"+
+				"\x1\x42\x1\x3F\x1\x41\x5\x43\x1\x3D\x1\x40\x7\x43\x1\x3C\x5\x43",
+				"\xA\x44",
+				"\x1\x3E\x1\xFFFF\xA\x45\x7\xFFFF\x3\x43\x1\x42\x1\x3F\x1\x41\x5\x43"+
+				"\x1\x3D\x1\x40\x7\x43\x1\x3C\x5\x43\x4\xFFFF\x1\x43\x1\xFFFF\x3\x43"+
+				"\x1\x42\x1\x3F\x1\x41\x5\x43\x1\x3D\x1\x40\x7\x43\x1\x3C\x5\x43",
+				"\x0\x46",
 				"",
 				"",
 				"",
@@ -4828,121 +4994,122 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 				"",
 				"",
 				"",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x14\x32\x1\x47\x5"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
 				"",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\xB\x32\x1\x48\xE"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\xB\x32\x1\x49\xE"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\xF\x32\x1\x4A\xA"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
-				"\xA\x32\x7\xFFFF\xA\x32\x1\x4C\xF\x32\x4\xFFFF\x1\x32\x1\xFFFF\xA\x32"+
-				"\x1\x4C\xF\x32",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x14\x33\x1\x48\x5"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
 				"",
-				"\x1\x3D\x1\xFFFF\xA\x3A\x7\xFFFF\x4\x42\x1\x3E\x6\x42\x1\x3C\x8\x42"+
-				"\x1\x3B\x5\x42\x4\xFFFF\x1\x42\x1\xFFFF\x4\x42\x1\x3E\x6\x42\x1\x3C"+
-				"\x8\x42\x1\x3B\x5\x42",
-				"\xA\x42\x7\xFFFF\xB\x42\x1\x4D\xE\x42\x4\xFFFF\x1\x42\x1\xFFFF\xB\x42"+
-				"\x1\x4D\xE\x42",
-				"\xA\x42\x7\xFFFF\x1A\x42\x4\xFFFF\x1\x42\x1\xFFFF\x1A\x42",
-				"\xA\x50\xA\xFFFF\x1\x54\x1\x51\x1\x53\x1D\xFFFF\x1\x54\x1\x51\x1\x53",
-				"\x1\x55\x1\xFFFF\x1\x55\x2\xFFFF\xA\x56",
-				"\xA\x42\x7\xFFFF\x1A\x42\x4\xFFFF\x1\x42\x1\xFFFF\x1A\x42",
-				"\xA\x42\x7\xFFFF\x1A\x42\x4\xFFFF\x1\x42\x1\xFFFF\x1A\x42",
-				"\xA\x42\x7\xFFFF\x1A\x42\x4\xFFFF\x1\x42\x1\xFFFF\x1A\x42",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\xB\x33\x1\x49\xE"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\xB\x33\x1\x4A\xE"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\xF\x33\x1\x4B\xA"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
+				"\xA\x33\x7\xFFFF\xA\x33\x1\x4D\xF\x33\x4\xFFFF\x1\x33\x1\xFFFF\xA\x33"+
+				"\x1\x4D\xF\x33",
 				"",
-				"\xA\x43\xA\xFFFF\x1\x54\x1\x57\x1\x53\x1D\xFFFF\x1\x54\x1\x57\x1\x53",
-				"\x1\x3D\x1\xFFFF\xA\x44\x7\xFFFF\x3\x42\x1\x41\x1\x3E\x1\x40\x5\x42"+
-				"\x1\x3C\x1\x3F\x7\x42\x1\x3B\x5\x42\x4\xFFFF\x1\x42\x1\xFFFF\x3\x42"+
-				"\x1\x41\x1\x3E\x1\x40\x5\x42\x1\x3C\x1\x3F\x7\x42\x1\x3B\x5\x42",
+				"\x1\x3E\x1\xFFFF\xA\x3B\x7\xFFFF\x4\x43\x1\x3F\x6\x43\x1\x3D\x8\x43"+
+				"\x1\x3C\x5\x43\x4\xFFFF\x1\x43\x1\xFFFF\x4\x43\x1\x3F\x6\x43\x1\x3D"+
+				"\x8\x43\x1\x3C\x5\x43",
+				"\xA\x43\x7\xFFFF\xB\x43\x1\x4E\xE\x43\x4\xFFFF\x1\x43\x1\xFFFF\xB\x43"+
+				"\x1\x4E\xE\x43",
+				"\xA\x43\x7\xFFFF\x1A\x43\x4\xFFFF\x1\x43\x1\xFFFF\x1A\x43",
+				"\xA\x51\xA\xFFFF\x1\x55\x1\x52\x1\x54\x1D\xFFFF\x1\x55\x1\x52\x1\x54",
+				"\x1\x56\x1\xFFFF\x1\x56\x2\xFFFF\xA\x57",
+				"\xA\x43\x7\xFFFF\x1A\x43\x4\xFFFF\x1\x43\x1\xFFFF\x1A\x43",
+				"\xA\x43\x7\xFFFF\x1A\x43\x4\xFFFF\x1\x43\x1\xFFFF\x1A\x43",
+				"\xA\x43\x7\xFFFF\x1A\x43\x4\xFFFF\x1\x43\x1\xFFFF\x1A\x43",
 				"",
-				"",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x4\x32\x1\x58\x15"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x12\x32\x1\x59\x7"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\xB\x32\x1\x5A\xE"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x13\x32\x1\x5B\x6"+
-				"\x32",
-				"",
-				"\xA\x32\x7\xFFFF\x4\x32\x1\x5C\x15\x32\x4\xFFFF\x1\x32\x1\xFFFF\x4"+
-				"\x32\x1\x5C\x15\x32",
-				"\xA\x42\x7\xFFFF\x1A\x42\x4\xFFFF\x1\x42\x1\xFFFF\x1A\x42",
+				"\xA\x44\xA\xFFFF\x1\x55\x1\x58\x1\x54\x1D\xFFFF\x1\x55\x1\x58\x1\x54",
+				"\x1\x3E\x1\xFFFF\xA\x45\x7\xFFFF\x3\x43\x1\x42\x1\x3F\x1\x41\x5\x43"+
+				"\x1\x3D\x1\x40\x7\x43\x1\x3C\x5\x43\x4\xFFFF\x1\x43\x1\xFFFF\x3\x43"+
+				"\x1\x42\x1\x3F\x1\x41\x5\x43\x1\x3D\x1\x40\x7\x43\x1\x3C\x5\x43",
 				"",
 				"",
-				"\xA\x50\xA\xFFFF\x1\x54\x1\x51\x1\x53\x1D\xFFFF\x1\x54\x1\x51\x1\x53",
-				"\x1\x5E\x1\xFFFF\x1\x5E\x2\xFFFF\xA\x5F",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x4\x33\x1\x59\x15"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x12\x33\x1\x5A\x7"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\xB\x33\x1\x5B\xE"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x13\x33\x1\x5C\x6"+
+				"\x33",
+				"",
+				"\xA\x33\x7\xFFFF\x4\x33\x1\x5D\x15\x33\x4\xFFFF\x1\x33\x1\xFFFF\x4"+
+				"\x33\x1\x5D\x15\x33",
+				"\xA\x43\x7\xFFFF\x1A\x43\x4\xFFFF\x1\x43\x1\xFFFF\x1A\x43",
 				"",
 				"",
+				"\xA\x51\xA\xFFFF\x1\x55\x1\x52\x1\x54\x1D\xFFFF\x1\x55\x1\x52\x1\x54",
+				"\x1\x5F\x1\xFFFF\x1\x5F\x2\xFFFF\xA\x60",
+				"",
+				"",
+				"",
+				"\xA\x61",
+				"\xA\x57\x7\xFFFF\x3\x43\x1\x42\x1\x43\x1\x41\x6\x43\x1\x62\xD\x43\x4"+
+				"\xFFFF\x1\x43\x1\xFFFF\x3\x43\x1\x42\x1\x43\x1\x41\x6\x43\x1\x62\xD"+
+				"\x43",
+				"\x1\x63\x1\xFFFF\x1\x63\x2\xFFFF\xA\x64",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x4\x33\x1\x66\x15"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x18\x33\x1\x68\x1"+
+				"\x33",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
 				"",
 				"\xA\x60",
-				"\xA\x56\x7\xFFFF\x3\x42\x1\x41\x1\x42\x1\x40\x6\x42\x1\x61\xD\x42\x4"+
-				"\xFFFF\x1\x42\x1\xFFFF\x3\x42\x1\x41\x1\x42\x1\x40\x6\x42\x1\x61\xD"+
-				"\x42",
-				"\x1\x62\x1\xFFFF\x1\x62\x2\xFFFF\xA\x63",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x4\x32\x1\x65\x15"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x18\x32\x1\x67\x1"+
-				"\x32",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
+				"\xA\x60\xA\xFFFF\x1\x55\x1\xFFFF\x1\x54\x1D\xFFFF\x1\x55\x1\xFFFF\x1"+
+				"\x54",
+				"\xA\x61\xA\xFFFF\x1\x55\x1\xFFFF\x1\x54\x1D\xFFFF\x1\x55\x1\xFFFF\x1"+
+				"\x54",
+				"\xA\x43\x7\xFFFF\x1A\x43\x4\xFFFF\x1\x43\x1\xFFFF\x1A\x43",
+				"\xA\x64",
+				"\xA\x64\xA\xFFFF\x1\x55\x1\xFFFF\x1\x54\x1D\xFFFF\x1\x55\x1\xFFFF\x1"+
+				"\x54",
 				"",
-				"\xA\x5F",
-				"\xA\x5F\xA\xFFFF\x1\x54\x1\xFFFF\x1\x53\x1D\xFFFF\x1\x54\x1\xFFFF\x1"+
-				"\x53",
-				"\xA\x60\xA\xFFFF\x1\x54\x1\xFFFF\x1\x53\x1D\xFFFF\x1\x54\x1\xFFFF\x1"+
-				"\x53",
-				"\xA\x42\x7\xFFFF\x1A\x42\x4\xFFFF\x1\x42\x1\xFFFF\x1A\x42",
-				"\xA\x63",
-				"\xA\x63\xA\xFFFF\x1\x54\x1\xFFFF\x1\x53\x1D\xFFFF\x1\x54\x1\xFFFF\x1"+
-				"\x53",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
 				"",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
-				"",
-				"\xA\x32\x7\xFFFF\x1A\x32\x4\xFFFF\x1\x32\x1\xFFFF\x1A\x32",
+				"\xA\x33\x7\xFFFF\x1A\x33\x4\xFFFF\x1\x33\x1\xFFFF\x1A\x33",
 				"",
 				"",
 				""
 			};
 
-		private static readonly short[] DFA51_eot = DFA.UnpackEncodedString(DFA51_eotS);
-		private static readonly short[] DFA51_eof = DFA.UnpackEncodedString(DFA51_eofS);
-		private static readonly char[] DFA51_min = DFA.UnpackEncodedStringToUnsignedChars(DFA51_minS);
-		private static readonly char[] DFA51_max = DFA.UnpackEncodedStringToUnsignedChars(DFA51_maxS);
-		private static readonly short[] DFA51_accept = DFA.UnpackEncodedString(DFA51_acceptS);
-		private static readonly short[] DFA51_special = DFA.UnpackEncodedString(DFA51_specialS);
-		private static readonly short[][] DFA51_transition;
+		private static readonly short[] DFA53_eot = DFA.UnpackEncodedString(DFA53_eotS);
+		private static readonly short[] DFA53_eof = DFA.UnpackEncodedString(DFA53_eofS);
+		private static readonly char[] DFA53_min = DFA.UnpackEncodedStringToUnsignedChars(DFA53_minS);
+		private static readonly char[] DFA53_max = DFA.UnpackEncodedStringToUnsignedChars(DFA53_maxS);
+		private static readonly short[] DFA53_accept = DFA.UnpackEncodedString(DFA53_acceptS);
+		private static readonly short[] DFA53_special = DFA.UnpackEncodedString(DFA53_specialS);
+		private static readonly short[][] DFA53_transition;
 
-		static DFA51()
+		static DFA53()
 		{
-			int numStates = DFA51_transitionS.Length;
-			DFA51_transition = new short[numStates][];
+			int numStates = DFA53_transitionS.Length;
+			DFA53_transition = new short[numStates][];
 			for ( int i=0; i < numStates; i++ )
 			{
-				DFA51_transition[i] = DFA.UnpackEncodedString(DFA51_transitionS[i]);
+				DFA53_transition[i] = DFA.UnpackEncodedString(DFA53_transitionS[i]);
 			}
 		}
 
-		public DFA51( BaseRecognizer recognizer, SpecialStateTransitionHandler specialStateTransition )
+		public DFA53( BaseRecognizer recognizer, SpecialStateTransitionHandler specialStateTransition )
 			: base(specialStateTransition)
 		{
 			this.recognizer = recognizer;
-			this.decisionNumber = 51;
-			this.eot = DFA51_eot;
-			this.eof = DFA51_eof;
-			this.min = DFA51_min;
-			this.max = DFA51_max;
-			this.accept = DFA51_accept;
-			this.special = DFA51_special;
-			this.transition = DFA51_transition;
+			this.decisionNumber = 53;
+			this.eot = DFA53_eot;
+			this.eof = DFA53_eof;
+			this.min = DFA53_min;
+			this.max = DFA53_max;
+			this.accept = DFA53_accept;
+			this.special = DFA53_special;
+			this.transition = DFA53_transition;
 		}
 
-		public override string Description { get { return "1:1: Tokens : ( LPAREN | RPAREN | COMMA | ADD | SUB | MUL | DIV | MOD | EQEQ | NE | LT | LE | GT | GE | NOT | ANDAND | OROR | P | VAR | BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | IN | LIKE | ID | INT | UINT | LONG | ULONG | DECIMAL | FLOAT | DOUBLE | NID | STRING | WS | ERROR_CHAR );"; } }
+		public override string Description { get { return "1:1: Tokens : ( LPAREN | RPAREN | COMMA | ADD | SUB | MUL | DIV | MOD | LE | GE | LT | GT | EQEQ | NE | NOT | ANDAND | OROR | P | VAR | BOOL_TRUE | BOOL_FALSE | NULLNULL | EMPTY | IN | LIKE | ID | INT | UINT | LONG | ULONG | DECIMAL | FLOAT | DOUBLE | NID | STRING | COMMENT | WS | ERROR_CHAR );"; } }
 
 		public override void Error(NoViableAltException nvae)
 		{
@@ -4950,89 +5117,89 @@ public partial class AntlrExpressionLexer : Antlr.Runtime.Lexer
 		}
 	}
 
-	private int SpecialStateTransition51(DFA dfa, int s, IIntStream _input)
+	private int SpecialStateTransition53(DFA dfa, int s, IIntStream _input)
 	{
 		IIntStream input = _input;
 		int _s = s;
 		switch (s)
 		{
 			case 0:
-				int LA51_0 = input.LA(1);
+				int LA53_27 = input.LA(1);
 
 				s = -1;
-				if ((LA51_0=='(')) {s = 1;}
-
-				else if ((LA51_0==')')) {s = 2;}
-
-				else if ((LA51_0==',')) {s = 3;}
-
-				else if ((LA51_0=='+')) {s = 4;}
-
-				else if ((LA51_0=='-')) {s = 5;}
-
-				else if ((LA51_0=='*')) {s = 6;}
-
-				else if ((LA51_0=='/')) {s = 7;}
-
-				else if ((LA51_0=='%')) {s = 8;}
-
-				else if ((LA51_0=='=')) {s = 9;}
-
-				else if ((LA51_0=='!')) {s = 10;}
-
-				else if ((LA51_0=='<')) {s = 11;}
-
-				else if ((LA51_0=='>')) {s = 12;}
-
-				else if ((LA51_0=='&')) {s = 13;}
-
-				else if ((LA51_0=='|')) {s = 14;}
-
-				else if ((LA51_0=='@')) {s = 15;}
-
-				else if ((LA51_0=='$')) {s = 16;}
-
-				else if ((LA51_0=='t')) {s = 17;}
-
-				else if ((LA51_0=='f')) {s = 18;}
-
-				else if ((LA51_0=='n')) {s = 19;}
-
-				else if ((LA51_0=='e')) {s = 20;}
-
-				else if ((LA51_0=='I'||LA51_0=='i')) {s = 21;}
-
-				else if ((LA51_0=='L'||LA51_0=='l')) {s = 22;}
-
-				else if (((LA51_0>='A' && LA51_0<='H')||(LA51_0>='J' && LA51_0<='K')||(LA51_0>='M' && LA51_0<='Z')||LA51_0=='_'||(LA51_0>='a' && LA51_0<='d')||(LA51_0>='g' && LA51_0<='h')||(LA51_0>='j' && LA51_0<='k')||LA51_0=='m'||(LA51_0>='o' && LA51_0<='s')||(LA51_0>='u' && LA51_0<='z'))) {s = 23;}
-
-				else if ((LA51_0=='0')) {s = 24;}
-
-				else if ((LA51_0=='.')) {s = 25;}
-
-				else if (((LA51_0>='1' && LA51_0<='9'))) {s = 26;}
-
-				else if ((LA51_0=='\"')) {s = 27;}
-
-				else if (((LA51_0>='\t' && LA51_0<='\n')||LA51_0=='\r'||LA51_0==' ')) {s = 28;}
-
-				else if (((LA51_0>='\u0000' && LA51_0<='\b')||(LA51_0>='\u000B' && LA51_0<='\f')||(LA51_0>='\u000E' && LA51_0<='\u001F')||LA51_0=='#'||LA51_0=='\''||(LA51_0>=':' && LA51_0<=';')||LA51_0=='?'||(LA51_0>='[' && LA51_0<='^')||LA51_0=='`'||LA51_0=='{'||(LA51_0>='}' && LA51_0<='\uFFFF'))) {s = 29;}
-
-				if (s >= 0) return s;
-				break;
-
-			case 1:
-				int LA51_27 = input.LA(1);
-
-				s = -1;
-				if (((LA51_27>='\u0000' && LA51_27<='\uFFFF'))) {s = 69;}
+				if (((LA53_27>='\u0000' && LA53_27<='\uFFFF'))) {s = 70;}
 
 				else s = 29;
 
 				if (s >= 0) return s;
 				break;
+
+			case 1:
+				int LA53_0 = input.LA(1);
+
+				s = -1;
+				if ((LA53_0=='(')) {s = 1;}
+
+				else if ((LA53_0==')')) {s = 2;}
+
+				else if ((LA53_0==',')) {s = 3;}
+
+				else if ((LA53_0=='+')) {s = 4;}
+
+				else if ((LA53_0=='-')) {s = 5;}
+
+				else if ((LA53_0=='*')) {s = 6;}
+
+				else if ((LA53_0=='/')) {s = 7;}
+
+				else if ((LA53_0=='%')) {s = 8;}
+
+				else if ((LA53_0=='<')) {s = 9;}
+
+				else if ((LA53_0=='>')) {s = 10;}
+
+				else if ((LA53_0=='=')) {s = 11;}
+
+				else if ((LA53_0=='!')) {s = 12;}
+
+				else if ((LA53_0=='&')) {s = 13;}
+
+				else if ((LA53_0=='|')) {s = 14;}
+
+				else if ((LA53_0=='@')) {s = 15;}
+
+				else if ((LA53_0=='$')) {s = 16;}
+
+				else if ((LA53_0=='t')) {s = 17;}
+
+				else if ((LA53_0=='f')) {s = 18;}
+
+				else if ((LA53_0=='n')) {s = 19;}
+
+				else if ((LA53_0=='e')) {s = 20;}
+
+				else if ((LA53_0=='I'||LA53_0=='i')) {s = 21;}
+
+				else if ((LA53_0=='L'||LA53_0=='l')) {s = 22;}
+
+				else if (((LA53_0>='A' && LA53_0<='H')||(LA53_0>='J' && LA53_0<='K')||(LA53_0>='M' && LA53_0<='Z')||LA53_0=='_'||(LA53_0>='a' && LA53_0<='d')||(LA53_0>='g' && LA53_0<='h')||(LA53_0>='j' && LA53_0<='k')||LA53_0=='m'||(LA53_0>='o' && LA53_0<='s')||(LA53_0>='u' && LA53_0<='z'))) {s = 23;}
+
+				else if ((LA53_0=='0')) {s = 24;}
+
+				else if ((LA53_0=='.')) {s = 25;}
+
+				else if (((LA53_0>='1' && LA53_0<='9'))) {s = 26;}
+
+				else if ((LA53_0=='\"')) {s = 27;}
+
+				else if (((LA53_0>='\t' && LA53_0<='\n')||LA53_0=='\r'||LA53_0==' ')) {s = 28;}
+
+				else if (((LA53_0>='\u0000' && LA53_0<='\b')||(LA53_0>='\u000B' && LA53_0<='\f')||(LA53_0>='\u000E' && LA53_0<='\u001F')||LA53_0=='#'||LA53_0=='\''||(LA53_0>=':' && LA53_0<=';')||LA53_0=='?'||(LA53_0>='[' && LA53_0<='^')||LA53_0=='`'||LA53_0=='{'||(LA53_0>='}' && LA53_0<='\uFFFF'))) {s = 29;}
+
+				if (s >= 0) return s;
+				break;
 		}
-		NoViableAltException nvae = new NoViableAltException(dfa.Description, 51, _s, input);
+		NoViableAltException nvae = new NoViableAltException(dfa.Description, 53, _s, input);
 		dfa.Error(nvae);
 		throw nvae;
 	}

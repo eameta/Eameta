@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,7 +26,7 @@ namespace Ea.Data.Expressive
     sealed class ConditionalJoinExpressionSqlAdapter : AbstractExpressionSqlAdapter
     {
         /// <summary>
-        /// »ñÈ¡»ù´¡Êı¾İÀàĞÍ
+        /// è·å–åŸºç¡€æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -38,7 +38,7 @@ namespace Ea.Data.Expressive
         }
 
         /// <summary>
-        /// Éú³ÉSQLÓï¾ä
+        /// ç”ŸæˆSQLè¯­å¥
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -51,22 +51,22 @@ namespace Ea.Data.Expressive
 
             if (Expression.IsNullOrEmpty(conditionalJoinExpression.JoinCondition))
             {
-                // ÎŞ¹ØÁª²¹³äÌõ¼şÊ±£¬°´±ê×¼¹ØÁªÊ¹ÓÃ
+                // æ— å…³è”è¡¥å……æ¡ä»¶æ—¶ï¼ŒæŒ‰æ ‡å‡†å…³è”ä½¿ç”¨
                 return ExpressionSqlAdapterManager.ToSqlString(factory, criteria, options, conditionalJoinExpression.Condition);
             }
             else
             {
-                // ÓĞ¹ØÁª²¹³äÌõ¼şÊ±£¬´´½¨ÌØÊâ¹ØÁª
+                // æœ‰å…³è”è¡¥å……æ¡ä»¶æ—¶ï¼Œåˆ›å»ºç‰¹æ®Šå…³è”
                 string joinPrefix = conditionalJoinExpression.JoinPrefix.Value;
                 JoinSequence joinSequence = JoinSequence.Parse(criteria.Dao.RunningContext, criteria.EntityName, joinPrefix);
-                // ´´½¨ĞÂÊı¾İÔ´£¬ÓÃÀ´´ú±íÌØÊâ¹ØÁª
+                // åˆ›å»ºæ–°æ•°æ®æºï¼Œç”¨æ¥ä»£è¡¨ç‰¹æ®Šå…³è”
                 string newSourcePrefix = criteria.GenerateSourcePrefix();
                 if (!criteria.ContainsJoin(newSourcePrefix, null))
                 {
                     string sourcePrefix = criteria.ExpressionContext.Resource.Queriables.First().GetAliasOrGlobalName(criteria.ExpressionContext.Resource);
                     if (joinSequence.Count > 1)
                     {
-                        // È·±£Ç°ÃæµÄ¹ØÁªÒÑÉú³É
+                        // ç¡®ä¿å‰é¢çš„å…³è”å·²ç”Ÿæˆ
                         joinSequence.TrimEnd().EnsureJoinCriteria(criteria, sourcePrefix);
                     }
                     Expression joinCondition = Expression.And(joinSequence.Last.CreateJoinCondition(sourcePrefix), conditionalJoinExpression.JoinCondition);
@@ -74,7 +74,7 @@ namespace Ea.Data.Expressive
                                     {
                                         if (expression is VariableExpression variableExpression)
                                         {
-                                            // Ìæ»»ÏàÍ¬¹ØÏµÇ°×ºµÄ±äÁ¿
+                                            // æ›¿æ¢ç›¸åŒå…³ç³»å‰ç¼€çš„å˜é‡
                                             if (variableExpression.VariableName.JoinPrefix == joinPrefix)
                                             {
                                                 return new VariableName(newSourcePrefix, null, variableExpression.VariableName.FieldName).CreateVariable();
@@ -90,7 +90,7 @@ namespace Ea.Data.Expressive
                 {
                     if (expression is VariableExpression variableExpression)
                     {
-                        // Ìæ»»ÏàÍ¬¹ØÏµÇ°×ºµÄ±äÁ¿
+                        // æ›¿æ¢ç›¸åŒå…³ç³»å‰ç¼€çš„å˜é‡
                         if (variableExpression.VariableName.JoinPrefix == joinPrefix)
                         {
                             return new VariableName(newSourcePrefix, null, variableExpression.VariableName.FieldName).CreateVariable();
@@ -104,7 +104,7 @@ namespace Ea.Data.Expressive
 
 
         /// <summary>
-        /// »ñÈ¡ÓÃÓÚ¼ÆËã¿ÕÒıÓÃµÄ×Ö¶Î
+        /// è·å–ç”¨äºè®¡ç®—ç©ºå¼•ç”¨çš„å­—æ®µ
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
@@ -136,7 +136,7 @@ namespace Ea.Data.Expressive
 
 
         /// <summary>
-        /// »ñÈ¡ÓÃÓÚLeft Outer JoinµÄOn±í´ïÊ½£¬ÏÈÖ»¿¼ÂÇµ¥²ã
+        /// è·å–ç”¨äºLeft Outer Joinçš„Onè¡¨è¾¾å¼ï¼Œå…ˆåªè€ƒè™‘å•å±‚
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -171,7 +171,7 @@ namespace Ea.Data.Expressive
                 return joinBaseExpression;
             }
 
-            // ×ª»»Ìõ¼ş±í´ïÊ½
+            // è½¬æ¢æ¡ä»¶è¡¨è¾¾å¼
             Expression condition = joinExcludeExpression.JoinCondition;
             string joinPrefix = joinSequence.ToString();
             Dictionary<Expression, VariableExpression> dict = new Dictionary<Expression, VariableExpression>();

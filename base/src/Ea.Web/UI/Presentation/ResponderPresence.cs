@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -108,12 +108,12 @@ namespace Ea.Web.UI.Presentation
         /// <param name="runningContext"></param>
         /// <param name="targetModel"></param>
         /// <returns></returns>
-        protected override MetaModelDependentLevel ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
         {
-            MetaModelDependentLevel level = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
             if (level == MetaModelDependentLevel.Strong)
             {
-                return level;
+                return (level, model);
             }
 
             // 响应者扩展
@@ -121,28 +121,33 @@ namespace Ea.Web.UI.Presentation
             {
                 if (responderExtension.Responder.PresenceKey == ResponderPresenceKey)
                 {
-                    return MetaModelDependentLevel.Strong;
+                    return (MetaModelDependentLevel.Strong, this);
                 }
-                return level;
+                return (level, model);
             }
 
             // 自定义控件
             if (targetModel is SnippetPresence snippetPresence)
             {
+                Control owner = null;
                 Content.Root.Recursive(control =>
                 {
                     // 页面布局中引用了自定义控件
                     if (control.ReferencingPresenceKey == snippetPresence.SnippetPresenceKey)
                     {
-                        level = MetaModelDependentLevel.Breakable;
+                        owner = control;
                         return false;
                     }
                     return true;
                 });
-                return level;
+                if (owner != null)
+                {
+                    // 依赖由引用该自定义控件的下级控件持有
+                    return (MetaModelDependentLevel.Breakable, owner);
+                }
             }
 
-            return level;
+            return (level, model);
         }
     }
 }

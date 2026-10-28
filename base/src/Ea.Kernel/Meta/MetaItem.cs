@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,7 +20,7 @@ using Ea.Xml;
 namespace Ea.Meta
 {
     /// <summary>
-    /// ÔªÊı¾İ´æ´¢Ïî
+    /// å…ƒæ•°æ®å­˜å‚¨é¡¹
     /// </summary>
     [GuidAttribute("b5d67403-6087-40fd-bd74-ba78b2bbc7f0")] //0374d6b58760fd40bd74ba78b2bbc7f0
     public sealed class MetaItem
@@ -61,7 +61,7 @@ namespace Ea.Meta
         private string versionFriendlyName;
 
         /// <summary>
-        /// ÔªÊı¾İÏî
+        /// å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="storeType"></param>
         /// <param name="path"></param>
@@ -71,7 +71,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÔªÊı¾İÏî
+        /// å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="storeType"></param>
         /// <param name="path"></param>
@@ -82,7 +82,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÔªÊı¾İÏî
+        /// å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="storeType"></param>
         /// <param name="path"></param>
@@ -93,7 +93,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÔªÊı¾İÏî
+        /// å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="storeType"></param>
         /// <param name="path"></param>
@@ -128,7 +128,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÔªÊı¾İÀàĞÍ
+        /// å…ƒæ•°æ®ç±»å‹
         /// </summary>
         public MetaStoreType StoreType
         {
@@ -136,7 +136,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ¶ÔÓ¦µÄÔªÄ£ĞÍÀ´Ô´
+        /// å¯¹åº”çš„å…ƒæ¨¡å‹æ¥æº
         /// </summary>
         public MetaModelSource Source
         {
@@ -167,7 +167,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Â·¾¶
+        /// è·¯å¾„
         /// </summary>
         public string Path
         {
@@ -175,7 +175,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Î¨Ò»±êÊ¶£¨Ö÷ÒªÓÃÓÚ¼ÇÂ¼Êµ¼Ê´æ´¢ÔªÊı¾İµÄÊı¾İ±êÊ¶£©
+        /// å”¯ä¸€æ ‡è¯†ï¼ˆä¸»è¦ç”¨äºè®°å½•å®é™…å­˜å‚¨å…ƒæ•°æ®çš„æ•°æ®æ ‡è¯†ï¼‰
         /// </summary>
         public Comb Id
         {
@@ -183,7 +183,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÔªÊı¾İ´æ´¢ÏîÃû³Æ
+        /// å…ƒæ•°æ®å­˜å‚¨é¡¹åç§°
         /// </summary>
         public string Name
         {
@@ -191,7 +191,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Êı¾İ³¤¶È
+        /// æ•°æ®é•¿åº¦
         /// </summary>
         public int Length
         {
@@ -199,7 +199,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÄÚÈİ
+        /// å†…å®¹
         /// </summary>
         public string Content
         {
@@ -207,7 +207,7 @@ namespace Ea.Meta
             {
                 if (String.IsNullOrEmpty(content) && length > 0)
                 {
-                    // ²ÉÓÃÁËÑÓ³Ù¼ÓÔØ£¬²»ÔÊĞíÖ±½Ó¶ÁÈ¡ÄÚÈİ
+                    // é‡‡ç”¨äº†å»¶è¿ŸåŠ è½½ï¼Œä¸å…è®¸ç›´æ¥è¯»å–å†…å®¹
                     throw new MetaException(Formatter.String(Resources.Ex_Ea_Meta_MetaItem_ContentLazyLoading, path));
                 }
                 return content;
@@ -216,7 +216,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÊÇ·ñÑÓ³Ù¼ÓÔØ
+        /// æ˜¯å¦å»¶è¿ŸåŠ è½½
         /// </summary>
         public bool IsLazyLoading
         {
@@ -247,7 +247,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// °æ±¾ºÅ
+        /// ç‰ˆæœ¬å·
         /// </summary>
         public long Version
         {
@@ -255,7 +255,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// °æ±¾ºÅÓÑºÃÃû³Æ
+        /// ç‰ˆæœ¬å·å‹å¥½åç§°
         /// </summary>
         public string VersionFriendlyName
         {
@@ -263,7 +263,7 @@ namespace Ea.Meta
         }
         
         /// <summary>
-        /// ×é×°°æ±¾ºÅÓÑºÃÃû³Æ
+        /// ç»„è£…ç‰ˆæœ¬å·å‹å¥½åç§°
         /// </summary>
         /// <param name="version"></param>
         /// <returns></returns>
@@ -275,7 +275,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// HashÖµ£¨¸ù¾İÄÚÈİ×Ô¶¯¼ÆËã£©
+        /// Hashå€¼ï¼ˆæ ¹æ®å†…å®¹è‡ªåŠ¨è®¡ç®—ï¼‰
         /// </summary>
         public string Hash
         {
@@ -283,7 +283,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// È«²¿À´Ô´
+        /// å…¨éƒ¨æ¥æº
         /// </summary>
         public MetaModelSource AllSource
         {
@@ -291,7 +291,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇ×ÊÔ´Ïî
+        /// æ˜¯å¦æ˜¯èµ„æºé¡¹
         /// </summary>
         public bool IsResource
         {
@@ -299,7 +299,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÎÄ»¯ÇøÓò±êÊ¶
+        /// æ–‡åŒ–åŒºåŸŸæ ‡è¯†
         /// </summary>
         public int Lcid
         {
@@ -314,8 +314,59 @@ namespace Ea.Meta
             get { return cultures; }
         }
 
+        private MetaContentType contentType = MetaContentType.Xml;
+        private MetaStagingOperation stagingOperation;
+        private bool isStaging;
+        private Comb transactionId;
+        private long baseVersion;
+
         /// <summary>
-        /// ÀúÊ·¼ÇÂ¼µÄÊı¾İID
+        /// å†…å®¹ç±»å‹ï¼ˆXmlã€Jsonã€Plainï¼‰
+        /// </summary>
+        public MetaContentType ContentType
+        {
+            get { return contentType; }
+            set { contentType = value; }
+        }
+
+        /// <summary>
+        /// æš‚å­˜æ“ä½œç±»å‹ï¼ˆä»…æš‚å­˜å†…å®¹æœ‰æ•ˆï¼‰
+        /// </summary>
+        public MetaStagingOperation StagingOperation
+        {
+            get { return stagingOperation; }
+            set { stagingOperation = value; }
+        }
+
+        /// <summary>
+        /// æ˜¯å¦æ˜¯æš‚å­˜ï¼ˆä¿®è®¢ä¸­ï¼‰å†…å®¹
+        /// </summary>
+        public bool IsStaging
+        {
+            get { return isStaging; }
+            set { isStaging = value; }
+        }
+
+        /// <summary>
+        /// æ‰€å±å˜æ›´äº‹åŠ¡æ ‡è¯†ï¼ˆä»…æš‚å­˜å†…å®¹æœ‰æ•ˆï¼‰
+        /// </summary>
+        public Comb TransactionId
+        {
+            get { return transactionId; }
+            set { transactionId = value; }
+        }
+
+        /// <summary>
+        /// æš‚å­˜å†…å®¹æ‰€åŸºäºçš„æ­£å¼ç‰ˆæœ¬å·ï¼ˆä»…æš‚å­˜å†…å®¹æœ‰æ•ˆï¼‰
+        /// </summary>
+        public long BaseVersion
+        {
+            get { return baseVersion; }
+            set { baseVersion = value; }
+        }
+
+        /// <summary>
+        /// å†å²è®°å½•çš„æ•°æ®ID
         /// </summary>
         public Comb HistoryId
         {
@@ -351,6 +402,11 @@ namespace Ea.Meta
             MetaItem clone = new MetaItem(storeType, path, id, lcid, cultures, hash, length, version);
             clone.content = content;
             clone.allSource = allSource;
+            clone.contentType = contentType;
+            clone.stagingOperation = stagingOperation;
+            clone.isStaging = isStaging;
+            clone.transactionId = transactionId;
+            clone.baseVersion = baseVersion;
             return clone;
         }
 
@@ -364,6 +420,11 @@ namespace Ea.Meta
             MetaItem clone = new MetaItem(storeType, newPath, id, lcid, cultures, hash, length, version);
             clone.content = content;
             clone.allSource = allSource;
+            clone.contentType = contentType;
+            clone.stagingOperation = stagingOperation;
+            clone.isStaging = isStaging;
+            clone.transactionId = transactionId;
+            clone.baseVersion = baseVersion;
             return clone;
         }
 
@@ -377,7 +438,7 @@ namespace Ea.Meta
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
 
-            // Ìø¹ıÄ£ĞÍ·´ĞòÁĞ»¯´íÎó
+            // è·³è¿‡æ¨¡å‹ååºåˆ—åŒ–é”™è¯¯
             XmlDeserializationOptions options = new XmlDeserializationOptions();
             options.SkipError = kernel.SkipMetaError;
 

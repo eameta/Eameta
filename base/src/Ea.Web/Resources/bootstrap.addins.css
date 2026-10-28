@@ -3,19 +3,27 @@
 */
 
 /*
+    仅用于CSS加载检测
+*/
+#ea-css-checker20260730 {
+    color: #ff00ff !important;
+    display: none;
+}
+
+/*
     响应式整高页面
     仅大页面有效，小页面上不采用整高
 */
-main.height-100-r, main.height-100-r form {
+div[ea-root]:has(main.height-100-r), main.height-100-r, main.height-100-r form {
     height: auto;
 }
 @media (min-width: 576px) {
-    main.height-100-r, main.height-100-r form {
+    div[ea-root]:has(main.height-100-r), main.height-100-r, main.height-100-r form {
         height: auto;
     }
 }
 @media (min-width: 768px) {
-    main.height-100-r, main.height-100-r form {
+    div[ea-root]:has(main.height-100-r), main.height-100-r, main.height-100-r form {
         height: 100%;
     }
 }
@@ -23,7 +31,7 @@ main.height-100-r, main.height-100-r form {
 /*
     整高页面
 */
-main.height-100, main.height-100 form {
+div[ea-root]:has(main.height-100), main.height-100, main.height-100 form {
     height: 100%;
 }
 
@@ -114,9 +122,25 @@ a:hover {
     /* 左菜单栏宽度（收缩时） */
     --ea-leftmenu-width-collapsed: 3rem;
     /* 左菜单栏背景色 */
-    --ea-leftmenu-bgcolor: #f6f7f9;
+    --ea-leftmenu-bgcolor: #fff;
     /* 多窗口标签背景色 */
     --ea-mditabs-bgcolor: #e9ecef;
     /* 多窗口标签Home标签颜色(高亮) */
     --ea-mditabs-home-color-active: #409eff;
+}
+
+[data-bs-theme=dark] {
+    /* 主色 / 蓝色 */
+    --bs-blue: #66b1ff;
+    --bs-primary: #66b1ff;
+    /* 正文文字颜色：暗色下用浅灰，保证可读性 */
+    --bs-body-color: #cfd3dc;
+    /* 顶栏背景色：深蓝灰，保留品牌感 */
+    --ea-topbar-bgcolor: #1f2d3d;
+    /* 左菜单栏背景色：深灰 */
+    --ea-leftmenu-bgcolor: #1f1f1f;
+    /* 多窗口标签背景色：稍浅一点的深灰 */
+    --ea-mditabs-bgcolor: #2b2b2b;
+    /* 多窗口标签 Home 标签高亮色 */
+    --ea-mditabs-home-color-active: #66b1ff;
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using Ea.Json;
 using Ea.Net;
+using Ea.Web.Responsive;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -37,6 +38,11 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
+        public const string CSRF_INPUT_NAME = "CSRF__TOKEN";
+
+        /// <summary>
+        /// 
+        /// </summary>
         public HtmlForm()
             : base( HtmlTag.Form )
         {
@@ -52,7 +58,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// 是否为页面级表单
+        /// 鏄惁涓洪〉闈㈢骇琛ㄥ崟
         /// </summary>
         [XmlIgnore]
         public bool IsPage
@@ -74,12 +80,6 @@ namespace Ea.Web.UI
             }
             attributes.Add("action", Request.UnrewritedUrl);
             attributes.Add("method", "post");
-            switch(Type)
-            {
-                case FormType.Multipart:
-                    attributes.Add("enctype", "multipart/form-data");
-                    break;
-            }
             attributes.Add("autocomplete", "off");
         }
 
@@ -90,6 +90,13 @@ namespace Ea.Web.UI
         protected override void RenderChildren(HtmlWriter writer)
         {
             base.RenderChildren(writer);
+
+            writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.HIDDEN);
+            writer.AddAttribute(HtmlAttribute.Name, CSRF_INPUT_NAME);
+            writer.AddAttribute(HtmlAttribute.Id, CSRF_INPUT_NAME);
+            writer.AddAttribute(HtmlAttribute.Value, Form.NullableGetString(CSRF_INPUT_NAME) ?? Closest<PageMain>().CsrfToken);
+            writer.RenderBeginTag(HtmlTag.Input);
+            writer.RenderEndTag();
 
             writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.HIDDEN);
             writer.AddAttribute(HtmlAttribute.Name, EVENT_INPUT_NAME);

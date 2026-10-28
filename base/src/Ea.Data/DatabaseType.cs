@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ namespace Ea.Data
     public enum DatabaseType
     {
         /// <summary>
-        /// Î´ÖªÊı¾İ¿â
+        /// æœªçŸ¥æ•°æ®åº“
         /// </summary>
         Unknown,
         /// <summary>
@@ -29,15 +29,15 @@ namespace Ea.Data
         /// </summary>
         MsSql,
         /// <summary>
-        /// MySQLÊı¾İ¿â
+        /// MySQLæ•°æ®åº“
         /// </summary>
         MySql,
         /// <summary>
-        /// PostgreSQLÊı¾İ¿â
+        /// PostgreSQLæ•°æ®åº“
         /// </summary>
         PostgreSql,
         /// <summary>
-        /// openGaussÊı¾İ¿â
+        /// openGaussæ•°æ®åº“
         /// </summary>
         OpenGauss,
         /// <summary>

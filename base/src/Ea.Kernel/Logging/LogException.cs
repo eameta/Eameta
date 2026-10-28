@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,20 +17,20 @@ using System.Text;
 namespace Ea.Logging
 {
     /// <summary>
-    /// 日志异常
+    /// 鏃ュ織寮傚父
     /// </summary>
     [Serializable]
     public class LogException: EaException
     {
         /// <summary>
-        /// 日志异常
+        /// 鏃ュ織寮傚父
         /// </summary>
         public LogException() : base(String.Empty)
         {
         }
 
         /// <summary>
-        /// 日志异常
+        /// 鏃ュ織寮傚父
         /// </summary>
         /// <param name="innerException"></param>
         public LogException(Exception innerException)
@@ -39,7 +39,7 @@ namespace Ea.Logging
         }
 
         /// <summary>
-        /// 日志异常
+        /// 鏃ュ織寮傚父
         /// </summary>
         /// <param name="message"></param>
         public LogException(string message) : base(message)
@@ -47,7 +47,7 @@ namespace Ea.Logging
         }
 
         /// <summary>
-        /// 日志异常
+        /// 鏃ュ織寮傚父
         /// </summary>
         /// <param name="message"></param>
         /// <param name="innerException"></param>
@@ -57,7 +57,7 @@ namespace Ea.Logging
         }
 
         /// <summary>
-        /// 日志异常
+        /// 鏃ュ織寮傚父
         /// </summary>
         /// <param name="info"></param>
         /// <param name="context"></param>

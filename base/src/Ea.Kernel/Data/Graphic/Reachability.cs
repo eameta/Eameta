@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,6 +24,7 @@ namespace Ea.Data.Graphic
     {
         private readonly Dictionary<T, Dictionary<T, KeyValuePair<T, T>>> map = new Dictionary<T, Dictionary<T, KeyValuePair<T, T>>>();
         private readonly List<KeyValuePair<T, T>> vectors = new List<KeyValuePair<T, T>>();
+        private KeyValuePair<T, T>? _suspiciousEdge;
 
         /// <summary>
         /// 
@@ -85,13 +86,19 @@ namespace Ea.Data.Graphic
         /// </summary>
         public void Calculate()
         {
+            if (Count == 0)
+            {
+                return;
+            }
+
             int counter = 0;
             do
             {
                 counter++;
                 if (counter > Count)
                 {
-                    throw new EaException("Too much cycle.");
+                    string example = GetExampleEdge();
+                    throw new EaException($"存在死循环: {example}");
                 }
 
                 if (CalculateOnce() == 0)
@@ -128,9 +135,15 @@ namespace Ea.Data.Graphic
                 }
             }
 
-            foreach(KeyValuePair<T, T> adding in addings)
+            // 尝试添加候选，并记录第一个被拒绝的边（通常是自环）
+            foreach (KeyValuePair<T, T> adding in addings)
             {
-                InnerAdd(adding.Key, adding.Value);
+                if (!InnerAdd(adding.Key, adding.Value))
+                {
+                    // 若尚未记录可疑边，则记录当前被拒绝的候选
+                    if (!_suspiciousEdge.HasValue)
+                        _suspiciousEdge = adding;
+                }
             }
             return addings.Count;
         }
@@ -173,6 +186,40 @@ namespace Ea.Data.Graphic
             }
 
             return builder.ToString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private string GetExampleEdge()
+        {
+            // 优先返回疑似导致死循环的边（即被拒绝的候选）
+            if (_suspiciousEdge.HasValue)
+            {
+                var edge = _suspiciousEdge.Value;
+                return $"[{edge.Key},{edge.Value}]";
+            }
+
+            // 回退：取用户手动添加的第一条边
+            if (vectors.Count > 0)
+            {
+                var first = vectors[0];
+                return $"[{first.Key},{first.Value}]";
+            }
+
+            // 再回退：取 map 中第一个节点及其第一条边
+            if (map.Count > 0)
+            {
+                var firstEntry = map.First();
+                if (firstEntry.Value.Count > 0)
+                {
+                    var firstTo = firstEntry.Value.First();
+                    return $"[{firstEntry.Key},{firstTo.Key}]";
+                }
+                return $"[{firstEntry.Key},?]";
+            }
+            return "no edge";
         }
     }
 }

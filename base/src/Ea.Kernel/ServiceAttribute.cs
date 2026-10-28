@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Text;
 namespace Ea
 {
     /// <summary>
-    /// ·şÎñÊµÏÖÃèÊöÌØÕ÷
+    /// æœåŠ¡å®ç°æè¿°ç‰¹å¾
     /// </summary>
     public sealed class ServiceAttribute: Attribute
     {
@@ -35,7 +35,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ·şÎñÀàĞÍ
+        /// æœåŠ¡ç±»å‹
         /// </summary>
         public Type ServiceType
         {
@@ -43,7 +43,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÒÀÀµµÄ·şÎñÀàĞÍ
+        /// ä¾èµ–çš„æœåŠ¡ç±»å‹
         /// </summary>
         public Type[] Requires
         {

@@ -1,0 +1,119 @@
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Eameta Middleware Platform is licensed under Mulan PSL v2.
+// See www.eameta.com for more details.
+// You can use this software according to the terms and conditions of the Mulan PSL v2.
+// You may obtain a copy of Mulan PSL v2 at:
+//          http://license.coscl.org.cn/MulanPSL2
+// THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+// KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+// NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+// See the Mulan PSL v2 for more details.
+
+using Ea.Data;
+using Ea.Web.UI;
+using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Ea.Web.Data.Field
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    [XmlSerializable]
+    [HtmlTag(HtmlTag.Ul)]
+    [ControlTag(ControlTag.Field, nameof(BfieldControlTag.Child))]
+    [GuidAttribute("53f5a103-fb29-416d-a495-74abb0483732")] //03a1f55329fb6d41a49574abb0483732
+    [DataControlDescription(DataControlTargets.Edit, typeof(MultiMetaEnumBfield), IsDefault = true)]
+    public sealed class MultiMetaEnumBfieldSelect : AbstractBfieldSelect<Int32, MultiMetaEnumBfield>
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        public override bool Multiple { get => true; set => base.Multiple = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runtimeAccess"></param>
+        protected override void PreRenderWhenReadWrite(BfieldRuntimeAccess runtimeAccess)
+        {
+            base.PreRenderWhenReadWrite(runtimeAccess);
+            BindSelect();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void Ready()
+        {
+            base.Ready();
+            SortEnable = false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void BindSelect()
+        {
+            Edata citor = GetEdata(DataContext);
+            foreach (var item in Bfield.MetaEnumBfield.GetItems(RunningContext))
+            {
+                AddOption(item.DisplayName.Get(RunningContext), item.Id);
+            }
+
+            Edata hostData = GetEdata(DataContext);
+
+            HashSet<int> initalCheckedValues = new HashSet<int>();
+            foreach (Edata childData in new DataIslandInquiry(RunningContext).GetJoinings(RunningContext, hostData.DataKey, Bfield.EntityChild.NegativeJoinSequence))
+            {
+                initalCheckedValues.Add(childData.GetInt32(Bfield.MetaEnumBfield.EntityFieldName));
+            }
+            InitialValues = initalCheckedValues.ToArray<int>();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="prodromal"></param>
+        protected override void CollectControl(bool prodromal)
+        {
+            Edata hostData = DataContext.Get<Edata>(DataName);
+            ICollection<Edata> childDataList = new DataIslandInquiry(RunningContext).GetJoinings(RunningContext, hostData.DataKey, Bfield.EntityChild.NegativeJoinSequence);
+            Dictionary<int, Edata> childDataDict = CUtil.ToDict(childDataList, d => d.GetInt32(Bfield.MetaEnumBfield.EntityFieldName));
+
+            int[] currentKeys;
+            if (!TryGetPostBackValue(out currentKeys))
+            {
+                currentKeys = new int[0];
+            }
+
+            foreach (int key in currentKeys)
+            {
+                if (!childDataDict.ContainsKey(key))
+                {
+                    // 新增
+                    Edata newData = Bfield.ChildBentity.CreateNew(RunningContext, Comb.NewComb());
+                    newData[Bfield.EntityChild.ChildSicite.LocalIdFieldName] = hostData.Id;
+                    newData[Bfield.MetaEnumBfield.EntityFieldName] = key;
+                    DataIsland.Create(newData.DataKey);
+                    DataIsland.Set(newData.DataKey, newData.ToKeyValuePairs());
+                }
+            }
+
+            // 删除不存在
+            foreach (Edata data in childDataList)
+            {
+                if (!currentKeys.Contains(data.GetInt32(Bfield.MetaEnumBfield.EntityFieldName)))
+                {
+                    // 删除
+                    DataIsland.Delete(data.DataKey);
+                }
+            }
+        }
+    }
+}

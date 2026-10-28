@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -29,8 +29,8 @@ namespace Ea.Data.Schema
         private string keyColumnName;
         private Dictionary<string, List<string>> uniques = new Dictionary<string, List<string>>();
 
-        // ÊÇ·ñÊÇÁÙÊ±±í£¨×¢ÒâÕâÀïÊÇ»á»°¼¶ÁÙÊ±±í£¬Ã»ÓĞSQL SERVERÖĞµÄ¾Ö²¿ÁÙÊ±±í£©
-        // ¿ÉÒÔÀí½âÎªÈ«¾ÖÁÙÊ±±í
+        // æ˜¯å¦æ˜¯ä¸´æ—¶è¡¨ï¼ˆæ³¨æ„è¿™é‡Œæ˜¯ä¼šè¯çº§ä¸´æ—¶è¡¨ï¼Œæ²¡æœ‰SQL SERVERä¸­çš„å±€éƒ¨ä¸´æ—¶è¡¨ï¼‰
+        // å¯ä»¥ç†è§£ä¸ºå…¨å±€ä¸´æ—¶è¡¨
         private bool isTemporary;
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Ea.Data.Schema
             foreach (EntityField field in entity.Fields)
             {
                 Columns.Add(new SchemaColumn(driver, field));
-                // Î¨Ò»Ô¼Êø
+                // å”¯ä¸€çº¦æŸ
                 if (field.Unique)
                 {
                     string constraintName = field.GetUniqueName();
@@ -115,7 +115,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// »ñÈ¡»òÉèÖÃ±íÃû³Æ 
+        /// è·å–æˆ–è®¾ç½®è¡¨åç§° 
         /// </summary>
         public string Name
         {
@@ -123,7 +123,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// ±íÖĞËù°üº¬µÄÊı¾İÁĞ
+        /// è¡¨ä¸­æ‰€åŒ…å«çš„æ•°æ®åˆ—
         /// </summary>
         public SchemaColumnCollection Columns
         {
@@ -131,7 +131,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// ±íËùÔÚµÄ¼Ü¹¹Ãû³Æ
+        /// è¡¨æ‰€åœ¨çš„æ¶æ„åç§°
         /// </summary>
         public string Schema
         {
@@ -140,7 +140,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// ±êÊ¶ÁĞÃû
+        /// æ ‡è¯†åˆ—å
         /// </summary>
         public string KeyColumnName
         {
@@ -167,7 +167,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇÁÙÊ±±í
+        /// æ˜¯å¦æ˜¯ä¸´æ—¶è¡¨
         /// </summary>
         public bool IsTemporary
         {
@@ -176,11 +176,11 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// Éú³É´´½¨±íµÄSqlÓï¾ä
+        /// ç”Ÿæˆåˆ›å»ºè¡¨çš„Sqlè¯­å¥
         /// </summary>
         /// <param name="driver"></param>
         /// <param name="defaultSchema"></param>
-        /// <param name="includeDefaultConstraint">ÊÇ·ñ°üº¬Ä¬ÈÏÖµÔ¼Êø</param>
+        /// <param name="includeDefaultConstraint">æ˜¯å¦åŒ…å«é»˜è®¤å€¼çº¦æŸ</param>
         /// <returns></returns>
         public SqlString BuildCreateSqlString(AbstractDriver driver, string defaultSchema, bool includeDefaultConstraint)
         {
@@ -199,7 +199,7 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// Ìí¼ÓÊı¾İÁĞ
+        /// æ·»åŠ æ•°æ®åˆ—
         /// </summary>
         /// <param name="driver"></param>
         /// <param name="column"></param>

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -62,6 +62,10 @@ namespace Ea.Data.Driver
 
             DbTypeRegistry.Register(DbType.Date, new DriverDbType("date"));
             DbTypeRegistry.Register(DbType.DateTime, new DriverDbType("datetime"));
+            DbTypeRegistry.Register(DbType.DateTime2, new DriverDbType("datetime"));
+            // MySQL 的 datetime 无时区（timestamp 有 1970-2038 范围限制且会随时区转换），
+            // 故 DateTimeOffset 统一按 UTC 墙钟时间落入 datetime 列，偏移由适配器归一（见 DateTimeOffsetTypeSqlAdapter）
+            DbTypeRegistry.Register(DbType.DateTimeOffset, new DriverDbType("datetime"));
             DbTypeRegistry.Register(DbType.Time, new DriverDbType("time"));
 
             DbTypeRegistry.RegisterLengthBased(DbType.Binary, new DriverDbType("tinyblob"), 127);
@@ -80,7 +84,299 @@ namespace Ea.Data.Driver
         /// <returns></returns>
         protected override bool InnerIsLossless(DriverDbType from, DriverDbType to)
         {
-            throw new NotImplementedException();
+            return IsLosslessCore(from, to);
+        }
+
+        /// <summary>
+        /// MySQL 类型名归一。反向工程读到的 <c>DATA_TYPE</c> 与声明侧存在少量等价写法差异：
+        /// 声明侧 <c>Byte</c> 为 <c>tinyint unsigned</c>，而库中只有 <c>tinyint</c>（无符号信息不体现在 DATA_TYPE 里），
+        /// 若不归一会导致每次架构同步都误判为有损、进而删列重建。
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private static string NormalizeTypeName(string name)
+        {
+            switch (name)
+            {
+                case "tinyint unsigned":
+                    return "tinyint";
+                case "smallint unsigned":
+                    return "smallint";
+                case "mediumint unsigned":
+                    return "mediumint";
+                case "int unsigned":
+                    return "int";
+                case "bigint unsigned":
+                    return "bigint";
+                case "integer":
+                    return "int";
+                case "real":
+                    // MySQL 中 REAL 是 DOUBLE 的同义词
+                    return "double";
+            }
+
+            return name;
+        }
+
+        /// <summary>
+        /// 是否为字符型类型名（用于判断 COLUMN_DEFAULT 是否需要补 SQL 字面量引号）
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private static bool IsStringTypeName(string name)
+        {
+            switch (NormalizeTypeName(name))
+            {
+                case "char":
+                case "varchar":
+                case "tinytext":
+                case "text":
+                case "mediumtext":
+                case "longtext":
+                case "enum":
+                case "set":
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 获取 TEXT / BLOB 家族类型的容量上限；非该家族返回 -1
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private static int GetLobCapacity(string name)
+        {
+            switch (NormalizeTypeName(name))
+            {
+                case "tinytext":
+                case "tinyblob":
+                    return 255;
+                case "text":
+                case "blob":
+                    return 65535;
+                case "mediumtext":
+                case "mediumblob":
+                    return 16777215;
+                case "longtext":
+                case "longblob":
+                    return Int32.MaxValue;
+            }
+
+            return -1;
+        }
+
+        /// <summary>
+        /// MySQL 列类型能否无损转换。
+        /// 规则与 <see cref="MsSqlDriver"/> 保持一致（数值按范围/精度比较，日期时间与字符串按可容纳范围比较），
+        /// 仅类型名为 MySQL 的名称。抽为静态方法是为了可单元测试：构造 <see cref="MySqlDriver"/> 需要 MySql.Data 程序集。
+        /// </summary>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <returns></returns>
+        internal static bool IsLosslessCore(DriverDbType from, DriverDbType to)
+        {
+            string fromName = NormalizeTypeName(from.Name);
+            string toName = NormalizeTypeName(to.Name);
+
+            if (fromName == "tinyint")
+            {
+                if (toName == "tinyint" || toName == "smallint" || toName == "mediumint" || toName == "int" || toName == "bigint" || toName == "float" || toName == "double")
+                {
+                    return true;
+                }
+
+                if (toName == "decimal")
+                {
+                    // 最大值 255，共 3 位
+                    return to.Precision - to.Scale >= 3;
+                }
+            }
+            else if (fromName == "smallint")
+            {
+                if (toName == "smallint" || toName == "mediumint" || toName == "int" || toName == "bigint" || toName == "float" || toName == "double")
+                {
+                    return true;
+                }
+
+                if (toName == "decimal")
+                {
+                    // 最大值 65535，共 5 位
+                    return to.Precision - to.Scale >= 5;
+                }
+            }
+            else if (fromName == "mediumint")
+            {
+                if (toName == "mediumint" || toName == "int" || toName == "bigint" || toName == "float" || toName == "double")
+                {
+                    return true;
+                }
+
+                if (toName == "decimal")
+                {
+                    // 最大值 16777215，共 8 位
+                    return to.Precision - to.Scale >= 8;
+                }
+            }
+            else if (fromName == "int")
+            {
+                if (toName == "int" || toName == "bigint" || toName == "float" || toName == "double")
+                {
+                    return true;
+                }
+
+                if (toName == "decimal")
+                {
+                    // 最大值 4294967295，共 10 位
+                    return to.Precision - to.Scale >= 10;
+                }
+            }
+            else if (fromName == "bigint")
+            {
+                if (toName == "bigint" || toName == "float" || toName == "double")
+                {
+                    return true;
+                }
+
+                if (toName == "decimal")
+                {
+                    // 最大值 18446744073709551615，共 20 位
+                    return to.Precision - to.Scale >= 20;
+                }
+            }
+            else if (fromName == "float")
+            {
+                if (toName == "float" || toName == "double")
+                {
+                    return true;
+                }
+            }
+            else if (fromName == "double")
+            {
+                if (toName == "double")
+                {
+                    return true;
+                }
+            }
+            else if (fromName == "decimal")
+            {
+                if (toName == "float" || toName == "double")
+                {
+                    return true;
+                }
+
+                if (toName == "decimal")
+                {
+                    return to.Precision >= from.Precision && to.Scale >= from.Scale && (to.Precision - to.Scale) >= (from.Precision - from.Scale);
+                }
+
+                if (from.Scale == 0)
+                {
+                    // 处理退化为整数的特殊情况
+                    switch (toName)
+                    {
+                        case "tinyint":
+                            return from.Precision < 3;
+                        case "smallint":
+                            return from.Precision < 5;
+                        case "mediumint":
+                            return from.Precision < 8;
+                        case "int":
+                            return from.Precision < 10;
+                        case "bigint":
+                            return from.Precision < 20;
+                    }
+                }
+            }
+            else if (fromName == "date")
+            {
+                // date 提升为 datetime/timestamp 会补 00:00:00，不丢数据
+                if (toName == "date" || toName == "datetime" || toName == "timestamp")
+                {
+                    return true;
+                }
+            }
+            else if (fromName == "datetime" || fromName == "timestamp")
+            {
+                // MySQL 的 datetime 与 timestamp 均不带时区（timestamp 范围更小且随会话时区转换）。
+                // 平台的 DateTimeOffsetType 列类型即为 datetime，故这里不涉及带时区类型。
+                if (toName == "datetime" || toName == "timestamp")
+                {
+                    return true;
+                }
+            }
+            else if (fromName == "char")
+            {
+                if (IsStringTypeName(toName) && GetLobCapacity(toName) >= 0)
+                {
+                    return from.Length <= GetLobCapacity(toName);
+                }
+
+                if (toName == "varchar")
+                {
+                    return from.Length <= to.Length;
+                }
+            }
+            else if (fromName == "varchar")
+            {
+                if (IsStringTypeName(toName) && GetLobCapacity(toName) >= 0)
+                {
+                    return from.Length <= GetLobCapacity(toName);
+                }
+
+                if (toName == "varchar")
+                {
+                    return from.Length <= to.Length;
+                }
+            }
+            else if (IsStringTypeName(fromName) && GetLobCapacity(fromName) >= 0)
+            {
+                // TEXT 家族之间按容量比较（tinytext → text → mediumtext → longtext）
+                if (IsStringTypeName(toName) && GetLobCapacity(toName) >= 0)
+                {
+                    return GetLobCapacity(toName) >= GetLobCapacity(fromName);
+                }
+            }
+            else if (fromName == "binary")
+            {
+                if (!IsStringTypeName(toName) && GetLobCapacity(toName) >= 0)
+                {
+                    return true;
+                }
+
+                if (toName == "binary" || toName == "varbinary")
+                {
+                    return from.Length <= to.Length;
+                }
+            }
+            else if (fromName == "varbinary")
+            {
+                if (!IsStringTypeName(toName) && GetLobCapacity(toName) >= 0)
+                {
+                    return true;
+                }
+
+                if (toName == "varbinary")
+                {
+                    return from.Length <= to.Length;
+                }
+            }
+            else if (!IsStringTypeName(fromName) && GetLobCapacity(fromName) >= 0)
+            {
+                // BLOB 家族之间按容量比较
+                if (!IsStringTypeName(toName) && GetLobCapacity(toName) >= 0)
+                {
+                    return GetLobCapacity(toName) >= GetLobCapacity(fromName);
+                }
+            }
+            else
+            {
+                // 未列举的类型：同名（长度/精度/标度已由调用方的 from == to 先行判定）视为无损
+                return fromName == toName;
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -155,7 +451,7 @@ namespace Ea.Data.Driver
 
             Batcher batcher = ((DaoImpl)dao).Batcher;
 
-            const string template = "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, NUMERIC_PRECISION, NUMERIC_SCALE, COLUMN_TYPE, IS_NULLABLE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '{0}' ORDER BY TABLE_NAME, ORDINAL_POSITION";
+            const string template = "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, NUMERIC_PRECISION, NUMERIC_SCALE, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '{0}' ORDER BY TABLE_NAME, ORDINAL_POSITION";
 
             IDbCommand command = batcher.PrepareCommand(String.Format(template, dao.Connection.Database));
             IDataReader reader = batcher.ExecuteReader(command);
@@ -217,6 +513,14 @@ namespace Ea.Data.Driver
                     SchemaColumn column = new SchemaColumn(this, columnName, driverDbType);
 
                     column.IsNullable = nullable;
+
+                    // 列默认值定义（用于 MODIFY COLUMN 时重述默认值，以及默认值差异比较）
+                    int defaultOrdinal = reader.GetOrdinal("COLUMN_DEFAULT");
+                    if (!reader.IsDBNull(defaultOrdinal))
+                    {
+                        column.DatabaseDefaultValue = reader.GetString(defaultOrdinal);
+                    }
+
                     table.Columns.Add(column);
                 }
             }
@@ -696,18 +1000,60 @@ namespace Ea.Data.Driver
 
         #endregion
 
+        #region 删除列
+
         /// <summary>
-        /// 
+        /// 生成删除列语句。
+        /// MySQL 的 ALTER TABLE ... DROP COLUMN 会同时把该列从所有索引中移除（索引由全部列构成时索引整体删除），
+        /// 并连带清除该列的默认值，因此不需要像 SQL Server 那样先删索引、再删默认约束。
+        /// 注意：不能沿用基类旧实现——它用的是 sys.columns / OBJECT_ID / IF...BEGIN...END，属 T-SQL 专用语法。
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <param name="column"></param>
+        /// <param name="defaultSchema"></param>
+        /// <returns></returns>
+        public override SqlString BuildDropColumnSqlString(string tableName, SchemaColumn column, string defaultSchema)
+        {
+            return new SqlString(BuildDropColumnCore(tableName, column.Name));
+        }
+
+        /// <summary>
+        /// 生成删除列语句的文本。
+        /// 抽成静态方法是为了在拿不到 MySql.Data 程序集（无法构造驱动）的环境下也能做单元测试。
+        /// 引号与 <see cref="OpenQuote"/> 保持一致（反引号），名称中的反引号转义为两个。
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <param name="columnName"></param>
+        /// <returns></returns>
+        internal static string BuildDropColumnCore(string tableName, string columnName)
+        {
+            return String.Format("ALTER TABLE {0} DROP COLUMN {1}", QuoteIdentifier(tableName), QuoteIdentifier(columnName));
+        }
+
+        /// <summary>
+        /// 用反引号引用标识符
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private static string QuoteIdentifier(string name)
+        {
+            return "`" + name.Replace("`", "``") + "`";
+        }
+
+        /// <summary>
+        /// 生成「删除指定列上的全部索引」语句。
+        /// MySQL 在 DROP COLUMN 时会自动维护索引，无需额外语句，故返回空语句。
         /// </summary>
         /// <param name="table"></param>
         /// <param name="column"></param>
         /// <param name="defaultSchema"></param>
         /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
         protected override SqlString BuildDropAllIndexWithColumnSqlString(string table, SchemaColumn column, string defaultSchema)
         {
-            throw new NotImplementedException();
+            return SqlString.Empty;
         }
+
+        #endregion
 
         #region 更改列类型
 
@@ -718,15 +1064,51 @@ namespace Ea.Data.Driver
         /// <param name="columnName"></param>
         /// <param name="columnType"></param>
         /// <returns></returns>
-        public override SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType)
+        public override SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType, SchemaColumn actualColumn = null)
         {
-            // ALTER TABLE 表名
-            // MODIFY 列名 数据类型
-            return new SqlStringBuilder()
+            // MySQL 的 ALTER COLUMN 仅用于 SET/DROP DEFAULT，变更列类型必须使用 MODIFY COLUMN（原实现生成 ALTER COLUMN，在 MySQL 上是语法错误）。
+            // 注意：MODIFY COLUMN 是「整列重定义」，未重述的属性会被重置，因此必须回填 NOT NULL 与默认值。
+            SqlStringBuilder builder = new SqlStringBuilder()
                 .Add("ALTER TABLE ").Add(BuildTableNameSqlString(null, tableName)).Add(SqlString.WHITESPACE)
-                .Add("ALTER COLUMN ").Add(new DbObjectName(this, columnName)).Add(SqlString.WHITESPACE)
-                .Add(columnType.ToString())
-                .ToSqlString();
+                .Add("MODIFY COLUMN ").Add(new DbObjectName(this, columnName)).Add(SqlString.WHITESPACE)
+                .Add(columnType.ToString());
+
+            if (actualColumn != null)
+            {
+                builder.Add(SqlString.WHITESPACE).Add(actualColumn.IsNullable ? "NULL" : "NOT NULL");
+
+                string defaultSql = BuildDefaultValueSql(actualColumn);
+                if (defaultSql != null)
+                {
+                    builder.Add(SqlString.WHITESPACE).Add(defaultSql);
+                }
+            }
+
+            return builder.ToSqlString();
+        }
+
+        /// <summary>
+        /// 生成 MODIFY COLUMN 需要重述的默认值片段。
+        /// MySQL 的 COLUMN_DEFAULT 对字符型列返回**不含引号**的裸值（如 abc），而对数字/表达式返回可直接内联的文本，
+        /// 因此字符型列需要补回 SQL 字面量引号，否则会生成非法语句。
+        /// </summary>
+        /// <param name="actualColumn"></param>
+        /// <returns></returns>
+        private string BuildDefaultValueSql(SchemaColumn actualColumn)
+        {
+            string defaultValue = actualColumn.DatabaseDefaultValue;
+
+            if (String.IsNullOrEmpty(defaultValue) || String.Equals(defaultValue, "NULL", StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            if (IsStringTypeName(actualColumn.DriverDbType.Name))
+            {
+                return "DEFAULT " + GetStringSql(defaultValue);
+            }
+
+            return "DEFAULT " + defaultValue;
         }
 
         #endregion

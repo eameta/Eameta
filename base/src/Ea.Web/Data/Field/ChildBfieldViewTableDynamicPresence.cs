@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,9 +39,12 @@ namespace Ea.Web.Data.Field
         protected override void Load(IRunningContext runningContext, bool designing, Control parent, Table root)
         {
             BentityAppearanceTable appearanceList = GetAppearanceTable(runningContext, parent, root);
+            AbstractChildBfield childBfield = appearanceList.Parent.Bentity.GetChildBfield();
             appearanceList.LoadColumns(runningContext, designing, root, listColumn =>
                 {
-                    return listColumn is BentityAppearanceTableBfieldColumn && ((BentityAppearanceTableBfieldColumn)listColumn).Bfield == appearanceList.Parent.Bentity.ParentBfield;
+                    return listColumn is BentityAppearanceTableBfieldColumn bfieldColumn
+                        && (bfieldColumn.Bfield is IAutoBfield
+                            || ChildBfieldColumnFilter.IsIgnored(runningContext, childBfield, bfieldColumn.Bfield));
                 });
         }
 

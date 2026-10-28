@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -55,6 +55,15 @@ namespace Ea.Data
         /// <param name="bfieldId"></param>
         /// <returns></returns>
         T GetBfield<T>(Comb bfieldId) where T : Bfield;
+
+        /// <summary>
+        /// 根据标识尝试获取字段
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="bfieldId"></param>
+        /// <param name="bfield"></param>
+        /// <returns></returns>
+        bool TryGetBfield<T>(Comb bfieldId, out T bfield) where T : Bfield;
 
         /// <summary>
         /// 

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -54,7 +54,7 @@ namespace Ea.PlainSerialization
             Addin addin;
             if (kernel.Addin.TryGet(assemblyName, out addin))
             {
-                // ²å¼şÄÚ°´Ãû³Æ²éÕÒ
+                // æ’ä»¶å†…æŒ‰åç§°æŸ¥æ‰¾
                 type = addin.GetType(typeName, false);
                 if (type != null)
                 {
@@ -63,7 +63,7 @@ namespace Ea.PlainSerialization
 
                 if (segments.Length == 3)
                 {
-                    // ²å¼şÄÚ°´typeId²éÕÒ
+                    // æ’ä»¶å†…æŒ‰typeIdæŸ¥æ‰¾
                     Comb typeId = Plain.DeserializeComb(segments[2].Trim());
                     if (addin.TryGetType(typeId, out type))
                     {
@@ -74,9 +74,9 @@ namespace Ea.PlainSerialization
 
             if (segments.Length == 3)
             {
-                // ÔÚËùÓĞ²å¼şÖĞ²éÕÒÊ±ĞèÒªÓÃµ½
+                // åœ¨æ‰€æœ‰æ’ä»¶ä¸­æŸ¥æ‰¾æ—¶éœ€è¦ç”¨åˆ°
                 Comb typeId = Plain.DeserializeComb(segments[2].Trim());
-                // ÔÚËùÓĞ²å¼şÖĞ°´typeId²éÕÒ
+                // åœ¨æ‰€æœ‰æ’ä»¶ä¸­æŒ‰typeIdæŸ¥æ‰¾
                 foreach (Addin otherAddin in kernel.Addin.Addins)
                 {
                     if (addin.TryGetType(typeId, out type))

@@ -1,4 +1,4 @@
-﻿
+
 /**
 动态表格光标管理
 @class Ea.Data.DynamicTableCursors
@@ -17,8 +17,8 @@ Ea.Data.DynamicTableCursors = function (table, tbodyElement) {
     // 处理方向键
     tbodyElement.keydown(function (event) {
         //#if DEBUG
-        //Ea.log(event.keyCode);
-        //Ea.log(event);
+        //log.debug(event.keyCode);
+        //log.debug(event);
         //#endif
         switch (event.keyCode) {
             // 向左移动
@@ -46,18 +46,21 @@ Ea.Data.DynamicTableCursors = function (table, tbodyElement) {
     // 处理回车键
     tbodyElement.keyup(function (event) {
         //#if DEBUG
-        //Ea.log(event.keyCode);
-        //Ea.log(event);
+        //log.debug(event.keyCode);
+        //log.debug(event);
         //#endif
 
         if (event.keyCode !== 13)
             return;
 
         // 调用当前所在列的回车键处理，返回真则中止默认处理，否则继续默认处理
-        if (columns[currentColumnIndex].processEnterKey(event, currentRowIndex)) return;
+        if (columns[currentColumnIndex].processEnterKey(event, currentDataId)) return;
 
-        // 调用默认的右移处理，当返回值为真时，创建新数据
-        if (cursors.right(event)) table.create();
+        // 行内向右移动，返回假表示已移动到右侧的编辑格
+        if (!cursors.right(event)) return;
+
+        // 已在行末：非最后一行时移动到下一行的第一个编辑格，最后一行时才新增一行
+        if (!cursors.nextRow(event)) table.create();
     });
 
     // 处理聚焦问题
@@ -77,10 +80,10 @@ Ea.Data.DynamicTableCursors = function (table, tbodyElement) {
 
         cursors.place(dataId, columnIndex);
 
-        //Ea.log(dataId, columnIndex);
-        //Ea.log(event.target);
-        //Ea.log(target.prop('tagName'));
-        //Ea.log(target.attr('tagName'));
+        //log.debug(dataId, columnIndex);
+        //log.debug(event.target);
+        //log.debug(target.prop('tagName'));
+        //log.debug(target.attr('tagName'));
     });
 
     /**
@@ -90,21 +93,45 @@ Ea.Data.DynamicTableCursors = function (table, tbodyElement) {
         currentDataId = dataId;
         currentColumnIndex = columnIndex;
         //#if DEBUG
-        //Ea.log('Place: ' + Ea.stringify({ dataId: dataId, column: columnIndex }));
+        //log.debug('Place: ' + Ea.stringify({ dataId: dataId, column: columnIndex }));
         //#endif
     };
 
     /**
     设置光标到指定行的第一个可激活格子
+    @method activeRow
+    @param dataId {String} 数据Id
+    @param event {jQuery.Event} 触发事件（可选）
+    @return {Boolean} 是否已找到并激活
     */
-    this.activeRow = function (dataId) {
+    this.activeRow = function (dataId, event) {
         for (var columnIndex = 0; columnIndex < columnCount; columnIndex++) {
             if (table.isActivable(dataId, columnIndex)) {
                 this.place(dataId, columnIndex);
                 table.active(dataId, columnIndex);
-                return;
+                if (event) event.preventDefault();
+                return true;
             }
         }
+        return false;
+    };
+
+    /**
+    移动到下一行的第一个可激活格子（回车在行末且尚有后续行时的默认处理）
+    @method nextRow
+    @param event {jQuery.Event} 触发事件
+    @return {Boolean} 是否已移动到下一行
+    */
+    this.nextRow = function (event) {
+        if (!currentDataId) return false;
+
+        var row = tbodyElement.children('tr.row' + currentDataId).next('tr');
+        while (row.length) {
+            if (this.activeRow(row.attr('ea-data-id'), event)) return true;
+            row = row.next('tr');
+        }
+
+        return false;
     };
 
     /**

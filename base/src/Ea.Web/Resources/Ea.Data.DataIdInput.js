@@ -1,4 +1,4 @@
-﻿/**
+/**
 数据Id编辑
 @class $.DataIdInput
 */
@@ -33,9 +33,9 @@
             // 切换样式
             function toggleInput(value) {
                 if (value === Ea.Data.COMB_EMPTY) {
-                    $this.addClass('cite-null');
+                    $this.addClass('ea-cite-null');
                 } else {
-                    $this.removeClass('cite-null');
+                    $this.removeClass('ea-cite-null');
                 }
             }
             toggleInput(hostFieldValue);

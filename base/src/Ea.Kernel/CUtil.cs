@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,22 +24,22 @@ namespace Ea
     public static class CUtil
     {
         /// <summary>
-        /// ¿ÕÀàĞÍÊı×é
+        /// ç©ºç±»å‹æ•°ç»„
         /// </summary>
         public static readonly Type[] EmptyTypes = Array.Empty<Type>();
 
         /// <summary>
-        /// ¿Õ¶ÔÏóÊı×é
+        /// ç©ºå¯¹è±¡æ•°ç»„
         /// </summary>
         public static readonly object[] EmptyObjects = Array.Empty<object>();
 
         /// <summary>
-        /// ¿Õ×Ö·û´®Êı×é
+        /// ç©ºå­—ç¬¦ä¸²æ•°ç»„
         /// </summary>
         public static readonly string[] EmptyStrings = Array.Empty<string>();
 
         /// <summary>
-        /// ¿ÕCombÊı×é
+        /// ç©ºCombæ•°ç»„
         /// </summary>
         public static readonly Comb[] EmptyCombs = Array.Empty<Comb>();
 
@@ -49,11 +49,11 @@ namespace Ea
         public static readonly int[] EmptyInt32s = Array.Empty<int>();
 
         /// <summary>
-        /// ×Ö½ÚÊı×é
+        /// å­—èŠ‚æ•°ç»„
         /// </summary>
         public static readonly byte[] EmptyBytes = Array.Empty<byte>();
 
-        #region ×Ö·û´®Á¬½Ó
+        #region å­—ç¬¦ä¸²è¿æ¥
 
         /// <summary>
         /// 
@@ -137,7 +137,7 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ¼ÆÊı
+        /// è®¡æ•°
         /// </summary>
         /// <param name="enumerable"></param>
         /// <returns></returns>
@@ -177,10 +177,10 @@ namespace Ea
             return enumerable.GetEnumerator().MoveNext();
         }
 
-        #region »ñÈ¡¼¯ºÏÖĞµÄµÚÒ»¸ö³ÉÔ±
+        #region è·å–é›†åˆä¸­çš„ç¬¬ä¸€ä¸ªæˆå‘˜
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞµÄµÚÒ»¸ö³ÉÔ±£¨ÕÒ²»µ½Ê±Å×³öÒì³££©
+        /// è·å–é›†åˆä¸­çš„ç¬¬ä¸€ä¸ªæˆå‘˜ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="enumerable"></param>
         /// <returns></returns>
@@ -192,7 +192,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞµÄµÚÒ»¸ö³ÉÔ±£¨ÕÒ²»µ½Ê±Å×³öÒì³££©
+        /// è·å–é›†åˆä¸­çš„ç¬¬ä¸€ä¸ªæˆå‘˜ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸ï¼‰
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -204,7 +204,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞµÄµÚÒ»¸ö³ÉÔ±£¨ÕÒ²»µ½Ê±Å×³öÒì³£»ò·µ»Ø¿ÕÖµ£©
+        /// è·å–é›†åˆä¸­çš„ç¬¬ä¸€ä¸ªæˆå‘˜ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸æˆ–è¿”å›ç©ºå€¼ï¼‰
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -217,7 +217,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞ·ûºÏÌõ¼şµÄµÚÒ»¸ö³ÉÔ±£¨ÕÒ²»µ½Ê±Å×³öÒì³££©
+        /// è·å–é›†åˆä¸­ç¬¦åˆæ¡ä»¶çš„ç¬¬ä¸€ä¸ªæˆå‘˜ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸ï¼‰
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -230,11 +230,11 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞ·ûºÏÌõ¼şµÄµÚÒ»¸ö³ÉÔ±
+        /// è·å–é›†åˆä¸­ç¬¦åˆæ¡ä»¶çš„ç¬¬ä¸€ä¸ªæˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
-        /// <param name="throwIfEmpty">¼¯ºÏÎª¿ÕÊ±Å×³öÒì³£</param>
+        /// <param name="throwIfEmpty">é›†åˆä¸ºç©ºæ—¶æŠ›å‡ºå¼‚å¸¸</param>
         /// <param name="predicate"></param>
         /// <returns></returns>
         public static T First<T>(IEnumerable<T> enumerable, Predicate<T> predicate, bool throwIfEmpty)
@@ -244,7 +244,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞµÄµÚÒ»¸ö³ÉÔ±
+        /// è·å–é›†åˆä¸­çš„ç¬¬ä¸€ä¸ªæˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -310,10 +310,10 @@ namespace Ea
 
         #endregion
 
-        #region »ñÈ¡¼¯ºÏÖĞµÄ×îºóÒ»¸ö³ÉÔ±
+        #region è·å–é›†åˆä¸­çš„æœ€åä¸€ä¸ªæˆå‘˜
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞµÄ×îºóÒ»¸ö³ÉÔ±£¨ÕÒ²»µ½Ê±Å×³öÒì³££©
+        /// è·å–é›†åˆä¸­çš„æœ€åä¸€ä¸ªæˆå‘˜ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸ï¼‰
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -337,7 +337,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞµÄ×îºóÒ»¸ö³ÉÔ±
+        /// è·å–é›†åˆä¸­çš„æœ€åä¸€ä¸ªæˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -363,7 +363,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¼¯ºÏÖĞµÄ×îºóÒ»¸ö³ÉÔ±
+        /// è·å–é›†åˆä¸­çš„æœ€åä¸€ä¸ªæˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -408,16 +408,16 @@ namespace Ea
 
         #endregion
 
-        #region ÒÆ¶¯
+        #region ç§»åŠ¨
 
         /// <summary>
-        /// ÒÆ¶¯ÁĞ±íÄÚµÄ³ÉÔ±
+        /// ç§»åŠ¨åˆ—è¡¨å†…çš„æˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="list"></param>
-        /// <param name="start">Ê×¸ö´ıÒÆ¶¯³ÉÔ±Ë÷Òı</param>
-        /// <param name="count">´ıÒÆ¶¯³ÉÔ±Êı</param>
-        /// <param name="target">Ä¿±êÎ»ÖÃË÷Òı£¬0±íÊ¾×îÇ°Ãæ£¬´óÓÚ×îÄ©Ë÷Òı±íÊ¾ÒÆ¶¯µ½×îºó</param>
+        /// <param name="start">é¦–ä¸ªå¾…ç§»åŠ¨æˆå‘˜ç´¢å¼•</param>
+        /// <param name="count">å¾…ç§»åŠ¨æˆå‘˜æ•°</param>
+        /// <param name="target">ç›®æ ‡ä½ç½®ç´¢å¼•ï¼Œ0è¡¨ç¤ºæœ€å‰é¢ï¼Œå¤§äºæœ€æœ«ç´¢å¼•è¡¨ç¤ºç§»åŠ¨åˆ°æœ€å</param>
         /// <returns></returns>
         public static bool Move<T>(List<T> list, int start, int count, int target)
         {
@@ -427,7 +427,7 @@ namespace Ea
             ArgumentValidation.CheckRange("count", count, 1, listCount - start);
             ArgumentValidation.CheckRange("target", target, 0, Int32.MaxValue);
 
-            // µ±Ç°Î»ÖÃÓëÄ¿±êÎ»ÖÃÏàÍ¬£¬»òÄ¿±êÎ»ÖÃ´¦ÓÚ´ıÒÆ¶¯¼¯ºÏÄÚ
+            // å½“å‰ä½ç½®ä¸ç›®æ ‡ä½ç½®ç›¸åŒï¼Œæˆ–ç›®æ ‡ä½ç½®å¤„äºå¾…ç§»åŠ¨é›†åˆå†…
             if (start == target || (start < target && start + count >= target))
             {
                 return false;
@@ -435,7 +435,7 @@ namespace Ea
 
             if (start < target)
             {
-                // ÏòºóÒÆ¶¯µÄÇé¿ö
+                // å‘åç§»åŠ¨çš„æƒ…å†µ
                 target = Math.Min(listCount, target);
                 for (int i = 0; i < count; i++)
                 {
@@ -445,7 +445,7 @@ namespace Ea
             }
             else
             {
-                // ÏòÇ°ÒÆ¶¯µÄÇé¿ö
+                // å‘å‰ç§»åŠ¨çš„æƒ…å†µ
                 for (int i = 0; i < count; i++)
                 {
                     int current = start + i;
@@ -460,14 +460,14 @@ namespace Ea
 
         #endregion
 
-        #region ÖØÅÅ
+        #region é‡æ’
 
         /// <summary>
-        /// ÖØÅÅ
+        /// é‡æ’
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param name="list">´ıÅÅĞòÁĞ±í</param>
-        /// <param name="originalPositions">ÒÔÔ­Î»ÖÃĞÅÏ¢±íÊ¾µÄĞÂË³Ğò</param>
+        /// <param name="list">å¾…æ’åºåˆ—è¡¨</param>
+        /// <param name="originalPositions">ä»¥åŸä½ç½®ä¿¡æ¯è¡¨ç¤ºçš„æ–°é¡ºåº</param>
         public static void Reorder<T>(List<T> list, List<int> originalPositions)
         {
             ArgumentValidation.CheckNull("list", list);
@@ -477,11 +477,11 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÖØÅÅ
+        /// é‡æ’
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param name="list">´ıÅÅĞòÁĞ±í</param>
-        /// <param name="originalPositions">ÒÔÔ­Î»ÖÃĞÅÏ¢±íÊ¾µÄĞÂË³Ğò</param>
+        /// <param name="list">å¾…æ’åºåˆ—è¡¨</param>
+        /// <param name="originalPositions">ä»¥åŸä½ç½®ä¿¡æ¯è¡¨ç¤ºçš„æ–°é¡ºåº</param>
         public static void Reorder<T>(List<T> list, int[] originalPositions)
         {
             ArgumentValidation.CheckNull("list", list);
@@ -491,7 +491,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÖØÅÅ
+        /// é‡æ’
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="list"></param>
@@ -508,10 +508,10 @@ namespace Ea
 
         #endregion
 
-        #region È¥µôÖØ¸´³ÉÔ±£¬Í¬Ê±È¥µô¿ÕÒıÓÃ³ÉÔ±
+        #region å»æ‰é‡å¤æˆå‘˜ï¼ŒåŒæ—¶å»æ‰ç©ºå¼•ç”¨æˆå‘˜
 
         /// <summary>
-        /// È¥µôÖØ¸´³ÉÔ±£¬Í¬Ê±È¥µô¿ÕÒıÓÃ³ÉÔ±
+        /// å»æ‰é‡å¤æˆå‘˜ï¼ŒåŒæ—¶å»æ‰ç©ºå¼•ç”¨æˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -526,7 +526,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// È¥µôÖØ¸´³ÉÔ±£¬Í¬Ê±È¥µô¿ÕÒıÓÃ³ÉÔ±
+        /// å»æ‰é‡å¤æˆå‘˜ï¼ŒåŒæ—¶å»æ‰ç©ºå¼•ç”¨æˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -572,10 +572,10 @@ namespace Ea
 
         #endregion
 
-        #region È¥µôÖ¸¶¨³ÉÔ±
+        #region å»æ‰æŒ‡å®šæˆå‘˜
 
         /// <summary>
-        /// È¥µôÖ¸¶¨³ÉÔ±
+        /// å»æ‰æŒ‡å®šæˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="enumerable"></param>
@@ -596,7 +596,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// È¥µôÖ¸¶¨³ÉÔ±
+        /// å»æ‰æŒ‡å®šæˆå‘˜
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="array"></param>
@@ -622,10 +622,10 @@ namespace Ea
 
         #endregion
 
-        #region ×Öµä¼°¶àÖØ×Öµä
+        #region å­—å…¸åŠå¤šé‡å­—å…¸
 
         /// <summary>
-        /// È·±£×ÖµäÖĞ´æÔÚÖ¸¶¨¼üÖµµÄÖµ
+        /// ç¡®ä¿å­—å…¸ä¸­å­˜åœ¨æŒ‡å®šé”®å€¼çš„å€¼
         /// </summary>
         /// <typeparam name="TK"></typeparam>
         /// <typeparam name="TV"></typeparam>
@@ -643,7 +643,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// È·±£×ÖµäÖĞ´æÔÚÖ¸¶¨¼üÖµµÄÖµ
+        /// ç¡®ä¿å­—å…¸ä¸­å­˜åœ¨æŒ‡å®šé”®å€¼çš„å€¼
         /// </summary>
         /// <typeparam name="TK1"></typeparam>
         /// <typeparam name="TK2"></typeparam>
@@ -672,7 +672,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×ÖµäÖĞÈ·±£Ö¸¶¨¼üÖµµÄÖµ
+        /// å­—å…¸ä¸­ç¡®ä¿æŒ‡å®šé”®å€¼çš„å€¼
         /// </summary>
         /// <typeparam name="TK1"></typeparam>
         /// <typeparam name="TK2"></typeparam>
@@ -692,7 +692,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ³¢ÊÔ´Ó¶àÖØ×ÖµäÖĞ»ñÈ¡
+        /// å°è¯•ä»å¤šé‡å­—å…¸ä¸­è·å–
         /// </summary>
         /// <typeparam name="TK1"></typeparam>
         /// <typeparam name="TK2"></typeparam>
@@ -714,7 +714,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// È·±£×ÖµäÖĞ´æÔÚÖ¸¶¨¼üÖµµÄÖµ
+        /// ç¡®ä¿å­—å…¸ä¸­å­˜åœ¨æŒ‡å®šé”®å€¼çš„å€¼
         /// </summary>
         /// <typeparam name="TK"></typeparam>
         /// <typeparam name="TV"></typeparam>
@@ -732,7 +732,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// È·±£×ÖµäÖĞ´æÔÚÖ¸¶¨¼üÖµµÄÖµ
+        /// ç¡®ä¿å­—å…¸ä¸­å­˜åœ¨æŒ‡å®šé”®å€¼çš„å€¼
         /// </summary>
         /// <typeparam name="TK"></typeparam>
         /// <typeparam name="TV"></typeparam>
@@ -751,10 +751,10 @@ namespace Ea
 
         #endregion
 
-        #region ×Öµä¼üÁĞ±í¼°¶àÖØ×Öµä¼üÁĞ±í
+        #region å­—å…¸é”®åˆ—è¡¨åŠå¤šé‡å­—å…¸é”®åˆ—è¡¨
 
         /// <summary>
-        /// È·±£×Öµä¼üÁĞ±íÖĞ´æÔÚÖ¸¶¨¼üÖµµÄÖµ
+        /// ç¡®ä¿å­—å…¸é”®åˆ—è¡¨ä¸­å­˜åœ¨æŒ‡å®šé”®å€¼çš„å€¼
         /// </summary>
         /// <typeparam name="TK"></typeparam>
         /// <typeparam name="TV"></typeparam>
@@ -772,7 +772,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// È·±£×Öµä¼üÁĞ±íÖĞ´æÔÚÖ¸¶¨¼üÖµµÄÖµ
+        /// ç¡®ä¿å­—å…¸é”®åˆ—è¡¨ä¸­å­˜åœ¨æŒ‡å®šé”®å€¼çš„å€¼
         /// </summary>
         /// <typeparam name="TK1"></typeparam>
         /// <typeparam name="TK2"></typeparam>
@@ -801,7 +801,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ³¢ÊÔ´Ó¶àÖØ×Öµä¼üÁĞ±íÖĞ»ñÈ¡
+        /// å°è¯•ä»å¤šé‡å­—å…¸é”®åˆ—è¡¨ä¸­è·å–
         /// </summary>
         /// <typeparam name="TK1"></typeparam>
         /// <typeparam name="TK2"></typeparam>
@@ -842,7 +842,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Á½¸öÊı×éÊÇ·ñÓĞÏàÍ¬½»¼¯£¨¼´ÊÇ·ñÓĞÏàÍ¬µÄ³ÉÔ±£©
+        /// ä¸¤ä¸ªæ•°ç»„æ˜¯å¦æœ‰ç›¸åŒäº¤é›†ï¼ˆå³æ˜¯å¦æœ‰ç›¸åŒçš„æˆå‘˜ï¼‰
         /// </summary>
         /// <param name="array1"></param>
         /// <param name="array2"></param>
@@ -869,7 +869,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼òµ¥ºÏ²¢Á½¸öÊı×éÎªĞÂÊı×é
+        /// ç®€å•åˆå¹¶ä¸¤ä¸ªæ•°ç»„ä¸ºæ–°æ•°ç»„
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="array1"></param>
@@ -962,7 +962,7 @@ namespace Ea
             return new List<T>(enumerable).AsReadOnly();
         }
 
-        #region ×ª»»
+        #region è½¬æ¢
 
         /// <summary>
         /// 
@@ -1099,7 +1099,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×éºÏÁ½¸ö×Ö½ÚÊı×é
+        /// ç»„åˆä¸¤ä¸ªå­—èŠ‚æ•°ç»„
         /// </summary>
         /// <param name="buffer1"></param>
         /// <param name="buffer2"></param>
@@ -1117,7 +1117,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ½«¼¯ºÏ×ª»»Îª×Öµä
+        /// å°†é›†åˆè½¬æ¢ä¸ºå­—å…¸
         /// </summary>
         /// <typeparam name="TKey"></typeparam>
         /// <typeparam name="TValue"></typeparam>
@@ -1138,7 +1138,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ½«¼¯ºÏ×ª»»Îª×ÖµäÁĞ±í
+        /// å°†é›†åˆè½¬æ¢ä¸ºå­—å…¸åˆ—è¡¨
         /// </summary>
         /// <typeparam name="TKey"></typeparam>
         /// <typeparam name="TValue"></typeparam>
@@ -1149,6 +1149,35 @@ namespace Ea
         {
             ArgumentValidation.CheckNull("enumerable", enumerable);
             ArgumentValidation.CheckNull("keyConverter", keyConverter);
+            Dictionary<TKey, List<TValue>> dictionary = new Dictionary<TKey, List<TValue>>();
+            foreach (TValue value in enumerable)
+            {
+                TKey key = keyConverter(value);
+                List<TValue> list;
+                if (!dictionary.TryGetValue(key, out list))
+                {
+                    list = new List<TValue>();
+                    dictionary.Add(key, list);
+                }
+
+                list.Add(value);
+            }
+            return dictionary;
+        }
+
+        /// <summary>
+        /// å°†é›†åˆè½¬æ¢ä¸ºå­—å…¸åˆ—è¡¨
+        /// </summary>
+        /// <typeparam name="TKey"></typeparam>
+        /// <typeparam name="TValue"></typeparam>
+        /// <param name="enumerable"></param>
+        /// <param name="keyConverter"></param>
+        /// <returns></returns>
+        public static Dictionary<TKey, List<TValue>> ToDictList<TKey, TValue>(IEnumerable enumerable, Converter<TValue, TKey> keyConverter)
+        {
+            ArgumentValidation.CheckNull("enumerable", enumerable);
+            ArgumentValidation.CheckNull("keyConverter", keyConverter);
+
             Dictionary<TKey, List<TValue>> dictionary = new Dictionary<TKey, List<TValue>>();
             foreach (TValue value in enumerable)
             {

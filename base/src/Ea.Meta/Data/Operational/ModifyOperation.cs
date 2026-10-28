@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -52,7 +52,17 @@ namespace Ea.Data.Operational
         {
             DataKey dataKey = new DataKey(Bentity.Entity.Sn, dataId);
 
-            IDataIsland inputDataIsland = runningContext.GetDataIsland();
+            IDataIsland inputDataIsland = runningContext.EnsureDataIsland();
+            if (runningContext.HasDataIsland())
+            {
+                inputDataIsland = runningContext.GetDataIsland();
+            }
+            else
+            {
+                inputDataIsland = runningContext.CreateDataIsland();
+                inputDataIsland.Set(dataKey, Inquiry.Get(runningContext, dataKey).ToKeyValuePairs());
+            }
+
             runningContext.CreateDataIsland();
             try
             {

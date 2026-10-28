@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -106,11 +106,15 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <param name="control"></param>
         private void InitializeControl(IRunningContext runningContext, Control control)
         {
-            IBfieldControl bfieldControl = control as IBfieldControl;
-            if (bfieldControl != null)
+            if (control is IBfieldControl bfieldControl)
             {
                 bfieldControl.EntityName = Bfield.Parent.EntityName;
                 bfieldControl.BfieldName = Bfield.Name;
+            }
+
+            if (control is AbstractHtmlA htmlA)
+            {
+                htmlA.UsualTarget = AnchorTarget.Modal;
             }
         }
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,28 +25,10 @@ namespace Ea.Authentication
     /// </summary>
     public abstract class AbstractIdentityBentitySpec : BentitySpec
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        public string ClientKeyBfieldName
-        {
-            get;
-            set;
-        }
+        #region 登录账号
 
         /// <summary>
-        /// 
-        /// </summary>
-        [XmlIgnore]
-        [TextBfieldDescription(100)]
-        public TextBfield ClientKeyBfield
-        {
-            get;
-            protected set;
-        }
-
-        /// <summary>
-        /// 
+        /// 登录账号
         /// </summary>
         public string LoginableBfieldName
         {
@@ -64,6 +46,10 @@ namespace Ea.Authentication
             get;
             protected set;
         }
+
+        #endregion
+
+        #region 登录名
 
         /// <summary>
         /// 登录名（加速缓存，减少查询Loginable）
@@ -85,8 +71,12 @@ namespace Ea.Authentication
             protected set;
         }
 
+        #endregion
+
+        #region 用户
+
         /// <summary>
-        /// 
+        /// 用户
         /// </summary>
         public string UserBfieldName
         {
@@ -103,6 +93,102 @@ namespace Ea.Authentication
             get;
             protected set;
         }
+
+        #endregion
+
+        #region 客户端
+
+        /// <summary>
+        /// 客户端类型
+        /// </summary>
+        public string ClientKeyBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 客户端类型
+        /// </summary>
+        [XmlIgnore]
+        [TextBfieldDescription(30)]
+        public ClientBfield ClientKeyBfield
+        {
+            get;
+            protected set;
+        }
+
+        /// <summary>
+        /// 客户端细节
+        /// </summary>
+        public string ClientDetailBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 客户端细节
+        /// </summary>
+        [XmlIgnore]
+        [TextBfieldDescription(200)]
+        public TextBfield ClientDetailBfield
+        {
+            get;
+            protected set;
+        }
+
+        #endregion
+
+        #region 补充标识
+
+        /// <summary>
+        /// 补充标识
+        /// </summary>
+        public string AppendixKeyBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        [TextBfieldDescription(64)]
+        public TextBfield AppendixKeyBfield
+        {
+            get;
+            protected set;
+        }
+
+        #endregion
+
+        #region 已身份认证
+
+        /// <summary>
+        /// 已身份认证
+        /// </summary>
+        public string IsAuthenticatedBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 已身份认证
+        /// </summary>
+        [XmlIgnore]
+        [BooleanBfieldDescription]
+        public BooleanBfield IsAuthenticatedBfield
+        {
+            get;
+            protected set;
+        }
+
+        #endregion
+
+        #region IP
 
         /// <summary>
         /// 
@@ -124,8 +210,36 @@ namespace Ea.Authentication
             protected set;
         }
 
+        #endregion
+
+        #region 本机
+
         /// <summary>
-        /// 
+        /// 本机
+        /// </summary>
+        public string IsLocalBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 本机
+        /// </summary>
+        [XmlIgnore]
+        [BooleanBfieldDescription]
+        public BooleanBfield IsLocalBfield
+        {
+            get;
+            protected set;
+        }
+
+        #endregion
+
+        #region 登录时间
+
+        /// <summary>
+        /// 登录时间
         /// </summary>
         public string LoginAtBfieldName
         {
@@ -134,15 +248,19 @@ namespace Ea.Authentication
         }
 
         /// <summary>
-        /// 
+        /// 登录时间
         /// </summary>
         [XmlIgnore]
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
-        public DateTimeBfield LoginAtBfield
+        [DateTimeOffsetHighBfieldDescription(InitialUsualValue = FieldUsualValue.Max)]
+        public DateTimeOffsetHighBfield LoginAtBfield
         {
             get;
             protected set;
         }
+
+        #endregion
+
+        #region 活动时间
 
         /// <summary>
         /// 活动时间
@@ -157,12 +275,16 @@ namespace Ea.Authentication
         /// 活动时间
         /// </summary>
         [XmlIgnore]
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
-        public DateTimeBfield ActiveAtBfield
+        [DateTimeOffsetHighBfieldDescription(InitialUsualValue = FieldUsualValue.Min)]
+        public DateTimeOffsetHighBfield ActiveAtBfield
         {
             get;
             protected set;
         }
+
+        #endregion
+
+        #region 有效时间
 
         /// <summary>
         /// 有效时间
@@ -177,11 +299,13 @@ namespace Ea.Authentication
         /// 有效时间
         /// </summary>
         [XmlIgnore]
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
-        public DateTimeBfield ValidTimeBfield
+        [DateTimeOffsetHighBfieldDescription(InitialUsualValue = FieldUsualValue.Min)]
+        public DateTimeOffsetHighBfield ValidTimeBfield
         {
             get;
             protected set;
         }
+
+        #endregion
     }
 }

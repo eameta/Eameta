@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -76,6 +76,26 @@ namespace Ea.Expressive
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="target"></param>
+        /// <param name="items"></param>
+        public InExpression(Expression target, params string[] items)
+            : base(target, ValueExpression.CreateAll(items))
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="items"></param>
+        public InExpression(Expression target, IEnumerable<string> items)
+            : base(target, ValueExpression.CreateAll(items))
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         protected override string Token
         {
             get { return TOKEN; }
@@ -92,6 +112,21 @@ namespace Ea.Expressive
             for (int i = 0; i < rights.Length; i++)
             {
                 results[i] = rights[i].As<Int32Expression>().Value;
+            }
+            return results;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public string[] GetStringArgs()
+        {
+            Expression[] rights = GetRights();
+            string[] results = new string[rights.Length];
+            for (int i = 0; i < rights.Length; i++)
+            {
+                results[i] = rights[i].As<StringExpression>().Value;
             }
             return results;
         }
@@ -120,7 +155,7 @@ namespace Ea.Expressive
             {
                 if (first)
                 {
-                    // Ìø¹ıµÚÒ»¸ö
+                    // è·³è¿‡ç¬¬ä¸€ä¸ª
                     first = false;
                     continue;
                 }

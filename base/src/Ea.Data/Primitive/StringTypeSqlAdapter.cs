@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -36,7 +36,7 @@ namespace Ea.Data.Primitive
         /// <returns></returns>
         public override bool IsBlob(DataType dataType, AbstractDriver driver)
         {
-            // Ä¬ÈÏ´óÓÚ999¸ö×Ö·ûÎª³¤ÎÄ±¾£¬ÕâÑù¿ÉÒÔÌá¸ßÁĞ±í¼ÓÔØËÙ¶È
+            // é»˜è®¤å¤§äº999ä¸ªå­—ç¬¦ä¸ºé•¿æ–‡æœ¬ï¼Œè¿™æ ·å¯ä»¥æé«˜åˆ—è¡¨åŠ è½½é€Ÿåº¦
             return dataType.Length > StringType.UNDER_LOB_MAX;
         }
 
@@ -51,12 +51,12 @@ namespace Ea.Data.Primitive
         protected override void SetParameter(DataType dataType, AbstractDriver driver, IDataParameter parameter, int index, object value)
         {
             base.SetParameter(dataType, driver, parameter, index, value);
-            // ±ÜÃâÎª²»¶¨³¤ÎÄ±¾£¨Blob£©ÉèÖÃÁã³¤¶ÈÔì³É´íÎó
+            // é¿å…ä¸ºä¸å®šé•¿æ–‡æœ¬ï¼ˆBlobï¼‰è®¾ç½®é›¶é•¿åº¦é€ æˆé”™è¯¯
             ((IDbDataParameter) parameter).Size = dataType.Length;
         }
 
         /// <summary>
-        /// ×ª»»¶ÔÏóÎªÊı¾İ¿â×Ö·û´®
+        /// è½¬æ¢å¯¹è±¡ä¸ºæ•°æ®åº“å­—ç¬¦ä¸²
         /// </summary>
         /// <param name="dataType"></param>
         /// <param name="driver"></param>

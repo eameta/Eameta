@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,13 +9,10 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Reflection;
 using System.Text;
 using System.Threading;
@@ -44,9 +41,13 @@ public class LoggingHttpHandler : DelegatingHandler
         _env = env;
     }
 
-    protected override async Task<HttpResponseMessage> SendAsync(
-        HttpRequestMessage request,
-        CancellationToken cancellationToken)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         var requestId = Guid.NewGuid().ToString("N")[..8];
 
@@ -56,23 +57,23 @@ public class LoggingHttpHandler : DelegatingHandler
             Logger.Debug($"HTTP Request {requestId} {request.Method} {request.RequestUri}");
         }
         /*
-        _logger.LogDebug(
+        _logger.LogInformation(
             "HTTP Request {RequestId} {Method} {Uri}",
             requestId, request.Method, request.RequestUri);*/
 
         // 开发环境才记录 Body
-        if (_env.IsDevelopment() && _logger.IsEnabled(LogLevel.Debug))
-        {
+        //if (_env.IsDevelopment() && _logger.IsEnabled(LogLevel.Information))
+        //{
             await LogRequestAsync(request, requestId, cancellationToken);
-        }
+        //}
 
         var response = await base.SendAsync(request, cancellationToken);
 
         // 非成功响应一定记录
-        if (!response.IsSuccessStatusCode)
-        {
+        //if (!response.IsSuccessStatusCode)
+        //{
             await LogResponseAsync(response, requestId, cancellationToken);
-        }
+        //}
 
         return response;
     }
@@ -89,13 +90,13 @@ public class LoggingHttpHandler : DelegatingHandler
         if (request.Content == null)
             return;
 
-        var body = await SafeReadContent(request.Content, cancellationToken);
         if (Logger.IsDebugEnabled)
         {
+            var body = await SafeReadContent(request.Content, cancellationToken);
             Logger.Debug($"HTTP Request Body {requestId}: {Truncate(body)}");
         }
         /*
-        _logger.LogDebug(
+        _logger.LogInformation(
             "HTTP Request Body {RequestId}: {Body}",
             requestId, Truncate(body));*/
     }
@@ -109,9 +110,9 @@ public class LoggingHttpHandler : DelegatingHandler
     /// <returns></returns>
     private async Task LogResponseAsync(HttpResponseMessage response, string requestId, CancellationToken cancellationToken)
     {
-        var body = await SafeReadContent(response.Content, cancellationToken);
-        if (Logger.IsWarnEnabled)
+        if (Logger.IsDebugEnabled)
         {
+            var body = await SafeReadContent(response.Content, cancellationToken);
             Logger.Debug($"HTTP Error {requestId} {(int)response.StatusCode} {response.ReasonPhrase}: {Truncate(body)}");
         }
         /*
@@ -145,7 +146,7 @@ public class LoggingHttpHandler : DelegatingHandler
     /// <param name="value"></param>
     /// <param name="max"></param>
     /// <returns></returns>
-    private static string Truncate(string value, int max = 4000)
+    private static string Truncate(string value, int max = 40000)
         => string.IsNullOrEmpty(value)
             ? ""
             : value.Length <= max

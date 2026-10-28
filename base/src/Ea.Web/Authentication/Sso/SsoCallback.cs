@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -88,14 +88,25 @@ namespace Ea.Web.Authentication.Sso
                 }
                 LoginableBentitySpec loginableBentitySpec = BentitySpec.Get<LoginableBentitySpec>(RunningContext);
                 string loginName = loginable.GetString(loginableBentitySpec.LoginNameBfield.EntityFieldName);
-                DataKey userKey = loginable.GetDataKey(loginableBentitySpec.UserBfield.EntityBicite);
 
                 // 登录本地系统
+                ClientManager clientManager = ClientManager.GetInstance(RunningContext.Kernel);
+                // 手机浏览器登录时采用手机浏览器客户端,与 PC 端按客户端分别维持会话
+                IClient client = Request.Support.IsMobile
+                                    ? (IClient)clientManager.Get<MobileBrowserClient>()
+                                    : (IClient)clientManager.Get<PcBrowserClient>();
                 // 注册会话
                 Identity identity = null;
                 Transact("注册会话", trc =>
                 {
-                    identity = Service<IIdentityService>().CreateByLoginable(trc, HttpContext.Request.Client, loginable.Id, loginName, userKey);
+                    identity = Service<IIdentityService>().Login(trc,
+                        loginable.Id,
+                        clientManager.Get(client.Key),
+                        string.Empty,
+                        true,
+                        false,
+                        Request.Ip,
+                        Request.IsLocal);
                 });
                 // 写入Cookie
                 WebConfiguration.GetCurrent(Kernel).Authentication.SetIdentityCookie(HttpContext, identity.Id);

@@ -1,4 +1,4 @@
-﻿/**
+/**
 多选引用单表字段编辑
 @class $.MultiBiciteBfieldInput
 */
@@ -140,7 +140,7 @@
                 },
                 // 设置当前值（由弹出页面选中数据时调用）
                 set: function (json) {
-                    //Ea.log(json);
+                    //log.debug(json);
                     addItem(json);
                     // 刷新
                     renderView(jsonValues);

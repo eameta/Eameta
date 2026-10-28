@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,7 +39,7 @@ namespace Ea.Web.Deployment
             {
                 // 找不到导入进度，视为导入未完成
                 // 因为导入是异步执行的，可能获取进度的时候，导入尚未开始
-                return new JsonDictionary().Add("isCompleted", false).ToString();
+                return new JsonObject().AddValue("isCompleted", false).ToJsonString();
             }
 
             JsonArray logs = new JsonArray();
@@ -49,9 +49,9 @@ namespace Ea.Web.Deployment
                 logs.Add(log);
             }
 
-            return new JsonDictionary().Add("isCompleted", progress.IsCompleted)
+            return new JsonObject().AddValue("isCompleted", progress.IsCompleted)
                                 .Add("logs", logs)
-                                .ToString();
+                                .ToJsonString();
         }
     }
 }

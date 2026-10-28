@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -56,6 +56,15 @@ namespace Ea.Data.Expressive
         /// <summary>
         /// 
         /// </summary>
+        /// <returns></returns>
+        public string GetTargetEntityName()
+        {
+            return Target.As<StringExpression>().Value;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public Expression Condition
         {
             get { return Children[1]; }
@@ -97,18 +106,30 @@ namespace Ea.Data.Expressive
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="parent"></param>
+        /// <returns></returns>
+        private ExpressionResource CreateExpressionResource4Condition(IRunningContext runningContext, ExpressionResource parent)
+        {
+            string targetEntityName = GetTargetEntityName();
+
+            ExpressionResource expressionResource = new(parent);
+            VariableExpressionResourceProvider variableExpressionResourceProvider = CreateVariableExpressionResourceProvider(runningContext, targetEntityName, parent);
+            expressionResource.Providers.Add(variableExpressionResourceProvider);
+            expressionResource.Queriables.Set(variableExpressionResourceProvider.VariableSourceGlobalName);
+
+            return expressionResource;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
         /// <param name="resultType"></param>
         /// <returns></returns>
         protected override object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType)
         {
-            string targetEntityName = Target.Evaluate<string>(runningContext, expressionContext);
-
-            ExpressionResource queryExpressionResource = new ExpressionResource(expressionContext.Resource);
-            VariableExpressionResourceProvider variableExpressionResourceProvider = CreateVariableExpressionResourceProvider(runningContext, targetEntityName, queryExpressionResource);
-            queryExpressionResource.Providers.Add(variableExpressionResourceProvider);
-            queryExpressionResource.Queriables.Set(variableExpressionResourceProvider.VariableSourceGlobalName);
-
+            ExpressionResource queryExpressionResource = CreateExpressionResource4Condition(runningContext, expressionContext.Resource);
             ExpressionContext queryExpressionContext = new ExpressionContext(expressionContext, queryExpressionResource);
 
             ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(queryExpressionContext, false);
@@ -130,6 +151,36 @@ namespace Ea.Data.Expressive
 
             return result ?? 0;
         }
+
+        #region 高级轮询
+
+        /// <summary>
+        /// 高级轮询
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="handler"></param>
+        /// <returns></returns>
+        protected override bool RecurseImpl(IRunningContext runningContext, ExpressionResource expressionResource, Func<IRunningContext, ExpressionResource, Expression, bool> handler)
+        {
+            bool result = handler(runningContext, expressionResource, this);
+            if (!result)
+            {
+                return false;
+            }
+
+            result = Target.Recurse(runningContext, expressionResource, handler);
+            if (!result)
+            {
+                return false;
+            }
+
+            // 转换表达式资源
+            ExpressionResource conditionExpressionResource = CreateExpressionResource4Condition(runningContext, expressionResource);
+            return Condition.Recurse(runningContext, conditionExpressionResource, handler);
+        }
+
+        #endregion
 
         /// <summary>
         /// 创建供条件使用的表达式资源

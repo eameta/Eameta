@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -44,10 +44,10 @@ public abstract class BatchProcessing
 
         RunInfo.Id = Id;
         RunInfo.Comment = Comment;
-        RunInfo.PrepareStart = data.GetDateTime(spec.PrepareStartBfield.EntityFieldName);
-        RunInfo.PrepareEnd = data.GetDateTime(spec.PrepareEndBfield.EntityFieldName);
-        RunInfo.Start = data.GetDateTime(spec.StartBfield.EntityFieldName);
-        RunInfo.End = data.GetDateTime(spec.EndBfield.EntityFieldName);
+        RunInfo.PrepareStart = data.GetDateTimeOffset(spec.PrepareStartBfield.EntityFieldName);
+        RunInfo.PrepareEnd = data.GetDateTimeOffset(spec.PrepareEndBfield.EntityFieldName);
+        RunInfo.Start = data.GetDateTimeOffset(spec.StartBfield.EntityFieldName);
+        RunInfo.End = data.GetDateTimeOffset(spec.EndBfield.EntityFieldName);
         RunInfo.IgnoreItemError = data.GetBoolean(spec.IgnoreItemErrorBfield.EntityFieldName);
         RunInfo.IsError = data.GetBoolean(spec.IsErrorBfield.EntityFieldName);
         RunInfo.ErrorMsg = data.GetString(spec.ErrorMsgBfield.EntityFieldName);
@@ -117,7 +117,7 @@ public abstract class BatchProcessing
         }
         else
         {
-            TimeSpan timeconsuming = GetTimeconsuming(DateTime.Now, RunInfo.Start);
+            TimeSpan timeconsuming = GetTimeconsuming(DateTimeOffset.Now, RunInfo.Start);
             builder.Append("已用时 ").Append(Formatter.TimeSpanWithColon(timeconsuming));
             if (RunInfo.ItemCompletedCount > 0)
             {
@@ -134,7 +134,7 @@ public abstract class BatchProcessing
     /// <param name="dt1"></param>
     /// <param name="dt1"></param>
     /// <returns></returns>
-    private static TimeSpan GetTimeconsuming(DateTime dt1, DateTime dt2)
+    private static TimeSpan GetTimeconsuming(DateTimeOffset dt1, DateTimeOffset dt2)
     {
         TimeSpan timeSpan = dt1 - dt2;
         if (timeSpan.Ticks < 0)
@@ -172,12 +172,12 @@ public abstract class BatchProcessing
             {
                 // 用第一个子项
                 RunInfo.CurrentItem = RunInfo.FirstItem;
-                RunInfo.Start = DateTime.Now;
+                RunInfo.Start = DateTimeUtil.NowOffset();
             }
             BatchProcessingItemBentitySpec itemBentitySpec = BentitySpec.Get<BatchProcessingItemBentitySpec>(runningContext);
             Edata data = Inquiry.Get(runningContext, itemBentitySpec.EntityName, RunInfo.CurrentItem);
             taskItem = new BatchProcessingItem(itemBentitySpec, data);
-            taskItem.Start = DateTimeUtil.Now();
+            taskItem.Start = DateTimeUtil.NowOffset();
         }
         catch (Exception ex)
         {
@@ -222,7 +222,7 @@ public abstract class BatchProcessing
         {
             stopwatch.Stop();
 
-            taskItem.End = DateTimeUtil.Now();
+            taskItem.End = DateTimeUtil.NowOffset();
             taskItem.IsCompleted = true;
             if (stopwatch.ElapsedMilliseconds < Int32.MaxValue)
             {
@@ -237,7 +237,7 @@ public abstract class BatchProcessing
             RunInfo.ItemCompletedCount++;
             if (RunInfo.CurrentItem.IsEmpty)
             {
-                RunInfo.End = DateTimeUtil.Now();
+                RunInfo.End = DateTimeUtil.NowOffset();
             }
             Save(runningContext);
         }

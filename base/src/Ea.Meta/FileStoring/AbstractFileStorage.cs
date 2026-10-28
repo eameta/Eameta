@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -382,7 +382,7 @@ namespace Ea.FileStoring
             baseDirectory = FileStoringConfigurationSection.GetCurrent() == null ? FileStoringConfigurationSection.DEFAULT_DIRECTORY : FileStoringConfigurationSection.GetCurrent().Directory;
             if (!Path.IsPathRooted(baseDirectory))
             {
-                baseDirectory = Path.Combine(Util.GetConfigDirectory(), baseDirectory);
+                baseDirectory = Path.Combine(Util.GetBaseDirectory(), baseDirectory);
             }
             baseDirectory = Path.Combine(baseDirectory, Plain.Serialize(Disk.Key));
 

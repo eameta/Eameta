@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -57,7 +57,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// 参数数量（>0表示参数无限，-1表示参数为0至无限；-2表示参数为1至无限）
+        /// 固定参数数量（<0表示参数无限，-1表示参数为0至无限；-2表示参数为1至无限）
         /// </summary>
         public int ArgCount
         {
@@ -66,7 +66,7 @@ namespace Ea.Expressive
         } = -1;
 
         /// <summary>
-        /// 参数的可选数量，即存在末尾参数可选参数，该参数的数量
+        /// 可选参数数量，即存在末尾参数可选参数，该参数的数量
         /// </summary>
         public int ArgOptional
         {

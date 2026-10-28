@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -41,21 +41,25 @@ namespace Ea.Data
                 // 自动编号字段
                 foreach (AutoNumberBfield autoNumberBfield in bentity.GetFields<AutoNumberBfield>())
                 {
-                    if (!autoNumberBfield.EntityField.Unique)
+                    if (autoNumberBfield.EntityField.Unique || bentity.Entity.TokenFieldName == autoNumberBfield.EntityFieldName)
                     {
-                        // 没有唯一约束时，添加索引
-                        EntityIndex entityIndex = new EntityIndex(true)
-                        {
-                            EntityName = bentity.EntityName
-                        };
-                        entityIndex.Fields.Add(new EntityIndexField()
-                        {
-                            FieldName = autoNumberBfield.EntityField.Name
-                        });
-                        entityIndex.SetSourceKey(MetaUtil.BuildKey(autoNumberBfield));
-                        entityIndex.ModelComment = "由自动编号字段自动生成";
-                        indexes.Add(entityIndex);
+                        // 唯一约束时，已经有索引，不用重复添加
+                        // 自动编号同时是标志时，也不用重复添加
+                        continue;
                     }
+
+                    EntityIndex entityIndex = new EntityIndex(true)
+                    {
+                        EntityName = bentity.EntityName
+                    };
+                    entityIndex.Fields.Add(new EntityIndexField()
+                    {
+                        FieldName = autoNumberBfield.EntityField.Name
+                    });
+                    entityIndex.SetSourceKey(MetaUtil.BuildKey(autoNumberBfield));
+                    entityIndex.ModelComment = "由自动编号字段自动生成";
+                    indexes.Add(entityIndex);
+
                 }
             }
             return indexes;

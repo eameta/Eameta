@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ namespace Ea.Web.UI
     /// <summary>
     /// 
     /// </summary>
-    public abstract class AbstractTreeControl : AbstractHtmlContainerElementControl, IRepeatableControl, INamingContainer
+    public abstract class AbstractTreeControl : AbstractHtmlContainerElementControl, IRepeatableControl, IDataControl, INamingContainer
     {
         private Action<IRunningContext, ControlCollection, int> cloningHandler;
         private int latestPostBackGroupCount = Int32.MinValue;
@@ -102,7 +102,7 @@ namespace Ea.Web.UI
         /// <summary>
         /// 树节点数据类型，必须是实现了 <see cref="ITree"/> 接口的数据类型
         /// </summary>
-        [PropertyDesigner(DataType2 = typeof(Type), Data1 = typeof(ITree))]
+        [PropertyDesigner(DataType2 = typeof(Type), Data1 = typeof(ITree), Data2 = typeof(TreeDataTypePredict))]
         public Type TreeDataType
         {
             get;
@@ -129,19 +129,34 @@ namespace Ea.Web.UI
         /// <summary>
         /// 是否忽略根节点
         /// </summary>
+        [XmlIgnoreValue(true)]
         public bool IgnoreRoot
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
+        /// 初始展开层级
+        /// </summary>
+        public Expression InitialOpenLevel
         {
             get;
             set;
         }
 
         /// <summary>
-        /// 初始展开层级
+        /// 
         /// </summary>
-        public int InitialOpenLevel
+        /// <returns></returns>
+        protected int GetInitialOpenLevel()
         {
-            get;
-            set;
+            if (Expression.IsNullOrEmpty(InitialOpenLevel))
+            {
+                return 0;
+            }
+
+            return InitialOpenLevel.Evaluate<int>(RunningContext, CreateExpressionContext());
         }
 
         /// <summary>
@@ -306,6 +321,32 @@ namespace Ea.Web.UI
             if (!prodromal)
             {
                 base.CollectControl(prodromal);
+            }
+        }
+
+        /// <summary>
+        /// 树形数据类型
+        /// </summary>
+        private sealed class TreeDataTypePredict : IPredictObjectWithDataResource
+        {
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="dataResource"></param>
+            /// <param name="data"></param>
+            /// <returns></returns>
+            bool IPredictObjectWithDataResource.Predict(DataResource dataResource, object data)
+            {
+                var enumerator = dataResource.Items.GetRecursiveEnumerator();
+                while (enumerator.MoveNext())
+                {
+                    var item = enumerator.Current;
+                    if (item.Type.IsAssignableFrom((Type)data))
+                    {
+                        return true;
+                    }
+                }
+                return false;
             }
         }
     }

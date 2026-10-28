@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -28,7 +28,7 @@ using System.Text;
 namespace Ea.Data
 {
     /// <summary>
-    /// ÊµÌå×Ö¶Î
+    /// å®ä½“å­—æ®µ
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("8ed77403-695e-42eb-a5cc-fe75a84064d9")] //0374d78e5e69eb42a5ccfe75a84064d9
@@ -36,7 +36,7 @@ namespace Ea.Data
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private object initialValue;
+        private object initialObjectValue;
         private bool isUpdatingWithOffset;
         private string uniqueName;
         private IList<string> uniqueFieldNames;
@@ -66,11 +66,11 @@ namespace Ea.Data
         /// </summary>
         public object InitialObjectValue
         {
-            get { return initialValue; }
+            get { return initialObjectValue; }
         }
 
         /// <summary>
-        /// ³õÊ¼Öµ
+        /// åˆå§‹å€¼
         /// </summary>
         [XmlIgnoreValue("")]
         public string InitialValue
@@ -80,7 +80,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ²ÉÓÃÆ«ÒÆ¸üĞÂ·½Ê½£¨Ö»ÄÜÓÃÓÚÊıÖµ×Ö¶Î£©
+        /// æ˜¯å¦é‡‡ç”¨åç§»æ›´æ–°æ–¹å¼ï¼ˆåªèƒ½ç”¨äºæ•°å€¼å­—æ®µï¼‰
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool IsUpdatingWithOffset
@@ -90,7 +90,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÔÚ¸üĞÂÊÇ¼ì²éÊı¾İ°æ±¾£¨±íµ¥ÓĞ°æ±¾ºÅÊ±£¬¼ì²é°æ±¾ºÅ£¬ÎŞ°æ±¾ºÅÊ±£¬¼ì²é¾ÉÊı¾İ£©
+        /// æ˜¯å¦åœ¨æ›´æ–°æ˜¯æ£€æŸ¥æ•°æ®ç‰ˆæœ¬ï¼ˆè¡¨å•æœ‰ç‰ˆæœ¬å·æ—¶ï¼Œæ£€æŸ¥ç‰ˆæœ¬å·ï¼Œæ— ç‰ˆæœ¬å·æ—¶ï¼Œæ£€æŸ¥æ—§æ•°æ®ï¼‰
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool IsUpdatingWithCheckVersion
@@ -99,10 +99,10 @@ namespace Ea.Data
             set;
         }
 
-        #region Î¨Ò»Ô¼ÊøÏà¹ØÊôĞÔ¼°·½·¨
+        #region å”¯ä¸€çº¦æŸç›¸å…³å±æ€§åŠæ–¹æ³•
 
         /// <summary>
-        /// Î¨Ò»Ô¼Êø
+        /// å”¯ä¸€çº¦æŸ
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool Unique
@@ -112,7 +112,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»Ô¼Êø²¹³ä³ÉÔ±¼¯ºÏ
+        /// å”¯ä¸€çº¦æŸè¡¥å……æˆå‘˜é›†åˆ
         /// </summary>
         public string[] UniquePartners
         {
@@ -121,7 +121,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡Î¨Ò»Ô¼ÊøÃû£¨¸ù¾İ±íÃûºÍ³ÉÔ±Ãû¼ÆËãHash£©
+        /// è·å–å”¯ä¸€çº¦æŸåï¼ˆæ ¹æ®è¡¨åå’Œæˆå‘˜åè®¡ç®—Hashï¼‰
         /// </summary>
         /// <returns></returns>
         public string GetUniqueName()
@@ -147,7 +147,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡Î¨Ò»×Ö¶Î³ÉÔ±£¨°üÀ¨×ÔÉí£©
+        /// è·å–å”¯ä¸€å­—æ®µæˆå‘˜ï¼ˆåŒ…æ‹¬è‡ªèº«ï¼‰
         /// </summary>
         /// <returns></returns>
         public IList<string> GetUniqueFieldNames()
@@ -180,7 +180,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»Ô¼ÊøÊÇ·ñ¼ì²é
+        /// å”¯ä¸€çº¦æŸæ˜¯å¦æ£€æŸ¥
         /// </summary>
         public bool UniqueIsChecked
         {
@@ -189,7 +189,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»Ô¼Êø¼ì²éÊ±¼ä
+        /// å”¯ä¸€çº¦æŸæ£€æŸ¥æ—¶é—´
         /// </summary>
         public DateTime UniqueCheckedAt
         {
@@ -198,7 +198,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»Ô¼ÊøÒÑ½¨Á¢µ½Êı¾İ¿â
+        /// å”¯ä¸€çº¦æŸå·²å»ºç«‹åˆ°æ•°æ®åº“
         /// </summary>
         public bool UniqueIsCreated
         {
@@ -207,7 +207,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»Ô¼Êø´´½¨Òì³£
+        /// å”¯ä¸€çº¦æŸåˆ›å»ºå¼‚å¸¸
         /// </summary>
         public Exception UniqueException
         {
@@ -217,10 +217,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ×Ö·û´®Ïà¹ØÊôĞÔºÍ·½·¨
+        #region å­—ç¬¦ä¸²ç›¸å…³å±æ€§å’Œæ–¹æ³•
 
         /// <summary>
-        /// ÊÇ·ñÈ¥µôÊ×Î²¿Õ°×£¨Ö»Õë¶Ô¶ÌÎÄ±¾£©
+        /// æ˜¯å¦å»æ‰é¦–å°¾ç©ºç™½ï¼ˆåªé’ˆå¯¹çŸ­æ–‡æœ¬ï¼‰
         /// </summary>
         [XmlIgnoreValue(true)]
         public bool IsTrim
@@ -230,7 +230,7 @@ namespace Ea.Data
         } = true;
 
         /// <summary>
-        /// ×Ö·û¹ıÂËÆ÷ÀàĞÍ£¬Èç×Ö·û´®ÀàĞÍ¶Ô·Ç·¨×Ö·ûµÄ¹ıÂË£¬Ä¬ÈÏ¶Ô¶Ì×Ö·û´®½øĞĞ¹ıÂË£¬Ò²¿ÉÒÔµ¥¶ÀÈ¥µô¹ıÂË»òÉè¼Æ²ãÃæÈ«¾ÖÈ¥µô¹ıÂË
+        /// å­—ç¬¦è¿‡æ»¤å™¨ç±»å‹ï¼Œå¦‚å­—ç¬¦ä¸²ç±»å‹å¯¹éæ³•å­—ç¬¦çš„è¿‡æ»¤ï¼Œé»˜è®¤å¯¹çŸ­å­—ç¬¦ä¸²è¿›è¡Œè¿‡æ»¤ï¼Œä¹Ÿå¯ä»¥å•ç‹¬å»æ‰è¿‡æ»¤æˆ–è®¾è®¡å±‚é¢å…¨å±€å»æ‰è¿‡æ»¤
         /// </summary>
         public Type CharInputFilterType
         {
@@ -239,7 +239,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ×Ö·û¹ıÂËÆ÷
+        /// å­—ç¬¦è¿‡æ»¤å™¨
         /// </summary>
         [XmlIgnore]
         public ICharFilter CharInputFilter
@@ -249,7 +249,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¹ıÂË×Ö·û
+        /// è¿‡æ»¤å­—ç¬¦
         /// </summary>
         /// <param name="chars"></param>
         /// <returns></returns>
@@ -260,7 +260,7 @@ namespace Ea.Data
                 return chars;
             }
 
-            // µÚÒ»´Î±éÀú£º¼ì²éÊÇ·ñÓĞÎŞĞ§×Ö·û£¬²¢Í³¼ÆÓĞĞ§×Ö·ûÊı
+            // ç¬¬ä¸€æ¬¡éå†ï¼šæ£€æŸ¥æ˜¯å¦æœ‰æ— æ•ˆå­—ç¬¦ï¼Œå¹¶ç»Ÿè®¡æœ‰æ•ˆå­—ç¬¦æ•°
             int validCount = 0;
             bool hasInvalid = false;
             for (int i = 0; i < chars.Length; i++)
@@ -278,7 +278,7 @@ namespace Ea.Data
             if (!hasInvalid)
                 return chars;
 
-            const int MaxStackAlloc = 256; // ×Ö·û´®Ğ¡ÓÚÕâ¸öÖµÊ±£¬±ÜÃâ¶Ñ·ÖÅä
+            const int MaxStackAlloc = 256; // å­—ç¬¦ä¸²å°äºè¿™ä¸ªå€¼æ—¶ï¼Œé¿å…å †åˆ†é…
 
             if (chars.Length <= MaxStackAlloc)
             {
@@ -298,7 +298,7 @@ namespace Ea.Data
             }
             else
             {
-                // µÚ¶ş´Î±éÀú£º¹¹½¨½á¹û×Ö·û´®
+                // ç¬¬äºŒæ¬¡éå†ï¼šæ„å»ºç»“æœå­—ç¬¦ä¸²
                 return String.Create(validCount, chars, (span, source) =>
                 {
                     int writeIndex = 0;
@@ -316,8 +316,41 @@ namespace Ea.Data
 
         #endregion
 
+        #region å°æ•°èˆå…¥æ–¹å¼çš„å±æ€§å’Œæ–¹æ³•
+
         /// <summary>
-        /// ÊÇ·ñÎª³¤Êı¾İ
+        /// å°æ•°èˆå…¥æ–¹å¼ï¼Œä¸ºç©ºæ—¶é‡‡ç”¨å…¨å±€è®¾ç½®ï¼ˆGlobal.DecimalRoundingï¼‰
+        /// </summary>
+        [XmlIgnoreValue(null)]
+        public DecimalRounding? Rounding
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// å®é™…ç”Ÿæ•ˆçš„å°æ•°èˆå…¥æ–¹å¼ï¼ˆå­—æ®µçº§è®¾ç½®ä¼˜å…ˆï¼Œå…¶æ¬¡å…¨å±€è®¾ç½®ï¼Œæœ€åä¸ºå¹³å°é»˜è®¤çš„é“¶è¡Œå®¶èˆå…¥ï¼‰
+        /// </summary>
+        [XmlIgnore]
+        public DecimalRounding EffectiveRounding
+        {
+            get { return Rounding ?? GlobalRounding; }
+        }
+
+        /// <summary>
+        /// å…¨å±€çš„å°æ•°èˆå…¥æ–¹å¼ï¼ˆå­—æ®µçº§æœªè®¾ç½®èˆå…¥æ–¹å¼æ—¶ç”Ÿæ•ˆï¼‰ï¼Œåˆå§‹å€¼ä¸ºå¹³å°é»˜è®¤çš„é“¶è¡Œå®¶èˆå…¥
+        /// </summary>
+        [XmlIgnore]
+        public DecimalRounding GlobalRounding
+        {
+            get;
+            private set;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// æ˜¯å¦ä¸ºé•¿æ•°æ®
         /// </summary>
         [XmlIgnore]
         public bool IsLob
@@ -327,7 +360,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ç¿ÖÆÖ§³Ö¶àĞĞÊäÈë£¨Ò»°ãÓÃÓÚ¶ÌÎÄ±¾£¬³¤Êı¾İÄ¬ÈÏÖ§³Ö£©
+        /// å¼ºåˆ¶æ”¯æŒå¤šè¡Œè¾“å…¥ï¼ˆä¸€èˆ¬ç”¨äºçŸ­æ–‡æœ¬ï¼Œé•¿æ•°æ®é»˜è®¤æ”¯æŒï¼‰
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool ForceMultiple
@@ -337,7 +370,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇ¶àĞĞÊäÈë
+        /// æ˜¯å¦æ˜¯å¤šè¡Œè¾“å…¥
         /// </summary>
         /// <returns></returns>
         public bool IsMultiple()
@@ -346,7 +379,46 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ±í´ïÊ½£¨×Ö¶Î¿ÉÄÜÊÇ±í´ïÊ½£¬±ÈÈçÊÓÍ¼£©
+        /// åŒæ­¥å­˜å‚¨å®ä½“å­—æ®µå
+        /// </summary>
+        [XmlIgnoreValue("")]
+        public string LinkedFieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// åŒæ­¥å­˜å‚¨å®ä½“å­—æ®µ
+        /// </summary>
+        [XmlIgnore]
+        public EntityField LinkedField
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// åŒæ­¥å­˜å‚¨æºå­—æ®µ
+        /// </summary>
+        [XmlIgnore]
+        public EntityField LinkedByField
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// çŸ­é”®ï¼ˆé¢å‘AIæš´éœ²ï¼Œéšè—çœŸå®åˆ—åï¼‰
+        /// </summary>
+        public string ShortKey
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// è¡¨è¾¾å¼ï¼ˆå­—æ®µå¯èƒ½æ˜¯è¡¨è¾¾å¼ï¼Œæ¯”å¦‚è§†å›¾ï¼‰
         /// </summary>
         public Expression Expression
         {
@@ -355,7 +427,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡±í´ïÊ½£¬¼´×Ö¶ÎµÄ±í´ïÊ½ĞÎÊ½
+        /// è·å–è¡¨è¾¾å¼ï¼Œå³å­—æ®µçš„è¡¨è¾¾å¼å½¢å¼
         /// </summary>
         /// <returns></returns>
         public Expression ToExpression()
@@ -375,7 +447,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÓÍ¼ÊÇ·ñº¬ÓĞ¾ÛºÏ
+        /// è§†å›¾æ˜¯å¦å«æœ‰èšåˆ
         /// </summary>
         public bool HasAggregation
         {
@@ -384,7 +456,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ×Ö¶Î¼¯ºÏÖĞµÄË÷ÒıºÅ
+        /// å­—æ®µé›†åˆä¸­çš„ç´¢å¼•å·
         /// </summary>
         [XmlIgnore]
         public int Index
@@ -476,47 +548,93 @@ namespace Ea.Data
         /// <param name="entityConfigurator"></param>
         internal override void Initialize(IRunningContext runningContext, EntityConfigurator entityConfigurator)
         {
-            fields = new List<EntityField>() { this }.AsReadOnly();
+            try
+            {
+                fields = new List<EntityField>() { this }.AsReadOnly();
 
-            if (Expression != null)
-            {
-                HasAggregation = DataExpression.CheckAggregation(Expression);
-            }
-            IsLob = entityConfigurator.DaoFactory.Driver.DataTypes.IsBlob(DataType);
-
-            // ³õÊ¼Öµ
-            if (String.IsNullOrEmpty(InitialValue))
-            {
-                initialValue = DataType.DefaultValue;
-            }
-            else
-            {
-                initialValue = runningContext.Kernel.Plain.Deserialize(DataType.NetType, InitialValue);
-            }
-
-            // ×Ö·ûÊäÈë¹ıÂËÆ÷
-            if (DataType is StringType)
-            {
-                // ÕâÀïµ÷ÓÃÈÎºÎ·şÎñ¶¼»áµ¼ÖÂÑ­»·ÒÀÀµ£¬Òò´Ë±ØĞë½øĞĞÏÈ¾öÌõ¼şÅĞ¶Ï
-                // Èç¹ûÊÇÔªÊı¾İÏà¹ØµÄ±í£¬¶¼²»ÔÊĞíµ÷ÓÃÈÎºÎ·şÎñ
-                if (!Parent.IsMetaStorage && !runningContext.Kernel.Properties.ConfigurationSection.UnitTest)
+                if (Expression != null)
                 {
-                    Type charInputFilterType = CharInputFilterType;
-                    if (charInputFilterType == null)
-                    {
-                        if (IsMultiple())
-                        {
-                            // ¶àĞĞÊäÈëµÄÎÄ±¾Ä¬ÈÏ²»¹ıÂË
-                            charInputFilterType = typeof(NoneCharFilter);
-                        }
-                        else
-                        {
-                            // µ¥ĞĞÎÄ±¾²ÉÓÃÈ«¾ÖµÄ±í×Ö·ûÊäÈë¹ıÂËÆ÷£¬¸ÃÈ«¾ÖÉèÖÃµÄÄ¬ÈÏÖµÎª¹ıÂË
-                            charInputFilterType = runningContext.Service<IGlobalService>().Model.EdataCharInputFilterType;
-                        }
-                    }
-                    CharInputFilter = CharFilterManager.GetInstance(runningContext.Kernel).Get(charInputFilterType?? typeof(NoneCharFilter));
+                    HasAggregation = DataExpression.CheckAggregation(Expression);
                 }
+                IsLob = entityConfigurator.DaoFactory.Driver.DataTypes.IsBlob(DataType);
+
+                // åˆå§‹å€¼
+                ReparseInitialValue(runningContext);
+
+                // å­—ç¬¦è¾“å…¥è¿‡æ»¤å™¨
+                if (DataType is StringType)
+                {
+                    // è¿™é‡Œè°ƒç”¨ä»»ä½•æœåŠ¡éƒ½ä¼šå¯¼è‡´å¾ªç¯ä¾èµ–ï¼Œå› æ­¤å¿…é¡»è¿›è¡Œå…ˆå†³æ¡ä»¶åˆ¤æ–­
+                    // å¦‚æœæ˜¯å…ƒæ•°æ®ç›¸å…³çš„è¡¨ï¼Œéƒ½ä¸å…è®¸è°ƒç”¨ä»»ä½•æœåŠ¡
+                    if (!Parent.IsMetaStorage && !runningContext.Kernel.Properties.ConfigurationSection.UnitTest)
+                    {
+                        Type charInputFilterType = CharInputFilterType;
+                        if (charInputFilterType == null)
+                        {
+                            if (IsMultiple())
+                            {
+                                // å¤šè¡Œè¾“å…¥çš„æ–‡æœ¬é»˜è®¤ä¸è¿‡æ»¤
+                                charInputFilterType = typeof(NoneCharFilter);
+                            }
+                            else
+                            {
+                                // å•è¡Œæ–‡æœ¬é‡‡ç”¨å…¨å±€çš„è¡¨å­—ç¬¦è¾“å…¥è¿‡æ»¤å™¨ï¼Œè¯¥å…¨å±€è®¾ç½®çš„é»˜è®¤å€¼ä¸ºè¿‡æ»¤
+                                charInputFilterType = runningContext.Service<IGlobalService>().Model.EdataCharInputFilterType;
+                            }
+                        }
+                        CharInputFilter = CharFilterManager.GetInstance(runningContext.Kernel).Get(charInputFilterType ?? typeof(NoneCharFilter));
+                    }
+                }
+
+                // å°æ•°èˆå…¥æ–¹å¼ï¼ˆå­—æ®µçº§æœªè®¾ç½®æ—¶é‡‡ç”¨å…¨å±€è®¾ç½®ï¼Œå…¨å±€è®¾ç½®çš„é»˜è®¤å€¼ä¸ºé“¶è¡Œå®¶èˆå…¥ï¼‰
+                if (!Rounding.HasValue && !Parent.IsMetaStorage && !runningContext.Kernel.Properties.ConfigurationSection.UnitTest)
+                {
+                    // è¿™é‡Œè°ƒç”¨ä»»ä½•æœåŠ¡éƒ½ä¼šå¯¼è‡´å¾ªç¯ä¾èµ–ï¼Œå› æ­¤å¿…é¡»è¿›è¡Œå…ˆå†³æ¡ä»¶åˆ¤æ–­
+                    // å¦‚æœæ˜¯å…ƒæ•°æ®ç›¸å…³çš„è¡¨ï¼Œéƒ½ä¸å…è®¸è°ƒç”¨ä»»ä½•æœåŠ¡
+                    GlobalRounding = runningContext.Service<IGlobalService>().Model.DecimalRounding;
+                }
+
+                if (!string.IsNullOrEmpty(LinkedFieldName))
+                {
+                    LinkedField = Parent.Fields[LinkedFieldName];
+                    LinkedField.LinkedByField = this;
+                }
+            }
+            catch(Exception ex)
+            {
+                throw new EntityException($"åˆå§‹åŒ–{Parent.Name}.{Name}å®ä½“å­—æ®µå‡ºé”™ã€‚", ex);
+            }
+        }
+
+        /// <summary>
+        /// æŒ‰å½“å‰ DataType è§£æåˆå§‹å€¼ï¼Œç»“æœå­˜å…¥ InitialObjectValueã€‚
+        ///
+        /// å­—æ®µå®šä¹‰çš„æ•°æ®ç±»å‹å¯èƒ½åœ¨ EntityField.Initialize ä¹‹åè¢«çº æ­£ï¼ˆå¦‚å†å² DateTime å®šä¹‰è¢«çº æ­£ä¸º DateTimeOffsetï¼‰ï¼Œ
+        /// æ­¤æ—¶å¿…é¡»é‡æ–°è°ƒç”¨æœ¬æ–¹æ³•ï¼Œå¦åˆ™ InitialObjectValue ä¼šåœç•™åœ¨æ—§ç±»å‹çš„å€¼ä¸Šï¼ˆå¦‚ DateTimeï¼‰ï¼Œ
+        /// è¿›è€Œå¯¼è‡´å†™å…¥ï¼ˆé©±åŠ¨æœŸæœ› DateTimeOffsetï¼‰ä¸ç”Ÿæˆåˆ—é»˜è®¤å€¼æ—¶å‡ºé”™ã€‚
+        /// </summary>
+        /// <param name="runningContext"></param>
+        internal void ReparseInitialValue(IRunningContext runningContext)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(InitialValue))
+                {
+                    initialObjectValue = DataType.DefaultValue;
+                }
+                else
+                {
+                    initialObjectValue = runningContext.Kernel.Plain.Deserialize(DataType.NetType, InitialValue);
+                }
+            }
+            catch (Exception)
+            {
+                // æ–‡æœ¬ä»æ˜¯æ—§ç±»å‹çš„å†™æ³•æ—¶ï¼ˆå¦‚å†å² DateTime å€¼åœ¨æœ¬åœ°æ—¶åŒºæ¢ç®—åè¶Šç•Œï¼‰ï¼Œ
+                // é€€å›æŒ‰æ—§å€¼åšç±»å‹å½’ä¸€ï¼Œä¿è¯ InitialObjectValue çš„ç±»å‹ä¸å½“å‰ DataType ä¸€è‡´ï¼›
+                // å½’ä¸€å¤±è´¥åˆ™å›è½åˆ°è¯¥ç±»å‹çš„é»˜è®¤å€¼ã€‚
+                initialObjectValue = initialObjectValue == null
+                    ? DataType.DefaultValue
+                    : DataType.Regular(initialObjectValue);
             }
         }
 
@@ -529,7 +647,7 @@ namespace Ea.Data
         {
             try
             {
-                return value == null ? InitialObjectValue : DataType.Regular(value);
+                return value == null ? InitialObjectValue : DataType.Regular(value, EffectiveRounding);
             }
             catch (Exception ex)
             {
@@ -537,9 +655,9 @@ namespace Ea.Data
             }
         }
 
-        #region ±í´ïÊ½
+        #region è¡¨è¾¾å¼
 
-        #region µÈÓÚ
+        #region ç­‰äº
 
         /// <summary>
         /// 
@@ -598,7 +716,7 @@ namespace Ea.Data
 
         #endregion
 
-        #region ²»µÈÓÚ
+        #region ä¸ç­‰äº
 
         /// <summary>
         /// 

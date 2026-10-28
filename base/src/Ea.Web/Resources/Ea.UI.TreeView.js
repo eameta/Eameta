@@ -1,4 +1,4 @@
-﻿
+
 /**
 树形控件
 @class $.treeView
@@ -15,7 +15,7 @@
          status[coord] = isOpen;
          Ea.Pages.setRunStat(ownerId, 'status', status);
          //#if DEBUG
-         Ea.log('$.treeView ' + ownerId + ' set status : ' + Ea.stringify(status) + '.');
+         log.debug('$.treeView ' + ownerId + ' set status : ' + Ea.stringify(status) + '.');
          //#endif
       }
 
@@ -40,13 +40,13 @@
 
       // 侦听鼠标单击事件，采用事件上提的方式
       treeView.click(function (event) {
-         //Ea.log(event);
+         //log.debug(event);
          // 仅响应在切换图标上的单击事件
          // 向上找到节点所在的table
          var toggleIcon = $(event.target),
              table = toggleIcon.parents('td.trl-i').parents('table[ea-coord]');
          //#if DEBUG
-         //Ea.log(event.srcElement);
+         //log.debug(event.srcElement);
          //#endif
          if (table.length === 0) return;
          var coord = table.attr('ea-coord'),
@@ -60,7 +60,7 @@
          if (!status) return;
 
          //#if DEBUG
-         Ea.log('$.treeView ' + ownerId + ' initialize status : ' + Ea.stringify(status) + '.');
+         log.debug('$.treeView ' + ownerId + ' initialize status : ' + Ea.stringify(status) + '.');
          //#endif
          $.each(status, function (coord, isOpen) {
             var table = treeView.find("table[ea-coord='" + coord + "']");

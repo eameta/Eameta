@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -28,18 +28,7 @@ namespace Ea.PlainSerialization
         /// <returns></returns>
         protected override string Serialize(Kernel kernel, DateTime value)
         {
-            if (value.TimeOfDay == TimeSpan.Zero)
-            {
-                return value.ToString("yyyy-MM-dd");
-            }
-            else if (value.Second == 0)
-            {
-                return value.ToString("yyyy-MM-dd HH:mm");
-            }
-            else
-            {
-                return value.ToString("yyyy-MM-dd HH:mm:ss");
-            }
+            return Plain.Serialize(value);
         }
 
         /// <summary>
@@ -50,7 +39,7 @@ namespace Ea.PlainSerialization
         /// <returns></returns>
         protected override DateTime Deserialize( Kernel kernel, string text )
         {
-            return DateTime.Parse( text );
+            return Plain.InternalDeserializeDateTime(text);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -53,20 +53,20 @@ namespace Ea.Web.Data.Island
             Bentity bentity = runningContext.Service<IBentityService>().Get(data.EntityName);
             ExpressionContext expressionContext = ExpressionContext.Create(runningContext, bentity.ExpressionResource);
             expressionContext.VariableSources.Set(string.Empty, data);
-            JsonDictionary dataFieldsJson = Data[Data.Count - 1].As<JsonDictionary>();
+            JsonObject dataFieldsJson = Data[Data.Count - 1].AsObject();
             // 计算初始值
             Expression deletingPrecondition = Expression.And(createInstruction?.DeletingPrecondition, bentity.DeletingPrecondition);
             if (!Expression.IsNullOrEmpty(deletingPrecondition))
             {
                 bool deletingValue = deletingPrecondition.Evaluate<bool>(runningContext, expressionContext);
-                dataFieldsJson.Add(deletingPrecondition.ToString(), deletingValue);
+                dataFieldsJson.AddValue(deletingPrecondition.ToString(), deletingValue);
             }
             // 计算动态可编辑性
             foreach (Bfield bfield in bentity.Fields)
             {
                 if (bfield.HasEditingDynamicCondition())
                 {
-                    dataFieldsJson.Add("#" + bfield.Name, bfield.GetEditingDynamicCondition().Evaluate<bool>(runningContext, expressionContext));
+                    dataFieldsJson.AddValue("#" + bfield.Name, bfield.GetEditingDynamicCondition().Evaluate<bool>(runningContext, expressionContext));
                 }
             }
         }

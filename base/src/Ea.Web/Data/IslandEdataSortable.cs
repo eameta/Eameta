@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -76,13 +76,13 @@ namespace Ea.Web.Data
         /// 
         /// </summary>
         /// <returns></returns>
-        private JsonDictionary CreateSortableOptions()
+        private JsonObject CreateSortableOptions()
         {
             Entity entity = GetEntity(EntityName);
             if (UsePostBack)
             {
                 // 回发方式
-                return new JsonDictionary()
+                return new JsonObject()
     .Add("update", new JsonValue(@$"function(){{
 var ids = [];
 $('#{ClientId}').children().each(function(){{if($(this).attr('ea-data-id')) ids.push($(this).attr('ea-data-id'));}});
@@ -94,7 +94,7 @@ Ea.pb('{ClientId}','{UniqueId}',JSON.stringify(postData));
             else
             {
                 // 仅数据岛同步方式
-                return new JsonDictionary()
+                return new JsonObject()
                     .Add("update", new JsonValue(@$"function(){{
 var ids = [];
 $('#{ClientId}').children().each(function(){{if($(this).attr('ea-data-id')) ids.push($(this).attr('ea-data-id'));}});
@@ -111,10 +111,10 @@ Ea.Island.reorder({entity.Sn},ids);
         /// <param name="eventArgument"></param>
         async Task IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
         {
-            JsonArray jsonArray = JsonObject.Deserialize(eventArgument).As<JsonArray>();
-            int entitySn = Convert.ToInt32(jsonArray[0].As<JsonValue>().Value);
+            JsonArray jsonArray = JsonNode.Parse(eventArgument).AsArray();
+            int entitySn = Convert.ToInt32(jsonArray[0].AsValue().Value);
 
-            string[] idStrings = jsonArray[1].As<JsonArray>().GetValues<string>();
+            string[] idStrings = jsonArray[1].AsArray().GetValues<string>();
             List<Comb> ids = new(idStrings.Length);
             foreach (string idString in idStrings)
             {

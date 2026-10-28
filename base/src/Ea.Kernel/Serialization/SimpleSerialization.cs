@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,84 +21,9 @@ namespace Ea.Serialization
     {
         private static readonly byte[] EMPTY_BYTES = new byte[0];
 
-        private static readonly Type typeofBoolean;
-        private static readonly Type typeofBooleanArray;
-        private static readonly Type typeofByte;
-        private static readonly Type typeofByteArray;
-        private static readonly Type typeofChar;
-        private static readonly Type typeofCharArray;
-        private static readonly Type typeofDateTime;
-        private static readonly Type typeofDateTimeArray;
-        private static readonly Type typeofDecimal;
-        private static readonly Type typeofDecimalArray;
-        private static readonly Type typeofDouble;
-        private static readonly Type typeofDoubleArray;
-        private static readonly Type typeofComb;
-        private static readonly Type typeofInt16;
-        private static readonly Type typeofInt16Array;
-        private static readonly Type typeofInt32;
-        private static readonly Type typeofInt32Array;
-        private static readonly Type typeofInt64;
-        private static readonly Type typeofInt64Array;
-        private static readonly Type typeofObject;
-        private static readonly Type typeofObjectArray;
-        private static readonly Type typeofSByte;
-        private static readonly Type typeofSByteArray;
-        private static readonly Type typeofSingle;
-        private static readonly Type typeofSingleArray;
-        private static readonly Type typeofString;
-        private static readonly Type typeofStringArray;
-        private static readonly Type typeofSystemVoid;
-        private static readonly Type typeofTimeSpan;
-        private static readonly Type typeofTimeSpanArray;
-        private static readonly Type typeofTypeArray;
-        private static readonly Type typeofUInt16;
-        private static readonly Type typeofUInt16Array;
-        private static readonly Type typeofUInt32;
-        private static readonly Type typeofUInt32Array;
-        private static readonly Type typeofUInt64;
-        private static readonly Type typeofUInt64Array;
-
-        static SimpleSerialization()
-        {
-            typeofString = typeof (string);
-            typeofBoolean = typeof (bool);
-            typeofByte = typeof (byte);
-            typeofChar = typeof (char);
-            typeofDecimal = typeof (decimal);
-            typeofDouble = typeof (double);
-            typeofInt16 = typeof (short);
-            typeofInt32 = typeof (int);
-            typeofInt64 = typeof (long);
-            typeofSByte = typeof (sbyte);
-            typeofSingle = typeof (float);
-            typeofComb = typeof (Comb);
-            typeofTimeSpan = typeof (TimeSpan);
-            typeofDateTime = typeof (DateTime);
-            typeofUInt16 = typeof (ushort);
-            typeofUInt32 = typeof (uint);
-            typeofUInt64 = typeof (ulong);
-            typeofObject = typeof (object);
-            typeofSystemVoid = typeof (void);
-            typeofTypeArray = typeof (Type[]);
-            typeofObjectArray = typeof (object[]);
-            typeofStringArray = typeof (string[]);
-            typeofBooleanArray = typeof (bool[]);
-            typeofByteArray = typeof (byte[]);
-            typeofCharArray = typeof (char[]);
-            typeofDecimalArray = typeof (decimal[]);
-            typeofDoubleArray = typeof (double[]);
-            typeofInt16Array = typeof (short[]);
-            typeofInt32Array = typeof (int[]);
-            typeofInt64Array = typeof (long[]);
-            typeofSByteArray = typeof (sbyte[]);
-            typeofSingleArray = typeof (float[]);
-            typeofTimeSpanArray = typeof (TimeSpan[]);
-            typeofDateTimeArray = typeof (DateTime[]);
-            typeofUInt16Array = typeof (ushort[]);
-            typeofUInt32Array = typeof (uint[]);
-            typeofUInt64Array = typeof (ulong[]);
-        }
+        private static readonly Type typeofComb = typeof (Comb);
+        private static readonly Type typeofDateTimeOffset = typeof (DateTimeOffset);
+        private static readonly Type typeofTimeSpan = typeof (TimeSpan);
 
         /// <summary>
         /// 
@@ -114,68 +39,51 @@ namespace Ea.Serialization
 
             Type type = value.GetType();
 
-            if (type == typeofString)
+            switch (Type.GetTypeCode(type))
             {
-                return Encoding.Unicode.GetBytes((string) value);
-            }
-            else if (type == typeofComb)
-            {
-                return ((Comb) value).ToByteArray();
-            }
-            else if (type == typeofInt32)
-            {
-                return BitConverter.GetBytes((int) value);
-            }
-            else if (type == typeofDecimal)
-            {
-                return GetDecimalBytes((decimal) value);
-            }
-            else if (type == typeofBoolean)
-            {
-                return BitConverter.GetBytes((bool) value);
-            }
-            else if (type == typeofDateTime)
-            {
-                return BitConverter.GetBytes(((DateTime) value).Ticks);
-            }
-            else if (type == typeofDouble)
-            {
-                return BitConverter.GetBytes((double) value);
-            }
-            else if (type == typeofSingle)
-            {
-                return BitConverter.GetBytes((float) value);
-            }
-            else if (type == typeofTimeSpan)
-            {
-                return BitConverter.GetBytes(((TimeSpan) value).Ticks);
-            }
-            else if (type == typeofInt16)
-            {
-                return BitConverter.GetBytes((short) value);
-            }
-            else if (type == typeofUInt16)
-            {
-                return BitConverter.GetBytes((ushort) value);
-            }
-            else if (type == typeofUInt32)
-            {
-                return BitConverter.GetBytes((uint) value);
-            }
-            else if (type == typeofInt64)
-            {
-                return BitConverter.GetBytes((long) value);
-            }
-            else if (type == typeofUInt64)
-            {
-                return BitConverter.GetBytes((ulong) value);
-            }
-            else if (type == typeofChar)
-            {
-                return BitConverter.GetBytes((char) value);
+                case TypeCode.String:
+                    return Encoding.Unicode.GetBytes((string) value);
+                case TypeCode.Int32:
+                    return BitConverter.GetBytes((int) value);
+                case TypeCode.Decimal:
+                    return GetDecimalBytes((decimal) value);
+                case TypeCode.Boolean:
+                    return BitConverter.GetBytes((bool) value);
+                case TypeCode.DateTime:
+                    return BitConverter.GetBytes(((DateTime) value).Ticks);
+                case TypeCode.Double:
+                    return BitConverter.GetBytes((double) value);
+                case TypeCode.Single:
+                    return BitConverter.GetBytes((float) value);
+                case TypeCode.Int16:
+                    return BitConverter.GetBytes((short) value);
+                case TypeCode.UInt16:
+                    return BitConverter.GetBytes((ushort) value);
+                case TypeCode.UInt32:
+                    return BitConverter.GetBytes((uint) value);
+                case TypeCode.Int64:
+                    return BitConverter.GetBytes((long) value);
+                case TypeCode.UInt64:
+                    return BitConverter.GetBytes((ulong) value);
+                case TypeCode.Char:
+                    return BitConverter.GetBytes((char) value);
+                case TypeCode.Object:
+                    if (type == typeofComb)
+                    {
+                        return ((Comb) value).ToByteArray();
+                    }
+                    if (type == typeofDateTimeOffset)
+                    {
+                        return GetDateTimeOffsetBytes((DateTimeOffset) value);
+                    }
+                    if (type == typeofTimeSpan)
+                    {
+                        return BitConverter.GetBytes(((TimeSpan) value).Ticks);
+                    }
+                    break;
             }
 
-            throw new NotSupportedException();
+            throw new NotSupportedException($"Unexpected type {type}");
         }
 
         /// <summary>
@@ -200,14 +108,27 @@ namespace Ea.Serialization
         }
 
         /// <summary>
-        /// »ñÈ¡¶ÔÏóÊı×éµÄ×Ö½ÚÊı×é£¨±¾·½·¨»ñÈ¡µÄ×Ö½ÚÊı×é²»º¬ÀàĞÍĞÅÏ¢£¬Òò´ËÎŞ·¨·´ĞòÁĞ»¯£©
+        /// ä¸ BaseTypeUtil ä¿æŒä¸€è‡´ï¼šUTCåˆ»åº¦ï¼ˆ8å­—èŠ‚ï¼‰+ åç§»åˆ†é’Ÿæ•°ï¼ˆ4å­—èŠ‚ï¼‰
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static byte[] GetDateTimeOffsetBytes(DateTimeOffset value)
+        {
+            byte[] results = new byte[12];
+            Buffer.BlockCopy(BitConverter.GetBytes(value.UtcTicks), 0, results, 0, 8);
+            Buffer.BlockCopy(BitConverter.GetBytes((int) value.Offset.TotalMinutes), 0, results, 8, 4);
+            return results;
+        }
+
+        /// <summary>
+        /// è·å–å¯¹è±¡æ•°ç»„çš„å­—èŠ‚æ•°ç»„ï¼ˆæœ¬æ–¹æ³•è·å–çš„å­—èŠ‚æ•°ç»„ä¸å«ç±»å‹ä¿¡æ¯ï¼Œå› æ­¤æ— æ³•ååºåˆ—åŒ–ï¼‰
         /// </summary>
         /// <param name="array"></param>
         /// <returns></returns>
-        /// <remarks>²âÊÔÖ´ĞĞËÙ¶ÈÊÇ±ê×¼¶ş½øÖÆĞòÁĞ»¯µÄ14±¶</remarks>
+        /// <remarks>æµ‹è¯•æ‰§è¡Œé€Ÿåº¦æ˜¯æ ‡å‡†äºŒè¿›åˆ¶åºåˆ—åŒ–çš„14å€</remarks>
         public static byte[] GetBytes(object[] array)
         {
-            if (array == null)
+            if (array == null || array.Length == 0)
             {
                 return EMPTY_BYTES;
             }
@@ -217,14 +138,21 @@ namespace Ea.Serialization
             for (int i = 0; i < array.Length; i++)
             {
                 byte[] bytes = GetBytes(array[i]);
-                while (position + bytes.Length >= buffer.Length)
+                int requiredLength = position + bytes.Length;
+                if (requiredLength > buffer.Length)
                 {
-                    byte[] newBuffer = new byte[buffer.Length*2];
-                    Buffer.BlockCopy(buffer, 0, newBuffer, 0, buffer.Length);
+                    // ä¸€æ¬¡æ‰©å®¹åˆ°è¶³å¤Ÿå¤§ï¼ˆè‡³å°‘ç¿»å€ï¼‰ï¼Œé¿å…é€æ¬¡ç¿»å€çš„é‡å¤æ‹·è´
+                    byte[] newBuffer = new byte[Math.Max(requiredLength, buffer.Length*2)];
+                    Buffer.BlockCopy(buffer, 0, newBuffer, 0, position);
                     buffer = newBuffer;
                 }
                 Buffer.BlockCopy(bytes, 0, buffer, position, bytes.Length);
-                position += bytes.Length;
+                position = requiredLength;
+            }
+
+            if (position == buffer.Length)
+            {
+                return buffer;
             }
 
             byte[] results = new byte[position];

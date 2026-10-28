@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ using System.Collections.Generic;
 namespace Ea.Data.Filling
 {
     /// <summary>
-    /// ²ÎÊıµ½ÒµÎñÔªËØ£¨¼ÓÇ¿°æ£©
+    /// å‚æ•°åˆ°ä¸šåŠ¡å…ƒç´ ï¼ˆåŠ å¼ºç‰ˆï¼‰
     /// </summary>
     public abstract class AbstractSuperExpressionToBizElement : AbstractAnyToBfieldFillingItem
     {
@@ -28,7 +28,7 @@ namespace Ea.Data.Filling
         private AbstractNativeBfield citeTargetIdentifyElement;
 
         /// <summary>
-        /// ±í´ïÊ½
+        /// è¡¨è¾¾å¼
         /// </summary>
         public virtual Expression Expression
         {
@@ -37,7 +37,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// ´´½¨ÒıÓÃÄ¿±ê£¨ÕÒ²»µ½Ä¿±êÊ±£©
+        /// åˆ›å»ºå¼•ç”¨ç›®æ ‡ï¼ˆæ‰¾ä¸åˆ°ç›®æ ‡æ—¶ï¼‰
         /// </summary>
         public bool CreateCiteTarget
         {
@@ -46,7 +46,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// ÔÚÒıÓÃÄ¿±ê±íÖĞÓÃÓÚÎ¨Ò»²éÕÒµÄÒµÎñÔªËØ£¨²»Ö¸¶¨Ôò²ÉÓÃToken£©
+        /// åœ¨å¼•ç”¨ç›®æ ‡è¡¨ä¸­ç”¨äºå”¯ä¸€æŸ¥æ‰¾çš„ä¸šåŠ¡å…ƒç´ ï¼ˆä¸æŒ‡å®šåˆ™é‡‡ç”¨Tokenï¼‰
         /// </summary>
         public string CiteTargetIdentifyElementName
         {
@@ -55,7 +55,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// ÒıÓÃÄ¿±êÏŞÖÆÌõ¼ş
+        /// å¼•ç”¨ç›®æ ‡é™åˆ¶æ¡ä»¶
         /// </summary>
         public Expression CiteTargetConditionText
         {
@@ -64,7 +64,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// ¶à¼¶Êı¾İÇĞ·ÖÎÄ±¾
+        /// å¤šçº§æ•°æ®åˆ‡åˆ†æ–‡æœ¬
         /// </summary>
         public string HierarchySplitter
         {
@@ -73,7 +73,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// ²¹³ä³ÉÔ±1
+        /// è¡¥å……æˆå‘˜1
         /// </summary>
         public Expression Appendix1ExpressionText
         {
@@ -82,7 +82,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// ²¹³ä³ÉÔ±2
+        /// è¡¥å……æˆå‘˜2
         /// </summary>
         public Expression Appendix2ExpressionText
         {
@@ -91,7 +91,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// ²¹³ä³ÉÔ±3
+        /// è¡¥å……æˆå‘˜3
         /// </summary>
         public Expression Appendix3ExpressionText
         {
@@ -114,12 +114,12 @@ namespace Ea.Data.Filling
         /// <returns></returns>
         protected override string InnerGetDesigningPrompt(IRunningContext runningContext)
         {
-            return String.Format("¡°{0}¡± ¡ú {1}£¨{2}£©{3}{4}",
+            return String.Format("â€œ{0}â€ â†’ {1}ï¼ˆ{2}ï¼‰{3}{4}",
                                  expression,
                                  TargetBfield.GetDesigningDisplayName(runningContext),
                                  TargetBfield.Parent.GetDesigningDisplayName(runningContext),
-                                 CreateCiteTarget ? "|×Ô¶¯´´½¨" : String.Empty,
-                                 CiteTargetIdentifyElement != null ? "|°´" + CiteTargetIdentifyElement.DisplayName.Get(runningContext) + "²éÕÒ" : String.Empty);
+                                 CreateCiteTarget ? "|è‡ªåŠ¨åˆ›å»º" : String.Empty,
+                                 CiteTargetIdentifyElement != null ? "|æŒ‰" + CiteTargetIdentifyElement.DisplayName.Get(runningContext) + "æŸ¥æ‰¾" : String.Empty);
         }
 
         /// <summary>
@@ -170,7 +170,7 @@ namespace Ea.Data.Filling
             }
         }
 
-        #region ¹ÀÖµ²¹³äÏî
+        #region ä¼°å€¼è¡¥å……é¡¹
 
         /// <summary>
         /// 
@@ -215,10 +215,10 @@ namespace Ea.Data.Filling
 
         #endregion
 
-        #region ÒıÓÃ¶à±íºÍÒıÓÃµ¥±í
+        #region å¼•ç”¨å¤šè¡¨å’Œå¼•ç”¨å•è¡¨
 
         /// <summary>
-        /// ÒıÓÃ¶à±íºÍÒıÓÃµ¥±í
+        /// å¼•ç”¨å¤šè¡¨å’Œå¼•ç”¨å•è¡¨
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -228,7 +228,7 @@ namespace Ea.Data.Filling
         /// <param name="appendixValues"></param>
         private void Fill(IRunningContext runningContext, ExpressionContext expressionContext, Edata target, AbstractCiteBfield targetBizCiting, object sourceValue, object[] appendixValues)
         {
-            // Îª¿Õ»ò¿Õ×Ö·û´®Ê±£¬²»½øĞĞ×°Ìî
+            // ä¸ºç©ºæˆ–ç©ºå­—ç¬¦ä¸²æ—¶ï¼Œä¸è¿›è¡Œè£…å¡«
             if (sourceValue == null || (sourceValue is string && String.IsNullOrEmpty((string)sourceValue)))
             {
                 return;
@@ -260,12 +260,12 @@ namespace Ea.Data.Filling
             }
             else if (foreignBizTable.TokenBfield != null && foreignBizTable.TokenBfield != citeTargetIdentifyElement)
             {
-                // ²ã´ÎÊı¾İÄ¬ÈÏÓÅÏÈºöÂÔÎ¨Ò»ĞÔÅĞ¶Ï£¬Ìá¸ßĞ§ÂÊ
+                // å±‚æ¬¡æ•°æ®é»˜è®¤ä¼˜å…ˆå¿½ç•¥å”¯ä¸€æ€§åˆ¤æ–­ï¼Œæé«˜æ•ˆç‡
                 bool ignoreUnique = foreignBizTable.Entity.Tree != null;
                 success = FillBizForeignByIdentifyElement(runningContext, expressionContext, target, targetBizForeign, sourceValue, appendixValues, foreignBizTable, (AbstractNativeBfield)foreignBizTable.TokenBfield, ignoreUnique);
                 if (!success)
                 {
-                    // ÔÙ´Î³¢ÊÔ£¬ÓëÖ®Ç°Ïà·´µÄ²ÎÊı
+                    // å†æ¬¡å°è¯•ï¼Œä¸ä¹‹å‰ç›¸åçš„å‚æ•°
                     success = FillBizForeignByIdentifyElement(runningContext, expressionContext, target, targetBizForeign, sourceValue, appendixValues, foreignBizTable, (AbstractNativeBfield)foreignBizTable.TokenBfield, !ignoreUnique);
                 }
             }
@@ -289,7 +289,7 @@ namespace Ea.Data.Filling
         /// <returns></returns>
         private bool FillBizForeignById(IRunningContext runningContext, ExpressionContext expressionContext, Edata target, AbstractSiciteBfield targetBizForeign, object sourceValue, object[] appendixValues, Bentity foreignBizTable)
         {
-            // ÎŞ±êÖ¾ÒµÎñÔªËØÊ±£¬²ÉÓÃ±êÊ¶·½Ê½µ¼Èë
+            // æ— æ ‡å¿—ä¸šåŠ¡å…ƒç´ æ—¶ï¼Œé‡‡ç”¨æ ‡è¯†æ–¹å¼å¯¼å…¥
             Comb id;
             if (sourceValue is Comb)
             {
@@ -307,7 +307,7 @@ namespace Ea.Data.Filling
                 }
                 catch
                 {
-                    // ºöÂÔ×ª»»´íÎó
+                    // å¿½ç•¥è½¬æ¢é”™è¯¯
                     return false;
                 }
             }
@@ -333,7 +333,7 @@ namespace Ea.Data.Filling
         /// <param name="appendixValues"></param>
         /// <param name="foreignBizTable"></param>
         /// <param name="identifyElement"></param>
-        /// <param name="ignoreUnique">ºöÂÔÎ¨Ò»ÏîÅĞ¶Ï£¨±ÈÈçÊ÷ĞÎÊı¾İµÄÉÏÒ»¼¶£©</param>
+        /// <param name="ignoreUnique">å¿½ç•¥å”¯ä¸€é¡¹åˆ¤æ–­ï¼ˆæ¯”å¦‚æ ‘å½¢æ•°æ®çš„ä¸Šä¸€çº§ï¼‰</param>
         /// <returns></returns>
         private bool FillBizForeignByIdentifyElement(IRunningContext runningContext, ExpressionContext expressionContext, Edata target, AbstractSiciteBfield targetBizForeign, object sourceValue, object[] appendixValues, Bentity foreignBizTable, AbstractNativeBfield identifyElement, bool ignoreUnique)
         {
@@ -395,10 +395,10 @@ namespace Ea.Data.Filling
 
         #endregion
 
-        #region µ¥¼¶·ÖÀà×Ö¶Î
+        #region å•çº§åˆ†ç±»å­—æ®µ
 
         /// <summary>
-        /// µ¥¼¶·ÖÀà×Ö¶Î
+        /// å•çº§åˆ†ç±»å­—æ®µ
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -421,7 +421,7 @@ namespace Ea.Data.Filling
                     return;
                 }
 
-                // °´±êÖ¾²éÕÒ×Öµä
+                // æŒ‰æ ‡å¿—æŸ¥æ‰¾å­—å…¸
                 string sourceValueString = ((string)sourceValue).Trim();
                 /*
                 PanCategory panCategory = CategoryInquiry.Get(runningContext, targetBizCategory.MinorForeign.ForeignEntityName);
@@ -434,7 +434,7 @@ namespace Ea.Data.Filling
                     }
                 }*/
 
-                // °´ÄÚ²¿Öµ²éÕÒ
+                // æŒ‰å†…éƒ¨å€¼æŸ¥æ‰¾
                 /*
                 int value;
                 if (Int32.TryParse(sourceValueString, out value))
@@ -446,7 +446,7 @@ namespace Ea.Data.Filling
                     }
                 }*/
 
-                // ´¦Àí×Ô¶¯ĞÂÔö
+                // å¤„ç†è‡ªåŠ¨æ–°å¢
                 if (CreateCiteTarget)
                 {
                     Bentity categoryBizTable = runningContext.Service<IBentityService>().Get(targetBizCategory.EntityIntCite.TargetEntityName);
@@ -466,10 +466,10 @@ namespace Ea.Data.Filling
 
         #endregion
 
-        #region µ¥×Ö¶Î
+        #region å•å­—æ®µ
 
         /// <summary>
-        /// µ¥×Ö¶Î
+        /// å•å­—æ®µ
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -478,15 +478,15 @@ namespace Ea.Data.Filling
         /// <param name="sourceValue"></param>
         private void Fill(IRunningContext runningContext, ExpressionContext expressionContext, Edata target, AbstractFieldBfield targetBizEntityItemElement, object sourceValue)
         {
-            // Îª¿Õ»ò¿Õ×Ö·û´®Ê±£¬²»½øĞĞ×°Ìî
+            // ä¸ºç©ºæˆ–ç©ºå­—ç¬¦ä¸²æ—¶ï¼Œä¸è¿›è¡Œè£…å¡«
             if (sourceValue == null || (sourceValue is string && String.IsNullOrEmpty((string)sourceValue)))
             {
                 return;
             }
 
-            if (targetBizEntityItemElement is BooleanBfield)
+            if (targetBizEntityItemElement is AbstractBooleanBfield)
             {
-                Fill(runningContext, expressionContext, target, (BooleanBfield)targetBizEntityItemElement, sourceValue);
+                Fill(runningContext, expressionContext, target, (AbstractBooleanBfield)targetBizEntityItemElement, sourceValue);
                 return;
             }
 
@@ -501,7 +501,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// µ¥×Ö¶Î
+        /// å•å­—æ®µ
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
@@ -519,7 +519,7 @@ namespace Ea.Data.Filling
             else if (value is string)
             {
                 string valueString = (string)value;
-                if (string.Equals(valueString, "Õæ", StringComparison.InvariantCultureIgnoreCase))
+                if (string.Equals(valueString, "çœŸ", StringComparison.InvariantCultureIgnoreCase))
                 {
                     value = true;
                 }

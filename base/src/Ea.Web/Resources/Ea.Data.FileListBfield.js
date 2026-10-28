@@ -17,14 +17,11 @@ Ea.Data.FileListBfield = function (options) {
     Ea.UI.Uploader({
         container: uploaderContainer,
         multiple: options.CountUpperLimit > 1,
-        uploadUrl: options.IframeUploadUrl,
+        uploadUrl: options.UploadUrl,
         accept: options.Accept,
-       // 上传中
-        uploading: function () {
-            $('<div/>', {
-                'class': 'uploading',
-                text: '上传中，请耐心等待...'
-            }).appendTo(viewerContainer);
+        // 上传失败
+        error: function (message) {
+            Ea.alert(message);
         },
         // 上传后
         uploaded: function (uploadFiles) {

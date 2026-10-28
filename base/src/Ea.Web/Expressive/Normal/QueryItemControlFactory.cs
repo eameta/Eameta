@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -37,16 +37,18 @@ namespace Ea.Web.Expressive.Normal
             //
             foreach(Type controlType in kernel.Extension.SimpleClass(AddinTypes.Web, typeof(QueryItemControl)).Types)
             {
-                ProductAttribute attr = Util.GetSingleAttribute<ProductAttribute>(controlType, false);
-                if (typeof(QueryItemBfieldControl).IsAssignableFrom(controlType))
+                foreach (ProductAttribute attr in Util.GetAttributes<ProductAttribute>(controlType, false))
                 {
-                    // 字段查询项
-                    bfieldTypeMap.Add((Type)attr.Key, controlType);
-                }
-                else
-                {
-                    // 特殊查询项
-                    queryItemTypeMap.Add((Type)attr.Key, controlType);
+                    if (typeof(QueryItemBfieldControl).IsAssignableFrom(controlType))
+                    {
+                        // 字段查询项
+                        bfieldTypeMap.Add((Type)attr.Key, controlType);
+                    }
+                    else
+                    {
+                        // 特殊查询项
+                        queryItemTypeMap.Add((Type)attr.Key, controlType);
+                    }
                 }
             }
         }
@@ -106,6 +108,54 @@ namespace Ea.Web.Expressive.Normal
             } while (bfieldType != typeof(Bfield) && bfieldType != typeof(object));
 
             return false;
+        }
+
+        /// <summary>
+        /// 获取查询项对应的控件类型
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="queryItem"></param>
+        /// <returns></returns>
+        public ICollection<Type> FindTypes(Kernel kernel, QueryItem queryItem)
+        {
+            HashSet<Type> results = new();
+
+            Type type = queryItem.GetType();
+            do
+            {
+                Type controlType;
+                if (queryItemTypeMap.TryGetValue(queryItem.GetType(), out controlType))
+                {
+                    results.Add(controlType);
+                }
+
+                if (type == typeof(QueryItem))
+                {
+                    break;
+                }
+                type = type.BaseType;
+            } while (type == typeof(object));
+
+            if (queryItem is QueryItemBfield queryItemBfield)
+            {
+                // 字段型
+                Type bfieldType = queryItemBfield.Bfield.GetType();
+                do
+                {
+                    if (bfieldType == null)
+                    {
+                        break;
+                    }
+
+                    if (bfieldTypeMap.TryGetValue(bfieldType, out Type controlType))
+                    {
+                        results.Add(controlType);
+                    }
+                    bfieldType = bfieldType.BaseType;
+                } while (bfieldType != typeof(Bfield) && bfieldType != typeof(object));
+            }
+
+            return results;
         }
 
         /// <summary>

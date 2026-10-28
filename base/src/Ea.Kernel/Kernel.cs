@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -41,21 +41,21 @@ namespace Ea
     public sealed class Kernel : IDisposable
     {
         /// <summary>
-        /// ÖØÊÔ¼ä¸ôÊ±¼ä£¨Ãë£©£ºÄÚºË×´Ì¬ÓĞ´íÊ±£¬¼ä¸ô¶àÉÙÊ±¼äºóÖØĞÂ³¢ÊÔÆô¶¯ÄÚºË
+        /// é‡è¯•é—´éš”æ—¶é—´ï¼ˆç§’ï¼‰ï¼šå†…æ ¸çŠ¶æ€æœ‰é”™æ—¶ï¼Œé—´éš”å¤šå°‘æ—¶é—´åé‡æ–°å°è¯•å¯åŠ¨å†…æ ¸
         /// </summary>
         private const int RETRY_INTERVAL = 180;
 
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        // µ±Ç°ÄÚºË
+        // å½“å‰å†…æ ¸
         private static volatile Kernel current;
-        // ÕıÔÚ×¼±¸ÖĞµÄÄÚºË
+        // æ­£åœ¨å‡†å¤‡ä¸­çš„å†…æ ¸
         private static volatile Kernel preparing;
-        // ÕıÔÚ×¼±¸ÖĞµÄÏß³Ì±êÊ¶·û
+        // æ­£åœ¨å‡†å¤‡ä¸­çš„çº¿ç¨‹æ ‡è¯†ç¬¦
         private static volatile int preparingThread;
 
         /// <summary>
-        /// ÅĞ¶Ï±àÒëÊÇ·ñÎªdebug
+        /// åˆ¤æ–­ç¼–è¯‘æ˜¯å¦ä¸ºdebug
         /// </summary>
 #if DEBUG
         public static readonly bool IsDebugBuild = true;
@@ -86,19 +86,19 @@ namespace Ea
         private int preparingCount;
         private IHttpClientFactory httpClientFactory;
 
-        #region ¾²Ì¬·½·¨ºÍÊôĞÔ
+        #region é™æ€æ–¹æ³•å’Œå±æ€§
 
         /// <summary>
         /// 
         /// </summary>
         static Kernel()
         {
-            // ±àÂë´¦Àí
+            // ç¼–ç å¤„ç†
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         }
 
         /// <summary>
-        /// ²úÆ·Ãû£¨ºÍÊı×ÖÉí·İÖ¤ÊéµÄ²úÆ·Ãû¶ÔÓ¦£©
+        /// äº§å“åï¼ˆå’Œæ•°å­—èº«ä»½è¯ä¹¦çš„äº§å“åå¯¹åº”ï¼‰
         /// </summary>
         public static string ProductKey
         {
@@ -106,15 +106,15 @@ namespace Ea
         }
 
         /// <summary>
-        /// Èí¼şÃû
+        /// è½¯ä»¶å
         /// </summary>
         public static string SoftwareName
         {
-            get => "Ò×ÔªÖĞ¼ä¼şÆ½Ì¨";
+            get => "æ˜“å…ƒä¸­é—´ä»¶å¹³å°";
         }
 
         /// <summary>
-        /// Èí¼şÃû(Ó¢ÎÄ)
+        /// è½¯ä»¶å(è‹±æ–‡)
         /// </summary>
         public static string SoftwareEnglishName
         {
@@ -122,7 +122,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Èí¼ş°æ±¾
+        /// è½¯ä»¶ç‰ˆæœ¬
         /// </summary>
         public static Version Version
         {
@@ -130,21 +130,21 @@ namespace Ea
         }
 
         /// <summary>
-        /// ½ø³Ì±êÊ¶
+        /// è¿›ç¨‹æ ‡è¯†
         /// </summary>
         public static int ProcessId
         {
             get { return Environment.ProcessId; }
         }
 
-        #region µ±Ç°ÄÚºË
+        #region å½“å‰å†…æ ¸
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// <para>ÕâÀïµÄĞ´·¨²»Í¬µÄÒ»°ãµÄµ¥ÀıĞ´·¨£¬ÒòÎª¿¼ÂÇÁËÔÚÄÚºËÆô¶¯½×¶Î£¬ÔÚÆô¶¯·½·¨ÖĞµ÷ÓÃµ±Ç°ÄÚºËÊµÀıµÄÇé¿ö£º
-        /// ÕâÖÖÇé¿öÏÂ²¢²»ÊÓÎªÑ­»·ÒÀÀµ£¬¶øÊÇ·µ»ØÉĞÔÚ×¼±¸½×¶ÎµÄÄÚºË¡£</para>
+        /// <para>è¿™é‡Œçš„å†™æ³•ä¸åŒçš„ä¸€èˆ¬çš„å•ä¾‹å†™æ³•ï¼Œå› ä¸ºè€ƒè™‘äº†åœ¨å†…æ ¸å¯åŠ¨é˜¶æ®µï¼Œåœ¨å¯åŠ¨æ–¹æ³•ä¸­è°ƒç”¨å½“å‰å†…æ ¸å®ä¾‹çš„æƒ…å†µï¼š
+        /// è¿™ç§æƒ…å†µä¸‹å¹¶ä¸è§†ä¸ºå¾ªç¯ä¾èµ–ï¼Œè€Œæ˜¯è¿”å›å°šåœ¨å‡†å¤‡é˜¶æ®µçš„å†…æ ¸ã€‚</para>
         /// </remarks>
         private static Kernel Current
         {
@@ -155,7 +155,7 @@ namespace Ea
                 {
                     if (local.Status == KernelStatus.Error && (DateTimeOffset.Now - local.StartingTime).TotalSeconds > RETRY_INTERVAL)
                     {
-                        // ÊÍ·Å´íÎóµÄÊµÀı£¬³¢ÊÔ´Ó´íÎóÖĞ»Ö¸´
+                        // é‡Šæ”¾é”™è¯¯çš„å®ä¾‹ï¼Œå°è¯•ä»é”™è¯¯ä¸­æ¢å¤
                         local.Properties.ClearKernelStatus();
                         local.Release(false);
                     }
@@ -167,21 +167,21 @@ namespace Ea
                     {
                         if (current == null)
                         {
-                            // Í¬Ò»Ïß³Ì¶à´Î½øÈë±¾·½·¨±»ÊÓÎªÑ­»·ÒÀÀµ¡£
-                            // ÀıÍâÊÇÔÚÄÚºËÆô¶¯½×¶Î£¬Æô¶¯·½·¨¿ÉÄÜÓÖ»á»ñÈ¡µ±Ç°ÄÚºËÊµÀı£¬ÕâÊ±Ó¦ÔÊĞí·µ»ØÒÑ³õÊ¼»¯µ«ÉĞÔÚÆô¶¯ÖĞµÄÄÚºË¡£
-                            // µ±ÄÚºËÆô¶¯½áÊøºó£¬ÀıÍâÈ¡Ïû¡£
+                            // åŒä¸€çº¿ç¨‹å¤šæ¬¡è¿›å…¥æœ¬æ–¹æ³•è¢«è§†ä¸ºå¾ªç¯ä¾èµ–ã€‚
+                            // ä¾‹å¤–æ˜¯åœ¨å†…æ ¸å¯åŠ¨é˜¶æ®µï¼Œå¯åŠ¨æ–¹æ³•å¯èƒ½åˆä¼šè·å–å½“å‰å†…æ ¸å®ä¾‹ï¼Œè¿™æ—¶åº”å…è®¸è¿”å›å·²åˆå§‹åŒ–ä½†å°šåœ¨å¯åŠ¨ä¸­çš„å†…æ ¸ã€‚
+                            // å½“å†…æ ¸å¯åŠ¨ç»“æŸåï¼Œä¾‹å¤–å–æ¶ˆã€‚
                             if (preparingThread == Environment.CurrentManagedThreadId)
                             {
                                 Kernel kernel;
                                 if ((kernel = preparing) != null)
                                 {
-                                    // ´¦ÀíÀıÍâ£¬±¾¾²Ì¬ÊôĞÔ¿ÉÄÜ»áÖØ¸´½øÈë£¬Ôì³ÉËÀÑ­»·£¬ËùÒÔÕâÀï½øĞĞÅĞ¶Ï¡£
-                                    // Èç¹ûÊÇÍ¬Ò»Ïß³ÌÖØ¸´½øÈë£¬Ôò·µ»ØÒÑ³õÊ¼»¯µ«ÉĞÔÚÆô¶¯ÖĞµÄÄÚºË¡£
+                                    // å¤„ç†ä¾‹å¤–ï¼Œæœ¬é™æ€å±æ€§å¯èƒ½ä¼šé‡å¤è¿›å…¥ï¼Œé€ æˆæ­»å¾ªç¯ï¼Œæ‰€ä»¥è¿™é‡Œè¿›è¡Œåˆ¤æ–­ã€‚
+                                    // å¦‚æœæ˜¯åŒä¸€çº¿ç¨‹é‡å¤è¿›å…¥ï¼Œåˆ™è¿”å›å·²åˆå§‹åŒ–ä½†å°šåœ¨å¯åŠ¨ä¸­çš„å†…æ ¸ã€‚
                                     return kernel;
                                 }
 
-                                // ·¢ÉúÑ­»·ÒÀÀµ£¬·Ç³õÊ¼»¯ÆÚ¼äÖØ¸´½øÈë±¾·½·¨¡£
-                                // »ñÈ¡µ±Ç°µ÷ÓÃ¶ÑÕ»£¬Ò»²¢Ğ´Èëµ½Òì³£ÖĞ£¬·½±ãÅÅ´í
+                                // å‘ç”Ÿå¾ªç¯ä¾èµ–ï¼Œéåˆå§‹åŒ–æœŸé—´é‡å¤è¿›å…¥æœ¬æ–¹æ³•ã€‚
+                                // è·å–å½“å‰è°ƒç”¨å †æ ˆï¼Œä¸€å¹¶å†™å…¥åˆ°å¼‚å¸¸ä¸­ï¼Œæ–¹ä¾¿æ’é”™
                                 EaException exception = new EaException(Resources.Ex_Ea_Kernel_Create_CircularReference);
                                 Logger.Fatal(Resources.Ex_Ea_Kernel_Create_CircularReference, exception);
                                 throw exception;
@@ -193,7 +193,7 @@ namespace Ea
                             Logger.Start("Kernel Creation", "Kernel");
                             try
                             {
-                                // ÄÚºË´´½¨´ÎÊı
+                                // å†…æ ¸åˆ›å»ºæ¬¡æ•°
                                 int creatingCount = 0;
                                 do
                                 {
@@ -202,9 +202,9 @@ namespace Ea
                                         preparing = CreateKernel(creatingCount);
                                     }
 
-                                    // ½öµ±ÄÚºË×´Ì¬Îª³õÊ¼Ì¬Ê±£¬²Å½øĞĞÆô¶¯¡£
-                                    // Èç¹ûÄÚºË´¦ÓÚ´íÎó×´Ì¬Ê±£¬²»½øĞĞÆô¶¯¡£
-                                    // Í¬Ñù£¬ÄÚºË´¦ÓÚÕı³£×´Ì¬Ê±£¬Ò²²»½øĞĞÆô¶¯¡£
+                                    // ä»…å½“å†…æ ¸çŠ¶æ€ä¸ºåˆå§‹æ€æ—¶ï¼Œæ‰è¿›è¡Œå¯åŠ¨ã€‚
+                                    // å¦‚æœå†…æ ¸å¤„äºé”™è¯¯çŠ¶æ€æ—¶ï¼Œä¸è¿›è¡Œå¯åŠ¨ã€‚
+                                    // åŒæ ·ï¼Œå†…æ ¸å¤„äºæ­£å¸¸çŠ¶æ€æ—¶ï¼Œä¹Ÿä¸è¿›è¡Œå¯åŠ¨ã€‚
                                     if (preparing.Status != KernelStatus.Initial)
                                     {
                                         if (preparing.Status == KernelStatus.Error || preparing.Status == KernelStatus.Fatal)
@@ -214,7 +214,7 @@ namespace Ea
                                         break;
                                     }
 
-                                    // ÔËĞĞÄÚºËÆô¶¯
+                                    // è¿è¡Œå†…æ ¸å¯åŠ¨
                                     KernelPreparer preparer = new KernelPreparer(preparing);
                                     try
                                     {
@@ -225,16 +225,16 @@ namespace Ea
                                             Logger.InfoFormat("Kernel prepared {0} time.", creatingCount);
                                         }
                                         preparing.Properties.ChangeKernelStatus(KernelStatus.Normal, KernelErrorType.None, null, null);
-                                        // Õı³£Æô¶¯ÍË³ö
+                                        // æ­£å¸¸å¯åŠ¨é€€å‡º
                                         break;
                                     }
                                     catch(KernelErrorException ex)
                                     {
-                                        // ÅĞ¶ÏÊÇ·ñÊÇÖÂÃü´íÎó£¬±ÈÈç£ºÊı¾İ¿âÁ¬½ÓÎ´ÉèÖÃ£¬»òÊı¾İ¿âÁ¬½ÓÁ½´ÎÊ§°ÜµÈ
+                                        // åˆ¤æ–­æ˜¯å¦æ˜¯è‡´å‘½é”™è¯¯ï¼Œæ¯”å¦‚ï¼šæ•°æ®åº“è¿æ¥æœªè®¾ç½®ï¼Œæˆ–æ•°æ®åº“è¿æ¥ä¸¤æ¬¡å¤±è´¥ç­‰
                                         if (ex.ErrorType == KernelErrorType.DbConnNull
                                             || (ex.ErrorType == KernelErrorType.DbConnFail && preparing.Properties.KernelPreviousErrorType == KernelErrorType.DbConnFail))
                                         {
-                                            // Éı¼¶ÎªÖÂÃüÒì³£
+                                            // å‡çº§ä¸ºè‡´å‘½å¼‚å¸¸
                                             Logger.Fatal($"Kernel fatal error({ex.ErrorType}).", ex);
                                             preparing.Properties.ChangeKernelStatus(KernelStatus.Fatal, ex.ErrorType, ex.Message, EaException.MessageAndStack(ex));
                                         }
@@ -249,16 +249,16 @@ namespace Ea
                                     {
                                         Logger.Warn("Kernel preparing exception.", ex);
 
-                                        // ÕâÖÖÌØÊâµÄÒì³£ÓÃÓÚÖØĞÂÔËĞĞ×¼±¸ÄÚºËÆô¶¯¶¯×÷
-                                        // ÀÛ¼ÓÖØÆôµÄÊıÁ¿
+                                        // è¿™ç§ç‰¹æ®Šçš„å¼‚å¸¸ç”¨äºé‡æ–°è¿è¡Œå‡†å¤‡å†…æ ¸å¯åŠ¨åŠ¨ä½œ
+                                        // ç´¯åŠ é‡å¯çš„æ•°é‡
 
-                                        // ÖØĞÂ´´½¨ÄÚºË
+                                        // é‡æ–°åˆ›å»ºå†…æ ¸
                                         if (ex.RenewKernel)
                                         {
                                             Logger.Warn("Kernel renew.", ex);
                                             Kernel disposing = preparing;
-                                            // ×¢Òâ£ºÕâÀïÓ¦ÏÈ»ØÊÕµô¾ÉµÄÄÚºË£¬È»ºó²Å´´½¨ĞÂÄÚºË¡£
-                                            // ÒòÎªÓĞĞ©ÊÂ¼ş£¨±ÈÈç£ºOnAssemblyResolveÊÂ¼şÓ¦ÏÈ×¢Ïúµô£¬·ñÔò¿ÉÄÜ´íÎó´¥·¢£©
+                                            // æ³¨æ„ï¼šè¿™é‡Œåº”å…ˆå›æ”¶æ‰æ—§çš„å†…æ ¸ï¼Œç„¶åæ‰åˆ›å»ºæ–°å†…æ ¸ã€‚
+                                            // å› ä¸ºæœ‰äº›äº‹ä»¶ï¼ˆæ¯”å¦‚ï¼šOnAssemblyResolveäº‹ä»¶åº”å…ˆæ³¨é”€æ‰ï¼Œå¦åˆ™å¯èƒ½é”™è¯¯è§¦å‘ï¼‰
                                             disposing.Dispose();
                                             preparing = CreateKernel(creatingCount);
                                         }
@@ -291,7 +291,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ÄÚºË£¬ÒòÎªÖ»ÔÚËø¶¨·½·¨ÄÚ±»µ÷ÓÃ£¬ËùÒÔÔİ²»ĞèÒªËø¶¨
+        /// åˆ›å»ºå†…æ ¸ï¼Œå› ä¸ºåªåœ¨é”å®šæ–¹æ³•å†…è¢«è°ƒç”¨ï¼Œæ‰€ä»¥æš‚ä¸éœ€è¦é”å®š
         /// </summary>
         /// <param name="preparingCount"></param>
         /// <returns></returns>
@@ -319,7 +319,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÍ·Åµ±Ç°ÄÚºË
+        /// é‡Šæ”¾å½“å‰å†…æ ¸
         /// </summary>
         /// <param name="renewEra"></param>
         public static void ReleaseCurrent(bool renewEra)
@@ -349,10 +349,10 @@ namespace Ea
 
         #endregion
 
-        #region ÔËĞĞÉÏÏÂÎÄÏà¹Ø·½·¨
+        #region è¿è¡Œä¸Šä¸‹æ–‡ç›¸å…³æ–¹æ³•
 
         /// <summary>
-        /// ´´½¨ÔËĞĞÉÏÏÂÎÄ
+        /// åˆ›å»ºè¿è¡Œä¸Šä¸‹æ–‡
         /// </summary>
         /// <returns></returns>
         public static IRunningContext CreateRunningContext()
@@ -361,7 +361,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ÔËĞĞÉÏÏÂÎÄ
+        /// åˆ›å»ºè¿è¡Œä¸Šä¸‹æ–‡
         /// </summary>
         /// <param name="comment"></param>
         /// <returns></returns>
@@ -371,7 +371,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ÔËĞĞÉÏÏÂÎÄ
+        /// åˆ›å»ºè¿è¡Œä¸Šä¸‹æ–‡
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="comment"></param>
@@ -387,8 +387,8 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// »ñÈ¡ÏµÍ³ÔËĞĞÊ±¼ä£¨WINAPIÌá¹©µÄDWORD£¬¶ø±».NET×ª»»Îªint£¬Ôì³ÉÎÊÌâ£¬ÕâÀï½øĞĞĞŞÕı£©£¬
-        /// ×¢Òâ£º×î´óÖµ´óÔ¼Îª49.71Ìì£¬Ö®ºó»á¹éÁãÑ­»·¡£
+        /// è·å–ç³»ç»Ÿè¿è¡Œæ—¶é—´ï¼ˆWINAPIæä¾›çš„DWORDï¼Œè€Œè¢«.NETè½¬æ¢ä¸ºintï¼Œé€ æˆé—®é¢˜ï¼Œè¿™é‡Œè¿›è¡Œä¿®æ­£ï¼‰ï¼Œ
+        /// æ³¨æ„ï¼šæœ€å¤§å€¼å¤§çº¦ä¸º49.71å¤©ï¼Œä¹‹åä¼šå½’é›¶å¾ªç¯ã€‚
         /// </summary>
         /// <returns></returns>
         public static long GetSystemTicks()
@@ -411,42 +411,42 @@ namespace Ea
 
             this.properties = properties;
 
-            // È·±£Æ½Ì¨Æô¶¯±êÊ¶ĞÍÈÕÖ¾Ä¿Â¼Éú³É
+            // ç¡®ä¿å¹³å°å¯åŠ¨æ ‡è¯†å‹æ—¥å¿—ç›®å½•ç”Ÿæˆ
             Util.EnsureDirectory(properties.EraConfigLogsDirectory, false);
             shadowCopyManager = new ShadowCopyManager(this, properties);
 
             dataCache = new MemoryCache(20 * 1024 * 1024, 20000);
 
-            // Ã¿Æô¶¯»º´æÄ¿Â¼
+            // æ¯å¯åŠ¨ç¼“å­˜ç›®å½•
             Util.EnsureDirectory(properties.EachDirectory, false);
 
-            // Ã¿Æô¶¯ÈÕÖ¾Ä¿Â¼
+            // æ¯å¯åŠ¨æ—¥å¿—ç›®å½•
             Util.EnsureDirectory(properties.EachLogsDirectory, false);
 
-            // ÄÚºË¼¶Òì³£ÈÕÖ¾
+            // å†…æ ¸çº§å¼‚å¸¸æ—¥å¿—
             exceptionLogDirectory = Path.Combine(properties.EachLogsDirectory, "exception");
             Util.EnsureDirectory(exceptionLogDirectory, false);
 
             /*
-             * AssemblyResolveÊÂ¼şÓ¦ÔÚKernelÏú»ÙÊ±×¢Ïúµô£¬·ñÔò»áÔì³ÉÄÚ´æĞ¹Â©¡£
-             * Ò»¸öÓĞÈ¤µÄÏÖÏóºÍÍÆ²â£º
-             * ÏµÍ³ËÆºõ»á¼Ç×¡¾ÉµÄAssemblyResolve½âÎöµÄ½á¹û£¬Èç¹û¾ÉµÄAssemblyResolveÃ»ÓĞ×¢Ïú£¬
-             * µ±ÏàÍ¬µÄ½âÎöÇëÇó·¢ÉúÊ±£¬ÏµÍ³»áÖ±½ÓÊ¹ÓÃÉÏ´ÎµÄ½á¹û¡£¹À¼ÆÊÇ»º´æÁËÉÏ´ÎµÄ½á¹û¡£
-             * ¶øÇÒ£¬Òì³£½á¹ûµÄÓÅÏÈ¼¶ºÜ¸ß£¬Èç¹ûÉÏ´ÎµÄ½á¹ûÊÇÒì³££¬ÔòÏµÍ³²»»áÔÙµ÷ÓÃºóÃæ×¢²áµÄÊÂ¼ş¡£
+             * AssemblyResolveäº‹ä»¶åº”åœ¨Kernelé”€æ¯æ—¶æ³¨é”€æ‰ï¼Œå¦åˆ™ä¼šé€ æˆå†…å­˜æ³„æ¼ã€‚
+             * ä¸€ä¸ªæœ‰è¶£çš„ç°è±¡å’Œæ¨æµ‹ï¼š
+             * ç³»ç»Ÿä¼¼ä¹ä¼šè®°ä½æ—§çš„AssemblyResolveè§£æçš„ç»“æœï¼Œå¦‚æœæ—§çš„AssemblyResolveæ²¡æœ‰æ³¨é”€ï¼Œ
+             * å½“ç›¸åŒçš„è§£æè¯·æ±‚å‘ç”Ÿæ—¶ï¼Œç³»ç»Ÿä¼šç›´æ¥ä½¿ç”¨ä¸Šæ¬¡çš„ç»“æœã€‚ä¼°è®¡æ˜¯ç¼“å­˜äº†ä¸Šæ¬¡çš„ç»“æœã€‚
+             * è€Œä¸”ï¼Œå¼‚å¸¸ç»“æœçš„ä¼˜å…ˆçº§å¾ˆé«˜ï¼Œå¦‚æœä¸Šæ¬¡çš„ç»“æœæ˜¯å¼‚å¸¸ï¼Œåˆ™ç³»ç»Ÿä¸ä¼šå†è°ƒç”¨åé¢æ³¨å†Œçš„äº‹ä»¶ã€‚
              */
             AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
 
-            // È·±£Éú³ÉÅäÖÃ¼°±êÊ¶ĞÍ»º´æÄ¿Â¼
+            // ç¡®ä¿ç”Ÿæˆé…ç½®åŠæ ‡è¯†å‹ç¼“å­˜ç›®å½•
             Util.EnsureDirectory(properties.EraConfigDirectory, false);
 
-            // »º´æ
+            // ç¼“å­˜
             try
             {
                 eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, "Cache.ldb"));
             }
             catch(IOException)
             {
-                // ÎÄ¼ş±»Ëø£¬¸ÄÓÃÁíÒ»¸öÎÄ¼şÃû£¬±Ü¿ª±»ËøµÄÎÄ¼ş
+                // æ–‡ä»¶è¢«é”ï¼Œæ”¹ç”¨å¦ä¸€ä¸ªæ–‡ä»¶åï¼Œé¿å¼€è¢«é”çš„æ–‡ä»¶
                 eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, $"Cache_{Environment.ProcessId}.ldb"));
             }
 
@@ -459,7 +459,7 @@ namespace Ea
             }
             catch (AddinLoadException ex)
             {
-                // ²¶×½²å¼ş¼ÓÔØ´íÎó£¬³¢ÊÔĞŞÕı
+                // æ•æ‰æ’ä»¶åŠ è½½é”™è¯¯ï¼Œå°è¯•ä¿®æ­£
                 Logger.Fatal("Fail to initial AddinManager.", ex);
                 addinManager = new AddinManager(this, properties, true);
                 addinManager.Initialize();
@@ -477,7 +477,7 @@ namespace Ea
             resourceManager = new ResourceManager(this);
             configurationManager = new EaConfigurationManager(properties);
 
-            // ´´½¨·şÎñÈİÆ÷
+            // åˆ›å»ºæœåŠ¡å®¹å™¨
             Stopwatch serviceContainerStopwatch = new Stopwatch();
             serviceContainerStopwatch.Start();
             serviceContainer = new ServiceContainer();
@@ -493,7 +493,7 @@ namespace Ea
             timeConsuming = stopwatch.Elapsed;
             Logger.InfoFormat("Kernel created, consume {0} ms.", timeConsuming.TotalMilliseconds);
 
-            // Òì²½Ö´ĞĞÇåÀí
+            // å¼‚æ­¥æ‰§è¡Œæ¸…ç†
             Task.Run(() =>
             {
                 properties.ClearHistoricalDir();
@@ -517,7 +517,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×´Ì¬
+        /// çŠ¶æ€
         /// </summary>
         public KernelStatus Status
         {
@@ -525,7 +525,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´íÎóÀàĞÍ
+        /// é”™è¯¯ç±»å‹
         /// </summary>
         public KernelErrorType ErrorType
         {
@@ -533,7 +533,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´íÎó¼ò½é
+        /// é”™è¯¯ç®€ä»‹
         /// </summary>
         public string ErrorBrief
         {
@@ -541,7 +541,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×´Ì¬ÏêÇé
+        /// çŠ¶æ€è¯¦æƒ…
         /// </summary>
         public string ErrorDetail
         {
@@ -549,7 +549,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×¼±¸´ÎÊı
+        /// å‡†å¤‡æ¬¡æ•°
         /// </summary>
         public int PreparingCount
         {
@@ -557,7 +557,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÍÔªÓëÅäÖÃÏÂµÄ»º´æ
+        /// çºªå…ƒä¸é…ç½®ä¸‹çš„ç¼“å­˜
         /// </summary>
         public AnyByteArrayCache EraConfigCache
         {
@@ -588,13 +588,13 @@ namespace Ea
 
                 foreach (AddinSourceProperty source in properties.ConfigurationSection.AddinSources)
                 {
-                    string path = Path.Combine(source.Directory, assemblyName.Name + ".dll");
+                    string path = Path.Combine(source.GetDirectoryFullPath(), assemblyName.Name + ".dll");
                     if (!File.Exists(path))
                     {
                         continue;
                     }
 
-                    // ´¦ÀíÔ¤±¨ÖĞµÄ²å¼ş¼ÓÔØ£¬°üÀ¨²å¼şÒÔ¼°²å¼şÒÀÀµµÄµÚÈı·½³ÌĞò¼¯
+                    // å¤„ç†é¢„æŠ¥ä¸­çš„æ’ä»¶åŠ è½½ï¼ŒåŒ…æ‹¬æ’ä»¶ä»¥åŠæ’ä»¶ä¾èµ–çš„ç¬¬ä¸‰æ–¹ç¨‹åºé›†
                     if (properties.AddinLoading.Forecasts.Contains(assemblyName.Name))
                     {
                         string assemblyPath = shadowCopyManager.Ensure(assemblyName.Name, path);
@@ -603,7 +603,7 @@ namespace Ea
                     }
                 }
 
-                // ¼ÓÔØÊ§°Ü£¬¼ÇÂ¼ÈÕÖ¾
+                // åŠ è½½å¤±è´¥ï¼Œè®°å½•æ—¥å¿—
                 StackTrace stackTrace = new StackTrace(true);
                 if (!IsIgnore(assemblyName))
                 {
@@ -614,7 +614,7 @@ namespace Ea
             }
             catch (Exception ex)
             {
-                // ¼ÇÂ¼Òì³£
+                // è®°å½•å¼‚å¸¸
                 Logger.Fatal(String.Format("OnAssemblyResolve \"{0}\" exception.", args.Name), ex);
                 return null;
             }
@@ -627,8 +627,8 @@ namespace Ea
         /// <returns></returns>
         private static bool IsIgnore(AssemblyName assemblyName)
         {
-            // ºöÂÔSerilogºÍNLog
-            // ºöÂÔ×ÊÔ´¼ÓÔØ
+            // å¿½ç•¥Serilogå’ŒNLog
+            // å¿½ç•¥èµ„æºåŠ è½½
             if (assemblyName.Name.EndsWith(".resources")
                 || !assemblyName.Name.StartsWith("Ea."))
             {
@@ -639,7 +639,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Æ½Ì¨Æô¶¯ºÄÊ±
+        /// å¹³å°å¯åŠ¨è€—æ—¶
         /// </summary>
         public TimeSpan TimeConsuming
         {
@@ -647,7 +647,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Æô¶¯ÉèÖÃ¹ÜÀíÆ÷£¨¼´ĞèÒªÔÚÆ½Ì¨Æô¶¯Ê±¼ÓÔØÊ¹ÓÃµÄÉèÖÃ£©
+        /// å¯åŠ¨è®¾ç½®ç®¡ç†å™¨ï¼ˆå³éœ€è¦åœ¨å¹³å°å¯åŠ¨æ—¶åŠ è½½ä½¿ç”¨çš„è®¾ç½®ï¼‰
         /// </summary>
         public StartupSettingsManager StartupSettings
         {
@@ -655,7 +655,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Æ½Ì¨Ö¤Êé
+        /// å¹³å°è¯ä¹¦
         /// </summary>
         public DigitalIdentityCredential Credential
         {
@@ -663,7 +663,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñ¿ÉÉè¼Æ
+        /// æ˜¯å¦å¯è®¾è®¡
         /// </summary>
         public bool Designable
         {
@@ -671,7 +671,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ²å¼ş¹ÜÀíÆ÷
+        /// æ’ä»¶ç®¡ç†å™¨
         /// </summary>
         public AddinManager Addin
         {
@@ -679,7 +679,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// À©Õ¹¹ÜÀíÆ÷
+        /// æ‰©å±•ç®¡ç†å™¨
         /// </summary>
         public ExtensionManager Extension
         {
@@ -687,7 +687,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×ÊÔ´¹ÜÀíÆ÷
+        /// èµ„æºç®¡ç†å™¨
         /// </summary>
         public ResourceManager Resource
         {
@@ -695,7 +695,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÅäÖÃ¹ÜÀíÆ÷
+        /// é…ç½®ç®¡ç†å™¨
         /// </summary>
         public EaConfigurationManager Configuration
         {
@@ -703,7 +703,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ·şÎñ
+        /// æœåŠ¡
         /// </summary>
         public IServiceContainer Services
         {
@@ -711,7 +711,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÁÙÊ±Ä¿Â¼¹ÜÀíÆ÷
+        /// ä¸´æ—¶ç›®å½•ç®¡ç†å™¨
         /// </summary>
         public TemporaryDirectoryManager TempDir
         {
@@ -719,7 +719,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ËõÂÔÍ¼¹ÜÀíÆ÷
+        /// ç¼©ç•¥å›¾ç®¡ç†å™¨
         /// </summary>
         public ThumbManager ThumbDir
         {
@@ -727,7 +727,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼òµ¥ĞòÁĞ»¯Æ÷
+        /// ç®€å•åºåˆ—åŒ–å™¨
         /// </summary>
         public Plain Plain
         {
@@ -735,7 +735,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Êı¾İ»º´æ£¨Ö§³Ö±êÇ©µÄÊı¾İ»º´æ£¬ÓÃÓÚ»º´æÊı¾İ¿âµÄÊı¾İ£©
+        /// æ•°æ®ç¼“å­˜ï¼ˆæ”¯æŒæ ‡ç­¾çš„æ•°æ®ç¼“å­˜ï¼Œç”¨äºç¼“å­˜æ•°æ®åº“çš„æ•°æ®ï¼‰
         /// </summary>
         public ITaggedCache DataCache
         {
@@ -743,7 +743,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ²¢·¢¶ÔÏó³Ø
+        /// å¹¶å‘å¯¹è±¡æ± 
         /// </summary>
         public ConcurrentObjectPool ObjectPool
         {
@@ -751,7 +751,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ìø¹ı£¨ºöÂÔ£©ÔªÄ£ĞÍ´íÎó
+        /// è·³è¿‡ï¼ˆå¿½ç•¥ï¼‰å…ƒæ¨¡å‹é”™è¯¯
         /// </summary>
         public bool SkipMetaError
         {
@@ -759,13 +759,13 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ô¤ÈÈÄÚºË£¬ÓÃÓÚ¼Ó¿ìÏµÍ³³õ´ÎÊ¹ÓÃµÄËÙ¶È
+        /// é¢„çƒ­å†…æ ¸ï¼Œç”¨äºåŠ å¿«ç³»ç»Ÿåˆæ¬¡ä½¿ç”¨çš„é€Ÿåº¦
         /// </summary>
         public void Preheat()
         {
         }
 
-        #region HttpClientÏà¹Ø·½·¨
+        #region HttpClientç›¸å…³æ–¹æ³•
 
         /// <summary>
         /// 
@@ -777,7 +777,7 @@ namespace Ea
             {
                 if (httpClientFactory != null)
                 {
-                    // Ã»ÓĞ±ØÒªÖØ¸´¸³Öµ
+                    // æ²¡æœ‰å¿…è¦é‡å¤èµ‹å€¼
                     return;
                 }
                 httpClientFactory = value;
@@ -813,10 +813,10 @@ namespace Ea
 
         #endregion
 
-        #region »ñÈ¡ÀàĞÍÎ¨Ò»±êÊ¶
+        #region è·å–ç±»å‹å”¯ä¸€æ ‡è¯†
 
         /// <summary>
-        /// »ñÈ¡ÀàĞÍÎ¨Ò»±êÊ¶
+        /// è·å–ç±»å‹å”¯ä¸€æ ‡è¯†
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -840,7 +840,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÀàĞÍÎ¨Ò»±êÊ¶
+        /// è·å–ç±»å‹å”¯ä¸€æ ‡è¯†
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -865,7 +865,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÀàĞÍÎ¨Ò»±êÊ¶
+        /// è·å–ç±»å‹å”¯ä¸€æ ‡è¯†
         /// </summary>
         /// <param name="type"></param>
         /// <param name="typeId"></param>
@@ -889,10 +889,10 @@ namespace Ea
 
         #endregion
 
-        #region ´´½¨ÊµÀı
+        #region åˆ›å»ºå®ä¾‹
 
         /// <summary>
-        /// ´´½¨ÊµÀı
+        /// åˆ›å»ºå®ä¾‹
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -903,7 +903,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ÊµÀı
+        /// åˆ›å»ºå®ä¾‹
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -927,7 +927,7 @@ namespace Ea
             ConstructorInfo constructorInfo = type.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null);
             if (constructorInfo == null)
             {
-                throw new EaException(String.Format("ÀàĞÍ¡°{0}¡±Ã»ÓĞÄ¬ÈÏ¹¹Ôìº¯Êı£¬²»ÄÜÒÔÎŞ²Î·½Ê½´´½¨ÊµÀı¡£", type));
+                throw new EaException(String.Format("ç±»å‹â€œ{0}â€æ²¡æœ‰é»˜è®¤æ„é€ å‡½æ•°ï¼Œä¸èƒ½ä»¥æ— å‚æ–¹å¼åˆ›å»ºå®ä¾‹ã€‚", type));
             }
 
             return constructorInfo.Invoke(new object[0]);
@@ -946,7 +946,7 @@ namespace Ea
 
         #endregion
 
-        #region °æ±¾Ïà¹Ø·½·¨
+        #region ç‰ˆæœ¬ç›¸å…³æ–¹æ³•
 
         /// <summary>
         /// 
@@ -959,10 +959,10 @@ namespace Ea
 
         #endregion
 
-        #region ÊÍ·ÅÄÚºË
+        #region é‡Šæ”¾å†…æ ¸
 
         /// <summary>
-        /// ÖØÖÃ¼ÍÔªÊ±¼ä
+        /// é‡ç½®çºªå…ƒæ—¶é—´
         /// </summary>
         public void NewEra()
         {
@@ -973,7 +973,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÍ·ÅÄÚºË
+        /// é‡Šæ”¾å†…æ ¸
         /// </summary>
         /// <param name="renewEra"></param>
         public void Release(bool renewEra)
@@ -985,7 +985,7 @@ namespace Ea
                     properties.EraManager.NewEra();
                 }
 
-                // ÕıÔÚ×¼±¸ÄÚºËÊ±£¬ºöÂÔ±¾´ÎÊÍ·Å¶¯×÷
+                // æ­£åœ¨å‡†å¤‡å†…æ ¸æ—¶ï¼Œå¿½ç•¥æœ¬æ¬¡é‡Šæ”¾åŠ¨ä½œ
                 if (preparing != null)
                 {
                     return;
@@ -1010,7 +1010,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Îö¹¹º¯Êı
+        /// ææ„å‡½æ•°
         /// </summary>
         ~Kernel()
         {
@@ -1036,20 +1036,20 @@ namespace Ea
                 // 
                 eraConfigCache?.Dispose();
 
-                // »ØÊÕËùÓĞ·şÎñ
+                // å›æ”¶æ‰€æœ‰æœåŠ¡
                 if (serviceContainer != null)
                 {
                     serviceContainer.Dispose();
                 }
 
-                // »ØÊÕConcurrentObjectPool
+                // å›æ”¶ConcurrentObjectPool
                 concurrentObjectPool.Dispose();
             }
 
-            // ÇåÀí·ÏÆúµÄÎÄ¼ş¼Ğ£¬Èç¹û²»ÊÇµ±Ç°ÎÄ¼ş¼Ğ£¬Ò»ÂÉÇå³ı
+            // æ¸…ç†åºŸå¼ƒçš„æ–‡ä»¶å¤¹ï¼Œå¦‚æœä¸æ˜¯å½“å‰æ–‡ä»¶å¤¹ï¼Œä¸€å¾‹æ¸…é™¤
             KernelPropertiesLifeSpanController.Instance.Unregister(properties);
 
-            // ÕâÀïÓ¦×¢ÏúµôÊÂ¼ş£¬·ñÔò»áÔì³ÉÄÚ´æĞ¹Â©
+            // è¿™é‡Œåº”æ³¨é”€æ‰äº‹ä»¶ï¼Œå¦åˆ™ä¼šé€ æˆå†…å­˜æ³„æ¼
             AppDomain.CurrentDomain.AssemblyResolve -= OnAssemblyResolve;
 
             disposed = true;

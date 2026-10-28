@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -22,7 +22,7 @@ namespace Ea.Web.Dxl
     /// <summary>
     /// Api数据变更接口
     /// </summary>
-    [Api(Ea.Net.WebRequestMethod.Post, typeof(Emls), typeof(ApiEmrReturn))]
+    [Api(Ea.Net.WebRequestMethod.POST, typeof(Emls), typeof(ApiEmrReturn))]
     [GuidAttribute("280b7603-95e4-44cb-86fb-d1d465eecd6e")] //03760b28e495cb4486fbd1d465eecd6e
     public sealed class Mutate : AbstractApiHandler<ApiEmrReturn, Emrs>
     {

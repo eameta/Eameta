@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -57,7 +57,7 @@ namespace Ea.Web.Expressive.Patterned
             Script.RegisterAfterJs(new JavascriptBuilder(JS).Append("(")
                 .JQuery(button)
                 .Comma().JQuery(input)
-                .Comma().Append(new JsonDictionary()
+                .Comma().Append(new JsonObject()
                                     .Add("expressionResource", CreateExpressionResourceJson(EditExpressionResource))
                                     .Add("specialStandards", CreateParameters(EditExpressionResource)))
                 .Append(");"));
@@ -75,10 +75,10 @@ namespace Ea.Web.Expressive.Patterned
             JsonArray root = new JsonArray();
             foreach ((IParameter, string) pamameter in SortedDataItemResources.GetParameters(expressionResource))
             {
-                root.Add(new JsonDictionary()
-                            .Add("displayName", pamameter.Item1.GetDisplayName(RunningContext))
-                            .Add("group", GetString(pamameter.Item1.ParameterType))
-                            .Add("expression", ParameterExpression.PREFIX + pamameter.Item1.Name));
+                root.Add(new JsonObject()
+                            .AddValue("displayName", pamameter.Item1.GetDisplayName(RunningContext))
+                            .AddValue("group", GetString(pamameter.Item1.ParameterType))
+                            .AddValue("expression", ParameterExpression.PREFIX + pamameter.Item1.Name));
             }
             return root;
         }
@@ -92,13 +92,13 @@ namespace Ea.Web.Expressive.Patterned
         /// </summary>
         /// <param name="expressionResource"></param>
         /// <returns></returns>
-        private JsonDictionary CreateExpressionResourceJson(ExpressionResource expressionResource)
+        private JsonObject CreateExpressionResourceJson(ExpressionResource expressionResource)
         {
-            JsonDictionary root = new JsonDictionary();
+            JsonObject root = new JsonObject();
             string defaultEntityName = null, defaultSourcePrefix = null;
 
             // 序列化内容
-            root.Add("serialization", Kernel.Plain.Serialize(expressionResource));
+            root.AddValue("serialization", Kernel.Plain.Serialize(expressionResource));
 
             SortedDataItemResources sdirs = new(expressionResource);
 
@@ -130,7 +130,7 @@ namespace Ea.Web.Expressive.Patterned
 
             if (!String.IsNullOrEmpty(defaultEntityName))
             {
-                root.Add("default", new JsonDictionary()
+                root.Add("default", new JsonObject()
                                               .Add("joins", PropertyExpressionEdit.GetJoins(RunningContext, defaultEntityName))
                                               .Add("bfields", PropertyExpressionEdit.GetBfields(RunningContext, expressionResource, defaultSourcePrefix, defaultEntityName, null)));
             }
@@ -144,13 +144,13 @@ namespace Ea.Web.Expressive.Patterned
         /// <param name="dir"></param>
         /// <param name="expressionResource"></param>
         /// <returns></returns>
-        private JsonDictionary BuildVariableSource(DataItemResource dir, ExpressionResource expressionResource)
+        private JsonObject BuildVariableSource(DataItemResource dir, ExpressionResource expressionResource)
         {
             string entityName = dir.GetSpec<Entity>().Name;
-            return new JsonDictionary()
-                .Add("name", dir.GetAliasOrGlobalName(expressionResource))
-                .Add("entity", entityName)
-                .Add("displayName", string.Format("{0} {1}", GetBentity(entityName).DisplayName.Get(RunningContext), dir.DisplayName.Get(RunningContext)));
+            return new JsonObject()
+                .AddValue("name", dir.GetAliasOrGlobalName(expressionResource))
+                .AddValue("entity", entityName)
+                .AddValue("displayName", string.Format("{0} {1}", GetBentity(entityName).DisplayName.Get(RunningContext), dir.DisplayName.Get(RunningContext)));
         }
 
         #endregion

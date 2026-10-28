@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -273,6 +273,17 @@ namespace Ea
         protected virtual void Initialize(IRunningContext runningContext)
         {
             expressionResource = ExpressionResource.Create(runningContext, (runningContext.Kernel.Status == KernelStatus.Normal) && IsDynamicExpressionResource);
+
+            if (!IsAutoModel)
+            {
+                if (this is ILocalIdMetaModel localIdMetaModel)
+                {
+                    if (localIdMetaModel.LocalId <= 0)
+                    {
+                        SetIncorrect("本地Id未分配");
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -293,6 +304,90 @@ namespace Ea
 
         #endregion
 
+        #region 小错误
+
+        /// <summary>
+        /// 设置小错误详情
+        /// </summary>
+        /// <param name="details"></param>
+        protected void SetIncorrect(string details)
+        {
+            IsIncorrect = true;
+            CorrectionDetails = details;
+        }
+
+        /// <summary>
+        /// 有待修正小错误
+        /// </summary>
+        public bool IsIncorrect
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 小错误详情
+        /// </summary>
+        public string CorrectionDetails
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 修正小错误
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        bool IPrimaryMetaModel.Correct(IRunningContext runningContext)
+        {
+            if (!((IPrimaryMetaModel)this).IsMetaModel)
+            {
+                // 忽略自动创建的模型
+                return false;
+            }
+
+            if (!((IPrimaryMetaModel)this).IsIncorrect)
+            {
+                return false;
+            }
+
+            try
+            {
+                return Correct(runningContext);
+            }
+            catch(Exception ex)
+            {
+                throw new MetaModelException(this, "修正小错误时发生异常。", ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected virtual bool Correct(IRunningContext runningContext)
+        {
+            bool result = false;
+
+            // 处理本地Id模型接口
+            if (this is ILocalIdMetaModel localIdMetaModel)
+            {
+                if (localIdMetaModel.LocalId <= 0)
+                {
+                    // 设置本地Id值
+                    IPrimaryMetaModelProvider provider = MetaModelManager.GetInstance(runningContext.Kernel).GetProvider(GetType());
+                    localIdMetaModel.LocalId = provider.GetMaxLocalId(runningContext) + 1;
+                    result = true;
+                }
+            }
+
+            return result;
+        }
+
+        #endregion
+
         #region 分析模型的依赖情况
 
         /// <summary>
@@ -303,30 +398,24 @@ namespace Ea
         /// <returns></returns>
         PrimaryMetaModelDependant IPrimaryMetaModel.ParseDependant(IRunningContext runningContext, IMetaModel targetModel)
         {
-            PrimaryMetaModelDependant primary = new PrimaryMetaModelDependant(ParsePrimaryDependantLevel(runningContext, targetModel), this);
-            ParseDescendantDependants(runningContext, targetModel, primary);
+            (MetaModelDependentLevel level, IMetaModel model) = ParsePrimaryDependantLevel(runningContext, targetModel);
+            // Model 恒为当前主模型，Dependant 记录实际持有依赖的模型（可能是下级模型）
+            PrimaryMetaModelDependant primary = new PrimaryMetaModelDependant(level, this, model ?? this);
             return primary;
         }
 
         /// <summary>
         /// 分析主模型本身的依赖情况
+        /// <para>
+        /// 返回依赖程度，以及实际持有该依赖的模型：默认是当前主模型本身，也可能是当前主模型的下级模型（如字段、控件等）。
+        /// </para>
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="targetModel"></param>
         /// <returns></returns>
-        protected virtual MetaModelDependentLevel ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        protected virtual (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
         {
-            return MetaModelDependentLevel.None;
-        }
-
-        /// <summary>
-        /// 分析下级模型的依赖情况
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="targetModel"></param>
-        /// <param name="primary"></param>
-        protected virtual void ParseDescendantDependants(IRunningContext runningContext, IMetaModel targetModel, PrimaryMetaModelDependant primary)
-        {
+            return (MetaModelDependentLevel.None, this);
         }
 
         #endregion

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -51,20 +51,29 @@ namespace Ea.Web.Data.Field
             foreach (Edata childData in childDataList)
             {
                 string text = childData.GetString(textField.Name);
-                jsonArray.Add(new JsonDictionary().Add("value", text));
+                jsonArray.Add(new JsonObject().AddValue("value", text));
             }
-            InitialValue = jsonArray.ToString();
+            InitialValue = jsonArray.ToJsonString();
 
-            JsonDictionary options = new JsonDictionary();
-            options.Add("maxTags", 10)
+            JsonObject options = new JsonObject();
+            options.AddValue("maxTags", 10)
                 .Add("whitelist", GetWhitelist())
-                .Add("dropdown", new JsonDictionary()
-                                        .Add("maxItems", 20)
-                                        .Add("classname", "tags-look")
-                                        .Add("enabled", 0));
+                .Add("dropdown", new JsonObject()
+                                        .AddValue("maxItems", 20)
+                                        .AddValue("classname", "tags-look")
+                                        .AddValue("enabled", 0));
 
             IsShowClientId = true;
             Script.RegisterAfterJs(new JavascriptBuilder($"new Tagify(").JQuery(this).Append(".get(0),").Append(options).Append(");"));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void PreRenderOnDesigning()
+        {
+            base.PreRenderOnDesigning();
+            Rows = 1;
         }
 
         /// <summary>
@@ -97,7 +106,7 @@ namespace Ea.Web.Data.Field
             JsonArray currentJsons;
             if (TryGetPostBackValue(out string jsonString) && !string.IsNullOrWhiteSpace(jsonString))
             {
-                currentJsons = JsonObject.Deserialize(jsonString).As<JsonArray>();
+                currentJsons = JsonNode.Parse(jsonString).AsArray();
             }
             else
             {
@@ -105,7 +114,7 @@ namespace Ea.Web.Data.Field
             }
 
             HashSet<string> texts = new HashSet<string>();
-            foreach (JsonDictionary currentJson in currentJsons)
+            foreach (JsonObject currentJson in currentJsons)
             {
                 string text = currentJson.GetValue<string>("value");
                 texts.Add(text);

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -144,11 +144,11 @@ namespace Ea.Web
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="jsonObject"></param>
+        /// <param name="jsonNode"></param>
         /// <returns></returns>
-        public JavascriptBuilder Append(JsonObject jsonObject)
+        public JavascriptBuilder Append(JsonNode jsonNode)
         {
-            builder.Append(jsonObject.ToString());
+            builder.Append(jsonNode.ToJavascript());
             return this;
         }
 
@@ -218,10 +218,10 @@ namespace Ea.Web
         /// </summary>
         /// <param name="jsonObject"></param>
         /// <returns></returns>
-        public JavascriptBuilder Comma(JsonObject jsonObject)
+        public JavascriptBuilder Comma(JsonNode jsonObject)
         {
             builder.Append(Formatter.COMMA)
-                .Append(jsonObject == null ? JsUtil.NULL : jsonObject.ToString());
+                .Append(jsonObject == null ? JsUtil.NULL : jsonObject.ToJsonString());
             return this;
         }
 

@@ -7,3 +7,24 @@
 .$ ul {
     margin-left: 1.2rem;
 }
+
+/* 子节点收起/展开：参照 Bootstrap collapse 开合缓动 */
+.$ li > ul.collapse:not(.show) {
+    display: none;
+}
+
+.$ li > ul.collapse.show {
+    display: block;
+}
+
+.$ li > ul.collapsing {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .$ li > ul.collapsing {
+        transition: none;
+    }
+}

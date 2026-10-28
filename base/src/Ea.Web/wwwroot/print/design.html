@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>打印模板设计</title>
+    <!-- 全部本地资源，不引 CDN（离线部署）；hiprint 的前端库位于 ~/hiprint/。
+         依赖清单照 hiprint 官方示例（wwwroot/hiprint/custom.html）：
+         jQuery → bootstrap → polyfill → 设计器插件（minicolors）→ 元素渲染插件（JsBarcode/qrcode）
+         → hiprint.bundle → 打印支持（hiwprint）。
+         漏掉其中任何一个都不会在加载时报错，而是在点选元素时才暴露（例如属性面板需要 $.fn.minicolors）。 -->
+    <link href="../hiprint/content/bootstrap.min.css" rel="stylesheet" />
+    <link href="../hiprint/css/hiprint.css" rel="stylesheet" />
+    <link href="../hiprint/css/print-lock.css" rel="stylesheet" />
+    <script src="../hiprint/plugins/jq-3.31.js"></script>
+    <script src="../hiprint/content/bootstrap.min.js"></script>
+    <script src="../hiprint/polyfill.min.js"></script>
+    <script src="../hiprint/plugins/jquery.minicolors.min.js"></script>
+    <script src="../hiprint/plugins/JsBarcode.all.min.js"></script>
+    <script src="../hiprint/plugins/qrcode.js"></script>
+    <!-- hiprint 的元素类型默认配置（支持项/默认值）：也是「层级（z-index）」项追加 supportOptions 的挂载点。
+         注意它必须在 ea-print-hiprint-fields.js 之前加载（后者会往这份配置里追加自定义项），
+         而且它内部用的是 `text: any = {…}` 这种写法 —— 看似 TS 标注，在 JS 里是合法的赋值表达式，可正常执行。 -->
+    <script src="../hiprint/hiprint.config.js"></script>
+    <!-- 元素类型定义（设计页与打印页共用；模板 JSON 只存 tid，字段名靠它还原） -->
+    <script src="ea-print-hiprint-fields.js"></script>
+    <!-- 设计期配置（只读“字段名”）必须在 hiprint 单例实例化之前设置，所以放在 bundle 之前 -->
+    <script src="ea-print-hiprint-config.js"></script>
+    <script src="../hiprint/hiprint.bundle.js"></script>
+    <script src="../hiprint/plugins/jquery.hiwprint.js"></script>
+    <script src="ea-print-api.js"></script>
+    <script src="ea-print-design.js"></script>
+    <style>
+        /* 整高布局（框架与之前一致）：工具栏固定在顶部，下面是「左栏 + 中间（页签 + 画布）+ 右栏」，
+           三栏各自滚动。外观照 hiprint 官网 demo2（工具栏与左栏都用 hiprint 自带的样式类）。 */
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 工具栏：类名用 hiprint 自带的，工具栏项的样式来自 hiprint.css */
+        .ea-print-design-toolbar {
+            position: relative;                 /* 保存结果提示条按它绝对定位到右端 */
+            flex: 0 0 auto;
+            padding: 6px 10px;
+            border-bottom: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        /* 保存结果提示（替代 alert）：浮在工具栏右端，不挤压那排按钮。
+           内层用 bootstrap 3 的 alert 结构（alert-success / alert-danger）。 */
+        #ea-print-design-message {
+            position: absolute;
+            right: 14px;
+            top: 12px;
+            z-index: 10;
+            display: none;
+        }
+
+        #ea-print-design-message .alert {
+            margin: 0;                          /* bootstrap 的 .alert 自带下边距，浮层里压掉 */
+            padding: 6px 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+        }
+
+        #ea-print-design-message small {
+            margin-left: 8px;
+            color: #555;
+        }
+
+        /* 「位置固定 = 是」的元素：光标提示禁止拖动。
+           用 !important 是因为 hiprint 的 hidraggable 会操作内联 cursor
+           （它在 disabled 时不绑定 mousemove，不会覆盖这里的提示）。 */
+        .ea-print-position-fixed {
+            cursor: not-allowed !important;
+        }
+
+        /* 表属性里的「列」分组标题（我们加的只读项，给列清单一个明确归属） */
+        .ea-print-columns-title {
+            margin: 4px 0 2px;
+            padding-bottom: 2px;
+            border-bottom: 1px solid #ddd;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* 「表格脚函数」下面的一键填入按钮（模板见 ea-print-hiprint-config.js 的 FOOTER_TEMPLATE） */
+        .ea-print-footer-actions {
+            margin-top: 4px;
+        }
+
+        .ea-print-footer-template-btn {
+            padding: 2px 8px;
+            border: 1px solid #2e6da4;
+            border-radius: 3px;
+            background: #337ab7;
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .ea-print-footer-template-btn:hover {
+            background: #286090;
+        }
+
+        /* 表格左上角的“选中方块”（hiprint 默认 21pt 实心红，既显眼又挡内容）：
+           改小 + 半透明，只作定位/选中提示。选择器带画布 id 提高特异性，稳定压过 print-lock.css。
+           注意：它同时是拖动把手，尺寸别设得过小，否则不好点/不好拖。 */
+        #ea-print-design-canvas .design .hiprint-printElement-table-handle {
+            width: 10pt;
+            height: 10pt;
+            background: rgba(255, 0, 0, .45);
+        }
+
+        /* 工具栏右端的动作按钮（保存 / 预览 / 打印 / 查看 JSON），格式照 demo2 */
+        .ea-print-design-actions {
+            float: right;
+        }
+
+        /* 「选择组件」下拉：放在分页栏里、靠右对齐（hiprint 的页签 <ul> 在左，下拉浮到右边） */
+        .ea-print-pagination #ea-print-design-element-picker {
+            float: right;
+            width: 200px;
+            height: 26px;
+            margin: 4px 8px 0 0;
+            padding: 0 4px;
+        }
+
+        /* 分组表头：新增按钮与自建弹窗（分组列的编辑走 hiprint 原生的「列属性」） */
+        .ea-print-multi-header-btn {
+            margin-top: 6px;
+            padding: 2px 8px;
+            border: 1px solid #2e6da4;
+            border-radius: 3px;
+            background: #337ab7;
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .ea-print-multi-header-btn:hover {
+            background: #286090;
+        }
+
+        /* 「列属性」弹窗底部的「删除分组」按钮（仅分组列会显示，见 ea-print-hiprint-config.js） */
+        .ea-print-group-delete {
+            width: 100%;
+            padding: 3px 8px;
+            border: 1px solid #d43f3a;
+            border-radius: 3px;
+            background: #d9534f;
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .ea-print-group-delete:hover {
+            background: #c9302c;
+        }
+
+        /* 自建轻量弹窗 */
+        .ea-print-dialog-overlay {
+            position: fixed;
+            z-index: 20000;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, .35);
+        }
+
+        .ea-print-dialog {
+            position: absolute;
+            top: 24%;
+            left: 50%;
+            width: 320px;
+            margin-left: -160px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+        }
+
+        .ea-print-dialog-title {
+            padding: 8px 12px;
+            border-bottom: 1px solid #ddd;
+            background: #f5f5f5;
+            font-weight: bold;
+        }
+
+        .ea-print-dialog-body {
+            padding: 10px 12px;
+        }
+
+        .ea-print-dialog-row {
+            margin-bottom: 8px;
+        }
+
+        .ea-print-dialog-row label {
+            display: inline-block;
+            width: 56px;
+            font-weight: normal;
+        }
+
+        .ea-print-dialog-row select,
+        .ea-print-dialog-row input {
+            width: 216px;
+            height: 26px;
+            padding: 0 4px;
+        }
+
+        .ea-print-dialog-actions {
+            padding: 8px 12px;
+            border-top: 1px solid #ddd;
+            text-align: right;
+        }
+
+        .ea-print-dialog-actions button {
+            margin-left: 6px;
+            padding: 2px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .ea-print-dialog-ok {
+            border-color: #2e6da4 !important;
+            background: #337ab7 !important;
+            color: #fff;
+        }
+
+        /* 工具栏第一个 li 里的「操作全名：模板名称」：名字可能很长，用省略号截断（悬停看全名） */
+        #ea-print-design-title {
+            display: inline-block;
+            max-width: 40vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .ea-print-design-main {
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .ea-print-design-fields {
+            width: 260px;
+            overflow: auto;
+        }
+
+        .ea-print-design-setting {
+            width: 260px;
+            overflow: auto;
+        }
+
+        .ea-print-design-fields {
+            border-right: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        .ea-print-design-setting {
+            border-left: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        /* 中间栏：页签栏在上（照 demo2 把页面切换栏放到顶部），下面才是画布 */
+        .ea-print-design-center {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .ea-print-pagination {
+            padding:3px;
+        }
+
+        .ea-print-design-canvas {
+            flex: 1 1 auto;
+            overflow: auto;
+            background-color: #fff;
+            padding: 16px;
+        }
+
+        .ea-print-design-canvas .hiprint-printTemplate {
+            margin: 0 auto;
+        }
+
+        /* 预览模态框里的打印区域（hiprint 生成的纸张 HTML 直接放进来）。
+           ⚠️ 不能用 text-align: center 来居中纸张 —— 它是**继承属性**，会被纸张内的所有元素继承，
+           导致 HTML 元素里的 div/p/span 一律变成居中（现象就是「预览里 HTML 组件的样式不正常」）。 */
+        .ea-print-preview-body {
+            margin-top: 10px;
+            overflow: auto;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        /* 纸张保持原宽（不被 flex 收缩），并用 auto 左右外边距居中。
+           不用 justify-content: center —— 纸张比预览框宽时（A3/B3/自定义 mm），
+           居中的 flex 溢出区不包含主轴起点，左侧会被裁掉且横向滚不到；
+           auto margin 在负自由空间下退化为 0，等同左对齐，滚动可达。 */
+        .ea-print-preview-body > .hiprint-printTemplate {
+            flex: 0 0 auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 工具条：纸张设置（照 demo2：预设 + 自定义宽高）+ 旋转/清空，右端是保存/预览/打印。
+         点击行为由 ea-print-design.js 绑定到 hiprint 设计器。 -->
+    <div class="ea-print-design-toolbar hiprint-toolbar">
+        <ul>
+            <li style="margin-right:32px"><a class="hiprint-toolbar-item" id="ea-print-design-title" title=""
+                    style="border:0;font-weight:bold;color:#333;">打印操作全名：打印模板名称</a></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-paper-a3">A3</a></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-paper-a4">A4</a></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-paper-a5">A5</a></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-paper-b3">B3</a></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-paper-b4">B4</a></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-paper-b5">B5</a></li>
+            <li><a class="hiprint-toolbar-item" style="border:0;margin-left:0;padding-left:0;margin-right:0;padding-right:0;">自定义</a></li>
+            <li>
+                <a class="hiprint-toolbar-item">
+                    <input type="text" id="ea-print-custom-width" placeholder="宽/mm"
+                           style="width: 46px; height: 19px; border: 0; outline: none;" />
+                </a>
+            </li>
+            <li>
+                <a class="hiprint-toolbar-item">
+                    <input type="text" id="ea-print-custom-height" placeholder="高/mm"
+                           style="width: 46px; height: 19px; border: 0; outline: none;" />
+                </a>
+            </li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-custom-apply">确定</a></li>
+            <li style="margin-left:32px"></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-rotate">旋转</a></li>
+            <li><a class="hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-clear">清空</a></li>
+            <li style="margin-left:32px"></li>
+            <li><a class="btn btn-primary hiprint-toolbar-item" style="color: #fff; background-color: #337ab7; border-color: #2e6da4; " href="javascript:void(0)" id="ea-print-design-save">保存</a></li>
+            <li><a class="btn btn-primary hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-preview">预览</a></li>
+            <li><a class="btn btn-danger hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-print">打印</a></li>
+            <li><a class="btn btn-default hiprint-toolbar-item" href="javascript:void(0)" id="ea-print-json">查看JSON</a></li>
+        </ul>
+        <!-- 保存结果提示（替代 alert）：由 ea-print-design.js 的 showMessage 填充，出现后自动淡出 -->
+        <div id="ea-print-design-message"></div>
+        <div style="clear:both;"></div>
+    </div>
+
+    <!-- 字段面板 + 设计画布 + 元素属性面板（三栏，各自滚动） -->
+    <div class="ea-print-design-main">
+        <!-- 左栏：元素/字段面板。small-printElement-types 提供 hiprint 的两列按钮样式（元素列表由 JS 生成） -->
+        <div class="small-printElement-types hiprintEpContainer ea-print-design-fields"
+            id="ea-print-design-fields"></div>
+        <!-- 中间：页签（页面切换）栏在最上，下面是设计画布 -->
+        <div class="ea-print-design-center">
+            <div class="ea-print-pagination"></div>
+            <div class="ea-print-design-canvas" id="ea-print-design-canvas"></div>
+        </div>
+        <!-- 右栏：当前元素的属性面板 -->
+        <div class="ea-print-design-setting" id="ea-print-design-setting"></div>
+    </div>
+
+    <!-- 打印预览（照 demo2：把 hiprint 生成的打印 HTML 放进 bootstrap 模态框） -->
+    <div class="modal fade" id="ea-print-preview-modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document" style="width: 825px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title">打印预览</h4>
+                </div>
+                <div class="modal-body">
+                    <button type="button" class="btn btn-danger" id="ea-print-preview-print">打印</button>
+                    <div class="ea-print-preview-body"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模板JSON（工具栏「查看JSON」）：把当前设计结果格式化后放进只读textarea，便于阅读与复制 -->
+    <div class="modal fade" id="ea-print-json-modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title">模板JSON</h4>
+                </div>
+                <div class="modal-body">
+                    <textarea id="ea-print-json-text" readonly="readonly"
+                              style="width:100%;height:60vh;font-family:Consolas,monospace;font-size:12px;"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" id="ea-print-json-copy">复制</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

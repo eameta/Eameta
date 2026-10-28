@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -36,7 +36,12 @@ internal sealed class HmacClientService: AbstractService, IHmacClientService
     /// <returns></returns>
     public HmacClient Get(Comb accessKey)
     {
-        return accessKey2Clients[accessKey];
+        if (!accessKey2Clients.TryGetValue(accessKey, out HmacClient client))
+        {
+            throw new EaException($"Access Key不存在：{accessKey}");
+        }
+
+        return client;
     }
 
     /// <summary>
@@ -64,6 +69,8 @@ internal sealed class HmacClientService: AbstractService, IHmacClientService
         foreach(Edata data in criteria.List())
         {
             HmacClient hmacClient = new HmacClient(clientBentitySpec, data);
+            // 同一个AccessKey出现多条时以最后一条为准，避免重复键引发异常
+            accessKey2Clients[hmacClient.AccessKey] = hmacClient;
         }
     }
 }

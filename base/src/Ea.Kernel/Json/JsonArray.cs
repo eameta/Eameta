@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -28,9 +28,9 @@ namespace Ea.Json
     [Serializable]
     [TypeAbbreviation(nameof(JsonArray))]
     [GuidAttribute("90d77403-a191-4397-9436-74a566aa127c")] //0374d79091a19743943674a566aa127c
-    public sealed class JsonArray : JsonObject, IEnumerable<JsonObject>
+    public sealed class JsonArray : JsonNode, IEnumerable<JsonNode>
     {
-        private readonly List<JsonObject> list = new List<JsonObject>();
+        private readonly List<JsonNode> list = new List<JsonNode>();
 
         /// <summary>
         /// 
@@ -38,7 +38,7 @@ namespace Ea.Json
         /// <param name="index"></param>
         /// <param name="jsonObject"></param>
         /// <returns></returns>
-        public JsonArray Insert(int index, JsonObject jsonObject)
+        public JsonArray Insert(int index, JsonNode jsonObject)
         {
             ArgumentValidation.CheckNull(nameof(jsonObject), jsonObject);
             list.Insert(index, jsonObject);
@@ -50,7 +50,7 @@ namespace Ea.Json
         /// </summary>
         /// <param name="jsonObject"></param>
         /// <returns></returns>
-        public JsonArray Add(JsonObject jsonObject)
+        public JsonArray Add(JsonNode jsonObject)
         {
             ArgumentValidation.CheckNull(nameof(jsonObject), jsonObject);
             list.Add(jsonObject);
@@ -64,7 +64,7 @@ namespace Ea.Json
         /// <returns></returns>
         public JsonArray Add(object value)
         {
-            list.Add(value is JsonObject ? (JsonObject) value : new JsonValue(value));
+            list.Add(value is JsonNode ? (JsonNode) value : new JsonValue(value));
             return this;
         }
 
@@ -102,7 +102,7 @@ namespace Ea.Json
         {
             foreach (object value in values)
             {
-                list.Add(value is JsonObject ? (JsonObject) value : new JsonValue(value));
+                list.Add(value is JsonNode ? (JsonNode) value : new JsonValue(value));
             }
             return this;
         }
@@ -171,7 +171,7 @@ namespace Ea.Json
         /// </summary>
         /// <param name="index"></param>
         /// <returns></returns>
-        public JsonObject this[int index]
+        public JsonNode this[int index]
         {
             get { return list[index]; }
             set { list[index] = value; }
@@ -224,7 +224,7 @@ namespace Ea.Json
         internal override void WriteJson(Utf8JsonWriter writer)
         {
             writer.WriteStartArray();
-            foreach (JsonObject jsonObject in list)
+            foreach (JsonNode jsonObject in list)
             {
                 jsonObject.WriteJson(writer);
             }
@@ -235,7 +235,7 @@ namespace Ea.Json
         /// 
         /// </summary>
         /// <returns></returns>
-        public override JsonObject Clone()
+        public override JsonNode Clone()
         {
             JsonArray clone = new JsonArray();
             InnerCopyTo(clone);
@@ -246,10 +246,10 @@ namespace Ea.Json
         /// 
         /// </summary>
         /// <param name="target"></param>
-        protected override void InnerCopyTo(JsonObject target)
+        protected override void InnerCopyTo(JsonNode target)
         {
             JsonArray targetJson = (JsonArray) target;
-            foreach(JsonObject child in this)
+            foreach(JsonNode child in this)
             {
                 targetJson.Add(child.Clone());
             }
@@ -259,7 +259,7 @@ namespace Ea.Json
         /// 
         /// </summary>
         /// <param name="comparer"></param>
-        public void Sort(IComparer<JsonObject> comparer)
+        public void Sort(IComparer<JsonNode> comparer)
         {
             list.Sort(comparer);
         }
@@ -268,7 +268,7 @@ namespace Ea.Json
         /// 
         /// </summary>
         /// <param name="comparer"></param>
-        public void Sort(Comparison<JsonObject> comparison)
+        public void Sort(Comparison<JsonNode> comparison)
         {
             list.Sort(comparison);
         }
@@ -305,12 +305,7 @@ namespace Ea.Json
             List<T> results = new List<T>();
             foreach (JsonValue item in this)
             {
-                object value = item.Value;
-                if (!(value is T))
-                {
-                    value = Convert.ChangeType(item.Value, typeof(T));
-                }
-                results.Add((T)value);
+                results.Add(item.GetValue<T>());
             }
             return results;
         }
@@ -321,10 +316,15 @@ namespace Ea.Json
         /// <returns></returns>
         public T[] GetValues<T>()
         {
-            return GetValueList<T>().ToArray();
+            T[] results = new T[Count];
+            for(int i = 0; i < Count; i++)
+            {
+                results[i] = this[i].GetValue<T>();
+            }
+            return results;
         }
 
-        IEnumerator<JsonObject> IEnumerable<JsonObject>.GetEnumerator()
+        IEnumerator<JsonNode> IEnumerable<JsonNode>.GetEnumerator()
         {
             return list.GetEnumerator();
         }

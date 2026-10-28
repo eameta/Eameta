@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -267,6 +267,12 @@
   <data name="Ex_Ea_Web_Script_ScriptResourceManager_CircularReference" xml:space="preserve">
     <value>脚本资源项“{0}”发生循环引用。</value>
   </data>
+  <data name="Ex_Ea_Web_UI_Control_HierarchyBroken" xml:space="preserve">
+    <value>控件树层级异常（疑似已存在循环引用），已中止操作（层级{0}）。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Control_InvalidInsert" xml:space="preserve">
+    <value>控件“{0}”不能插入到控件“{1}”自身或其下级中，否则会形成循环引用。</value>
+  </data>
   <data name="Ex_Ea_Web_UI_Control_PageIsNull" xml:space="preserve">
     <value>控件{0}尚未绑定到页面，请确保调用方法前已将控件加入到控件树及页面。</value>
   </data>
@@ -287,6 +293,9 @@
   </data>
   <data name="Ex_Ea_Web_UI_Presentation_PresenceKey_NotFound" xml:space="preserve">
     <value>无法获取标识为{0}的布局。</value>
+  </data>
+  <data name="Ex_Ea_Web_UI_Presentation_Presence_CircularReference" xml:space="preserve">
+    <value>布局片段“{0}”发生循环引用（层级{1}），不能再被引用。</value>
   </data>
   <data name="Ex_Ea_Web_UrlBuilder_NotSupportMultipleResponderMold" xml:space="preserve">
     <value>页面模板“{0}”是多页面型模板，不支持直接创建Url。</value>
@@ -634,7 +643,7 @@
     <value>引用单表字段下拉选择</value>
   </data>
   <data name="Type_Ea_Web_Data_Field_TextBfieldInput" xml:space="preserve">
-    <value>短文本字段编辑</value>
+    <value>短文本字段输入</value>
   </data>
   <data name="Type_Ea_Web_Expressive_Patterned_ConditionEditPage" xml:space="preserve">
     <value>编辑条件</value>
@@ -652,7 +661,7 @@
     <value>表单元格</value>
   </data>
   <data name="Type_Ea_Web_UI_TableColumn" xml:space="preserve">
-    <value>表列</value>
+    <value>表格列</value>
   </data>
   <data name="Type_Ea_Web_UI_HtmlA" xml:space="preserve">
     <value>链接</value>
@@ -851,9 +860,6 @@
   <data name="Type_Ea_Web_UnderConstruction" xml:space="preserve">
     <value>建设中</value>
   </data>
-  <data name="Type_Ea_Web_Mold_SingleMdiController" xml:space="preserve">
-    <value>单页框架主控页</value>
-  </data>
   <data name="Type_Ea_Web_Data_Maintain_EdataMaintenance" xml:space="preserve">
     <value>数据维护</value>
   </data>
@@ -1002,16 +1008,16 @@
     <value>金额字段编辑</value>
   </data>
   <data name="Type_Ea_Web_Data_Field_PasswordBfieldInput" xml:space="preserve">
-    <value>密码字段编辑</value>
+    <value>密码字段输入</value>
   </data>
   <data name="Type_Ea_Web_Data_Field_SiciteBfieldInput" xml:space="preserve">
     <value>引用单表弹出选择</value>
   </data>
   <data name="Type_Ea_Web_Data_Field_TelephoneBfieldInput" xml:space="preserve">
-    <value>电话字段编辑</value>
+    <value>电话字段输入</value>
   </data>
   <data name="Type_Ea_Web_Data_Field_TextBfieldTextArea" xml:space="preserve">
-    <value>文本字段多行编辑</value>
+    <value>文本字段多行输入</value>
   </data>
   <data name="Property_Ea_Web_Responsive_ResponderExtension_RequestParameters" xml:space="preserve">
     <value>自定义请求参数集</value>
@@ -1082,19 +1088,19 @@
   <data name="Type_Ea_Web_Operational_IOperationControl" xml:space="preserve">
     <value>操作控件接口</value>
   </data>
-  <data name="Type_Ea_Web_Authentication_AjaxLoginBox" xml:space="preserve">
+  <data name="Type_Ea_Web_Authentication_LoginBox" xml:space="preserve">
     <value>登录框</value>
   </data>
-  <data name="Type_Ea_Web_Authentication_AjaxLoginNameInput" xml:space="preserve">
+  <data name="Type_Ea_Web_Authentication_LoginNameInput" xml:space="preserve">
     <value>登录名输入</value>
   </data>
-  <data name="Type_Ea_Web_Authentication_AjaxLoginPasswordInput" xml:space="preserve">
+  <data name="Type_Ea_Web_Authentication_LoginPasswordInput" xml:space="preserve">
     <value>登录密码输入</value>
   </data>
-  <data name="Type_Ea_Web_Authentication_AjaxLoginStatusPanel" xml:space="preserve">
+  <data name="Type_Ea_Web_Authentication_LoginStatusPanel" xml:space="preserve">
     <value>登录状态面板</value>
   </data>
-  <data name="Type_Ea_Web_Authentication_AjaxLoginSubmitButton" xml:space="preserve">
+  <data name="Type_Ea_Web_Authentication_LoginSubmitButton" xml:space="preserve">
     <value>登录提交按钮</value>
   </data>
   <data name="Type_Ea_Web_Authorization_SelectRoleTabContent" xml:space="preserve">
@@ -1362,7 +1368,7 @@
     <value>样式(全局)服务</value>
   </data>
   <data name="Type_Ea_Web_Css_NecessaryCss" xml:space="preserve">
-    <value>样式(每页)</value>
+    <value>每页样式表</value>
   </data>
   <data name="Type_Ea_Web_Data_Appearance_Bentitial_IBentityAppearanceService" xml:space="preserve">
     <value>表外观服务</value>
@@ -1402,6 +1408,9 @@
   </data>
   <data name="Type_Ea_Web_UI_Presentation_IPresenceCacheService" xml:space="preserve">
     <value>布局缓存服务</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_Configuration_DefaultPrincipalItemAdd" xml:space="preserve">
+    <value>新增缺省身份</value>
   </data>
   <data name="Type_Ea_Web_Authentication_Configuration_DiagnosisAccessItemAdd" xml:space="preserve">
     <value>新增诊断进入项</value>
@@ -1649,7 +1658,7 @@
   <data name="Property_Ea_Web_Mold_Entitic_List_InitialOrders" xml:space="preserve">
     <value>初始排序</value>
   </data>
-  <data name="Property_Ea_Web_Authentication_AjaxLoginPasswordInput_LoginOnEnter" xml:space="preserve">
+  <data name="Property_Ea_Web_Authentication_LoginPasswordInput_LoginOnEnter" xml:space="preserve">
     <value>回车键登录</value>
   </data>
   <data name="Property_Ea_Web_UI_AbstractHtmlContainerElementControl_IconKey" xml:space="preserve">
@@ -1762,9 +1771,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_FormType_Auto" xml:space="preserve">
     <value>自动</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FormType_Multipart" xml:space="preserve">
-    <value>多部分</value>
   </data>
   <data name="Enum_Ea_Web_UI_FormType_None" xml:space="preserve">
     <value>无</value>
@@ -1949,8 +1955,8 @@
   <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
     <value>引用单表弹出选择页头(按字段)</value>
   </data>
-  <data name="Property_Ea_Web_Authentication_AjaxLoginBox_SuccessResponderKey" xml:space="preserve">
-    <value>成功后跳转页面</value>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessResponderKey" xml:space="preserve">
+    <value>成功跳转页</value>
   </data>
   <data name="Property_Ea_Web_UI_AbstractHtmlInputValue__G_Autocomplete" xml:space="preserve">
     <value>启用自动完成</value>
@@ -1958,7 +1964,7 @@
   <data name="Property_Ea_Web_UI_AbstractHtmlInputValue__G_InvalidMessage" xml:space="preserve">
     <value>校验失败提示</value>
   </data>
-  <data name="Type_Ea_Web_Authentication_AjaxLoginErrorPanel" xml:space="preserve">
+  <data name="Type_Ea_Web_Authentication_LoginErrorPanel" xml:space="preserve">
     <value>登录错误面板</value>
   </data>
   <data name="Property_Ea_Web_UI_FormGroup_ColspanLg" xml:space="preserve">
@@ -1997,7 +2003,7 @@
   <data name="Type_Ea_Web_Data_BooleanCheckBox" xml:space="preserve">
     <value>布尔值参数复选框</value>
   </data>
-  <data name="Type_Ea_Web_Data_Field_BooleanBfieldBadges" xml:space="preserve">
+  <data name="Type_Ea_Web_Data_Field_BooleanBfieldBadge" xml:space="preserve">
     <value>布尔字段徽标查看</value>
   </data>
   <data name="Type_Ea_Web_Data_Field_EmailBfieldInput" xml:space="preserve">
@@ -2206,6 +2212,9 @@
   </data>
   <data name="Type_Ea_Web_UI_SpinnerCssName" xml:space="preserve">
     <value>旋转图标</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Printing_PrintPreviewHyperlink" xml:space="preserve">
+    <value>打印预览</value>
   </data>
   <data name="Type_Ea_Web_UI_TableCollapseTogglerCell" xml:space="preserve">
     <value>表折叠触发单元格</value>
@@ -2423,8 +2432,8 @@
   <data name="Type_Ea_Web_Data_IslandEdataDeleteButton" xml:space="preserve">
     <value>删除数据按钮(数据岛式)</value>
   </data>
-  <data name="Type_Ea_Web_UI_PartialPanel" xml:space="preserve">
-    <value>局部刷新面板</value>
+  <data name="Type_Ea_Web_UI_PartialDiv" xml:space="preserve">
+    <value>局部刷新块层</value>
   </data>
   <data name="Type_Ea_Web_UI_TreeViewItem" xml:space="preserve">
     <value>树图子项</value>
@@ -2892,7 +2901,7 @@
     <value>样式项(内置)</value>
   </data>
   <data name="Type_Ea_Web_Css_MetaCssItem" xml:space="preserve">
-    <value>样式项(模型)</value>
+    <value>元样式项</value>
   </data>
   <data name="Type_Ea_Web_Data_Appearance_BfieldAppearance" xml:space="preserve">
     <value>外观(表字段)</value>
@@ -2989,10 +2998,6 @@
   </data>
   <data name="Type_Ea_Web_AppConfig" xml:space="preserve">
     <value>应用基本配置</value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="config_template" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\config.template.xml;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;gb2312</value>
   </data>
   <data name="TypeRes_Ea_Web_Sos_Message" xml:space="preserve">
     <value>即将进入应用基础配置，请稍候……</value>
@@ -3340,7 +3345,7 @@
     <value>启用模块权限</value>
   </data>
   <data name="Type_Ea_Web_Css_MdiCss" xml:space="preserve">
-    <value>样式(标准页)</value>
+    <value>标准页样式表</value>
   </data>
   <data name="Property_Ea_Web_UI_AbstractHtmlTextAreaValue__G_PostBackValueEnable" xml:space="preserve">
     <value>使用回发数据</value>
@@ -3446,6 +3451,9 @@
   </data>
   <data name="Property_Ea_Web_UI_AbstractHtmlSelect__G_FocusDisable" xml:space="preserve">
     <value>禁用焦点</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_DynamicTableSiciteBfieldColumn_TargetOperationId" xml:space="preserve">
+    <value>目标表操作</value>
   </data>
   <data name="Property_Ea_Web_Data_Field_SiciteBfieldInput_TargetOperationId" xml:space="preserve">
     <value>目标表操作</value>
@@ -3639,9 +3647,6 @@
   <data name="Property_Ea_Web_Data_Field_IpBfieldView_ShowPlaceAsTitle" xml:space="preserve">
     <value>所在地显示标签方式</value>
   </data>
-  <data name="Property_Ea_Web_Mold_Entitic_ListResponderExtension_IsForest" xml:space="preserve">
-    <value>采用树形</value>
-  </data>
   <data name="Property_Ea_Web_Mold_UnauthorizedResponderExtension_Enable" xml:space="preserve">
     <value>启用</value>
   </data>
@@ -3734,5 +3739,3140 @@
   </data>
   <data name="Type_Ea_Web_UI_PaginationOptions" xml:space="preserve">
     <value>分页参数</value>
+  </data>
+  <data name="Type_Ea_Web_UI_InbuiltJs" xml:space="preserve">
+    <value>内嵌JS脚本</value>
+  </data>
+  <data name="Property_Ea_Web_UI_InbuiltCss_Css" xml:space="preserve">
+    <value>样式内容</value>
+  </data>
+  <data name="Property_Ea_Web_UI_InbuiltJs_Js" xml:space="preserve">
+    <value>JS脚本</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_BeforeJs" xml:space="preserve">
+    <value>前置JS脚本</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_AfterJs" xml:space="preserve">
+    <value>后置JS脚本</value>
+  </data>
+  <data name="Property_Ea_Web_Expressive_Normal_QueryItemTextBfieldControl_FixedMode" xml:space="preserve">
+    <value>固定匹配模式</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="appsettings_json" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\appsettings.json.template;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+    <comment>appsetting.json模版</comment>
+  </data>
+  <data name="Type_Ea_Web_UI_PartialSpan" xml:space="preserve">
+    <value>局部刷新行内层</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_BentityWaitForIsExists" xml:space="preserve">
+    <value>数据存在重试器(操作型)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityWaitForIsExists_Interval" xml:space="preserve">
+    <value>动作重试间隔(秒)</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityWaitForIsExists_ActionType" xml:space="preserve">
+    <value>动作</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityWaitForIsExists_RefrshTargetId" xml:space="preserve">
+    <value>动作:目标控件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityWaitForIsExists_ClickTargetId" xml:space="preserve">
+    <value>动作:目标控件</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Operational_BentityWaitForActionType_Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Operational_BentityWaitForActionType_InvokeClick" xml:space="preserve">
+    <value>触发点击</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityWaitForIsExists_Immediate" xml:space="preserve">
+    <value>立即执行</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_ResponderMold_ApiMethod" xml:space="preserve">
+    <value>请求方法</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractTreeControl_TreeDataType" xml:space="preserve">
+    <value>数据类型</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractTreeControl_IgnoreRoot" xml:space="preserve">
+    <value>忽略根节点</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractTreeControl_InitialOpenLevel" xml:space="preserve">
+    <value>初始展开层级</value>
+  </data>
+  <data name="Property_Ea_Web_UI_UlTreeView_Exclusive" xml:space="preserve">
+    <value>排它开合</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractTreeControl_Toggleable" xml:space="preserve">
+    <value>可切换开合</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessActionType" xml:space="preserve">
+    <value>成功动作类型</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessCustomJs" xml:space="preserve">
+    <value>成功自定义代码</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessDelay" xml:space="preserve">
+    <value>成功后延迟</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessRefreshParent" xml:space="preserve">
+    <value>成功刷新父页</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessToast" xml:space="preserve">
+    <value>成功提示</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessToastText" xml:space="preserve">
+    <value>成功提示文字</value>
+  </data>
+  <data name="Property_Ea_Web_Authentication_LoginBox_SuccessUseReferrer" xml:space="preserve">
+    <value>成功跳回前页</value>
+  </data>
+  <data name="Enum_Ea_Web_Authentication_LoginSuccessActionType_Redirect" xml:space="preserve">
+    <value>跳转</value>
+  </data>
+  <data name="Enum_Ea_Web_Authentication_LoginSuccessActionType_Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Enum_Ea_Web_Authentication_LoginSuccessActionType_CloseDialog" xml:space="preserve">
+    <value>关闭弹窗</value>
+  </data>
+  <data name="Enum_Ea_Web_Authentication_LoginSuccessActionType_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Web_Authentication_LoginSuccessActionType_Custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="Property_Ea_Web_Responsive_WebFormResponderExtension_SystemCss" xml:space="preserve">
+    <value>系统样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_SystemCssType_Mdi" xml:space="preserve">
+    <value>标准页</value>
+  </data>
+  <data name="Enum_Ea_Web_Responsive_SystemCssType_None" xml:space="preserve">
+    <value>空</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_EntityPart" xml:space="preserve">
+    <value>引用表部分</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_TokenPart" xml:space="preserve">
+    <value>引用数据标志部分</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_MultiPickerControlCssName_Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Enum_Ea_Web_Data_Field_MultiPickerControlCssName_View" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_ExpressionViewCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_OrderTogglerCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerAsc" xml:space="preserve">
+    <value>升序</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerDesc" xml:space="preserve">
+    <value>降序</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerNone" xml:space="preserve">
+    <value>无排序</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_BottomPanel" xml:space="preserve">
+    <value>底部面板</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellAnd" xml:space="preserve">
+    <value>与单元</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellNot" xml:space="preserve">
+    <value>非单元</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellOr" xml:space="preserve">
+    <value>或单元</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellPattern" xml:space="preserve">
+    <value>模式单元</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_ExpressionTree" xml:space="preserve">
+    <value>表达式树</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_ExpressionTreePanel" xml:space="preserve">
+    <value>表达式树面板</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_OperationPanel" xml:space="preserve">
+    <value>操作面板</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_Operator" xml:space="preserve">
+    <value>运算子</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryBody" xml:space="preserve">
+    <value>查询项内容</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryButtonMore" xml:space="preserve">
+    <value>查询更多/收起按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryButtonPost" xml:space="preserve">
+    <value>查询提交按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryButtonReset" xml:space="preserve">
+    <value>查询重置按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryButtons" xml:space="preserve">
+    <value>查询按钮区</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryCeiling" xml:space="preserve">
+    <value>查询面板(吸顶)</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryItem" xml:space="preserve">
+    <value>查询项</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryItemMore" xml:space="preserve">
+    <value>更多查询项</value>
+  </data>
+  <data name="Enum_Ea_Web_Expressive_QueryCssName_QueryLabel" xml:space="preserve">
+    <value>查询项标题</value>
+  </data>
+  <data name="Enum_Ea_Web_Mold_FullscreenButtonCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Mold_MdiCssName_LeftMenu" xml:space="preserve">
+    <value>左侧菜单</value>
+  </data>
+  <data name="Enum_Ea_Web_Mold_MdiRegionNavCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Mold_MdiRegionsCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Mold_MdiTabsCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Nav_UlTreeMenuCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccountCssName_AccountDescription" xml:space="preserve">
+    <value>账户描述</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccountCssName_AccountName" xml:space="preserve">
+    <value>账户名</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccountCssName_AccountSummary" xml:space="preserve">
+    <value>账户摘要</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccountCssName_BtnAccount" xml:space="preserve">
+    <value>账户按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AvatarCssName_Avatar" xml:space="preserve">
+    <value>头像</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AvatarCssName_AvatarLg" xml:space="preserve">
+    <value>头像(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AvatarCssName_AvatarMd" xml:space="preserve">
+    <value>头像(中)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AvatarCssName_AvatarSm" xml:space="preserve">
+    <value>头像(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AvatarCssName_AvatarXl" xml:space="preserve">
+    <value>头像(超大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AvatarCssName_AvatarXs" xml:space="preserve">
+    <value>头像(特小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AvatarCssName_AvatarXxl" xml:space="preserve">
+    <value>头像(特大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BadgeCssName_Badge" xml:space="preserve">
+    <value>徽标</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgBlack" xml:space="preserve">
+    <value>背景(黑色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgBody" xml:space="preserve">
+    <value>背景(正文色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgBodySecondary" xml:space="preserve">
+    <value>背景(正文次要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgBodyTertiary" xml:space="preserve">
+    <value>背景(正文三级色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgDanger" xml:space="preserve">
+    <value>背景(危险色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgDangerSubtle" xml:space="preserve">
+    <value>背景(危险色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgDark" xml:space="preserve">
+    <value>背景(暗色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgDarkSubtle" xml:space="preserve">
+    <value>背景(暗色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgGradient" xml:space="preserve">
+    <value>背景(渐变)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgInfo" xml:space="preserve">
+    <value>背景(信息色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgInfoSubtle" xml:space="preserve">
+    <value>背景(信息色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgLight" xml:space="preserve">
+    <value>背景(亮色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgLightSubtle" xml:space="preserve">
+    <value>背景(亮色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgOpacity10" xml:space="preserve">
+    <value>背景透明度(10%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgOpacity25" xml:space="preserve">
+    <value>背景透明度(25%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgOpacity50" xml:space="preserve">
+    <value>背景透明度(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgOpacity75" xml:space="preserve">
+    <value>背景透明度(75%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgPrimary" xml:space="preserve">
+    <value>背景(首要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgPrimarySubtle" xml:space="preserve">
+    <value>背景(首要色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgSecondary" xml:space="preserve">
+    <value>背景(次要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgSecondarySubtle" xml:space="preserve">
+    <value>背景(次要色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgSuccess" xml:space="preserve">
+    <value>背景(成功色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgSuccessSubtle" xml:space="preserve">
+    <value>背景(成功色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgTransparent" xml:space="preserve">
+    <value>背景(透明)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgWarning" xml:space="preserve">
+    <value>背景(警告色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgWarningSubtle" xml:space="preserve">
+    <value>背景(警告色,淡)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgWhite" xml:space="preserve">
+    <value>背景(白色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgDanger" xml:space="preserve">
+    <value>文字背景(危险色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgDark" xml:space="preserve">
+    <value>文字背景(暗色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgInfo" xml:space="preserve">
+    <value>文字背景(信息色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgLight" xml:space="preserve">
+    <value>文字背景(亮色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgPrimary" xml:space="preserve">
+    <value>文字背景(首要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgSecondary" xml:space="preserve">
+    <value>文字背景(次要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgSuccess" xml:space="preserve">
+    <value>文字背景(成功色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_TextBgWarning" xml:space="preserve">
+    <value>文字背景(警告色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Border" xml:space="preserve">
+    <value>边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Border0" xml:space="preserve">
+    <value>无边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderBottom" xml:space="preserve">
+    <value>下边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderBottom0" xml:space="preserve">
+    <value>无下边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderDanger" xml:space="preserve">
+    <value>边框(危险色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderDark" xml:space="preserve">
+    <value>边框(暗色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderEnd" xml:space="preserve">
+    <value>右边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderEnd0" xml:space="preserve">
+    <value>无右边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderInfo" xml:space="preserve">
+    <value>边框(信息色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderLight" xml:space="preserve">
+    <value>边框(亮色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderOpacity25" xml:space="preserve">
+    <value>边框透明度(25%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderOpacity50" xml:space="preserve">
+    <value>边框透明度(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderOpacity75" xml:space="preserve">
+    <value>边框透明度(75%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderPrimary" xml:space="preserve">
+    <value>边框(首要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderSecondary" xml:space="preserve">
+    <value>边框(次要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderStart" xml:space="preserve">
+    <value>左边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderStart0" xml:space="preserve">
+    <value>无左边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderSuccess" xml:space="preserve">
+    <value>边框(成功色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderTop" xml:space="preserve">
+    <value>上边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderTop0" xml:space="preserve">
+    <value>无上边框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderWarning" xml:space="preserve">
+    <value>边框(警告色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderWhite" xml:space="preserve">
+    <value>边框(白色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Rounded" xml:space="preserve">
+    <value>圆角</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Rounded0" xml:space="preserve">
+    <value>圆角(0级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Rounded1" xml:space="preserve">
+    <value>圆角(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Rounded2" xml:space="preserve">
+    <value>圆角(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Rounded3" xml:space="preserve">
+    <value>圆角(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottom" xml:space="preserve">
+    <value>圆角(下)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedCircle" xml:space="preserve">
+    <value>圆角(圆形)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedPill" xml:space="preserve">
+    <value>圆角(胶囊)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedRight" xml:space="preserve">
+    <value>圆角(右)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStart" xml:space="preserve">
+    <value>圆角(左)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTop" xml:space="preserve">
+    <value>圆角(上)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BreadcrumbCssName_Breadcrumb" xml:space="preserve">
+    <value>面包屑</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BreadcrumbCssName_BreadcrumbItem" xml:space="preserve">
+    <value>面包屑项</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnBack" xml:space="preserve">
+    <value>返回按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnClose" xml:space="preserve">
+    <value>关闭按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnCloseWhite" xml:space="preserve">
+    <value>关闭按钮(白色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnConfig" xml:space="preserve">
+    <value>配置按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnDark" xml:space="preserve">
+    <value>暗色按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnFormControl" xml:space="preserve">
+    <value>表单控件按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnInline" xml:space="preserve">
+    <value>行内按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnLight" xml:space="preserve">
+    <value>亮色按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnLink" xml:space="preserve">
+    <value>链接按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnMicro" xml:space="preserve">
+    <value>微型按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnMini" xml:space="preserve">
+    <value>迷你按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlineDanger" xml:space="preserve">
+    <value>描边危险按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlineDark" xml:space="preserve">
+    <value>描边暗色按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlineInfo" xml:space="preserve">
+    <value>描边信息按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlineLight" xml:space="preserve">
+    <value>描边亮色按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlinePrimary" xml:space="preserve">
+    <value>描边首要按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlineSecondary" xml:space="preserve">
+    <value>描边次要按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlineSuccess" xml:space="preserve">
+    <value>描边成功按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnOutlineWarning" xml:space="preserve">
+    <value>描边警告按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BtnCssName_BtnReload" xml:space="preserve">
+    <value>刷新按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonsBarCssName_Bottom" xml:space="preserve">
+    <value>底部按钮条</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ButtonsBarCssName_Top" xml:space="preserve">
+    <value>顶部按钮条</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_Card" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardBody" xml:space="preserve">
+    <value>卡片主体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardColumns" xml:space="preserve">
+    <value>卡片分栏</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardDeck" xml:space="preserve">
+    <value>卡片组(有间隔)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardFooter" xml:space="preserve">
+    <value>卡片底部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardGroup" xml:space="preserve">
+    <value>卡片组(无间隔)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardHeader" xml:space="preserve">
+    <value>卡片头部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardImg" xml:space="preserve">
+    <value>卡片图片</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardImgBottom" xml:space="preserve">
+    <value>卡片图片(底部)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardImgOverlay" xml:space="preserve">
+    <value>卡片图片(覆盖层)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardImgTop" xml:space="preserve">
+    <value>卡片图片(顶部)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardLink" xml:space="preserve">
+    <value>卡片链接</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardSubtitle" xml:space="preserve">
+    <value>卡片副标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardText" xml:space="preserve">
+    <value>卡片文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardTitle" xml:space="preserve">
+    <value>卡片标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_Dashboard" xml:space="preserve">
+    <value>仪表盘</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_Carousel" xml:space="preserve">
+    <value>轮播</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselCaption" xml:space="preserve">
+    <value>轮播标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselControlNext" xml:space="preserve">
+    <value>下一张控制</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselControlNextIcon" xml:space="preserve">
+    <value>下一张图标</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselControlPrev" xml:space="preserve">
+    <value>上一张控制</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselControlPrevIcon" xml:space="preserve">
+    <value>上一张图标</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselIndicators" xml:space="preserve">
+    <value>轮播指示器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselInner" xml:space="preserve">
+    <value>轮播内容</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselItem" xml:space="preserve">
+    <value>轮播项</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_Slide" xml:space="preserve">
+    <value>滑动切换</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CollapseCssName_Collapse" xml:space="preserve">
+    <value>折叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CollapseCssName_CollapseHorizontal" xml:space="preserve">
+    <value>折叠(水平)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CollapseCssName_Show" xml:space="preserve">
+    <value>展开</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextBlack50" xml:space="preserve">
+    <value>黑色文字(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextBody" xml:space="preserve">
+    <value>正文色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextBodyEmphasis" xml:space="preserve">
+    <value>正文强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextBodySecondary" xml:space="preserve">
+    <value>正文次要色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextBodyTertiary" xml:space="preserve">
+    <value>正文三级色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextDangerEmphasis" xml:space="preserve">
+    <value>危险强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextDarkEmphasis" xml:space="preserve">
+    <value>暗色强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextInfoEmphasis" xml:space="preserve">
+    <value>信息强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextLightEmphasis" xml:space="preserve">
+    <value>亮色强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextOpacity25" xml:space="preserve">
+    <value>文字透明度(25%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextOpacity50" xml:space="preserve">
+    <value>文字透明度(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextOpacity75" xml:space="preserve">
+    <value>文字透明度(75%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextPrimaryEmphasis" xml:space="preserve">
+    <value>首要强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextSecondaryEmphasis" xml:space="preserve">
+    <value>次要强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextSuccessEmphasis" xml:space="preserve">
+    <value>成功强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextWarningEmphasis" xml:space="preserve">
+    <value>警告强调色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextWhite" xml:space="preserve">
+    <value>白色文字</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextWhite50" xml:space="preserve">
+    <value>白色文字(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DashboardCssName_Page" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DashboardCssName_Panel" xml:space="preserve">
+    <value>面板</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DBlock" xml:space="preserve">
+    <value>块级</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DFlex" xml:space="preserve">
+    <value>弹性布局</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DGrid" xml:space="preserve">
+    <value>网格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DInline" xml:space="preserve">
+    <value>行内</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DInlineBlock" xml:space="preserve">
+    <value>行内块</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DInlineFlex" xml:space="preserve">
+    <value>行内弹性</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgBlock" xml:space="preserve">
+    <value>块级(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgFlex" xml:space="preserve">
+    <value>弹性布局(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgGrid" xml:space="preserve">
+    <value>网格(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgInline" xml:space="preserve">
+    <value>行内(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgInlineBlock" xml:space="preserve">
+    <value>行内块(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgInlineFlex" xml:space="preserve">
+    <value>行内弹性(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgNone" xml:space="preserve">
+    <value>不显示(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgTable" xml:space="preserve">
+    <value>表格(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgTableCell" xml:space="preserve">
+    <value>表格单元格(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgTableRow" xml:space="preserve">
+    <value>表格行(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdBlock" xml:space="preserve">
+    <value>块级(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdFlex" xml:space="preserve">
+    <value>弹性布局(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdGrid" xml:space="preserve">
+    <value>网格(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdInline" xml:space="preserve">
+    <value>行内(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdInlineBlock" xml:space="preserve">
+    <value>行内块(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdInlineFlex" xml:space="preserve">
+    <value>行内弹性(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdNone" xml:space="preserve">
+    <value>不显示(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdTable" xml:space="preserve">
+    <value>表格(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdTableCell" xml:space="preserve">
+    <value>表格单元格(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdTableRow" xml:space="preserve">
+    <value>表格行(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DNone" xml:space="preserve">
+    <value>不显示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmBlock" xml:space="preserve">
+    <value>块级(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmFlex" xml:space="preserve">
+    <value>弹性布局(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmGrid" xml:space="preserve">
+    <value>网格(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmInline" xml:space="preserve">
+    <value>行内(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmInlineBlock" xml:space="preserve">
+    <value>行内块(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmInlineFlex" xml:space="preserve">
+    <value>行内弹性(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmNone" xml:space="preserve">
+    <value>不显示(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmTable" xml:space="preserve">
+    <value>表格(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmTableCell" xml:space="preserve">
+    <value>表格单元格(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmTableRow" xml:space="preserve">
+    <value>表格行(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DTable" xml:space="preserve">
+    <value>表格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DTableCell" xml:space="preserve">
+    <value>表格单元格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DTableRow" xml:space="preserve">
+    <value>表格行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlBlock" xml:space="preserve">
+    <value>块级(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlFlex" xml:space="preserve">
+    <value>弹性布局(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlGrid" xml:space="preserve">
+    <value>网格(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlInline" xml:space="preserve">
+    <value>行内(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlInlineBlock" xml:space="preserve">
+    <value>行内块(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlInlineFlex" xml:space="preserve">
+    <value>行内弹性(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlNone" xml:space="preserve">
+    <value>不显示(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlTable" xml:space="preserve">
+    <value>表格(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlTableCell" xml:space="preserve">
+    <value>表格单元格(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlTableRow" xml:space="preserve">
+    <value>表格行(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_Dropdown" xml:space="preserve">
+    <value>下拉菜单</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownDivider" xml:space="preserve">
+    <value>下拉分隔线</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownHeader" xml:space="preserve">
+    <value>下拉标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownItem" xml:space="preserve">
+    <value>下拉项</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownItemText" xml:space="preserve">
+    <value>下拉项文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenu" xml:space="preserve">
+    <value>下拉菜单项容器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuDark" xml:space="preserve">
+    <value>下拉菜单(暗色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuEnd" xml:space="preserve">
+    <value>下拉菜单(结束对齐)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuLgEnd" xml:space="preserve">
+    <value>下拉菜单(结束对齐,大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuLgStart" xml:space="preserve">
+    <value>下拉菜单(起始对齐,大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuMdEnd" xml:space="preserve">
+    <value>下拉菜单(结束对齐,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuMdStart" xml:space="preserve">
+    <value>下拉菜单(起始对齐,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuSmEnd" xml:space="preserve">
+    <value>下拉菜单(结束对齐,小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuSmStart" xml:space="preserve">
+    <value>下拉菜单(起始对齐,小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuStart" xml:space="preserve">
+    <value>下拉菜单(起始对齐)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXlEnd" xml:space="preserve">
+    <value>下拉菜单(结束对齐,超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXlStart" xml:space="preserve">
+    <value>下拉菜单(起始对齐,超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownToggle" xml:space="preserve">
+    <value>下拉开关</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownToggleSplit" xml:space="preserve">
+    <value>下拉开关(分离)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_Dropend" xml:space="preserve">
+    <value>右拉菜单</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_Dropstart" xml:space="preserve">
+    <value>左拉菜单</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_Dropup" xml:space="preserve">
+    <value>上拉菜单</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive16by9" xml:space="preserve">
+    <value>嵌入比例(16:9)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive1by1" xml:space="preserve">
+    <value>嵌入比例(1:1)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive21by9" xml:space="preserve">
+    <value>嵌入比例(21:9)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive4by3" xml:space="preserve">
+    <value>嵌入比例(4:3)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsiveItem" xml:space="preserve">
+    <value>嵌入内容</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FieldsetCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileInput" xml:space="preserve">
+    <value>文件编辑</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileListInput" xml:space="preserve">
+    <value>文件列表编辑</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileListThumb" xml:space="preserve">
+    <value>文件列表缩略图显示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileListThumbInput" xml:space="preserve">
+    <value>文件列表编辑(缩略图)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileListView" xml:space="preserve">
+    <value>文件列表显示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileThumb" xml:space="preserve">
+    <value>文件缩略图显示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileThumbInput" xml:space="preserve">
+    <value>文件编辑(缩略图)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FileControlCssName_FileView" xml:space="preserve">
+    <value>文件显示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsBaseline" xml:space="preserve">
+    <value>容器子项对齐(基线)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsMdStretch" xml:space="preserve">
+    <value>容器子项对齐(拉伸,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsStretch" xml:space="preserve">
+    <value>容器子项对齐(拉伸)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgColumn" xml:space="preserve">
+    <value>纵向排列(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgColumnReverse" xml:space="preserve">
+    <value>纵向排列(反向,大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgRow" xml:space="preserve">
+    <value>横向排列(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgRowReverse" xml:space="preserve">
+    <value>横向排列(反向,大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdColumn" xml:space="preserve">
+    <value>纵向排列(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdColumnReverse" xml:space="preserve">
+    <value>纵向排列(反向,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdRow" xml:space="preserve">
+    <value>横向排列(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdRowReverse" xml:space="preserve">
+    <value>横向排列(反向,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmColumn" xml:space="preserve">
+    <value>纵向排列(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmColumnReverse" xml:space="preserve">
+    <value>纵向排列(反向,小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmRow" xml:space="preserve">
+    <value>横向排列(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmRowReverse" xml:space="preserve">
+    <value>横向排列(反向,小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlColumn" xml:space="preserve">
+    <value>纵向排列(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlColumnReverse" xml:space="preserve">
+    <value>纵向排列(反向,超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlRow" xml:space="preserve">
+    <value>横向排列(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlRowReverse" xml:space="preserve">
+    <value>横向排列(反向,超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatEnd" xml:space="preserve">
+    <value>右浮动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgLeft" xml:space="preserve">
+    <value>左浮动(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgNone" xml:space="preserve">
+    <value>无浮动(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgRight" xml:space="preserve">
+    <value>右浮动(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdLeft" xml:space="preserve">
+    <value>左浮动(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdNone" xml:space="preserve">
+    <value>无浮动(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdRight" xml:space="preserve">
+    <value>右浮动(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatNone" xml:space="preserve">
+    <value>无浮动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmLeft" xml:space="preserve">
+    <value>左浮动(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmNone" xml:space="preserve">
+    <value>无浮动(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmRight" xml:space="preserve">
+    <value>右浮动(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatStart" xml:space="preserve">
+    <value>左浮动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlLeft" xml:space="preserve">
+    <value>左浮动(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlNone" xml:space="preserve">
+    <value>无浮动(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlRight" xml:space="preserve">
+    <value>右浮动(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlowCellCssName_Content" xml:space="preserve">
+    <value>内容格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlowCellCssName_Group" xml:space="preserve">
+    <value>组标题格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlowCellCssName_Title" xml:space="preserve">
+    <value>标题格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlowCellCssName_TitleTop" xml:space="preserve">
+    <value>标题格(顶对齐)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlowCellPanelCssName_Form" xml:space="preserve">
+    <value>表单</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_AnyLabel" xml:space="preserve">
+    <value>任意标签</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_ColFormLabel" xml:space="preserve">
+    <value>列表单标签</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormCheck" xml:space="preserve">
+    <value>复选</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormCheckInline" xml:space="preserve">
+    <value>复选(行内)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormCheckInput" xml:space="preserve">
+    <value>复选输入</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormCheckLabel" xml:space="preserve">
+    <value>复选标签</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormControl" xml:space="preserve">
+    <value>表单控件</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormControlLg" xml:space="preserve">
+    <value>表单控件(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormControlPlainText" xml:space="preserve">
+    <value>表单控件(纯文本)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormControlSm" xml:space="preserve">
+    <value>表单控件(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormDateRange" xml:space="preserve">
+    <value>日期范围</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormDateTimeRange" xml:space="preserve">
+    <value>日期时间范围</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormFloating" xml:space="preserve">
+    <value>浮动标签表单</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormGroup" xml:space="preserve">
+    <value>表单组</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormRange" xml:space="preserve">
+    <value>范围输入</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormSelect" xml:space="preserve">
+    <value>选择框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormSelectLg" xml:space="preserve">
+    <value>选择框(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormSelectSm" xml:space="preserve">
+    <value>选择框(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormSwitch" xml:space="preserve">
+    <value>开关</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormSwitch2Label" xml:space="preserve">
+    <value>开关(双标签)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormText" xml:space="preserve">
+    <value>表单辅助文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_HasValidation" xml:space="preserve">
+    <value>有验证</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_InvalidFeedback" xml:space="preserve">
+    <value>无效反馈</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_InvalidTooltip" xml:space="preserve">
+    <value>无效提示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_IsInvalid" xml:space="preserve">
+    <value>无效状态</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_IsValid" xml:space="preserve">
+    <value>有效状态</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_NeedsValidation" xml:space="preserve">
+    <value>需要验证</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_ValidFeedback" xml:space="preserve">
+    <value>有效反馈</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_ValidTooltip" xml:space="preserve">
+    <value>有效提示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlFigureCssName_Figure" xml:space="preserve">
+    <value>图示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlFigureCssName_FigureCaption" xml:space="preserve">
+    <value>图示标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlFigureCssName_FigureImg" xml:space="preserve">
+    <value>图示图片</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlPreCssName_Scrollable" xml:space="preserve">
+    <value>可滚动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlPreCssName_Wrapable" xml:space="preserve">
+    <value>朴素格式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlSpanCssName_Divider" xml:space="preserve">
+    <value>分割块</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HyperlinkCssName_Thumbnail" xml:space="preserve">
+    <value>缩略图链接</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_Icon" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_Icon128" xml:space="preserve">
+    <value>图标(128像素)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_Icon20" xml:space="preserve">
+    <value>图标(20像素)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_Icon24" xml:space="preserve">
+    <value>图标(24像素)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_Icon32" xml:space="preserve">
+    <value>图标(32像素)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_Icon64" xml:space="preserve">
+    <value>图标(64像素)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_Icon96" xml:space="preserve">
+    <value>图标(96像素)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_IconAuto" xml:space="preserve">
+    <value>图标(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_IconCssName_IconLg" xml:space="preserve">
+    <value>图标(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ImageCssName_ImgFluid" xml:space="preserve">
+    <value>响应式图片</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ImageCssName_ImgThumbnail" xml:space="preserve">
+    <value>缩略图</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroup" xml:space="preserve">
+    <value>输入组</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupAppend" xml:space="preserve">
+    <value>输入组后置</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupLg" xml:space="preserve">
+    <value>输入组(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupPrepend" xml:space="preserve">
+    <value>输入组前置</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupSm" xml:space="preserve">
+    <value>输入组(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupText" xml:space="preserve">
+    <value>输入组文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_JumbotronCssName_Jumbotron" xml:space="preserve">
+    <value>巨幕</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_JumbotronCssName_JumbotronFluid" xml:space="preserve">
+    <value>巨幕(全宽)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col1" xml:space="preserve">
+    <value>占1/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col10" xml:space="preserve">
+    <value>占10/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col11" xml:space="preserve">
+    <value>占11/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col12" xml:space="preserve">
+    <value>占12/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col2" xml:space="preserve">
+    <value>占2/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col3" xml:space="preserve">
+    <value>占3/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col4" xml:space="preserve">
+    <value>占4/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col5" xml:space="preserve">
+    <value>占5/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col6" xml:space="preserve">
+    <value>占6/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col7" xml:space="preserve">
+    <value>占7/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col8" xml:space="preserve">
+    <value>占8/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Col9" xml:space="preserve">
+    <value>占9/12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColAuto" xml:space="preserve">
+    <value>列(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg" xml:space="preserve">
+    <value>列(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg1" xml:space="preserve">
+    <value>占1/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg10" xml:space="preserve">
+    <value>占10/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg11" xml:space="preserve">
+    <value>占11/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg12" xml:space="preserve">
+    <value>占12/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg2" xml:space="preserve">
+    <value>占2/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg3" xml:space="preserve">
+    <value>占3/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg4" xml:space="preserve">
+    <value>占4/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg5" xml:space="preserve">
+    <value>占5/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg6" xml:space="preserve">
+    <value>占6/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg7" xml:space="preserve">
+    <value>占7/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg8" xml:space="preserve">
+    <value>占8/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLg9" xml:space="preserve">
+    <value>占9/12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColLgAuto" xml:space="preserve">
+    <value>列(自动,大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd" xml:space="preserve">
+    <value>列(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd1" xml:space="preserve">
+    <value>占1/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd10" xml:space="preserve">
+    <value>占10/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd11" xml:space="preserve">
+    <value>占11/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd12" xml:space="preserve">
+    <value>占12/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd2" xml:space="preserve">
+    <value>占2/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd3" xml:space="preserve">
+    <value>占3/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd4" xml:space="preserve">
+    <value>占4/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd5" xml:space="preserve">
+    <value>占5/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd6" xml:space="preserve">
+    <value>占6/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd7" xml:space="preserve">
+    <value>占7/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd8" xml:space="preserve">
+    <value>占8/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMd9" xml:space="preserve">
+    <value>占9/12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColMdAuto" xml:space="preserve">
+    <value>列(自动,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm" xml:space="preserve">
+    <value>列(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm1" xml:space="preserve">
+    <value>占1/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm10" xml:space="preserve">
+    <value>占10/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm11" xml:space="preserve">
+    <value>占11/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm12" xml:space="preserve">
+    <value>占12/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm2" xml:space="preserve">
+    <value>占2/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm3" xml:space="preserve">
+    <value>占3/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm4" xml:space="preserve">
+    <value>占4/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm5" xml:space="preserve">
+    <value>占5/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm6" xml:space="preserve">
+    <value>占6/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm7" xml:space="preserve">
+    <value>占7/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm8" xml:space="preserve">
+    <value>占8/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSm9" xml:space="preserve">
+    <value>占9/12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColSmAuto" xml:space="preserve">
+    <value>列(自动,小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl" xml:space="preserve">
+    <value>列(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl1" xml:space="preserve">
+    <value>占1/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl10" xml:space="preserve">
+    <value>占10/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl11" xml:space="preserve">
+    <value>占11/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl12" xml:space="preserve">
+    <value>占12/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl2" xml:space="preserve">
+    <value>占2/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl3" xml:space="preserve">
+    <value>占3/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl4" xml:space="preserve">
+    <value>占4/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl5" xml:space="preserve">
+    <value>占5/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl6" xml:space="preserve">
+    <value>占6/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl7" xml:space="preserve">
+    <value>占7/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl8" xml:space="preserve">
+    <value>占8/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXl9" xml:space="preserve">
+    <value>占9/12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXlAuto" xml:space="preserve">
+    <value>列(自动,超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Container" xml:space="preserve">
+    <value>容器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ContainerFluid" xml:space="preserve">
+    <value>流式容器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ContainerLg" xml:space="preserve">
+    <value>容器(大屏起)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ContainerMd" xml:space="preserve">
+    <value>容器(中屏起)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ContainerSm" xml:space="preserve">
+    <value>容器(小屏起)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ContainerXl" xml:space="preserve">
+    <value>容器(超大屏起)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ContainerXxl" xml:space="preserve">
+    <value>容器(特大屏起)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G0" xml:space="preserve">
+    <value>间隔(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G1" xml:space="preserve">
+    <value>间隔(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G2" xml:space="preserve">
+    <value>间隔(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G3" xml:space="preserve">
+    <value>间隔(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G4" xml:space="preserve">
+    <value>间隔(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G5" xml:space="preserve">
+    <value>间隔(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GX0" xml:space="preserve">
+    <value>水平间隔(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GX1" xml:space="preserve">
+    <value>水平间隔(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GX2" xml:space="preserve">
+    <value>水平间隔(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GX3" xml:space="preserve">
+    <value>水平间隔(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GX4" xml:space="preserve">
+    <value>水平间隔(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GX5" xml:space="preserve">
+    <value>水平间隔(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GY0" xml:space="preserve">
+    <value>垂直间隔(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GY1" xml:space="preserve">
+    <value>垂直间隔(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GY2" xml:space="preserve">
+    <value>垂直间隔(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GY3" xml:space="preserve">
+    <value>垂直间隔(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GY4" xml:space="preserve">
+    <value>垂直间隔(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GY5" xml:space="preserve">
+    <value>垂直间隔(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_NoGutters" xml:space="preserve">
+    <value>无间隔</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset0" xml:space="preserve">
+    <value>偏移0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset1" xml:space="preserve">
+    <value>偏移1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset10" xml:space="preserve">
+    <value>偏移10</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset11" xml:space="preserve">
+    <value>偏移11</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset12" xml:space="preserve">
+    <value>偏移12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset2" xml:space="preserve">
+    <value>偏移2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset3" xml:space="preserve">
+    <value>偏移3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset4" xml:space="preserve">
+    <value>偏移4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset5" xml:space="preserve">
+    <value>偏移5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset6" xml:space="preserve">
+    <value>偏移6</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset7" xml:space="preserve">
+    <value>偏移7</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset8" xml:space="preserve">
+    <value>偏移8</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset9" xml:space="preserve">
+    <value>偏移9</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg0" xml:space="preserve">
+    <value>偏移0(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg1" xml:space="preserve">
+    <value>偏移1(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg10" xml:space="preserve">
+    <value>偏移10(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg11" xml:space="preserve">
+    <value>偏移11(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg12" xml:space="preserve">
+    <value>偏移12(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg2" xml:space="preserve">
+    <value>偏移2(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg3" xml:space="preserve">
+    <value>偏移3(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg4" xml:space="preserve">
+    <value>偏移4(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg5" xml:space="preserve">
+    <value>偏移5(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg6" xml:space="preserve">
+    <value>偏移6(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg7" xml:space="preserve">
+    <value>偏移7(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg8" xml:space="preserve">
+    <value>偏移8(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg9" xml:space="preserve">
+    <value>偏移9(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd0" xml:space="preserve">
+    <value>偏移0(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd1" xml:space="preserve">
+    <value>偏移1(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd10" xml:space="preserve">
+    <value>偏移10(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd11" xml:space="preserve">
+    <value>偏移11(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd12" xml:space="preserve">
+    <value>偏移12(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd2" xml:space="preserve">
+    <value>偏移2(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd3" xml:space="preserve">
+    <value>偏移3(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd4" xml:space="preserve">
+    <value>偏移4(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd5" xml:space="preserve">
+    <value>偏移5(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd6" xml:space="preserve">
+    <value>偏移6(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd7" xml:space="preserve">
+    <value>偏移7(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd8" xml:space="preserve">
+    <value>偏移8(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd9" xml:space="preserve">
+    <value>偏移9(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm0" xml:space="preserve">
+    <value>偏移0(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm1" xml:space="preserve">
+    <value>偏移1(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm10" xml:space="preserve">
+    <value>偏移10(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm11" xml:space="preserve">
+    <value>偏移11(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm12" xml:space="preserve">
+    <value>偏移12(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm2" xml:space="preserve">
+    <value>偏移2(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm3" xml:space="preserve">
+    <value>偏移3(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm4" xml:space="preserve">
+    <value>偏移4(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm5" xml:space="preserve">
+    <value>偏移5(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm6" xml:space="preserve">
+    <value>偏移6(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm7" xml:space="preserve">
+    <value>偏移7(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm8" xml:space="preserve">
+    <value>偏移8(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm9" xml:space="preserve">
+    <value>偏移9(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl0" xml:space="preserve">
+    <value>偏移0(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl1" xml:space="preserve">
+    <value>偏移1(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl10" xml:space="preserve">
+    <value>偏移10(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl11" xml:space="preserve">
+    <value>偏移11(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl12" xml:space="preserve">
+    <value>偏移12(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl2" xml:space="preserve">
+    <value>偏移2(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl3" xml:space="preserve">
+    <value>偏移3(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl4" xml:space="preserve">
+    <value>偏移4(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl5" xml:space="preserve">
+    <value>偏移5(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl6" xml:space="preserve">
+    <value>偏移6(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl7" xml:space="preserve">
+    <value>偏移7(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl8" xml:space="preserve">
+    <value>偏移8(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl9" xml:space="preserve">
+    <value>偏移9(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order0" xml:space="preserve">
+    <value>排序(0)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order1" xml:space="preserve">
+    <value>排序(1)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order10" xml:space="preserve">
+    <value>排序(10)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order11" xml:space="preserve">
+    <value>排序(11)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order12" xml:space="preserve">
+    <value>排序(12)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order2" xml:space="preserve">
+    <value>排序(2)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order3" xml:space="preserve">
+    <value>排序(3)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order4" xml:space="preserve">
+    <value>排序(4)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order5" xml:space="preserve">
+    <value>排序(5)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order6" xml:space="preserve">
+    <value>排序(6)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order7" xml:space="preserve">
+    <value>排序(7)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order8" xml:space="preserve">
+    <value>排序(8)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order9" xml:space="preserve">
+    <value>排序(9)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderFirst" xml:space="preserve">
+    <value>排序(最前)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLast" xml:space="preserve">
+    <value>排序(最后)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Row" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowCols1" xml:space="preserve">
+    <value>每行列数(1)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowCols2" xml:space="preserve">
+    <value>每行列数(2)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowCols3" xml:space="preserve">
+    <value>每行列数(3)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowCols4" xml:space="preserve">
+    <value>每行列数(4)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowCols5" xml:space="preserve">
+    <value>每行列数(5)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowCols6" xml:space="preserve">
+    <value>每行列数(6)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsAuto" xml:space="preserve">
+    <value>每行列数(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsMd1" xml:space="preserve">
+    <value>每行列数(1,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsMd2" xml:space="preserve">
+    <value>每行列数(2,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsMd3" xml:space="preserve">
+    <value>每行列数(3,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsMd4" xml:space="preserve">
+    <value>每行列数(4,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsMd5" xml:space="preserve">
+    <value>每行列数(5,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsMd6" xml:space="preserve">
+    <value>每行列数(6,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsMdAuto" xml:space="preserve">
+    <value>每行列数(自动,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_IconLink" xml:space="preserve">
+    <value>图标链接</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkBodyEmphasis" xml:space="preserve">
+    <value>链接(正文强调色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkDanger" xml:space="preserve">
+    <value>链接(危险色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkDark" xml:space="preserve">
+    <value>链接(暗色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkInfo" xml:space="preserve">
+    <value>链接(信息色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkLight" xml:space="preserve">
+    <value>链接(亮色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity10" xml:space="preserve">
+    <value>链接透明度(10%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity100" xml:space="preserve">
+    <value>链接透明度(100%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity100Hover" xml:space="preserve">
+    <value>链接透明度(100%,悬停)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity10Hover" xml:space="preserve">
+    <value>链接透明度(10%,悬停)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity25" xml:space="preserve">
+    <value>链接透明度(25%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity25Hover" xml:space="preserve">
+    <value>链接透明度(25%,悬停)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity50" xml:space="preserve">
+    <value>链接透明度(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity50Hover" xml:space="preserve">
+    <value>链接透明度(50%,悬停)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity75" xml:space="preserve">
+    <value>链接透明度(75%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOpacity75Hover" xml:space="preserve">
+    <value>链接透明度(75%,悬停)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkPrimary" xml:space="preserve">
+    <value>链接(首要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkSecondary" xml:space="preserve">
+    <value>链接(次要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkSuccess" xml:space="preserve">
+    <value>链接(成功色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkWarning" xml:space="preserve">
+    <value>链接(警告色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_StretchedLink" xml:space="preserve">
+    <value>拉伸链接</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroup" xml:space="preserve">
+    <value>列表组</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupFlush" xml:space="preserve">
+    <value>列表组(无边框)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItem" xml:space="preserve">
+    <value>列表组项</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemAction" xml:space="preserve">
+    <value>列表组项(可操作)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemDanger" xml:space="preserve">
+    <value>列表组项(危险色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemDark" xml:space="preserve">
+    <value>列表组项(暗色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemInfo" xml:space="preserve">
+    <value>列表组项(信息色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemLight" xml:space="preserve">
+    <value>列表组项(亮色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemPrimary" xml:space="preserve">
+    <value>列表组项(首要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemSecondary" xml:space="preserve">
+    <value>列表组项(次要色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemSuccess" xml:space="preserve">
+    <value>列表组项(成功色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemWarning" xml:space="preserve">
+    <value>列表组项(警告色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiHeadCssName_Default" xml:space="preserve">
+    <value>默认页头样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MdiPartCssName_PaginationOthers" xml:space="preserve">
+    <value>其它信息区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MediaCssName_Media" xml:space="preserve">
+    <value>图文框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_MediaCssName_MediaBody" xml:space="preserve">
+    <value>图文框正文</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_Modal" xml:space="preserve">
+    <value>模态窗(首层)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalAlert" xml:space="preserve">
+    <value>提示框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalBody" xml:space="preserve">
+    <value>模态窗主体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalConfirm" xml:space="preserve">
+    <value>确认框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalContent" xml:space="preserve">
+    <value>模态窗内容器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalDialog" xml:space="preserve">
+    <value>模态窗对话框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalFooter" xml:space="preserve">
+    <value>模态窗底部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalHeader" xml:space="preserve">
+    <value>模态窗头部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalTitle" xml:space="preserve">
+    <value>模态窗标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_Navbar" xml:space="preserve">
+    <value>导航条</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarBrand" xml:space="preserve">
+    <value>导航条品牌</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarCollapse" xml:space="preserve">
+    <value>导航条折叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarDark" xml:space="preserve">
+    <value>导航条(暗)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarExpandLg" xml:space="preserve">
+    <value>导航条(大屏展开)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarExpandMd" xml:space="preserve">
+    <value>导航条(中屏展开)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarExpandSm" xml:space="preserve">
+    <value>导航条(小屏展开)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarExpandXl" xml:space="preserve">
+    <value>导航条(超大屏展开)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarLight" xml:space="preserve">
+    <value>导航条(亮)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarMdiController" xml:space="preserve">
+    <value>Mdi控制器顶导航条</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarNav" xml:space="preserve">
+    <value>导航条导航</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarText" xml:space="preserve">
+    <value>导航条文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarToggler" xml:space="preserve">
+    <value>导航条开关</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerBox" xml:space="preserve">
+    <value>导航条开关框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerBoxInner" xml:space="preserve">
+    <value>导航条开关框内层</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerIcon" xml:space="preserve">
+    <value>导航条开关图标</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_Nav" xml:space="preserve">
+    <value>导航</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_NavFill" xml:space="preserve">
+    <value>导航(填充)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_NavItem" xml:space="preserve">
+    <value>导航项</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_NavJustified" xml:space="preserve">
+    <value>导航(均分)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_NavLink" xml:space="preserve">
+    <value>导航链接</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_NavPills" xml:space="preserve">
+    <value>导航(胶囊)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_Offcanvas" xml:space="preserve">
+    <value>侧拉(首层)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasBody" xml:space="preserve">
+    <value>侧拉主体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasBottom" xml:space="preserve">
+    <value>侧拉(底部)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasEnd" xml:space="preserve">
+    <value>侧拉(右边)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasHeader" xml:space="preserve">
+    <value>侧拉头部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasStart" xml:space="preserve">
+    <value>侧拉(左边)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasTitle" xml:space="preserve">
+    <value>侧拉标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasTop" xml:space="preserve">
+    <value>侧拉(顶部)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OneDimCellCssName_Content" xml:space="preserve">
+    <value>内容格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OneDimCellCssName_Group" xml:space="preserve">
+    <value>组标题格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OneDimCellCssName_Title" xml:space="preserve">
+    <value>标题格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OneDimCellCssName_TitleTop" xml:space="preserve">
+    <value>标题格(顶对齐)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OneDimCellPanelCssName_Form" xml:space="preserve">
+    <value>表单</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowAuto" xml:space="preserve">
+    <value>溢出(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowHidden" xml:space="preserve">
+    <value>溢出(隐藏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PageLoadingCssName_Loading" xml:space="preserve">
+    <value>加载中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PaginationCssName_PageItem" xml:space="preserve">
+    <value>分页项</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PaginationCssName_PageLink" xml:space="preserve">
+    <value>分页链接</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PaginationCssName_Pager" xml:space="preserve">
+    <value>翻页器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PaginationCssName_PageText" xml:space="preserve">
+    <value>分页文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PaginationCssName_Pagination" xml:space="preserve">
+    <value>分页</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PaginationCssName_PaginationLg" xml:space="preserve">
+    <value>分页(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PaginationCssName_PaginationSm" xml:space="preserve">
+    <value>分页(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Bottom0" xml:space="preserve">
+    <value>底部(0)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Bottom100" xml:space="preserve">
+    <value>底部(100%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Bottom50" xml:space="preserve">
+    <value>底部(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_End0" xml:space="preserve">
+    <value>结束(0)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_End100" xml:space="preserve">
+    <value>结束(100%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_End50" xml:space="preserve">
+    <value>结束(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_FixedBottom" xml:space="preserve">
+    <value>固定底部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_FixedTop" xml:space="preserve">
+    <value>固定顶部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_PositionAbsolute" xml:space="preserve">
+    <value>绝对定位</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_PositionFixed" xml:space="preserve">
+    <value>固定定位</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_PositionRelative" xml:space="preserve">
+    <value>相对定位</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_PositionStatic" xml:space="preserve">
+    <value>静态定位</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_PositionSticky" xml:space="preserve">
+    <value>粘性定位</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Start0" xml:space="preserve">
+    <value>起始(0)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Start100" xml:space="preserve">
+    <value>起始(100%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Start50" xml:space="preserve">
+    <value>起始(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyTop" xml:space="preserve">
+    <value>粘性顶部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Top0" xml:space="preserve">
+    <value>顶部(0)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Top100" xml:space="preserve">
+    <value>顶部(100%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_Top50" xml:space="preserve">
+    <value>顶部(50%)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_TranslateMiddle" xml:space="preserve">
+    <value>平移居中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_TranslateMiddleX" xml:space="preserve">
+    <value>水平平移居中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_TranslateMiddleY" xml:space="preserve">
+    <value>垂直平移居中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ProgressCssName_Progress" xml:space="preserve">
+    <value>进度条</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ProgressCssName_ProgressBar" xml:space="preserve">
+    <value>进度条(填充)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ProgressCssName_ProgressBarAnimated" xml:space="preserve">
+    <value>进度条(动画)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ProgressCssName_ProgressBarStriped" xml:space="preserve">
+    <value>进度条(条纹)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnly" xml:space="preserve">
+    <value>仅屏幕阅读器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnlyFocusable" xml:space="preserve">
+    <value>仅屏幕阅读器(可聚焦)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SelectTransferCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ShadowCssName_Shadow" xml:space="preserve">
+    <value>阴影</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ShadowCssName_ShadowLg" xml:space="preserve">
+    <value>阴影(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ShadowCssName_ShadowNone" xml:space="preserve">
+    <value>无阴影</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ShadowCssName_ShadowSm" xml:space="preserve">
+    <value>阴影(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_H100" xml:space="preserve">
+    <value>高100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_H25" xml:space="preserve">
+    <value>高25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_H50" xml:space="preserve">
+    <value>高50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_H75" xml:space="preserve">
+    <value>高75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_HAuto" xml:space="preserve">
+    <value>高(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mh100" xml:space="preserve">
+    <value>最大高100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mh25" xml:space="preserve">
+    <value>最大高25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mh50" xml:space="preserve">
+    <value>最大高50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mh75" xml:space="preserve">
+    <value>最大高75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MhAuto" xml:space="preserve">
+    <value>最大高(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh100" xml:space="preserve">
+    <value>最小视口高100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh25" xml:space="preserve">
+    <value>最小视口高25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh50" xml:space="preserve">
+    <value>最小视口高50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh75" xml:space="preserve">
+    <value>最小视口高75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVhAuto" xml:space="preserve">
+    <value>最小视口高(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw100" xml:space="preserve">
+    <value>最小视口宽100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw25" xml:space="preserve">
+    <value>最小视口宽25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw50" xml:space="preserve">
+    <value>最小视口宽50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw75" xml:space="preserve">
+    <value>最小视口宽75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVwAuto" xml:space="preserve">
+    <value>最小视口宽(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mw100" xml:space="preserve">
+    <value>最大宽100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mw25" xml:space="preserve">
+    <value>最大宽25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mw50" xml:space="preserve">
+    <value>最大宽50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mw75" xml:space="preserve">
+    <value>最大宽75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MwAuto" xml:space="preserve">
+    <value>最大宽(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vh100" xml:space="preserve">
+    <value>视口高100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vh25" xml:space="preserve">
+    <value>视口高25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vh50" xml:space="preserve">
+    <value>视口高50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vh75" xml:space="preserve">
+    <value>视口高75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_VhAuto" xml:space="preserve">
+    <value>视口高(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vw100" xml:space="preserve">
+    <value>视口宽100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vw25" xml:space="preserve">
+    <value>视口宽25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vw50" xml:space="preserve">
+    <value>视口宽50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vw75" xml:space="preserve">
+    <value>视口宽75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_VwAuto" xml:space="preserve">
+    <value>视口宽(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_W100" xml:space="preserve">
+    <value>宽100%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_W25" xml:space="preserve">
+    <value>宽25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_W50" xml:space="preserve">
+    <value>宽50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_W75" xml:space="preserve">
+    <value>宽75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_WAuto" xml:space="preserve">
+    <value>宽(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MAuto" xml:space="preserve">
+    <value>外边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MB0" xml:space="preserve">
+    <value>下外边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MB1" xml:space="preserve">
+    <value>下外边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MB2" xml:space="preserve">
+    <value>下外边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MB3" xml:space="preserve">
+    <value>下外边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MB4" xml:space="preserve">
+    <value>下外边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MB5" xml:space="preserve">
+    <value>下外边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBAuto" xml:space="preserve">
+    <value>下外边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_ME0" xml:space="preserve">
+    <value>结束外边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_ME1" xml:space="preserve">
+    <value>结束外边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_ME2" xml:space="preserve">
+    <value>结束外边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_ME3" xml:space="preserve">
+    <value>结束外边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_ME4" xml:space="preserve">
+    <value>结束外边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_ME5" xml:space="preserve">
+    <value>结束外边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEAuto" xml:space="preserve">
+    <value>结束外边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MS0" xml:space="preserve">
+    <value>起始外边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MS1" xml:space="preserve">
+    <value>起始外边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MS2" xml:space="preserve">
+    <value>起始外边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MS3" xml:space="preserve">
+    <value>起始外边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MS4" xml:space="preserve">
+    <value>起始外边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MS5" xml:space="preserve">
+    <value>起始外边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSAuto" xml:space="preserve">
+    <value>起始外边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MT0" xml:space="preserve">
+    <value>上外边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MT1" xml:space="preserve">
+    <value>上外边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MT2" xml:space="preserve">
+    <value>上外边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MT3" xml:space="preserve">
+    <value>上外边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MT4" xml:space="preserve">
+    <value>上外边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MT5" xml:space="preserve">
+    <value>上外边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTAuto" xml:space="preserve">
+    <value>上外边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MX0" xml:space="preserve">
+    <value>左右外边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MX1" xml:space="preserve">
+    <value>左右外边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MX2" xml:space="preserve">
+    <value>左右外边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MX3" xml:space="preserve">
+    <value>左右外边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MX4" xml:space="preserve">
+    <value>左右外边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MX5" xml:space="preserve">
+    <value>左右外边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXAuto" xml:space="preserve">
+    <value>左右外边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MY0" xml:space="preserve">
+    <value>上下外边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MY1" xml:space="preserve">
+    <value>上下外边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MY2" xml:space="preserve">
+    <value>上下外边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MY3" xml:space="preserve">
+    <value>上下外边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MY4" xml:space="preserve">
+    <value>上下外边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MY5" xml:space="preserve">
+    <value>上下外边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYAuto" xml:space="preserve">
+    <value>上下外边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P0" xml:space="preserve">
+    <value>内边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P1" xml:space="preserve">
+    <value>内边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P2" xml:space="preserve">
+    <value>内边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P3" xml:space="preserve">
+    <value>内边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P4" xml:space="preserve">
+    <value>内边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P5" xml:space="preserve">
+    <value>内边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PAuto" xml:space="preserve">
+    <value>内边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PB0" xml:space="preserve">
+    <value>下内边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PB1" xml:space="preserve">
+    <value>下内边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PB2" xml:space="preserve">
+    <value>下内边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PB3" xml:space="preserve">
+    <value>下内边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PB4" xml:space="preserve">
+    <value>下内边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PB5" xml:space="preserve">
+    <value>下内边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBAuto" xml:space="preserve">
+    <value>下内边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PE0" xml:space="preserve">
+    <value>结束内边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PE1" xml:space="preserve">
+    <value>结束内边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PE2" xml:space="preserve">
+    <value>结束内边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PE3" xml:space="preserve">
+    <value>结束内边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PE4" xml:space="preserve">
+    <value>结束内边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PE5" xml:space="preserve">
+    <value>结束内边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEAuto" xml:space="preserve">
+    <value>结束内边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PS0" xml:space="preserve">
+    <value>起始内边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PS1" xml:space="preserve">
+    <value>起始内边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PS2" xml:space="preserve">
+    <value>起始内边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PS3" xml:space="preserve">
+    <value>起始内边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PS4" xml:space="preserve">
+    <value>起始内边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PS5" xml:space="preserve">
+    <value>起始内边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSAuto" xml:space="preserve">
+    <value>起始内边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PT0" xml:space="preserve">
+    <value>上内边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PT1" xml:space="preserve">
+    <value>上内边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PT2" xml:space="preserve">
+    <value>上内边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PT3" xml:space="preserve">
+    <value>上内边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PT4" xml:space="preserve">
+    <value>上内边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PT5" xml:space="preserve">
+    <value>上内边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTAuto" xml:space="preserve">
+    <value>上内边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PX0" xml:space="preserve">
+    <value>左右内边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PX1" xml:space="preserve">
+    <value>左右内边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PX2" xml:space="preserve">
+    <value>左右内边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PX3" xml:space="preserve">
+    <value>左右内边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PX4" xml:space="preserve">
+    <value>左右内边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PX5" xml:space="preserve">
+    <value>左右内边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXAuto" xml:space="preserve">
+    <value>左右内边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PY0" xml:space="preserve">
+    <value>上下内边距(无)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PY1" xml:space="preserve">
+    <value>上下内边距(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PY2" xml:space="preserve">
+    <value>上下内边距(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PY3" xml:space="preserve">
+    <value>上下内边距(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PY4" xml:space="preserve">
+    <value>上下内边距(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PY5" xml:space="preserve">
+    <value>上下内边距(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYAuto" xml:space="preserve">
+    <value>上下内边距(自动)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpinnerCssName_SpinnerBorder" xml:space="preserve">
+    <value>加载圈(边框)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpinnerCssName_SpinnerBorderSm" xml:space="preserve">
+    <value>加载圈(边框,小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpinnerCssName_SpinnerGrow" xml:space="preserve">
+    <value>加载圈(增长)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpinnerCssName_SpinnerGrowSm" xml:space="preserve">
+    <value>加载圈(增长,小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_GroupBySubtotal" xml:space="preserve">
+    <value>分组表小计</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_GroupBySubtotalTitle" xml:space="preserve">
+    <value>分组表小计标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_GroupByTotal" xml:space="preserve">
+    <value>分组表总计</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_GroupByTotalTitle" xml:space="preserve">
+    <value>分组表总计标题</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_RowCheckbox" xml:space="preserve">
+    <value>行复选列</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_RowCounter" xml:space="preserve">
+    <value>行号列</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_RowRadio" xml:space="preserve">
+    <value>行单选列</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableActive" xml:space="preserve">
+    <value>表(激活色)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableResponsive" xml:space="preserve">
+    <value>表(响应式)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableResponsiveLg" xml:space="preserve">
+    <value>表(响应式,大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableResponsiveMd" xml:space="preserve">
+    <value>表(响应式,中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableResponsiveSm" xml:space="preserve">
+    <value>表(响应式,小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableResponsiveXl" xml:space="preserve">
+    <value>表(响应式,超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_Attribute" xml:space="preserve">
+    <value>属性样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_Blockquote" xml:space="preserve">
+    <value>大段引用</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_BlockquoteFooter" xml:space="preserve">
+    <value>大段引用脚部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontItalic" xml:space="preserve">
+    <value>斜体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontMonospace" xml:space="preserve">
+    <value>等宽字体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontNormal" xml:space="preserve">
+    <value>常规字形</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontSize1" xml:space="preserve">
+    <value>字号(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontSize2" xml:space="preserve">
+    <value>字号(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontSize3" xml:space="preserve">
+    <value>字号(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontSize4" xml:space="preserve">
+    <value>字号(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontSize5" xml:space="preserve">
+    <value>字号(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontSize6" xml:space="preserve">
+    <value>字号(6级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontWeightBold" xml:space="preserve">
+    <value>粗体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontWeightBolder" xml:space="preserve">
+    <value>更粗</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontWeightLight" xml:space="preserve">
+    <value>细体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontWeightLighter" xml:space="preserve">
+    <value>更细</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_FontWeightNormal" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_Initialism" xml:space="preserve">
+    <value>缩略词</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_LineHeight1" xml:space="preserve">
+    <value>行高(1)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_LineHeightBase" xml:space="preserve">
+    <value>行高(基准)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_LineHeightLg" xml:space="preserve">
+    <value>行高(大)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_LineHeightSm" xml:space="preserve">
+    <value>行高(小)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_Mark" xml:space="preserve">
+    <value>标记</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_Small" xml:space="preserve">
+    <value>小号文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextBreak" xml:space="preserve">
+    <value>断词换行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextCapitalize" xml:space="preserve">
+    <value>首字母大写</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextDecorationLineThrought" xml:space="preserve">
+    <value>删除线</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextDecorationNone" xml:space="preserve">
+    <value>无文本装饰</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextDecorationUnderline" xml:space="preserve">
+    <value>下划线</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextEnd" xml:space="preserve">
+    <value>右对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextLgCenter" xml:space="preserve">
+    <value>居中(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextLgEnd" xml:space="preserve">
+    <value>右对齐(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextLgStart" xml:space="preserve">
+    <value>左对齐(大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextLowercase" xml:space="preserve">
+    <value>小写</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextMdCenter" xml:space="preserve">
+    <value>居中(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextMdEnd" xml:space="preserve">
+    <value>右对齐(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextMdStart" xml:space="preserve">
+    <value>左对齐(中屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextNowrap" xml:space="preserve">
+    <value>不换行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextReset" xml:space="preserve">
+    <value>重置文本样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextSmCenter" xml:space="preserve">
+    <value>居中(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextSmEnd" xml:space="preserve">
+    <value>右对齐(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextSmStart" xml:space="preserve">
+    <value>左对齐(小屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextStart" xml:space="preserve">
+    <value>左对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextTruncate" xml:space="preserve">
+    <value>单行省略</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextUppercase" xml:space="preserve">
+    <value>大写</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextWrap" xml:space="preserve">
+    <value>自动换行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextXlCenter" xml:space="preserve">
+    <value>居中(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextXlEnd" xml:space="preserve">
+    <value>右对齐(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextXlStart" xml:space="preserve">
+    <value>左对齐(超大屏)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ToastCssName_Toast" xml:space="preserve">
+    <value>提示条</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ToastCssName_ToastBody" xml:space="preserve">
+    <value>提示条主体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ToastCssName_ToastHeader" xml:space="preserve">
+    <value>提示条头部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TreeViewCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_Display1" xml:space="preserve">
+    <value>大标题(1级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_Display2" xml:space="preserve">
+    <value>大标题(2级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_Display3" xml:space="preserve">
+    <value>大标题(3级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_Display4" xml:space="preserve">
+    <value>大标题(4级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_Display5" xml:space="preserve">
+    <value>大标题(5级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_Display6" xml:space="preserve">
+    <value>大标题(6级)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_Lead" xml:space="preserve">
+    <value>导语</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_ListEndWithComma" xml:space="preserve">
+    <value>逗号分隔</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_ListInline" xml:space="preserve">
+    <value>列表(行内)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_ListInlineItem" xml:space="preserve">
+    <value>列表项(行内)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_ListSortable" xml:space="preserve">
+    <value>列表(可排序)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_ListUnstyled" xml:space="preserve">
+    <value>列表(无样式)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UlTreeViewCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Active" xml:space="preserve">
+    <value>激活</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Clearfix" xml:space="preserve">
+    <value>清除浮动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Close" xml:space="preserve">
+    <value>关闭按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Disabled" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_TextHide" xml:space="preserve">
+    <value>隐藏文本</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Vr" xml:space="preserve">
+    <value>垂直分隔线</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VerticalAlignCssName_AlignBaseline" xml:space="preserve">
+    <value>基线对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VerticalAlignCssName_AlignBottom" xml:space="preserve">
+    <value>底部对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VerticalAlignCssName_AlignMiddle" xml:space="preserve">
+    <value>居中对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VerticalAlignCssName_AlignTextBottom" xml:space="preserve">
+    <value>文本底部对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VerticalAlignCssName_AlignTextTop" xml:space="preserve">
+    <value>文本顶部对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VerticalAlignCssName_AlignTop" xml:space="preserve">
+    <value>顶部对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VerticalTreeViewCssName_Normal" xml:space="preserve">
+    <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VisibilityCssName_Invisible" xml:space="preserve">
+    <value>不可见</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_VisibilityCssName_Visible" xml:space="preserve">
+    <value>可见</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_GetPathBaseExpression" xml:space="preserve">
+    <value>获取基础路径</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Responsive_GetPathBaseExpression" xml:space="preserve">
+    <value>**GetPathBase**
+
+获取当前HTTP请求的基础路径（PathBase）。
+- 返回值：*文本* 请求的基础路径（无HTTP上下文时返回null）</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_GetPathExpression" xml:space="preserve">
+    <value>获取请求路径</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Responsive_GetPathExpression" xml:space="preserve">
+    <value>**GetPath**
+
+获取当前HTTP请求的路径（未重写的原始路径）。
+- 返回值：*文本* 请求路径（无HTTP上下文时返回null）</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_PathContainsExpression" xml:space="preserve">
+    <value>路径包含</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Responsive_PathContainsExpression" xml:space="preserve">
+    <value>**PathContains**(*segment*)
+
+判断当前HTTP请求路径是否包含指定片段（不区分大小写）。
+- 返回值：*布尔* 路径包含指定片段时返回true，否则返回false
+- segment *表达式* 要检查的路径片段</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_PathEndsWithExpression" xml:space="preserve">
+    <value>路径结尾</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Responsive_PathEndsWithExpression" xml:space="preserve">
+    <value>**PathEndsWith**(*segment*)
+
+判断当前HTTP请求路径是否以指定片段结尾（不区分大小写）。
+- 返回值：*布尔* 路径以指定片段结尾时返回true，否则返回false
+- segment *表达式* 要检查的路径片段</value>
+  </data>
+  <data name="Type_Ea_Web_Responsive_PathStartsWithExpression" xml:space="preserve">
+    <value>路径开头</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Responsive_PathStartsWithExpression" xml:space="preserve">
+    <value>**PathStartsWith**(*segment*)
+
+判断当前HTTP请求路径是否以指定片段开头（不区分大小写）。
+- 返回值：*布尔* 路径以指定片段开头时返回true，否则返回false
+- segment *表达式* 要检查的路径片段</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Operational_ModifyOperationExclusiveButton" xml:space="preserve">
+    <value>修改操作互斥按钮</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation2Id" xml:space="preserve">
+    <value>操作2</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation1CssName" xml:space="preserve">
+    <value>操作样式名称集</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation2CssName" xml:space="preserve">
+    <value>操作2样式名称集</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation3Id" xml:space="preserve">
+    <value>操作3</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation3CssName" xml:space="preserve">
+    <value>操作3样式名称集</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AnchorTarget_PartialBody" xml:space="preserve">
+    <value>局部刷新全页</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiTextBfieldInput" xml:space="preserve">
+    <value>多选文本输入</value>
+  </data>
+  <data name="Type_Ea_Web_Authorization_AuthorizeHyperlink" xml:space="preserve">
+    <value>设置角色权限链接</value>
+  </data>
+  <data name="Type_Ea_Web_Data_BentityDisplayNameText" xml:space="preserve">
+    <value>表显示名查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_BentityFileListView" xml:space="preserve">
+    <value>文件列表字段查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_BentityFileView" xml:space="preserve">
+    <value>文件字段查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MetaEnumBfieldSelect" xml:space="preserve">
+    <value>元枚举字段下拉选择</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MetaTextEnumBfieldSelect" xml:space="preserve">
+    <value>文本元枚举字段下拉选择</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiBiciteBfieldInput" xml:space="preserve">
+    <value>多选引用多表输入</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiBiciteBfieldView" xml:space="preserve">
+    <value>多选引用多表查看</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FieldsetListClientFilterInput" xml:space="preserve">
+    <value>区域列表本页筛选框</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_FileViewHyperlink" xml:space="preserve">
+    <value>文件查看链接</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_HtmlClientMoreButton" xml:space="preserve">
+    <value>更多查询切换按钮</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiMetaEnumBfieldCheckBoxList" xml:space="preserve">
+    <value>多选元枚举复选框</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiMetaEnumBfieldSelect" xml:space="preserve">
+    <value>多选元枚举下拉选择</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiSiciteBfieldInput" xml:space="preserve">
+    <value>多选引用单表输入</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_MultiSiciteBfieldView" xml:space="preserve">
+    <value>多选引用单表查看</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemCombBfieldControl" xml:space="preserve">
+    <value>主键字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemInt64BfieldControl" xml:space="preserve">
+    <value>长整数字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemMultiTextBfieldControl" xml:space="preserve">
+    <value>多选文本字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_SimpleQueryAndButtonPanel" xml:space="preserve">
+    <value>快捷查询及按钮区块</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableClientFilterInput" xml:space="preserve">
+    <value>表格本页筛选框</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_UsualQueryItemControl" xml:space="preserve">
+    <value>常用查询切换</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TimeSpanBfieldInput" xml:space="preserve">
+    <value>时长字段输入</value>
+  </data>
+  <data name="Type_Ea_Web_Data_StringInput" xml:space="preserve">
+    <value>字符串参数编辑</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlButton_JumpingHistory" xml:space="preserve">
+    <value>跳转保存历史</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_AbstractMdiControllerResponderExtension_ConfirmBeforeUnload" xml:space="preserve">
+    <value>页面离开前确认</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Field_TextBfieldJsonView" xml:space="preserve">
+    <value>文本字段JSON查看</value>
+  </data>
+  <data name="Type_Ea_Web_AI_AiAccountGroupBfieldSelect" xml:space="preserve">
+    <value>AI账号组选择</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_PcBrowserClient" xml:space="preserve">
+    <value>电脑浏览器</value>
+  </data>
+  <data name="Type_Ea_Web_Authentication_MobileBrowserClient" xml:space="preserve">
+    <value>手机浏览器</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_Presentation_Presence_Schema" xml:space="preserve">
+    <value>布局：某个应答点上呈现的界面结构，即页面的控件树。
+布局归属模块，通过 Key 定位到具体的应答点。</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Presentation_Presence_Key_Schema" xml:space="preserve">
+    <value>布局标识：定位到具体的应答点，即响应者与应答点的组合。</value>
+  </data>
+  <data name="Property_Ea_Web_UI_Presentation_Presence_Content_Schema" xml:space="preserve">
+    <value>布局内容：页面控件树的序列化内容（RootXml）。</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_RowNumberColumnEnable" xml:space="preserve">
+    <value>行号列</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_FrozenEnable" xml:space="preserve">
+    <value>冻结</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_FrozenLeftColCount" xml:space="preserve">
+    <value>冻结:左列数</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_FrozenRightColCount" xml:space="preserve">
+    <value>冻结:右列数</value>
+  </data>
+  <data name="Property_Ea_Web_Data_DynamicTable_MaxHeightPercent" xml:space="preserve">
+    <value>最大高度百分比</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Printing_HiPrint_HiPrintTemplatePageProvider" xml:space="preserve">
+    <value>设计 hiprint 打印模板</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Printing_PrintInstantButton" xml:space="preserve">
+    <value>打印</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Printing_PrintPdfButton" xml:space="preserve">
+    <value>导出 PDF</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Printing_PrintButton" xml:space="preserve">
+    <value>打印</value>
+  </data>
+  <data name="TypeRes_Ea_Web_Data_DynamicTableJsLang_AddRowTip" xml:space="preserve">
+    <value>点击本行或表头“+”新增数据</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemMetaEnumBfieldControl" xml:space="preserve">
+    <value>元枚举字段查询</value>
+  </data>
+  <data name="Type_Ea_Web_UI_AbstractDecoPanel" xml:space="preserve">
+    <value>装饰边框面板</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DecoTitlePanel" xml:space="preserve">
+    <value>标题栏装饰框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DecoBevelPanel" xml:space="preserve">
+    <value>斜切角装饰框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DecoGradientPanel" xml:space="preserve">
+    <value>渐变圆角装饰框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DecoDoublePanel" xml:space="preserve">
+    <value>双层角块装饰框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DecoScanningPanel" xml:space="preserve">
+    <value>动态扫描装饰框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_DecoCornerPanel" xml:space="preserve">
+    <value>四角角标装饰框</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractDecoPanel_Color" xml:space="preserve">
+    <value>主色</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractDecoPanel_BackgroundColor" xml:space="preserve">
+    <value>底色</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractDecoPanel_BackgroundOpacity" xml:space="preserve">
+    <value>底色不透明度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractDecoPanel_LineWidth" xml:space="preserve">
+    <value>线宽</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractDecoPanel_Glow" xml:space="preserve">
+    <value>显示光晕</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractDecoPanel_ContentPadding" xml:space="preserve">
+    <value>内容区内边距</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoTitlePanel_Title" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoTitlePanel_TitleHeight" xml:space="preserve">
+    <value>标题栏高度</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoTitlePanel_TitleFontSize" xml:space="preserve">
+    <value>标题字号</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoTitlePanel_TitleColor" xml:space="preserve">
+    <value>标题颜色</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoBevelPanel_BevelSize" xml:space="preserve">
+    <value>切角尺寸</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoGradientPanel_Radius" xml:space="preserve">
+    <value>圆角半径</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoDoublePanel_GapSize" xml:space="preserve">
+    <value>内外层间隙</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoScanningPanel_Radius" xml:space="preserve">
+    <value>圆角半径</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoScanningPanel_ScanDuration" xml:space="preserve">
+    <value>扫描周期（秒）</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoScanningPanel_ScanLength" xml:space="preserve">
+    <value>光段长度（占周长百分比）</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DecoCornerPanel_CornerSize" xml:space="preserve">
+    <value>角标臂长</value>
+  </data>
+  <data name="Type_Ea_Web_Expressive_Normal_QueryItemMetaTextEnumBfieldControl" xml:space="preserve">
+    <value>元文本枚举字段查询</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyControlTag_Deco" xml:space="preserve">
+    <value>装饰</value>
+  </data>
+  <data name="Property_Ea_Web_UI_DashboardPanel_LockCoordinate" xml:space="preserve">
+    <value>锁定坐标</value>
   </data>
 </root>

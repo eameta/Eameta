@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -32,13 +32,13 @@ using System.Text.RegularExpressions;
 namespace Ea.Security
 {
     /// <summary>
-    /// ¹úÃÜSM2·Ç¶Ô³Æ¼ÓÃÜËã·¨£¬ÃØÔ¿³¤¶ÈÎª256Î»
+    /// å›½å¯†SM2éå¯¹ç§°åŠ å¯†ç®—æ³•ï¼Œç§˜é’¥é•¿åº¦ä¸º256ä½
     /// </summary>
     public static class Sm2Crypt
     {
         private const string PUBLIC_KEY_PEM_HEADER = "-----BEGIN PUBLIC KEY-----";
         private const string PRIVATE_KEY_PEM_HEADER = "-----BEGIN PRIVATE KEY-----";
-        // ¹úÃÜSM2Ä¬ÈÏID£¨ÑéÇ©±ØĞëÓëÇ©ÃûÊ±µÄIDÒ»ÖÂ£©
+        // å›½å¯†SM2é»˜è®¤IDï¼ˆéªŒç­¾å¿…é¡»ä¸ç­¾åæ—¶çš„IDä¸€è‡´ï¼‰
         private const string SM2_GM_ID = "1234567812345678";
 
         /// <summary>
@@ -80,9 +80,9 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// ¼ÓÃÜ
+        /// åŠ å¯†
         /// </summary>
-        /// <param name="mode">Îª¿ÕÎªÄ¬ÈÏÖµC1C2C3£¬javaÄ¬ÈÏÎªC1C3C2</param>
+        /// <param name="mode">ä¸ºç©ºä¸ºé»˜è®¤å€¼C1C2C3ï¼Œjavaé»˜è®¤ä¸ºC1C3C2</param>
         /// <param name="publicKey"></param>
         /// <param name="dataToEncrypt"></param>
         /// <returns></returns>
@@ -106,9 +106,9 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// ½âÃÜ
+        /// è§£å¯†
         /// </summary>
-        /// <param name="mode">Îª¿ÕÎªÄ¬ÈÏÖµC1C2C3£¬javaÄ¬ÈÏÎªC1C3C2</param>
+        /// <param name="mode">ä¸ºç©ºä¸ºé»˜è®¤å€¼C1C2C3ï¼Œjavaé»˜è®¤ä¸ºC1C3C2</param>
         /// <param name="privateKey"></param>
         /// <param name="dataToDecrypt"></param>
         /// <returns></returns>
@@ -130,10 +130,10 @@ namespace Ea.Security
             return engine.ProcessBlock(dataToDecrypt, 0, dataToDecrypt.Length);
         }
 
-        #region Ç©ÃûºÍÑéÇ©£¬·ûºÏ¹úÃÜ±ê×¼£¨GM/T 0003-2012£©
+        #region ç­¾åå’ŒéªŒç­¾ï¼Œç¬¦åˆå›½å¯†æ ‡å‡†ï¼ˆGM/T 0003-2012ï¼‰
 
         /// <summary>
-        /// Ç©Ãû£¨ÓÃË½Ô¿Ç©Ãû£¬ÓÃ¹«Ô¿ÑéÖ¤Ç©Ãû£©£¬·ûºÏ¹úÃÜ±ê×¼£¨GM/T 0003-2012£©£¬·µ»Ø¸ñÊ½ÎªÔ­Ê¼(r,s)
+        /// ç­¾åï¼ˆç”¨ç§é’¥ç­¾åï¼Œç”¨å…¬é’¥éªŒè¯ç­¾åï¼‰ï¼Œç¬¦åˆå›½å¯†æ ‡å‡†ï¼ˆGM/T 0003-2012ï¼‰ï¼Œè¿”å›æ ¼å¼ä¸ºåŸå§‹(r,s)
         /// </summary>
         /// <param name="privateKey"></param>
         /// <param name="data"></param>
@@ -146,7 +146,7 @@ namespace Ea.Security
             ECPrivateKeyParameters privateKeyParameters = ParsePrivateKey(privateKey);
 
             SM2Signer sm2Signer = new SM2Signer();
-            // SM2Ç©Ãû±ØĞëÖ¸¶¨ID£¨¹úÃÜÄ¬ÈÏ1234567812345678£©£¬·ñÔòÑéÇ©»áÊ§°Ü
+            // SM2ç­¾åå¿…é¡»æŒ‡å®šIDï¼ˆå›½å¯†é»˜è®¤1234567812345678ï¼‰ï¼Œå¦åˆ™éªŒç­¾ä¼šå¤±è´¥
             sm2Signer.Init(true, new ParametersWithID(privateKeyParameters, Encoding.UTF8.GetBytes(SM2_GM_ID)));
             sm2Signer.BlockUpdate(data, 0, data.Length);
             byte[] asn1SignBytes = sm2Signer.GenerateSignature();
@@ -154,7 +154,7 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// ÑéÖ¤Ç©ÃûĞÅÏ¢£¨ÓÃË½Ô¿Ç©Ãû£¬ÓÃ¹«Ô¿ÑéÖ¤Ç©Ãû£©£¬Óë¹úÃÜ±ê×¼£¨GM/T 0003-2012£©¼æÈİµÄSM2Ç©Ãû£¬¸ñÊ½¼æÈİÔ­Ê¼(r,s)ºÍASN.1
+        /// éªŒè¯ç­¾åä¿¡æ¯ï¼ˆç”¨ç§é’¥ç­¾åï¼Œç”¨å…¬é’¥éªŒè¯ç­¾åï¼‰ï¼Œä¸å›½å¯†æ ‡å‡†ï¼ˆGM/T 0003-2012ï¼‰å…¼å®¹çš„SM2ç­¾åï¼Œæ ¼å¼å…¼å®¹åŸå§‹(r,s)å’ŒASN.1
         /// </summary>
         /// <param name="signature"></param>
         /// <param name="data"></param>
@@ -170,17 +170,17 @@ namespace Ea.Security
 
             if (signature.Length == 64)
             {
-                // Ô­Ê¼(r,s)Îª64×Ö½Ú
+                // åŸå§‹(r,s)ä¸º64å­—èŠ‚
                 SM2Signer sm2Signer = new SM2Signer();
                 sm2Signer.Init(false, new ParametersWithID(publicKeyParameters, Encoding.UTF8.GetBytes(SM2_GM_ID)));
                 sm2Signer.BlockUpdate(data, 0, data.Length);
-                // ½«64×Ö½ÚÔ­Ê¼(r,s)×ªÎªASN.1¸ñÊ½£¨ÊÊÅäSM2SignerÑéÇ©Âß¼­£©
+                // å°†64å­—èŠ‚åŸå§‹(r,s)è½¬ä¸ºASN.1æ ¼å¼ï¼ˆé€‚é…SM2SigneréªŒç­¾é€»è¾‘ï¼‰
                 byte[] asn1Signature = RawToAsn1(signature);
                 return sm2Signer.VerifySignature(asn1Signature);
             }
             else if (signature.Length == 70 || signature.Length == 71 || signature.Length == 72)
             {
-                // ASN.1Îª70-72×Ö½Ú
+                // ASN.1ä¸º70-72å­—èŠ‚
                 SM2Signer sm2Signer = new SM2Signer();
                 sm2Signer.Init(false, new ParametersWithID(publicKeyParameters, Encoding.UTF8.GetBytes(SM2_GM_ID)));
                 sm2Signer.BlockUpdate(data, 0, data.Length);
@@ -217,19 +217,19 @@ namespace Ea.Security
         /// <returns></returns>
         public static byte[] Asn1ToRaw(byte[] asn1)
         {
-            // ½âÎö ASN.1
+            // è§£æ ASN.1
             Asn1Sequence seq = (Asn1Sequence)Asn1Object.FromByteArray(asn1);
             var r = ((DerInteger)seq[0]).Value.ToByteArrayUnsigned();
             var s = ((DerInteger)seq[1]).Value.ToByteArrayUnsigned();
 
-            // ²¹Æëµ½ 32 ×Ö½Ú
+            // è¡¥é½åˆ° 32 å­—èŠ‚
             byte[] r32 = new byte[32];
             byte[] s32 = new byte[32];
 
             Array.Copy(r, 0, r32, 32 - r.Length, r.Length);
             Array.Copy(s, 0, s32, 32 - s.Length, s.Length);
 
-            // Æ´½ÓÎª 64 ×Ö½ÚÔ­Ê¼Ç©Ãû
+            // æ‹¼æ¥ä¸º 64 å­—èŠ‚åŸå§‹ç­¾å
             byte[] rawSignature = new byte[64];
             Array.Copy(r32, 0, rawSignature, 0, 32);
             Array.Copy(s32, 0, rawSignature, 32, 32);
@@ -238,13 +238,13 @@ namespace Ea.Security
 
         #endregion
 
-        #region Ç©ÃûºÍÑéÇ©£¬²ÉÓÃASN.1±ê×¼£¬Ç©Ãû³¤¶ÈÎª70-72Î»
+        #region ç­¾åå’ŒéªŒç­¾ï¼Œé‡‡ç”¨ASN.1æ ‡å‡†ï¼Œç­¾åé•¿åº¦ä¸º70-72ä½
 
         /// <summary>
-        /// Ç©Ãû£¨ÓÃË½Ô¿Ç©Ãû£¬ÓÃ¹«Ô¿ÑéÖ¤Ç©Ãû£©,Ç©ÃûÎªASN.1±ê×¼µÄ70-72Î»
+        /// ç­¾åï¼ˆç”¨ç§é’¥ç­¾åï¼Œç”¨å…¬é’¥éªŒè¯ç­¾åï¼‰,ç­¾åä¸ºASN.1æ ‡å‡†çš„70-72ä½
         /// </summary>
         /// <param name="privateKey"></param>
-        /// <param name="id">×¢Òâ£ºnullÎª²»Ê¹ÓÃIDºÍ¿ÕÊı×éÓĞÇø±ğ</param>
+        /// <param name="id">æ³¨æ„ï¼šnullä¸ºä¸ä½¿ç”¨IDå’Œç©ºæ•°ç»„æœ‰åŒºåˆ«</param>
         /// <param name="data"></param>
         /// <returns></returns>
         public static byte[] Sign(string privateKey, byte[] id, byte[] data)
@@ -269,12 +269,12 @@ namespace Ea.Security
         }
 
         /// <summary>
-        /// ÑéÖ¤Ç©ÃûĞÅÏ¢£¨ÓÃË½Ô¿Ç©Ãû£¬ÓÃ¹«Ô¿ÑéÖ¤Ç©Ãû£©£¬²ÉÓÃASN.1±ê×¼µÄ70-72Î»
+        /// éªŒè¯ç­¾åä¿¡æ¯ï¼ˆç”¨ç§é’¥ç­¾åï¼Œç”¨å…¬é’¥éªŒè¯ç­¾åï¼‰ï¼Œé‡‡ç”¨ASN.1æ ‡å‡†çš„70-72ä½
         /// </summary>
         /// <param name="signature"></param>
         /// <param name="data"></param>
         /// <param name="publicKey"></param>
-        /// <param name="id">×¢Òâ£ºnullÎª²»Ê¹ÓÃIDºÍ¿ÕÊı×éÓĞÇø±ğ</param>
+        /// <param name="id">æ³¨æ„ï¼šnullä¸ºä¸ä½¿ç”¨IDå’Œç©ºæ•°ç»„æœ‰åŒºåˆ«</param>
         /// <returns></returns>
         public static bool VerifySign(string publicKey, byte[] id, byte[] data, byte[] signature)
         {
@@ -310,7 +310,7 @@ namespace Ea.Security
                     sm2Signer.Init(true, new ParametersWithID(publicKeyParameters, id));
                 }
                 sm2Signer.BlockUpdate(data, 0, data.Length);
-                // ½«64×Ö½ÚÔ­Ê¼(r,s)×ªÎªASN.1¸ñÊ½£¨ÊÊÅäSM2SignerÑéÇ©Âß¼­£©
+                // å°†64å­—èŠ‚åŸå§‹(r,s)è½¬ä¸ºASN.1æ ¼å¼ï¼ˆé€‚é…SM2SigneréªŒç­¾é€»è¾‘ï¼‰
                 byte[] asn1Signature = RawToAsn1(signature);
                 return sm2Signer.VerifySignature(asn1Signature);
             }
@@ -320,7 +320,7 @@ namespace Ea.Security
 
         #endregion
 
-        #region ½âÎöÃÜÔ¿
+        #region è§£æå¯†é’¥
 
         /// <summary>
         /// 
@@ -334,25 +334,25 @@ namespace Ea.Security
             if (string.IsNullOrWhiteSpace(keyText))
                 throw new ArgumentNullException(nameof(keyText));
 
-            // ³¢ÊÔPEM¸ñÊ½
+            // å°è¯•PEMæ ¼å¼
             if (keyText.StartsWith(PUBLIC_KEY_PEM_HEADER))
             {
                 return ParsePemPublicKey(keyText);
             }
 
-            // ³¢ÊÔHEX¸ñÊ½
+            // å°è¯•HEXæ ¼å¼
             if (IsValidHexKey(keyText))
             {
                 return ParseHexPublicKey(keyText);
             }
 
-            // ³¢ÊÔBase64¸ñÊ½
+            // å°è¯•Base64æ ¼å¼
             if (IsValidBase64Key(keyText))
             {
                 return ParseDerPublicKey(Convert.FromBase64String(keyText));
             }
 
-            throw new FormatException("ÎŞ·¨Ê¶±ğµÄ¹«Ô¿¸ñÊ½¡£Ö§³Ö¸ñÊ½£ºPEM¡¢HEX»òBase64 DER");
+            throw new FormatException("æ— æ³•è¯†åˆ«çš„å…¬é’¥æ ¼å¼ã€‚æ”¯æŒæ ¼å¼ï¼šPEMã€HEXæˆ–Base64 DER");
         }
 
         /// <summary>
@@ -367,28 +367,28 @@ namespace Ea.Security
             if (string.IsNullOrWhiteSpace(keyText))
                 throw new ArgumentNullException(nameof(keyText));
 
-            // ³¢ÊÔPEM¸ñÊ½
+            // å°è¯•PEMæ ¼å¼
             if (keyText.StartsWith(PRIVATE_KEY_PEM_HEADER))
             {
                 return ParsePemPrivateKey(keyText);
             }
 
-            // ³¢ÊÔHEX¸ñÊ½
+            // å°è¯•HEXæ ¼å¼
             if (IsValidHexKey(keyText))
             {
                 return ParseHexPrivateKey(keyText);
             }
 
-            // ³¢ÊÔBase64¸ñÊ½
+            // å°è¯•Base64æ ¼å¼
             if (IsValidBase64Key(keyText))
             {
                 return ParseDerPrivateKey(Convert.FromBase64String(keyText));
             }
 
-            throw new FormatException("ÎŞ·¨Ê¶±ğµÄË½Ô¿¸ñÊ½¡£Ö§³Ö¸ñÊ½£ºPEM¡¢HEX»òBase64 DER");
+            throw new FormatException("æ— æ³•è¯†åˆ«çš„ç§é’¥æ ¼å¼ã€‚æ”¯æŒæ ¼å¼ï¼šPEMã€HEXæˆ–Base64 DER");
         }
 
-        #region ÃÜÔ¿¸÷ÖÖ¸ñÊ½½âÎö·½·¨
+        #region å¯†é’¥å„ç§æ ¼å¼è§£ææ–¹æ³•
 
         /// <summary>
         /// 
@@ -413,12 +413,12 @@ namespace Ea.Security
         {
             string cleanHex = CleanHex(hex);
 
-            // ¹«Ô¿Ó¦Îª65×Ö½Ú (04 + X + Y)
+            // å…¬é’¥åº”ä¸º65å­—èŠ‚ (04 + X + Y)
             if (cleanHex.Length != 130)
-                throw new FormatException("¹«Ô¿HEX¸ñÊ½ÎŞĞ§£º³¤¶ÈÓ¦Îª130×Ö·û");
+                throw new FormatException("å…¬é’¥HEXæ ¼å¼æ— æ•ˆï¼šé•¿åº¦åº”ä¸º130å­—ç¬¦");
 
             if (!cleanHex.StartsWith("04"))
-                throw new FormatException("¹«Ô¿HEX¸ñÊ½ÎŞĞ§£º±ØĞëÒÔ04¿ªÍ·");
+                throw new FormatException("å…¬é’¥HEXæ ¼å¼æ— æ•ˆï¼šå¿…é¡»ä»¥04å¼€å¤´");
 
             byte[] keyBytes = Convert.FromHexString(cleanHex);
             return ConvertBytesToPublicKey(keyBytes);
@@ -457,9 +457,9 @@ namespace Ea.Security
         {
             string cleanHex = CleanHex(hex);
 
-            // Ë½Ô¿Ó¦Îª32×Ö½Ú (64×Ö·û)
+            // ç§é’¥åº”ä¸º32å­—èŠ‚ (64å­—ç¬¦)
             if (cleanHex.Length != 64)
-                throw new FormatException("Ë½Ô¿HEX¸ñÊ½ÎŞĞ§£º³¤¶ÈÓ¦Îª64×Ö·û");
+                throw new FormatException("ç§é’¥HEXæ ¼å¼æ— æ•ˆï¼šé•¿åº¦åº”ä¸º64å­—ç¬¦");
 
             byte[] keyBytes = Convert.FromHexString(cleanHex);
             return new ECPrivateKeyParameters(
@@ -477,7 +477,7 @@ namespace Ea.Security
             return (ECPrivateKeyParameters)PrivateKeyFactory.CreateKey(derBytes);
         }
 
-        #region ¸¨Öú·½·¨
+        #region è¾…åŠ©æ–¹æ³•
 
         /// <summary>
         /// 
@@ -492,7 +492,7 @@ namespace Ea.Security
             string clean = CleanHex(input);
             int length = clean.Length;
 
-            // Ö§³Ö32×Ö½Ú(Ë½Ô¿)»ò65×Ö½Ú(¹«Ô¿)µÄHEX¸ñÊ½
+            // æ”¯æŒ32å­—èŠ‚(ç§é’¥)æˆ–65å­—èŠ‚(å…¬é’¥)çš„HEXæ ¼å¼
             return length == 64 || length == 130;
         }
 
@@ -508,10 +508,10 @@ namespace Ea.Security
 
             try
             {
-                // ÑéÖ¤ÊÇ·ñ°üº¬ÌØÊâ½á¹¹±êÊ¶Í·
+                // éªŒè¯æ˜¯å¦åŒ…å«ç‰¹æ®Šç»“æ„æ ‡è¯†å¤´
                 if (Convert.FromBase64String(input) is byte[] bytes && bytes.Length > 20)
                 {
-                    // ¼ì²é¿ÉÄÜµÄASN.1½á¹¹±êÊ¶
+                    // æ£€æŸ¥å¯èƒ½çš„ASN.1ç»“æ„æ ‡è¯†
                     return bytes[0] == 0x30 || bytes[0] == 0x02;
                 }
                 return false;
@@ -532,8 +532,8 @@ namespace Ea.Security
             input = Regex.Replace(input, @"[^0-9a-fA-F]", "");
             if (input.Length == 66 && input[0] == '0' && input[1] == '0')
             {
-                // ºÜ¶à¾Éjava¿âµÄÃÜÔ¿´øÓĞÇ°µ¼00£¬×Ü³¤¶ÈÎª33×Ö½Ú£»ÔÚ±ê×¼ÊµÏÖÖĞÎª32×Ö½Ú£¬Ã»ÓĞÇ°µ¼00
-                // Ô­ÒòÊÇJava¶ËBigInteger.toByteArray()¿ÉÄÜÉú³É 33 ×Ö½Ú£¨ÈçÊıÖµ¸ßÎ»Îª 0 Ê±£©£¬Òò´ËºÜ¶à¹¤¾ß°üÖ±½ÓÑØÓÃ¸Ã¸ñÊ½£¬±ÜÃâÇ°×º´¦Àí´íÎó¡£
+                // å¾ˆå¤šæ—§javaåº“çš„å¯†é’¥å¸¦æœ‰å‰å¯¼00ï¼Œæ€»é•¿åº¦ä¸º33å­—èŠ‚ï¼›åœ¨æ ‡å‡†å®ç°ä¸­ä¸º32å­—èŠ‚ï¼Œæ²¡æœ‰å‰å¯¼00
+                // åŸå› æ˜¯Javaç«¯BigInteger.toByteArray()å¯èƒ½ç”Ÿæˆ 33 å­—èŠ‚ï¼ˆå¦‚æ•°å€¼é«˜ä½ä¸º 0 æ—¶ï¼‰ï¼Œå› æ­¤å¾ˆå¤šå·¥å…·åŒ…ç›´æ¥æ²¿ç”¨è¯¥æ ¼å¼ï¼Œé¿å…å‰ç¼€å¤„ç†é”™è¯¯ã€‚
                 return input[2..];
             }
             return input;
@@ -546,7 +546,7 @@ namespace Ea.Security
         /// <returns></returns>
         private static ECPublicKeyParameters ConvertBytesToPublicKey(byte[] keyBytes)
         {
-            // »ñÈ¡SM2ÍÖÔ²ÇúÏß²ÎÊı
+            // è·å–SM2æ¤­åœ†æ›²çº¿å‚æ•°
             X9ECParameters sm2p256v1 = GMNamedCurves.GetByName("sm2p256v1");
             ECDomainParameters domainParams = new ECDomainParameters(
                 sm2p256v1.Curve,
@@ -555,7 +555,7 @@ namespace Ea.Security
                 sm2p256v1.H,
                 sm2p256v1.GetSeed());
 
-            // ´Ó×Ö½Ú´´½¨ÍÖÔ²ÇúÏßµã
+            // ä»å­—èŠ‚åˆ›å»ºæ¤­åœ†æ›²çº¿ç‚¹
             ECPoint point = sm2p256v1.Curve.DecodePoint(keyBytes);
 
             return new ECPublicKeyParameters(point, domainParams);
@@ -657,7 +657,7 @@ namespace Ea.Security
 
         #endregion
 
-        #region ¸¨ÖúÀà
+        #region è¾…åŠ©ç±»
 
         /// <summary>
         /// 

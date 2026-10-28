@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -201,12 +201,18 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <returns></returns>
         public SnippetPresenceKey EnsureListTableKey(IRunningContext runningContext)
         {
+            Comb id = Comb.Empty;
             if (ListTablePresenceKey != null)
             {
-                return ListTablePresenceKey;
+                id = ListTablePresenceKey.Id;
+                // 确保该自定义控件已存在
+                if (ListTablePresenceKey.TryGet(runningContext, out _))
+                {
+                    return ListTablePresenceKey;
+                }
             }
 
-            SnippetPresence listTable = CreateTableSnippetPresence<ListTableDynamicPresence>(runningContext, Bentity, "列表");
+            SnippetPresence listTable = CreateTableSnippetPresence<ListTableDynamicPresence>(runningContext, Bentity, id, "列表");
             ListTablePresenceKey = listTable.SnippetPresenceKey;
 
             runningContext.Transact(MetaUtil.CommentNew(runningContext, listTable),
@@ -232,19 +238,25 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <returns></returns>
         public SnippetPresenceKey EnsurePopupTableKey(IRunningContext runningContext)
         {
+            Comb id = Comb.Empty;
             if (PopupTablePresenceKey != null)
             {
-                return PopupTablePresenceKey;
+                id = PopupTablePresenceKey.Id;
+                // 确保该自定义控件已存在
+                if (PopupTablePresenceKey.TryGet(runningContext, out _))
+                {
+                    return PopupTablePresenceKey;
+                }
             }
 
-            SnippetPresence popupTable = CreateTableSnippetPresence<SinglePickerPopupTableDynamicPresence>(runningContext, Bentity, "弹出选择");
-            ListTablePresenceKey = popupTable.SnippetPresenceKey;
+            SnippetPresence popupTable = CreateTableSnippetPresence<SinglePickerPopupTableDynamicPresence>(runningContext, Bentity, id, "弹出选择");
+            PopupTablePresenceKey = popupTable.SnippetPresenceKey;
 
             runningContext.Transact(MetaUtil.CommentNew(runningContext, popupTable),
                 MetaUtil.CreateSetCommand(popupTable),
                 MetaUtil.CreateSetCommand(this));
 
-            return ListTablePresenceKey;
+            return PopupTablePresenceKey;
         }
 
         /// <summary>
@@ -253,12 +265,15 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <typeparam name="T"></typeparam>
         /// <param name="runningContext"></param>
         /// <param name="bentity"></param>
+        /// <param name="id"></param>
         /// <param name="comment"></param>
         /// <returns></returns>
-        private static SnippetPresence CreateTableSnippetPresence<T>(IRunningContext runningContext, Bentity bentity, string comment) where T : AbstractBentityTableDynamicPresence
+        private static SnippetPresence CreateTableSnippetPresence<T>(IRunningContext runningContext, Bentity bentity, Comb id, string comment) where T : AbstractBentityTableDynamicPresence
         {
+            SnippetPresenceKey key = new SnippetPresenceKey(id.IsEmpty ? Comb.NewComb() : id);
+
             SnippetPresence snippetPresence = new SnippetPresence();
-            snippetPresence.Key = new SnippetPresenceKey(Comb.NewComb());
+            snippetPresence.Key = key;
             snippetPresence.ModuleId = bentity.ModuleId;
             snippetPresence.RootControlType = typeof(Table);
             snippetPresence.DataResourceDeclaration = new DataResourceDeclaration();
@@ -319,12 +334,18 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <returns></returns>
         public SnippetPresenceKey EnsureNormalQueryPanelKey(IRunningContext runningContext)
         {
+            Comb id = Comb.Empty;
             if (NormalQueryPanelPresenceKey != null)
             {
-                return NormalQueryPanelPresenceKey;
+                id = NormalQueryPanelPresenceKey.Id;
+                // 确保该自定义控件已存在
+                if (NormalQueryPanelPresenceKey.TryGet(runningContext, out _))
+                {
+                    return NormalQueryPanelPresenceKey;
+                }
             }
 
-            SnippetPresence queryPanel = CreateNormalQueryPanelSnippetPresence(runningContext, Bentity, Comb.NewComb());
+            SnippetPresence queryPanel = CreateNormalQueryPanelSnippetPresence(runningContext, Bentity, id);
             NormalQueryPanelPresenceKey = queryPanel.SnippetPresenceKey;
 
             runningContext.Transact(MetaUtil.CommentNew(runningContext, queryPanel),
@@ -624,18 +645,18 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <param name="runningContext"></param>
         /// <param name="targetModel"></param>
         /// <returns></returns>
-        protected override MetaModelDependentLevel ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
         {
-            MetaModelDependentLevel level = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
 
             if (level == MetaModelDependentLevel.Strong)
             {
-                return level;
+                return (level, model);
             }
 
             if (targetModel is Bentity _bentity && _bentity.EntityName == EntityName)
             {
-                return MaxDependentLevel(level, MetaModelDependentLevel.Strong);
+                return (MaxDependentLevel(level, MetaModelDependentLevel.Strong), this);
             }
 
             if (targetModel is ResponderExtension targetResponderExtension)
@@ -646,25 +667,88 @@ namespace Ea.Web.Data.Appearance.Bentitial
                     || targetResponderKey == ModifyResponderKey
                     || targetResponderKey == ListResponderKey)
                 {
-                    return MaxDependentLevel(level, MetaModelDependentLevel.Breakable);
+                    return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), this);
                 }
 
-                return MetaModelDependentLevel.None;
+                return (MetaModelDependentLevel.None, this);
             }
 
             if (targetModel is SnippetPresence snippetPresence)
             {
                 SnippetPresenceKey targetSnippetPresenceKey = snippetPresence.SnippetPresenceKey;
+
+                // 依赖由引用该自定义控件的下级项持有
+                BentityAppearanceSheetItem sheetItem = GetReferencingSheetItem(defaultSheet, targetSnippetPresenceKey);
+                if (sheetItem != null)
+                {
+                    return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), sheetItem);
+                }
+
+                BentityAppearanceTableBfieldColumn tableColumn = GetReferencingTableColumn(defaultTable, targetSnippetPresenceKey);
+                if (tableColumn != null)
+                {
+                    return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), tableColumn);
+                }
+
                 if (ListTablePresenceKey == targetSnippetPresenceKey
                     || PopupTablePresenceKey == targetSnippetPresenceKey
+                    || NormalQueryPanelPresenceKey == targetSnippetPresenceKey
                     || DetailSheetPresenceKey == targetSnippetPresenceKey
                     || EditSheetPresenceKey == targetSnippetPresenceKey)
                 {
-                    return MaxDependentLevel(level, MetaModelDependentLevel.Breakable);
+                    return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), this);
                 }
             }
 
-            return MetaModelDependentLevel.None;
+            return (MetaModelDependentLevel.None, this);
+        }
+
+        /// <summary>
+        /// 获取表单外观的下级项中引用指定自定义控件的项
+        /// </summary>
+        /// <param name="sheet"></param>
+        /// <param name="snippetPresenceKey"></param>
+        /// <returns></returns>
+        private static BentityAppearanceSheetItem GetReferencingSheetItem(BentityAppearanceSheet sheet, SnippetPresenceKey snippetPresenceKey)
+        {
+            if (sheet == null)
+            {
+                return null;
+            }
+
+            foreach (BentityAppearanceSheetItem item in sheet.Items)
+            {
+                if (item.ViewPresenceKey == snippetPresenceKey || item.EditPresenceKey == snippetPresenceKey)
+                {
+                    return item;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 获取表格外观的下级列中引用指定自定义控件的列
+        /// </summary>
+        /// <param name="table"></param>
+        /// <param name="snippetPresenceKey"></param>
+        /// <returns></returns>
+        private static BentityAppearanceTableBfieldColumn GetReferencingTableColumn(BentityAppearanceTable table, SnippetPresenceKey snippetPresenceKey)
+        {
+            if (table == null)
+            {
+                return null;
+            }
+
+            foreach (BentityAppearanceTableColumn column in table.Columns)
+            {
+                if (column is BentityAppearanceTableBfieldColumn bfieldColumn && bfieldColumn.ViewPresenceKey == snippetPresenceKey)
+                {
+                    return bfieldColumn;
+                }
+            }
+
+            return null;
         }
 
         #endregion

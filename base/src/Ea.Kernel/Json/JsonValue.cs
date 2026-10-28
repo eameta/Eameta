@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
@@ -24,7 +25,7 @@ namespace Ea.Json
     [XmlSerializable]
     [Serializable]
     [GuidAttribute("1fd67403-e767-4f4f-8db8-8ea3ac2ced19")] //0374d61f67e74f4f8db88ea3ac2ced19
-    public sealed class JsonValue: JsonObject
+    public sealed class JsonValue: JsonNode
     {
         private object value;
         private bool isRawJs;
@@ -74,6 +75,44 @@ namespace Ea.Json
         public object Value
         {
             get { return value; }
+        }
+
+        /// <summary>
+        /// 获取值并自动转换为目标类型（参照标准JSON库方式：数值互转、字符串与数值/布尔/日期/枚举互转、Guid/Comb/DataKey 文本解析、Base64 转字节数组等）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        /// <exception cref="JsonException">值无法转换为目标类型时抛出</exception>
+        public override T GetValue<T>()
+        {
+            return ConvertTo<T>(Value);
+        }
+
+        /// <summary>
+        /// 尝试获取值并自动转换为目标类型。值为 null 或无法转换时返回 false（参照标准JSON库的Try语义，不抛出异常）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public override bool TryGetValue<T>(out T value)
+        {
+            if (Value == null)
+            {
+                // 值为 null 视为取不到值
+                value = default(T);
+                return false;
+            }
+            try
+            {
+                value = ConvertTo<T>(Value);
+                return true;
+            }
+            catch (JsonException)
+            {
+                // 参照标准JSON库的Try语义：类型无法转换时返回false，不抛出异常
+                value = default(T);
+                return false;
+            }
         }
 
         /// <summary>
@@ -171,6 +210,18 @@ namespace Ea.Json
                     writer.WriteStringValue(Plain.Serialize((DateTime) value));
                     break;
 
+                case BaseType.Date:
+                    writer.WriteStringValue(Plain.Serialize((DateOnly) value));
+                    break;
+
+                case BaseType.Time:
+                    writer.WriteStringValue(Plain.Serialize((TimeOnly) value));
+                    break;
+
+                case BaseType.DateTimeOffset:
+                    writer.WriteStringValue(Plain.Serialize((DateTimeOffset) value));
+                    break;
+
                 case BaseType.Decimal:
                     if (forceNumeric) writer.WriteNumberValue((decimal) value);
                     else writer.WriteStringValue(Plain.Serialize((decimal)value));
@@ -220,6 +271,10 @@ namespace Ea.Json
 
                 case BaseType.UInt64:
                     writer.WriteNumberValue((UInt64)value);
+                    break;
+
+                case BaseType.DataKey:
+                    writer.WriteStringValue(((DataKey)value).ToString());
                     break;
 
                 default:
@@ -301,7 +356,7 @@ namespace Ea.Json
         /// 
         /// </summary>
         /// <returns></returns>
-        public override JsonObject Clone()
+        public override JsonNode Clone()
         {
             JsonValue clone = new JsonValue();
             clone.value = value;
@@ -313,7 +368,7 @@ namespace Ea.Json
         /// 
         /// </summary>
         /// <param name="target"></param>
-        protected override void InnerCopyTo(JsonObject target)
+        protected override void InnerCopyTo(JsonNode target)
         {
             JsonValue targetJson = (JsonValue) target;
             targetJson.value = value;
@@ -330,6 +385,205 @@ namespace Ea.Json
         }
 
         /// <summary>
+        /// 参照标准JSON库的方式，将JSON值自动转换为目标类型。
+        /// 支持数值互转、字符串与数值/布尔/日期/枚举互转、Guid/Comb/DataKey 文本解析、Base64 转字节数组、可空类型等。
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static T ConvertTo<T>(object value)
+        {
+            try
+            {
+                return (T)ConvertValue(value, typeof(T));
+            }
+            catch (JsonException)
+            {
+                throw;
+            }
+            catch (Exception ex) when (ex is InvalidCastException || ex is FormatException || ex is OverflowException || ex is ArgumentException)
+            {
+                throw new JsonException(string.Format("Cannot convert value \"{0}\" from {1} to {2}.", value, value?.GetType(), typeof(T)), ex);
+            }
+        }
+
+        /// <summary>
+        /// 参照标准JSON库的方式，将JSON值自动转换为目标类型
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="targetType"></param>
+        /// <returns></returns>
+        private static object ConvertValue(object value, Type targetType)
+        {
+            if (value == null)
+            {
+                // null 转换为目标类型的默认值（引用类型/可空类型为null，值类型为default）
+                return targetType.IsValueType ? Activator.CreateInstance(targetType) : null;
+            }
+
+            Type valueType = value.GetType();
+
+            // 可空类型：转为对基础类型转换
+            Type underlyingType = Nullable.GetUnderlyingType(targetType);
+            if (underlyingType != null)
+            {
+                return ConvertValue(value, underlyingType);
+            }
+
+            // 目标类型可以直接接收原值（object、相同类型、基类等）
+            if (targetType.IsAssignableFrom(valueType))
+            {
+                return value;
+            }
+
+            // 字符串
+            if (targetType == typeof(string))
+            {
+                return Convert.ToString(value, CultureInfo.InvariantCulture);
+            }
+
+            // 布尔
+            if (targetType == typeof(bool))
+            {
+                if (value is string boolText)
+                {
+                    return bool.Parse(boolText);
+                }
+                return Convert.ToBoolean(value, CultureInfo.InvariantCulture);
+            }
+
+            // 字符
+            if (targetType == typeof(char))
+            {
+                if (value is string charText && charText.Length > 0)
+                {
+                    return charText[0];
+                }
+                return Convert.ToChar(value, CultureInfo.InvariantCulture);
+            }
+
+            // 日期时间
+            if (targetType == typeof(DateTime))
+            {
+                if (value is string dateText)
+                {
+                    return DateTime.Parse(dateText, CultureInfo.InvariantCulture);
+                }
+                return Convert.ToDateTime(value, CultureInfo.InvariantCulture);
+            }
+
+            // 日期时间（含偏移）
+            if (targetType == typeof(DateTimeOffset))
+            {
+                if (value is string dateTimeOffsetText)
+                {
+                    return DateTimeOffset.Parse(dateTimeOffsetText, CultureInfo.InvariantCulture);
+                }
+                return new DateTimeOffset(Convert.ToDateTime(value, CultureInfo.InvariantCulture), TimeSpan.Zero);
+            }
+
+            // 日期
+            if (targetType == typeof(DateOnly))
+            {
+                if (value is string dateOnlyText)
+                {
+                    return DateOnly.Parse(dateOnlyText, CultureInfo.InvariantCulture);
+                }
+                return DateOnly.FromDateTime(Convert.ToDateTime(value, CultureInfo.InvariantCulture));
+            }
+
+            // 时间
+            if (targetType == typeof(TimeOnly))
+            {
+                if (value is string timeOnlyText)
+                {
+                    return TimeOnly.Parse(timeOnlyText, CultureInfo.InvariantCulture);
+                }
+                return TimeOnly.FromDateTime(Convert.ToDateTime(value, CultureInfo.InvariantCulture));
+            }
+
+            // Guid（JSON 中为文本）
+            if (targetType == typeof(Guid))
+            {
+                if (value is string guidText)
+                {
+                    return Guid.Parse(guidText);
+                }
+                throw new JsonException(string.Format("Cannot convert value \"{0}\" from {1} to {2}.", value, valueType, targetType));
+            }
+
+            // Comb（JSON 中序列化为文本）
+            if (targetType == typeof(Comb))
+            {
+                if (value is string combText)
+                {
+                    return Comb.Parse(combText);
+                }
+                throw new JsonException(string.Format("Cannot convert value \"{0}\" from {1} to {2}.", value, valueType, targetType));
+            }
+
+            // DataKey（JSON 中序列化格式为 "EntitySn.Id"）
+            if (targetType == typeof(DataKey))
+            {
+                if (value is string dataKeyText)
+                {
+                    int dotIndex = dataKeyText.IndexOf('.');
+                    if (dotIndex > 0)
+                    {
+                        return new DataKey(int.Parse(dataKeyText[..dotIndex], CultureInfo.InvariantCulture),
+                            Comb.Parse(dataKeyText[(dotIndex + 1)..]));
+                    }
+                }
+                throw new JsonException(string.Format("Cannot convert value \"{0}\" from {1} to {2}.", value, valueType, targetType));
+            }
+
+            // 字节数组（JSON 中为 Base64 文本）
+            if (targetType == typeof(byte[]))
+            {
+                if (value is string base64Text)
+                {
+                    return Convert.FromBase64String(base64Text);
+                }
+                throw new JsonException(string.Format("Cannot convert value \"{0}\" from {1} to {2}.", value, valueType, targetType));
+            }
+
+            // 枚举
+            if (targetType.IsEnum)
+            {
+                if (value is string enumText)
+                {
+                    return Enum.Parse(targetType, enumText, true);
+                }
+                return Enum.ToObject(targetType, value);
+            }
+
+            // 数值类型
+            if (IsNumericType(targetType))
+            {
+                if (value is bool boolValue)
+                {
+                    // 布尔按 0/1 处理
+                    return Convert.ChangeType(boolValue ? 1 : 0, targetType, CultureInfo.InvariantCulture);
+                }
+                return Convert.ChangeType(value, targetType, CultureInfo.InvariantCulture);
+            }
+
+            // 其他类型：尝试通用转换
+            return Convert.ChangeType(value, targetType, CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// 是否为数值类型（byte/sbyte/short/ushort/int/uint/long/ulong/float/double/decimal）
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        private static bool IsNumericType(Type type)
+        {
+            TypeCode typeCode = Type.GetTypeCode(type);
+            return typeCode >= TypeCode.Byte && typeCode <= TypeCode.Decimal;
+        }
+
+        /// <summary>
         /// 是否支持指定的数据类型
         /// </summary>
         /// <param name="valueType"></param>
@@ -342,7 +596,10 @@ namespace Ea.Json
                 case BaseType.Boolean:
                 case BaseType.Byte:
                 case BaseType.Char:
+                case BaseType.Date:
                 case BaseType.DateTime:
+                case BaseType.Time:
+                case BaseType.DateTimeOffset:
                 case BaseType.Decimal:
                 case BaseType.Double:
                 case BaseType.Comb:
@@ -355,6 +612,7 @@ namespace Ea.Json
                 case BaseType.UInt16:
                 case BaseType.UInt32:
                 case BaseType.UInt64:
+                case BaseType.DataKey:
                     return true;
 
                 default:
@@ -370,6 +628,16 @@ namespace Ea.Json
         public static JsonValue Raw(string jsStatement)
         {
             return new JsonValue(jsStatement, true);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static JsonValue Create(object value)
+        {
+            return new JsonValue(value);
         }
     }
 }

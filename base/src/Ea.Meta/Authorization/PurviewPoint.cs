@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -223,19 +223,19 @@ namespace Ea.Authorization
         /// <param name="runningContext"></param>
         /// <param name="targetModel"></param>
         /// <returns></returns>
-        protected override MetaModelDependentLevel ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
         {
-            MetaModelDependentLevel level = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
             if (level == MetaModelDependentLevel.Strong)
             {
-                return level;
+                return (level, model);
             }
 
             if (MetaUtil.IsSameKey(targetModel, Module))
             {
-                return MaxDependentLevel(level, MetaModelDependentLevel.Breakable);
+                return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), this);
             }
-            return MetaModelDependentLevel.None;
+            return (MetaModelDependentLevel.None, this);
         }
 
         #endregion

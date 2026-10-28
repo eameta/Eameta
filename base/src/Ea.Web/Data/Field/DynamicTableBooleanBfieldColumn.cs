@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,8 +26,8 @@ namespace Ea.Web.Data.Field
     [GuidAttribute("64428603-15a9-4b64-abc1-880c2d05bb56")] //03864264a915644babc1880c2d05bb56
     [SpecialParent(typeof(DynamicTable), true)]
     [ControlTag(ControlTag.Field, nameof(BfieldControlTag.Boolean))]
-    [DataControlDescription(DataControlTargets.Edit | DataControlTargets.View, typeof(BooleanBfield))]
-    public sealed class DynamicTableBooleanBfieldColumn : DynamicTableBfieldColumn<BooleanBfield>
+    [DataControlDescription(DataControlTargets.Edit | DataControlTargets.View, typeof(AbstractBooleanBfield))]
+    public sealed class DynamicTableBooleanBfieldColumn : DynamicTableBfieldColumn<AbstractBooleanBfield>
     {
         /// <summary>
         /// 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -153,7 +153,8 @@ public sealed class BentityScalar : PrimaryMetaModelWithCombIdentified
             throw new ValidatingException(string.Format(msg, rm.GetPropertyString<BentityScalar>(nameof(Condition))));
         }
 
-        ArgumentValidation.CheckEmpty(nameof(Value), nameof(Value));
+        // 注意：值的必填校验不在这里做。Check 在配置加载（Initialize）时也会跑，
+        // 一旦存量配置里有空值，就会卡住平台加载。必填只在保存时校验，见设计器的 Add/Modify。
         if (!IsValid(Value))
         {
             throw new ValidatingException(string.Format(msg, rm.GetPropertyString<BentityScalar>(nameof(Value))));
@@ -275,7 +276,13 @@ public sealed class BentityScalar : PrimaryMetaModelWithCombIdentified
 
         if (Operation != null)
         {
-            Operation.ProcessCriteria(runningContext, Principal.Current, criteria, true);
+            // 排除已标记删除的数据：删掉的东西不该再算进标量，否则角标永远减不下去
+            Operation.ProcessCriteria(runningContext, Principal.Current, criteria, false);
+        }
+        else if (Bentity.DeleteFlagBfield != null)
+        {
+            // 没指定操作时，平台不会自动加删除标记的过滤，这里补上
+            criteria.Add(VariableExpression.Eq(Bentity.DeleteFlagBfield.EntityFieldName, false), true);
         }
 
         criteria.Add(Condition, true);

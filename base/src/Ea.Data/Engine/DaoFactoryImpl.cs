@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -46,7 +46,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡µ±Ç°Êı¾İ¿âÇı¶¯
+        /// è·å–å½“å‰æ•°æ®åº“é©±åŠ¨
         /// </summary>
         public AbstractDriver Driver
         {
@@ -54,7 +54,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÅäÖÃ¹ÜÀíÆ÷
+        /// é…ç½®ç®¡ç†å™¨
         /// </summary>
         public EntityConfigurator EntityConfigurator
         {
@@ -62,7 +62,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ×¢²áÊµÌå
+        /// æ³¨å†Œå®ä½“
         /// </summary>
         /// <param name="entity"></param>
         internal void Register(Entity entity)
@@ -74,9 +74,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ½¨Á¢Ö¸¶¨¶ÔÏóµÄ³Ö¾Ã»¯Æ÷
+        /// å»ºç«‹æŒ‡å®šå¯¹è±¡çš„æŒä¹…åŒ–å™¨
         /// </summary>
-        /// <param name="entityName">¶ÔÏóÓ³ÉäÃû³Æ</param>
+        /// <param name="entityName">å¯¹è±¡æ˜ å°„åç§°</param>
         /// <returns></returns>
         public EntityPersister GetPersister(string entityName)
         {
@@ -91,9 +91,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ½¨Á¢Ö¸¶¨¶ÔÏóµÄ³Ö¾Ã»¯Æ÷
+        /// å»ºç«‹æŒ‡å®šå¯¹è±¡çš„æŒä¹…åŒ–å™¨
         /// </summary>
-        /// <param name="entityName">¶ÔÏóÓ³ÉäÃû³Æ</param>
+        /// <param name="entityName">å¯¹è±¡æ˜ å°„åç§°</param>
         /// <param name="entityPersister"></param>
         /// <returns></returns>
         public bool TryGetPersister(string entityName, out EntityPersister entityPersister)
@@ -102,9 +102,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÄ¬ÈÏµÄÊı¾İ·ÃÎÊÆ÷
+        /// æ‰“å¼€ä¸€ä¸ªé»˜è®¤çš„æ•°æ®è®¿é—®å™¨
         /// </summary>
-        /// <remarks>´ò¿ªµÄÊı¾İ·ÃÎÊÆ÷×Ô¼º¹ÜÀíÊı¾İÁ¬½ÓµÄÉúÃüÆÚ¡£</remarks>
+        /// <remarks>æ‰“å¼€çš„æ•°æ®è®¿é—®å™¨è‡ªå·±ç®¡ç†æ•°æ®è¿æ¥çš„ç”Ÿå‘½æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <returns></returns>
         public IDao OpenDao(IRunningContext runningContext)
@@ -114,9 +114,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÄ¬ÈÏµÄÊı¾İ·ÃÎÊÆ÷
+        /// æ‰“å¼€ä¸€ä¸ªé»˜è®¤çš„æ•°æ®è®¿é—®å™¨
         /// </summary>
-        /// <remarks>´ò¿ªµÄÊı¾İ·ÃÎÊÆ÷×Ô¼º¹ÜÀíÊı¾İÁ¬½ÓµÄÉúÃüÆÚ¡£</remarks>
+        /// <remarks>æ‰“å¼€çš„æ•°æ®è®¿é—®å™¨è‡ªå·±ç®¡ç†æ•°æ®è¿æ¥çš„ç”Ÿå‘½æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <param name="interceptor"></param>
         /// <returns></returns>
@@ -127,9 +127,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÄ¬ÈÏµÄÊı¾İ·ÃÎÊÆ÷
+        /// æ‰“å¼€ä¸€ä¸ªé»˜è®¤çš„æ•°æ®è®¿é—®å™¨
         /// </summary>
-        /// <remarks>´ò¿ªµÄÊı¾İ·ÃÎÊÆ÷×Ô¼º¹ÜÀíÊı¾İÁ¬½ÓµÄÉúÃüÆÚ¡£</remarks>
+        /// <remarks>æ‰“å¼€çš„æ•°æ®è®¿é—®å™¨è‡ªå·±ç®¡ç†æ•°æ®è¿æ¥çš„ç”Ÿå‘½æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <param name="interceptor"></param>
         /// <param name="options"></param>
@@ -141,9 +141,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄÁ¬½ÓÆ÷´ò¿ªÒ»¸öÊı¾İ·ÃÎÊÆ÷¡£
+        /// ä½¿ç”¨æŒ‡å®šçš„è¿æ¥å™¨æ‰“å¼€ä¸€ä¸ªæ•°æ®è®¿é—®å™¨ã€‚
         /// </summary>
-        /// <remarks>Ê¹ÓÃÕâ¸ö·½·¨²¢´«ÈëÒÑÓĞÊı¾İ¿âÁ¬½Ó½¨Á¢µÄ·ÃÎÊÆ÷£¬ÎŞĞè¹ÜÀíÊı¾İ¿âÁ¬½ÓµÄÉúÃüÖÜÆÚ¡£</remarks>
+        /// <remarks>ä½¿ç”¨è¿™ä¸ªæ–¹æ³•å¹¶ä¼ å…¥å·²æœ‰æ•°æ®åº“è¿æ¥å»ºç«‹çš„è®¿é—®å™¨ï¼Œæ— éœ€ç®¡ç†æ•°æ®åº“è¿æ¥çš„ç”Ÿå‘½å‘¨æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <param name="connection"></param>
         /// <returns></returns>
@@ -156,9 +156,9 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄÁ¬½ÓÆ÷´ò¿ªÒ»¸öÊı¾İ·ÃÎÊÆ÷¡£
+        /// ä½¿ç”¨æŒ‡å®šçš„è¿æ¥å™¨æ‰“å¼€ä¸€ä¸ªæ•°æ®è®¿é—®å™¨ã€‚
         /// </summary>
-        /// <remarks>Ê¹ÓÃÕâ¸ö·½·¨²¢´«ÈëÒÑÓĞÊı¾İ¿âÁ¬½Ó½¨Á¢µÄ·ÃÎÊÆ÷£¬ÎŞĞè¹ÜÀíÊı¾İ¿âÁ¬½ÓµÄÉúÃüÖÜÆÚ¡£</remarks>
+        /// <remarks>ä½¿ç”¨è¿™ä¸ªæ–¹æ³•å¹¶ä¼ å…¥å·²æœ‰æ•°æ®åº“è¿æ¥å»ºç«‹çš„è®¿é—®å™¨ï¼Œæ— éœ€ç®¡ç†æ•°æ®åº“è¿æ¥çš„ç”Ÿå‘½å‘¨æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <param name="connection"></param>
         /// <param name="interceptor"></param>
@@ -173,7 +173,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÊı¾İ¿âÁ¬½Ó
+        /// æ‰“å¼€ä¸€ä¸ªæ•°æ®åº“è¿æ¥
         /// </summary>
         /// <returns></returns>
         public IDbConnection OpenConnection()
@@ -182,7 +182,7 @@ namespace Ea.Data.Engine
             {
                 if (entityConfigurator.ConfigurationSection.IsMain)
                 {
-                    // Ö÷Êı¾İ¿âÁ¬½Ó²»ÉÏ£¬ÊôÓÚÖÂÃü´íÎó£¬ĞèÒªÌØÊâ´¦Àí
+                    // ä¸»æ•°æ®åº“è¿æ¥ä¸ä¸Šï¼Œå±äºè‡´å‘½é”™è¯¯ï¼Œéœ€è¦ç‰¹æ®Šå¤„ç†
                     throw new KernelErrorException(Resources.Ex_Ea_Data_Engine_ConnectionNullException, KernelErrorType.DbConnNull);
                 }
                 else
@@ -202,13 +202,13 @@ namespace Ea.Data.Engine
             {
                 if (entityConfigurator.ConfigurationSection.IsMain)
                 {
-                    // Ö÷Êı¾İ¿âÁ¬½Ó²»ÉÏ£¬ÊôÓÚÖÂÃü´íÎó£¬ĞèÒªÌØÊâ´¦Àí
-                    Logger.Fatal($"Á¬½ÓÊı¾İ¿âÊ±·¢ÉúÒì³££¬Á¬½Ó×Ö·û´®£º{entityConfigurator.ConfigurationSection.ConnectionString.GetValue()}¡£", ex);
+                    // ä¸»æ•°æ®åº“è¿æ¥ä¸ä¸Šï¼Œå±äºè‡´å‘½é”™è¯¯ï¼Œéœ€è¦ç‰¹æ®Šå¤„ç†
+                    Logger.Fatal($"è¿æ¥æ•°æ®åº“æ—¶å‘ç”Ÿå¼‚å¸¸ï¼Œè¿æ¥å­—ç¬¦ä¸²ï¼š{entityConfigurator.ConfigurationSection.ConnectionString.GetValue()}ã€‚", ex);
                     throw new KernelErrorException(Resources.Ex_Ea_Data_Engine_DaoFactoryImpl_OpenFail, KernelErrorType.DbConnFail, ex);
                 }
                 else
                 {
-                    Logger.Error($"Á¬½ÓÊı¾İ¿âÊ±·¢ÉúÒì³££¬Á¬½Ó×Ö·û´®£º{entityConfigurator.ConfigurationSection.ConnectionString.GetValue()}¡£", ex);
+                    Logger.Error($"è¿æ¥æ•°æ®åº“æ—¶å‘ç”Ÿå¼‚å¸¸ï¼Œè¿æ¥å­—ç¬¦ä¸²ï¼š{entityConfigurator.ConfigurationSection.ConnectionString.GetValue()}ã€‚", ex);
                     throw ConnectionException.CreateOpen(ex, entityConfigurator.ConfigurationSection.ConnectionString);
                 }
             }

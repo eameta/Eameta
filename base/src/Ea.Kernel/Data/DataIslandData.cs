@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -292,9 +292,9 @@ namespace Ea.Data
         /// </summary>
         /// <param name="isIncludeParent"></param>
         /// <returns></returns>
-        public virtual JsonDictionary ToJson(bool isIncludeParent)
+        public virtual JsonObject ToJson(bool isIncludeParent)
         {
-            JsonDictionary json = new JsonDictionary();
+            JsonObject json = new JsonObject();
             WriteToJson(json, isIncludeParent);
             return json;
         }
@@ -304,11 +304,11 @@ namespace Ea.Data
         /// </summary>
         /// <param name="json"></param>
         /// <param name="isIncludeParent"></param>
-        private void WriteToJson(JsonDictionary json, bool isIncludeParent)
+        private void WriteToJson(JsonObject json, bool isIncludeParent)
         {
             foreach(KeyValuePair<string, object> nameValue in items)
             {
-                if (json.Contains(nameValue.Key))
+                if (json.ContainsKey(nameValue.Key))
                 {
                     continue;
                 }
@@ -322,7 +322,7 @@ namespace Ea.Data
                 {
                     value = Plain.Serialize(dateTime);
                 }
-                json.Add(nameValue.Key, value);
+                json.AddValue(nameValue.Key, value);
             }
             if (isIncludeParent && parent != null)
             {
@@ -544,7 +544,7 @@ namespace Ea.Data
 
             public override object this[string itemName] { get => actual[itemName]; set => throw new NotSupportedException(); }
 
-            public override JsonDictionary ToJson(bool isIncludeParent)
+            public override JsonObject ToJson(bool isIncludeParent)
             {
                 return actual.ToJson(isIncludeParent);
             }

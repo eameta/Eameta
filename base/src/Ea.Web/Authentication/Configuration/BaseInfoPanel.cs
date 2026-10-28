@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -72,6 +72,11 @@ namespace Ea.Web.Authentication.Configuration
             cellPanel.CreateFormTitle(GetPropertyString<AuthenticationConfiguration>(nameof(AuthenticationConfiguration.SessionInactiveTimeout)));
             cellPanel.CreateFormContent(HtmlText.Eval<AuthenticationConfiguration>(nameof(AuthenticationConfiguration.SessionInactiveTimeout)),
                 new HtmlSpan().SetContent("分钟", HtmlContentPosition.BeginSpace).AddCss(FormCssName.FormText));
+
+            // 会话保存间隔(秒)
+            cellPanel.CreateFormTitle(GetPropertyString<AuthenticationConfiguration>(nameof(AuthenticationConfiguration.SessionSaveIntervalSec)));
+            cellPanel.CreateFormContent(HtmlText.Eval<AuthenticationConfiguration>(nameof(AuthenticationConfiguration.SessionSaveIntervalSec)),
+                new HtmlSpan().SetContent("秒", HtmlContentPosition.BeginSpace).AddCss(FormCssName.FormText));
 
             cellPanel.CreateFormGroup(GetString<PasswordStrength>());
 

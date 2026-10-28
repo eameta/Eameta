@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -70,7 +70,7 @@ namespace Ea.Service
                 throw new ServiceException(Formatter.String(Resources.Ex_Ea_Service_ServiceContainer_ServiceHasRegistered, serviceType, controllers[serviceType].ImplementType), ex);
             }
 
-            // ¸ù¾İÒÀÀµ¹ØÏµ¼ÆËãÓ°Ïì¹ØÏµ£¨»¥Îª·´Ïò£©
+            // æ ¹æ®ä¾èµ–å…³ç³»è®¡ç®—å½±å“å…³ç³»ï¼ˆäº’ä¸ºåå‘ï¼‰
             if (requires == null || requires.Length <= 0)
             {
                 return;
@@ -132,7 +132,7 @@ namespace Ea.Service
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(serviceType), serviceType);
 
-            // »ñÈ¡ÕıÔÚÆô¶¯ÖĞµÄ·şÎñ
+            // è·å–æ­£åœ¨å¯åŠ¨ä¸­çš„æœåŠ¡
             IService service = runningContext.GetObject(serviceType.FullName) as IService;
             if (service != null)
             {
@@ -147,10 +147,10 @@ namespace Ea.Service
             throw new ServiceNotRegisteredException(serviceType);
         }
 
-        #region ÒÀÀµ¹ØÏµ
+        #region ä¾èµ–å…³ç³»
 
         /// <summary>
-        /// »ñÈ¡¾²Ì¬ÒÀÀµ¹ØÏµ
+        /// è·å–é™æ€ä¾èµ–å…³ç³»
         /// </summary>
         /// <param name="serviceType"></param>
         /// <returns></returns>
@@ -169,10 +169,10 @@ namespace Ea.Service
 
         #endregion
 
-        #region ¸ù¾İÒÀÀµ¹ØÏµÅÅĞò
+        #region æ ¹æ®ä¾èµ–å…³ç³»æ’åº
 
         /// <summary>
-        /// ¸ù¾İÒÀÀµ¹ØÏµÅÅĞò
+        /// æ ¹æ®ä¾èµ–å…³ç³»æ’åº
         /// </summary>
         /// <returns></returns>
         public IList<ServiceInfo> SortByRequires()
@@ -266,7 +266,7 @@ namespace Ea.Service
         }
 
         /// <summary>
-        /// ´´½¨·şÎñĞÅÏ¢
+        /// åˆ›å»ºæœåŠ¡ä¿¡æ¯
         /// </summary>
         /// <param name="serviceType"></param>
         /// <returns></returns>
@@ -280,7 +280,7 @@ namespace Ea.Service
 
         #endregion
 
-        #region ÊÍ·Å
+        #region é‡Šæ”¾
 
         /// <summary>
         /// 
@@ -322,7 +322,7 @@ namespace Ea.Service
         }
 
         /// <summary>
-        /// ÊÍ·Å¾²Ì¬Ó°Ïì·şÎñ
+        /// é‡Šæ”¾é™æ€å½±å“æœåŠ¡
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="serviceType"></param>
@@ -375,7 +375,7 @@ namespace Ea.Service
             {
                 if (disposing)
                 {
-                    // ÊÍ·ÅÍĞ¹Ü×ÊÔ´
+                    // é‡Šæ”¾æ‰˜ç®¡èµ„æº
                     if (controllers != null)
                     {
                         foreach(LifeSpanController controller in controllers.Values)
@@ -389,7 +389,7 @@ namespace Ea.Service
                     serviceInfoCache = null;
                 }
 
-                // ÊÍ·Å·ÇÍĞ¹Ü×ÊÔ´
+                // é‡Šæ”¾éæ‰˜ç®¡èµ„æº
                 disposed = true;
             }
         }

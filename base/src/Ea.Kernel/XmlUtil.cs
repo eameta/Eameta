@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +18,7 @@ using Ea.Xml;
 namespace Ea
 {
     /// <summary>
-    /// XmlÏà¹Ø¹¤¾ßÀà
+    /// Xmlç›¸å…³å·¥å…·ç±»
     /// </summary>
     public static class XmlUtil
     {
@@ -164,7 +164,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼ÓÈëÊôĞÔ
+        /// åŠ å…¥å±æ€§
         /// </summary>
         /// <param name="xmlNode"></param>
         /// <param name="name"></param>
@@ -183,7 +183,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÉèÖÃÊôĞÔ£¨Ã»ÓĞÊôĞÔÊ±×Ô¶¯´´½¨£©
+        /// è®¾ç½®å±æ€§ï¼ˆæ²¡æœ‰å±æ€§æ—¶è‡ªåŠ¨åˆ›å»ºï¼‰
         /// </summary>
         /// <param name="xmlNode"></param>
         /// <param name="name"></param>
@@ -206,7 +206,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¶ÁÈ¡ÊôĞÔÖµ£¬Ã»ÓĞÊôĞÔÊ±Å×³öÒì³£
+        /// è¯»å–å±æ€§å€¼ï¼Œæ²¡æœ‰å±æ€§æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="xmlNode"></param>
         /// <param name="attrName"></param>
@@ -219,13 +219,13 @@ namespace Ea
             XmlAttribute attribute = xmlNode.Attributes[attrName];
             if (attribute == null)
             {
-                throw new EaException(String.Format("ÔÚ½Úµã¡°{0}¡±ÉÏÕÒ²»µ½ÃûÎª¡°{1}¡±µÄÊôĞÔ¡£", GetNodePath(xmlNode), attrName));
+                throw new EaException(String.Format("åœ¨èŠ‚ç‚¹â€œ{0}â€ä¸Šæ‰¾ä¸åˆ°åä¸ºâ€œ{1}â€çš„å±æ€§ã€‚", GetNodePath(xmlNode), attrName));
             }
             return attribute.Value;
         }
 
         /// <summary>
-        /// ¶ÁÈ¡ÊôĞÔÖµ£¬Ã»ÓĞÊôĞÔÊ±·µ»ØÄ¬ÈÏÖµ
+        /// è¯»å–å±æ€§å€¼ï¼Œæ²¡æœ‰å±æ€§æ—¶è¿”å›é»˜è®¤å€¼
         /// </summary>
         /// <param name="xmlNode"></param>
         /// <param name="attrName"></param>
@@ -313,7 +313,24 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡½ÚµãÂ·¾¶£¨ÓÃÓÚ±ê×¢Î»ÖÃ£©
+        /// 
+        /// </summary>
+        /// <param name="xmlNode"></param>
+        /// <param name="attrName"></param>
+        /// <param name="_default"></param>
+        /// <returns></returns>
+        public static DateTimeOffset ReadAttrDateTimeOffset(XmlNode xmlNode, string attrName, DateTimeOffset _default)
+        {
+            XmlAttribute attribute = xmlNode.Attributes[attrName];
+            if (attribute == null)
+            {
+                return _default;
+            }
+            return Plain.DeserializeDateTimeOffset(attribute.Value);
+        }
+
+        /// <summary>
+        /// è·å–èŠ‚ç‚¹è·¯å¾„ï¼ˆç”¨äºæ ‡æ³¨ä½ç½®ï¼‰
         /// </summary>
         /// <param name="node"></param>
         /// <returns></returns>
@@ -329,17 +346,17 @@ namespace Ea
             return String.Join("/", names.ToArray());
         }
 
-        #region ¸ù¾İÂ·¾¶¶ÁÈ¡ÊôĞÔÖµ
+        #region æ ¹æ®è·¯å¾„è¯»å–å±æ€§å€¼
 
         /// <summary>
-        /// ¶ÁÈ¡ÊôĞÔÖµ
+        /// è¯»å–å±æ€§å€¼
         /// </summary>
         /// <param name="xmlNode"></param>
         /// <param name="xPath"></param>
         /// <param name="_default"></param>
         /// <returns></returns>
         /// <remarks>
-        /// XPath·¶Àı£ºElementName1/ElementName2¡¢ElementName1/ElementName2/@Attr1¡¢@Attr1
+        /// XPathèŒƒä¾‹ï¼šElementName1/ElementName2ã€ElementName1/ElementName2/@Attr1ã€@Attr1
         /// </remarks>
         public static string ReadAttrByPath(XmlNode xmlNode, string xPath, string _default)
         {
@@ -351,14 +368,14 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¶ÁÈ¡ÊôĞÔÖµ
+        /// è¯»å–å±æ€§å€¼
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="xmlNode"></param>
         /// <param name="xPath"></param>
         /// <returns></returns>
         /// <remarks>
-        /// XPath·¶Àı£ºElementName1/ElementName2¡¢ElementName1/ElementName2/@Attr1¡¢@Attr1
+        /// XPathèŒƒä¾‹ï¼šElementName1/ElementName2ã€ElementName1/ElementName2/@Attr1ã€@Attr1
         /// </remarks>
         public static T ReadAttrByPath<T>(IRunningContext runningContext, XmlNode xmlNode, string xPath)
         {
@@ -371,11 +388,11 @@ namespace Ea
             {
                 return runningContext.Plain.Deserialize<T>(attribute.Value);
             }
-            throw new EaException(String.Format("ÕÒ²»µ½Â·¾¶Îª¡°{0}¡±µÄ½Úµã¡£", xPath));
+            throw new EaException(String.Format("æ‰¾ä¸åˆ°è·¯å¾„ä¸ºâ€œ{0}â€çš„èŠ‚ç‚¹ã€‚", xPath));
         }
 
         /// <summary>
-        /// ¶ÁÈ¡ÊôĞÔÖµ 
+        /// è¯»å–å±æ€§å€¼ 
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="xmlNode"></param>
@@ -383,7 +400,7 @@ namespace Ea
         /// <param name="_default"></param>
         /// <returns></returns>
         /// <remarks>
-        /// XPath·¶Àı£ºElementName1/ElementName2¡¢ElementName1/ElementName2/@Attr1¡¢@Attr1
+        /// XPathèŒƒä¾‹ï¼šElementName1/ElementName2ã€ElementName1/ElementName2/@Attr1ã€@Attr1
         /// </remarks>
         public static T ReadAttrByPath<T>(IRunningContext runningContext, XmlNode xmlNode, string xPath, T _default)
         {
@@ -407,13 +424,13 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ¶ÁÈ¡Öµ
+        /// è¯»å–å€¼
         /// </summary>
         /// <param name="xmlNode"></param>
-        /// <param name="xPath">XPath£¬Îª¿Õ±íÊ¾±¾½Úµã</param>
+        /// <param name="xPath">XPathï¼Œä¸ºç©ºè¡¨ç¤ºæœ¬èŠ‚ç‚¹</param>
         /// <returns></returns>
         /// <remarks>
-        /// XPath·¶Àı£ºElementName1/ElementName2
+        /// XPathèŒƒä¾‹ï¼šElementName1/ElementName2
         /// </remarks>
         public static string ReadElementInnerText(XmlNode xmlNode, string xPath)
         {
@@ -421,20 +438,20 @@ namespace Ea
             XmlElement xmlElement = (XmlElement)(string.IsNullOrEmpty(xPath) ? xmlNode : xmlNode.SelectSingleNode(xPath));
             if (xmlElement == null)
             {
-                throw new EaException(String.Format("ÕÒ²»µ½Â·¾¶Îª¡°{0}¡±µÄ½Úµã¡£", xPath));
+                throw new EaException(String.Format("æ‰¾ä¸åˆ°è·¯å¾„ä¸ºâ€œ{0}â€çš„èŠ‚ç‚¹ã€‚", xPath));
             }
             return xmlElement.InnerText;
         }
 
         /// <summary>
-        /// ¶ÁÈ¡Öµ
+        /// è¯»å–å€¼
         /// </summary>
         /// <param name="xmlNode"></param>
-        /// <param name="xPath">XPath£¬Îª¿Õ±íÊ¾±¾½Úµã</param>
+        /// <param name="xPath">XPathï¼Œä¸ºç©ºè¡¨ç¤ºæœ¬èŠ‚ç‚¹</param>
         /// <param name="_default"></param>
         /// <returns></returns>
         /// <remarks>
-        /// XPath·¶Àı£ºElementName1/ElementName2
+        /// XPathèŒƒä¾‹ï¼šElementName1/ElementName2
         /// </remarks>
         public static string ReadElementInnerText(XmlNode xmlNode, string xPath, string _default)
         {
@@ -487,7 +504,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨XMLĞ´ÈëÆ÷
+        /// åˆ›å»ºXMLå†™å…¥å™¨
         /// </summary>
         /// <param name="sw"></param>
         /// <param name="indent"></param>
@@ -660,7 +677,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨·¶ÀıÊı¾İ
+        /// åˆ›å»ºèŒƒä¾‹æ•°æ®
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="type"></param>

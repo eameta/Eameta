@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -47,7 +47,26 @@ namespace Ea.Data.Expressive.Patterned
         protected override bool IsMatch(IRunningContext runningContext, ExpressionResource resource, Expression expression)
         {
             RelationalExpression relational = (RelationalExpression)expression;
-            return relational.Left is ParameterExpression || relational.Right is ParameterExpression;
+            ParameterExpression parameterExpression;
+            if (relational.Left is ParameterExpression)
+            {
+                parameterExpression = (ParameterExpression)relational.Left;
+            }
+            else if (relational.Right is ParameterExpression)
+            {
+                parameterExpression = (ParameterExpression)relational.Right;
+            }
+            else
+            {
+                return false;
+            }
+            
+            if (!resource.Parameters.TryGet(runningContext, parameterExpression.Name, out IParameter parameter))
+            {
+                return false;
+            }
+
+            return BaseTypeUtil.IsBaseType(parameter.Type);
         }
 
         /// <summary>
@@ -61,7 +80,7 @@ namespace Ea.Data.Expressive.Patterned
             IParameter parameter = expressionResource.Parameters.FirstOrDefault(parameter => !parameter.IsGlobal && BaseTypeUtil.IsBaseType(parameter.Type), null);
             if (parameter == null)
             {
-                parameter = expressionResource.Parameters.First(parameter => BaseTypeUtil.IsBaseType(parameter.Type));
+                parameter = expressionResource.Parameters.FirstOrDefault(parameter => BaseTypeUtil.IsBaseType(parameter.Type), null);
             }
             object emptyValue = DataTypeFactory.Instance.GetDefault(parameter.Type).EmptyValue;
             return new EqExpression(new ParameterExpression(parameter.Name), ValueExpression.Create(emptyValue));

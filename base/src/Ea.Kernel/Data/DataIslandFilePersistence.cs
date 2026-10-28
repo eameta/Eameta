@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -28,11 +28,12 @@ namespace Ea.Data
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        private const int ExpireDays = 7;
+        private static readonly TimeSpan CleanInterval = TimeSpan.FromMinutes(30);
+
         readonly LiteDatabase database;
         readonly ILiteCollection<DataIslandEntity> collection;
-        // 优化：加“节流”逻辑，1分钟内仅执行一次清理
-        private static DateTime _lastCleanTime = DateTime.MinValue;
-        private static readonly object _cleanLock = new object();
+        private readonly Timer cleanTimer;
 
         /// <summary>
         /// 
@@ -43,7 +44,7 @@ namespace Ea.Data
             var connectionString = new ConnectionString
             {
                 Filename = filePath, // 数据库路径
-                InitialSize = 100 * 1024 * 1024 // 预分配100MB文件，避免频繁扩容
+                InitialSize = 25 * 1024 * 1024 // 预分配25MB文件，避免频繁扩容
             };
 
             database = new LiteDatabase(connectionString);
@@ -52,31 +53,38 @@ namespace Ea.Data
             // 创建索引（提升查询/写入性能）
             collection.EnsureIndex(x => x.Id); // 主键索引（必加）
             collection.EnsureIndex(x => x.UpdateTime); // 过期清理索引
+
+            // 后台定时清理过期数据（替代原先每次 Save 触发的 fire-and-forget 清理）
+            cleanTimer = new Timer(_ => CleanExpiredData(), null, CleanInterval, CleanInterval);
         }
 
         /// <summary>
-        /// 
+        /// 清理过期数据（同步；由后台定时器触发，也可手动调用）
+        /// </summary>
+        /// <param name="expireDays"></param>
+        public void CleanExpiredData(int expireDays = ExpireDays)
+        {
+            try
+            {
+                // 删除过期数据
+                DateTime limit = DateTime.UtcNow.AddDays(-expireDays);
+                collection.DeleteMany(x => x.UpdateTime < limit);
+            }
+            catch (Exception)
+            {
+                // 后台清理失败不影响主流程
+            }
+        }
+
+        /// <summary>
+        /// 清理过期数据
         /// </summary>
         /// <param name="expireDays"></param>
         /// <returns></returns>
-        public async Task CleanExpiredDataAsync(int expireDays = 7)
+        public Task CleanExpiredDataAsync(int expireDays = ExpireDays)
         {
-            lock (_cleanLock)
-            {
-                // 1分钟内已执行过，直接返回
-                if (DateTime.Now - _lastCleanTime < TimeSpan.FromMinutes(1))
-                {
-                    return;
-                }
-                _lastCleanTime = DateTime.Now;
-            }
-
-            DateTime limit = DateTime.UtcNow.AddDays(-expireDays);
-            await Task.Run(() =>
-            {
-                // 删除7天前的过期数据
-                collection.DeleteMany(x => x.UpdateTime < limit);
-            }).ConfigureAwait(false);
+            CleanExpiredData(expireDays);
+            return Task.CompletedTask;
         }
 
         /// <summary>
@@ -138,23 +146,22 @@ namespace Ea.Data
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
 #pragma warning disable CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
-        public async Task<IDataIsland?> TryGetAsync([DisallowNull] IRunningContext runningContext, Comb id, CancellationToken cancellationToken = default)
+        public Task<IDataIsland?> TryGetAsync([DisallowNull] IRunningContext runningContext, Comb id, CancellationToken cancellationToken = default)
 #pragma warning restore CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckEmpty(nameof(id), id);
 
             string idString = id.ToString();
-            var entity = await Task.Run(() => collection.FindById(idString)).ConfigureAwait(false);
-            byte[] bytes = entity?.Data;
+            byte[] bytes = collection.FindById(idString)?.Data;
 
             if (bytes == null)
             {
-                return null;
+                return Task.FromResult((IDataIsland)null);
             }
 
             IDataIsland dataIsland = (IDataIsland)Util.Deserialize(typeof(DataIsland), bytes);
-            return dataIsland;
+            return Task.FromResult(dataIsland);
         }
 
         /// <summary>
@@ -180,7 +187,7 @@ namespace Ea.Data
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="dataIsland"></param>
-        public async Task SaveAsync([DisallowNull] IRunningContext runningContext, IDataIsland dataIsland)
+        public Task SaveAsync([DisallowNull] IRunningContext runningContext, IDataIsland dataIsland)
         {
             Logger.Start($"Save {nameof(IDataIsland)} {dataIsland.Id}.", "Save DataIsland");
             try
@@ -209,19 +216,13 @@ namespace Ea.Data
                 Logger.Start($"Write to file {nameof(IDataIsland)} {actualDataIsland.Id} {Formatter.MemorySize(bytes.Length)}.", "Save DataIsland");
                 try
                 {
-                    await Task.Run(() =>
+                    // Upsert：存在则更新，不存在则插入（原子操作）
+                    collection.Upsert(new DataIslandEntity
                     {
-                        // Upsert：存在则更新，不存在则插入（原子操作）
-                        collection.Upsert(new DataIslandEntity
-                        {
-                            Id = actualDataIsland.Id.ToString(),
-                            Data = bytes,
-                            UpdateTime = DateTime.UtcNow
-                        });
-                    }).ConfigureAwait(false);
-
-                    // 定期清理过期数据
-                    _ = CleanExpiredDataAsync();
+                        Id = actualDataIsland.Id.ToString(),
+                        Data = bytes,
+                        UpdateTime = DateTime.UtcNow
+                    });
                 }
                 finally
                 {
@@ -232,6 +233,8 @@ namespace Ea.Data
             {
                 Logger.Stop();
             }
+
+            return Task.CompletedTask;
         }
 
         /// <summary>
@@ -261,6 +264,7 @@ namespace Ea.Data
         /// </summary>
         public void Dispose()
         {
+            cleanTimer?.Dispose();
             database?.Dispose();
         }
     }

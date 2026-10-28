@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,7 +25,7 @@ namespace Ea.Web
     /// </summary>
     public sealed class HtmlWriter : TextWriter
     {
-        #region ¾²Ì¬×¢²á
+        #region é™æ€æ³¨å†Œ
 
         private static readonly TagInformation[] tagNameLookupArray;
         private static readonly Hashtable tagKeyLookupTable;
@@ -148,8 +148,8 @@ namespace Ea.Web
             RegisterTag("wbr", HtmlTag.Wbr, TagType.NonClosing);
             RegisterTag( "xml", HtmlTag.Xml, TagType.Other );
 
-            attributeKeyLookupTable = new Hashtable( 68 );
-            attributeNameLookupArray = new AttributeInformation[68];
+            attributeKeyLookupTable = new Hashtable( 69 );
+            attributeNameLookupArray = new AttributeInformation[69];
             RegisterAttribute( "abbr", HtmlAttribute.Abbr, true );
             RegisterAttribute( "accesskey", HtmlAttribute.Accesskey, true );
             RegisterAttribute( "align", HtmlAttribute.Align, false );
@@ -169,8 +169,9 @@ namespace Ea.Web
             RegisterAttribute( "colspan", HtmlAttribute.Colspan, false );
             RegisterAttribute( "content", HtmlAttribute.Content, true );
             RegisterAttribute( "coords", HtmlAttribute.Coords, false );
-            RegisterAttribute("data-bfield", HtmlAttribute.DataBfield, true);
+            RegisterAttribute( "data-bfield", HtmlAttribute.DataBfield, true);
             RegisterAttribute( "data-bs-dismiss", HtmlAttribute.DataDismiss, true);
+            RegisterAttribute("data-empty", HtmlAttribute.DataEmpty, true);
             RegisterAttribute("data-entity", HtmlAttribute.DataEntity, true);
             RegisterAttribute("data-field", HtmlAttribute.DataField, true);
             RegisterAttribute("data-field2", HtmlAttribute.DataField2, true);
@@ -482,10 +483,12 @@ namespace Ea.Web
         /// </summary>
         /// <param name="writer"></param>
         /// <param name="targetClientId"></param>
-        public HtmlWriter(TextWriter writer, string targetClientId)
+        /// <param name="nonce"></param>
+        public HtmlWriter(TextWriter writer, string targetClientId, Comb nonce)
         {
             this.writer = writer;
             TargetClientId = targetClientId;
+            Nonce = nonce;
         }
 
         /// <summary>
@@ -497,9 +500,17 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ĞèÒª³ÊÏÖµÄÄ¿±ê¿Ø¼şµÄClientId£¬Ä¬ÈÏÎªnull£¬¼´²»ÏŞÖÆ
+        /// éœ€è¦å‘ˆç°çš„ç›®æ ‡æ§ä»¶çš„ClientIdï¼Œé»˜è®¤ä¸ºnullï¼Œå³ä¸é™åˆ¶
         /// </summary>
         public string TargetClientId
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Comb Nonce
         {
             get;
         }
@@ -522,7 +533,7 @@ namespace Ea.Web
             return ++focusIndex;
         }
 
-        #region ±êÇ©
+        #region æ ‡ç­¾
 
         /// <summary>
         /// 
@@ -584,7 +595,7 @@ namespace Ea.Web
             TagType tagType = information.tagType;
             string endTag = information.tagType == TagType.NonClosing ? null : information.closingTag ?? (tagKey == HtmlTag.Unknown ? "</" + TagName + ">" : null);
 
-            // ÊôĞÔ
+            // å±æ€§
             string directStyleValue = null;
             for ( int i = 0; i < _attrCount; i++ )
             {
@@ -618,7 +629,7 @@ namespace Ea.Web
                 }
             }
 
-            // ÄÚÇ¶ÑùÊ½
+            // å†…åµŒæ ·å¼
             if ( (_styleCount > 0) || (directStyleValue != null) )
             {
                 writer.Write( ' ' );
@@ -688,7 +699,7 @@ namespace Ea.Web
         {
             if ( _endTagCount <= 0 )
             {
-                // ²»Åä¶Ô
+                // ä¸é…å¯¹
                 throw new InvalidOperationException( "HTMLTextWriterUnbalancedPop" );
             }
             _endTagCount--;
@@ -698,7 +709,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// Î´½áÊøµÄ±êÇ©ÊıÁ¿
+        /// æœªç»“æŸçš„æ ‡ç­¾æ•°é‡
         /// </summary>
         public int UnclosedTagCount
         {
@@ -719,7 +730,7 @@ namespace Ea.Web
 
         #endregion
 
-        #region ÊôĞÔ
+        #region å±æ€§
 
         /// <summary>
         /// 
@@ -808,7 +819,7 @@ namespace Ea.Web
 
         #endregion
 
-        #region Ğ´ÈëÄÚÇ¶ÑùÊ½
+        #region å†™å…¥å†…åµŒæ ·å¼
 
         /// <summary>
         /// 
@@ -978,7 +989,7 @@ namespace Ea.Web
 
         #endregion
 
-        #region ÖØÔØ»ù±¾·½·¨
+        #region é‡è½½åŸºæœ¬æ–¹æ³•
 
         public override void Write( bool value )
         {
@@ -1185,7 +1196,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ³ÊÏÖÒş²ØÖµ¿Ø¼ş
+        /// å‘ˆç°éšè—å€¼æ§ä»¶
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -1195,7 +1206,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ³ÊÏÖÒş²ØÖµ¿Ø¼ş
+        /// å‘ˆç°éšè—å€¼æ§ä»¶
         /// </summary>
         /// <param name="id"></param>
         /// <param name="name"></param>
@@ -1219,12 +1230,35 @@ namespace Ea.Web
         }
 
         /// <summary>
+        /// å°è¯•åŠ å…¥Nonceå±æ€§ï¼Œéœ€è¦åˆ™åŠ ï¼Œä¸éœ€è¦åˆ™ä¸åŠ 
+        /// </summary>
+        public void TryAddNonce()
+        {
+            if (!Nonce.IsEmpty)
+            {
+                AddAttribute("nonce", Nonce.ToString());
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
+        /// <param name="namedImports"></param>
         /// <param name="src"></param>
-        public void WriteScriptImport(string src)
+        public void WriteScriptImport(string namedImports, string src)
         {
-            writer.Write("import \"");
+            writer.Write("import ");
+
+            if (string.IsNullOrEmpty(namedImports))
+            {
+                writer.Write("{}");
+            }
+            else
+            {
+                writer.Write(namedImports);
+            }
+
+            writer.Write(" from \"");
             writer.Write(HttpUtility.JavaScriptStringEncode(src));
             writer.WriteLine("\";");
         }
@@ -1237,7 +1271,7 @@ namespace Ea.Web
         public void RenderScript(string src, bool defer = true)
         {
             AddAttribute(HtmlAttribute.Src, src);
-            // ½öÕûÒ³³ÊÏÖÊ±ÆôÓÃdefer
+            // ä»…æ•´é¡µå‘ˆç°æ—¶å¯ç”¨defer
             defer = defer && string.IsNullOrEmpty(TargetClientId);
             if (defer)
             {
@@ -1253,9 +1287,10 @@ namespace Ea.Web
         /// <param name="statement"></param>
         /// <param name="isModule"></param>
         /// <param name="defer"></param>
-        public void RenderInbuiltScript(string statement, bool isModule = false, bool defer = true)
+        /// <param name="useCurrentScript"></param>
+        public void RenderInbuiltScript(string statement, bool isModule = false, bool defer = true, bool useCurrentScript = false)
         {
-            // ½öÕûÒ³³ÊÏÖÊ±ÆôÓÃdefer
+            // ä»…æ•´é¡µå‘ˆç°æ—¶å¯ç”¨defer
             defer = defer && string.IsNullOrEmpty(TargetClientId);
 
             if (isModule)
@@ -1267,8 +1302,13 @@ namespace Ea.Web
             {
                 AddAttribute("defer", null);
             }
+            TryAddNonce();
             RenderBeginTag(HtmlTag.Script);
 
+            if (useCurrentScript)
+            {
+                writer.WriteLine("{const currentScript = document.currentScript;");
+            }
             if (defer)
             {
                 writer.WriteLine("document.addEventListener('DOMContentLoaded',function(){");
@@ -1280,6 +1320,10 @@ namespace Ea.Web
             if (defer)
             {
                 writer.WriteLine("});");
+            }
+            if (useCurrentScript)
+            {
+                writer.WriteLine("}");
             }
 
             RenderEndTag();
@@ -1305,15 +1349,16 @@ namespace Ea.Web
         /// <param name="isModule"></param>
         public void RenderInbuiltStyle(string statement)
         {
+            TryAddNonce();
             RenderBeginTag(HtmlTag.Style);
             Write(statement);
             RenderEndTag();
         }
 
-        #region ÄÚÇ¶Àà - ±êÇ©ĞÅÏ¢
+        #region å†…åµŒç±» - æ ‡ç­¾ä¿¡æ¯
 
         /// <summary>
-        /// ±êÇ©ĞÅÏ¢
+        /// æ ‡ç­¾ä¿¡æ¯
         /// </summary>
         private sealed class TagInformation
         {
@@ -1331,10 +1376,10 @@ namespace Ea.Web
 
         #endregion
 
-        #region ÄÚÇ¶Àà - ÊôĞÔĞÅÏ¢
+        #region å†…åµŒç±» - å±æ€§ä¿¡æ¯
 
         /// <summary>
-        /// ÊôĞÔĞÅÏ¢
+        /// å±æ€§ä¿¡æ¯
         /// </summary>
         private sealed class AttributeInformation
         {
@@ -1352,7 +1397,7 @@ namespace Ea.Web
 
         #endregion
 
-        #region ÄÚÇ¶Ã¶¾Ù - ±êÇ©ÀàĞÍ
+        #region å†…åµŒæšä¸¾ - æ ‡ç­¾ç±»å‹
 
         /// <summary>
         /// 
@@ -1366,7 +1411,7 @@ namespace Ea.Web
 
         #endregion
 
-        #region ÄÚÇ¶½á¹¹
+        #region å†…åµŒç»“æ„
 
         [StructLayout( LayoutKind.Sequential )]
         private struct RenderAttribute

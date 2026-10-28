@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -59,7 +59,19 @@ namespace Ea.Data.Importable.Source
         /// <param name="reader"></param>
         public void AddData(Kernel kernel, DataTable dataSchema, IDataReader reader)
         {
-            AddData(kernel, dataSchema, delegate (int index) { return reader[index]; });
+            AddData(kernel, dataSchema, reader, 0);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="dataSchema"></param>
+        /// <param name="reader"></param>
+        /// <param name="sheetIndex">来源工作簿序号（从0开始）</param>
+        public void AddData(Kernel kernel, DataTable dataSchema, IDataReader reader, int sheetIndex)
+        {
+            AddData(kernel, dataSchema, delegate (int index) { return reader[index]; }, sheetIndex);
         }
 
         /// <summary>
@@ -70,7 +82,20 @@ namespace Ea.Data.Importable.Source
         /// <param name="readHandler"></param>
         public void AddData(Kernel kernel, DataTable dataSchema, Func<int, object> readHandler)
         {
+            AddData(kernel, dataSchema, readHandler, 0);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="dataSchema"></param>
+        /// <param name="readHandler"></param>
+        /// <param name="sheetIndex">来源工作簿序号（从0开始）</param>
+        public void AddData(Kernel kernel, DataTable dataSchema, Func<int, object> readHandler, int sheetIndex)
+        {
             Edata data = new Edata(dao.EntityConfigurator.Get(ImportPlanSource.ENTITY));
+            data[ImportPlanSource.FIELD_SHEET] = sheetIndex;
 
             List<ImportPlanSourceItem> dynamicItems = new List<ImportPlanSourceItem>();
             foreach (ImportPlanSourceItem item in importPlan.Source.Items)

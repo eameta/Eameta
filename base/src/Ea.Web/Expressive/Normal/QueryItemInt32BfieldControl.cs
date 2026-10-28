@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -45,9 +45,9 @@ namespace Ea.Web.Expressive.Normal
                 .AddCss(InputGroupCssName.InputGroup)
                 .AppendTo<HtmlDiv>(Body);
 
-            inputGroup.Controls.Add(begin = new HtmlInputInt32() { EmptyInputEnable = true, EmptyInputValue = Int32.MinValue, InitialValue = Int32.MinValue });
+            inputGroup.Controls.Add(begin = new HtmlInputInt32() { EmptyInputEnable = true, EmptyInputValue = int.MinValue, InitialValue = int.MinValue });
             splitter = new HtmlSpan().SetContent("-").AddCss(InputGroupCssName.InputGroupText).AppendTo<HtmlSpan>(inputGroup.Controls);
-            inputGroup.Controls.Add(end = new HtmlInputInt32() { EmptyInputEnable = true, EmptyInputValue = Int32.MaxValue, InitialValue = Int32.MaxValue });
+            inputGroup.Controls.Add(end = new HtmlInputInt32() { EmptyInputEnable = true, EmptyInputValue = int.MaxValue, InitialValue = int.MaxValue });
         }
 
         /// <summary>
@@ -75,19 +75,19 @@ namespace Ea.Web.Expressive.Normal
             Expression condition = null;
             if (GetQueryType() == IntegerQueryType.Point)
             {
-                if (begin.TryGetPostBackValue(out int beginValue))
+                if (begin.TryGetPostBackValue(out int beginValue) && beginValue > int.MinValue)
                 {
                     condition = new EqExpression(QueryItemBfield.Variables[0], ValueExpression.Create(beginValue));
                 }
             }
             else
             {
-                if (begin.TryGetPostBackValue(out int beginValue) && beginValue > Int32.MinValue)
+                if (begin.TryGetPostBackValue(out int beginValue) && beginValue > int.MinValue)
                 {
                     condition = new GeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(beginValue));
                 }
 
-                if (end.TryGetPostBackValue(out int endValue) && endValue < Int32.MaxValue)
+                if (end.TryGetPostBackValue(out int endValue) && endValue < int.MaxValue)
                 {
                     condition = Expression.And(condition, new LeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(endValue)));
                 }

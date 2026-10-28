@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,18 +21,19 @@ using Microsoft.AspNetCore.Http;
 namespace Ea.Web
 {
     /// <summary>
-    /// ¶ÔHttpContextµÄ·â×°£¬±ÜÃâÖ±½ÓÊ¹ÓÃHttpContext¡£
+    /// å¯¹HttpContextçš„å°è£…ï¼Œé¿å…ç›´æ¥ä½¿ç”¨HttpContextã€‚
     /// </summary>
     public sealed class HttpContext
     {
         internal const string ITEM_RESPONSE_COPY_FILTER = "ResponseCopyFilter(88002685)";
+        internal const string ITEM_CSP_NONCE = "CspNonce";
 
         private readonly Microsoft.AspNetCore.Http.HttpContext httpContext;
         private readonly Comb traceId;
         private HttpResponse response;
 
         /// <summary>
-        /// ¶ÔHttpContextµÄ·â×°£¬±ÜÃâÖ±½ÓÊ¹ÓÃHttpContext¡£
+        /// å¯¹HttpContextçš„å°è£…ï¼Œé¿å…ç›´æ¥ä½¿ç”¨HttpContextã€‚
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="httpContext"></param>
@@ -87,11 +88,19 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ¸ú×Ù±êÊ¶
+        /// è·Ÿè¸ªæ ‡è¯†
         /// </summary>
         public Comb TraceId
         {
             get { return traceId; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Comb CspNonce
+        {
+            get => httpContext.Items[ITEM_CSP_NONCE] as Comb? ?? Comb.Empty;
         }
 
         /// <summary>
@@ -119,33 +128,33 @@ namespace Ea.Web
         {
             ArgumentValidation.CheckEmpty(nameof(url), url);
 
-            // ·Ç±¾µØµØÖ·
+            // éæœ¬åœ°åœ°å€
             if (url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
             {
                 httpContext.Response.Redirect(url);
                 return;
             }
 
-            // ÅĞ¶Ïµ±Ç°µØÖ·ÊÇ·ñ´øÓĞÎŞË¢ĞÂ²ÎÊı
+            // åˆ¤æ–­å½“å‰åœ°å€æ˜¯å¦å¸¦æœ‰æ— åˆ·æ–°å‚æ•°
             if (!httpContext.Request.Query.ContainsKey(WebUtil.QUERY_PARAM_PPCI))
             {
                 httpContext.Response.Redirect(url);
                 return;
             }
 
-            // ¼ÓÉÏÎŞË¢ĞÂ²ÎÊı
+            // åŠ ä¸Šæ— åˆ·æ–°å‚æ•°
             SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder(url);
             urlBuilder.Add(WebUtil.QUERY_PARAM_PPCI, httpContext.Request.Query[WebUtil.QUERY_PARAM_PPCI].ToString());
             httpContext.Response.Redirect(urlBuilder.ToUrl(kernel, Encoding.UTF8));
         }
 
-        #region ÌØÊâĞ´Èë
+        #region ç‰¹æ®Šå†™å…¥
 
         /// <summary>
-        /// Ğ´ÈëJson²¢½áÊøÊä³ö
+        /// å†™å…¥Jsonå¹¶ç»“æŸè¾“å‡º
         /// </summary>
         /// <param name="json"></param>
-        public void WriteEndJson(JsonDictionary json)
+        public void WriteEndJson(JsonObject json)
         {
             if (IsCancellationRequested)
             {
@@ -153,109 +162,159 @@ namespace Ea.Web
             }
 
             Response.Clear();
-            Response.ContentType = $"{AbstractHttpHandler.CONTENT_TYPE_JSON}; charset=utf-8";
-            Response.Write(json.ToString());
+            Response.ContentType = $"{AbstractBaseHttpHandler.CONTENT_TYPE_JSON}; charset=utf-8";
+            Response.Write(json.ToJsonString());
             Cancel();
         }
 
         /// <summary>
-        /// Ğ´Èë»ØÍËµÄJson²¢½áÊø
+        /// å†™å…¥Jsonå¹¶ç»“æŸè¾“å‡º
+        /// </summary>
+        /// <param name="json"></param>
+        /// <param name="statusCode"></param>
+        public void WriteEndJson(JsonObject json, int statusCode)
+        {
+            if (IsCancellationRequested)
+            {
+                return;
+            }
+
+            Response.Clear();
+            Response.ContentType = $"{AbstractBaseHttpHandler.CONTENT_TYPE_JSON}; charset=utf-8";
+            Response.Write(json.ToJsonString());
+            Response.StatusCode = statusCode;
+            Cancel();
+        }
+
+        /// <summary>
+        /// å†™å…¥HTMLå¹¶ç»“æŸè¾“å‡º
+        /// </summary>
+        /// <param name="html"></param>
+        /// <param name="statusCode"></param>
+        public void WriteEndHtml(string html, int statusCode)
+        {
+            if (IsCancellationRequested)
+            {
+                return;
+            }
+
+            Response.Clear();
+            Response.ContentType = $"{AbstractBaseHttpHandler.CONTENT_TYPE_JSON}; charset=utf-8";
+            Response.Write(html);
+            Response.StatusCode = statusCode;
+            Cancel();
+        }
+
+        /// <summary>
+        /// å†™å…¥å›é€€çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         public void WriteJson4Return()
         {
-            WriteEndJson(new JsonDictionary().Add("action", "Return"));
+            WriteEndJson(new JsonObject().AddValue("action", "Return"));
         }
 
         /// <summary>
-        /// Ğ´ÈëÖØÖÃµÄJson²¢½áÊø
+        /// å†™å…¥é‡ç½®çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         public void WriteJson4Reset()
         {
-            WriteEndJson(new JsonDictionary().Add("action", "Reset"));
+            WriteEndJson(new JsonObject().AddValue("action", "Reset"));
         }
 
         /// <summary>
-        /// Ğ´ÈëÖØÔØµÄJson²¢½áÊø
+        /// å†™å…¥é‡è½½çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         public void WriteJson4Reload()
         {
-            WriteEndJson(new JsonDictionary().Add("action", "Reload"));
+            WriteEndJson(new JsonObject().AddValue("action", "Reload"));
         }
 
         /// <summary>
-        /// Ğ´ÈëÌø×ªµÄJson²¢½áÊø
+        /// å†™å…¥è·³è½¬çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         /// <param name="url"></param>
         /// <param name="history"></param>
         /// <param name="data"></param>
-        public void WriteJson4Redirect(string url, bool history = false, JsonDictionary data = null)
+        public void WriteJson4Redirect(string url, bool history = false, JsonObject data = null)
         {
-            WriteEndJson(new JsonDictionary()
-                .Add("action", "Redirect")
-                .Add("url", url)
-                .Add("history", history)
-                .AddIfNotNull("data", data));
+            WriteEndJson(new JsonObject()
+                .AddValue("action", "Redirect")
+                .AddValue("url", url)
+                .AddValue("history", history)
+                .AddValueIfNotNull("data", data));
         }
 
         /// <summary>
-        /// Ğ´ÈëÌø×ªµÄJson²¢½áÊø
+        /// å†™å…¥è·³è½¬çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         /// <param name="url"></param>
         /// <param name="history"></param>
         /// <param name="data"></param>
         public void WriteJson4TopRedirect(string url)
         {
-            WriteEndJson(new JsonDictionary()
-                .Add("action", "Redirect")
-                .Add("url", url)
-                .Add("top", true));
+            WriteEndJson(new JsonObject()
+                .AddValue("action", "Redirect")
+                .AddValue("url", url)
+                .AddValue("top", true));
         }
 
         /// <summary>
-        /// Ğ´ÈëÌø×ªµÄJson²¢½áÊø
+        /// å†™å…¥è·³è½¬çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="urlBuilder"></param>
         /// <param name="history"></param>
         /// <param name="data"></param>
-        public void WriteJson4Redirect(IRunningContext runningContext, UrlBuilder urlBuilder, bool history = false, JsonDictionary data = null)
+        public void WriteJson4Redirect(IRunningContext runningContext, UrlBuilder urlBuilder, bool history = false, JsonObject data = null)
         {
-            WriteEndJson(new JsonDictionary()
-                .Add("action", "Redirect")
-                .Add("url", urlBuilder.ToAbsoluteUrl(runningContext, Request))
-                .Add("history", history)
-                .AddIfNotNull("data", data));
+            WriteEndJson(new JsonObject()
+                .AddValue("action", "Redirect")
+                .AddValue("url", urlBuilder.ToAbsoluteUrl(runningContext, Request))
+                .AddValue("history", history)
+                .AddValueIfNotNull("data", data));
         }
 
         /// <summary>
-        /// Ğ´Èë¹Ø±Õ¶Ô»°¿òµÄJson²¢½áÊø
+        /// å†™å…¥å…³é—­å¯¹è¯æ¡†çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         /// <param name="followupAction"></param>
         public void WriteJson4CloseModal(ButtonFollowupAction followupAction)
         {
-            WriteEndJson(new JsonDictionary().Add("action", "CloseModal").Add("followupAction", followupAction.ToString()));
+            WriteEndJson(new JsonObject().AddValue("action", "CloseModal").AddValue("followupAction", followupAction.ToString()));
         }
 
         /// <summary>
-        /// Ğ´Èëµ÷ÓÃº¯Êı¼°²ÎÊıµÄJson²¢½áÊø
+        /// å†™å…¥è°ƒç”¨å‡½æ•°åŠå‚æ•°çš„Jsonå¹¶ç»“æŸ
         /// </summary>
-        /// <param name="func">º¯ÊıÃû</param>
-        /// <param name="args">²ÎÊıÊı×é</param>
+        /// <param name="func">å‡½æ•°å</param>
+        /// <param name="args">å‚æ•°æ•°ç»„</param>
         public void WriteJson4Func(string func, JsonArray args = null)
         {
-            WriteEndJson(new JsonDictionary().Add("action", "Func").Add("name", func).Add("args", args ?? new JsonArray()));
+            WriteEndJson(new JsonObject().AddValue("action", "Func").AddValue("name", func).Add("args", args ?? new JsonArray()));
         }
 
         /// <summary>
-        /// Ğ´ÈëÎ¢ÌáĞÑµÄJson²¢½áÊø
+        /// å†™å…¥å¾®æé†’çš„Jsonå¹¶ç»“æŸ
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="ex"></param>
         public void WriteJson4Toast(IRunningContext runningContext, Exception ex)
         {
-            WriteEndJson(new JsonDictionary()
-                .Add("action", "Toast")
-                .Add("text", ex.Message));
+            WriteEndJson(new JsonObject()
+                .AddValue("action", "Toast")
+                .AddValue("text", ex.Message));
+        }
+
+        /// <summary>
+        /// å†™å…¥å¾®æé†’çš„Jsonå¹¶ç»“æŸ
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="text"></param>
+        public void WriteJson4Toast(IRunningContext runningContext, string text)
+        {
+            WriteEndJson(new JsonObject()
+                .AddValue("action", "Toast")
+                .AddValue("text", text));
         }
 
         #endregion
@@ -288,7 +347,7 @@ namespace Ea.Web
             return builder.ToString();
         }
 
-        #region µ±Ç°ÉÏÏÂÎÄ
+        #region å½“å‰ä¸Šä¸‹æ–‡
 
         private static readonly AsyncLocal<HttpContext> _current = new AsyncLocal<HttpContext>();
 

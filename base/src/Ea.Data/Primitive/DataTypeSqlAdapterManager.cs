@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -22,6 +22,7 @@ namespace Ea.Data.Primitive
     sealed class DataTypeSqlAdapterManager
     {
         private readonly AbstractDriver driver;
+        private readonly Kernel kernel;
         private readonly Dictionary<Type, IDataTypeSqlAdapter> dictionary = new Dictionary<Type, IDataTypeSqlAdapter>();
 
         /// <summary>
@@ -32,10 +33,23 @@ namespace Ea.Data.Primitive
         internal DataTypeSqlAdapterManager(Kernel kernel, AbstractDriver driver)
         {
             this.driver = driver;
+            this.kernel = kernel;
             foreach(IDataTypeSqlAdapter adapter in kernel.Extension.CreateInstances<IDataTypeSqlAdapter>())
             {
                 dictionary.Add(adapter.Type, adapter);
             }
+        }
+
+        /// <summary>
+        /// 按数据类型把纯文本解析为值（如 EntityField.InitialValue，用于字段尚未 Initialize 的场景）
+        /// </summary>
+        /// <param name="dataType"></param>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        public object ParseText(DataType dataType, string text)
+        {
+            ArgumentValidation.CheckNull(nameof(dataType), dataType);
+            return kernel.Plain.Deserialize(dataType.NetType, text);
         }
 
         /// <summary>
@@ -99,6 +113,7 @@ namespace Ea.Data.Primitive
         /// <returns></returns>
         public bool IsBlob(DataType dataType)
         {
+            ArgumentValidation.CheckNull(nameof(dataType), dataType);
             return Get(dataType.GetType()).IsBlob(dataType, driver);
         }
 
@@ -110,6 +125,7 @@ namespace Ea.Data.Primitive
         /// <returns></returns>
         public string ObjectToSql(DataType dataType, object value)
         {
+            ArgumentValidation.CheckNull(nameof(dataType), dataType);
             return Get(dataType.GetType()).ObjectToSql(dataType, driver, value);
         }
     }

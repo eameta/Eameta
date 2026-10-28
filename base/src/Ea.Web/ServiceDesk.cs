@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -85,6 +85,7 @@ public sealed class ServiceDesk : AbstractPageControl
 
         HtmlDiv body = new HtmlDiv()
             .AddCss(TableCssName.TableResponsive, SpacingCssName.MB1, FlexCssName.FlexGrow1)
+            .SetIsShowClientId(true)
             .AppendTo<HtmlDiv>(Controls);
 
         Table grid = Table.CreateFirst();
@@ -210,6 +211,7 @@ public sealed class ServiceDesk : AbstractPageControl
 
             new StartOrStopButton(true).AppendTo(new HtmlLi().AppendTo(ul.Controls).Controls);
             new StartOrStopButton(false).AppendTo(new HtmlLi().AppendTo(ul.Controls).Controls);
+            new StartOrStopButton(null).AppendTo(new HtmlLi().AppendTo(ul.Controls).Controls);
         }
 
         /// <summary>
@@ -228,13 +230,13 @@ public sealed class ServiceDesk : AbstractPageControl
     /// </summary>
     private sealed class StartOrStopButton: HtmlButton
     {
-        private readonly bool isRunning;
+        private readonly bool? isRunning;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="isRunning"></param>
-        public StartOrStopButton(bool isRunning)
+        public StartOrStopButton(bool? isRunning)
         {
             AddCss(DropdownCssName.DropdownItem);
             FollowupAction = ButtonFollowupAction.None;
@@ -249,7 +251,13 @@ public sealed class ServiceDesk : AbstractPageControl
             base.PreRender();
 
             ServiceInfo serviceInfo = DataContext.Get<ServiceInfo>();
-            if (isRunning)
+            if (!isRunning.HasValue)
+            {
+                SetContent(GetString(UsualText.Restart));
+                Argument = nameof(UsualText.Restart);
+                AddCss(ColorCssName.TextPrimary);
+            }
+            else if (isRunning.Value)
             {
                 SetContent(GetString(UsualText.Stop));
                 Argument = nameof(UsualText.Stop);
@@ -291,6 +299,11 @@ public sealed class ServiceDesk : AbstractPageControl
                     break;
 
                 case nameof(UsualText.Start):
+                    Kernel.Services.EnsureGet(RunningContext, serviceType);
+                    break;
+
+                case nameof(UsualText.Restart):
+                    Kernel.Services.Release(RunningContext, serviceType);
                     Kernel.Services.EnsureGet(RunningContext, serviceType);
                     break;
             }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -89,10 +89,10 @@ namespace Ea.Web.Dxl
         {
             try
             {
-                JsonArray jsonArray = JsonObject.Deserialize(eventArgument).As<JsonArray>();
-                string key = (string)jsonArray[0].As<JsonValue>().Value;
-                Comb operationId = Plain.DeserializeComb((string)jsonArray[1].As<JsonValue>().Value);
-                string join = (string)jsonArray[2].As<JsonValue>().Value;
+                JsonArray jsonArray = JsonNode.Parse(eventArgument).AsArray();
+                string key = (string)jsonArray[0].AsValue().Value;
+                Comb operationId = Plain.DeserializeComb((string)jsonArray[1].AsValue().Value);
+                string join = (string)jsonArray[2].AsValue().Value;
 
                 Eql eql = new Eql(GetOperation<BentityOperation>(operationId)) { Join = join };
                 Eqls eqls = DataContext.Get<Eqls>();

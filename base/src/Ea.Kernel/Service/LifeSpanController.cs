@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,7 +19,7 @@ using System.Threading;
 namespace Ea.Service
 {
     /// <summary>
-    /// ·şÎñÉúÃüÆÚ¿ØÖÆÆ÷
+    /// æœåŠ¡ç”Ÿå‘½æœŸæ§åˆ¶å™¨
     /// </summary>
     internal sealed class LifeSpanController : IDisposable
     {
@@ -37,7 +37,7 @@ namespace Ea.Service
         private bool disposed;
 
         /// <summary>
-        /// ·şÎñÉúÃüÆÚ¿ØÖÆÆ÷
+        /// æœåŠ¡ç”Ÿå‘½æœŸæ§åˆ¶å™¨
         /// </summary>
         /// <param name="serviceType"></param>
         /// <param name="implementType"></param>
@@ -77,7 +77,7 @@ namespace Ea.Service
         }
 
         /// <summary>
-        /// µ÷ÓÃ´ÎÊı
+        /// è°ƒç”¨æ¬¡æ•°
         /// </summary>
         public int AllInvokeCount
         {
@@ -103,13 +103,13 @@ namespace Ea.Service
                         int threadId = Thread.CurrentThread.ManagedThreadId;
                         if (currentThreadId == threadId)
                         {
-                            // Í¬Ò»Ïß³Ì¶à´Îµ÷ÓÃ±¾·½·¨¼´¿ÉÊÓÎªÑ­»·ÒÀÀµ£¬
-                            // ¼´ÔÚ´´½¨·şÎñ¹ı³ÌÖĞÖ±½Ó»ò¼ä½Óµ÷ÓÃÁË×ÔÉí¡£
+                            // åŒä¸€çº¿ç¨‹å¤šæ¬¡è°ƒç”¨æœ¬æ–¹æ³•å³å¯è§†ä¸ºå¾ªç¯ä¾èµ–ï¼Œ
+                            // å³åœ¨åˆ›å»ºæœåŠ¡è¿‡ç¨‹ä¸­ç›´æ¥æˆ–é—´æ¥è°ƒç”¨äº†è‡ªèº«ã€‚
                             throw new ServiceCycleException(serviceType);
                         }
                         /*
-                         * Ëø¶¨´íÎó²¢Ìø¹ıµÄ·½Ê½´æÔÚÎÊÌâ£¬ÕâÀïÔİÊ±É¾³ı
-                         * ±ÈÈç£º±íµ¥ÅäÖÃºó£¬ÖØÆôÏàÓ¦·şÎñÊ±·¢Éú´íÎó£¬ÅäÖÃ»Ø¹ö¡£µ«´ËÊ±·şÎñËø¶¨ÁË´íÎó²¢Ìø¹ı£¬µ¼ÖÂ·şÎñÈÔÈ»±¨´í¡£²¢Ã»ÓĞÒòÎª»Ø¹ö¶ø»Ö¸´Õı³£
+                         * é”å®šé”™è¯¯å¹¶è·³è¿‡çš„æ–¹å¼å­˜åœ¨é—®é¢˜ï¼Œè¿™é‡Œæš‚æ—¶åˆ é™¤
+                         * æ¯”å¦‚ï¼šè¡¨å•é…ç½®åï¼Œé‡å¯ç›¸åº”æœåŠ¡æ—¶å‘ç”Ÿé”™è¯¯ï¼Œé…ç½®å›æ»šã€‚ä½†æ­¤æ—¶æœåŠ¡é”å®šäº†é”™è¯¯å¹¶è·³è¿‡ï¼Œå¯¼è‡´æœåŠ¡ä»ç„¶æŠ¥é”™ã€‚å¹¶æ²¡æœ‰å› ä¸ºå›æ»šè€Œæ¢å¤æ­£å¸¸
                         if (errorThreadId > 0 && threadId == errorThreadId)
                         {
                             throw new ServiceException(String.Format("Skip to start Service \"{0}\".", serviceType));
@@ -138,8 +138,8 @@ namespace Ea.Service
                         {
                             errorThreadId = threadId;
                             errorMsg = ex.Message;
-                            Logger.Error($"Æô¶¯·şÎñ¡°{serviceType.Name}¡±Ê±·¢Éú´íÎó¡£", ex);
-                            throw new ServiceException($"Æô¶¯·şÎñ¡°{serviceType.Name}¡±Ê±·¢Éú´íÎó¡£", ex);
+                            Logger.Error($"å¯åŠ¨æœåŠ¡â€œ{serviceType.Name}â€æ—¶å‘ç”Ÿé”™è¯¯ã€‚", ex);
+                            throw new ServiceException($"å¯åŠ¨æœåŠ¡â€œ{serviceType.Name}â€æ—¶å‘ç”Ÿé”™è¯¯ã€‚", ex);
                         }
                         finally
                         {
@@ -160,10 +160,10 @@ namespace Ea.Service
         private ServiceWrapper Create(IRunningContext runningContext)
         {
             IService instance = runningContext.Kernel.CreateInstance<IService>(implementType);
-            // Ôİ´æµ½ÔËĞĞÉÏÏÂÎÄÖĞ£¬½â¾ö·şÎñÑ­»·ÒÀÀµµÄÎÊÌâ
-            // ±ÈÈç£ºÕìÌıÆ÷Ê¹ÓÃÁËÊı¾İ×ÊÔ´£¬Æô¶¯ÕìÌıÆ÷·şÎñÊ±»á³õÊ¼»¯ÕìÌıÆ÷£¬³õÊ¼»¯ÕìÌıÆ÷Ê±»á³õÊ¼»¯Êı¾İ×ÊÔ´£¬
-            // ³õÊ¼»¯Êı¾İ×ÊÔ´Ê±ÓÖ»áµ÷ÓÃÕìÌıÆ÷·şÎñ£¬Õâ¾Íµ¼ÖÂÑ­»·ÒÀÀµ¡£
-            // Í¨¹ıÔİ´æ·şÎñµÄ·½Ê½£¬Í¬Ò»¸öÔËĞĞÉÏÏÂÎÄÖĞ¿ÉÒÔÈ¡µ½ÕıÔÚ³õÊ¼»¯µÄ·şÎñ£¬½â¾öÑ­»·ÒÀÀµÎÊÌâ¡£
+            // æš‚å­˜åˆ°è¿è¡Œä¸Šä¸‹æ–‡ä¸­ï¼Œè§£å†³æœåŠ¡å¾ªç¯ä¾èµ–çš„é—®é¢˜
+            // æ¯”å¦‚ï¼šä¾¦å¬å™¨ä½¿ç”¨äº†æ•°æ®èµ„æºï¼Œå¯åŠ¨ä¾¦å¬å™¨æœåŠ¡æ—¶ä¼šåˆå§‹åŒ–ä¾¦å¬å™¨ï¼Œåˆå§‹åŒ–ä¾¦å¬å™¨æ—¶ä¼šåˆå§‹åŒ–æ•°æ®èµ„æºï¼Œ
+            // åˆå§‹åŒ–æ•°æ®èµ„æºæ—¶åˆä¼šè°ƒç”¨ä¾¦å¬å™¨æœåŠ¡ï¼Œè¿™å°±å¯¼è‡´å¾ªç¯ä¾èµ–ã€‚
+            // é€šè¿‡æš‚å­˜æœåŠ¡çš„æ–¹å¼ï¼ŒåŒä¸€ä¸ªè¿è¡Œä¸Šä¸‹æ–‡ä¸­å¯ä»¥å–åˆ°æ­£åœ¨åˆå§‹åŒ–çš„æœåŠ¡ï¼Œè§£å†³å¾ªç¯ä¾èµ–é—®é¢˜ã€‚
             runningContext.SetObject(serviceType.FullName, instance);
             try
             {
@@ -242,11 +242,11 @@ namespace Ea.Service
             {
                 if (disposing)
                 {
-                    // ÊÍ·ÅÍĞ¹Ü×ÊÔ´
+                    // é‡Šæ”¾æ‰˜ç®¡èµ„æº
                     serviceWrapper?.Dispose();
                 }
 
-                // ÊÍ·Å·ÇÍĞ¹Ü×ÊÔ´
+                // é‡Šæ”¾éæ‰˜ç®¡èµ„æº
                 disposed = true;
             }
         }

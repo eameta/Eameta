@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -125,6 +125,15 @@ public sealed class AiSkill: PredefinedBehavior
     }
 
     /// <summary>
+    /// 总消耗Token（多轮累加）
+    /// </summary>
+    public DataItemResource TotalTokens
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
     /// 
     /// </summary>
     public override ExpressionResource ExpressionResource => expressionResource;
@@ -137,6 +146,7 @@ public sealed class AiSkill: PredefinedBehavior
     /// <returns></returns>
     protected override async Task ExecuteAsyncImpl(IRunningContext runningContext, ExpressionContext expressionContext)
     {
+        expressionContext.Parameters.Set(TotalTokens.GlobalName, 0L);
         foreach (var activity in Activities)
         {
             await activity.ExecuteInternal(runningContext, expressionContext);
@@ -152,18 +162,19 @@ public sealed class AiSkill: PredefinedBehavior
     protected override void Initialize(IRunningContext runningContext)
     {
         AiOutput = DataItemResource.Create<string>(false, Id, nameof(AiOutput)).AddDisplayName("AI输出");
-        AiFirstChoice = DataItemResource.Create<JsonDictionary>(false, Id, nameof(AiFirstChoice)).AddDisplayName("AI输出首备选");
+        AiFirstChoice = DataItemResource.Create<JsonObject>(false, Id, nameof(AiFirstChoice)).AddDisplayName("AI输出首备选");
         AiChoices = DataItemResource.Create<JsonArray>(false, Id, nameof(AiChoices)).AddDisplayName("AI输出备选集");
         HistoryMessages = DataItemResource.Create<JsonArray>(false, Id, nameof(HistoryMessages)).AddDisplayName("历史对话");
         AiOutputToolCalls = DataItemResource.Create<string>(false, Id, nameof(AiOutputToolCalls)).AddDisplayName("AI输出工具调用");
-        Usage = DataItemResource.Create<JsonDictionary>(false, Id, nameof(Usage)).AddDisplayName("用量信息");
+        Usage = DataItemResource.Create<JsonObject>(false, Id, nameof(Usage)).AddDisplayName("用量信息JSON");
+        TotalTokens = DataItemResource.Create<long>(false, Id, nameof(TotalTokens)).AddDisplayName("总消耗Token数");
+
+        base.Initialize(runningContext);
 
         expressionResource = new ExpressionResource(base.ExpressionResource);
         expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext, null, new string[] {
-            nameof(AiOutput), nameof(AiFirstChoice), nameof(AiChoices), nameof(HistoryMessages), nameof(AiOutputToolCalls), nameof(Usage)
+            nameof(AiOutput), nameof(AiFirstChoice), nameof(AiChoices), nameof(HistoryMessages), nameof(AiOutputToolCalls), nameof(Usage), nameof(TotalTokens)
         }));
-        
-        base.Initialize(runningContext);
 
         Activities.InternalInitialize(runningContext);
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,7 +20,7 @@ using Ea.Xml;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// ¾²Ì¬HTML¿Ø¼ş£¬²»Ö§³Ö°ó¶¨Öµ£¨Ìá¹©±¾¿Ø¼şÊÇÎªÁËÌá¸ßĞÔÄÜ£©
+    /// é™æ€HTMLæ§ä»¶ï¼Œä¸æ”¯æŒç»‘å®šå€¼ï¼ˆæä¾›æœ¬æ§ä»¶æ˜¯ä¸ºäº†æé«˜æ€§èƒ½ï¼‰
     /// </summary>
     [XmlSerializable]
     [ControlTag(ControlTag.Typography, nameof(TypographyControlTag.Text))]
@@ -37,14 +37,14 @@ namespace Ea.Web.UI
         public const string NBSP = "&nbsp;";
 
         /// <summary>
-        /// ¾²Ì¬´¿ÎÄ±¾¿Ø¼ş£¬²»Ö§³Ö°ó¶¨Öµ£¨Ìá¹©±¾¿Ø¼şÊÇÎªÁËÌá¸ßĞÔÄÜ£©
+        /// é™æ€çº¯æ–‡æœ¬æ§ä»¶ï¼Œä¸æ”¯æŒç»‘å®šå€¼ï¼ˆæä¾›æœ¬æ§ä»¶æ˜¯ä¸ºäº†æé«˜æ€§èƒ½ï¼‰
         /// </summary>
         public Literal()
         {
         }
 
         /// <summary>
-        /// ¾²Ì¬´¿ÎÄ±¾¿Ø¼ş£¬²»Ö§³Ö°ó¶¨Öµ£¨Ìá¹©±¾¿Ø¼şÊÇÎªÁËÌá¸ßĞÔÄÜ£©
+        /// é™æ€çº¯æ–‡æœ¬æ§ä»¶ï¼Œä¸æ”¯æŒç»‘å®šå€¼ï¼ˆæä¾›æœ¬æ§ä»¶æ˜¯ä¸ºäº†æé«˜æ€§èƒ½ï¼‰
         /// </summary>
         /// <param name="value"></param>
         public Literal( string value )
@@ -54,7 +54,7 @@ namespace Ea.Web.UI
 
 
         /// <summary>
-        /// ¾²Ì¬´¿ÎÄ±¾¿Ø¼ş£¬²»Ö§³Ö°ó¶¨Öµ£¨Ìá¹©±¾¿Ø¼şÊÇÎªÁËÌá¸ßĞÔÄÜ£©
+        /// é™æ€çº¯æ–‡æœ¬æ§ä»¶ï¼Œä¸æ”¯æŒç»‘å®šå€¼ï¼ˆæä¾›æœ¬æ§ä»¶æ˜¯ä¸ºäº†æé«˜æ€§èƒ½ï¼‰
         /// </summary>
         /// <param name="value"></param>
         public Literal(object value)
@@ -76,7 +76,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¶¯Ì¬¹ÀÖµ
+        /// åŠ¨æ€ä¼°å€¼
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool IsDynamic
@@ -86,7 +86,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Éè¼ÆÊ±ÎÄ±¾£¨Éè¼ÆÊ±ÓÑºÃÏÔÊ¾£©
+        /// è®¾è®¡æ—¶æ–‡æœ¬ï¼ˆè®¾è®¡æ—¶å‹å¥½æ˜¾ç¤ºï¼‰
         /// </summary>
         [XmlIgnoreValue("")]
         public string DesigningValue
@@ -105,7 +105,7 @@ namespace Ea.Web.UI
 
             if (IsDesignable)
             {
-                // ÕâÀï²ÉÓÃÁËÉúÆ§µÄbdo±êÇ©£¬ÊÇÎªÁË±ÜÃâ¶ÔÒÑÓĞÑùÊ½Ôì³ÉÆÆ»µ
+                // è¿™é‡Œé‡‡ç”¨äº†ç”Ÿåƒ»çš„bdoæ ‡ç­¾ï¼Œæ˜¯ä¸ºäº†é¿å…å¯¹å·²æœ‰æ ·å¼é€ æˆç ´å
                 writer.AddAttribute(HtmlAttribute.Id, ClientId);
                 writer.RenderBeginTag(HtmlTag.Bdo);
                 if (!string.IsNullOrEmpty(DesigningValue))

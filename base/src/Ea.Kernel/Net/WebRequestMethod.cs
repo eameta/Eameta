@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,22 +25,22 @@ namespace Ea.Net
         /// <summary>
         /// 请求指定的页面信息，并返回实体主体。
         /// </summary>
-        Get,
+        GET,
         /// <summary>
         /// 只请求页面的首部。
         /// </summary>
-        Head,
+        HEAD,
         /// <summary>
         /// 
         /// </summary>
-        Post,
+        POST,
         /// <summary>
         /// 
         /// </summary>
-        Put,
+        PUT,
         /// <summary>
         /// 
         /// </summary>
-        Delete
+        DELETE
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,16 +26,23 @@ namespace Ea.Web.UI
     [GuidAttribute("bfd77403-d9bb-4ff5-b3cf-feaf15e32d32")] //0374d7bfbbd9f54fb3cffeaf15e32d32
     public class TabControl : AbstractHtmlContainerElementControl
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        internal const string BASE_CSS_NAME = "ea-tab-control";
+
         const string JS = @"(function(rootId, inputName){
 $('#' + rootId + ' > .nav-tabs > .nav-item > .nav-link').on('shown.bs.tab', function (e) {
-    var input = $(""input[name='"" + inputName + ""']""), pageName = $(e.target).attr('ea-tabpage-index');
-    input.val(pageName);
-    Ea.Pages.form(inputName, pageName);
+  const input = $(""input[name='"" + inputName + ""']""), pageName = $(e.target).attr('ea-tabpage-index');
+  input.val(pageName);
+  Ea.Pages.form(inputName, pageName);
 });
 })";
 
         private string currentActivePageName;
         private string currentActivePageNameUniqueId;
+        private DesigningTabPageIndividuality designingIndividuality;
+        private bool designingIndividualityInitialized;
 
         /// <summary>
         /// 标签面板
@@ -108,13 +115,35 @@ $('#' + rootId + ' > .nav-tabs > .nav-item > .nav-link').on('shown.bs.tab', func
 
         /// <summary>
         /// 当前激活标签索引（设计时）
+        /// <para>仅作为个人设计信息：值来自个人习惯，且不写入元数据，切换标签不会导致元数据发生变化</para>
         /// </summary>
-        [PropertyDesigner(DataType2 = typeof(TabPage), InstantSaving = true)]
-        [XmlIgnoreValue("")]
+        [IndividualityProperty]
+        [XmlIgnoreDynamic(typeof(IndividualityPropertyIgnorePredict))]
+        [PropertyDesigner(DataType2 = typeof(TabPage))]
         public string DesigningActivePageIndex
         {
-            get;
-            set;
+            get { return DesigningIndividuality?.ActivePageIndex ?? string.Empty; }
+            set
+            {
+                // 本方法会被元数据反序列化和属性提交调用，此处一概不落地：
+                // 个人设计信息只经 DesigningTabPageActiveIndexSet 接口保存，以保证元数据不发生变化
+            }
+        }
+
+        /// <summary>
+        /// 个人设计信息（设计时高亮标签）
+        /// </summary>
+        private DesigningTabPageIndividuality DesigningIndividuality
+        {
+            get
+            {
+                if (!designingIndividualityInitialized && IsDesigningControl && DesignIdIsAssigned && HasRunningContext() && ParentModel != null)
+                {
+                    designingIndividualityInitialized = true;
+                    DesigningTabPageIndividuality.TryGet(RunningContext, this, out designingIndividuality);
+                }
+                return designingIndividuality;
+            }
         }
 
         /// <summary>
@@ -169,6 +198,15 @@ $('#' + rootId + ' > .nav-tabs > .nav-item > .nav-link').on('shown.bs.tab', func
                 return true;
             }
             return (String.IsNullOrEmpty(currentPageIndex) && pageIndex == 0);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override string ExecuteCssName()
+        {
+            return CssUtil.JoinName(BASE_CSS_NAME, base.ExecuteCssName());
         }
 
         /// <summary>

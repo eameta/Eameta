@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -47,14 +47,14 @@ namespace Ea.Data.Primitive
         }
 
         /// <summary>
-        /// Êı¾İÀàĞÍÃû³Æ
+        /// æ•°æ®ç±»å‹åç§°
         /// </summary>
         public override string Name
         {
             get { return "Binary"; }
         }
 
-        #region ILengthBased ³ÉÔ±
+        #region ILengthBased æˆå‘˜
 
         DataType ILengthBased.Create(int length)
         {
@@ -64,7 +64,7 @@ namespace Ea.Data.Primitive
         #endregion
 
         /// <summary>
-        /// Êı¾İÀàĞÍµÄÄ¬ÈÏÖµ
+        /// æ•°æ®ç±»å‹çš„é»˜è®¤å€¼
         /// </summary>
         public override object DefaultValue
         {
@@ -80,7 +80,7 @@ namespace Ea.Data.Primitive
         }
 
         /// <summary>
-        /// .NETÊı¾İÀàĞÍ
+        /// .NETæ•°æ®ç±»å‹
         /// </summary>
         public override Type NetType
         {

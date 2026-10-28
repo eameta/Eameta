@@ -21,9 +21,9 @@ Ea.Data.Bentities = (function () {
     @param callback {Function} 回调函数
     */
     function innerAsynGet(entitySn, hash, callback) {
-        //Ea.log(callback);
+        //log.debug(callback);
         var root = $Eam['Data']['Bentities'];
-        //Ea.log(root);
+        //log.debug(root);
         callback(root[entitySn + '']);
     }
 
@@ -102,12 +102,12 @@ Ea.Data.Edata = function (entitySn, status, hash, idFieldName, tokenFieldName, v
                 if (itemName === 'type-id') return;
                 (originals || (originals = {}))[itemName] = currents[itemName];
                 currents[itemName] = itemValue;
-                //Ea.log('[Edata] Set edata(' + dataKey + ') values : {' + itemName + ': ' + itemValue + '}');
+                //log.debug('[Edata] Set edata(' + dataKey + ') values : {' + itemName + ': ' + itemValue + '}');
             });
         } else {
             var fieldName = arguments[0],
                 fieldValue = arguments[1];
-            //Ea.log('[Edata] Set edata(' + this.dataKey + ') values : {' + fieldName + ': ' + fieldValue + '}');
+            //log.debug('[Edata] Set edata(' + this.dataKey + ') values : {' + fieldName + ': ' + fieldValue + '}');
             (originals || (originals = {}))[fieldName] = currents[fieldName];
             currents[fieldName] = fieldValue;
         }

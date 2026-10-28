@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -23,7 +23,7 @@ namespace Ea.Web.Mold
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("09d77403-0c9b-4a00-ae0f-8880221a9c05")] //0374d7099b0c004aae0f8880221a9c05
-    public sealed class MdiControllerResponderExtension : WebFormResponderExtension
+    public sealed class MdiControllerResponderExtension : AbstractMdiControllerResponderExtension
     {
     }
 }

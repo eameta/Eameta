@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼þÓÐÏÞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -71,10 +71,10 @@ namespace Ea.Extensive
             throw new NotSupportedException();
         }
 
-        #region À©Õ¹µãÔ¼Êø±í´ïÊ½¹¤¾ß·½·¨
+        #region æ‰©å±•ç‚¹çº¦æŸè¡¨è¾¾å¼å·¥å…·æ–¹æ³•
 
         /// <summary>
-        /// ·ÇÐéµÄ¾ßÓÐÈ±Ê¡¹¹Ôìº¯ÊýµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàÐÍµÄÀàÐÍ£¨¶à¸öÀàÐÍÎªÓë¹ØÏµ£©
+        /// éžè™šçš„å…·æœ‰ç¼ºçœæž„é€ å‡½æ•°çš„ä¸”å®žçŽ°äº†æŒ‡å®šç±»åž‹çš„ç±»åž‹ï¼ˆå¤šä¸ªç±»åž‹ä¸ºä¸Žå…³ç³»ï¼‰
         /// </summary>
         /// <param name="baseTypes"></param>
         /// <returns></returns>
@@ -89,7 +89,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇÐéµÄ¾ßÓÐÈ±Ê¡¹¹Ôìº¯ÊýµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàÐÍµÄÀàÐÍ£¨¶à¸öÀàÐÍÎª»òÕß¹ØÏµ£©
+        /// éžè™šçš„å…·æœ‰ç¼ºçœæž„é€ å‡½æ•°çš„ä¸”å®žçŽ°äº†æŒ‡å®šç±»åž‹çš„ç±»åž‹ï¼ˆå¤šä¸ªç±»åž‹ä¸ºæˆ–è€…å…³ç³»ï¼‰
         /// </summary>
         /// <param name="baseTypes"></param>
         /// <returns></returns>
@@ -104,7 +104,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇÐéµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàÐÍµÄÀàÐÍ£¨¶à¸öÀàÐÍÎªÓë¹ØÏµ£©
+        /// éžè™šçš„ä¸”å®žçŽ°äº†æŒ‡å®šç±»åž‹çš„ç±»åž‹ï¼ˆå¤šä¸ªç±»åž‹ä¸ºä¸Žå…³ç³»ï¼‰
         /// </summary>
         /// <param name="baseTypes"></param>
         /// <returns></returns>
@@ -119,7 +119,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇÐéµÄ¡¢¾ßÓÐÈ±Ê¡¹¹Ôìº¯Êý²¢¾ßÓÐÖ¸¶¨ÌØÕ÷µÄÀàÐÍ
+        /// éžè™šçš„ã€å…·æœ‰ç¼ºçœæž„é€ å‡½æ•°å¹¶å…·æœ‰æŒ‡å®šç‰¹å¾çš„ç±»åž‹
         /// </summary>
         /// <param name="attributeType"></param>
         /// <param name="inherit"></param>
@@ -133,7 +133,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇÐéµÄ¡¢ÊµÏÖÁËÖ¸¶¨ÀàÐÍµÄ¡¢¾ßÓÐÈ±Ê¡¹¹Ôìº¯ÊýµÄ²¢¾ßÓÐÖ¸¶¨ÌØÕ÷µÄÀàÐÍ
+        /// éžè™šçš„ã€å®žçŽ°äº†æŒ‡å®šç±»åž‹çš„ã€å…·æœ‰ç¼ºçœæž„é€ å‡½æ•°çš„å¹¶å…·æœ‰æŒ‡å®šç‰¹å¾çš„ç±»åž‹
         /// </summary>
         /// <param name="baseType"></param>
         /// <param name="attributeType"></param>
@@ -148,7 +148,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇÐéµÄ¡¢ÊµÏÖÁËÖ¸¶¨ÀàÐÍ£¨¶à¸ö£©µÄ¡¢¾ßÓÐÈ±Ê¡¹¹Ôìº¯ÊýµÄ²¢¾ßÓÐÖ¸¶¨ÌØÕ÷µÄÀàÐÍ
+        /// éžè™šçš„ã€å®žçŽ°äº†æŒ‡å®šç±»åž‹ï¼ˆå¤šä¸ªï¼‰çš„ã€å…·æœ‰ç¼ºçœæž„é€ å‡½æ•°çš„å¹¶å…·æœ‰æŒ‡å®šç‰¹å¾çš„ç±»åž‹
         /// </summary>
         /// <param name="baseType"></param>
         /// <param name="attributeType"></param>
@@ -169,7 +169,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ·ÇÐéµÄÇÒÊµÏÖÁËÖ¸¶¨ÀàÐÍµÄÇÒ¾ßÓÐÖ¸¶¨ÌØÕ÷µÄÀàÐÍ
+        /// éžè™šçš„ä¸”å®žçŽ°äº†æŒ‡å®šç±»åž‹çš„ä¸”å…·æœ‰æŒ‡å®šç‰¹å¾çš„ç±»åž‹
         /// </summary>
         /// <param name="baseType"></param>
         /// <param name="attributeType"></param>
@@ -181,7 +181,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ¾ßÓÐÖ¸¶¨ÌØÕ÷µÄÃ¶¾ÙÐÍ
+        /// å…·æœ‰æŒ‡å®šç‰¹å¾çš„æžšä¸¾åž‹
         /// </summary>
         /// <param name="attributeType"></param>
         /// <param name="inherit"></param>

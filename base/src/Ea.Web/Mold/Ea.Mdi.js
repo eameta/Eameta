@@ -1,4 +1,4 @@
-﻿/**
+/**
 MDI页面必须引用的脚本，依赖Ea.Page
 @class Mdi
 @namespace Ea
@@ -102,7 +102,7 @@ Ea.Mdi.Center = function (frameManager, centerOptions) {
     };
 
     // 注册控制器，并跳过启动动作
-    Ea.Page.start(new Ea.PageAccessor.MdiController(frameManager, this), true);
+    Ea.Page.start(new Ea.PageAccessor.MdiController(frameManager, this));
 
     // 为帧管理器绑定事件
     frameManager.appendOptions({
@@ -218,13 +218,21 @@ Ea.Mdi.Center = function (frameManager, centerOptions) {
         var region = frameManager.getRegion(frameName);
         var activeFrameName = activeFrameNameMap[region];
         var substituteFrameName = (frameName === activeFrameName ? tabsMap[region].getSubstitute(frameName) : null);
-        //Ea.log(substituteFrameName);
+        // 关闭前记录是否处于窗口管理（平铺）模式，关闭后需要保持在该界面
+        var inDecks = iframesMap[region].isDecks();
+        //log.debug(substituteFrameName);
         tabsMap[region].close(frameName);
         iframesMap[region].close(frameName);
         frameManager.close(frameName);
 
         //debugger;
-        this.active(substituteFrameName || activeFrameName);
+        var targetFrameName = substituteFrameName || activeFrameName;
+        if (inDecks) {
+            // 窗口管理模式下关闭窗口（含关闭当前活动窗口），仍停留在窗口管理界面
+            this.activeInDecks(targetFrameName);
+        } else {
+            this.active(targetFrameName);
+        }
     };
 
     /**
@@ -241,6 +249,31 @@ Ea.Mdi.Center = function (frameManager, centerOptions) {
     };
 
     /**
+    在窗口管理（平铺）界面内切换当前活动窗口，不退出该界面
+    @method activeInDecks
+    @param frameName {String} 要激活的帧名称
+    **/
+    this.activeInDecks = function (frameName) {
+        if (!frameName) return;
+
+        var region = frameManager.getRegion(frameName);
+        var iframes = iframesMap[region];
+        // 不处于窗口管理模式时，按普通的激活逻辑处理
+        if (!iframes || !iframes.isDecks()) {
+            this.active(frameName);
+            return;
+        }
+
+        // 只更新活动帧的记录与标记，不切换页面显示（不退出窗口管理界面）
+        activeFrameNameMap[region] = frameName;
+        frameManager.active(frameName);
+        // 同步顶部标签的激活状态（并确保该标签可见）
+        tabsMap[region].active(frameName);
+        // 同步卡片上的激活标记
+        iframes.markActive(frameName);
+    };
+
+    /**
     设置当前页面，正常页面不会调用本方法，只有加载异常时才会调用
     @method setCurrentPage
     @param frameName {String} 帧名称
@@ -252,12 +285,25 @@ Ea.Mdi.Center = function (frameManager, centerOptions) {
     };
 
     /**
+    设置指定帧对应标签的悬停状态（平铺模式下，鼠标位于该帧卡片上时联动标签的样式）
+    @method setFrameHover
+    @param region {String} 所属区域
+    @param frameName {String} 帧名称
+    @param hover {Boolean} 是否处于悬停状态
+    **/
+    this.setFrameHover = function (region, frameName, hover) {
+        var tabs = tabsMap[region];
+        if (tabs) tabs.setFrameHover(frameName, hover);
+    };
+
+    /**
     切换到平铺模式
     @method toDecks
     @param region {string} 区域
     **/
     this.toDecks = function (region) {
-        iframesMap[region].toDecks();
+        // 传递当前激活帧，以便在卡片上区分当前激活窗口
+        iframesMap[region].toDecks(activeFrameNameMap[region]);
     };
 
     /**

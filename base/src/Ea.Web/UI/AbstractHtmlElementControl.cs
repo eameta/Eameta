@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,19 +21,45 @@ using Ea.Xml;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// 
+    /// æ”¯æŒå…ƒæ•°æ®å‹æ ·å¼ï¼ˆè‡ªå®šä¹‰æ ·å¼ï¼‰çš„HTMLå…ƒç´ æ§ä»¶åŸºç±»
     /// </summary>
+    [MetaCss]
     public abstract class AbstractHtmlElementControl : Control
     {
         const string CALC_JS = @"(function(element, dataKeyFields, instruction){
-    if (!Ea.Island) return;
-    function toggle(value) {if (value) $(element).show(); else $(element).hide();}
-    $.each(dataKeyFields, function(){ Ea.Island.calc(this.entitySn, this.dataId, this.fields, instruction, toggle);});
+  if (!Ea.Island) return;
+  function toggle(value) {if (value) $(element).show(); else $(element).hide();}
+  $.each(dataKeyFields, function(){ Ea.Island.calc(this.entitySn, this.dataId, this.fields, instruction, toggle);});
 })";
+        // é‡‡ç”¨https://www.htool.com/dev/js.htmlçš„Yuiå‹ç¼©
+        const string CALC_JS_MIN = "(function(b,a,c){if(!Ea.Island){return}function d(e){if(e){$(b).show()}else{$(b).hide()}}$.each(a,function(){Ea.Island.calc(this.entitySn,this.dataId,this.fields,c,d)})});";
+
+        const string STYLE_JS = @"(function(s) {
+    // è·å–å½“å‰æ­£åœ¨æ‰§è¡Œçš„ script æ ‡ç­¾ï¼ˆå¼•ç”¨ä¸ä¼šæ”¹å˜ï¼Œç”¨ constï¼‰
+    const currentScript = currentScript||document.currentScript;
+
+    // åˆ›å»º <style> æ ‡ç­¾ï¼ˆå¼•ç”¨ä¸ä¼šæ”¹å˜ï¼Œç”¨ constï¼‰
+    const style = document.createElement('style');
+    
+    // è®¾ç½® nonce
+    style.nonce = currentScript.nonce;
+    
+    // æ³¨å…¥æ ·å¼å†…å®¹
+    style.textContent = s;
+
+    // å°† <style> æ ‡ç­¾æ’å…¥åˆ°å½“å‰ <script> æ ‡ç­¾çš„åé¢
+    if (currentScript.parentNode) {
+        currentScript.parentNode.insertBefore(style, currentScript.nextSibling);
+    }
+})";
+        // é‡‡ç”¨https://www.htool.com/dev/js.htmlçš„UglifyJSå‹ç¼©
+        internal const string STYLE_JS_MIN = "(function(n){const t=currentScript||document.currentScript,i=document.createElement(\"style\");t.nonce&&(i.nonce=t.nonce);i.textContent=n;t.parentNode&&t.parentNode.insertBefore(i,t.nextSibling)})";
 
         private HtmlAttributes attributes;
         private HtmlInlineCssStyle style;
         private CssName cssName;
+
+        bool enforceShowClientId;
 
         /// <summary>
         /// 
@@ -43,7 +69,6 @@ namespace Ea.Web.UI
         {
             Tag = tag;
         }
-
 
         /// <summary>
         /// 
@@ -65,7 +90,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊôĞÔ¼¯ºÏ
+        /// å±æ€§é›†åˆ
         /// </summary>
         public virtual HtmlAttributes Attributes
         {
@@ -104,7 +129,7 @@ namespace Ea.Web.UI
             return this;
         }
 
-        #region ÄÚÇ¶ÑùÊ½Ïà¹Ø
+        #region å†…åµŒæ ·å¼ç›¸å…³
 
         /// <summary>
         /// 
@@ -128,7 +153,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¼ÓÈëÑùÊ½£¬ÊıÖµµ¥Î»Îªrem
+        /// åŠ å…¥æ ·å¼ï¼Œæ•°å€¼å•ä½ä¸ºrem
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -164,7 +189,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃÎÄ±¾¶ÔÆë·½Ê½
+        /// è®¾ç½®æ–‡æœ¬å¯¹é½æ–¹å¼
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -200,7 +225,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÄÚÇ¶ÑùÊ½±í£¬¸ÃÑùÊ½±í¿ÉÒÔÌæ»»Îª$Îª¿Ø¼şId£¬±ÜÃâÃû×ÖÎÛÈ¾
+        /// å†…åµŒæ ·å¼è¡¨ï¼Œè¯¥æ ·å¼è¡¨å¯ä»¥æ›¿æ¢ä¸º$ä¸ºæ§ä»¶Idï¼Œé¿å…åå­—æ±¡æŸ“
         /// </summary>
         [AdvancedProperty]
         [XmlElement(true)]
@@ -213,10 +238,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ÀàÃûÏà¹Ø
+        #region ç±»åç›¸å…³
 
         /// <summary>
-        /// CssÑùÊ½Ãû£¨Ö§³Ö¶àÑùÊ½Ãû³Æ£©
+        /// Cssæ ·å¼åï¼ˆæ”¯æŒå¤šæ ·å¼åç§°ï¼‰
         /// </summary>
         public virtual CssName CssName
         {
@@ -299,7 +324,7 @@ namespace Ea.Web.UI
         #endregion
 
         /// <summary>
-        /// »ñÈ¡½¹µã
+        /// è·å–ç„¦ç‚¹
         /// </summary>
         [AdvancedProperty]
         [XmlIgnoreValue(false)]
@@ -310,7 +335,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ç°Ãæ¿Õ¸ñ
+        /// å‰é¢ç©ºæ ¼
         /// </summary>
         [AdvancedProperty]
         [XmlIgnoreValue(false)]
@@ -332,7 +357,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ºóÃæ¿Õ¸ñ
+        /// åé¢ç©ºæ ¼
         /// </summary>
         [AdvancedProperty]
         [XmlIgnoreValue(false)]
@@ -354,7 +379,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¶¯Ì¬¿É¼ûÌõ¼ş
+        /// åŠ¨æ€å¯è§æ¡ä»¶
         /// </summary>
         [PropertyDesigner(DataType2 = typeof(LogicalExpression))]
         public Expression DynamicVisibleCondition
@@ -363,7 +388,31 @@ namespace Ea.Web.UI
             set;
         }
 
-        #region DataÀàÊôĞÔ£¬BootstrapÓÃÓÚ°ó¶¨¶¯×÷
+        /// <summary>
+        /// å‰ç½®Jsè„šæœ¬
+        /// </summary>
+        [XmlIgnoreValue("")]
+        [XmlElement(true)]
+        [AdvancedProperty]
+        public string BeforeJs
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// åç½®Jsè„šæœ¬
+        /// </summary>
+        [XmlIgnoreValue("")]
+        [XmlElement(true)]
+        [AdvancedProperty]
+        public string AfterJs
+        {
+            get;
+            set;
+        }
+
+        #region Dataç±»å±æ€§ï¼ŒBootstrapç”¨äºç»‘å®šåŠ¨ä½œ
 
         /// <summary>
         /// data-bs-toggle
@@ -447,7 +496,7 @@ namespace Ea.Web.UI
 
             if (!Expression.IsNullOrEmpty(DynamicVisibleCondition))
             {
-                // ¶¯Ì¬¿É¼ûĞÔ
+                // åŠ¨æ€å¯è§æ€§
                 ExpressionContext expressionContext = CreateExpressionContext();
                 bool dynamicVisible = DynamicVisibleCondition.Evaluate<bool>(RunningContext, expressionContext);
                 if (!dynamicVisible)
@@ -455,9 +504,9 @@ namespace Ea.Web.UI
                     AddStyle(HtmlStyle.Display, HtmlStyleValue.NONE);
                 }
 
-                // ·ÖÎö´¦Àí±í´ïÊ½
-                // 1. »ñÈ¡Éæ¼°µÄ±íÊı¾İ¡£
-                // 2. ³ıÊı¾İµºÖĞµÄ±äÁ¿Íâ£¬ÆäÓàµÄ²ÎÊıºÍ±äÁ¿½ÔÕ¹Æ½´¦Àí¡£
+                // åˆ†æå¤„ç†è¡¨è¾¾å¼
+                // 1. è·å–æ¶‰åŠçš„è¡¨æ•°æ®ã€‚
+                // 2. é™¤æ•°æ®å²›ä¸­çš„å˜é‡å¤–ï¼Œå…¶ä½™çš„å‚æ•°å’Œå˜é‡çš†å±•å¹³å¤„ç†ã€‚
                 IDataIsland dataIsland = RunningContext.NullSafeGetDataIsland();
                 if (dataIsland != null)
                 {
@@ -466,24 +515,45 @@ namespace Ea.Web.UI
                     JsonArray dataKeyFieldsJson = new JsonArray();
                     foreach(KeyValuePair<DataKey, HashSet<string>> pair in dataKeyFieldsMap)
                     {
-                        dataKeyFieldsJson.Add(new JsonDictionary()
-                            .Add("entitySn", pair.Key.EntitySn)
-                            .Add("dataId", pair.Key.Id.ToString())
+                        dataKeyFieldsJson.Add(new JsonObject()
+                            .AddValue("entitySn", pair.Key.EntitySn)
+                            .AddValue("dataId", pair.Key.Id.ToString())
                             .Add("fields", new JsonArray().AddRange(pair.Value)));
                     }
 
-                    Script.RegisterAfterJs(new JavascriptBuilder(CALC_JS).Append("(")
+                    Script.RegisterAfterJs(new JavascriptBuilder(CALC_JS_MIN).Append("(")
                         .JQuery(this)
                         .Comma(dataKeyFieldsJson)
                         .Comma(JsonUtil.Serialize(Kernel, islandCalcInstruction))
                         .Append(");"));
                 }
             }
+
+            // å†…åµŒæ ·å¼è¡¨
+            if (!string.IsNullOrEmpty(InbuiltCss))
+            {
+                JavascriptBuilder js = new JavascriptBuilder(STYLE_JS_MIN)
+                    .Append("(")
+                    .Append(System.Text.Json.JsonSerializer.Serialize(CssMin.Minify(InbuiltCss.Replace("$", "#" + ClientId))))
+                    .Append(");");
+                Script.RegisterBeforeJs(js, useCurrentScript: true);
+                enforceShowClientId = true;
+            }
+
+            if (!string.IsNullOrEmpty(BeforeJs))
+            {
+                Script.RegisterBeforeJs(BeforeJs);
+            }
+
+            if (!string.IsNullOrEmpty(AfterJs))
+            {
+                Script.RegisterAfterJs(AfterJs);
+            }
         }
 
         /// <summary>
-        /// ³ÊÏÖÇ°×¼±¸HtmlÊôĞÔÖµ£¬½öÓÃÓÚ°ó¶¨Ò»Ğ©¾²Ì¬µÄÊôĞÔÖµ£¬¶¯Ì¬ÊôĞÔÖµµÄ°ó¶¨£¬Ó¦·ÅÔÚPreRenderÖĞ¡£
-        /// ¶ÔÓÚÉè¼ÆÊ±µÄÊôĞÔÖµ°ó¶¨£¬Ò²½¨Òé·ÅÔÚ±¾·½·¨ÖĞ£¬ÒòÎªÉè¼ÆÊ±²»»áÔËĞĞPreRender·½·¨¡£
+        /// å‘ˆç°å‰å‡†å¤‡Htmlå±æ€§å€¼ï¼Œä»…ç”¨äºç»‘å®šä¸€äº›é™æ€çš„å±æ€§å€¼ï¼ŒåŠ¨æ€å±æ€§å€¼çš„ç»‘å®šï¼Œåº”æ”¾åœ¨PreRenderä¸­ã€‚
+        /// å¯¹äºè®¾è®¡æ—¶çš„å±æ€§å€¼ç»‘å®šï¼Œä¹Ÿå»ºè®®æ”¾åœ¨æœ¬æ–¹æ³•ä¸­ï¼Œå› ä¸ºè®¾è®¡æ—¶ä¸ä¼šè¿è¡ŒPreRenderæ–¹æ³•ã€‚
         /// </summary>
         /// <param name="value"></param>
         protected virtual void PrepareAttributeJustRender(HtmlAttributes value)
@@ -496,16 +566,6 @@ namespace Ea.Web.UI
         /// <param name="writer"></param>
         protected override void Render(HtmlWriter writer)
         {
-            bool enforceShowClientId = false;
-            // ÄÚÇ¶ÑùÊ½±í
-            if (!string.IsNullOrEmpty(InbuiltCss))
-            {
-                writer.RenderBeginTag(HtmlTag.Style);
-                writer.WriteLine(CssMin.Minify(InbuiltCss.Replace("$", "#" + ClientId)));
-                writer.RenderEndTag();
-                enforceShowClientId = true;
-            }
-
             if (SpaceAhead)
             {
                 writer.Write(Formatter.SPACE_CHAR);
@@ -519,14 +579,14 @@ namespace Ea.Web.UI
             PrepareAttributeJustRender(Attributes);
             Attributes.RenderAddAllAttribute(RunningContext, this, writer);
 
-            // ´¦Àíclass£¨ÑùÊ½Ãû³Æ£©
+            // å¤„ç†classï¼ˆæ ·å¼åç§°ï¼‰
             string _cssName = ExecuteCssName();
             if (!string.IsNullOrEmpty(_cssName))
             {
                 writer.AddAttribute(HtmlAttribute.Class, _cssName);
             }
 
-            // ´¦ÀíÄÚÇ¶ÑùÊ½
+            // å¤„ç†å†…åµŒæ ·å¼
             if (style != null)
             {
                 style.InternalAddAttribute(RunningContext, Request, writer);
@@ -541,7 +601,7 @@ namespace Ea.Web.UI
                     writer.AddAttribute("onkeydown", "$fd(event)");
                 }
             }
-            // tabindexµ¼ÖÂÒ³ÃæµÄhtmlÈßÓà£¬³¢ÊÔÈ¥µô
+            // tabindexå¯¼è‡´é¡µé¢çš„htmlå†—ä½™ï¼Œå°è¯•å»æ‰
             // else
             //{
                 //writer.AddAttribute(HtmlAttribute.Tabindex, "-1");
@@ -568,7 +628,7 @@ namespace Ea.Web.UI
             }
             finally
             {
-                // È·±£±êÇ©±ÕºÏ
+                // ç¡®ä¿æ ‡ç­¾é—­åˆ
                 writer.RenderEndTag();
             }
 
@@ -588,7 +648,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ³ÊÏÖ¿ªÊ¼±êÇ©
+        /// å‘ˆç°å¼€å§‹æ ‡ç­¾
         /// </summary>
         /// <param name="writer"></param>
         protected virtual void RenderBeginTag(HtmlWriter writer)
@@ -596,7 +656,7 @@ namespace Ea.Web.UI
             writer.RenderBeginTag(Tag);
         }
 
-        #region Éè¼ÆÊ±³ÊÏÖ
+        #region è®¾è®¡æ—¶å‘ˆç°
 
         /// <summary>
         /// 
@@ -604,10 +664,10 @@ namespace Ea.Web.UI
         /// <param name="writer"></param>
         protected internal override void RenderOnDesigning(HtmlWriter writer)
         {
-            bool enforceShowClientId = false;
-            // ÄÚÇ¶ÑùÊ½±í
+            // å†…åµŒæ ·å¼è¡¨
             if (!string.IsNullOrEmpty(InbuiltCss))
             {
+                writer.TryAddNonce();
                 writer.RenderBeginTag(HtmlTag.Style);
                 writer.WriteLine(CssMin.Minify(InbuiltCss.Replace("$", "#" + ClientId)));
                 writer.RenderEndTag();
@@ -627,20 +687,20 @@ namespace Ea.Web.UI
             PrepareAttributeJustRender(Attributes);
             Attributes.RenderAddAllAttribute(RunningContext, this, writer);
 
-            // ´¦Àíclass£¨ÑùÊ½Ãû³Æ£©
+            // å¤„ç†classï¼ˆæ ·å¼åç§°ï¼‰
             string _cssName = ExecuteCssName();
             if (!string.IsNullOrEmpty(_cssName))
             {
                 writer.AddAttribute(HtmlAttribute.Class, _cssName);
             }
 
-            // ´¦ÀíÄÚÇ¶ÑùÊ½
+            // å¤„ç†å†…åµŒæ ·å¼
             if (style != null)
             {
                 style.InternalAddAttribute(RunningContext, Request, writer);
             }
 
-            // Visible´¦ÀíÎªÒş²Ø
+            // Visibleå¤„ç†ä¸ºéšè—
             if (!Visible)
             {
                 writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
@@ -687,7 +747,7 @@ namespace Ea.Web.UI
         #endregion
 
         /// <summary>
-        /// ÔÊĞí½¹µã½øÈë
+        /// å…è®¸ç„¦ç‚¹è¿›å…¥
         /// </summary>
         protected virtual bool FocusInEnable
         {
@@ -695,7 +755,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÔÊĞí×Ô¶¯ÒÆ³ö½¹µã
+        /// å…è®¸è‡ªåŠ¨ç§»å‡ºç„¦ç‚¹
         /// </summary>
         protected virtual bool EnableFocusOut
         {

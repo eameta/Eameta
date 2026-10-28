@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,13 +19,14 @@ using Ea.Json;
 using Ea.Web.Properties;
 using Ea.Web.Configuration;
 using Ea.Authorization;
+using Ea.Net;
 
 namespace Ea.Web.Authentication
 {
     /// <summary>
     /// 
     /// </summary>
-    [ApiAttribute(Ea.Net.WebRequestMethod.Post, typeof(Credentials), typeof(AuthenticatingReturn))]
+    [ApiAttribute(Ea.Net.WebRequestMethod.POST, typeof(Credentials), typeof(AuthenticatingReturn))]
     [DesignIgnore]
     [GuidAttribute("5bf06c03-ed8d-4eb2-81b1-d32f9e25c876")] //036cf05b8dedb24e81b1d32f9e25c876
     public sealed class Login: AbstractApiHandler<AuthenticatingReturn, AuthenticatingResult>
@@ -33,13 +34,14 @@ namespace Ea.Web.Authentication
         /// <summary>
         /// 
         /// </summary>
-        protected override AuthenticatingResult Process()
+        protected override ApiProcessResult<AuthenticatingResult> ProcessNew()
         {
             Credentials credentials = DeserializeInput<Credentials>();
 
             if (credentials.Items == null || credentials.Items.Length == 0)
             {
-                return AuthenticatingResult.CreateFailure(Resources.TypeRes_Ea_Web_Authentication_Login_InvalidInput);
+                // 身份凭证不足
+                return new ApiProcessResult<AuthenticatingResult>(HttpStatus.BadRequest, null, null, Resources.TypeRes_Ea_Web_Authentication_Login_InvalidInput);
             }
 
             // 找出主要证明资料，先进行验证
@@ -58,24 +60,34 @@ namespace Ea.Web.Authentication
             }
 
             AuthenticatingResult authenticatingResult = Authenticate(primaryCredential, otherCredentials);
-            if (authenticatingResult.Success)
+            if (!authenticatingResult.Success)
             {
-                // 尝试获取角色（作用1：预热；作用2：提前暴露错误）
-                Service<IUserRoleService>().GetRoles(RunningContext, authenticatingResult.UserKey);
-
-                // 注册会话
-                Identity identity = null;
-                Transact("注册会话", trc =>
-                {
-                    identity = Service<IIdentityService>().CreateByLoginable(trc, HttpContext.Request.Client, authenticatingResult.LoginableId, authenticatingResult.LoginName, authenticatingResult.UserKey);
-                });
-                authenticatingResult.IdentityId = identity.Id;
-                authenticatingResult.IdentityQueryStringName = WebConfiguration.GetCurrent(Kernel).Authentication.IdentityQueryStringName;
-                // 写入Cookie
-                WebConfiguration.GetCurrent(Kernel).Authentication.SetIdentityCookie(HttpContext, identity.Id);
+                // 身份认证失败
+                return new ApiProcessResult<AuthenticatingResult>(HttpStatus.Unauthorized, null, null, authenticatingResult.Reason);
             }
 
-            return authenticatingResult;
+            // 尝试获取角色（作用1：预热；作用2：提前暴露错误）
+            Service<IUserRoleService>().GetRoles(RunningContext, authenticatingResult.UserKey);
+
+            // 注册会话
+            Identity identity = null;
+            Transact("注册会话", trc =>
+            {
+                identity = Service<IIdentityService>().Login(trc,
+                    authenticatingResult.LoginableId,
+                    ClientManager.GetInstance(Kernel).Get(authenticatingResult.ClientKey),
+                    string.Empty,
+                    true,
+                    true,
+                    Request.Ip,
+                    Request.IsLocal);
+            });
+            authenticatingResult.IdentityId = identity.Id;
+            authenticatingResult.IdentityQueryStringName = WebConfiguration.GetCurrent(Kernel).Authentication.IdentityQueryStringName;
+            // 写入Cookie
+            WebConfiguration.GetCurrent(Kernel).Authentication.SetIdentityCookie(HttpContext, identity.Id);
+
+            return new ApiProcessResult<AuthenticatingResult>(HttpStatus.OK, authenticatingResult);
         }
 
         /// <summary>

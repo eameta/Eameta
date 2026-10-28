@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,15 +17,15 @@ using System.Runtime.Serialization;
 namespace Ea.Data
 {
     /// <summary>
-    /// ¡°×Ö·û´®/¶ÔÏó¡±¼üÖµ¶ÔµÄ×Öµä¼¯ºÏ¡£
+    /// â€œå­—ç¬¦ä¸²/å¯¹è±¡â€é”®å€¼å¯¹çš„å­—å…¸é›†åˆã€‚
     /// </summary>
     [Serializable]
     public class NameObjectCollection : NameObjectCollectionBase
     {
-        #region ³õÊ¼»¯
+        #region åˆå§‹åŒ–
 
         /// <summary>
-        /// ³õÊ¼»¯
+        /// åˆå§‹åŒ–
         /// </summary>
         public NameObjectCollection()
         {
@@ -42,10 +42,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ¼¯ºÏ»ù±¾²Ù×÷
+        #region é›†åˆåŸºæœ¬æ“ä½œ
 
         /// <summary>
-        /// Í¨¹ıË÷ÒıÊı»ñÈ¡Ö¸¶¨¼üÖµ¶Ô
+        /// é€šè¿‡ç´¢å¼•æ•°è·å–æŒ‡å®šé”®å€¼å¯¹
         /// </summary>
         public DictionaryEntry this[ int index ]
         {
@@ -59,7 +59,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡»òÉèÖÃÖ¸¶¨¼ü¶ÔÓ¦µÄÖµ
+        /// è·å–æˆ–è®¾ç½®æŒ‡å®šé”®å¯¹åº”çš„å€¼
         /// </summary>
         public Object this[ String key ]
         {
@@ -68,7 +68,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡°üº¬È«²¿¼üµÄÊı×é
+        /// è·å–åŒ…å«å…¨éƒ¨é”®çš„æ•°ç»„
         /// </summary>
         public String[] AllKeys
         {
@@ -76,7 +76,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡°üº¬È«²¿ÖµµÄ¶ÔÏóÊı×é
+        /// è·å–åŒ…å«å…¨éƒ¨å€¼çš„å¯¹è±¡æ•°ç»„
         /// </summary>
         public Array AllValues
         {
@@ -84,7 +84,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÅĞ¶Ï¼¯ºÏ°üº¬µÄ¼üÊÇ·ñÎª¿Õ
+        /// åˆ¤æ–­é›†åˆåŒ…å«çš„é”®æ˜¯å¦ä¸ºç©º
         /// </summary>
         public Boolean HasKeys
         {
@@ -92,7 +92,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¼ÓÈëÏî
+        /// åŠ å…¥é¡¹
         /// </summary>
         /// <param name="key"></param>
         /// <param name="value"></param>
@@ -102,25 +102,25 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÒÆ³ıÏî
+        /// ç§»é™¤é¡¹
         /// </summary>
-        /// <param name="key">ÏîµÄ¼üÖµ</param>
+        /// <param name="key">é¡¹çš„é”®å€¼</param>
         public void Remove( String key )
         {
             BaseRemove( key );
         }
 
         /// <summary>
-        /// ÒÆ³ıÏî
+        /// ç§»é™¤é¡¹
         /// </summary>
-        /// <param name="index">ÏîË÷ÒıÊı</param>
+        /// <param name="index">é¡¹ç´¢å¼•æ•°</param>
         public void Remove( int index )
         {
             BaseRemoveAt( index );
         }
 
         /// <summary>
-        /// Çå³ıÈ«²¿Ïî
+        /// æ¸…é™¤å…¨éƒ¨é¡¹
         /// </summary>
         public void Clear()
         {

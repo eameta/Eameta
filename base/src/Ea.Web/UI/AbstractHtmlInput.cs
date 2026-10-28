@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -34,7 +34,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÀàĞÍ
+        /// ç±»å‹
         /// </summary>
         public HtmlInputType Type
         {
@@ -42,7 +42,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÔÊĞí¿Õ°×ÊäÈë
+        /// å…è®¸ç©ºç™½è¾“å…¥
         /// </summary>
         [XmlIgnoreValue(false)]
         public virtual bool EmptyInputEnable
@@ -52,7 +52,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÆôÓÃÄ¬ÈÏCssÑùÊ½Ãû
+        /// å¯ç”¨é»˜è®¤Cssæ ·å¼å
         /// </summary>
         [XmlIgnoreValue(true)]
         public bool DefaultCssNameEnable
@@ -62,7 +62,7 @@ namespace Ea.Web.UI
         } = true;
 
         /// <summary>
-        /// ÆôÓÃÄ¬ÈÏCssÑùÊ½Ãû
+        /// å¯ç”¨é»˜è®¤Cssæ ·å¼å
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -118,7 +118,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃÕ¼Î»ÎÄ×Ö
+        /// è®¾ç½®å ä½æ–‡å­—
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -129,7 +129,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ½öÓÃ×÷ÔËĞĞÊ±¿ØÖÆ£¬ËùÒÔ²»ÔÊĞíĞòÁĞ»¯
+        /// ä»…ç”¨ä½œè¿è¡Œæ—¶æ§åˆ¶ï¼Œæ‰€ä»¥ä¸å…è®¸åºåˆ—åŒ–
         /// </summary>
         public bool? PostBackValueEnable
         {
@@ -160,8 +160,8 @@ namespace Ea.Web.UI
         {
             base.PrepareAttributeJustRender(attributes);
 
-            // numberÓĞbug£¬ÊäÈëĞ¡ÊıµãÓĞÕÏ°­£¬¶øÇÒÎŞ·¨´¦Àí¿ÕÎª0µÈÀàËÆ´¦Àí
-            // ËùÒÔ¿¼ÂÇÊÇ·ñ¸ÄÓÃtextÀàĞÍ
+            // numberæœ‰bugï¼Œè¾“å…¥å°æ•°ç‚¹æœ‰éšœç¢ï¼Œè€Œä¸”æ— æ³•å¤„ç†ç©ºä¸º0ç­‰ç±»ä¼¼å¤„ç†
+            // æ‰€ä»¥è€ƒè™‘æ˜¯å¦æ”¹ç”¨textç±»å‹
             if (Type != HtmlInputType.None)
             {
                 attributes.Add(HtmlAttribute.Type, Type.ToString().ToLower());
@@ -207,7 +207,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ä¬ÈÏ³õÖµ
+        /// é»˜è®¤åˆå€¼
         /// </summary>
         internal sealed class XmlIgnoreDynamicInitialValue : IXmlIgnoreDynamicPredict
         {
@@ -231,13 +231,13 @@ namespace Ea.Web.UI
                 Type propertyType = xmlProperty.DataType;
                 if (propertyType == BaseTypeUtil.TypeString)
                 {
-                    // ÎÄ±¾Îª¿ÕÖµ
+                    // æ–‡æœ¬ä¸ºç©ºå€¼
                     return string.IsNullOrEmpty((string)propertyValue);
                 }
 
                 if (propertyType.IsValueType)
                 {
-                    // ÖµÀàĞÍÎªÄ¬ÈÏÖµ default(T)
+                    // å€¼ç±»å‹ä¸ºé»˜è®¤å€¼ default(T)
                     return propertyValue == Activator.CreateInstance(propertyType);
                 }
 

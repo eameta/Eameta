@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -214,6 +214,27 @@ namespace Ea.Web.UI
         [EnumCssTarget(HtmlTag.Input)]
         [EnumCssName(EnumCssType.Inbuilt, "form-datetimerange")]
         FormDateTimeRange,
+
+
+
+        /// <summary>
+        /// 引用表输入框
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Input)]
+        [EnumCssName(EnumCssType.Meta, "03a387f5082d2f418d675ba6f0a886aa", FixedName = "ea-cite-input")]
+        CiteInput,
+        /// <summary>
+        /// 引用表输入框（空）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Input)]
+        [EnumCssName(EnumCssType.Meta, "03a32709fd23544fb5703ec851c97bea", FixedName = "ea-cite-null")]
+        CiteNull,
+        /// <summary>
+        /// 引用表下拉选择框（实际是在下拉层上的样式）
+        /// </summary>
+        //[EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Meta, "03a326fee6b85e4fba9e953971ae42e3", FixedName = "ea-cite-dropdown")] 
+        CiteDropdown,
 
 
         /// <summary>

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,12 +18,12 @@ using Ea.Logging;
 namespace Ea
 {
     /// <summary>
-    /// ÔËĞĞÉÏÏÂÎÄ
+    /// è¿è¡Œä¸Šä¸‹æ–‡
     /// </summary>
     public interface IRunningContext: IDisposable
     {
         /// <summary>
-        /// ÔËĞĞÉÏÏÂÎÄÆô¶¯Ê±¼ä
+        /// è¿è¡Œä¸Šä¸‹æ–‡å¯åŠ¨æ—¶é—´
         /// </summary>
         DateTime StartingTime
         {
@@ -31,7 +31,15 @@ namespace Ea
         }
 
         /// <summary>
-        /// ±¸×¢£¨Ö÷ÒªÓÃÓÚÊÂÎñ´¦Àí£©
+        /// è¿è¡Œä¸Šä¸‹å¯åŠ¨æ—¶é—´
+        /// </summary>
+        DateTimeOffset StartingTimeOffset
+        {
+            get;
+        }
+
+        /// <summary>
+        /// å¤‡æ³¨ï¼ˆä¸»è¦ç”¨äºäº‹åŠ¡å¤„ç†ï¼‰
         /// </summary>
         string Comment
         {
@@ -39,7 +47,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÄÚºË
+        /// å†…æ ¸
         /// </summary>
         Kernel Kernel
         {
@@ -47,7 +55,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼òµ¥Ç¿ÀàĞÍÊı¾İ×ª»»Æ÷
+        /// ç®€å•å¼ºç±»å‹æ•°æ®è½¬æ¢å™¨
         /// </summary>
         Plain Plain
         {
@@ -55,7 +63,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÈÕÖ¾ÉÏÏÂÎÄ£¨ÕâÀïÎª¼ÓËÙ»º´æ£©
+        /// æ—¥å¿—ä¸Šä¸‹æ–‡ï¼ˆè¿™é‡Œä¸ºåŠ é€Ÿç¼“å­˜ï¼‰
         /// </summary>
         LogContext LogContext
         {
@@ -71,14 +79,14 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¿ªÊ¼ÊÂÎñÄ£Ê½
+        /// å¼€å§‹äº‹åŠ¡æ¨¡å¼
         /// </summary>
         /// <param name="comment"></param>
         /// <returns></returns>
         ITransactionalRunningContext BeginTransaction(string comment);
 
         /// <summary>
-        /// ÊÇ·ñÔÚÊÂÎñÖĞ
+        /// æ˜¯å¦åœ¨äº‹åŠ¡ä¸­
         /// </summary>
         bool IsInTransaction
         {
@@ -86,14 +94,14 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡Ö´ĞĞÆ÷
+        /// è·å–æ‰§è¡Œå™¨
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
         T Actuator<T>();
 
         /// <summary>
-        /// »ñÈ¡Ö´ĞĞÆ÷
+        /// è·å–æ‰§è¡Œå™¨
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="subkey"></param>
@@ -101,57 +109,65 @@ namespace Ea
         T Actuator<T>(object subkey);
 
         /// <summary>
-        /// ³¢ÊÔÊÍ·ÅÖ´ĞĞÆ÷£¬ÕıÔÚÊÂÎñÖĞÊ±²»Ö´ĞĞ£¬²»Å×³öÒì³££¨ÊÍ·Å°º¹ó×ÊÔ´£¬±ÈÈç£ºÊı¾İ¿âÁ¬½ÓµÈ£©
+        /// å°è¯•é‡Šæ”¾æ‰§è¡Œå™¨ï¼Œæ­£åœ¨äº‹åŠ¡ä¸­æ—¶ä¸æ‰§è¡Œï¼Œä¸æŠ›å‡ºå¼‚å¸¸ï¼ˆé‡Šæ”¾æ˜‚è´µèµ„æºï¼Œæ¯”å¦‚ï¼šæ•°æ®åº“è¿æ¥ç­‰ï¼‰
         /// </summary>
         void TryReleaseActuators();
 
         /// <summary>
-        /// »ñÈ¡·şÎñ
+        /// è·å–æœåŠ¡
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
         T Service<T>();
 
         /// <summary>
-        /// ÊÍ·Å·şÎñ
+        /// é‡Šæ”¾æœåŠ¡
         /// </summary>
         /// <typeparam name="T"></typeparam>
         void ReleaseService<T>();
 
-        #region Ö´ĞĞÀà
+        #region æ‰§è¡Œç±»
 
         /// <summary>
-        /// »ñÈ¡ÕıÔÚÖ´ĞĞµÄÃüÁî£¬Ã»ÓĞÔò·µ»Ø¿Õ
+        /// è·å–æ­£åœ¨æ‰§è¡Œçš„å‘½ä»¤ï¼Œæ²¡æœ‰åˆ™è¿”å›ç©º
         /// </summary>
         /// <returns></returns>
         public ICommand GetCurrentExecuting();
 
         /// <summary>
-        /// »ñÈ¡ÕıÔÚÖ´ĞĞµÄ¸ùÃüÁî£¬Ã»ÓĞÔò·µ»Ø¿Õ
+        /// è·å–æ­£åœ¨æ‰§è¡Œçš„æ ¹å‘½ä»¤ï¼Œæ²¡æœ‰åˆ™è¿”å›ç©º
         /// </summary>
         /// <returns></returns>
         public ICommand GetRootExecuting();
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî
+        /// åœ¨æ­£åœ¨æ‰§è¡Œå‘½ä»¤ä¸­æŸ¥æ‰¾ç¬¦åˆæ¡ä»¶çš„å‘½ä»¤ï¼Œæ‰¾ä¸åˆ°è¿”å›ç©º
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public T FindExecuting<T>(Predicate<T> predicate) where T : ICommand;
+
+        /// <summary>
+        /// æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="command"></param>
         void Execute(ICommand command);
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî
+        /// æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="commands"></param>
         void Execute(params ICommand[] commands);
 
         /// <summary>
-        /// Ö´ĞĞ»ò¼ÓÈëÊÂÎñºóÃüÁî£¬µ±Ç°Îª·ÇÊÂÎñÊ±£¬Ö±½ÓÖ´ĞĞ
+        /// æ‰§è¡Œæˆ–åŠ å…¥äº‹åŠ¡åå‘½ä»¤ï¼Œå½“å‰ä¸ºéäº‹åŠ¡æ—¶ï¼Œç›´æ¥æ‰§è¡Œ
         /// </summary>
         /// <param name="command"></param>
         void TranscationEnd(ICommand command);
 
         /// <summary>
-        /// Ö¸¶¨±êÊ¶ÃüÁîÊÇ·ñÒÑÖ´ĞĞ
+        /// æŒ‡å®šæ ‡è¯†å‘½ä»¤æ˜¯å¦å·²æ‰§è¡Œ
         /// </summary>
         /// <param name="identity"></param>
         /// <returns></returns>
@@ -159,52 +175,52 @@ namespace Ea
 
         #endregion
 
-        #region Ö´ĞĞÃüÁîÊÂ¼ş´¦Àí
+        #region æ‰§è¡Œå‘½ä»¤äº‹ä»¶å¤„ç†
 
         /// <summary>
-        /// Ö´ĞĞÃüÁîÇ°µ÷ÓÃ£¨±ÈÈç£º¼ì²éÎŞÏŞÑ­»·£©
+        /// æ‰§è¡Œå‘½ä»¤å‰è°ƒç”¨ï¼ˆæ¯”å¦‚ï¼šæ£€æŸ¥æ— é™å¾ªç¯ï¼‰
         /// </summary>
         /// <param name="command"></param>
         void OnExecutingCommand(ICommand command);
 
         /// <summary>
-        /// Ö´ĞĞÃüÁîºóµ÷ÓÃ
+        /// æ‰§è¡Œå‘½ä»¤åè°ƒç”¨
         /// </summary>
         /// <param name="command"></param>
         void OnExecutedCommand(ICommand command);
 
         #endregion
 
-        #region ÊÂÎñÀà
+        #region äº‹åŠ¡ç±»
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="command"></param>
         void Transact(ICommand command);
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="command"></param>
         void Transact(string comment, ICommand command);
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="commands"></param>
         void Transact(params ICommand[] commands);
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="commands"></param>
         void Transact(string comment, params ICommand[] commands);
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÖ¸¶¨·½·¨
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡ŒæŒ‡å®šæ–¹æ³•
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="handler"></param>
@@ -212,24 +228,24 @@ namespace Ea
 
         #endregion
 
-        #region ´æÈ¡¶ÔÏó·½·¨
+        #region å­˜å–å¯¹è±¡æ–¹æ³•
 
         /// <summary>
-        /// ÉèÖÃ¶ÔÏó
+        /// è®¾ç½®å¯¹è±¡
         /// </summary>
-        /// <param name="name">Ãû³Æ</param>
-        /// <param name="value">Öµ£¨ÔÊĞíÎª¿Õ£©</param>
+        /// <param name="name">åç§°</param>
+        /// <param name="value">å€¼ï¼ˆå…è®¸ä¸ºç©ºï¼‰</param>
         void SetObject(string name, object value);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨¶ÔÏó
+        /// è·å–æŒ‡å®šå¯¹è±¡
         /// </summary>
         /// <param name="name"></param>
-        /// <returns>ÕÒ²»µ½Ê±·µ»Ønull</returns>
+        /// <returns>æ‰¾ä¸åˆ°æ—¶è¿”å›null</returns>
         object GetObject(string name);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨¶ÔÏó£¬Ã»ÓĞÊ±µ÷ÓÃ·½·¨´´½¨
+        /// è·å–æŒ‡å®šå¯¹è±¡ï¼Œæ²¡æœ‰æ—¶è°ƒç”¨æ–¹æ³•åˆ›å»º
         /// </summary>
         /// <param name="name"></param>
         /// <param name="handler"></param>
@@ -237,13 +253,13 @@ namespace Ea
         object GetObject(string name, Func<object> handler);
 
         /// <summary>
-        /// Ôİ´æÉè¼ÆÖĞµÄÖ÷ÔªÄ£ĞÍ£¨·ÀÖ¹ÖØ¸´»ñÈ¡Ä£ĞÍµ¼ÖÂËÀÑ­»·£©
+        /// æš‚å­˜è®¾è®¡ä¸­çš„ä¸»å…ƒæ¨¡å‹ï¼ˆé˜²æ­¢é‡å¤è·å–æ¨¡å‹å¯¼è‡´æ­»å¾ªç¯ï¼‰
         /// </summary>
         /// <param name="primaryMetaModel"></param>
         void SetTemporary(IPrimaryMetaModel primaryMetaModel);
 
         /// <summary>
-        /// »ñÈ¡Ôİ´æµÄÉè¼ÆÖĞµÄÖ÷ÔªÄ£ĞÍ
+        /// è·å–æš‚å­˜çš„è®¾è®¡ä¸­çš„ä¸»å…ƒæ¨¡å‹
         /// </summary>
         /// <param name="metaPath"></param>
         /// <param name="primaryMetaModel"></param>
@@ -253,79 +269,79 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// »ñÈ¡×ÊÔ´ÎÄ±¾
+        /// è·å–èµ„æºæ–‡æœ¬
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
         string GetString(object value);
 
-        #region Êı¾İµºÏà¹Ø
+        #region æ•°æ®å²›ç›¸å…³
 
         /// <summary>
-        /// ´´½¨ĞÂÊı¾İµº£¬²¢°ó¶¨µ½ÔËĞĞÉÏÏÂÎÄ£¬²¢·µ»Ø¸ÃÊı¾İµº
+        /// åˆ›å»ºæ–°æ•°æ®å²›ï¼Œå¹¶ç»‘å®šåˆ°è¿è¡Œä¸Šä¸‹æ–‡ï¼Œå¹¶è¿”å›è¯¥æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
         IDataIsland CreateDataIsland();
 
         /// <summary>
-        /// É¾³ıµ±Ç°Êı¾İµº£¬Èç¹ûµ±Ç°Ã»ÓĞÊı¾İµº£¬ÔòÅ×³öÒì³£
+        /// åˆ é™¤å½“å‰æ•°æ®å²›ï¼Œå¦‚æœå½“å‰æ²¡æœ‰æ•°æ®å²›ï¼Œåˆ™æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <returns></returns>
         IDataIsland DeleteDataIsland();
 
         /// <summary>
-        /// °ó¶¨ÒÑÓĞÊı¾İµºµ½ÔËĞĞÉÏÏÂÎÄ£¬²¢·µ»Ø¸ÃÊı¾İµº
+        /// ç»‘å®šå·²æœ‰æ•°æ®å²›åˆ°è¿è¡Œä¸Šä¸‹æ–‡ï¼Œå¹¶è¿”å›è¯¥æ•°æ®å²›
         /// </summary>
         /// <param name="dataIslandId"></param>
         /// <returns></returns>
         IDataIsland BindDataIsland(Comb dataIslandId);
 
         /// <summary>
-        /// ÊÇ·ñÓĞÊı¾İµº
+        /// æ˜¯å¦æœ‰æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
         bool HasDataIsland();
 
         /// <summary>
-        /// »ñÈ¡ÒÑ°ó¶¨µ½ÔËĞĞÉÏÏÂÎÄµÄÊı¾İµº£¬Ã»ÓĞÔòÅ×³öÒì³£
+        /// è·å–å·²ç»‘å®šåˆ°è¿è¡Œä¸Šä¸‹æ–‡çš„æ•°æ®å²›ï¼Œæ²¡æœ‰åˆ™æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <returns></returns>
         IDataIsland GetDataIsland();
 
         /// <summary>
-        /// È·±£ÔËĞĞÉÏÏÂÎÄµÄÊı¾İµº£¬²¢·µ»Ø£¨ÓĞÔò·µ»Ø£¬Ã»ÓĞÔò´´½¨²¢·µ»Ø£©
+        /// ç¡®ä¿è¿è¡Œä¸Šä¸‹æ–‡çš„æ•°æ®å²›ï¼Œå¹¶è¿”å›ï¼ˆæœ‰åˆ™è¿”å›ï¼Œæ²¡æœ‰åˆ™åˆ›å»ºå¹¶è¿”å›ï¼‰
         /// </summary>
         /// <returns></returns>
         IDataIsland EnsureDataIsland();
 
         /// <summary>
-        /// »ñÈ¡ÒÑ°ó¶¨µ½ÔËĞĞÉÏÏÂÎÄµÄÊı¾İµº£¬Ã»ÓĞÊ±·µ»Ø¿ÕÖµ
+        /// è·å–å·²ç»‘å®šåˆ°è¿è¡Œä¸Šä¸‹æ–‡çš„æ•°æ®å²›ï¼Œæ²¡æœ‰æ—¶è¿”å›ç©ºå€¼
         /// </summary>
         /// <returns></returns>
         IDataIsland NullSafeGetDataIsland();
 
         /// <summary>
-        /// ¼Ì³Ğµ±Ç°Êı¾İµºÎªÊÂÎñĞÍÊı¾İµº£»Èçµ±Ç°ÎŞÊı¾İµº£¬ÔòĞÂÔö¿ÕÊı¾İµº²¢¼Ì³Ğ¿ÕÊı¾İµºÎªÊÂÎñĞÍÊı¾İµº
+        /// ç»§æ‰¿å½“å‰æ•°æ®å²›ä¸ºäº‹åŠ¡å‹æ•°æ®å²›ï¼›å¦‚å½“å‰æ— æ•°æ®å²›ï¼Œåˆ™æ–°å¢ç©ºæ•°æ®å²›å¹¶ç»§æ‰¿ç©ºæ•°æ®å²›ä¸ºäº‹åŠ¡å‹æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
-        /// <remarks>¼Ì³Ğ³öµÄÊÂÎñĞÍÊı¾İµºÎª¿ÕÊı¾İµº£¬Ô­Êı¾İµºÎªÉÏÒ»²ã</remarks>
+        /// <remarks>ç»§æ‰¿å‡ºçš„äº‹åŠ¡å‹æ•°æ®å²›ä¸ºç©ºæ•°æ®å²›ï¼ŒåŸæ•°æ®å²›ä¸ºä¸Šä¸€å±‚</remarks>
         IDataIslandTransaction InheritDataIslandTransaction();
 
         /// <summary>
-        /// ×ª»»µ±Ç°Êı¾İµºÎªÊÂÎñĞÍÊı¾İµº£»Èçµ±Ç°ÎŞÊı¾İµº£¬ÔòĞÂ½¨Êı¾İµº²¢×ª»»ÎªÊÂÎñĞÍÊı¾İµº
+        /// è½¬æ¢å½“å‰æ•°æ®å²›ä¸ºäº‹åŠ¡å‹æ•°æ®å²›ï¼›å¦‚å½“å‰æ— æ•°æ®å²›ï¼Œåˆ™æ–°å»ºæ•°æ®å²›å¹¶è½¬æ¢ä¸ºäº‹åŠ¡å‹æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
-        /// <remarks>×ª»»³öµÄÊÂÎñĞÍÊı¾İµºÎªÔ­Êı¾İµºµÄÊı¾İ</remarks>
+        /// <remarks>è½¬æ¢å‡ºçš„äº‹åŠ¡å‹æ•°æ®å²›ä¸ºåŸæ•°æ®å²›çš„æ•°æ®</remarks>
         IDataIslandTransaction ConvertDataIslandTransaction();
 
         /// <summary>
-        /// Õ¹Æ½²¢±£´æµ±Ç°Êı¾İµº
+        /// å±•å¹³å¹¶ä¿å­˜å½“å‰æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
         IDataIsland SaveDataIsland();
 
         /// <summary>
-        /// Õ¹Æ½²¢±£´æµ±Ç°Êı¾İµº
+        /// å±•å¹³å¹¶ä¿å­˜å½“å‰æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
         Task<IDataIsland> SaveDataIslandAsync();

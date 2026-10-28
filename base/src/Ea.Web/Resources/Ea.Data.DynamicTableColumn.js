@@ -1,4 +1,4 @@
-﻿/**
+/**
 动态表格列基类
 @namespace Ea
 @class Ea.Data.DynamicTableColumn
@@ -9,7 +9,7 @@ Ea.Data.DynamicTableColumn = $.cls({
     // 构造函数
     main: function (options) {
         this.options = options;
-        //Ea.log(options);
+        //log.debug(options);
     },
 
     /**
@@ -96,6 +96,17 @@ Ea.Data.DynamicTableColumn = $.cls({
     active: function (dataId) {
         // 派生类实现具体功能
         //this.find(dataId).focus();
+    },
+
+    /**
+    指定数据行上的本列单元格是否可激活（即拥有可聚焦的编辑控件且当前可编辑）
+    @method isActivable
+    @param dataId {String} 数据Id
+    @return {Boolean} 是否可激活
+    */
+    isActivable: function (dataId) {
+        // 派生类按具体的编辑控件与可编辑状态实现
+        return false;
     },
 
     /**

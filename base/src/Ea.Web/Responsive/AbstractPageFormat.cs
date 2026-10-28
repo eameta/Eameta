@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -86,10 +86,11 @@ html, body{
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="root"></param>
         /// <param name="main"></param>
         /// <param name="pageStyle"></param>
         /// <param name="responder"></param>
-        public virtual void ProcessMain(IRunningContext runningContext, PageMain main, PageStyle pageStyle, Responder responder)
+        public virtual void ProcessMain(IRunningContext runningContext, PageRoot root, PageMain main, PageStyle pageStyle, Responder responder)
         {
             // 整高风格需要特殊处理头
             if ((pageStyle & PageStyle.Height100R) > 0)
@@ -112,6 +113,9 @@ html, body{
             {
                 main.AddCss("configurable");
             }
+
+            // 页面类型样式名
+            main.AddCss($"page-{mold.PageType}");
 
             // 
             if (mold.IsMultiple)

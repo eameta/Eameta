@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using System;
 using Ea.Expressive;
+using Ea.Meta;
 using Ea.Xml;
 
 namespace Ea.Data.Filling
@@ -77,5 +78,27 @@ namespace Ea.Data.Filling
                 return $"→ {TargetBfield.GetDesigningDisplayName(runningContext)} | {ModelComment}";
             }
         }
+
+        #region 分析模型的依赖情况
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            // 装填目标字段属强依赖：字段被删除后装填项无法工作，只能删除装填项
+            return Max((level, model), GetHardBfieldDependant(targetModel, TargetBfield));
+        }
+
+        #endregion
     }
 }

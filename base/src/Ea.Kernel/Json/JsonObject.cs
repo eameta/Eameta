@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -10,332 +10,498 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data;
+using Ea.Properties;
 using Ea.Xml;
 using System;
-using System.Buffers;
 using System.Collections.Generic;
-using System.IO;
-using System.Security.Cryptography;
+using System.Runtime.InteropServices;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Text.Unicode;
-using System.Xml;
 
 namespace Ea.Json
 {
     /// <summary>
     /// 
     /// </summary>
+    [XmlSerializable]
+    [Serializable]
     [TypeAbbreviation(nameof(JsonObject))]
-    public abstract class JsonObject : IXmlSerialization
+    [GuidAttribute("90d77403-77b8-4772-9c99-37e08499e274")] //0374d790b87772479c9937e08499e274
+    public sealed class JsonObject: JsonNode, IEnumerable<KeyValuePair<string, JsonNode>>
     {
+        private readonly Dictionary<string, JsonNode> dictionary = new Dictionary<string, JsonNode>();
+
         /// <summary>
         /// 
         /// </summary>
-        public string Comment
+        /// <param name="name"></param>
+        /// <param name="jsonObject"></param>
+        public JsonObject Set(string name, JsonNode jsonObject)
         {
-            get;
-            set;
+            ArgumentValidation.CheckEmpty(nameof(name), name);
+            dictionary[name] = jsonObject ?? new JsonValue(null);
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="jsonObject"></param>
+        /// <returns></returns>
+        public JsonObject Add(string name, JsonNode jsonObject)
+        {
+            ArgumentValidation.CheckEmpty(nameof(name), name);
+            dictionary.Add(name, jsonObject ?? new JsonValue(null));
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public JsonObject AddValue(string name, object value)
+        {
+            ArgumentValidation.CheckEmpty(nameof(name), name);
+            try
+            {
+                dictionary.Add(name, value is JsonNode ? (JsonNode) value : new JsonValue(value));
+            }
+            catch(ArgumentException ex)
+            {
+                throw new JsonException(Formatter.String(Resources.Ex_Ea_Data_Json_JsonDictionary_KeyIsExisted, name), ex);
+            }
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        public JsonObject AddValueIf(string name, object value, bool condition)
+        {
+            return condition ? AddValue(name, value) : this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <param name="conditionHandler"></param>
+        /// <returns></returns>
+        public JsonObject AddIf(string name, object value, Func<object, bool> conditionHandler)
+        {
+            return conditionHandler(value) ? AddValue(name, value) : this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public JsonObject AddValueIfNotNull(string name, object value)
+        {
+            return value == null ? this : AddValue(name, value);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public JsonObject AddValueIfNotNullOrEmpty(string name, string value)
+        {
+            return string.IsNullOrEmpty(value) ? this : AddValue(name, value);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public bool Remove(string name)
+        {
+            ArgumentValidation.CheckNull(nameof(name), name);
+            return dictionary.Remove(name);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private JsonNode Get(string name)
+        {
+            try
+            {
+                return dictionary[name];
+            }
+            catch (KeyNotFoundException ex)
+            {
+                throw new KeyNotFoundException(string.Format("Key \"{0}\" didn't be found.", name), ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取指定名称的值，并自动转换为目标类型（参照标准JSON库方式：数值互转、字符串与数值/布尔/日期/枚举互转、Guid/Comb/DataKey 文本解析、Base64 转字节数组等）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        /// <exception cref="KeyNotFoundException">指定名称不存在时抛出</exception>
+        /// <exception cref="InvalidCastException">指定名称对应的节点不是 JsonValue 时抛出</exception>
+        /// <exception cref="JsonException">值无法转换为目标类型时抛出（替代原 InvalidCastException）</exception>
+        public T GetValue<T>(string name)
+        {
+            ArgumentValidation.CheckNull(nameof(name), name);
+            // 类型转换委托给 JsonValue.GetValue<T>()
+            return Get<JsonValue>(name).GetValue<T>();
+        }
+
+        /// <summary>
+        /// 获取指定名称的值，并自动转换为目标类型；指定名称不存在时返回默认值。值为 null 时返回目标类型的默认值
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="name"></param>
+        /// <param name="_defaultValue"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidCastException">指定名称对应的节点不是 JsonValue 时抛出</exception>
+        /// <exception cref="JsonException">值无法转换为目标类型时抛出（替代原 InvalidCastException）</exception>
+        public T GetValue<T>(string name, T _defaultValue)
+        {
+            ArgumentValidation.CheckNull(nameof(name), name);
+            JsonNode valueObject;
+            if (dictionary.TryGetValue(name, out valueObject))
+            {
+                return valueObject.AsValue().GetValue<T>();
+            }
+            return _defaultValue;
+        }
+
+        /// <summary>
+        /// 尝试获取指定名称的值并转换为目标类型。
+        /// 键不存在、值为 null 或无法转换时均返回 false（参照标准JSON库的Try语义，不抛出异常）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool TryGetValue<T>(string name, out T value)
+        {
+            ArgumentValidation.CheckNull(nameof(name), name);
+            JsonNode valueObject;
+            if (dictionary.TryGetValue(name, out valueObject))
+            {
+                try
+                {
+                    return valueObject.AsValue().TryGetValue(out value);
+                }
+                catch (InvalidCastException)
+                {
+                    // 节点不是值节点，参照标准JSON库的Try语义返回false
+                    value = default(T);
+                    return false;
+                }
+            }
+
+            value = default(T);
+            return false;
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
+        /// <param name="name"></param>
         /// <returns></returns>
-        public T As<T>() where T : JsonObject
+        public T Get<T>(string name) where T : JsonNode
         {
-            return (T)this;
+            ArgumentValidation.CheckNull(nameof(name), name);
+            return (T) Get(name);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="names"></param>
+        /// <returns></returns>
+        public T Get<T>(params string[] names) where T: JsonNode
+        {
+            JsonNode result = GetImpl(this, names);
+            return (T)result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="jsonObject"></param>
+        /// <returns></returns>
+        public bool TryGet<T>(string name, out T jsonObject) where T: JsonNode
+        {
+            ArgumentValidation.CheckNull(nameof(name), name);
+
+            JsonNode result;
+            if (dictionary.TryGetValue(name, out result))
+            {
+                jsonObject = (T) result;
+                return true;
+            }
+
+            jsonObject = null;
+            return false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="jsonObject"></param>
+        /// <returns></returns>
+        public bool TryGet<T>(string[] names, out T jsonObject) where T : JsonNode
+        {
+            ArgumentValidation.CheckNull(nameof(names), names);
+            JsonNode result = NullSafeGetImpl(this, names);
+            if (result == null)
+            {
+                jsonObject = null;
+                return false;
+            }
+
+            jsonObject = (T)result;
+            return true;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="names"></param>
+        /// <returns></returns>
+        public JsonNode NullSafeGet(params string[] names)
+        {
+            return NullSafeGetImpl(this, names);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="names"></param>
+        /// <returns></returns>
+        public T NullSafeGet<T>(params string[] names) where T : JsonNode
+        {
+            JsonNode result = NullSafeGetImpl(this, names);
+            return result == null ? default(T) : (T)result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="root"></param>
+        /// <param name="names"></param>
+        /// <returns></returns>
+        private static JsonNode GetImpl(JsonObject root, string[] names)
+        {
+            JsonNode current = root;
+            foreach(string name in names)
+            {
+                current = current.AsObject()[name];
+                if(current == null)
+                {
+                    throw new JsonException(String.Format("Cannot find JsonNode by names \"{0}\" ({1}).", string.Join(Formatter.DOT, names), name));
+                }
+            }
+            return current;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="root"></param>
+        /// <param name="names"></param>
+        /// <returns></returns>
+        private static JsonNode NullSafeGetImpl(JsonObject root, string[] names)
+        {
+            JsonNode current = root;
+            foreach (string name in names)
+            {
+                if (!current.AsObject().TryGet(name, out current))
+                {
+                    // 找不到返回空
+                    return null;
+                }
+            }
+            return current;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public int Count
+        {
+            get { return dictionary.Count; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public JsonNode this[string name]
+        {
+            get
+            {
+                ArgumentValidation.CheckEmpty(nameof(name), name);
+                return dictionary[name];
+            }
+            set { Set(name, value); }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public bool ContainsKey(string name)
+        {
+            ArgumentValidation.CheckEmpty(nameof(name), name);
+            return dictionary.ContainsKey(name);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public ICollection<string> Keys
+        {
+            get { return dictionary.Keys; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public ICollection<JsonNode> Values
+        {
+            get { return dictionary.Values; }
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="reader"></param>
-        internal abstract void ReadJson(ref Utf8JsonReader reader);
+        internal override void ReadJson(ref Utf8JsonReader reader)
+        {
+            StringBuilder commentBuilder = new StringBuilder();
+            while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+            {
+                if (reader.TokenType == JsonTokenType.Comment)
+                {
+                    commentBuilder.Append(reader.GetComment());
+                    continue;
+                }
+
+                string name = reader.GetString();
+
+                reader.Read();
+                JsonNode value = InternalDeserialize(ref reader, commentBuilder.Length == 0 ? null : commentBuilder.ToString());
+                commentBuilder.Clear();
+
+                dictionary.Add(name, value);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="reader"></param>
+        internal override void ReadJson(ref StreamUtf8JsonReader reader)
+        {
+            StringBuilder commentBuilder = new StringBuilder();
+            while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+            {
+                if (reader.TokenType == JsonTokenType.Comment)
+                {
+                    commentBuilder.Append(reader.GetComment());
+                    continue;
+                }
+
+                string name = reader.GetString();
+
+                reader.Read();
+                JsonNode value = InternalDeserialize(ref reader, commentBuilder.Length == 0 ? null : commentBuilder.ToString());
+                commentBuilder.Clear();
+
+                dictionary.Add(name, value);
+            }
+        }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="writer"></param>
-        internal abstract void WriteJson(Utf8JsonWriter writer);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="reader"></param>
-        internal abstract void ReadJson(ref StreamUtf8JsonReader reader);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public override string ToString()
+        internal override void WriteJson(Utf8JsonWriter writer)
         {
-            JsonWriterOptions writerOptions = new()
+            writer.WriteStartObject();
+            if(!string.IsNullOrEmpty(Comment))
             {
-                Indented = false,
-                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            };
-            using MemoryStream ms = new();
-            using (Utf8JsonWriter writer = new Utf8JsonWriter(ms, writerOptions))
-            {
-                WriteJson(writer);
-                writer.Flush();
+                writer.WriteCommentValue(Comment);
             }
-            return Encoding.UTF8.GetString(ms.ToArray());
+            foreach(KeyValuePair<string, JsonNode> item in dictionary)
+            {
+                writer.WritePropertyName(JsonEncodedText.Encode(item.Key, System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping));
+                item.Value.WriteJson(writer);
+            }
+            writer.WriteEndObject();
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        public abstract JsonObject Clone();
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="target"></param>
-        public void CopyTo(JsonObject target)
+        public override JsonNode Clone()
         {
-            ArgumentValidation.CheckNull(nameof(target), target);
-            if (GetType() != target.GetType())
-            {
-                throw new NotSupportedException("JsonObject Type Not Match!");
-            }
-            InnerCopyTo(target);
+            JsonObject clone = new JsonObject();
+            InnerCopyTo(clone);
+            return clone;
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="target"></param>
-        protected abstract void InnerCopyTo(JsonObject target);
-
-        #region Xml序列化
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kernel"></param>
-        /// <param name="serializer"></param>
-        /// <param name="xmlClass"></param>
-        /// <param name="writer"></param>
-        /// <param name="tagName"></param>
-        /// <param name="instance"></param>
-        void IXmlSerialization.Serialize(Kernel kernel, XmlSerializer serializer, XmlClass xmlClass, XmlWriter writer, string tagName, object instance)
+        protected override void InnerCopyTo(JsonNode target)
         {
-            writer.WriteStartElement(tagName ?? xmlClass.Type.Name);
-            writer.WriteAttributeString(XmlClass.PROPERTY_TYPE_ID, Plain.Serialize(xmlClass.Id));
-            writer.WriteString(ToString());
-            writer.WriteEndElement();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kernel"></param>
-        /// <param name="deserializer"></param>
-        /// <param name="xmlClass"></param>
-        /// <param name="reader"></param>
-        /// <param name="instance"></param>
-        void IXmlSerialization.Deserialize(Kernel kernel, XmlDeserializer deserializer, XmlClass xmlClass, XmlReader reader, object instance)
-        {
-            string jsonString = reader.ReadString();
-            if (string.IsNullOrEmpty(jsonString))
+            JsonObject targetJson = (JsonObject) target;
+            foreach(KeyValuePair<string, JsonNode> pair in this)
             {
-                return;
+                targetJson.Add(pair.Key, pair.Value.Clone());
             }
-
-            JsonObject jsonObject = Deserialize(jsonString);
-            jsonObject.InnerCopyTo(this);
-            reader.ReadEndElement();
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="kernel"></param>
-        /// <param name="cloner"></param>
-        /// <param name="xmlClass"></param>
-        /// <param name="target"></param>
-        void IXmlSerialization.Clone(Kernel kernel, XmlCloner cloner, XmlClass xmlClass, object target)
-        {
-            JsonObject targetJsonObject = (JsonObject)target;
-            InnerCopyTo(targetJsonObject);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kernel"></param>
-        /// <param name="serializer"></param>
-        /// <param name="xmlClass"></param>
-        /// <param name="json"></param>
-        /// <param name="value"></param>
-        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonObject json, object value)
-        {
-            json.As<JsonDictionary>().Add("Json", ((JsonObject)value).Clone());
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kernel"></param>
-        /// <param name="deserializer"></param>
-        /// <param name="xmlClass"></param>
-        /// <param name="json"></param>
-        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonObject json)
-        {
-            json.As<JsonDictionary>().Get<JsonObject>("Json").InnerCopyTo(this);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kernel"></param>
-        /// <param name="xmlClassPool"></param>
-        /// <param name="target"></param>
-        void IXmlSerialization.FillSample(Kernel kernel, XmlClassPool xmlClassPool, object target)
-        {
-        }
-
-        #endregion
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="reader"></param>
-        /// <param name="comment"></param>
         /// <returns></returns>
-        internal static JsonObject InternalDeserialize(ref Utf8JsonReader reader, string comment)
+        IEnumerator<KeyValuePair<string, JsonNode>> IEnumerable<KeyValuePair<string, JsonNode>>.GetEnumerator()
         {
-            JsonObject jsonObject;
-            switch (reader.TokenType)
-            {
-                case JsonTokenType.StartArray:
-                    // 数组
-                    jsonObject = new JsonArray();
-                    break;
-
-                case JsonTokenType.StartObject:
-                    // 字典
-                    jsonObject = new JsonDictionary();
-                    break;
-
-                default:
-                    // 值
-                    jsonObject = new JsonValue();
-                    break;
-            }
-            jsonObject.Comment = comment;
-            jsonObject.ReadJson(ref reader);
-            return jsonObject;
+            return dictionary.GetEnumerator();
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="jsonString"></param>
-        /// <param name="maxDepth"></param>
         /// <returns></returns>
-        public static JsonObject Deserialize(string jsonString, int maxDepth = 64)
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
         {
-            ArgumentValidation.CheckEmpty(nameof(jsonString), jsonString);
-
-            byte[] jsonBytes = Encoding.UTF8.GetBytes(jsonString);
-            try
-            {
-                Utf8JsonReader reader = new Utf8JsonReader(jsonBytes,
-                    new JsonReaderOptions() { MaxDepth = maxDepth, AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Allow });
-
-                StringBuilder commentBuilder = new StringBuilder();
-                while (reader.Read() && reader.TokenType == JsonTokenType.Comment)
-                {
-                    commentBuilder.Append(reader.GetComment());
-                }
-
-                // 格式异常
-                if (reader.TokenType == JsonTokenType.None)
-                {
-                    throw new JsonException(jsonString);
-                }
-
-                return InternalDeserialize(ref reader, commentBuilder.Length == 0 ? null : commentBuilder.ToString());
-            }
-            catch (Exception ex)
-            {
-                throw new JsonException(jsonString, ex);
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="reader"></param>
-        /// <param name="comment"></param>
-        /// <returns></returns>
-        internal static JsonObject InternalDeserialize(ref StreamUtf8JsonReader reader, string comment)
-        {
-            JsonObject jsonObject;
-            switch (reader.TokenType)
-            {
-                case JsonTokenType.StartArray:
-                    // 数组
-                    jsonObject = new JsonArray();
-                    break;
-
-                case JsonTokenType.StartObject:
-                    // 字典
-                    jsonObject = new JsonDictionary();
-                    break;
-
-                default:
-                    // 值
-                    jsonObject = new JsonValue();
-                    break;
-            }
-            jsonObject.Comment = comment;
-            jsonObject.ReadJson(ref reader);
-            return jsonObject;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="inStream"></param>
-        /// <param name="maxDepth"></param>
-        /// <param name="bufferSize"></param>
-        /// <returns></returns>
-        public static JsonObject Deserialize(Stream inStream, int maxDepth = 64, int bufferSize = 1024 * 16)
-        {
-            ArgumentValidation.CheckNull(nameof(inStream), inStream);
-            ArgumentValidation.CheckRange(nameof(bufferSize), bufferSize, 1, int.MaxValue);
-
-            try
-            {
-                StreamUtf8JsonReader reader = new StreamUtf8JsonReader(inStream,
-                    new JsonReaderOptions() { MaxDepth = maxDepth, AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Allow }, bufferSize);
-
-                StringBuilder commentBuilder = new StringBuilder();
-                while (reader.Read() && reader.TokenType == JsonTokenType.Comment)
-                {
-                    commentBuilder.Append(reader.GetComment());
-                }
-
-                // 格式异常
-                if (reader.TokenType == JsonTokenType.None)
-                {
-                    throw new JsonException("");
-                }
-
-                return InternalDeserialize(ref reader, commentBuilder.Length == 0 ? null : commentBuilder.ToString());
-            }
-            catch (Exception ex)
-            {
-                throw new JsonException("", ex);
-            }
+            return dictionary.GetEnumerator();
         }
     }
 }

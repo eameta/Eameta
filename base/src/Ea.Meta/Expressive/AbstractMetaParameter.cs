@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,11 +9,6 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Globalization;
-using System.Text;
 using Ea.Authorization;
 using Ea.Collections;
 using Ea.Customization;
@@ -21,6 +16,12 @@ using Ea.Data;
 using Ea.Globalization;
 using Ea.Web.UI;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Runtime.InteropServices;
+using System.Text;
 
 namespace Ea.Expressive
 {
@@ -62,6 +63,7 @@ namespace Ea.Expressive
     /// <summary>
     /// 
     /// </summary>
+    [GuidAttribute("5322a303-720e-4f82-b732-69c826ae7775")] //03a322530e72824fb73269c826ae7775
     public abstract class AbstractMetaParameter: PrimaryMetaModelWithDisplayNameCombIdentified, IParameter
     {
         /// <summary>
@@ -229,6 +231,16 @@ namespace Ea.Expressive
         public virtual string GetValueDisplayText(IRunningContext runningContext, ExpressionContext expressionContext)
         {
             return runningContext.Kernel.Plain.Serialize(GetValue(runningContext, expressionContext));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public virtual string GetDefaultValueDisplayText(IRunningContext runningContext)
+        {
+            return runningContext.Kernel.Plain.Serialize(GetDefaultValue(runningContext));
         }
 
         /// <summary>

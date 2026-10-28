@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,43 +21,43 @@ namespace Ea.Logging
     public enum LogLevel
     {
         /// <summary>
-        /// 全部关闭
+        /// 鍏ㄩ儴鍏抽棴
         /// </summary>
 // ReSharper disable InconsistentNaming
         OFF = 255,
 // ReSharper restore InconsistentNaming
         /// <summary>
-        /// 致命
+        /// 鑷村懡
         /// </summary>
 // ReSharper disable InconsistentNaming
         FATAL = 5,
 // ReSharper restore InconsistentNaming
         /// <summary>
-        /// 错误
+        /// 閿欒
         /// </summary>
 // ReSharper disable InconsistentNaming
         ERROR = 4,
 // ReSharper restore InconsistentNaming
         /// <summary>
-        /// 警告
+        /// 璀﹀憡
         /// </summary>
 // ReSharper disable InconsistentNaming
         WARN = 3,
 // ReSharper restore InconsistentNaming
         /// <summary>
-        /// 信息
+        /// 淇℃伅
         /// </summary>
 // ReSharper disable InconsistentNaming
         INFO = 2,
 // ReSharper restore InconsistentNaming
         /// <summary>
-        /// 调试
+        /// 璋冭瘯
         /// </summary>
 // ReSharper disable InconsistentNaming
         DEBUG = 1,
 // ReSharper restore InconsistentNaming
         /// <summary>
-        /// 全部打开
+        /// 鍏ㄩ儴鎵撳紑
         /// </summary>
 // ReSharper disable InconsistentNaming
         ALL = 0

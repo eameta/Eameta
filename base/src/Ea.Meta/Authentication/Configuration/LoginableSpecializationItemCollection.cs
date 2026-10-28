@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -23,6 +23,7 @@ namespace Ea.Authentication.Configuration
     {
         private readonly LoginableSpecialization owner;
         private readonly Dictionary<Comb, LoginableSpecializationItem> dictionary = new Dictionary<Comb, LoginableSpecializationItem>();
+        private readonly Dictionary<DataKey, LoginableSpecializationItem> userKeys = new Dictionary<DataKey, LoginableSpecializationItem>();
 
         /// <summary>
         /// 
@@ -49,6 +50,10 @@ namespace Ea.Authentication.Configuration
         {
             ArgumentValidation.CheckNull(nameof(item), item);
             dictionary.Add(item.LoginableId, item);
+            if (!item.UserKey.IsEmpty)
+            {
+                userKeys.Add(item.UserKey, item);
+            }
         }
 
         /// <summary>
@@ -70,6 +75,27 @@ namespace Ea.Authentication.Configuration
         public bool TryGet(Comb loginableId, out LoginableSpecializationItem item)
         {
             return dictionary.TryGetValue(loginableId, out item);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userKey"></param>
+        /// <returns></returns>
+        public LoginableSpecializationItem Get(DataKey userKey)
+        {
+            return userKeys[userKey];
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userKey"></param>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        public bool TryGet(DataKey userKey, out LoginableSpecializationItem item)
+        {
+            return userKeys.TryGetValue(userKey, out item);
         }
 
         /// <summary>

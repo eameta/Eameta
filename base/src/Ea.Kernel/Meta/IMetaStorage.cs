@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,17 +16,17 @@ using Ea.Data;
 namespace Ea.Meta
 {
     /// <summary>
-    /// ÔªÊı¾İ´æ´¢Æ÷
+    /// å…ƒæ•°æ®å­˜å‚¨å™¨
     /// </summary>
     public interface IMetaStorage
     {
         /// <summary>
-        /// ´æ´¢ÀàĞÍ
+        /// å­˜å‚¨ç±»å‹
         /// </summary>
         MetaStoreType Type { get; }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶µÄÔªÊı¾İÏî£¬ÕÒ²»µ½Ê±Å×³öÒì³£
+        /// è·å–æŒ‡å®šè·¯å¾„çš„å…ƒæ•°æ®é¡¹ï¼Œæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -35,7 +35,7 @@ namespace Ea.Meta
         MetaItem Get(IRunningContext runningContext, string metaPath, bool lazyLoad);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨IdµÄÔªÊı¾İ
+        /// è·å–æŒ‡å®šIdçš„å…ƒæ•°æ®
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaId"></param>
@@ -43,26 +43,26 @@ namespace Ea.Meta
         MetaItem Get(IRunningContext runningContext, Comb metaId);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨ÔªÊı¾İIdµÄÖ¸¶¨°æ±¾µÄÉÏÒ»°æ±¾
+        /// è·å–æŒ‡å®šå…ƒæ•°æ®Idçš„æŒ‡å®šç‰ˆæœ¬çš„ä¸Šä¸€ç‰ˆæœ¬
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaId"></param>
-        /// <param name="version">°æ±¾</param>
+        /// <param name="version">ç‰ˆæœ¬</param>
         /// <returns></returns>
         MetaItem GetPrevious(IRunningContext runningContext, Comb metaId, long version);
 
         /// <summary>
-        /// ²éÕÒÖ¸¶¨Â·¾¶ÏÂÊÇ·ñ´æÔÚÔªÊı¾İÏî
+        /// æŸ¥æ‰¾æŒ‡å®šè·¯å¾„ä¸‹æ˜¯å¦å­˜åœ¨å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
         /// <param name="searchDepth"></param>
-        /// <param name="excludeSelf">ÊÇ·ñ°üº¬ÏÂ¼¶ÔªÊı¾İÏî</param>
+        /// <param name="excludeSelf">æ˜¯å¦åŒ…å«ä¸‹çº§å…ƒæ•°æ®é¡¹</param>
         /// <returns></returns>
         bool Contains(IRunningContext runningContext, string metaPath, MetaSearchDepth searchDepth, bool excludeSelf);
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Ö¸¶¨Â·¾¶ÏÂµÄÔªÊı¾İÏî
+        /// å°è¯•è·å–æŒ‡å®šè·¯å¾„ä¸‹çš„å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -72,7 +72,7 @@ namespace Ea.Meta
         bool TryGet(IRunningContext runningContext, string metaPath, bool lazyLoad, out MetaItem metaItem);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶ÏÂ·ûºÏËÑË÷Ìõ¼şµÄËùÓĞÔªÊı¾İÏî
+        /// è·å–æŒ‡å®šè·¯å¾„ä¸‹ç¬¦åˆæœç´¢æ¡ä»¶çš„æ‰€æœ‰å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -84,7 +84,7 @@ namespace Ea.Meta
         ICollection<MetaItem> GetAll(IRunningContext runningContext, string metaPath, MetaSearchDepth searchDepth, bool excludeSelf, PagingInfo pagingInfo, bool lazyLoad);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶ÏÂ·ûºÏËÑË÷Ìõ¼şµÄËùÓĞÔªÊı¾İÏî
+        /// è·å–æŒ‡å®šè·¯å¾„ä¸‹ç¬¦åˆæœç´¢æ¡ä»¶çš„æ‰€æœ‰å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -95,7 +95,7 @@ namespace Ea.Meta
         /// <returns></returns>
         ICollection<MetaItem> GetAll(IRunningContext runningContext, string metaPath, MetaSearchDepth searchDepth, bool excludeSelf, ref PagingInfo pagingInfo, bool lazyLoad);
 
-        #region ÈÕÖ¾
+        #region æ—¥å¿—
 
         /// <summary>
         /// 
@@ -133,13 +133,13 @@ namespace Ea.Meta
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="id">ÀúÊ·°æ±¾Id£¨×¢Òâ²»ÊÇMetaId£©</param>
+        /// <param name="id">å†å²ç‰ˆæœ¬Idï¼ˆæ³¨æ„ä¸æ˜¯MetaIdï¼‰</param>
         /// <returns></returns>
         MetaItem GetHistoryItem(IRunningContext runningContext, Comb id);
 
         #endregion
 
-        #region ³¢ÊÔ»ñÈ¡ÔªÊı¾İ×ÊÔ´Ïî
+        #region å°è¯•è·å–å…ƒæ•°æ®èµ„æºé¡¹
 
         /// <summary>
         /// 
@@ -153,7 +153,7 @@ namespace Ea.Meta
         List<MetaItem> GetResources(IRunningContext runningContext, string metaPath, bool excludeSelf, MetaSearchDepth searchDepth, int lcid);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶µÄÔªÊı¾İ×ÊÔ´Ïî£¬ÕÒ²»µ½Ê±Å×³öÒì³£
+        /// è·å–æŒ‡å®šè·¯å¾„çš„å…ƒæ•°æ®èµ„æºé¡¹ï¼Œæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -172,20 +172,20 @@ namespace Ea.Meta
         List<string> GetNextLevels(IRunningContext runningContext, string current);
 
         /// <summary>
-        /// »ñÈ¡ÔªÊı¾İÏî×ÜÊıÁ¿
+        /// è·å–å…ƒæ•°æ®é¡¹æ€»æ•°é‡
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
         int GetTotal(IRunningContext runningContext);
 
         /// <summary>
-        /// Çå³ıËùÓĞÔªÊı¾İÏî
+        /// æ¸…é™¤æ‰€æœ‰å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         void Clear(IRunningContext runningContext);
 
         /// <summary>
-        /// »ñÈ¡ÔªÊı¾İ½ÚµãµÄHashÖµ£¨¸ÃhashÖµ°üº¬ÁË½Úµã±¾Éí¼°ÏÂ¼¶µÄËùÓĞ±ä»¯£©
+        /// è·å–å…ƒæ•°æ®èŠ‚ç‚¹çš„Hashå€¼ï¼ˆè¯¥hashå€¼åŒ…å«äº†èŠ‚ç‚¹æœ¬èº«åŠä¸‹çº§çš„æ‰€æœ‰å˜åŒ–ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -193,14 +193,14 @@ namespace Ea.Meta
         string GetNodeHash(IRunningContext runningContext, string metaPath);
 
         /// <summary>
-        /// »ñÈ¡×î¸ß°æ±¾ºÅ
+        /// è·å–æœ€é«˜ç‰ˆæœ¬å·
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
         long GetMaxVersion(IRunningContext runningContext);
 
         /// <summary>
-        /// ÂÖÑ¯Êı¾İºÍ×ÊÔ´£¨ÓÃÓÚÔªÊı¾İµ¼³ö£©
+        /// è½®è¯¢æ•°æ®å’Œèµ„æºï¼ˆç”¨äºå…ƒæ•°æ®å¯¼å‡ºï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="pagingInfo"></param>
@@ -215,7 +215,7 @@ namespace Ea.Meta
         ICommand CreateSetCommand(MetaItem metaItem);
 
         /// <summary>
-        /// ´´½¨ÔªÊı¾İÉ¾³ıÃüÁî£¨É¾³ıÔªÊı¾İ±¾ÉíÒÔ¼°¸½Êô×ÊÔ´£©
+        /// åˆ›å»ºå…ƒæ•°æ®åˆ é™¤å‘½ä»¤ï¼ˆåˆ é™¤å…ƒæ•°æ®æœ¬èº«ä»¥åŠé™„å±èµ„æºï¼‰
         /// </summary>
         /// <param name="metaItem"></param>
         /// <returns></returns>
@@ -234,5 +234,89 @@ namespace Ea.Meta
         /// </summary>
         /// <param name="enumerable"></param>
         ICommand CreateBatchAdd(IEnumerable<MetaItem> enumerable);
+
+        #region å˜æ›´äº‹åŠ¡
+
+        /// <summary>
+        /// å¼€å¯å…ƒæ•°æ®å˜æ›´äº‹åŠ¡ï¼ˆä¸€æ¬¡æ‰¹é‡ä¿®æ”¹å…ƒæ•°æ®çš„ä»»åŠ¡å¯¹åº”ä¸€ä¸ªäº‹åŠ¡ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="comment">ä»»åŠ¡æè¿°</param>
+        /// <returns></returns>
+        MetaTransaction BeginChangeTransaction(IRunningContext runningContext, string comment);
+
+        /// <summary>
+        /// è·å–æŒ‡å®šæ ‡è¯†çš„å˜æ›´äº‹åŠ¡ï¼ˆæ‰¾ä¸åˆ°æ—¶è¿”å›ç©ºå€¼ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        MetaTransaction GetChangeTransaction(IRunningContext runningContext, Comb transactionId);
+
+        /// <summary>
+        /// è·å–æŒ‡å®šçŠ¶æ€çš„å˜æ›´äº‹åŠ¡é›†åˆ
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="status">çŠ¶æ€ï¼Œä¸ºç©ºæ—¶è¿”å›å…¨éƒ¨</param>
+        /// <returns></returns>
+        ICollection<MetaTransaction> GetChangeTransactions(IRunningContext runningContext, MetaTransactionStatus? status);
+
+        /// <summary>
+        /// å°è¯•å ç”¨ï¼ˆé”å®šï¼‰æŒ‡å®šè·¯å¾„çš„å…ƒæ•°æ®é¡¹
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        /// <param name="metaPath"></param>
+        /// <param name="occupiedBy">å ç”¨å¤±è´¥æ—¶è¿”å›å ç”¨æ–¹ä¿¡æ¯</param>
+        /// <returns></returns>
+        bool TryOccupy(IRunningContext runningContext, Comb transactionId, string metaPath, out MetaTransactionItem occupiedBy);
+
+        /// <summary>
+        /// æŸ¥æ‰¾æŒ‡å®šè·¯å¾„å½“å‰çš„æœ‰æ•ˆå ç”¨ï¼ˆè¢«æ´»è·ƒäº‹åŠ¡é”å®šçš„ä¿¡æ¯ï¼‰ï¼Œæœªè¢«å ç”¨æ—¶è¿”å›ç©ºå€¼
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="metaPath"></param>
+        /// <returns></returns>
+        MetaTransactionItem FindOccupation(IRunningContext runningContext, string metaPath);
+
+        /// <summary>
+        /// è·å–æŒ‡å®šäº‹åŠ¡çš„æš‚å­˜ï¼ˆä¿®è®¢ä¸­ï¼‰å†…å®¹ï¼ˆæ¯ä¸ªè·¯å¾„å–æœ€æ–°ç‰ˆæœ¬ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        List<MetaItem> GetStagedItems(IRunningContext runningContext, Comb transactionId);
+
+        /// <summary>
+        /// æäº¤å˜æ›´äº‹åŠ¡ï¼ˆæŠŠæš‚å­˜å†…å®¹ä¸€æ¬¡æ€§å†™å…¥æ­£å¼ç‰ˆæœ¬ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        void CommitChangeTransaction(IRunningContext runningContext, Comb transactionId);
+
+        /// <summary>
+        /// æ”¾å¼ƒå˜æ›´äº‹åŠ¡ï¼ˆä¸¢å¼ƒæš‚å­˜å†…å®¹å¹¶é‡Šæ”¾å ç”¨ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        void AbandonChangeTransaction(IRunningContext runningContext, Comb transactionId);
+
+        /// <summary>
+        /// åˆ›å»ºäº‹åŠ¡å†…è®¾ç½®å…ƒæ•°æ®é¡¹çš„å‘½ä»¤ï¼ˆä¿®æ”¹ç»“æœä¿å­˜ä¸ºæš‚å­˜å†…å®¹ï¼‰
+        /// </summary>
+        /// <param name="metaItem"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        ICommand CreateSetTransactionCommand(MetaItem metaItem, Comb transactionId);
+
+        /// <summary>
+        /// åˆ›å»ºäº‹åŠ¡å†…åˆ é™¤å…ƒæ•°æ®é¡¹çš„å‘½ä»¤ï¼ˆåˆ é™¤ç»“æœä¿å­˜ä¸ºæš‚å­˜å†…å®¹ï¼‰
+        /// </summary>
+        /// <param name="metaItem"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        ICommand CreateDeleteTransactionCommand(MetaItem metaItem, Comb transactionId);
+
+        #endregion
     }
 }

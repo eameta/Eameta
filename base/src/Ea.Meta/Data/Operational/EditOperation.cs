@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,6 +13,7 @@ using Ea.Acting;
 using Ea.Data.Expressive;
 using Ea.Data.FileStoring;
 using Ea.Data.Island;
+using Ea.Meta;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -227,5 +228,54 @@ namespace Ea.Data.Operational
                 RecursiveExcludeUninputable(runningContext, child);
             }
         }
+
+        #region 模型方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            if (targetModel is Bfield targetBfield)
+            {
+                if (Writables.IsDependsOn(targetBfield))
+                {
+                    return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), this);
+                }
+            }
+
+            (MetaModelDependentLevel level2, IMetaModel model2) = (MetaModelDependentLevel.None, this);
+            if (!Prefilling.IsEmpty)
+            {
+                (level2, model2) = ((ISecondaryMetaModel)Prefilling).ParseDependant(runningContext, targetModel);
+                if (level2 == MetaModelDependentLevel.Strong)
+                {
+                    return (level2, model2);
+                }
+            }
+
+            (MetaModelDependentLevel level3, IMetaModel model3) = (MetaModelDependentLevel.None, this);
+            if (!Postfilling.IsEmpty)
+            {
+                (level3, model3) = ((ISecondaryMetaModel)Postfilling).ParseDependant(runningContext, targetModel);
+                if (level3 == MetaModelDependentLevel.Strong)
+                {
+                    return (level3, model3);
+                }
+            }
+
+            return Max((level, model), (level2, model2), (level3, model3));
+        }
+
+        #endregion
     }
 }

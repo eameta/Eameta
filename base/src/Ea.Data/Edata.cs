@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,7 +26,7 @@ using Ea.Data.Primitive;
 namespace Ea.Data
 {
     /// <summary>
-    /// ÊµÌåÊı¾İ£¨ÓÉÊµÌåÄ£ĞÍÃèÊöµÄÊı¾İ£©
+    /// å®ä½“æ•°æ®ï¼ˆç”±å®ä½“æ¨¡å‹æè¿°çš„æ•°æ®ï¼‰
     /// </summary>
     [DataItemResource]
     [DebuggerDisplay("{GetType().Name,nq} {" + nameof(EntityName) + ",nq} {" + nameof(EntitySn) + "} {" + nameof(Status) + ",nq}")]
@@ -107,7 +107,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊµÌåÃû
+        /// å®ä½“å
         /// </summary>
         public string EntityName
         {
@@ -115,7 +115,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊµÌå±àºÅ
+        /// å®ä½“ç¼–å·
         /// </summary>
         public int EntitySn
         {
@@ -123,7 +123,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Êı¾İ×´Ì¬
+        /// æ•°æ®çŠ¶æ€
         /// </summary>
         public DataStatus Status
         {
@@ -132,7 +132,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÉèÖÃÊı¾İ×´Ì¬
+        /// è®¾ç½®æ•°æ®çŠ¶æ€
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -143,7 +143,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÒÑÖ´ĞĞ³Ö¾Ã»¯
+        /// å·²æ‰§è¡ŒæŒä¹…åŒ–
         /// </summary>
         public bool Saved
         {
@@ -169,7 +169,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ËùÊôÊµÌåÄ£ĞÍ
+        /// æ‰€å±å®ä½“æ¨¡å‹
         /// </summary>
         public Entity Entity
         {
@@ -199,7 +199,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»±êÊ¶
+        /// å”¯ä¸€æ ‡è¯†
         /// </summary>
         public DataKey DataKey
         {
@@ -207,7 +207,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÉèÖÃ±êÊ¶
+        /// è®¾ç½®æ ‡è¯†
         /// </summary>
         /// <param name="id"></param>
         public void SetId(Comb id)
@@ -248,7 +248,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡±êÖ¾
+        /// è·å–æ ‡å¿—
         /// </summary>
         /// <param name="kernel"></param>
         /// <returns></returns>
@@ -256,7 +256,7 @@ namespace Ea.Data
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
 
-            // Ö±½Ó»ñÈ¡±êÖ¾
+            // ç›´æ¥è·å–æ ‡å¿—
             if (Entity.HasTokenField)
             {
                 return kernel.Plain.Serialize(this[Entity.TokenField]);
@@ -271,7 +271,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ë÷ÒıÆ÷£¬Ìá¹©¶ÔÊı¾İÀàÊôĞÔµÄÍ¨ÓÃ´æÈ¡·½·¨
+        /// ç´¢å¼•å™¨ï¼Œæä¾›å¯¹æ•°æ®ç±»å±æ€§çš„é€šç”¨å­˜å–æ–¹æ³•
         /// </summary>
         public object this[string fieldName]
         {
@@ -280,7 +280,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ë÷ÒıÆ÷£¬Ìá¹©¶ÔÊı¾İÀàÊôĞÔµÄÍ¨ÓÃ´æÈ¡·½·¨
+        /// ç´¢å¼•å™¨ï¼Œæä¾›å¯¹æ•°æ®ç±»å±æ€§çš„é€šç”¨å­˜å–æ–¹æ³•
         /// </summary>
         /// <param name="fieldIndex"></param>
         /// <returns></returns>
@@ -297,52 +297,129 @@ namespace Ea.Data
         {
             get
             {
-                // ´¦Àí³¤ÎÄ±¾µÄ¿ÕÒıÓÃ×÷Îª¿Õ×Ö·û´®´¦ÀíµÄÇé¿ö
+                // å¤„ç†é•¿æ–‡æœ¬çš„ç©ºå¼•ç”¨ä½œä¸ºç©ºå­—ç¬¦ä¸²å¤„ç†çš„æƒ…å†µ
                 return _internal[field.Index] ?? field.DataType.EmptyValue;
             }
             set
             {
-                if (value == null)
-                {
-                    if (field.Nullable)
-                    {
-                        value = null;
-                    }
-                    else
-                    {
-                        value = field.InitialObjectValue;
-                    }
-                }
-                else
-                {
-                    if (field.DataType is StringType && !field.IsLob)
-                    {
-                        string valueString = (string)value;
-                        if (field.IsTrim)
-                        {
-                            valueString = valueString.Trim();
-                        }
-                        if (field.CharInputFilter != null)
-                        {
-                            valueString = field.FilterChars(valueString);
-                        }
-                        value = valueString;
-                    }
-                    value = field.DataType.Regular(value);
-                }
+                object normalizedValue = NormalizeValue(field, value);
+                SetValue(field, normalizedValue);
 
-                try
+                // åŒæ­¥å­˜å‚¨å­—æ®µï¼šå­—æ®µçš„å€¼åŒæ­¥è®¾ç½®åˆ°å…³è”å­—æ®µï¼ˆå…³è”å­—æ®µä¸å¯è¾“å…¥ï¼Œè§ BfieldInputableServiceï¼‰
+                EntityField linkedField = field.LinkedField;
+                if (linkedField != null)
                 {
-                    _internal[field.Index] = value;
-                }
-                catch(Exception ex)
-                {
-                    throw new EntityException($"Fail to set value of field {EntityName}.{field.Name}.", ex);
+                    SetValue(linkedField, NormalizeLinkedValue(linkedField, normalizedValue));
                 }
             }
         }
 
-        #region ¸÷ÖÖÇ¿ÀàĞÍÈ¡Öµ
+        /// <summary>
+        /// è§„èŒƒåŒ–å­—æ®µå€¼
+        /// </summary>
+        /// <param name="field"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static object NormalizeValue(EntityField field, object value)
+        {
+            if (value == null)
+            {
+                return field.Nullable ? null : field.InitialObjectValue;
+            }
+
+            if (field.DataType is StringType && !field.IsLob)
+            {
+                string valueString = (string)value;
+                if (field.IsTrim)
+                {
+                    valueString = valueString.Trim();
+                }
+                if (field.CharInputFilter != null)
+                {
+                    valueString = field.FilterChars(valueString);
+                }
+                value = valueString;
+            }
+
+            return field.DataType.Regular(value, field.EffectiveRounding);
+        }
+
+        /// <summary>
+        /// è®¡ç®—åŒæ­¥å­˜å‚¨å­—æ®µçš„å€¼ï¼ˆæœ¬åœ°æ—¶é—´ä¸ç»å¯¹æ—¶é—´ä¹‹é—´æŒ‰æœ¬æœºæ—¶åŒºäº’è½¬ï¼‰
+        /// </summary>
+        /// <param name="linkedField">åŒæ­¥å­˜å‚¨çš„å®ä½“å­—æ®µ</param>
+        /// <param name="value">æºå­—æ®µè§„èŒƒåŒ–åçš„å€¼</param>
+        /// <returns></returns>
+        private static object NormalizeLinkedValue(EntityField linkedField, object value)
+        {
+            // æœ¬åœ°æ—¶é—´ â†’ ç»å¯¹æ—¶é—´
+            // æ­¤å¤„ä¸èƒ½å†ç”¨ Regular è§„èŒƒåŒ–ï¼Œå¦åˆ™ DateTimeOffsetType ä¼šå°†æ—¶åŒºåç§»å½’é›¶ï¼Œæ— æ³•å†è¿˜åŸä¸ºæœ¬åœ°æ—¶é—´
+            if (value is DateTime dateTime && linkedField.DataType is DateTimeOffsetType)
+            {
+                return CreateDateTimeOffset(dateTime);
+            }
+
+            // ç»å¯¹æ—¶é—´ â†’ æœ¬åœ°æ—¶é—´
+            if (value is DateTimeOffset dateTimeOffset && linkedField.DataType is DateTimeType)
+            {
+                return NormalizeValue(linkedField, GetLocalDateTime(dateTimeOffset));
+            }
+
+            return NormalizeValue(linkedField, value);
+        }
+
+        /// <summary>
+        /// æœ¬åœ°æ—¶é—´è½¬æ¢ä¸ºç»å¯¹æ—¶é—´ï¼ˆæŒ‰æœ¬æœºæ—¶åŒºè¡¥åç§»ï¼Œè¶…å‡º DateTimeOffset å€¼åŸŸæ—¶æŒ‰é›¶åç§»ï¼‰
+        /// </summary>
+        /// <param name="dateTime"></param>
+        /// <returns></returns>
+        private static DateTimeOffset CreateDateTimeOffset(DateTime dateTime)
+        {
+            try
+            {
+                return new DateTimeOffset(dateTime);
+            }
+            catch (ArgumentException)
+            {
+                return new DateTimeOffset(DateTime.SpecifyKind(dateTime, DateTimeKind.Unspecified), TimeSpan.Zero);
+            }
+        }
+
+        /// <summary>
+        /// ç»å¯¹æ—¶é—´è½¬æ¢ä¸ºæœ¬åœ°æ—¶é—´ï¼ˆè¶…å‡º DateTime å€¼åŸŸæ—¶æŒ‰é›¶åç§»å–å¢™ä¸Šæ—¶é—´ï¼‰
+        /// </summary>
+        /// <param name="dateTimeOffset"></param>
+        /// <returns></returns>
+        private static DateTime GetLocalDateTime(DateTimeOffset dateTimeOffset)
+        {
+            try
+            {
+                return dateTimeOffset.LocalDateTime;
+            }
+            catch (ArgumentException)
+            {
+                return DateTime.SpecifyKind(dateTimeOffset.DateTime, DateTimeKind.Local);
+            }
+        }
+
+        /// <summary>
+        /// è®¾ç½®å­—æ®µå€¼
+        /// </summary>
+        /// <param name="field"></param>
+        /// <param name="value"></param>
+        private void SetValue(EntityField field, object value)
+        {
+            try
+            {
+                _internal[field.Index] = value;
+            }
+            catch(Exception ex)
+            {
+                throw new EntityException($"Fail to set value of field {EntityName}.{field.Name}.", ex);
+            }
+        }
+
+        #region å„ç§å¼ºç±»å‹å–å€¼
 
         /// <summary>
         /// 
@@ -354,7 +431,23 @@ namespace Ea.Data
         {
             try
             {
-                return (T) _internal[field.Index];
+                object value = _internal[field.Index];
+                if (value is T result)
+                {
+                    return result;
+                }
+
+                // å…¼å®¹ DateTime / DateTimeOffset çš„å­˜å‚¨ç±»å‹ä¸ç›®æ ‡ç±»å‹ä¸ä¸€è‡´ï¼ˆç±»å‹è¿ç§»è¿‡æ¸¡æœŸï¼‰
+                if (typeof(T) == typeof(DateTimeOffset) && value is DateTime dateTime)
+                {
+                    return (T)(object)DateTimeUtil.ToDateTimeOffset(dateTime);
+                }
+                if (typeof(T) == typeof(DateTime) && value is DateTimeOffset dateTimeOffset)
+                {
+                    return (T)(object)dateTimeOffset.LocalDateTime;
+                }
+
+                return (T)value;
             }
             catch(Exception ex)
             {
@@ -382,6 +475,17 @@ namespace Ea.Data
         {
             ArgumentValidation.CheckNull(nameof(fieldName), fieldName);
             return GetValue<Comb>(fieldName);
+        }
+
+        /// <summary>
+        /// å­—æ®µæ˜¯å¦å·²è¢«æ˜¾å¼è®¾ç½®è¿‡ï¼ˆåŒºåˆ«äºè¯»å–æ—¶è¿”å› EmptyValue çš„â€œä»æœªè®¾ç½®â€ï¼‰
+        /// </summary>
+        /// <param name="fieldName"></param>
+        /// <returns></returns>
+        public bool IsFieldSet(string fieldName)
+        {
+            ArgumentValidation.CheckNull(nameof(fieldName), fieldName);
+            return _internal[Entity.Fields[fieldName].Index] != null;
         }
 
         /// <summary>
@@ -553,6 +657,31 @@ namespace Ea.Data
         /// </summary>
         /// <param name="fieldName"></param>
         /// <returns></returns>
+        public DateOnly GetDate(string fieldName)
+        {
+            ArgumentValidation.CheckNull(nameof(fieldName), fieldName);
+            return GetValue<DateOnly>(fieldName);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="field"></param>
+        /// <returns></returns>
+        public DateOnly GetDate(EntityField field)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(field);
+            Debug.Assert(field.Parent == entity);
+#endif
+            return GetValue<DateOnly>(field);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fieldName"></param>
+        /// <returns></returns>
         public DateTime GetDateTime(string fieldName)
         {
             ArgumentValidation.CheckNull(nameof(fieldName), fieldName);
@@ -571,6 +700,31 @@ namespace Ea.Data
             Debug.Assert(field.Parent == entity);
 #endif
             return GetValue<DateTime>(field);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fieldName"></param>
+        /// <returns></returns>
+        public DateTimeOffset GetDateTimeOffset(string fieldName)
+        {
+            ArgumentValidation.CheckNull(nameof(fieldName), fieldName);
+            return GetValue<DateTimeOffset>(fieldName);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="field"></param>
+        /// <returns></returns>
+        public DateTimeOffset GetDateTimeOffset(EntityField field)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(field);
+            Debug.Assert(field.Parent == entity);
+#endif
+            return GetValue<DateTimeOffset>(field);
         }
 
         /// <summary>
@@ -655,6 +809,31 @@ namespace Ea.Data
             return new DataIntKey(intCite.TargetEntity.Sn, GetValue<int>(intCite.LocalIdField));
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fieldName"></param>
+        /// <returns></returns>
+        public TimeOnly GetTime(string fieldName)
+        {
+            ArgumentValidation.CheckNull(nameof(fieldName), fieldName);
+            return GetValue<TimeOnly>(fieldName);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="field"></param>
+        /// <returns></returns>
+        public TimeOnly GetTime(EntityField field)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(field);
+            Debug.Assert(field.Parent == entity);
+#endif
+            return GetValue<TimeOnly>(field);
+        }
+
         #endregion
 
         /// <summary>
@@ -694,10 +873,10 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡×Ö¶ÎÊı¾İµÄ±ä»¯Çé¿ö
+        /// è·å–å­—æ®µæ•°æ®çš„å˜åŒ–æƒ…å†µ
         /// </summary>
-        /// <param name="dirties">×Ö¶ÎÊı¾İ±ä»¯Çé¿ö</param>
-        /// <returns>ÊÇ·ñÓĞÈÎºÎ×Ö¶Î·¢Éú±ä»¯</returns>
+        /// <param name="dirties">å­—æ®µæ•°æ®å˜åŒ–æƒ…å†µ</param>
+        /// <returns>æ˜¯å¦æœ‰ä»»ä½•å­—æ®µå‘ç”Ÿå˜åŒ–</returns>
         internal bool InternalTryGetDirties(out bool[] dirties)
         {
             return _internal.GetDirties(out dirties);
@@ -799,10 +978,10 @@ namespace Ea.Data
             return results;
         }
 
-        #region ²¹³äÏî
+        #region è¡¥å……é¡¹
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚ²¹³äÏî
+        /// æ˜¯å¦å­˜åœ¨è¡¥å……é¡¹
         /// </summary>
         public bool HasItems
         {
@@ -810,7 +989,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ²¹³äÏî
+        /// è¡¥å……é¡¹
         /// </summary>
         public Dictionary<string, object> Items
         {
@@ -841,10 +1020,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region Ö»¶ÁµÄÕıÏòµÄ¹ØÁªÏî
+        #region åªè¯»çš„æ­£å‘çš„å…³è”é¡¹
 
         /// <summary>
-        /// Ö»¶ÁµÄÕıÏòµÄ¹ØÁªÏî£¬´æ·Å²éÑ¯³öµÄÊı¾İ
+        /// åªè¯»çš„æ­£å‘çš„å…³è”é¡¹ï¼Œå­˜æ”¾æŸ¥è¯¢å‡ºçš„æ•°æ®
         /// </summary>
         public Dictionary<string, Edata> Joins
         {
@@ -932,14 +1111,14 @@ namespace Ea.Data
 
         #endregion
 
-        #region IXCloneable ³ÉÔ±
+        #region IXCloneable æˆå‘˜
 
         object IXCloneable.Clone(CloneContext cloneContext, bool deepClone)
         {
             object clonedObject;
             if (cloneContext.TryGet(this, out clonedObject))
             {
-                // Ìø¹ıÒÑ¾­½øĞĞ¹ıÉî¶È¿ËÂ¡µÄÊı¾İ£¬±ÜÃâÑ­»·¿ËÂ¡
+                // è·³è¿‡å·²ç»è¿›è¡Œè¿‡æ·±åº¦å…‹éš†çš„æ•°æ®ï¼Œé¿å…å¾ªç¯å…‹éš†
                 return clonedObject;
             }
 
@@ -951,7 +1130,7 @@ namespace Ea.Data
                 return clone;
             }
 
-            // Éî¶È¿ËÂ¡¹ØÁªÊı¾İ
+            // æ·±åº¦å…‹éš†å…³è”æ•°æ®
 
 
             return clone;
@@ -997,7 +1176,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ö¸¶¨×Ö¶Î£¨ÓÃÎ»Êı×é±íÊ¾×Ö¶Î£©ÊÇ·ñ·¢Éú¸üĞÂ
+        /// æŒ‡å®šå­—æ®µï¼ˆç”¨ä½æ•°ç»„è¡¨ç¤ºå­—æ®µï¼‰æ˜¯å¦å‘ç”Ÿæ›´æ–°
         /// </summary>
         /// <param name="bits"></param>
         /// <returns></returns>
@@ -1014,7 +1193,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ö¸¶¨×Ö¶Î£¨ÓÃÎ»Êı×é±íÊ¾×Ö¶Î£©ÊÇ·ñ·¢Éú¸üĞÂ
+        /// æŒ‡å®šå­—æ®µï¼ˆç”¨ä½æ•°ç»„è¡¨ç¤ºå­—æ®µï¼‰æ˜¯å¦å‘ç”Ÿæ›´æ–°
         /// </summary>
         /// <param name="fields"></param>
         /// <returns></returns>
@@ -1024,7 +1203,7 @@ namespace Ea.Data
             {
                 if (field.Parent != Entity)
                 {
-                    // ÅÅ³ı·Ç±¾±í×Ö¶Î
+                    // æ’é™¤éæœ¬è¡¨å­—æ®µ
                     continue;
                 }
 
@@ -1037,7 +1216,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÒÑ¸üĞÂÊµÌå×Ö¶Î¼¯ºÏ
+        /// å·²æ›´æ–°å®ä½“å­—æ®µé›†åˆ
         /// </summary>
         public EntityFieldBits GetUpdatedFields()
         {
@@ -1104,7 +1283,7 @@ namespace Ea.Data
         /// <param name="kernel"></param>
         /// <param name="json"></param>
         /// <param name="throwIfError"></param>
-        public void LoadJson(Kernel kernel, JsonDictionary json, bool throwIfError)
+        public void LoadJson(Kernel kernel, JsonObject json, bool throwIfError)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckNull(nameof(json), json);
@@ -1145,10 +1324,10 @@ namespace Ea.Data
             /* [
              *     entitySn,
              *     status,
-             *     hash, // Êı¾İHashÖµ
-             *     idFieldName, // ÎŞÖ÷¼ü×Ö¶ÎÊ±Îªnull
-             *     tokenFieldName, // ÎŞ±êÊ¶×Ö¶ÎÊ±Îªnull
-             *     values // Ãû³ÆÓëÖµµÄ×Öµä
+             *     hash, // æ•°æ®Hashå€¼
+             *     idFieldName, // æ— ä¸»é”®å­—æ®µæ—¶ä¸ºnull
+             *     tokenFieldName, // æ— æ ‡è¯†å­—æ®µæ—¶ä¸ºnull
+             *     values // åç§°ä¸å€¼çš„å­—å…¸
              * ]
              */
             return new JsonArray()
@@ -1165,7 +1344,7 @@ namespace Ea.Data
         /// </summary>
         /// <param name="kernel"></param>
         /// <returns></returns>
-        public JsonDictionary ToKeyValueJson(Kernel kernel)
+        public JsonObject ToKeyValueJson(Kernel kernel)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             return _internal.ToKeyValueJson(kernel, Entity);
@@ -1174,7 +1353,7 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
-        /// »ñÈ¡¸üĞÂÊı¾İµÄ¼òµ¥¼üÖµ¶ÔÏó
+        /// è·å–æ›´æ–°æ•°æ®çš„ç®€å•é”®å€¼å¯¹è±¡
         /// </summary>
         /// <returns></returns>
         public PlainDictionary Diff()
@@ -1183,7 +1362,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡ËùÓĞ·¢Éú±ä»¯µÄ·Ç¿ÕÊı¾İ±êÊ¶£¨ÓĞÒıÓÃÄ£ĞÍ¶ÔÓ¦£©
+        /// è·å–æ‰€æœ‰å‘ç”Ÿå˜åŒ–çš„éç©ºæ•°æ®æ ‡è¯†ï¼ˆæœ‰å¼•ç”¨æ¨¡å‹å¯¹åº”ï¼‰
         /// </summary>
         /// <param name="includeEmpty"></param>
         /// <returns></returns>
@@ -1235,7 +1414,7 @@ namespace Ea.Data
             return new SimpleTableRow(simpleTable.Define, GetValues());
         }
 
-        #region IVariableSource ³ÉÔ±
+        #region IVariableSource æˆå‘˜
 
         /// <summary>
         /// 
@@ -1283,10 +1462,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ³õÊ¼»¯
+        #region åˆå§‹åŒ–
 
         /// <summary>
-        /// ³õÊ¼»¯
+        /// åˆå§‹åŒ–
         /// </summary>
         /// <param name="runningContext"></param>
         public void Initialize(IRunningContext runningContext)
@@ -1297,7 +1476,7 @@ namespace Ea.Data
 
         #endregion
 
-        #region µ÷ÊÔ¸¨ÖúĞÅÏ¢
+        #region è°ƒè¯•è¾…åŠ©ä¿¡æ¯
 
         /// <summary>
         /// 
@@ -1317,10 +1496,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region Êı¾İµºÏà¹Ø·½·¨
+        #region æ•°æ®å²›ç›¸å…³æ–¹æ³•
 
         /// <summary>
-        /// ¸ù¾İÊı¾İµº¸üĞÂµ±Ç°Êı¾İ
+        /// æ ¹æ®æ•°æ®å²›æ›´æ–°å½“å‰æ•°æ®
         /// </summary>
         /// <param name="dataIsland"></param>
         /// <returns></returns>

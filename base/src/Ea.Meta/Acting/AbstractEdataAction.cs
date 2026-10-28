@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,14 +9,16 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
+using Ea.Expressive;
+using Ea.Meta;
+using Ea.Properties;
+using Ea.Xml;
+using SixLabors.ImageSharp.Advanced;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-using Ea.Data;
-using Ea.Expressive;
-using Ea.Properties;
-using Ea.Xml;
 
 namespace Ea.Acting
 {
@@ -65,6 +67,31 @@ namespace Ea.Acting
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected override sealed string InnerGetDesigningPrompt(IRunningContext runningContext)
+        {
+            List<string> segments = new List<string>();
+            AppendDesigningPromptSegment(runningContext, segments);
+            return CUtil.Join(segments, Formatter.COMMA_SPACE);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="segments"></param>
+        protected virtual void AppendDesigningPromptSegment(IRunningContext runningContext, List<string> segments)
+        {
+            segments.Add(Formatter.String(runningContext.Kernel,
+                UsualTextTemplate.Colon0_1,
+                runningContext.Kernel.Resource.GetPropertyString<AbstractEdataAction>(nameof(TargetBentity)),
+                TargetBentity.GetDesigningDisplayName(runningContext)));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
         /// <param name="action"></param>
         /// <param name="targetBentity"></param>
         /// <returns></returns>
@@ -75,5 +102,32 @@ namespace Ea.Acting
                 DisplayName = $"{action.ModelComment}{Resources.TypeRes_Ea_Acting_AbstractEdataAction_Target}"
             };
         }
+
+        #region 分析模型的依赖情况
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            // 与目标表强依赖
+            if (MetaUtil.IsSameKey(targetModel, TargetBentity) || MetaUtil.IsSameKey(targetModel, TargetBentity.Entity))
+            {
+                return (MetaModelDependentLevel.Strong, this);
+            }
+
+            return (MetaModelDependentLevel.None, this);
+        }
+
+        #endregion
     }
 }

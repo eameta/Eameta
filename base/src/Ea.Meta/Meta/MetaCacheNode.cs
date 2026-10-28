@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,9 +15,9 @@ using System.Collections.Generic;
 namespace Ea.Meta
 {
     /// <summary>
-    /// ÔªÊı¾İ»º´æ½Úµã£¨»º´æ½Úµã¿ÉÄÜÖ»ÊÇÄ¿Â¼£¬Ò²¿ÉÄÜÊÇÔªÊı¾İÏî£¬µ«²»°üÀ¨ÄÚÈİ£©
+    /// å…ƒæ•°æ®ç¼“å­˜èŠ‚ç‚¹ï¼ˆç¼“å­˜èŠ‚ç‚¹å¯èƒ½åªæ˜¯ç›®å½•ï¼Œä¹Ÿå¯èƒ½æ˜¯å…ƒæ•°æ®é¡¹ï¼Œä½†ä¸åŒ…æ‹¬å†…å®¹ï¼‰
     /// </summary>
-    sealed class MetaCacheNode
+    sealed partial class MetaCacheNode
     {
         private readonly Comb id;
         private readonly string path;
@@ -33,7 +33,7 @@ namespace Ea.Meta
         private int childItemCount;
 
         /// <summary>
-        /// ÔªÊı¾İ»º´æÏî£¨»º´æ½Úµã¿ÉÄÜÖ»ÊÇÄ¿Â¼£¬Ò²¿ÉÄÜÊÇÔªÊı¾İÏî£¬µ«²»°üÀ¨ÄÚÈİ£©
+        /// å…ƒæ•°æ®ç¼“å­˜é¡¹ï¼ˆç¼“å­˜èŠ‚ç‚¹å¯èƒ½åªæ˜¯ç›®å½•ï¼Œä¹Ÿå¯èƒ½æ˜¯å…ƒæ•°æ®é¡¹ï¼Œä½†ä¸åŒ…æ‹¬å†…å®¹ï¼‰
         /// </summary>
         /// <param name="id"></param>
         /// <param name="path"></param>
@@ -55,7 +55,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Î¨Ò»±êÊ¶
+        /// å”¯ä¸€æ ‡è¯†
         /// </summary>
         public Comb Id
         {
@@ -96,7 +96,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ½ÚµãHashÖµ£¬¸ù¾İ×ÔÉí¼°ÏÂ¼¶½Úµã¼ÆËãµÄHashÖµ
+        /// èŠ‚ç‚¹Hashå€¼ï¼Œæ ¹æ®è‡ªèº«åŠä¸‹çº§èŠ‚ç‚¹è®¡ç®—çš„Hashå€¼
         /// </summary>
         public string NodeHash
         {
@@ -105,7 +105,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Ö±½Ó×ÓÏîÊı
+        /// ç›´æ¥å­é¡¹æ•°
         /// </summary>
         public int ChildItemCount
         {
@@ -114,11 +114,11 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇÄ¿Â¼
+        /// æ˜¯å¦æ˜¯ç›®å½•ï¼ˆæš‚å­˜åˆ é™¤çš„å…ƒæ•°æ®é¡¹ä¹Ÿè§†ä¸ºä¸å¯è§çš„ç›®å½•ï¼‰
         /// </summary>
         public bool IsDirectory
         {
-            get { return isDirectory; }
+            get { return isDirectory || isStagingDeleted; }
         }
 
         /// <summary>
@@ -146,6 +146,22 @@ namespace Ea.Meta
         /// <returns></returns>
         public MetaItem CreateItem( MetaStoreType storeType )
         {
+            if (isStaging || isStagingDeleted)
+            {
+                // æš‚å­˜ï¼ˆä¿®è®¢ä¸­ï¼‰å†…å®¹ä¼˜å…ˆï¼šè¿”å›æš‚å­˜ç‰ˆæœ¬ï¼Œå¹¶å¸¦ä¿®è®¢ä¸­æ ‡è®°ä¸åŸºçº¿æ­£å¼ç‰ˆæœ¬å·
+                MetaItem stagingItem = new MetaItem(storeType, path, id, lcid, cultures, hash, length, stagingVersion);
+                stagingItem.IsStaging = isStaging;
+                stagingItem.StagingOperation = isStagingDeleted ? MetaStagingOperation.Delete : MetaStagingOperation.Set;
+                stagingItem.TransactionId = transactionId;
+                stagingItem.BaseVersion = version;
+                stagingItem.ContentType = contentType;
+                if (isStaging && stagingContent != null)
+                {
+                    stagingItem.SetContent(stagingContent, false);
+                }
+                return stagingItem;
+            }
+
             return new MetaItem(storeType, path, id, lcid, cultures, hash, length, version);
         }
     }

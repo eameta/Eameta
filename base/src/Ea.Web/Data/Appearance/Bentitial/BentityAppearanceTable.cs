@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -138,41 +138,7 @@ namespace Ea.Web.Data.Appearance.Bentitial
             // 详情链接
             if (includeDetailHyperlink && bentity.Entity.HasIdField && !Parent.DetailResponderKey.IsEmpty)
             {
-                TableColumn detailColumn = new TableColumn();
-                // 重要列不支持个性化
-                detailColumn.EnableIndividuality = false;
-                new TableCell().SetContent(new EnumText(UsualText.Detail)).AddStyle(HtmlStyle.Width, 5).AddCss(TextCssName.TextCenter).AppendTo(detailColumn.Head);
-                if (designing)
-                {
-                    EdataHyperlink detailHyperlink = new EdataHyperlink();
-                    detailHyperlink.EntityName = entityName;
-                    detailHyperlink.ResponderKey = Parent.DetailResponderKey;
-                    detailHyperlink.DblclickInvoke = true;
-                    detailHyperlink.SetContent(new EnumText(UsualText.Detail));
-                    detailHyperlink.DblclickInvoke = true;
-                    new TableCell()
-                        .AddCss(TextCssName.TextCenter)
-                        .Append(detailHyperlink)
-                        .AppendTo(detailColumn.Body);
-                }
-                else
-                {
-                    detailColumn.BodyGroupCreate +=
-                        delegate (IRunningContext rc, int groupIndex, ControlCollection container)
-                        {
-                            EdataHyperlink detailHyperlink = new EdataHyperlink();
-                            detailHyperlink.EntityName = entityName;
-                            detailHyperlink.ResponderKey = Parent.DetailResponderKey;
-                            detailHyperlink.SetContent(new EnumText(UsualText.Detail));
-                            detailHyperlink.DblclickInvoke = true;
-                            new TableCell()
-                                .SetGroupIndex(groupIndex)
-                                .AddCss(TextCssName.TextCenter)
-                                .AppendTo(container)
-                                .Append(detailHyperlink);
-                        };
-                }
-                detailColumn.AppendTo(table.Controls);
+                LoadDetailHyperlinkColumn(runningContext, designing, entityName, table, AnchorTarget.None);
                 table.FrozenRightColCount = 1;
             }
 
@@ -180,6 +146,55 @@ namespace Ea.Web.Data.Appearance.Bentitial
         }
 
         #endregion
+
+        /// <summary>
+        /// 加载详情查看列
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="designing"></param>
+        /// <param name="entityName"></param>
+        /// <param name="table"></param>
+        /// <param name="anchorTarget"></param>
+        public void LoadDetailHyperlinkColumn(IRunningContext runningContext, bool designing, string entityName, Table table, AnchorTarget anchorTarget)
+        {
+            TableColumn detailColumn = new TableColumn();
+            // 重要列不支持个性化
+            detailColumn.EnableIndividuality = false;
+            new TableCell().SetContent(new EnumText(UsualText.Detail)).AddStyle(HtmlStyle.Width, 5).AddCss(TextCssName.TextCenter).AppendTo(detailColumn.Head);
+            if (designing)
+            {
+                EdataHyperlink detailHyperlink = new EdataHyperlink();
+                detailHyperlink.EntityName = entityName;
+                detailHyperlink.ResponderKey = Parent.DetailResponderKey;
+                detailHyperlink.DblclickInvoke = true;
+                detailHyperlink.SetContent(new EnumText(UsualText.Detail));
+                detailHyperlink.DblclickInvoke = true;
+                detailHyperlink.UsualTarget = anchorTarget;
+                new TableCell()
+                    .AddCss(TextCssName.TextCenter)
+                    .Append(detailHyperlink)
+                    .AppendTo(detailColumn.Body);
+            }
+            else
+            {
+                detailColumn.BodyGroupCreate +=
+                    delegate (IRunningContext rc, int groupIndex, ControlCollection container)
+                    {
+                        EdataHyperlink detailHyperlink = new EdataHyperlink();
+                        detailHyperlink.EntityName = entityName;
+                        detailHyperlink.ResponderKey = Parent.DetailResponderKey;
+                        detailHyperlink.SetContent(new EnumText(UsualText.Detail));
+                        detailHyperlink.DblclickInvoke = true;
+                        detailHyperlink.UsualTarget = anchorTarget;
+                        new TableCell()
+                            .SetGroupIndex(groupIndex)
+                            .AddCss(TextCssName.TextCenter)
+                            .AppendTo(container)
+                            .Append(detailHyperlink);
+                    };
+            }
+            detailColumn.AppendTo(table.Controls);
+        }
 
         #region 加载单选列表页面表格的动态布局
 
@@ -304,7 +319,7 @@ namespace Ea.Web.Data.Appearance.Bentitial
                 }
 
                 BentityAppearanceTableBfieldColumn bfieldColumn = listColumn as BentityAppearanceTableBfieldColumn;
-                if ((bfieldColumn != null && excludes.Contains(bfieldColumn.Bfield)) || bfieldColumn.Bfield is AbstractLongTextBfield)
+                if ((bfieldColumn != null && excludes.Contains(bfieldColumn.Bfield)) || bfieldColumn?.Bfield is AbstractLongTextBfield)
                 {
                     continue;
                 }
@@ -439,6 +454,47 @@ namespace Ea.Web.Data.Appearance.Bentitial
             filling.Items.Add(fillingItem);
             addHyperlink.Prefilling = filling;
             addHyperlink.FillingImmediately = true;
+        }
+
+        #endregion
+
+        #region 加载动态表格列
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="designing"></param>
+        /// <param name="table"></param>
+        /// <param name="skipPredict"></param>
+        internal void LoadDynamicTableColumns(IRunningContext runningContext, bool designing, DynamicTable table, Predicate<BentityAppearanceTableColumn> skipPredict)
+        {
+            string entityName = Parent.EntityName;
+            Bentity bentity = Parent.Bentity;
+
+            HashSet<Bfield> excludes = new HashSet<Bfield>();
+            if (bentity.IsChild)
+            {
+                excludes.Add(bentity.ParentBfield);
+            }
+
+            foreach (BentityAppearanceTableColumn listColumn in Columns)
+            {
+                if (skipPredict != null && skipPredict(listColumn))
+                {
+                    continue;
+                }
+
+                BentityAppearanceTableBfieldColumn bfieldColumn = listColumn as BentityAppearanceTableBfieldColumn;
+                if ((bfieldColumn != null && excludes.Contains(bfieldColumn.Bfield))
+                    || bfieldColumn?.Bfield is AbstractLongTextBfield
+                    || bfieldColumn?.Bfield is IAutoBfield)
+                {
+                    continue;
+                }
+
+                listColumn.LoadDynamicPresence(runningContext, designing, table);
+            }
         }
 
         #endregion

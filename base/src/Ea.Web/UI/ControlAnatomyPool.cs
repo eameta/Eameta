@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -207,12 +207,12 @@ namespace Ea.Web.UI
         /// <param name="kernel"></param>
         /// <param name="exceptionManager"></param>
         /// <returns></returns>
-        public JsonDictionary BuildErrors(Kernel kernel, ControlExceptionManager exceptionManager)
+        public JsonObject BuildErrors(Kernel kernel, ControlExceptionManager exceptionManager)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckNull(nameof(exceptionManager), exceptionManager);
 
-            JsonDictionary errorsJson = new JsonDictionary();
+            JsonObject errorsJson = new JsonObject();
             foreach (string clientId in exceptionManager.ClientIds)
             {
                 IList<ControlExceptionWrapper> exceptions = exceptionManager.GetExceptions(clientId);
@@ -224,9 +224,9 @@ namespace Ea.Web.UI
                 JsonArray exceptionsJson = new JsonArray();
                 foreach (ControlExceptionWrapper controlException in exceptions)
                 {
-                    exceptionsJson.Add(new JsonDictionary()
-                                          .Add("brief", controlException.Exception.Message)
-                                          .Add("stack", EaException.MessageAndStack(controlException.Exception)));
+                    exceptionsJson.Add(new JsonObject()
+                                          .AddValue("brief", controlException.Exception.Message)
+                                          .AddValue("stack", EaException.MessageAndStack(controlException.Exception)));
                 }
                 errorsJson.Add(clientId, BuildControlProfile(kernel, exceptions[0]).Add("exceptions", exceptionsJson));
             }
@@ -239,18 +239,18 @@ namespace Ea.Web.UI
         /// <param name="kernel"></param>
         /// <param name="controlExceptionWrapper"></param>
         /// <returns></returns>
-        private JsonDictionary BuildControlProfile(Kernel kernel, ControlExceptionWrapper controlExceptionWrapper)
+        private JsonObject BuildControlProfile(Kernel kernel, ControlExceptionWrapper controlExceptionWrapper)
         {
-            JsonDictionary jsonDictionary = new JsonDictionary();
-            jsonDictionary.Add("type", controlExceptionWrapper.Control.GetType().FullName);
+            JsonObject jsonDictionary = new JsonObject();
+            jsonDictionary.AddValue("type", controlExceptionWrapper.Control.GetType().FullName);
             if (controlExceptionWrapper.Control.IsDesignable)
             {
-                jsonDictionary.Add("designId", controlExceptionWrapper.Control.DesignId)
-                    .Add("typeId", Get(controlExceptionWrapper.Control.GetType()).Id);
+                jsonDictionary.AddValue("designId", controlExceptionWrapper.Control.DesignId)
+                    .AddValue("typeId", Get(controlExceptionWrapper.Control.GetType()).Id);
             }
             else
             {
-                jsonDictionary.AddIfNotNullOrEmpty("typeDisplayName", kernel.Resource.GetString(controlExceptionWrapper.Control.GetType()));
+                jsonDictionary.AddValueIfNotNullOrEmpty("typeDisplayName", kernel.Resource.GetString(controlExceptionWrapper.Control.GetType()));
             }
 
             return jsonDictionary;

@@ -421,6 +421,15 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
+        ///   查找类似 找不到名称为“{0}”的表标签。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTagManager_NotFoundByName {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTagManager_NotFoundByName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 获取表达式“{0}”的数据类型时发生错误。 的本地化字符串。
         /// </summary>
         internal static string Ex_Ea_Data_Expressive_AbstractExpressionSqlAdapter_GetDataType_Error {
@@ -563,6 +572,15 @@ namespace Ea.Data.Properties {
         internal static string Property_Ea_Data_DataConfiguration_LogThresholdMilliseconds {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_DataConfiguration_LogThresholdMilliseconds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 跳过数据架构同步 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_DataConfigurationSection_SkipSchemaSynchronization {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_DataConfigurationSection_SkipSchemaSynchronization", resourceCulture);
             }
         }
         
@@ -909,6 +927,33 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
+        ///   查找类似 默认加载数据 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_EntityChild_DataLoad {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_EntityChild_DataLoad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 顺序字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_EntityChild_OrdinalField {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_EntityChild_OrdinalField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 顺序字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_EntityChild_OrdinalFieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_EntityChild_OrdinalFieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 跳过引用检查 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_EntityCite_SkipCitingCheck {
@@ -941,6 +986,15 @@ namespace Ea.Data.Properties {
         internal static string Property_Ea_Data_EntityField_Name {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_EntityField_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 小数舍入方式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_EntityField_Rounding {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_EntityField_Rounding", resourceCulture);
             }
         }
         
@@ -1251,11 +1305,20 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表列数据 的本地化字符串。
+        ///   查找类似 表数据表 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_EdataTable {
             get {
                 return ResourceManager.GetString("Type_Ea_Data_EdataTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表数据树 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_EdataTree {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_EdataTree", resourceCulture);
             }
         }
         
@@ -1314,6 +1377,33 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
+        ///   查找类似 平均值 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_AvgExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_AvgExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 条件关联 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_ConditionalJoinExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_ConditionalJoinExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 计数 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_CountExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_CountExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 表关联 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Expressive_EntityJoin {
@@ -1368,6 +1458,33 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
+        ///   查找类似 最大值 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_MaxExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_MaxExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小值 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_MinExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_MinExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 求和 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_SumExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_SumExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 索引服务 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_IEntityIndexService {
@@ -1404,6 +1521,46 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **Avg**(*argument*)
+        ///
+        ///对一组数据求平均值（聚合汇总），返回所有记录中指定表达式值的平均值。
+        ///- 返回值：*高精度* 聚合求得的平均值
+        ///- argument *表达式* 参与求平均值的表达式 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Data_Expressive_AvgExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Data_Expressive_AvgExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **ConditionalJoin**(*joinPrefix*, *joinCondition*, *condition*)
+        ///
+        ///条件关联，除常规的连接条件外还有补充条件的连接，另外也有针对子句的Where条件。该表达式不支持运行时估值，仅用于查询。
+        ///- 返回值：*布尔* 关联条件结果（仅用于查询，不支持估值）
+        ///- joinPrefix *文本* 关联前缀
+        ///- joinCondition *表达式* 关联补充条件
+        ///- condition *表达式* Where条件 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Data_Expressive_ConditionalJoinExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Data_Expressive_ConditionalJoinExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Count**
+        ///
+        ///对一组数据计数（聚合汇总），返回记录总数。
+        ///- 返回值：*整数* 聚合得到的记录数 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Data_Expressive_CountExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Data_Expressive_CountExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 **IsNull**(*argument*)
         ///
         ///判断*argument*是否为*null*，可用于估值或用于SQL查询。
@@ -1413,6 +1570,45 @@ namespace Ea.Data.Properties {
         internal static string TypeDetail_Ea_Data_Expressive_IsNullExpression {
             get {
                 return ResourceManager.GetString("TypeDetail_Ea_Data_Expressive_IsNullExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Max**(*argument*)
+        ///
+        ///对一组数据求最大值（聚合汇总），返回所有记录中指定表达式值的最大值。
+        ///- 返回值：*任何值* 聚合得到的最大值（类型与参数一致）
+        ///- argument *表达式* 参与求最大值的表达式 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Data_Expressive_MaxExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Data_Expressive_MaxExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Min**(*argument*)
+        ///
+        ///对一组数据求最小值（聚合汇总），返回所有记录中指定表达式值的最小值。
+        ///- 返回值：*任何值* 聚合得到的最小值（类型与参数一致）
+        ///- argument *表达式* 参与求最小值的表达式 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Data_Expressive_MinExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Data_Expressive_MinExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **Sum**(*argument*)
+        ///
+        ///对一组数据求和（聚合汇总），返回所有记录中指定表达式值的总和。
+        ///- 返回值：*高精度* 聚合得到的总和
+        ///- argument *表达式* 参与求和的表达式 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Data_Expressive_SumExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Data_Expressive_SumExpression", resourceCulture);
             }
         }
         

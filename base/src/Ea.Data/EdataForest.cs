@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,7 +26,7 @@ namespace Ea.Data
         private readonly IList<EdataTree> trees;
         private readonly Dictionary<Comb, EdataTree> dictionary;
 
-        #region ³õÊ¼»¯
+        #region åˆå§‹åŒ–
 
         /// <summary>
         /// 
@@ -84,7 +84,7 @@ namespace Ea.Data
                                          });
                 trees = bufferList.AsReadOnly();
 
-                // Ôö¼ÓÒ»¸ö¿Õ°×½Úµã×÷Îª¸ù½Úµã
+                // å¢åŠ ä¸€ä¸ªç©ºç™½èŠ‚ç‚¹ä½œä¸ºæ ¹èŠ‚ç‚¹
                 tree = new (new Edata(buffer[0].Value.Entity));
                 foreach(EdataTree node in bufferList)
                 {
@@ -126,7 +126,7 @@ namespace Ea.Data
                 }
             }
 
-            // ÊÕËõBuffer£¬È¥µô¿Õ³ÉÔ±
+            // æ”¶ç¼©Bufferï¼Œå»æ‰ç©ºæˆå‘˜
             int position = 0;
             for (int i = 0; i < bufferSize; i++)
             {
@@ -165,7 +165,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// µ¥¶ÀµÄÊ÷½Úµã
+        /// å•ç‹¬çš„æ ‘èŠ‚ç‚¹
         /// </summary>
         public EdataTree Tree
         {
@@ -173,7 +173,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¶àÊ÷½Úµã
+        /// å¤šæ ‘èŠ‚ç‚¹
         /// </summary>
         public IList<EdataTree> Trees
         {

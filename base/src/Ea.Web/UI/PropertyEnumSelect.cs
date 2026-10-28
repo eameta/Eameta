@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -53,6 +53,15 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
+        public Predicate<TValue> Predicate
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         private void EnsureOptions()
         {
             if (optionsInitialized || Options.Count > 0)
@@ -62,8 +71,21 @@ namespace Ea.Web.UI
 
             foreach (TValue optionValue in Enum.GetValues(typeof(TValue)))
             {
+                if (Predicate != null && !Predicate(optionValue))
+                {
+                    continue;
+                }
+
                 Options.Add(new ControlDataItem<TValue>(GetString(optionValue) ?? optionValue.ToString(), optionValue));
             }
+
+            TData target = DataContext.Get<TData>(DataName);
+            object value = Eval.Do(Kernel, target, PropertyName);
+            if (value != null)
+            {
+                InitialValue = (TValue)value;
+            }
+
             optionsInitialized = true;
         }
 
@@ -84,13 +106,6 @@ namespace Ea.Web.UI
             base.PreRender();
 
             EnsureOptions();
-
-            TData target = DataContext.Get<TData>(DataName);
-            object value = Eval.Do(Kernel, target, PropertyName);
-            if (value != null)
-            {
-                InitialValue = (TValue)value;
-            }
         }
 
         /// <summary>

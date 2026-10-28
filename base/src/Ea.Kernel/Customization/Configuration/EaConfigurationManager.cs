@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -175,8 +175,32 @@ namespace Ea.Customization.Configuration
             }
             catch(ConfigurationErrorsException ex)
             {
+                // 收集完整诊断信息
+                var errorDetail = new StringBuilder();
+                errorDetail.AppendLine($"配置节: {sectionName}");
+                errorDetail.AppendLine($"配置文件路径: {FilePath}");
+
+                // 异常自身的基本信息
+                errorDetail.AppendLine($"异常消息: {ex.Message}");
+                errorDetail.AppendLine($"BareMessage: {ex.BareMessage}");  // 不含文件名行号的纯消息
+                if (!string.IsNullOrEmpty(ex.Filename))
+                {
+                    errorDetail.AppendLine($"文件名: {ex.Filename}");
+                }
+                if (ex.Line > 0)
+                {
+                    errorDetail.AppendLine($"错误行号: {ex.Line}");
+                }
+
+                // 内部异常
+                if (ex.InnerException != null)
+                {
+                    errorDetail.AppendLine($"内部异常: {ex.InnerException.GetType().FullName} - {ex.InnerException.Message}");
+                    errorDetail.AppendLine($"内部异常堆栈: {ex.InnerException.StackTrace}");
+                }
+
                 // 如果配置文件格式异常，就可能导致这样的错误。
-                Logger.Error($"Load file \"{FilePath}\" Seciton \"{sectionName}\" Error.", ex);
+                Logger.Error($"加载配置节失败：\n{errorDetail}", ex);
             }
             return section ?? ((ConfigurationSection)Activator.CreateInstance(sectionType, true));
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,15 +9,16 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using System.Text;
 using Ea.Data;
+using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Json;
 using Ea.Web.UI;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
 
 namespace Ea.Web.Data.Field
 {
@@ -39,11 +40,64 @@ namespace Ea.Web.Data.Field
         /// <returns></returns>
         protected override string SerializeValue(DateTime value)
         {
-            if (value <= DateTimeUtil.MinValue || value >= DateTimeUtil.MaxValue)
+            if (value <= DateTimeType.Default.MinValue || value >= DateTimeType.Default.MaxValue)
             {
                 return string.Empty;
             }
-            return base.SerializeValue(value);
+
+            // 初值文本必须与前端 flatpickr 的日期格式保持一致，否则显示与回发解析都会出错
+            return value.ToString(GetFormatString());
+        }
+
+        /// <summary>
+        /// 解析回发值（精度格式“yyyy-MM-dd HH”“yyyy”无法被宽松解析，退回按当前格式精确解析）
+        /// </summary>
+        /// <param name="valueString"></param>
+        /// <returns></returns>
+        protected override DateTime DeserializeValue(string valueString)
+        {
+            try
+            {
+                return base.DeserializeValue(valueString);
+            }
+            catch (Exception)
+            {
+                if (DateTime.TryParseExact(valueString, GetFormatString(), System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime value))
+                {
+                    return value;
+                }
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 按编辑精度（或自定义格式字符串）获取格式字符串
+        /// </summary>
+        /// <returns></returns>
+        private string GetFormatString()
+        {
+            return string.IsNullOrEmpty(FormatString) ? FlatpickrUtil.GetFormat(Bfield.EditingPrecise) : FormatString;
+        }
+
+        /// <summary>
+        /// 编辑精度是否包含时间
+        /// </summary>
+        private bool EnableTime
+        {
+            get
+            {
+                return Bfield.EditingPrecise == DateTimePrecise.Hour
+                    || Bfield.EditingPrecise == DateTimePrecise.Minute
+                    || Bfield.EditingPrecise == DateTimePrecise.Second;
+            }
+        }
+
+        /// <summary>
+        /// 编辑精度是否精确到秒
+        /// </summary>
+        private bool EnableSeconds
+        {
+            get { return Bfield.EditingPrecise == DateTimePrecise.Second; }
         }
 
         /// <summary>
@@ -66,16 +120,16 @@ namespace Ea.Web.Data.Field
             {
                 if (Expression.IsNullOrEmpty(Bfield.InitialValue))
                 {
-                    return DateTimeUtil.MinValue;
+                    return DateTimeType.Default.MinValue;
                 }
                 if (Bfield.InitialValue is ParameterExpression parameter)
                 {
                     if (parameter.Name == DateTimeUtil.MaxValueParameterName)
                     {
-                        return DateTimeUtil.MaxValue;
+                        return DateTimeType.Default.MaxValue;
                     }
                 }
-                return DateTimeUtil.MinValue;
+                return DateTimeType.Default.MinValue;
             }
             set { }
         }
@@ -110,31 +164,45 @@ namespace Ea.Web.Data.Field
                     }
                 }
 
-                JeDateUtil.ParseOptions(Bfield, out string format, out bool onClose);
+                string format = GetFormatString();
 
-                JsonDictionary jeOptions = new JsonDictionary()
-                        .Add("format", format)
-                        // 选中后关闭
-                        .Add("onClose", onClose);
+                JsonObject flatpickrOptions = new JsonObject()
+                        .AddValue("locale", "zh")
+                        .AddValue("firstDayOfWeek", Service<ICalendarSettingsService>().Model.SundayIsFirstDay ? 0 : 1 )
+                        .AddValue("dateFormat", FlatpickrUtil.GetaDateFormat(format))
+                        .AddValue("allowInput", true);
+
+                // 编辑精度含时间时启用时间编辑
+                if (EnableTime)
+                {
+                    flatpickrOptions.AddValue("enableTime", true)
+                             .AddValue("time_24hr", true)
+                             .AddValue("defaultHour", 0)
+                             .AddValue("defaultMinute", 0)
+                             .AddValue("minuteIncrement", 1);
+                    if (EnableSeconds)
+                    {
+                        flatpickrOptions.AddValue("enableSeconds", true);
+                    }
+                }
 
                 ExpressionContext expressionContext = CreateExpressionContext();
-                // 上下限
+                // 上下限（与编辑格式保持一致，确保前端能正确解析）
                 if (!Expression.IsNullOrEmpty(Bfield.LowerLimit))
                 {
                     DateTime lowerLimit = Bfield.LowerLimit.Evaluate<DateTime>(RunningContext, expressionContext);
-                    jeOptions.Add("minDate", Plain.Serialize(lowerLimit));
+                    flatpickrOptions.AddValue("minDate", lowerLimit.ToString(format));
                 }
                 if (!Expression.IsNullOrEmpty(Bfield.UpperLimit))
                 {
                     DateTime upperLimit = Bfield.UpperLimit.Evaluate<DateTime>(RunningContext, expressionContext);
-                    jeOptions.Add("maxDate", Plain.Serialize(upperLimit));
+                    flatpickrOptions.AddValue("maxDate", upperLimit.ToString(format));
                 }
 
-                JsonDictionary options = new JsonDictionary().Add("je", jeOptions);
+                JsonObject options = new JsonObject().Add("flatpickr", flatpickrOptions);
 
                 JavascriptBuilder builder = new JavascriptBuilder().JQuery(this).Append(".DateTimeBfieldInput(").Append(options).Append(");");
                 Script.RegisterAfterJs(builder);
-
             }
         }
     }

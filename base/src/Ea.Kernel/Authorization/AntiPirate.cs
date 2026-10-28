@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -22,17 +22,17 @@ using System.Text;
 namespace Ea.Authorization
 {
     /// <summary>
-    /// ·´µÁ°æÀà
+    /// åç›—ç‰ˆç±»
     /// </summary>
     /// <remarks>
-    /// ±¾Àà´æ·ÅÕı³£µÄLincense½âÎö¹¦ÄÜºÍÊÚÈ¨¼ì²é¡£
+    /// æœ¬ç±»å­˜æ”¾æ­£å¸¸çš„Lincenseè§£æåŠŸèƒ½å’Œæˆæƒæ£€æŸ¥ã€‚
     /// </remarks>
     public static class AntiPirate
     {
         private static ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        /// ¼ì²éµ±Ç°»úÆ÷±êÊ¶ÓëÄ¿±ê»úÆ÷±êÊ¶ÊÇ·ñÒ»ÖÂ
+        /// æ£€æŸ¥å½“å‰æœºå™¨æ ‡è¯†ä¸ç›®æ ‡æœºå™¨æ ‡è¯†æ˜¯å¦ä¸€è‡´
         /// </summary>
         /// <param name="target"></param>
         /// <returns></returns>
@@ -79,7 +79,7 @@ Current Macs:{1}", targetMacsString, String.Join(",", currentMacs)));
         }
 
         /// <summary>
-        /// »ñÈ¡»úÆ÷±êÊ¶
+        /// è·å–æœºå™¨æ ‡è¯†
         /// </summary>
         /// <returns></returns>
         public static string GetMachineCode()
@@ -92,10 +92,10 @@ Current Macs:{1}", targetMacsString, String.Join(",", currentMacs)));
             return Util.ZipBase64Url(macs);
         }
 
-        #region »ñÈ¡Íø¿¨µØÖ·
+        #region è·å–ç½‘å¡åœ°å€
 
         /// <summary>
-        /// ÒÀ´Î³¢ÊÔÈıÖÖ·½Ê½»ñÈ¡Íø¿¨µØÖ·
+        /// ä¾æ¬¡å°è¯•ä¸‰ç§æ–¹å¼è·å–ç½‘å¡åœ°å€
         /// </summary>
         /// <returns></returns>
         public static string GetMacsString()
@@ -113,11 +113,11 @@ Current Macs:{1}", targetMacsString, String.Join(",", currentMacs)));
 
             foreach (NetworkInterface ni in NetworkInterface.GetAllNetworkInterfaces())
             {
-                // »ñÈ¡MACµØÖ·
+                // è·å–MACåœ°å€
                 byte[] macBytes = ni.GetPhysicalAddress().GetAddressBytes();
                 if (macBytes.All(@byte => @byte == byte.MinValue))
                 {
-                    // ÅÅ³ıÈ«0µÄ¿ÕÖµ
+                    // æ’é™¤å…¨0çš„ç©ºå€¼
                     continue;
                 }
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,7 @@
 using Ea.Data;
 using Ea.Expressive;
 using Ea.Meta;
+using Ea.Web.Properties;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -143,14 +144,16 @@ namespace Ea.Web.Responsive.RequestParams
         /// <summary>
         /// 
         /// </summary>
-        public bool TryGetValue(IRunningContext runningContext, HttpContext httpContext, out object value)
+        /// <param name="runningContext"></param>
+        /// <param name="httpContext"></param>
+        /// <returns></returns>
+        public object GetValue(IRunningContext runningContext, HttpContext httpContext)
         {
             if (IsSupportQueryString)
             {
                 if (httpContext.Request.Query.TryGetString(Name, out string valueString))
                 {
-                    value = runningContext.Kernel.Plain.Deserialize(DataNetType, valueString);
-                    return true;
+                    return runningContext.Kernel.Plain.Deserialize(DataNetType, valueString);
                 }
             }
 
@@ -158,24 +161,22 @@ namespace Ea.Web.Responsive.RequestParams
             {
                 if (httpContext.Request.Form.TryGetString(Name, out string valueString))
                 {
-                    value = runningContext.Kernel.Plain.Deserialize(DataNetType, valueString);
-                    return true;
+                    return runningContext.Kernel.Plain.Deserialize(DataNetType, valueString);
                 }
             }
 
             if (IsRequired)
             {
-                throw new WebException($"Web parameter \"{Name}\" is required.");
+                throw new ArgumentException(string.Format(Resources.Ex_Ea_Web_RequestNameValueAccessObject_NotFound, Name));
             }
 
             if (!Expression.IsNullOrEmpty(DefaultValueExpression))
             {
-                value = DefaultValueExpression.Evaluate(runningContext, ExpressionContext.Create(runningContext, ExpressionResource.Create(runningContext)), DataNetType);
-                return true;
+                return DefaultValueExpression.Evaluate(runningContext, ExpressionContext.Create(runningContext, ExpressionResource.Create(runningContext)), DataNetType);
             }
 
-            value = null;
-            return false;
+            // 采用数据类型的默认值
+            return DataType.DefaultValue;
         }
 
         /// <summary>

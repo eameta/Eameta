@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -14,6 +14,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.Field;
+using Ea.Data.Spec;
 using Ea.Xml;
 
 namespace Ea.AI;
@@ -22,6 +23,7 @@ namespace Ea.AI;
 /// 
 /// </summary>
 [MetaModelRequires(typeof(Bentity), typeof(Entity))]
+[BentityDescription(TokenBfield = nameof(NameBfieldName), DeleteFlagBfield = nameof(DisabledBfieldName))]
 [XmlSerializable]
 [GuidAttribute("d57aa003-b279-4c00-988a-9f445a5cbf1c")] //03a07ad579b2004c988a9f445a5cbf1c
 public sealed class AiAccountBentitySpec : BentitySpec
@@ -127,6 +129,26 @@ public sealed class AiAccountBentitySpec : BentitySpec
     }
 
     /// <summary>
+    /// 停用
+    /// </summary>
+    public string DisabledBfieldName
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 停用
+    /// </summary>
+    [XmlIgnore]
+    [BooleanBfieldDescription]
+    public BooleanBfield DisabledBfield
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
     /// 
     /// </summary>
     public EntityFieldBits ListenFields
@@ -142,6 +164,11 @@ public sealed class AiAccountBentitySpec : BentitySpec
     protected override void Initialize(IRunningContext runningContext)
     {
         base.Initialize(runningContext);
+
+        if (IsEmpty)
+        {
+            return;
+        }
 
         // 侦听字段
         EntityFieldBits fields = new EntityFieldBits(Bentity.Entity);

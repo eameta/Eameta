@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,7 +19,7 @@ using Ea.Properties;
 namespace Ea.Net
 {
     /// <summary>
-    /// ¼òµ¥UrlÉú³ÉÆ÷
+    /// ç®€å•Urlç”Ÿæˆå™¨
     /// </summary>
     public sealed class SimpleUrlBuilder : ICloneable, IUrlBuilder
     {
@@ -27,14 +27,14 @@ namespace Ea.Net
         private readonly NameObjectCollection parameters = new NameObjectCollection();
 
         /// <summary>
-        /// ¼òµ¥UrlÉú³ÉÆ÷
+        /// ç®€å•Urlç”Ÿæˆå™¨
         /// </summary>
         public SimpleUrlBuilder()
         {
         }
 
         /// <summary>
-        /// ¼òµ¥UrlÉú³ÉÆ÷
+        /// ç®€å•Urlç”Ÿæˆå™¨
         /// </summary>
         /// <param name="url"></param>
         public SimpleUrlBuilder(string url)
@@ -69,7 +69,7 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// Â·¾¶
+        /// è·¯å¾„
         /// </summary>
         public string Path
         {
@@ -77,7 +77,7 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// Ôö¼Ó²ÎÊı
+        /// å¢åŠ å‚æ•°
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -89,11 +89,11 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// Ôö¼Ó²ÎÊı
+        /// å¢åŠ å‚æ•°
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
-        /// <param name="overlay">¸²¸ÇÒÑÓĞ²ÎÊı</param>
+        /// <param name="overlay">è¦†ç›–å·²æœ‰å‚æ•°</param>
         /// <returns></returns>
         public SimpleUrlBuilder Add(string name, object value, bool overlay)
         {
@@ -157,7 +157,7 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// ¸ù¾İÌõ¼şÔö¼Ó²ÎÊı£¨µ±Ìõ¼şÎªÕæÊ±Ôö¼Ó£©
+        /// æ ¹æ®æ¡ä»¶å¢åŠ å‚æ•°ï¼ˆå½“æ¡ä»¶ä¸ºçœŸæ—¶å¢åŠ ï¼‰
         /// </summary>
         /// <param name="condition"></param>
         /// <param name="name"></param>
@@ -188,7 +188,7 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// É¾³ı²ÎÊı
+        /// åˆ é™¤å‚æ•°
         /// </summary>
         /// <param name="name"></param>
         /// <returns></returns>
@@ -199,7 +199,7 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Ãû³Æ²ÎÊıÖµ
+        /// è·å–æŒ‡å®šåç§°å‚æ•°å€¼
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="name"></param>
@@ -230,7 +230,7 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Ãû³Æ²ÎÊıÖµ£¬ÕÒ²»µ½Ê±·µ»Ø¿ÕÖµ
+        /// è·å–æŒ‡å®šåç§°å‚æ•°å€¼ï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›ç©ºå€¼
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="kernel"></param>
@@ -263,7 +263,7 @@ namespace Ea.Net
         }
 
         /// <summary>
-        /// ¼ÓÈëÒ»¶ÎQueryString
+        /// åŠ å…¥ä¸€æ®µQueryString
         /// </summary>
         /// <param name="queryString"></param>
         /// <returns></returns>
@@ -428,7 +428,7 @@ namespace Ea.Net
             return new SimpleUrlBuilder(path, parameters);
         }
 
-        #region ICloneable ³ÉÔ±
+        #region ICloneable æˆå‘˜
 
         /// <summary>
         /// 

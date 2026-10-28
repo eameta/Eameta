@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,6 +21,9 @@ namespace Ea.Web.Script
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
     public sealed class ScriptAttribute : Attribute
     {
+        private (string NamedImports, string Src)[] beforeImports;
+        private (string NamedImports, string Src)[] afterImports;
+
         /// <summary>
         /// 控件脚本特征
         /// </summary>
@@ -46,16 +49,6 @@ namespace Ea.Web.Script
         }
 
         /// <summary>
-        /// 控件前脚本采用模块方式
-        /// </summary>
-        [Obsolete]
-        public bool BeforeIsModule
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
         /// 控件前模块方式脚本引入项
         /// </summary>
         public string[] BeforeImports
@@ -68,13 +61,13 @@ namespace Ea.Web.Script
         /// 
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<string> GetBeforeImports()
+        public (string NamedImports, string Src)[] GetBeforeImports()
         {
             if (BeforeImports == null || BeforeImports.Length == 0)
             {
-                return CUtil.EmptyStrings;
+                return Array.Empty<(string NamedImports, string Url)>();
             }
-            return BeforeImports.ToImmutableArray();
+            return beforeImports??= CreateNamedImportsUrl(BeforeImports);
         }
 
         /// <summary>
@@ -83,16 +76,6 @@ namespace Ea.Web.Script
         public bool HasBeforeImport
         {
             get => BeforeImports != null && BeforeImports.Length > 0;
-        }
-
-        /// <summary>
-        /// 控件后脚本采用模块方式
-        /// </summary>
-        [Obsolete]
-        public bool AfterIsModule
-        {
-            get;
-            set;
         }
 
         /// <summary>
@@ -116,13 +99,39 @@ namespace Ea.Web.Script
         /// 
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<string> GetAfterImports()
+        public (string NamedImports, string Src)[] GetAfterImports()
         {
             if (AfterImports == null || AfterImports.Length == 0)
             {
-                return CUtil.EmptyStrings;
+                return Array.Empty<(string NamedImports, string Url)>();
             }
-            return AfterImports.ToImmutableArray();
+            return afterImports ??= CreateNamedImportsUrl(AfterImports);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="array"></param>
+        /// <returns></returns>
+        private static (string NamedImports, string Src)[] CreateNamedImportsUrl(IEnumerable<string> array)
+        {
+            List<(string NamedImports, string Src)> list = new List<(string NamedImports, string Src)>();
+
+            string namedImports = null;
+            foreach (string item in array)
+            {
+                if (string.IsNullOrEmpty(item) || !item.EndsWith(".js"))
+                {
+                    namedImports = item;
+                }
+                else
+                {
+                    list.Add((namedImports, item));
+                    namedImports = null;
+                }
+            }
+
+            return list.ToArray();
         }
     }
 }

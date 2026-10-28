@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,12 +26,27 @@ namespace Ea.Globalization;
 [MetaModelRequires(typeof(Module))]
 [XmlSerializable]
 [Guid("d4379d03-a381-4ac1-a48b-4c74c9ef966c")] //039d37d481a3c14aa48b4c74c9ef966c
-public sealed class MultilingualPhrase : PrimaryMetaModelWithDisplayNameCombIdentified
+public sealed class MultilingualPhrase : PrimaryMetaModelWithDisplayName, ICombIdentified
 {
     /// <summary>
     /// 
     /// </summary>
     internal const string META_PATH_ROOT = nameof(MultilingualPhrase);
+
+    private Comb id;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public Comb Id
+    {
+        get { return id; }
+        set
+        {
+            id = value;
+            ClearMetaPath();
+        }
+    }
 
     /// <summary>
     /// 所属模块

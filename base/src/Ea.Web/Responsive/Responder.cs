@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -27,13 +27,13 @@ using Ea.Deployment;
 namespace Ea.Web.Responsive
 {
     /// <summary>
-    /// ÏìÓ¦Õß
+    /// å“åº”è€…
     /// </summary>
     [GuidAttribute("39d77403-4e41-4515-a0d2-40a72f7caab9")] //0374d739414e1545a0d240a72f7caab9
     public sealed class Responder
     {
         /// <summary>
-        /// ÎÄ±¾×ÊÔ´ - ÎŞ²¼¾Ö
+        /// æ–‡æœ¬èµ„æº - æ— å¸ƒå±€
         /// </summary>
         public const string RES_PRESENCE_NONE = "PresenceNone";
 
@@ -41,7 +41,7 @@ namespace Ea.Web.Responsive
         private ResponderExtension extensionCache;
 
         /// <summary>
-        /// ÏìÓ¦Õß
+        /// å“åº”è€…
         /// </summary>
         /// <param name="mold"></param>
         /// <param name="id"></param>
@@ -100,7 +100,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÏìÓ¦Õß±êÊ¶
+        /// å“åº”è€…æ ‡è¯†
         /// </summary>
         public ResponderKey Key
         {
@@ -108,7 +108,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ²¼¾Ö±êÊ¶
+        /// å¸ƒå±€æ ‡è¯†
         /// </summary>
         public ResponderPresenceKey PresenceKey
         {
@@ -128,7 +128,7 @@ namespace Ea.Web.Responsive
         /// <param name="runningContext"></param>
         /// <param name="root"></param>
         /// <param name="exceptions"></param>
-        /// <returns>ÊÇ·ñÒÑÖ´ĞĞ¼ÓÔØ</returns>
+        /// <returns>æ˜¯å¦å·²æ‰§è¡ŒåŠ è½½</returns>
         public bool LoadPresence(IRunningContext runningContext, Control root, out IList<Exception> exceptions)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
@@ -137,7 +137,7 @@ namespace Ea.Web.Responsive
             Presence presence;
             if (!PresenceKey.TryGet(runningContext, out presence))
             {
-                // ²¼¾ÖÉĞÎ´Éú³É£¬²»½øĞĞ¼ÓÔØ
+                // å¸ƒå±€å°šæœªç”Ÿæˆï¼Œä¸è¿›è¡ŒåŠ è½½
                 exceptions = null;
                 return false;
             }
@@ -147,7 +147,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// »ñÈ¡Ò³Ãæ±êÌâ£¬Ã»ÓĞ¶¨Òå±êÌâÊ±·µ»Ø¿ÕÒıÓÃ
+        /// è·å–é¡µé¢æ ‡é¢˜ï¼Œæ²¡æœ‰å®šä¹‰æ ‡é¢˜æ—¶è¿”å›ç©ºå¼•ç”¨
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
@@ -214,10 +214,10 @@ namespace Ea.Web.Responsive
             return ConcurrentInitializer<ResponderExtension>.EnsureInitialized(ref extensionCache, delegate { return ResponderExtension.LoadOrCreate(runningContext, this); });
         }
 
-        #region ÑéÖ¤È¨ÏŞ
+        #region éªŒè¯æƒé™
 
         /// <summary>
-        /// ÑéÖ¤È¨ÏŞ
+        /// éªŒè¯æƒé™
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="silence"></param>
@@ -229,7 +229,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÑéÖ¤È¨ÏŞ
+        /// éªŒè¯æƒé™
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="principal"></param>
@@ -241,7 +241,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÑéÖ¤È¨ÏŞ
+        /// éªŒè¯æƒé™
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="principal"></param>
@@ -258,10 +258,10 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region ´´½¨Ò³Ãæ
+        #region åˆ›å»ºé¡µé¢
 
         /// <summary>
-        /// ´´½¨Ò³Ãæ²¼¾Ö¸ù¿Ø¼ş£¨½öÓÃÓÚÉè¼ÆÒ³Ãæ²¼¾Ö£©
+        /// åˆ›å»ºé¡µé¢å¸ƒå±€æ ¹æ§ä»¶ï¼ˆä»…ç”¨äºè®¾è®¡é¡µé¢å¸ƒå±€ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
@@ -273,7 +273,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ³õÊ¼»¯Ò³Ãæ¿Ø¼ş
+        /// åˆå§‹åŒ–é¡µé¢æ§ä»¶
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="pageControl"></param>
@@ -286,8 +286,9 @@ namespace Ea.Web.Responsive
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="nonce"></param>
         /// <returns></returns>
-        internal IHttpHandler CreateHandler(IRunningContext runningContext)
+        internal IHttpHandler CreateHandler(IRunningContext runningContext, Comb nonce)
         {
             object instance;
             IHttpHandler handler = Mold.CreateHandler(runningContext, this, out instance);
@@ -296,9 +297,10 @@ namespace Ea.Web.Responsive
             if (pageControl != null)
             {
                 Page page = (Page)handler;
+                page.Nonce = nonce;
                 InitializePageControl(runningContext, pageControl);
-                FormatPage(runningContext, page, pageControl);
-                // ¿ÉÉè¼Æ²¼¾ÖÓ¦È·±£²¼¾ÖÒÑÌáÇ°¼ÓÔØ£¬¶ø²»Ó¦¸ÃÔÚÔËĞĞÊ±¼ÓÔØ
+                FormatPage(runningContext, nonce, page, pageControl);
+                // å¯è®¾è®¡å¸ƒå±€åº”ç¡®ä¿å¸ƒå±€å·²æå‰åŠ è½½ï¼Œè€Œä¸åº”è¯¥åœ¨è¿è¡Œæ—¶åŠ è½½
                 if (pageControl is AbstractDesignablePageControl designablePageControl)
                 {
                     page.WithDesiningRunningContext(runningContext, () =>
@@ -315,10 +317,11 @@ namespace Ea.Web.Responsive
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="nonce"></param>
         /// <param name="page"></param>
         /// <param name="pageControl"></param>
         /// <returns></returns>
-        private void FormatPage(IRunningContext runningContext, Page page, AbstractPageControl pageControl)
+        private void FormatPage(IRunningContext runningContext, Comb nonce, Page page, AbstractPageControl pageControl)
         {
             Kernel kernel = runningContext.Kernel;
             WebFormResponderExtension extension = GetExtension<WebFormResponderExtension>(runningContext);
@@ -332,18 +335,22 @@ namespace Ea.Web.Responsive
                 .AppendLine(@"<head>
 <meta charset=""utf-8"" />
 <meta name=""viewport"" content=""width=device-width, initial-scale=1, shrink-to-fit=no""/>");
-            if (!runningContext.Kernel.Credential.Verified && !ApplicationSpecification.GetInstance(runningContext).Credential.Verified)
+            if (!runningContext.Kernel.Credential.Verified
+                && runningContext.Kernel.Status == KernelStatus.Normal
+                && !ApplicationSpecification.GetInstance(runningContext).Credential.Verified)
             {
-                htmlBuilder.AppendLine($"<!-- Ò×ÔªÆ½Ì¨ {Kernel.Version}£¨½öÏŞ·ÇÉÌÒµÓÃÍ¾£© -->");
+                htmlBuilder.AppendLine($"<!-- æ˜“å…ƒä¸­é—´ä»¶å¹³å° {Kernel.Version}ï¼ˆä»…é™éå•†ä¸šç”¨é€”ï¼‰ -->");
             }
             pageContainer.Add(new Literal(htmlBuilder.ToString()));
             pageContainer.Add(new HtmlHeadPlaceHolder());
             pageContainer.Add(new Literal("</head><body>"));
 
-            // Ò³Ãæ¿Ø¼şµÄÈİÆ÷
-            ControlCollection pageControlContainer = pageContainer;
+            // bodyå®¹å™¨
+            PageRoot pageRoot = new PageRoot();
+            pageContainer.Add(pageRoot);
+            ControlCollection pageControlContainer = pageRoot.Controls;
 
-            // ´¦ÀíÄ¸°æ£¬¼ÓÔØÄ¸°å²¼¾Ö£¬²¢Ìæ»»µ±Ç°Ò³ÃæÈİÆ÷ÎªÄ¸°åÕ¼Î»ÈİÆ÷
+            // å¤„ç†æ¯ç‰ˆï¼ŒåŠ è½½æ¯æ¿å¸ƒå±€ï¼Œå¹¶æ›¿æ¢å½“å‰é¡µé¢å®¹å™¨ä¸ºæ¯æ¿å ä½å®¹å™¨
             if (extension.MasterPageKey != null)
             {
                 MasterPagePresence masterPagePresence = (MasterPagePresence)extension.MasterPageKey.Get(runningContext);
@@ -360,24 +367,32 @@ namespace Ea.Web.Responsive
             }
 
             PageMain main = new PageMain();
-            pageFormat.ProcessMain(runningContext, main, pageStyle, this);
+            pageFormat.ProcessMain(runningContext, pageRoot, main, pageStyle, this);
             pageControlContainer.Add(main);
             pageControlContainer = main.Controls;
 
-            // Ò³Ä£°æÄÚÇ¶ÑùÊ½
+            // é¡µæ¨¡ç‰ˆå†…åµŒæ ·å¼
             string pageInbuiltStyle = pageFormat.GetInbuiltStyle(runningContext, pageStyle, this);
             if (!string.IsNullOrEmpty(pageInbuiltStyle))
             {
-                pageControlContainer.Add(new Literal(new StringBuilder().AppendLine("<style>").AppendLine(pageInbuiltStyle).AppendLine("</style>").ToString()));
+                StringBuilder styleBuilder = new StringBuilder()
+                    .AppendLine($"<style nonce=\"{nonce}\">")
+                    .AppendLine(pageInbuiltStyle)
+                    .AppendLine("</style>");
+                pageControlContainer.Add(new Literal(styleBuilder.ToString()));
             }
 
-            // Ò³ÄÚÇ¶ÑùÊ½
+            // é¡µå†…åµŒæ ·å¼
             if (!string.IsNullOrEmpty(extension.Css))
             {
-                pageControlContainer.Add(new Literal(new StringBuilder().AppendLine("<style>").AppendLine(extension.Css).AppendLine("</style>").ToString()));
+                StringBuilder styleBuilder = new StringBuilder()
+                    .AppendLine("<style nonce=\"{nonce}\">")
+                    .AppendLine(extension.Css)
+                    .AppendLine("</style>");
+                pageControlContainer.Add(new Literal(styleBuilder.ToString()));
             }
 
-            // ´¦Àí±íµ¥ĞÍÒ³Ãæ£¬Ôö¼ÓForm¿Ø¼şÈİÆ÷
+            // å¤„ç†è¡¨å•å‹é¡µé¢ï¼Œå¢åŠ Formæ§ä»¶å®¹å™¨
             FormType formType = extension.GetFormType();
             if (formType != FormType.None)
             {
@@ -387,7 +402,7 @@ namespace Ea.Web.Responsive
                 pageControlContainer.Add(form);
                 pageControlContainer = form.Controls;
 
-                // Êı¾İµº±êÊ¶
+                // æ•°æ®å²›æ ‡è¯†
                 if (extension.GetEnableDataIsland())
                 {
                     pageControlContainer.Add(new DataIslandInput());
@@ -397,7 +412,7 @@ namespace Ea.Web.Responsive
             pageControlContainer = WithPageStyleContainer(pageControlContainer, pageStyle);
             pageControlContainer.Add(pageControl);
 
-            // Èç¹ûÊÇ²¼¾ÖĞÍÒ³Ãæ£¬Ôò¼ÓÈë²¼¾Ö³õÊ¼»¯Æ÷
+            // å¦‚æœæ˜¯å¸ƒå±€å‹é¡µé¢ï¼Œåˆ™åŠ å…¥å¸ƒå±€åˆå§‹åŒ–å™¨
             if (Mold.IsSupportPresence)
             {
                 Type presencePageCreationType = ResponderMold.GetManager(kernel).PresencePageCreationType;
@@ -409,8 +424,8 @@ namespace Ea.Web.Responsive
                 }
             }
 
-            // ¼ÓÈëÒ³ÃæÉè¼ÆÈë¿Ú£¨µ±Ò³Ãæ¿ÉÅäÖÃ»òÕßÒ³Ãæ²¼¾Ö¿ÉÅäÖÃÊ±ÔÊĞí¼ÓÈë£©
-            // ³ÊÏÖÎª¹¤¾ßÌõĞÎÊ½
+            // åŠ å…¥é¡µé¢è®¾è®¡å…¥å£ï¼ˆå½“é¡µé¢å¯é…ç½®æˆ–è€…é¡µé¢å¸ƒå±€å¯é…ç½®æ—¶å…è®¸åŠ å…¥ï¼‰
+            // å‘ˆç°ä¸ºå·¥å…·æ¡å½¢å¼
             if (!Mold.DisableDesignEntry && Mold.Configurable && extension.ShowDesignEntry
                 && kernel.Properties.ConfigurationSection.Designable
                 && Principal.Current.IsInRole(SystemRoles.Designers))
@@ -424,11 +439,12 @@ namespace Ea.Web.Responsive
                 }
             }
 
-            pageContainer.Add(new Literal(new StringBuilder().Append(pageFormat.BodyEnd).Append(pageFormat.HtmlEnd).ToString()));
+            // åœ¨PageRootåé¢æ’å…¥
+            pageRoot.Parent.Controls.Add(new Literal(new StringBuilder().Append(pageFormat.BodyEnd).Append(pageFormat.HtmlEnd).ToString()));
         }
 
         /// <summary>
-        /// È·±£°ü¹üĞèÒªµÄÈİÆ÷¿Ø¼ş
+        /// ç¡®ä¿åŒ…è£¹éœ€è¦çš„å®¹å™¨æ§ä»¶
         /// </summary>
         /// <param name="pageControlContainer"></param>
         /// <param name="pageStyle"></param>
@@ -437,10 +453,10 @@ namespace Ea.Web.Responsive
         {
             if ((pageStyle & PageStyle.Fluid) > 0)
             {
-                // Á÷Ê½²¼¾Ö
+                // æµå¼å¸ƒå±€
                 if ((pageStyle & (PageStyle.Height100 | PageStyle.Height100R)) > 0)
                 {
-                    // Õû¸ß
+                    // æ•´é«˜
                     HtmlDiv fluidHeight100Container = new HtmlDiv()
                         .AddCss(LayoutCssName.ContainerFluid, DisplayCssName.DFlex, FlexCssName.FlexColumn, SizingCssName.H100)
                         .AppendTo<HtmlDiv>(pageControlContainer);
@@ -448,7 +464,7 @@ namespace Ea.Web.Responsive
                 }
                 else
                 {
-                    // ·ÇÕû¸ß
+                    // éæ•´é«˜
                     HtmlDiv fluidContainer = new HtmlDiv()
                         .AddCss(LayoutCssName.ContainerFluid)
                         .AppendTo<HtmlDiv>(pageControlContainer);
@@ -457,7 +473,7 @@ namespace Ea.Web.Responsive
             }
             else if ((pageStyle & PageStyle.Container) > 0)
             {
-                // ÆÕÍ¨ÈİÆ÷
+                // æ™®é€šå®¹å™¨
                 HtmlDiv container = new HtmlDiv()
                     .AddCss(LayoutCssName.Container)
                     .AppendTo<HtmlDiv>(pageControlContainer);
@@ -468,7 +484,7 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region ¾²Ì¬°ïÖú·½·¨
+        #region é™æ€å¸®åŠ©æ–¹æ³•
 
         /// <summary>
         /// 
@@ -526,7 +542,7 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region ÅÅĞò
+        #region æ’åº
 
         /// <summary>
         /// 

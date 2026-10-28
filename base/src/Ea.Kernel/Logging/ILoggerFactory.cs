@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,14 +19,14 @@ namespace Ea.Logging
     public interface ILoggerFactory
     {
         /// <summary>
-        /// ´´½¨ÈÕÖ¾¼ÇÂ¼Æ÷
+        /// åˆ›å»ºæ—¥å¿—è®°å½•å™¨
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
         ILogger Create(Type type);
 
         /// <summary>
-        /// ½«»º³åÖĞµÄÈÕÖ¾È«²¿Ğ´Èë
+        /// å°†ç¼“å†²ä¸­çš„æ—¥å¿—å…¨éƒ¨å†™å…¥
         /// </summary>
         void FlushBuffers();
 
@@ -37,31 +37,31 @@ namespace Ea.Logging
         string Inspect();
 
         /// <summary>
-        /// »ñÈ¡ÈÕÖ¾±¸·İÃû
+        /// è·å–æ—¥å¿—å¤‡ä»½å
         /// </summary>
         /// <returns></returns>
         LogFileInfo[] GetBackupFiles();
 
         /// <summary>
-        /// »ñÈ¡ÇëÇóÈÕÖ¾±¸·İÃû
+        /// è·å–è¯·æ±‚æ—¥å¿—å¤‡ä»½å
         /// </summary>
         /// <returns></returns>
         LogFileInfo[] GetRequestBackupFiles();
 
         /// <summary>
-        /// »ñÈ¡ĞÔÄÜÈÕÖ¾±¸·İÃû
+        /// è·å–æ€§èƒ½æ—¥å¿—å¤‡ä»½å
         /// </summary>
         /// <returns></returns>
         LogFileInfo[] GetPerformanceBackupFiles();
 
         /// <summary>
-        /// »ñÈ¡SQLÈÕÖ¾±¸·İÃû
+        /// è·å–SQLæ—¥å¿—å¤‡ä»½å
         /// </summary>
         /// <returns></returns>
         LogFileInfo[] GetSqlBackupFiles();
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ²Ù×İÈÕÖ¾±¸·İÃû
+        /// è·å–æ•°æ®æ“çºµæ—¥å¿—å¤‡ä»½å
         /// </summary>
         /// <returns></returns>
         LogFileInfo[] GetDmBackupFiles();

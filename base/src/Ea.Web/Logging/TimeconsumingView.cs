@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -107,7 +107,7 @@ namespace Ea.Web.Logging
             base.PreRender();
             
             Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".tableTree(")
-                .Append(new JsonDictionary())
+                .Append(new JsonObject())
                 .Append(");"));
         }
 
@@ -176,9 +176,9 @@ namespace Ea.Web.Logging
 
             SimpleTableRow row = DataContext.Get<SimpleTableRow>(DataName);
             string jsonString = row.Get<string>(FieldName);
-            JsonArray json = JsonObject.Deserialize(jsonString, 256).As<JsonArray>();
+            JsonArray json = JsonNode.Parse(jsonString, 256).AsArray();
 
-            foreach(JsonDictionary child in json)
+            foreach(JsonObject child in json)
             {
                 Render(writer, child, null);
             }
@@ -199,10 +199,10 @@ namespace Ea.Web.Logging
         /// <param name="writer"></param>
         /// <param name="json"></param>
         /// <param name="parentJson"></param>
-        private void Render(HtmlWriter writer, JsonDictionary json, JsonDictionary parentJson)
+        private void Render(HtmlWriter writer, JsonObject json, JsonObject parentJson)
         {
             JsonArray data = json.Get<JsonArray>("data");
-            int level = Convert.ToInt32(data[5].As<JsonValue>().Value);
+            int level = Convert.ToInt32(data[5].AsValue().Value);
             JsonArray children;
             json.TryGet("nodes", out children);
 
@@ -229,7 +229,7 @@ namespace Ea.Web.Logging
             // 行号
             writer.AddAttribute(HtmlAttribute.Class, "text-end text-success");
             writer.RenderBeginTag(HtmlTag.Td);
-            writer.Write(data[0].As<JsonValue>().Value);
+            writer.Write(data[0].AsValue().Value);
             // </td>
             writer.RenderEndTag();
 
@@ -249,21 +249,21 @@ namespace Ea.Web.Logging
             }
             // </span>
             writer.RenderEndTag();
-            HttpUtil.HtmlEncode((string)data[4].As<JsonValue>().Value, writer);
+            HttpUtil.HtmlEncode((string)data[4].AsValue().Value, writer);
             // </td>
             writer.RenderEndTag();
 
             // 耗时
             writer.AddAttribute(HtmlAttribute.Class, "text-end");
             writer.RenderBeginTag(HtmlTag.Td);
-            HttpUtil.HtmlEncode((string)data[3].As<JsonValue>().Value, writer);
+            HttpUtil.HtmlEncode((string)data[3].AsValue().Value, writer);
             // </td>
             writer.RenderEndTag();
 
             // 时刻
             writer.AddAttribute(HtmlAttribute.Class, "text-center");
             writer.RenderBeginTag(HtmlTag.Td);
-            HttpUtil.HtmlEncode((string)data[1].As<JsonValue>().Value, writer);
+            HttpUtil.HtmlEncode((string)data[1].AsValue().Value, writer);
             // </td>
             writer.RenderEndTag();
 
@@ -289,7 +289,7 @@ namespace Ea.Web.Logging
 
             if (children != null)
             {
-                foreach (JsonDictionary child in children)
+                foreach (JsonObject child in children)
                 {
                     Render(writer, child, json);
                 }

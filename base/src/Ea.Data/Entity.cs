@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +18,7 @@ using Ea.Data.Expressive;
 using Ea.Data.Primitive;
 using Ea.Data.Properties;
 using Ea.Expressive;
+using Ea.Text;
 using Ea.Xml;
 
 namespace Ea.Data
@@ -30,52 +31,52 @@ namespace Ea.Data
     public sealed class Entity : PrimaryMetaModel, IMetaModelEasyExpressionResource, IDataItemSpecInspect
     {
         /// <summary>
-        /// Ö÷¼ü×Ö¶Î
+        /// ä¸»é”®å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_ID = "Id";
 
         /// <summary>
-        /// ×ÖµäµÄÕûÊı¼ü×Ö¶Î
+        /// å­—å…¸çš„æ•´æ•°é”®å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_INT_ID = "IntId";
 
         /// <summary>
-        /// Ö÷¼üÀ´Ô´ÒıÓÃµ¥±í
+        /// ä¸»é”®æ¥æºå¼•ç”¨å•è¡¨
         /// </summary>
         public const string DEFAULT_SICITE_ID_SOURCE = "IdSource";
 
         /// <summary>
-        /// Ê÷ĞÎ±íµÄÉÏ¼¶×Ö¶Î
+        /// æ ‘å½¢è¡¨çš„ä¸Šçº§å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_PARENT_ID = "ParentId";
 
         /// <summary>
-        /// Ê÷ĞÎ±íµÄÉÏ¼¶ÒıÓÃµ¥±í
+        /// æ ‘å½¢è¡¨çš„ä¸Šçº§å¼•ç”¨å•è¡¨
         /// </summary>
         public const string DEFAULT_SICITE_PARENT = "Parent";
 
         /// <summary>
-        /// Ê÷ĞÎ±íµÄÊ÷ĞÎÂë×Ö¶Î
+        /// æ ‘å½¢è¡¨çš„æ ‘å½¢ç å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_TREECODE = "Treecode";
 
         /// <summary>
-        /// Ê÷ĞÎ±íµÄ×Ó½ÚµãÊı×Ö¶Î
+        /// æ ‘å½¢è¡¨çš„å­èŠ‚ç‚¹æ•°å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_CHILD_COUNT = "ChildCount";
 
         /// <summary>
-        /// Ê÷ĞÎ±íµÄ²ã¼¶×Ö¶Î
+        /// æ ‘å½¢è¡¨çš„å±‚çº§å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_LEVEL = "Level";
 
         /// <summary>
-        /// Ê÷ĞÎ±íµÄÃû³Æ×Ö¶Î
+        /// æ ‘å½¢è¡¨çš„åç§°å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_NAME = "Name";
 
         /// <summary>
-        /// ÊÓÍ¼±íµÄ¼ÇÂ¼Êı×Ö¶Î
+        /// è§†å›¾è¡¨çš„è®°å½•æ•°å­—æ®µ
         /// </summary>
         public const string DEFAULT_FIELD_RECORD_COUNT = "RecordCount";
 
@@ -85,7 +86,12 @@ namespace Ea.Data
         public const string META_PATH_ROOT = @"Data\Entity";
 
         /// <summary>
-        /// ¿Õµ¥¼¶·ÖÀà×ÖµäÏî
+        /// 
+        /// </summary>
+        const string SHORT_KEY_PREFIX = "t_";
+
+        /// <summary>
+        /// ç©ºå•çº§åˆ†ç±»å­—å…¸é¡¹
         /// </summary>
         public const int EMPTY_INT_CITE = 0;
 
@@ -130,7 +136,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»±êÊ¶£¨ÓÃÓÚÒ»Ğ©ĞèÒªÎ¨Ò»IdµÄ³¡ºÏ£©
+        /// å”¯ä¸€æ ‡è¯†ï¼ˆç”¨äºä¸€äº›éœ€è¦å”¯ä¸€Idçš„åœºåˆï¼‰
         /// </summary>
         public Comb Id
         {
@@ -139,12 +145,47 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Î¨Ò»±àºÅ£¨ÓÃÓÚÍâ²¿ÒıÓÃµÈ£¬±ÜÃâÖ±½ÓÊ¹ÓÃÃû×Öµ¼ÖÂ°²È«ÎÊÌâ£©
+        /// å”¯ä¸€ç¼–å·ï¼ˆç”¨äºå¤–éƒ¨å¼•ç”¨ç­‰ï¼Œé¿å…ç›´æ¥ä½¿ç”¨åå­—å¯¼è‡´å®‰å…¨é—®é¢˜ï¼‰
         /// </summary>
         public int Sn
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// çŸ­é”®ï¼ˆé¢å‘AIæš´éœ²ï¼Œéšè—çœŸå®è¡¨å;æ— çŸ­é”®å±äºè‡ªåŠ¨ç”Ÿæˆè¡¨ï¼Œå¿½ç•¥;Idå¤ªé•¿ï¼ŒSnä¼šæš´éœ²è¡¨å•æ•°é‡ï¼‰
+        /// </summary>
+        public string ShortKey
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="handler"></param>
+        /// <returns></returns>
+        internal string EnsureShortKey(Predicate<string> handler)
+        {
+            if (!string.IsNullOrEmpty(ShortKey))
+            {
+                return ShortKey;
+            }
+
+            int counter = 0;
+            const int Max = 100;
+            do
+            {
+                if (++counter > Max)
+                {
+                    throw new CodeException($"{counter}æ¬¡ç”Ÿæˆé‡å¤çš„éšæœºçŸ­é”®ã€‚");
+                }
+                ShortKey = ShortKeyGenerator.Generate(SHORT_KEY_PREFIX);
+            } while (handler(ShortKey));
+
+            return ShortKey;
         }
 
         /// <summary>
@@ -213,7 +254,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÕûÊıIdµÄ¿ÕÖµ£¨Ä¬ÈÏÎª0£¬¼´²»ÔÊĞíÎª¿ÕÖµ£©
+        /// æ•´æ•°Idçš„ç©ºå€¼ï¼ˆé»˜è®¤ä¸º0ï¼Œå³ä¸å…è®¸ä¸ºç©ºå€¼ï¼‰
         /// </summary>
         [XmlIgnoreValue(0)]
         public int IntIdEmpty
@@ -223,7 +264,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÕûÊı¼üÏÂÏŞÖµ
+        /// æ•´æ•°é”®ä¸‹é™å€¼
         /// </summary>
         [XmlIgnoreValue(1)]
         public int IntIdLowerLimit
@@ -233,7 +274,7 @@ namespace Ea.Data
         } = 1;
 
         /// <summary>
-        /// ÕûÊı¼üÉÏÏŞÖµ
+        /// æ•´æ•°é”®ä¸Šé™å€¼
         /// </summary>
         [XmlIgnoreValue(int.MaxValue)]
         public int IntIdUpperLimit
@@ -243,7 +284,7 @@ namespace Ea.Data
         } = int.MaxValue;
 
         /// <summary>
-        /// ÊÇ·ñÊÇÔªÊı¾İ´æ´¢±í£¬ÕâÖÖ×îµ×²ã±íÔÚ³õÊ¼»¯Ê±²»ÄÜÒÀÀµÆäËü·şÎñ£¬·ñÔò»áµ¼ÖÂËÀÑ­»·
+        /// æ˜¯å¦æ˜¯å…ƒæ•°æ®å­˜å‚¨è¡¨ï¼Œè¿™ç§æœ€åº•å±‚è¡¨åœ¨åˆå§‹åŒ–æ—¶ä¸èƒ½ä¾èµ–å…¶å®ƒæœåŠ¡ï¼Œå¦åˆ™ä¼šå¯¼è‡´æ­»å¾ªç¯
         /// </summary>
         [XmlIgnore]
         public bool IsMetaStorage
@@ -270,7 +311,7 @@ namespace Ea.Data
                 }
                 else
                 {
-                    throw new ValidatingException($"¡¾{argName}¡¿²»ÄÜÎª¿Õ");
+                    throw new ValidatingException($"ã€{argName}ã€‘ä¸èƒ½ä¸ºç©º");
                 }
             }
 
@@ -285,12 +326,12 @@ namespace Ea.Data
             }
             else
             {
-                throw new ValidatingException($"¡¾{argName}¡¿µÄÖµ³¬³ö×ÖµäÔÊĞí·¶Î§");
+                throw new ValidatingException($"ã€{argName}ã€‘çš„å€¼è¶…å‡ºå­—å…¸å…è®¸èŒƒå›´");
             }
         }
 
         /// <summary>
-        /// Á÷Ë®ºÅ
+        /// æµæ°´å·
         /// </summary>
         [XmlIgnoreValue("")]
         public string RunningNumberFieldName
@@ -300,7 +341,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ØÊÕÁ÷Ë®ºÅ£¬ÔËĞĞÉÏÏÂÎÄ½áÊøºóÊÍ·ÅÁ÷Ë®ºÅ£¬ÏÂ´ÎÖØĞÂ²éÑ¯
+        /// å›æ”¶æµæ°´å·ï¼Œè¿è¡Œä¸Šä¸‹æ–‡ç»“æŸåé‡Šæ”¾æµæ°´å·ï¼Œä¸‹æ¬¡é‡æ–°æŸ¥è¯¢
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool RunningNumberRecycling
@@ -310,7 +351,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ×÷ÎªÖ»¶Á³£Á¿£¨²»¿É±à¼­ÇÒÓëÔªÊı¾İÒ»Æğµ¼³ö£©
+        /// ä½œä¸ºåªè¯»å¸¸é‡ï¼ˆä¸å¯ç¼–è¾‘ä¸”ä¸å…ƒæ•°æ®ä¸€èµ·å¯¼å‡ºï¼‰
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool IsConstant
@@ -320,7 +361,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ö»¶ÁÀıÍâ×Ö¶Î¼¯ºÏ£¨¼´µ¼³öÊ±£¬ÀıÍâ×Ö¶ÎµÄÖµÎª¿Õ£©
+        /// åªè¯»ä¾‹å¤–å­—æ®µé›†åˆï¼ˆå³å¯¼å‡ºæ—¶ï¼Œä¾‹å¤–å­—æ®µçš„å€¼ä¸ºç©ºï¼‰
         /// </summary>
         public string[] ConstantIgnoreFieldNames
         {
@@ -329,7 +370,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÓĞÖ÷¼üÀ´Ô´£¬ÎªÕæÔòµ±Ç°±íµÄËùÓĞÊı¾İ¶¼ÒıÓÃÄ¿±ê±í
+        /// æ˜¯å¦æœ‰ä¸»é”®æ¥æºï¼Œä¸ºçœŸåˆ™å½“å‰è¡¨çš„æ‰€æœ‰æ•°æ®éƒ½å¼•ç”¨ç›®æ ‡è¡¨
         /// </summary>
         public bool HasIdSource
         {
@@ -337,7 +378,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ö÷¼üÀ´Ô´£¬¼´µ±Ç°±íµÄËùÓĞÊı¾İ¶¼ÒıÓÃÄ¿±ê±í
+        /// ä¸»é”®æ¥æºï¼Œå³å½“å‰è¡¨çš„æ‰€æœ‰æ•°æ®éƒ½å¼•ç”¨ç›®æ ‡è¡¨
         /// </summary>
         public EntitySicite IdSource
         {
@@ -346,7 +387,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÆôÓÃÈÕÖ¾
+        /// å¯ç”¨æ—¥å¿—
         /// </summary>
         public bool? EnableLogger
         {
@@ -355,7 +396,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÆôÓÃÈÕÖ¾¼ÇÂ¼
+        /// æ˜¯å¦å¯ç”¨æ—¥å¿—è®°å½•
         /// </summary>
         /// <param name="_default"></param>
         /// <returns></returns>
@@ -398,7 +439,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚ°æ±¾¿ØÖÆ×Ö¶Î
+        /// æ˜¯å¦å­˜åœ¨ç‰ˆæœ¬æ§åˆ¶å­—æ®µ
         /// </summary>
         [XmlIgnore]
         public bool IsUpdatingWithCheckVersion
@@ -408,7 +449,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Á÷Ë®ºÅ×Ö¶Î
+        /// æµæ°´å·å­—æ®µ
         /// </summary>
         [XmlIgnore]
         public EntityField RunningNumberField
@@ -441,18 +482,18 @@ namespace Ea.Data
 
             if (RunningNumberRecycling)
             {
-                // ½ö»º´æÔÚÔËĞĞÉÏÏÂÎÄÖĞ
+                // ä»…ç¼“å­˜åœ¨è¿è¡Œä¸Šä¸‹æ–‡ä¸­
                 return (EntityRunningNumber)runningContext.GetObject(RunningNumberKey, () => new EntityRunningNumber(runningContext, RunningNumberField));
             }
             else
             {
-                // »º´æÔÚÈ«¾Ö
+                // ç¼“å­˜åœ¨å…¨å±€
                 return (EntityRunningNumber)runningContext.Kernel.ObjectPool.EnsureGet(RunningNumberKey, () => new EntityRunningNumber(runningContext, RunningNumberField));
             }
         }
 
         /// <summary>
-        /// È·±£ÒÑÌîÈëÁ÷Ë®ºÅ
+        /// ç¡®ä¿å·²å¡«å…¥æµæ°´å·
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="data"></param>
@@ -480,7 +521,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ä¬ÈÏÊı¾İÔ´Ç°×º£¨½¨Òé¾¡Á¿ÓÃBentity£©
+        /// é»˜è®¤æ•°æ®æºå‰ç¼€ï¼ˆå»ºè®®å°½é‡ç”¨Bentityï¼‰
         /// </summary>
         public string SourcePrefix
         {
@@ -488,7 +529,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ËùÊô±êÇ©¼¯ºÏ
+        /// æ‰€å±æ ‡ç­¾é›†åˆ
         /// </summary>
         public string[] Tags
         {
@@ -497,7 +538,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¼ÓÈë±êÇ©
+        /// åŠ å…¥æ ‡ç­¾
         /// </summary>
         /// <param name="tag"></param>
         public void AddTag(string tag)
@@ -517,7 +558,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// É¾³ı±êÇ©
+        /// åˆ é™¤æ ‡ç­¾
         /// </summary>
         /// <param name="tag"></param>
         public void RemoveTag(string tag)
@@ -554,7 +595,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ä¬ÈÏÅÅĞò
+        /// é»˜è®¤æ’åº
         /// </summary>
         public OrderCollection DefaultOrders
         {
@@ -576,7 +617,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡Ä¬ÈÏµÄÅÅĞò
+        /// è·å–é»˜è®¤çš„æ’åº
         /// </summary>
         /// <returns></returns>
         public OrderCollection GetDefaultOrders()
@@ -600,7 +641,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡ÈÎÒâÅÅĞò£¬ÓÃÓÚÎŞÈÎºÎÅÅĞòÊ±£¬±ÜÃâÅÅĞòÓï¾ä³ö´í
+        /// è·å–ä»»æ„æ’åºï¼Œç”¨äºæ— ä»»ä½•æ’åºæ—¶ï¼Œé¿å…æ’åºè¯­å¥å‡ºé”™
         /// </summary>
         /// <returns></returns>
         public Order GetAnyOrder()
@@ -615,7 +656,7 @@ namespace Ea.Data
                 return DefaultOrders[0];
             }
 
-            // ÈÎÒ»Ö§³ÖÅÅĞòµÄ×Ö¶Î
+            // ä»»ä¸€æ”¯æŒæ’åºçš„å­—æ®µ
             foreach (EntityField field in Fields)
             {
                 if (!field.IsLob)
@@ -667,7 +708,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊµÌåÏî¼¯ºÏ£¨°üÀ¨×Ö¶Î¡¢ÒıÓÃµ¥±í¡¢ÒıÓÃ¶à±í¡¢ÒıÓÃ×Öµä¡¢×Ó±í£©
+        /// å®ä½“é¡¹é›†åˆï¼ˆåŒ…æ‹¬å­—æ®µã€å¼•ç”¨å•è¡¨ã€å¼•ç”¨å¤šè¡¨ã€å¼•ç”¨å­—å…¸ã€å­è¡¨ï¼‰
         /// </summary>
         [XmlIgnore]
         internal PrivateEntityItemCollection Items
@@ -746,7 +787,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¿ÉĞ´Èë
+        /// å¯å†™å…¥
         /// </summary>
         public bool Writable
         {
@@ -755,7 +796,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÓÍ¼Ö÷±íÃû
+        /// è§†å›¾ä¸»è¡¨å
         /// </summary>
         public string ViewPrimaryEntityName
         {
@@ -764,7 +805,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÓÍ¼Ö÷±íÌõ¼ş
+        /// è§†å›¾ä¸»è¡¨æ¡ä»¶
         /// </summary>
         public Expression ViewPrimaryCondition
         {
@@ -781,7 +822,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÓÍ¼ÊÇ·ñº¬ÓĞ¾ÛºÏ
+        /// è§†å›¾æ˜¯å¦å«æœ‰èšåˆ
         /// </summary>
         public bool HasAggregation
         {
@@ -799,10 +840,10 @@ namespace Ea.Data
         /// </summary>
         protected override bool IsDynamicExpressionResource => false;
 
-        #region ¼Ü¹¹Í¬²½Ïà¹ØÊôĞÔ
+        #region æ¶æ„åŒæ­¥ç›¸å…³å±æ€§
 
         /// <summary>
-        /// ´ıÉ¾³ıÊı¾İÁĞÃû¼¯ºÏ£¨ÕâĞ©×Ö¶ÎÒÑÔÚ¶¨ÒåÖĞÉ¾³ı£¬µ«ÉĞÎ´´ÓÎïÀí±íÖĞÉ¾³ı¶ÔÓ¦ÁĞ£©
+        /// å¾…åˆ é™¤æ•°æ®åˆ—åé›†åˆï¼ˆè¿™äº›å­—æ®µå·²åœ¨å®šä¹‰ä¸­åˆ é™¤ï¼Œä½†å°šæœªä»ç‰©ç†è¡¨ä¸­åˆ é™¤å¯¹åº”åˆ—ï¼‰
         /// </summary>
         [XmlIgnore]
         public string[] DeletingColumnNames
@@ -812,7 +853,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ´ıĞÂÔö×Ö¶ÎÃû¼¯ºÏ
+        /// å¾…æ–°å¢å­—æ®µåé›†åˆ
         /// </summary>
         [XmlIgnore]
         public string[] AddingFieldNames
@@ -822,7 +863,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ´ı±ä¸ü×Ö¶ÎÃû¼¯ºÏ
+        /// å¾…å˜æ›´å­—æ®µåé›†åˆ
         /// </summary>
         [XmlIgnore]
         public string[] AlteringFieldNames
@@ -832,7 +873,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¼Ü¹¹ÊÇ·ñ²»Ò»ÖÂ£¨¼´¶¨Òå±íÊÇ·ñÓëÎïÀí±í½á¹¹ÊÇ·ñ²»ÏàµÈ£©
+        /// æ¶æ„æ˜¯å¦ä¸ä¸€è‡´ï¼ˆå³å®šä¹‰è¡¨æ˜¯å¦ä¸ç‰©ç†è¡¨ç»“æ„æ˜¯å¦ä¸ç›¸ç­‰ï¼‰
         /// </summary>
         [XmlIgnore]
         public bool IsSchemaInequality
@@ -842,7 +883,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¼Ü¹¹ÊÇ·ñ´æÔÚÓĞËğĞÍ²»Ò»ÖÂ
+        /// æ¶æ„æ˜¯å¦å­˜åœ¨æœ‰æŸå‹ä¸ä¸€è‡´
         /// </summary>
         public bool IsSchemaLossInequality
         {
@@ -859,17 +900,17 @@ namespace Ea.Data
 
             if (AddingFieldNames != null && AddingFieldNames.Length > 0)
             {
-                builder.AppendFormat("´ıĞÂÔö×Ö¶Î: {0}; ", CUtil.Join(AddingFieldNames, ","));
+                builder.AppendFormat("å¾…æ–°å¢å­—æ®µ: {0}; ", CUtil.Join(AddingFieldNames, ","));
             }
 
             if (AlteringFieldNames != null && AlteringFieldNames.Length > 0)
             {
-                builder.AppendFormat("ÓĞ¸ü¸Ä×Ö¶Î: {0}; ", CUtil.Join(AlteringFieldNames, ","));
+                builder.AppendFormat("æœ‰æ›´æ”¹å­—æ®µ: {0}; ", CUtil.Join(AlteringFieldNames, ","));
             }
 
             if (DeletingColumnNames != null && DeletingColumnNames.Length > 0)
             {
-                builder.AppendFormat("´ıÉ¾³ıÁĞ: {0}; ", CUtil.Join(DeletingColumnNames, ","));
+                builder.AppendFormat("å¾…åˆ é™¤åˆ—: {0}; ", CUtil.Join(DeletingColumnNames, ","));
             }
 
             if (builder.Length > 2)
@@ -882,7 +923,7 @@ namespace Ea.Data
 
         #endregion
 
-        #region ³õÊ¼»¯¼°ºó³õÊ¼»¯
+        #region åˆå§‹åŒ–åŠååˆå§‹åŒ–
 
         /// <summary>
         /// 
@@ -896,7 +937,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ³õÊ¼»¯
+        /// åˆå§‹åŒ–
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="entityConfigurator"></param>
@@ -916,7 +957,7 @@ namespace Ea.Data
             {
                 initialized = true;
 
-                // ³õÊ¼»¯±í´ïÊ½×ÊÔ´£¨µ±Ç°±í£©
+                // åˆå§‹åŒ–è¡¨è¾¾å¼èµ„æºï¼ˆå½“å‰è¡¨ï¼‰
                 dataItemResource = DataItemResource.Create<Edata>(false, Id, string.Empty, string.Empty)
                     .AddSpecs(this).AddDisplayName((_) => Resources.TypeRes_Ea_Data_Entity_DataItemResource);
                 expressionResource = new ExpressionResource(base.ExpressionResource);
@@ -971,32 +1012,37 @@ namespace Ea.Data
                     child.Initialize(runningContext, entityConfigurator);
                 }
 
-                // Ê÷ĞÎ±í
+                // æ ‘å½¢è¡¨
                 if (tree != null)
                 {
                     tree.Initialize(runningContext, entityConfigurator);
                 }
 
-                // Ö÷¼üÀ´Ô´
+                // ä¸»é”®æ¥æº
                 if (Type == EntityType.Table && HasIdField)
                 {
                     IdSource = Sicites.FirstOrDefault(sicite => sicite.LocalIdFieldName == IdFieldName);
                 }
 
-                // ÑéÖ¤×Ö¶Î¿ÕÖµºÍ·¶Î§
+                // éªŒè¯å­—æ®µç©ºå€¼å’ŒèŒƒå›´
                 if (IntIdField != null)
                 {
                     if (IntIdLowerLimit > IntIdUpperLimit)
                     {
-                        throw new EntityException("ÕûÊı¼üÏÂÏŞ²»ÄÜ´óÓÚÉÏÏŞ¡£");
+                        throw new EntityException("æ•´æ•°é”®ä¸‹é™ä¸èƒ½å¤§äºä¸Šé™ã€‚");
                     }
 
                     if (IntIdEmpty >= IntIdLowerLimit && IntIdEmpty <= IntIdUpperLimit)
                     {
-                        throw new EntityException("ÕûÊı¼ü¿ÕÖµÓ¦ÔÚÈ¡Öµ·¶Î§Ö®Íâ£¨¼°²»ÄÜ´¦ÓÚÉÏÏÂÏŞÖ®¼ä£©¡£");
+                        throw new EntityException("æ•´æ•°é”®ç©ºå€¼åº”åœ¨å–å€¼èŒƒå›´ä¹‹å¤–ï¼ˆåŠä¸èƒ½å¤„äºä¸Šä¸‹é™ä¹‹é—´ï¼‰ã€‚");
                     }
                 }
                 HasAggregation = Fields.CheckAggregation();
+
+                if (string.IsNullOrEmpty(ShortKey) && !IsAutoModel)
+                {
+                    SetIncorrect("ShortKeyä¸ºç©º");
+                }
             }
             catch(Exception)
             {
@@ -1021,7 +1067,23 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
-        /// ÑéÖ¤Êı¾İµÄÓĞĞ§ĞÔ
+        /// ä¿®æ­£çŸ­é”®ä¸ºç©ºçš„é—®é¢˜
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        protected override bool Correct(IRunningContext runningContext)
+        {
+            bool result = base.Correct(runningContext);
+            if (string.IsNullOrEmpty(ShortKey))
+            {
+                ShortKey = EnsureShortKey(shortKey => runningContext.Service<IEntityService>().ContainsShortKey(shortKey));
+                result = true;
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// éªŒè¯æ•°æ®çš„æœ‰æ•ˆæ€§
         /// </summary>
         public void Validate()
         {
@@ -1032,7 +1094,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ×ª»»Îª<see cref="SimpleTableDefine"/>£¬·½±ãĞòÁĞ»¯´«Êä¡£
+        /// è½¬æ¢ä¸º<see cref="SimpleTableDefine"/>ï¼Œæ–¹ä¾¿åºåˆ—åŒ–ä¼ è¾“ã€‚
         /// </summary>
         /// <returns></returns>
         public SimpleTableDefine ToSimpleTableDefine()
@@ -1045,7 +1107,7 @@ namespace Ea.Data
             return define;
         }
 
-        #region ÊµÌå³ÉÔ±ÏîÏà¹Ø·½·¨
+        #region å®ä½“æˆå‘˜é¡¹ç›¸å…³æ–¹æ³•
 
         /// <summary>
         /// 
@@ -1100,15 +1162,15 @@ namespace Ea.Data
             }
         }
 
-        #region ÊµÌå³ÉÔ±¼¯ºÏ
+        #region å®ä½“æˆå‘˜é›†åˆ
 
         /// <summary>
-        /// ÊµÌå³ÉÔ±¼¯ºÏ
+        /// å®ä½“æˆå‘˜é›†åˆ
         /// </summary>
         internal sealed class PrivateEntityItemCollection : EntityItemCollection<EntityItem>
         {
             /// <summary>
-            /// ÊµÌå³ÉÔ±¼¯ºÏ
+            /// å®ä½“æˆå‘˜é›†åˆ
             /// </summary>
             /// <param name="owner"></param>
             public PrivateEntityItemCollection(Entity owner) : base(owner, true)
@@ -1137,7 +1199,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊµÌå±íÊÇ·ñº¬ÓĞÈÎºÎÖ¸ÏòÄ¿±ê±íµÄIdÒıÓÃÄ£ĞÍ
+        /// å®ä½“è¡¨æ˜¯å¦å«æœ‰ä»»ä½•æŒ‡å‘ç›®æ ‡è¡¨çš„Idå¼•ç”¨æ¨¡å‹
         /// </summary>
         /// <param name="citeTargetEntityName"></param>
         /// <returns></returns>
@@ -1162,13 +1224,13 @@ namespace Ea.Data
             return false;
         }
 
-        #region Á÷Ë®ºÅ
+        #region æµæ°´å·
 
         //
 
         #endregion
 
-        #region Ä£ĞÍÏà¹Ø·½·¨
+        #region æ¨¡å‹ç›¸å…³æ–¹æ³•
 
         /// <summary>
         /// 
@@ -1216,7 +1278,7 @@ namespace Ea.Data
             }
         }
 
-        #region IMetaModelEasyExpressionResource ³ÉÔ±
+        #region IMetaModelEasyExpressionResource æˆå‘˜
 
         /// <summary>
         /// 

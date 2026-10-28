@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -53,13 +53,16 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 优先级数（用于逆序排序）
+        /// 
         /// </summary>
-        public string PriorityBfieldName
-        {
-            get;
-            set;
-        }
+        [XmlIgnore]
+        public override bool EnableQuery { get => false; set { } }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        public override bool EnableQueryShortcut { get => false; set { } }
 
         /// <summary>
         /// 
@@ -82,16 +85,46 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 获取优先级数字段（用于逆序排序）
+        /// 子表数据中主表外键（本地 Id）的实体字段名
         /// </summary>
-        public AbstractFieldBfield NullSafeGetPriorityBfield(IRunningContext runningContext)
+        public string HostIdFieldName
         {
-            if (string.IsNullOrEmpty(PriorityBfieldName))
+            get { return EntityChild.ChildSicite.LocalIdField.Name; }
+        }
+
+        /// <summary>
+        /// 计算新增子表数据应追加的顺序数：主表下当前最大顺序数 + 1；无任何已有数据时为 1。
+        /// 结果保持顺序数字段的类型。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="hostId">主表数据 Id</param>
+        /// <returns></returns>
+        public object GetAppendedOrdinal(IRunningContext runningContext, Comb hostId)
+        {
+            if (EntityChild.OrdinalField == null)
             {
                 return null;
             }
 
-            return runningContext.Service<IBentityService>().Get(EntityChild.ChildEntityName).Fields.Get<AbstractFieldBfield>(PriorityBfieldName);
+            object max = null;
+            foreach (Edata existing in InquiryAll(runningContext, hostId))
+            {
+                object value = existing[EntityChild.OrdinalFieldName];
+                if (EdataReorder.IsEmptyOrdinal(value))
+                {
+                    continue;
+                }
+                if (max == null || BaseTypeUtil.Compare(value, max) > 0)
+                {
+                    max = value;
+                }
+            }
+
+            if (max == null)
+            {
+                return Convert.ChangeType(1, EntityChild.OrdinalField.DataType.NetType);
+            }
+            return EdataReorder.NextOrdinal(max);
         }
 
         /// <summary>
@@ -102,10 +135,9 @@ namespace Ea.Data
         public OrderCollection GetOrders(IRunningContext runningContext)
         {
             OrderCollection orders = new OrderCollection();
-            AbstractFieldBfield priorityBfield = NullSafeGetPriorityBfield(runningContext);
-            if (priorityBfield != null)
+            if (EntityChild.OrdinalField != null)
             {
-                orders.Add(Order.Desc(priorityBfield.EntityField.ToExpression()));
+                orders.Add(Order.Asc(EntityChild.OrdinalField.ToExpression()));
             }
             if (ChildBentity.Entity.HasIdField)
             {
@@ -178,6 +210,19 @@ namespace Ea.Data
             // 获取子表摘要
             List<Edata> subtables = EntityChild.NegativeJoinSequence.Inquiry(runningContext.Actuator<IDao>(), data, null);
             return subtables.Count.ToString(CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="segments"></param>
+        protected override void AppendDesignPrompt(IRunningContext runningContext, List<string> segments)
+        {
+            base.AppendDesignPrompt(runningContext, segments);
+
+            segments.Add($"{ChildBentity.GetDesigningDisplayName(runningContext)}");
+            segments.Add($"{(EntityChild.DataLoad ? runningContext.Resource.GetPropertyString<EntityChild>(nameof(EntityChild.DataLoad)) : string.Empty)}");
         }
     }
 }

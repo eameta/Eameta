@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ namespace Ea.Expressive;
 /// <summary>
 /// 获取数据全键中的表序部分（类型为Int32类型）
 /// </summary>
-[FunctionExpression(TOKEN, typeof(DateTime), Category = FunctionCategory.DateTime, ArgCount = 1)]
+[FunctionExpression(TOKEN, typeof(int), Category = FunctionCategory.DateTime, ArgCount = 1)]
 public sealed class GetEntitySnFromDataKeyExpression : FunctionExpression
 {
     /// <summary>

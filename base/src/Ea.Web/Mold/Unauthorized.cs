@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -93,7 +93,7 @@ namespace Ea.Web.Mold
         {
             base.OnLoadedEmptyPresence();
 
-            // 布局为空时，提供默认布局
+            // 甯冨眬涓虹┖鏃讹紝鎻愪緵榛樿甯冨眬
             CreateHead(Controls, MdiHeadCssName.Default, true);
 
             HtmlDiv body = CreateBody(Controls);

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,21 +9,25 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Ea.Collections;
+using Ea.Data.Expressive;
+using Ea.Data.Expressive.Normal;
 using Ea.Data.FileStoring;
-using Ea.Json;
 using Ea.Expressive;
+using Ea.Globalization;
+using Ea.Json;
 using Ea.Meta;
 using Ea.Properties;
 using Ea.UI;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
-using Ea.Collections;
-using Ea.Data.Expressive.Normal;
-using Ea.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
 using System.Threading;
 
 namespace Ea.Data
@@ -415,6 +419,29 @@ namespace Ea.Data
                     return true;
                 }
             }
+            return false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fieldNames"></param>
+        /// <returns></returns>
+        public virtual bool ContainsFields(params string[] fieldNames)
+        {
+            if (fieldNames == null || fieldNames.Length == 0)
+            {
+                return false;
+            }
+
+            foreach (EntityField entityField in EntityFields)
+            {
+                if (fieldNames.Contains(entityField.Name))
+                {
+                    return true;
+                }
+            }
+
             return false;
         }
 
@@ -851,7 +878,7 @@ namespace Ea.Data
         /// 处理客户端选项（去掉不安全信息）
         /// </summary>
         /// <param name="root"></param>
-        internal void ProcessClientOptionsImpl(JsonDictionary root)
+        internal void ProcessClientOptionsImpl(JsonObject root)
         {
             ProcessClientOptions(root);
         }
@@ -860,7 +887,7 @@ namespace Ea.Data
         /// 处理客户端选项（去掉不安全信息）
         /// </summary>
         /// <param name="root"></param>
-        protected virtual void ProcessClientOptions(JsonDictionary root)
+        protected virtual void ProcessClientOptions(JsonObject root)
         {
         }
 
@@ -942,6 +969,156 @@ namespace Ea.Data
                 return result;
             }
             return string.Compare(item1.Name, item2.Name, true, CultureInfo.InvariantCulture);
+        }
+
+        #endregion
+
+        #region 获取实体字段（字段未初始化时可用本方法）
+
+        /// <summary>
+        /// 获取实体字段（字段未初始化时可用本方法）
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="bfield"></param>
+        /// <returns></returns>
+        internal IEnumerable<EntityField> GetFields(Entity entity)
+        {
+            if (this is AbstractFieldBfield fieldBfield)
+            {
+                yield return entity.Fields[fieldBfield.EntityFieldName];
+            }
+            else if (this is AbstractSiciteBfield siciteBfield)
+            {
+                yield return entity.Fields[entity.Sicites[siciteBfield.EntityCiteName].LocalIdFieldName];
+            }
+            else if (this is AbstractBiciteBfield biciteBfield)
+            {
+                yield return entity.Fields[entity.Bicites[biciteBfield.EntityCiteName].LocalIdFieldName];
+                yield return entity.Fields[entity.Bicites[biciteBfield.EntityCiteName].LocalTargetFieldName];
+            }
+            else if (this is IntCiteBfield intCiteBfield)
+            {
+                yield return entity.Fields[entity.IntCites[intCiteBfield.EntityCiteName].LocalIdFieldName];
+            }
+            else
+            {
+                throw new NotSupportedException($"Unsupported bfield type: {GetType().Name}");
+            }
+        }
+
+        #endregion
+
+        #region 分析表达式中是否含有字段
+
+        /// <summary>
+        /// 分析表达式中是否含有字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="expression"></param>
+        /// <returns></returns>
+        public bool Contains(IRunningContext runningContext, ExpressionResource expressionResource, Expression expression)
+        {
+            ArgumentNullException.ThrowIfNull(runningContext);
+            ArgumentNullException.ThrowIfNull(expressionResource);
+            
+            if (Expression.IsNullOrEmpty(expression))
+            {
+                return false;
+            }
+
+            bool result = false;
+            expression.Recurse(runningContext, expressionResource, (rc, er, item) =>
+            {
+                if (item is VariableExpression variable)
+                {
+                    EntityField field = variable.VariableName.GetField(rc, er);
+                    if (field.Parent.Name == Parent.EntityName)
+                    {
+                        if (ContainsFields(field.Name))
+                        {
+                            result = true;
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            });
+
+            return result;
+        }
+
+        #endregion
+
+        #region AI分析类方法
+
+        /// <summary>
+        /// 导出Turtle定义（便于AI读取分析）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public virtual void ExportTurtle(IRunningContext runningContext, TextWriter writer)
+        {
+            ExportTurtleHeader(runningContext, writer);
+            writer.WriteLine($"    rdfs:label \"{DisplayName.Get(runningContext)?.EscapeTtl()}\" ;");
+            writer.WriteLine($"    meta:name \"{Name}\" ;");
+            writer.WriteLine($"    meta:type \"{GetType().Name}\" ;");
+            writer.WriteLine($"    meta:isRequired {IsEmptiable} ;");
+            ExportTurtleMore(runningContext, writer);
+            writer.WriteLine($"    meta:comment \"{ModelComment?.EscapeTtl()}\" .");
+            writer.WriteLine();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected virtual void ExportTurtleHeader(IRunningContext runningContext, TextWriter writer)
+        {
+            writer.WriteLine($"meta:{GetFullName()} a meta:Bfield ;");
+        }
+
+        /// <summary>
+        /// 导出Turtle更多定义
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected virtual void ExportTurtleMore(IRunningContext runningContext, TextWriter writer)
+        {
+        }
+
+        /// <summary>
+        /// 导出易于AI分析的JSON格式
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public virtual void ExportAiJson(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            writer.WritePropertyName(Name);
+
+            writer.WriteStartObject();
+
+            writer.WriteString(nameof(DisplayName), DisplayName.Get(runningContext));
+            writer.WriteString(UsualProperty.TYPE, GetType().Name);
+            writer.WriteBoolean(nameof(IsEmptiable), IsEmptiable);
+            ExportAiJsonMore(runningContext, writer);
+            if (!string.IsNullOrEmpty(ModelComment))
+            {
+                writer.WriteString(nameof(ModelComment), ModelComment);
+            }
+
+            writer.WriteEndObject();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected virtual void ExportAiJsonMore(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+
         }
 
         #endregion

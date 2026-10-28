@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ using Ea.Xml;
 namespace Ea.Data
 {
     /// <summary>
-    /// ×ÓÊµÌå
+    /// å­å®ä½“
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("8dd77403-daf7-41d8-92fa-d9faf8a95083")] //0374d78df7dad84192fad9faf8a95083
@@ -47,7 +47,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ¼ÓÔØÊı¾İ£¨Õë¶Ô´ó×Ó±íµÄÇé¿ö£º²»¼ÓÔØÈ«²¿¡¢²»ÓÃ×Ó±í±à¼­¡¢ÓÃ²éÑ¯·½Ê½»ñÈ¡Êı¾İ¡¢±ÜÃâÔÚÄÚ´æÖĞ´¦Àí×Ó±í£©
+        /// æ˜¯å¦åŠ è½½æ•°æ®ï¼ˆé’ˆå¯¹å¤§å­è¡¨çš„æƒ…å†µï¼šä¸åŠ è½½å…¨éƒ¨ã€ä¸ç”¨å­è¡¨ç¼–è¾‘ã€ç”¨æŸ¥è¯¢æ–¹å¼è·å–æ•°æ®ã€é¿å…åœ¨å†…å­˜ä¸­å¤„ç†å­è¡¨ï¼‰
         /// </summary>
         [XmlIgnoreValue(true)]
         public bool DataLoad
@@ -55,6 +55,18 @@ namespace Ea.Data
             get;
             set;
         } = true;
+
+        /// <summary>
+        /// é¡ºåºæ•°å­—æ®µï¼ˆå­è¡¨å®ä½“ä¸­æ‰¿è½½é¡ºåºæ•°çš„å­—æ®µï¼Œæ¨è decimal(30,15)ï¼‰ã€‚
+        /// å­˜æ”¾å­è¡¨å®ä½“é¡ºåºå­—æ®µçš„å®ä½“å­—æ®µåï¼ˆEntityFieldNameï¼‰ï¼›é¡ºåºæ•°ä»å°åˆ°å¤§ï¼ˆå‡åºï¼‰ä» 1 å¼€å§‹ï¼Œ
+        /// æ’å…¥/ç§»åŠ¨æ—¶å¯åœ¨ç›¸é‚»é¡ºåºæ•°é—´å–å‡å€¼ï¼ˆå¦‚ 2ã€3 ä¹‹é—´æ’å…¥å– 2.5ï¼‰ï¼Œæ•…å­—æ®µéœ€æ”¯æŒå°æ•°ã€‚
+        /// è¯¥é…ç½®ä½äºå®ä½“å…³ç³»ï¼ˆå­è¡¨ï¼‰å±‚ï¼Œä¾›å®¿ä¸»ä¸Šçš„ AbstractChildBfield ç­‰æŒ‰å®ä½“å­—æ®µä½¿ç”¨ã€‚
+        /// </summary>
+        public string OrdinalFieldName
+        {
+            get;
+            set;
+        }
 
         /// <summary>
         /// 
@@ -73,7 +85,16 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¹ØÏµÆ¬¶Î£¨´ÓÖ÷±íµ½×Ó±íµÄ¸ºÏò¹ØÏµ£©
+        /// é¡ºåºæ•°å­—æ®µ
+        /// </summary>
+        public EntityField OrdinalField
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// å…³ç³»ç‰‡æ®µï¼ˆä»ä¸»è¡¨åˆ°å­è¡¨çš„è´Ÿå‘å…³ç³»ï¼‰
         /// </summary>
         public JoinSegment NegativeJoinSegment
         {
@@ -81,7 +102,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¹ØÏµĞòÁĞ£¨´ÓÖ÷±íµ½×Ó±íµÄ¸ºÏò¹ØÏµ£©
+        /// å…³ç³»åºåˆ—ï¼ˆä»ä¸»è¡¨åˆ°å­è¡¨çš„è´Ÿå‘å…³ç³»ï¼‰
         /// </summary>
         public JoinSequence NegativeJoinSequence
         {
@@ -104,7 +125,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÓëÄ¿±ê¼æÈİ
+        /// æ˜¯å¦ä¸ç›®æ ‡å…¼å®¹
         /// </summary>
         /// <param name="target"></param>
         /// <returns></returns>
@@ -126,6 +147,10 @@ namespace Ea.Data
             childSicite = childEntity.Sicites[ChildSiciteName];
             negativeJoinSegment = JoinSegment.Negative(childSicite);
             negativeJoinSequence = negativeJoinSegment.ToSequence();
+            if (!string.IsNullOrEmpty(OrdinalFieldName))
+            {
+                OrdinalField = childEntity.Fields[OrdinalFieldName];
+            }
         }
     }
 }

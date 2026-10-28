@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,7 +26,7 @@ using System.Web;
 namespace Ea.Web.Responsive
 {
     /// <summary>
-    /// ÏìÓ¦ÕßÄ£°æ
+    /// å“åº”è€…æ¨¡ç‰ˆ
     /// </summary>
     [GuidAttribute("15d77403-0054-4c7a-98fe-55886719d715")] //0374d71554007a4c98fe55886719d715
     public sealed class ResponderMold
@@ -46,10 +46,10 @@ namespace Ea.Web.Responsive
         private readonly SystemRoles systemRoles;
         private readonly DataResource dataResource;
 
-        #region ´´½¨
+        #region åˆ›å»º
 
         /// <summary>
-        /// ÏìÓ¦ÕßÄ£°æ
+        /// å“åº”è€…æ¨¡ç‰ˆ
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="type"></param>
@@ -76,7 +76,7 @@ namespace Ea.Web.Responsive
                 ApiOutputJsonGetterType = apiAttr.OutputJsonGetterType;
             }
 
-            // ¶àÏìÓ¦Õß
+            // å¤šå“åº”è€…
             MultipleResponderAttribute multipleResponderAttribute = Util.GetSingleAttribute<MultipleResponderAttribute>(Type, false);
             if (multipleResponderAttribute != null)
             {
@@ -88,7 +88,7 @@ namespace Ea.Web.Responsive
                 SingleResponderKey = new ResponderKey(Id, Id);
             }
 
-            // ÏìÓ¦ÕßÀ©Õ¹
+            // å“åº”è€…æ‰©å±•
             ResponderExtensionAttribute extensionAttribute = Util.GetSingleAttribute<ResponderExtensionAttribute>(Type, false);
             if (extensionAttribute != null)
             {
@@ -96,14 +96,14 @@ namespace Ea.Web.Responsive
                 Category = extensionAttribute.Category;
             }
 
-            // ÏìÓ¦ÄÚÈİÄ£Ê½
+            // å“åº”å†…å®¹æ¨¡å¼
             ResponseExceptionAttribute exceptionAttribute = Util.GetSingleAttribute<ResponseExceptionAttribute>(Type, true);
             if (exceptionAttribute != null)
             {
                 ExceptionResponseHandler = kernel.CreateInstance<IExceptionResponseHandler>(exceptionAttribute.HandlerType);
             }
 
-            // UrlÖØĞ´
+            // Urlé‡å†™
             UrlRewritingAttribute urlRewritingAttribute = Util.GetSingleAttribute<UrlRewritingAttribute>(Type, false);
             if (urlRewritingAttribute != null)
             {
@@ -119,7 +119,7 @@ namespace Ea.Web.Responsive
                 object[] attrs = Type.GetCustomAttributes(typeof (PageTypeAttribute), true);
                 if (attrs.Length == 0)
                 {
-                    // Ä¬ÈÏÎªMDIÒ³Ãæ
+                    // é»˜è®¤ä¸ºMDIé¡µé¢
                     PageType = PageType.Mdi;
                     PageStyle = PageStyle.Fluid;
                     FormType = FormType.Normal;
@@ -165,34 +165,34 @@ namespace Ea.Web.Responsive
 
             hasExtension = (ExtensionType != null);
 
-            // ÏµÍ³½ÇÉ«È¨ÏŞÏŞÖÆ
+            // ç³»ç»Ÿè§’è‰²æƒé™é™åˆ¶
             systemRoles = new ResponderMoldSystemRolesParser(Type).Roles;
-            // Éè¼ÆÀà²å¼şµÄÏìÓ¦ÕßÄ¬ÈÏÏŞÖÆÏµÍ³½ÇÉ«ÎªÏµÍ³½ÇÉ«
+            // è®¾è®¡ç±»æ’ä»¶çš„å“åº”è€…é»˜è®¤é™åˆ¶ç³»ç»Ÿè§’è‰²ä¸ºç³»ç»Ÿè§’è‰²
             if ((kernel.Addin.Get(Type.Assembly).AddinTypes & AddinTypes.Design) > 0)
             {
                 systemRoles |= SystemRoles.Designers;
             }
-            // ½öÉè¼ÆÒ³Ãæ
+            // ä»…è®¾è®¡é¡µé¢
             isDesign = systemRoles == SystemRoles.Designers;
 
             HasModuleCheckSkip = Util.ContainsAttribute<ModuleCheckSkipAttribute>(Type, true);
 
-            // Êı¾İ×ÊÔ´
+            // æ•°æ®èµ„æº
             dataResource = new DataResource(Id);
             queryStrings.InternalInitialize(kernel, this, dataResource);
         }
 
         #endregion
 
-        #region ÊôĞÔ
+        #region å±æ€§
 
         /// <summary>
-        /// Î¨Ò»±êÊ¶
+        /// å”¯ä¸€æ ‡è¯†
         /// </summary>
         public Comb Id { get; }
 
         /// <summary>
-        /// Ä£°æÀàĞÍ
+        /// æ¨¡ç‰ˆç±»å‹
         /// </summary>
         public Type Type
         {
@@ -200,7 +200,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇÄ¬ÈÏÒ³
+        /// æ˜¯å¦æ˜¯é»˜è®¤é¡µ
         /// </summary>
         public bool IsDefault
         {
@@ -231,10 +231,10 @@ namespace Ea.Web.Responsive
             get;
         }
 
-        #region APIÏà¹ØÊôĞÔ
+        #region APIç›¸å…³å±æ€§
 
         /// <summary>
-        /// ÊÇ·ñÎªAPI
+        /// æ˜¯å¦ä¸ºAPI
         /// </summary>
         public bool IsApi
         {
@@ -242,7 +242,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// APIÇëÇó·½Ê½
+        /// APIè¯·æ±‚æ–¹å¼
         /// </summary>
         public Ea.Net.WebRequestMethod ApiMethod
         {
@@ -250,7 +250,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// APIÊäÈëÀàĞÍ
+        /// APIè¾“å…¥ç±»å‹
         /// </summary>
         public Type ApiInputType
         {
@@ -258,7 +258,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// APIÊäÈëµÄJson¸ñÊ½·¶Àı»ñÈ¡Æ÷ÀàĞÍ£¬±ØĞëÊµÏÖ½Ó¿Ú<see cref="IKernelGetter"/>
+        /// APIè¾“å…¥çš„Jsonæ ¼å¼èŒƒä¾‹è·å–å™¨ç±»å‹ï¼Œå¿…é¡»å®ç°æ¥å£<see cref="IKernelGetter"/>
         /// </summary>
         public Type ApiInputJsonGetterType
         {
@@ -266,7 +266,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// APIÊä³öÀàĞÍ
+        /// APIè¾“å‡ºç±»å‹
         /// </summary>
         public Type ApiOutputType
         {
@@ -274,7 +274,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// APIÊä³öµÄJson¸ñÊ½·¶Àı»ñÈ¡Æ÷ÀàĞÍ£¬±ØĞëÊµÏÖ½Ó¿Ú<see cref="IKernelGetter"/>
+        /// APIè¾“å‡ºçš„Jsonæ ¼å¼èŒƒä¾‹è·å–å™¨ç±»å‹ï¼Œå¿…é¡»å®ç°æ¥å£<see cref="IKernelGetter"/>
         /// </summary>
         public Type ApiOutputJsonGetterType
         {
@@ -284,7 +284,7 @@ namespace Ea.Web.Responsive
         #endregion
 
         /// <summary>
-        /// ÊÇ·ñÊÇÈÕÖ¾ÀàÒ³Ãæ
+        /// æ˜¯å¦æ˜¯æ—¥å¿—ç±»é¡µé¢
         /// </summary>
         public bool IsLogging
         {
@@ -292,7 +292,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÏìÓ¦ÕßÀ©Õ¹ÀàĞÍ
+        /// å“åº”è€…æ‰©å±•ç±»å‹
         /// </summary>
         public Type ExtensionType
         {
@@ -300,7 +300,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÏìÓ¦Õß·ÖÀà
+        /// å“åº”è€…åˆ†ç±»
         /// </summary>
         public ResponderCategory Category
         {
@@ -309,7 +309,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÊÇ·ñÎªÉè¼ÆÀàÒ³Ãæ
+        /// æ˜¯å¦ä¸ºè®¾è®¡ç±»é¡µé¢
         /// </summary>
         public bool IsDesign
         {
@@ -317,7 +317,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÊÇ·ñ¿ÉÅäÖÃ£¨½öÊµÏÖÁËÀ©Õ¹²Å¿ÉÅäÖÃ£©
+        /// æ˜¯å¦å¯é…ç½®ï¼ˆä»…å®ç°äº†æ‰©å±•æ‰å¯é…ç½®ï¼‰
         /// </summary>
         public bool Configurable
         {
@@ -325,7 +325,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// URLÖØĞ´ÕıÔò£¬²»ÓÃ¿ªÍ·µÄ^
+        /// URLé‡å†™æ­£åˆ™ï¼Œä¸ç”¨å¼€å¤´çš„^
         /// </summary>
         public string UrlRewritingRegex
         {
@@ -333,7 +333,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// URLÖØĞ´Ìæ»»£¬²»º¬Â·¾¶£¬Ö»º¬?ºóµÄ²ÎÊı²¿·Ö£¬²»º¬²ÎÊı
+        /// URLé‡å†™æ›¿æ¢ï¼Œä¸å«è·¯å¾„ï¼Œåªå«?åçš„å‚æ•°éƒ¨åˆ†ï¼Œä¸å«å‚æ•°
         /// </summary>
         public string UrlRewritingReplace
         {
@@ -341,7 +341,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// Ñù°å£¬¼´°´ÕÕÑù°å´´½¨
+        /// æ ·æ¿ï¼Œå³æŒ‰ç…§æ ·æ¿åˆ›å»º
         /// </summary>
         public string UrlRewritingPattern
         {
@@ -349,7 +349,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇWebFormÀàĞÍÏìÓ¦Õß
+        /// æ˜¯å¦æ˜¯WebFormç±»å‹å“åº”è€…
         /// </summary>
         public bool IsWebForm
         {
@@ -357,7 +357,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// Ò³ÃæÀàĞÍ
+        /// é¡µé¢ç±»å‹
         /// </summary>
         public PageType PageType
         {
@@ -381,7 +381,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// Òì³£ÏìÓ¦´¦ÀíÆ÷
+        /// å¼‚å¸¸å“åº”å¤„ç†å™¨
         /// </summary>
         public IExceptionResponseHandler ExceptionResponseHandler
         {
@@ -413,7 +413,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö×Ô¶¨Òå²¼¾Ö£¨ÀàĞÍÉÏÓĞ²¼¾ÖÌØÕ÷£¬¾Í±íÊ¾Ö§³Ö×Ô¶¨Òå²¼¾Ö£©
+        /// æ˜¯å¦æ”¯æŒè‡ªå®šä¹‰å¸ƒå±€ï¼ˆç±»å‹ä¸Šæœ‰å¸ƒå±€ç‰¹å¾ï¼Œå°±è¡¨ç¤ºæ”¯æŒè‡ªå®šä¹‰å¸ƒå±€ï¼‰
         /// </summary>
         public bool IsSupportPresence
         {
@@ -421,7 +421,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// Éè¼ÆºöÂÔ£¨Éè¼ÆÊ±ºöÂÔ±¾Ò³Ãæ£¬Ò»°ãÏµÍ³¼¶Ò³Ãæ¿ÉÒÔÀûÓÃ±¾ÊôĞÔÀ´·ÀÖ¹²»±ØÒªµÄ¸ÉÈÅ£©
+        /// è®¾è®¡å¿½ç•¥ï¼ˆè®¾è®¡æ—¶å¿½ç•¥æœ¬é¡µé¢ï¼Œä¸€èˆ¬ç³»ç»Ÿçº§é¡µé¢å¯ä»¥åˆ©ç”¨æœ¬å±æ€§æ¥é˜²æ­¢ä¸å¿…è¦çš„å¹²æ‰°ï¼‰
         /// </summary>
         public bool DesignIgnore
         {
@@ -429,7 +429,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ·ÏÆú
+        /// åºŸå¼ƒ
         /// </summary>
         public bool Obsolete
         {
@@ -445,7 +445,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÊÇ·ñÓĞÄ£¿éÈ¨ÏŞÌø¹ı¼ì²éÌØÕ÷
+        /// æ˜¯å¦æœ‰æ¨¡å—æƒé™è·³è¿‡æ£€æŸ¥ç‰¹å¾
         /// </summary>
         public bool HasModuleCheckSkip
         {
@@ -461,7 +461,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// CSSÑùÊ½±í×ÊÔ´¼¯ºÏ
+        /// CSSæ ·å¼è¡¨èµ„æºé›†åˆ
         /// </summary>
         public IList<string> CssResources
         {
@@ -469,7 +469,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÏµÍ³½ÇÉ«ÏŞÖÆ
+        /// ç³»ç»Ÿè§’è‰²é™åˆ¶
         /// </summary>
         public SystemRoles SystemRoles
         {
@@ -477,7 +477,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÆôÓÃÊı¾İµº
+        /// å¯ç”¨æ•°æ®å²›
         /// </summary>
         public NullableBoolean EnableDataIsland
         {
@@ -485,7 +485,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ĞÂ´°¿Ú´ò¿ª
+        /// æ–°çª—å£æ‰“å¼€
         /// </summary>
         public bool NewWindow
         {
@@ -494,10 +494,10 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region ÑéÖ¤È¨ÏŞ
+        #region éªŒè¯æƒé™
 
         /// <summary>
-        /// ÑéÖ¤È¨ÏŞ
+        /// éªŒè¯æƒé™
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="silence"></param>
@@ -509,7 +509,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÑéÖ¤È¨ÏŞ
+        /// éªŒè¯æƒé™
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="principal"></param>
@@ -517,7 +517,7 @@ namespace Ea.Web.Responsive
         /// <returns></returns>
         internal bool CheckInternal(IRunningContext runningContext, Principal principal, bool silence)
         {
-            // Éè¼ÆÀàÒ³Ãæ½öÔÚ¿ªÆôÉè¼ÆÊ±ÔÊĞí·ÃÎÊ
+            // è®¾è®¡ç±»é¡µé¢ä»…åœ¨å¼€å¯è®¾è®¡æ—¶å…è®¸è®¿é—®
             if (IsDesign && !runningContext.Kernel.Properties.ConfigurationSection.Designable)
             {
                 if (silence)
@@ -527,7 +527,7 @@ namespace Ea.Web.Responsive
                 throw new UnauthorizedException(Resources.Ex_Ea_Web_Responsive_ResponderMold_CheckAuthorization_IsNotDesignable);
             }
 
-            // ·ÇÉè¼Æ½ÇÉ«²»ÄÜ½øÈëÉè¼ÆÀàÒ³Ãæ
+            // éè®¾è®¡è§’è‰²ä¸èƒ½è¿›å…¥è®¾è®¡ç±»é¡µé¢
             if (!principal.IsInRole(systemRoles))
             {
                 if (silence)
@@ -540,7 +540,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ÊÇ·ñÌø¹ıÄ£¿éÈ¨ÏŞÑéÖ¤£¬Õë¶Ô²»¿ÉÅäÖÃµÄÏµÍ³Ò³Ãæ¼°ÆäËû¿ÉÅäÖÃµÄÌØÊâÒ³Ãæ£¨Èç£ºÊ×Ò³¡¢µ¥µãµÇÂ¼½Ó¿ÚÒ³µÈ£©
+        /// æ˜¯å¦è·³è¿‡æ¨¡å—æƒé™éªŒè¯ï¼Œé’ˆå¯¹ä¸å¯é…ç½®çš„ç³»ç»Ÿé¡µé¢åŠå…¶ä»–å¯é…ç½®çš„ç‰¹æ®Šé¡µé¢ï¼ˆå¦‚ï¼šé¦–é¡µã€å•ç‚¹ç™»å½•æ¥å£é¡µç­‰ï¼‰
         /// </summary>
         /// <param name="module"></param>
         /// <returns></returns>
@@ -552,7 +552,7 @@ namespace Ea.Web.Responsive
         #endregion
 
         /// <summary>
-        /// »ñÈ¡Ò³ÃæÄ£ĞÍËùÔÚµÄ²å¼ş
+        /// è·å–é¡µé¢æ¨¡å‹æ‰€åœ¨çš„æ’ä»¶
         /// </summary>
         /// <param name="kernel"></param>
         /// <returns></returns>
@@ -562,7 +562,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// Êı¾İ×ÊÔ´
+        /// æ•°æ®èµ„æº
         /// </summary>
         public DataResource DataResource
         {
@@ -599,25 +599,25 @@ namespace Ea.Web.Responsive
 
             if (instance is AbstractHttpHandler httpHandler)
             {
-                // Í¬²½ HttpHandler
+                // åŒæ­¥ HttpHandler
                 httpHandler.Responder = responder;
                 return new HttpHandler(httpHandler);
             }
             else if (instance is AbstractAsyncHttpHandler asyncHttpHandler)
             {
-                // Òì²½ HttpHandler
+                // å¼‚æ­¥ HttpHandler
                 asyncHttpHandler.Responder = responder;
                 return new AsyncHttpHandler(asyncHttpHandler);
             }
 
-            // Ò³Ãæ
+            // é¡µé¢
             Page page = new Page();
             page.InternalResponder = responder;
             return page;
         }
 
         /// <summary>
-        /// »ñÈ¡ÏÔÊ¾Ãû£¬Ã»ÓĞÔÚ×ÊÔ´ÖĞ¶¨ÒåÏÔÊ¾ÃûÊ±£¬ÒÔÀàĞÍÈ«ÃûÌæ´ú¡£
+        /// è·å–æ˜¾ç¤ºåï¼Œæ²¡æœ‰åœ¨èµ„æºä¸­å®šä¹‰æ˜¾ç¤ºåæ—¶ï¼Œä»¥ç±»å‹å…¨åæ›¿ä»£ã€‚
         /// </summary>
         /// <param name="kernel"></param>
         /// <returns></returns>
@@ -676,7 +676,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// »ñÈ¡ÒÀ¸½µÄ»º´æÊı¾İ
+        /// è·å–ä¾é™„çš„ç¼“å­˜æ•°æ®
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="runningContext"></param>
@@ -688,7 +688,7 @@ namespace Ea.Web.Responsive
             return (T)value;
         }
 
-        #region ±í´ïÊ½ÉÏÏÂÎÄºÍÊı¾İÉÏÏÂÎÄ
+        #region è¡¨è¾¾å¼ä¸Šä¸‹æ–‡å’Œæ•°æ®ä¸Šä¸‹æ–‡
 
         /// <summary>
         /// 
@@ -702,7 +702,7 @@ namespace Ea.Web.Responsive
         }
 
         /// <summary>
-        /// ´´½¨Êı¾İÉÏÏÂÎÄ
+        /// åˆ›å»ºæ•°æ®ä¸Šä¸‹æ–‡
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="httpContext"></param>
@@ -716,7 +716,7 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region ¶àÏìÓ¦»ñÈ¡
+        #region å¤šå“åº”è·å–
 
         /// <summary>
         /// 
@@ -799,7 +799,7 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region µ¥ÏìÓ¦»ñÈ¡
+        #region å•å“åº”è·å–
 
         /// <summary>
         /// 
@@ -822,7 +822,7 @@ namespace Ea.Web.Responsive
 
         #endregion
 
-        #region ¹¤¾ß·½·¨ - »ñÈ¡¹ÜÀíÆ÷
+        #region å·¥å…·æ–¹æ³• - è·å–ç®¡ç†å™¨
 
         /// <summary>
         /// 

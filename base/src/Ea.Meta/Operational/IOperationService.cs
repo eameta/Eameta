@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -48,6 +48,21 @@ namespace Ea.Operational
         /// <summary>
         /// 
         /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="shortKey"></param>
+        /// <returns></returns>
+        T GetByShortKey<T>(string shortKey) where T : Operation;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortKey"></param>
+        /// <returns></returns>
+        bool ContainsShortKey(string shortKey);
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="moduleId"></param>
         /// <returns></returns>
         IList<Operation> GetOperationsByModule(Comb moduleId);
@@ -64,6 +79,13 @@ namespace Ea.Operational
         /// </summary>
         /// <value> </value>
         ICollection<Operation> Operations { get; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        IEnumerable<T> GetOperations<T>() where T : Operation;
 
         /// <summary>
         /// 

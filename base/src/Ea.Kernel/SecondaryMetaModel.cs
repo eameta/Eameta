@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using System;
 using System.Collections.Generic;
 using Ea.Expressive;
 using Ea.Meta;
@@ -122,5 +123,36 @@ namespace Ea
         /// 
         /// </summary>
         public override ExpressionResource ExpressionResource => ParentModel?.ExpressionResource;
+
+        #region 分析模型的依赖情况
+
+        /// <summary>
+        /// 分析模型的依赖情况
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        (MetaModelDependentLevel Level, IMetaModel Model) ISecondaryMetaModel.ParseDependant(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            ArgumentNullException.ThrowIfNull(runningContext, nameof(runningContext));
+            ArgumentNullException.ThrowIfNull(targetModel, nameof(targetModel));
+            return ParseDependantImpl(runningContext, targetModel);
+        }
+
+        /// <summary>
+        /// 分析模型的依赖情况
+        /// <para>
+        /// 返回依赖程度，以及实际持有该依赖的模型：默认是当前模型本身，也可能是当前模型的下级模型。
+        /// </para>
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected virtual (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            return (MetaModelDependentLevel.None, this);
+        }
+
+        #endregion
     }
 }

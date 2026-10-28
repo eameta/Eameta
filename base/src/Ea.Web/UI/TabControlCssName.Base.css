@@ -1,0 +1,53 @@
+/* 多标签切换面板控件 */
+.$ {
+}
+
+    .$ > .nav-tabs {
+    }
+
+        .$ > .nav-tabs .nav-link {
+            color: var(--bs-secondary);
+            border: 0;
+            transition: none;
+        }
+
+            .$ > .nav-tabs .nav-link:hover, .$ > .nav-tabs .nav-link:focus {
+                isolation: auto;
+            }
+
+            .$ > .nav-tabs .nav-link.active, .$ > .nav-tabs .nav-item.show .nav-link {
+                border-color: transparent;
+                border-bottom: 0.16rem solid var(--bs-primary);
+                background-color: transparent;
+                color: var(--bs-primary);
+                font-weight: bold;
+            }
+
+        /* 标签上的徽标 */
+        .$ > .nav-tabs > .nav-item > .nav-link > .badge {
+            font-weight: normal !important;
+        }
+
+    /* 标签内容体 */
+    .$ > .tab-content {
+        overflow: visible;
+        background-color: #fff;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+
+/* 整高时的标签内容体伸展到最大高度 */
+.flex-grow-1 .$ > .tab-content, .h-100 .$ > .tab-content {
+    flex-grow: 1 !important;
+    overflow: hidden !important;
+}
+
+    .flex-grow-1 .$ > .tab-content > .tab-pane, .h-100 .$ > .tab-content > .tab-pane {
+        height: 100%;
+        flex-direction: column !important;
+    }
+
+    .flex-grow-1 .$ > .tab-content > .active, .h-100 .$ > .tab-content > .active {
+        display: flex !important;
+    }

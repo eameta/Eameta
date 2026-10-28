@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,6 +39,7 @@ namespace Ea.Data.Importable
         private ImportPlanSource source;
 
         private DataItemResource dataItemResource;
+        private DataItemResource dynamicTitleDataItemResource;
 
         /// <summary>
         /// 所属表
@@ -49,6 +50,11 @@ namespace Ea.Data.Importable
             get;
             internal set;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override IMetaModel ParentModel => Source?.Plan;
 
         /// <summary>
         /// 来源的列名
@@ -95,6 +101,11 @@ namespace Ea.Data.Importable
         {
             return "F" + Id.ToString();
         }
+
+        /// <summary>
+        /// 动态列标题数据项的资源键后缀
+        /// </summary>
+        internal const string DYNAMIC_TITLE_ITEM_KEY_SUFFIX = "_Title";
 
         /// <summary>
         /// 是否必填项
@@ -174,7 +185,7 @@ namespace Ea.Data.Importable
         {
             get;
             set;
-        }
+        } = true;
 
         /// <summary>
         /// 去掉后面空白
@@ -183,7 +194,7 @@ namespace Ea.Data.Importable
         {
             get;
             set;
-        }
+        } = true;
 
         /// <summary>
         /// 转为半角字符
@@ -230,6 +241,14 @@ namespace Ea.Data.Importable
         }
 
         /// <summary>
+        /// 动态列标题的数据项资源（列转行时标题参与装填）
+        /// </summary>
+        internal DataItemResource DynamicTitleDataItemResource
+        {
+            get => dynamicTitleDataItemResource;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="kernel"></param>
@@ -271,7 +290,7 @@ namespace Ea.Data.Importable
             {
                 if (value == null)
                 {
-                    return DateTimeUtil.MinValue;
+                    return DateTimeType.Default.MinValue;
                 }
 
                 if (value is string)
@@ -287,11 +306,11 @@ namespace Ea.Data.Importable
                     }
                     catch
                     {
-                        return DateTimeUtil.MinValue;
+                        return DateTimeType.Default.MinValue;
                     }
                 }
 
-                return DateTimeUtil.MinValue;
+                return DateTimeType.Default.MinValue;
             }
 
             if (NetType == typeof(Decimal))
@@ -324,6 +343,10 @@ namespace Ea.Data.Importable
         {
             netType = runningContext.Kernel.Plain.Deserialize<Type>(NetTypeName);
             dataItemResource = DataItemResource.Create(NetType, false, Source.Plan.Id, Id.ToString());
+            if (IsDynamic)
+            {
+                dynamicTitleDataItemResource = DataItemResource.Create(typeof(string), false, Source.Plan.Id, Id.ToString() + DYNAMIC_TITLE_ITEM_KEY_SUFFIX);
+            }
         }
 
         /// <summary>
@@ -364,9 +387,13 @@ namespace Ea.Data.Importable
         /// </summary>
         /// <param name="expressionContext"></param>
         /// <param name="intermediateData"></param>
-        internal void SetScatteredParameters(ExpressionContext expressionContext, Edata intermediateData)
+        internal void SetParameters(ParameterAccessObject parameters, Edata intermediateData)
         {
-            expressionContext.Parameters.Set(DataItemResource.GlobalName, intermediateData[IdentityName]);
+            parameters.Set(DataItemResource.GlobalName, intermediateData[IdentityName]);
+            if (IsDynamic)
+            {
+                parameters.Set(DynamicTitleDataItemResource.GlobalName, intermediateData[DynamicTitleIdentityName]);
+            }
         }
 
         /// <summary>

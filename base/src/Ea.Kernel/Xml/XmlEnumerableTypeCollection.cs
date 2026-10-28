@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -103,7 +103,7 @@ namespace Ea.Xml
         /// <param name="kernel"></param>
         /// <param name="json"></param>
         /// <returns></returns>
-        internal Type Get(Kernel kernel, JsonDictionary json)
+        internal Type Get(Kernel kernel, JsonObject json)
         {
 #if DEBUG
             Debug.AssertIsNotNull(kernel);
@@ -129,11 +129,11 @@ namespace Ea.Xml
                 }
                 catch (KeyNotFoundException ex)
                 {
-                    throw new XmlException(String.Format("ÕÒ²»µ½±êÊ¶Îª¡°{0}¡±µÄÀàĞÍ¡£", typeIdString), ex);
+                    throw new XmlException(String.Format("æ‰¾ä¸åˆ°æ ‡è¯†ä¸ºâ€œ{0}â€çš„ç±»å‹ã€‚", typeIdString), ex);
                 }
                 catch (Exception ex)
                 {
-                    throw new XmlException(String.Format("Í¨¹ıÀàĞÍ±êÊ¶¡°{0}¡±»ñÈ¡ÀàĞÍÊ±·¢ÉúÒì³£¡£", typeIdString), ex);
+                    throw new XmlException(String.Format("é€šè¿‡ç±»å‹æ ‡è¯†â€œ{0}â€è·å–ç±»å‹æ—¶å‘ç”Ÿå¼‚å¸¸ã€‚", typeIdString), ex);
                 }
             }
 
@@ -145,11 +145,11 @@ namespace Ea.Xml
                 }
                 catch (KeyNotFoundException ex)
                 {
-                    throw new XmlException(String.Format("ÕÒ²»µ½Ãû³ÆÎª¡°{0}¡±µÄÀàĞÍ¡£", typeName), ex);
+                    throw new XmlException(String.Format("æ‰¾ä¸åˆ°åç§°ä¸ºâ€œ{0}â€çš„ç±»å‹ã€‚", typeName), ex);
                 }
             }
 
-            throw new XmlException("ÎŞ·¨»ñÈ¡µ±Ç°½ÚµãµÄÊı¾İÀàĞÍ¡£");
+            throw new XmlException("æ— æ³•è·å–å½“å‰èŠ‚ç‚¹çš„æ•°æ®ç±»å‹ã€‚");
         }
 
         /// <summary>

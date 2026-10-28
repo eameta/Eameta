@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -60,6 +60,8 @@ namespace Ea.Web
         private BrowserSupport support;
         private BrowserMedia media;
         private readonly IClient client;
+        private readonly IPAddress ip;
+        private readonly bool isLocal;
 
         private readonly AdvancedRequest advanced;
 
@@ -90,8 +92,7 @@ namespace Ea.Web
                 form = RequestNameValueAccessObject.Empty;
             }
 
-            HttpContextUtil.ParseIp(raw, out IPAddress ipAddress, out bool isLocal);
-            client = new PcBrowserClient(ipAddress, isLocal);
+            HttpContextUtil.ParseIp(raw, out ip, out isLocal);
         }
 
         /// <summary>
@@ -103,7 +104,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// Trace±êÊ¶
+        /// Traceæ ‡è¯†
         /// </summary>
         public Comb TraceId
         {
@@ -150,7 +151,7 @@ namespace Ea.Web
             get => raw.PathBase;
         }
 
-        #region ½âÎöUrl
+        #region è§£æUrl
 
         /// <summary>
         /// 
@@ -260,7 +261,7 @@ namespace Ea.Web
                 }
                 catch (Exception ex)
                 {
-                    // ºöÂÔ´íÎó
+                    // å¿½ç•¥é”™è¯¯
                     Logger.Error(string.Format("Resolve url : \"{0}\" Error.", url), ex);
                 }
             }
@@ -290,9 +291,26 @@ namespace Ea.Web
         /// <summary>
         /// 
         /// </summary>
+        [Obsolete]
         public IClient Client
         {
             get { return client; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public IPAddress Ip
+        {
+            get => ip;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public bool IsLocal
+        {
+            get => isLocal;
         }
 
         /// <summary>
@@ -304,7 +322,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Í·ÄÚÈİ£¬Ã»ÓĞÊ±Å×³öÒì³££¬ÓĞ¶à¸öÊ±ÓÃ¶ººÅÁ¬½Ó
+        /// è·å–æŒ‡å®šå¤´å†…å®¹ï¼Œæ²¡æœ‰æ—¶æŠ›å‡ºå¼‚å¸¸ï¼Œæœ‰å¤šä¸ªæ—¶ç”¨é€—å·è¿æ¥
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
@@ -448,7 +466,7 @@ namespace Ea.Web
 
         #endregion
 
-        #region »º´æ
+        #region ç¼“å­˜
 
         /// <summary>
         /// 
@@ -467,17 +485,17 @@ namespace Ea.Web
         /// <returns></returns>
         public string Inspect()
         {
-            // Í¨ÓÃµÄ·´Éä·ÖÎö
+            // é€šç”¨çš„åå°„åˆ†æ
             StringBuilder builder = new StringBuilder();
             builder.Append("Path: ").Append(Path).AppendLine()
                 .Append("QueryString: ").Append(QueryString).AppendLine();
             return builder.ToString();
         }
 
-        #region Ë½ÓĞÀà - ÇëÇó¸ß¼¶·ÖÎö»º´æ
+        #region ç§æœ‰ç±» - è¯·æ±‚é«˜çº§åˆ†æç¼“å­˜
 
         /// <summary>
-        /// Çó¸ß¼¶·ÖÎö»º´æ
+        /// æ±‚é«˜çº§åˆ†æç¼“å­˜
         /// </summary>
         private sealed class AdvancedRequest
         {
@@ -505,7 +523,7 @@ namespace Ea.Web
                 }
                 else
                 {
-                    // Í¨¹ıÂ·¾¶Ö±½Ó·ÖÎö³öÏìÓ¦Õß±êÊ¶µÄÇé¿ö£¬²»´æÔÚÂ·¾¶ÖØĞ´
+                    // é€šè¿‡è·¯å¾„ç›´æ¥åˆ†æå‡ºå“åº”è€…æ ‡è¯†çš„æƒ…å†µï¼Œä¸å­˜åœ¨è·¯å¾„é‡å†™
                     responderMold = TryGetResponderMold(kernel, reducedPath);
                     if (responderId == Comb.Empty && responderMold != null && responderMold.IsSingle)
                     {
@@ -513,7 +531,7 @@ namespace Ea.Web
                     }
                 }
 
-                // ·ÇÏìÓ¦ÕßÒ³Ãæ£¬±ÈÈç:Controller
+                // éå“åº”è€…é¡µé¢ï¼Œæ¯”å¦‚:Controller
                 if (responderMold != null)
                 {
                     ResponderKey = new ResponderKey(responderMold.Id, responderId);
@@ -543,7 +561,7 @@ namespace Ea.Web
 
 
             /// <summary>
-            /// Î´ÖØĞ´Ç°µÄUrl
+            /// æœªé‡å†™å‰çš„Url
             /// </summary>
             public string UnrewritedUrl
             {
@@ -574,7 +592,7 @@ namespace Ea.Web
                     });
 
                     unrewritedPath = "/" + url;
-                    // ÆäËü²ÎÊı¸½¼ÓÔÚÁ´½ÓºóÃæ
+                    // å…¶å®ƒå‚æ•°é™„åŠ åœ¨é“¾æ¥åé¢
                     StringBuilder urlBuilder = new StringBuilder(unrewritedPath);
                     bool hasQuestionMark = urlRewritingItem.Pattern.Contains('?');
                     foreach (var keyValue in request.Query)
@@ -599,7 +617,7 @@ namespace Ea.Web
                 }
                 else
                 {
-                    // ÎŞÂ·¾¶ÖØĞ´
+                    // æ— è·¯å¾„é‡å†™
                     unrewritedPath = request.Path;
                     return request.PathBase + request.Path + request.QueryString;
                 }
@@ -644,7 +662,7 @@ namespace Ea.Web
             }
 
             /// <summary>
-            /// ÌáÈ¡¼ò»¯Â·¾¶£¨¼´È¥µôÓ¦ÓÃ³ÌĞò¸ùÒÔ¼°²ÎÊıµÄÂ·¾¶£©
+            /// æå–ç®€åŒ–è·¯å¾„ï¼ˆå³å»æ‰åº”ç”¨ç¨‹åºæ ¹ä»¥åŠå‚æ•°çš„è·¯å¾„ï¼‰
             /// </summary>
             /// <param name="path"></param>
             /// <param name="responderId"></param>
@@ -672,7 +690,7 @@ namespace Ea.Web
             }
 
             /// <summary>
-            /// ¸ù¾İ´«ÈëµÄ¼ò»¯Â·¾¶£¬·ÖÎö³ö¶ÔÓ¦µÄÒ³ÃæÄ£°å
+            /// æ ¹æ®ä¼ å…¥çš„ç®€åŒ–è·¯å¾„ï¼Œåˆ†æå‡ºå¯¹åº”çš„é¡µé¢æ¨¡æ¿
             /// </summary>
             /// <param name="kernel"></param>
             /// <param name="reducedPath"></param>
@@ -686,7 +704,7 @@ namespace Ea.Web
 
                 ResponderMoldManager manager = ResponderMold.GetManager(kernel);
 
-                // ÊÇ·ñÊÇÊ×Ò³£¨Í¨Åä·ûÄ£Ê½µÄÇé¿ö£©
+                // æ˜¯å¦æ˜¯é¦–é¡µï¼ˆé€šé…ç¬¦æ¨¡å¼çš„æƒ…å†µï¼‰
                 if (reducedPath.Length == 0)
                 {
                     return manager.Get(ResponderMold.DefaultResponderType);
@@ -694,7 +712,7 @@ namespace Ea.Web
 
                 ResponderMold mold;
 
-                // ³¢ÊÔ»ñÈ¡¶ÔÓ¦µÄÒ³ÃæÄ£°å
+                // å°è¯•è·å–å¯¹åº”çš„é¡µé¢æ¨¡æ¿
                 if (manager.TryGet(reducedPath, out mold))
                 {
                     return mold;

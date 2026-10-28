@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Schema;
 using System.Xml.Serialization;
@@ -59,29 +60,43 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="authenticationNode"></param>
+        /// <param name="jsonAuthentication"></param>
         /// <returns></returns>
-        public static IEnumerable<DiagnosisAccess> GetAllDiagnosisAccesses(XmlElement authenticationNode)
+        public static IEnumerable<DiagnosisAccess> GetAllDiagnosisAccesses(JsonObject jsonAuthentication)
         {
-            ArgumentValidation.CheckNull(nameof(authenticationNode), authenticationNode);
-            XmlElement diagnosisAccessesNode = XmlUtil.EnsureElement(authenticationNode, nameof(DiagnosisAccesses));
-            return DiagnosisAccess.Parse(diagnosisAccessesNode);
+            ArgumentValidation.CheckNull(nameof(jsonAuthentication), jsonAuthentication);
+            if (jsonAuthentication.ContainsKey(nameof(DiagnosisAccesses)))
+            {
+                JsonArray jsonDiagnosisAccesses = jsonAuthentication[nameof(DiagnosisAccesses)].AsArray();
+                return DiagnosisAccess.Parse(jsonDiagnosisAccesses);
+            }
+            return new List<DiagnosisAccess>();
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="authenticationNode"></param>
+        /// <param name="jsonAuthentication"></param>
         /// <param name="ip"></param>
         /// <param name="comment"></param>
         /// <remarks></remarks>
-        public static IEnumerable<DiagnosisAccess> AddDiagnosisAccess(XmlElement authenticationNode, IPAddress ip, string comment)
+        public static IEnumerable<DiagnosisAccess> AddDiagnosisAccess(JsonObject jsonAuthentication, IPAddress ip, string comment)
         {
-            ArgumentValidation.CheckNull(nameof(authenticationNode), authenticationNode);
+            ArgumentValidation.CheckNull(nameof(jsonAuthentication), jsonAuthentication);
             ArgumentValidation.CheckNull(nameof(ip), ip);
 
-            XmlElement diagnosisAccessesNode = XmlUtil.EnsureElement(authenticationNode, nameof(DiagnosisAccesses));
-            List<DiagnosisAccess> diagnosisAccesses = DiagnosisAccess.Parse(diagnosisAccessesNode);
+            JsonArray jsonDiagnosisAccesses;
+            if (jsonAuthentication.ContainsKey(nameof(DiagnosisAccesses)))
+            {
+                jsonDiagnosisAccesses = jsonAuthentication[nameof(DiagnosisAccesses)].AsArray();
+            }
+            else
+            {
+                jsonDiagnosisAccesses = new JsonArray();
+                jsonAuthentication.Add(nameof(DiagnosisAccesses), jsonDiagnosisAccesses);
+            }
+
+            List<DiagnosisAccess> diagnosisAccesses = DiagnosisAccess.Parse(jsonDiagnosisAccesses);
             if (diagnosisAccesses.Any(diagnosisAccess => diagnosisAccess.Ip == ip.ToString()))
             {
                 // IP已存在，跳过
@@ -91,13 +106,14 @@ namespace Ea.Authentication
             DiagnosisAccess diagnosisAccess = new DiagnosisAccess() { Ip = ip.ToString(), Comment = comment, CreatingAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") };
             diagnosisAccesses.Add(diagnosisAccess);
 
-            XmlElement diagnosisAccessNode = XmlUtil.CreateChildElement(diagnosisAccessesNode, nameof(DiagnosisAccess));
-            XmlUtil.SetAttribute(diagnosisAccessNode, nameof(DiagnosisAccess.Ip), diagnosisAccess.Ip.ToString());
+            JsonObject jsonDiagnosisAccess = new JsonObject();
+            jsonDiagnosisAccesses.Add(jsonDiagnosisAccess);
+            jsonDiagnosisAccess[nameof(DiagnosisAccess.Ip)] = diagnosisAccess.Ip.ToString();
             if (!string.IsNullOrEmpty(diagnosisAccess.Comment))
             {
-                XmlUtil.SetAttribute(diagnosisAccessNode, nameof(DiagnosisAccess.Comment), diagnosisAccess.Comment);
+                jsonDiagnosisAccess[nameof(DiagnosisAccess.Comment)] = diagnosisAccess.Comment;
             }
-            XmlUtil.SetAttribute(diagnosisAccessNode, nameof(DiagnosisAccess.CreatingAt), diagnosisAccess.CreatingAt);
+            jsonDiagnosisAccess[nameof(DiagnosisAccess.CreatingAt)] = diagnosisAccess.CreatingAt;
 
             return diagnosisAccesses;
         }
@@ -105,36 +121,40 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="authenticationNode"></param>
+        /// <param name="jsonAuthentication"></param>
         /// <param name="ip"></param>
         /// <remarks></remarks>
-        public static void DeleteDiagnosisAccess(XmlElement authenticationNode, IPAddress ip)
+        public static void DeleteDiagnosisAccess(JsonObject jsonAuthentication, IPAddress ip)
         {
-            ArgumentValidation.CheckNull(nameof(authenticationNode), authenticationNode);
+            ArgumentValidation.CheckNull(nameof(jsonAuthentication), jsonAuthentication);
             ArgumentValidation.CheckNull(nameof(ip), ip);
 
-            XmlElement diagnosisAccessesNode = XmlUtil.EnsureElement(authenticationNode, nameof(DiagnosisAccesses));
+            if (!jsonAuthentication.ContainsKey(nameof(DiagnosisAccesses)))
+            {
+                return;
+            }
 
-            List<DiagnosisAccess> diagnosisAccesses = DiagnosisAccess.Parse(diagnosisAccessesNode);
+            JsonArray jsonDiagnosisAccesses = jsonAuthentication[nameof(DiagnosisAccesses)].AsArray();
+            List<DiagnosisAccess> diagnosisAccesses = DiagnosisAccess.Parse(jsonDiagnosisAccesses);
             if (!diagnosisAccesses.Any(diagnosisAccess => diagnosisAccess.Ip == ip.ToString()))
             {
                 // IP不存在，跳过
                 return;
             }
 
-            var deleteNodes = new List<XmlNode>();
+            var deleteNodes = new List<JsonObject>();
             string ipString = ip.ToString();
-            foreach (XmlNode childNode in diagnosisAccessesNode.ChildNodes)
+            foreach (JsonObject childNode in jsonDiagnosisAccesses)
             {
-                if (ipString == XmlUtil.ReadAttr(childNode, nameof(DiagnosisAccess.Ip)))
+                if (ipString == childNode[nameof(DiagnosisAccess.Ip)].GetValue<string>())
                 {
                     deleteNodes.Add(childNode);
                 }
             }
 
-            foreach (XmlNode childNode in deleteNodes)
+            foreach (JsonObject childNode in deleteNodes)
             {
-                diagnosisAccessesNode.RemoveChild(childNode);
+                jsonDiagnosisAccesses.Remove(childNode);
             }
         }
     }

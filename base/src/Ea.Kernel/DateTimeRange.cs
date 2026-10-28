@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Ea.Data;
+using Ea.Data.Primitive;
 
 namespace Ea
 {
@@ -66,7 +67,7 @@ namespace Ea
         /// <returns></returns>
         public bool IsFull()
         {
-            return Start <= DateTimeUtil.MinValue && End >= DateTimeUtil.MaxValue;
+            return Start <= DateTimeType.Default.MinValue && End >= DateTimeType.Default.MaxValue;
         }
 
         /// <summary>
@@ -182,17 +183,16 @@ namespace Ea
         /// 解析文本为时间范围
         /// </summary>
         /// <param name="text"></param>
-        /// <param name="separator"></param>
         /// <returns></returns>
-        public static DateTimeRange Parse(string text, string separator)
+        public static DateTimeRange Parse(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
             {
-                return new DateTimeRange(DateTimeUtil.MinValue, DateTimeUtil.MaxValue);
+                return new DateTimeRange(DateTimeType.Default.MinValue, DateTimeType.Default.MaxValue);
             }
 
-            string[] parts = text.Split(separator ?? "/");
-            if (parts.Length != 2)
+            string[] parts = text.Split(' ');
+            if (parts.Length < 2)
             {
                 throw new ArgumentOutOfRangeException(nameof(text), text, "Invalid format.");
             }
@@ -200,7 +200,7 @@ namespace Ea
             try
             {
                 DateTime start = DateTime.Parse(parts[0].Trim());
-                DateTime end = DateTime.Parse(parts[1].Trim());
+                DateTime end = DateTime.Parse(parts[^1].Trim());
                 return new DateTimeRange(start, end);
             }
             catch(Exception ex)

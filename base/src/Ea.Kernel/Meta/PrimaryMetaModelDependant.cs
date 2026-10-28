@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,8 +21,6 @@ namespace Ea.Meta
     /// </summary>
     public sealed class PrimaryMetaModelDependant : MetaModelDependant<IPrimaryMetaModel>
     {
-        private SecondaryMetaModelDependantCollection secondaries;
-
         /// <summary>
         /// 
         /// </summary>
@@ -37,9 +35,25 @@ namespace Ea.Meta
         /// <summary>
         /// 
         /// </summary>
-        public SecondaryMetaModelDependantCollection Secondaries
+        /// <param name="level"></param>
+        /// <param name="model"></param>
+        /// <param name="dependant"></param>
+        public PrimaryMetaModelDependant(MetaModelDependentLevel level, IPrimaryMetaModel model, IMetaModel dependant)
         {
-            get { return secondaries ??= new SecondaryMetaModelDependantCollection(this); }
+            Level = level;
+            Model = model;
+            Dependant = dependant;
+        }
+
+        /// <summary>
+        /// 依赖者
+        /// <para>
+        /// 实际持有依赖的模型：默认为主模型自身，也可能是主模型的下级模型（如字段、控件等）。
+        /// </para>
+        /// </summary>
+        public IMetaModel Dependant
+        {
+            get;
         }
 
         /// <summary>
@@ -57,7 +71,6 @@ namespace Ea.Meta
             {
                 Level = source.Level;
             }
-            Secondaries.InternalMerge(source.Secondaries);
         }
 
         /// <summary>

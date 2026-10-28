@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,7 +20,7 @@ using Ea.Xml;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// ´ø²¼¾ÖÒ³ÃæĞÍ¿Ø¼ş»ùÀà
+    /// å¸¦å¸ƒå±€é¡µé¢å‹æ§ä»¶åŸºç±»
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public abstract class AbstractDesignablePageControl<T> : AbstractDesignablePageControl where T : ResponderExtension
@@ -28,7 +28,7 @@ namespace Ea.Web.UI
         private T responderExtension;
 
         /// <summary>
-        /// »ñÈ¡ÏìÓ¦ÕßÀ©Õ¹
+        /// è·å–å“åº”è€…æ‰©å±•
         /// </summary>
         public T GetResponderExtension()
         {
@@ -47,7 +47,7 @@ namespace Ea.Web.UI
     }
 
     /// <summary>
-    /// ´ø²¼¾ÖÒ³ÃæĞÍ¿Ø¼ş»ùÀà
+    /// å¸¦å¸ƒå±€é¡µé¢å‹æ§ä»¶åŸºç±»
     /// </summary>
     public abstract class AbstractDesignablePageControl : AbstractPageControl
     {
@@ -56,14 +56,14 @@ namespace Ea.Web.UI
         private bool presenceLoaded;
 
         /// <summary>
-        /// ´ø²¼¾ÖÒ³ÃæĞÍ¿Ø¼ş»ùÀà
+        /// å¸¦å¸ƒå±€é¡µé¢å‹æ§ä»¶åŸºç±»
         /// </summary>
         protected AbstractDesignablePageControl() : base(DataResourceCreatingType.Inherit)
         {
         }
 
         /// <summary>
-        /// Ò³ÃæĞÍ¿Ø¼ş»ùÀà
+        /// é¡µé¢å‹æ§ä»¶åŸºç±»
         /// </summary>
         /// <param name="dataResourceCreatingType"></param>
         protected AbstractDesignablePageControl(DataResourceCreatingType dataResourceCreatingType)
@@ -72,7 +72,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÏìÓ¦Õß£¨Éè¼Æ×´Ì¬ºÍÔËĞĞ×´Ì¬·Ö±ğÓĞ²»Í¬µÄ´¦Àí£©
+        /// å“åº”è€…ï¼ˆè®¾è®¡çŠ¶æ€å’Œè¿è¡ŒçŠ¶æ€åˆ†åˆ«æœ‰ä¸åŒçš„å¤„ç†ï¼‰
         /// </summary>
         [XmlIgnore]
         public override Responder Responder
@@ -81,13 +81,13 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÏìÓ¦ÕßÀ©Õ¹£¨Éè¼Æ×´Ì¬ºÍÔËĞĞ×´Ì¬·Ö±ğÓĞ²»Í¬µÄ´¦Àí£©
+        /// å“åº”è€…æ‰©å±•ï¼ˆè®¾è®¡çŠ¶æ€å’Œè¿è¡ŒçŠ¶æ€åˆ†åˆ«æœ‰ä¸åŒçš„å¤„ç†ï¼‰
         /// </summary>
         [XmlIgnore]
         public override ResponderExtension ResponderExtension => IsDesigningControl ? designingResponderExtension : base.ResponderExtension;
 
         /// <summary>
-        /// ÉèÖÃÉè¼Æ×´Ì¬ÏÂµÄÏìÓ¦Õß
+        /// è®¾ç½®è®¾è®¡çŠ¶æ€ä¸‹çš„å“åº”è€…
         /// </summary>
         /// <param name="responder"></param>
         internal AbstractDesignablePageControl SetDesigningResponderExtension(ResponderExtension responderExtension)
@@ -98,7 +98,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// µ±Ç°ÉùÃ÷µÄ²¼¾Ö±êÊ¶
+        /// å½“å‰å£°æ˜çš„å¸ƒå±€æ ‡è¯†
         /// </summary>
         protected override sealed PresenceKey DeclearingPresenceKey
         {
@@ -121,22 +121,22 @@ namespace Ea.Web.UI
         /// <param name="current"></param>
         protected override void DataContextInitialize(DataContext parent, DataContext current)
         {
-            // ¿¼ÂÇÈ¥µô£¬²¼¾ÖÓ¦¸ÃÔÚ´´½¨ºó¼ÓÔØ
+            // è€ƒè™‘å»æ‰ï¼Œå¸ƒå±€åº”è¯¥åœ¨åˆ›å»ºååŠ è½½
             EnsureChildControls();
             if (!PresenceLoaded)
             {
-                // Ã»ÓĞ¼ÓÔØ²¼¾ÖÊ±Í£Ö¹Ö´ĞĞ£¬±ÜÃâ·¢Éú´íÎó£¨ÌØ±ğÊÇ²»ÄÜµ÷ÓÃ²éÑ¯±í´ïÊ½×ÊÔ´£¬»áÒı·¢Òì³££©
-                // Î´¼ÓÔØ²¼¾ÖÖ®Ç°³õÊ¼»¯Êı¾İÉÏÏÂÎÄ£¬Ò²»á¶ªÊ§×Ô¶¨ÒåµÄÊı¾İÔ´
+                // æ²¡æœ‰åŠ è½½å¸ƒå±€æ—¶åœæ­¢æ‰§è¡Œï¼Œé¿å…å‘ç”Ÿé”™è¯¯ï¼ˆç‰¹åˆ«æ˜¯ä¸èƒ½è°ƒç”¨æŸ¥è¯¢è¡¨è¾¾å¼èµ„æºï¼Œä¼šå¼•å‘å¼‚å¸¸ï¼‰
+                // æœªåŠ è½½å¸ƒå±€ä¹‹å‰åˆå§‹åŒ–æ•°æ®ä¸Šä¸‹æ–‡ï¼Œä¹Ÿä¼šä¸¢å¤±è‡ªå®šä¹‰çš„æ•°æ®æº
                 return;
             }
 
             base.DataContextInitialize(parent, current);
         }
 
-        #region ´´½¨×Ó¿Ø¼ş
+        #region åˆ›å»ºå­æ§ä»¶
 
         /// <summary>
-        /// ´´½¨×Ó¿Ø¼ş
+        /// åˆ›å»ºå­æ§ä»¶
         /// </summary>
         protected internal override sealed void CreateChildControls()
         {
@@ -144,7 +144,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÔØÈë²¼¾Ö
+        /// è½½å…¥å¸ƒå±€
         /// </summary>
         private bool LoadPresence()
         {
@@ -171,7 +171,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// µ±¼ÓÔØÁË¿Õ²¼¾ÖÖ®ºóµ÷ÓÃ
+        /// å½“åŠ è½½äº†ç©ºå¸ƒå±€ä¹‹åè°ƒç”¨
         /// </summary>
         protected virtual void OnLoadedEmptyPresence()
         {

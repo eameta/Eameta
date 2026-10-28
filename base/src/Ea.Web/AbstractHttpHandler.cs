@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +18,7 @@ using Ea.Web.Mold;
 using Ea.Web.Resource;
 using Ea.Web.Responsive;
 using System.Reflection;
+using Ea.Net;
 
 namespace Ea.Web
 {
@@ -28,7 +29,7 @@ namespace Ea.Web
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        #region Ö´ĞĞ·½·¨
+        #region æ‰§è¡Œæ–¹æ³•
 
         /// <summary>
         /// 
@@ -45,10 +46,10 @@ namespace Ea.Web
 
             ResponderExtension responderExtension = Responder.GetExtension(RunningContext);
 
-            // Ö´ĞĞÏìÓ¦ÕßÉÏµÄ¶¯×÷¼¯
+            // æ‰§è¡Œå“åº”è€…ä¸Šçš„åŠ¨ä½œé›†
             if (responderExtension.BeforeReadyActionSet != null && !responderExtension.BeforeReadyActionSet.IsEmpty)
             {
-                RunningContext.Transact($"Ö´ĞĞ{runningContext.GetString(GetType())}µÄ{runningContext.Kernel.Resource.GetPropertyString<ResponderExtension>(nameof(ResponderExtension.BeforeReadyActionSet))}£º{responderExtension.GetDesigningDisplayName(runningContext)}¡£", trc =>
+                RunningContext.Transact($"æ‰§è¡Œ{runningContext.GetString(GetType())}çš„{runningContext.Kernel.Resource.GetPropertyString<ResponderExtension>(nameof(ResponderExtension.BeforeReadyActionSet))}ï¼š{responderExtension.GetDesigningDisplayName(runningContext)}ã€‚", trc =>
                 {
                     responderExtension.BeforeReadyActionSet.Execute(trc, ExpressionContext);
                 });
@@ -124,21 +125,10 @@ namespace Ea.Web
         /// 
         /// </summary>
         /// <param name="jsonObject"></param>
-        protected void ReturnJson(JsonObject jsonObject)
+        protected void ReturnJson(JsonNode jsonObject)
         {
             HttpResponse response = PrepareResponse(CONTENT_TYPE_JSON);
-            WriteFlushEnd(response, jsonObject == null ? String.Empty : jsonObject.ToString());
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="status"></param>
-        /// <param name="statusDescription"></param>
-        /// <param name="jsonObject"></param>
-        protected void ReturnJson(int status, string statusDescription, JsonObject jsonObject)
-        {
-            Return(CONTENT_TYPE_JSON, status, statusDescription, jsonObject == null ? String.Empty : jsonObject.ToString());
+            WriteFlushEnd(response, jsonObject == null ? String.Empty : jsonObject.ToJsonString());
         }
 
         /// <summary>
@@ -155,11 +145,20 @@ namespace Ea.Web
         /// 
         /// </summary>
         /// <param name="status"></param>
-        /// <param name="statusDescription"></param>
-        /// <param name="jsonString"></param>
-        protected void ReturnJson(int status, string statusDescription, string jsonString)
+        /// <param name="jsonObject"></param>
+        protected void ReturnJson(HttpStatus status, JsonNode jsonObject)
         {
-            Return(CONTENT_TYPE_JSON, status, statusDescription, jsonString);
+            Return(CONTENT_TYPE_JSON, status, jsonObject == null ? String.Empty : jsonObject.ToJsonString());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="status"></param>
+        /// <param name="jsonString"></param>
+        protected void ReturnJson(int status, string jsonString)
+        {
+            Return(CONTENT_TYPE_JSON, status, jsonString);
         }
 
         #endregion
@@ -190,10 +189,10 @@ namespace Ea.Web
         /// 
         /// </summary>
         /// <param name="jsonObject"></param>
-        protected void ReturnPlain(JsonObject jsonObject)
+        protected void ReturnPlain(JsonNode jsonObject)
         {
             HttpResponse response = PrepareResponse("text/plain");
-            WriteFlushEnd(response, jsonObject == null ? String.Empty : jsonObject.ToString());
+            WriteFlushEnd(response, jsonObject == null ? String.Empty : jsonObject.ToJsonString());
         }
 
         /// <summary>
@@ -241,25 +240,39 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ·µ»ØĞÅÏ¢
+        /// è¿”å›ä¿¡æ¯
         /// </summary>
         /// <param name="contentType"></param>
-        /// <param name="statusCode"></param>
-        /// <param name="statusDescription"></param>
+        /// <param name="status"></param>
         /// <param name="body"></param>
-        protected void Return(string contentType, int statusCode, string statusDescription, string body)
+        protected void Return(string contentType, HttpStatus status, string body)
         {
             HttpResponse response = PrepareResponse(contentType);
             response.Clear();
-            response.StatusCode = statusCode;
-            response.StatusDescription = statusDescription;
+            response.StatusCode = (int)status;
             response.Write(body);
             response.Flush();
             End();
         }
 
         /// <summary>
-        /// ·µ»ØĞÅÏ¢
+        /// è¿”å›ä¿¡æ¯
+        /// </summary>
+        /// <param name="contentType"></param>
+        /// <param name="statusCode"></param>
+        /// <param name="body"></param>
+        protected void Return(string contentType, int statusCode, string body)
+        {
+            HttpResponse response = PrepareResponse(contentType);
+            response.Clear();
+            response.StatusCode = statusCode;
+            response.Write(body);
+            response.Flush();
+            End();
+        }
+
+        /// <summary>
+        /// è¿”å›ä¿¡æ¯
         /// </summary>
         /// <param name="response"></param>
         /// <param name="contentType"></param>
@@ -272,12 +285,11 @@ namespace Ea.Web
             response.ContentType = contentType;
 
             response.StatusCode = statusCode;
-            response.StatusDescription = statusDescription;
             response.Write(body);
             response.Flush();
         }
 
-        #region ½Å±¾°ïÖú·½·¨
+        #region è„šæœ¬å¸®åŠ©æ–¹æ³•
 
         /// <summary>
         /// 
@@ -300,13 +312,13 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ²ÉÓÃjavascript·½Ê½Ìø×ª£¬Èç·ÇÌØÊâÇé¿ö£¬Çë¾¡Á¿Ê¹ÓÃ±¾·½·¨Ìø×ªÒ³Ãæ¡£
+        /// é‡‡ç”¨javascriptæ–¹å¼è·³è½¬ï¼Œå¦‚éç‰¹æ®Šæƒ…å†µï¼Œè¯·å°½é‡ä½¿ç”¨æœ¬æ–¹æ³•è·³è½¬é¡µé¢ã€‚
         /// </summary>
         /// <param name="url"></param>
         /// <remarks>
-        /// <para>²ÉÓÃjavascript·½Ê½Ìø×ªÓĞÁ½´óºÃ´¦£º</para>
-        /// <list type="">¿ÉÒÔ±ÜÃâÓĞĞ©ä¯ÀÀÆ÷£¨ÈçChrome£©²ÉÓÃ303ÖØ¶¨Ïòµ¼ÖÂÒ³ÃæËùÓĞ×ÊÔ´µÄ»º´æÊ§Ğ§µÄÎÊÌâ¡£</list>
-        /// <list type="">¿ÉÒÔ±ÜÃâÂ·ÓÉÆ÷¶Ë¿ÚÖØ¶¨Ïòµ¼ÖÂ303ÖØ¶¨ÏòÊ§°ÜµÄÎÊÌâ¡£</list>
+        /// <para>é‡‡ç”¨javascriptæ–¹å¼è·³è½¬æœ‰ä¸¤å¤§å¥½å¤„ï¼š</para>
+        /// <list type="">å¯ä»¥é¿å…æœ‰äº›æµè§ˆå™¨ï¼ˆå¦‚Chromeï¼‰é‡‡ç”¨303é‡å®šå‘å¯¼è‡´é¡µé¢æ‰€æœ‰èµ„æºçš„ç¼“å­˜å¤±æ•ˆçš„é—®é¢˜ã€‚</list>
+        /// <list type="">å¯ä»¥é¿å…è·¯ç”±å™¨ç«¯å£é‡å®šå‘å¯¼è‡´303é‡å®šå‘å¤±è´¥çš„é—®é¢˜ã€‚</list>
         /// </remarks>
         public void WriteJsJump(string url)
         {

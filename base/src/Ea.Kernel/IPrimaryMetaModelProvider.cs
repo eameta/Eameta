@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -63,6 +63,13 @@ namespace Ea
         Type ServiceType { get; }
 
         /// <summary>
+        /// 获取本地Id的最大值
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        int GetMaxLocalId(IRunningContext runningContext);
+
+        /// <summary>
         /// 获取全部模型
         /// </summary>
         /// <param name="runningContext"></param>
@@ -93,5 +100,22 @@ namespace Ea
         /// <param name="model"></param>
         /// <returns></returns>
         IPrimaryMetaModel Clone(IRunningContext runningContext, IPrimaryMetaModel model);
+
+        #region 模型小错误
+
+        /// <summary>
+        /// 是否有需要修正的小错误
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        bool HasIncorrect(IRunningContext runningContext);
+
+        /// <summary>
+        /// 修正模型的小错误
+        /// </summary>
+        /// <param name="runningContext"></param>
+        void Correct(IRunningContext runningContext);
+
+        #endregion
     }
 }

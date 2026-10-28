@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -49,7 +49,7 @@ namespace Ea.Web.Mold
         protected override void Create(IRunningContext runningContext, Control root)
         {
             // 继承老控件的已有属性
-            AjaxLoginBox old = root.FindControl<AjaxLoginBox>();
+            LoginBox old = root.FindControl<LoginBox>();
 
             root.Controls.Clear();
 
@@ -99,29 +99,29 @@ background-size: cover;}
                 .AddCss(DisplayCssName.DFlex, FlexCssName.JustifyContentCenter, SpacingCssName.MB5)
                 .AppendTo(authForm.Controls);
 
-            AjaxLoginBox ajaxLoginBox = ControlAnatomy.Create<AjaxLoginBox>(runningContext)
-                .AppendTo<AjaxLoginBox>(authForm.Controls);
+            LoginBox ajaxLoginBox = ControlAnatomy.Create<LoginBox>(runningContext)
+                .AppendTo<LoginBox>(authForm.Controls);
             if (old != null)
             {
                 ajaxLoginBox.SuccessResponderKey = old.SuccessResponderKey;
             }
 
-            new AjaxLoginNameInput() { IsFocus = true }
+            new LoginNameInput() { IsFocus = true }
                 .SetPlaceHolder("登录名")
                 .AppendTo(new HtmlDiv().AddCss(SpacingCssName.MB3).AppendTo(ajaxLoginBox.Controls).Controls);
-            new AjaxLoginPasswordInput()
+            new LoginPasswordInput()
                 .SetPlaceHolder("密码")
                 .AppendTo(new HtmlDiv().AddCss(SpacingCssName.MB4).AppendTo(ajaxLoginBox.Controls).Controls);
             
-            ControlAnatomy.Create<AjaxLoginSubmitButton>(runningContext)
+            ControlAnatomy.Create<LoginSubmitButton>(runningContext)
                 .SetContent("登录", HtmlContentPosition.End)
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnPrimary)
                 .AddStyle("letter-spacing", "0.5rem")
-                .Append(new AjaxLoginStatusPanel().AddCss(SpinnerCssName.SpinnerBorder, SpinnerCssName.SpinnerBorderSm, SpacingCssName.ME2))
+                .Append(new LoginStatusPanel().AddCss(SpinnerCssName.SpinnerBorder, SpinnerCssName.SpinnerBorderSm, SpacingCssName.ME2))
                 .AppendTo(new HtmlDiv().AddCss(SpacingCssName.MB3, DisplayCssName.DGrid).AppendTo(ajaxLoginBox.Controls).Controls);
 
             // 错误信息显示面板
-            new AjaxLoginErrorPanel()
+            new LoginErrorPanel()
                 .AddCss(AlertCssName.Alert, AlertCssName.AlertDanger, SpacingCssName.P1, SpacingCssName.PX3)
                 .AppendTo(ajaxLoginBox.Controls);
 

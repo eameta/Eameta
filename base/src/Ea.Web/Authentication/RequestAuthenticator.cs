@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -86,15 +86,48 @@ namespace Ea.Web.Authentication
 
                 if (runningContext.Service<IIdentityService>().TryGet(runningContext, identityId, out identity))
                 {
-                    identity.Client = httpContext.Request.Client;
-                    UserRoles userRoles = runningContext.Service<IUserRoleService>().GetRoles(runningContext, identity.UserKey);
-                    return new Principal(identity, userRoles, GetAdditionalRoles(runningContext.Kernel, identity));
+                    identity.Ip = request.Ip;
+                    identity.IsLocal = request.IsLocal;
+                    return PrincipalUtil.Create(runningContext, identity);
                 }
             }
 
-            identity = new Identity();
-            identity.Client = httpContext.Request.Client;
-            return new Principal(identity, GetAdditionalRoles(runningContext.Kernel, identity));
+            PcBrowserClient client = ClientManager.GetInstance(runningContext.Kernel).Get<PcBrowserClient>();
+
+            // 未登录时，尝试按请求IP以缺省身份免登录进入
+            if (TryCreateDefaultIdentity(runningContext, client, out identity))
+            {
+                return PrincipalUtil.Create(runningContext, identity);
+            }
+
+            return PrincipalUtil.Create(runningContext, client, request.Ip, request.IsLocal);
+        }
+
+        /// <summary>
+        /// 按请求IP尝试以缺省身份免登录进入（未配置、未启用、或该缺省身份不可用时返回false）；
+        /// 会话本身由 IIdentityService 按登录账号复用，故不向客户端写回会话标识，保持按IP逐请求判定。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="client"></param>
+        /// <param name="identity"></param>
+        /// <returns></returns>
+        private bool TryCreateDefaultIdentity(IRunningContext runningContext, IClient client, out Identity identity)
+        {
+            identity = null;
+
+            DefaultPrincipals defaultPrincipals = AuthenticationConfiguration.GetCurrent(runningContext.Kernel).DefaultPrincipals;
+            if (!defaultPrincipals.TryCreateIdentity(runningContext, client, request.Ip, request.IsLocal, out identity))
+            {
+                return false;
+            }
+
+            identity.Ip = request.Ip;
+            identity.IsLocal = request.IsLocal;
+
+            // 审计：记录以哪个IP的请求获得了哪个缺省身份
+            Logger.Info($"Default principal identity created. Ip={request.Ip}, {identity.Inspect()}");
+
+            return true;
         }
 
         /// <summary>
@@ -103,22 +136,8 @@ namespace Ea.Web.Authentication
         /// <param name="runningContext"></param>
         private Principal AuthenticateOnAbnormal(IRunningContext runningContext)
         {
-            Identity identity = new Identity();
-            identity.Client = httpContext.Request.Client;
-            SystemRoles systemRoles = GetAdditionalRoles(runningContext.Kernel, identity);
-            return new Principal(identity, systemRoles);
-        }
-
-        /// <summary>
-        /// 仅通过请求获取系统角色
-        /// </summary>
-        /// <param name="kernel"></param>
-        /// 
-        /// <param name="identity"></param>
-        /// <returns></returns>
-        private SystemRoles GetAdditionalRoles(Kernel kernel, Identity identity)
-        {
-            return AuthenticationConfiguration.GetCurrent(kernel).GetSystemRoles(kernel, identity);
+            PcBrowserClient client = ClientManager.GetInstance(runningContext.Kernel).Get<PcBrowserClient>();
+            return PrincipalUtil.Create(runningContext, client, request.Ip, request.IsLocal);
         }
     }
 }

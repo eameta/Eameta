@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -38,7 +38,13 @@ internal sealed class AiAccountService : AbstractService, IAiAccountService
         ArgumentValidation.CheckNull(nameof(accountGroup), accountGroup);
         if (groupAccounts.TryGetValue(accountGroup.Id, out List<AiAccount> list) && list.Count > 0)
         {
-            return list[0];
+            foreach(AiAccount account in list)
+            {
+                if (!account.Disabled)
+                {
+                    return account;
+                }
+            }
         }
         throw new ValidatingException($"AI账号组{accountGroup.DisplayName.Get(runningContext)}下没有可用的AI账号。");
     }
@@ -72,6 +78,7 @@ internal sealed class AiAccountService : AbstractService, IAiAccountService
             account.Url = data.GetString(bentitySpec.UrlBfield.EntityFieldName);
             account.Model = data.GetString(bentitySpec.ModelBfield.EntityFieldName);
             account.ApiKey = data.GetString(bentitySpec.ApiKeyBfield.EntityFieldName);
+            account.Disabled = data.GetBoolean(bentitySpec.DisabledBfield.EntityFieldName);
             AddAccount(account);
         }
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -75,11 +75,11 @@ namespace Ea.Web.Authentication
             IsShowClientId = true;
             AddAttribute(HtmlAttribute.Href, JsUtil.HREF_JS_VOID0);
 
-            JsonDictionary options = new JsonDictionary()
-                .Add("followupAction", FollowupAction.ToString());
+            JsonObject options = new JsonObject()
+                .AddValue("followupAction", FollowupAction.ToString());
             if (!ResponderKey.IsEmpty)
             {
-                options.Add("jumpUrl", UrlBuilder.Create(RunningContext, ResponderKey).ToAbsoluteUrl(RunningContext, Request));
+                options.AddValue("jumpUrl", UrlBuilder.Create(RunningContext, ResponderKey).ToAbsoluteUrl(RunningContext, Request));
             }
 
             Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this)

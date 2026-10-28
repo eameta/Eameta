@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -78,7 +78,7 @@ namespace Ea.Dxl
         /// <param name="kernel"></param>
         /// <param name="rootJson"></param>
         /// <returns></returns>
-        public static EqlField Parse(Kernel kernel, JsonDictionary rootJson)
+        public static EqlField Parse(Kernel kernel, JsonObject rootJson)
         {
             EqlField eqlField = new EqlField();
             eqlField.Name = rootJson.GetValue<string>("Name");

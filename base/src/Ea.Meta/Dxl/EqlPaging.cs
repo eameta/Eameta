@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -58,27 +58,27 @@ namespace Ea.Dxl
         /// </summary>
         private sealed class TypeDetector : IJsonDeserializingTypeDetector
         {
-            public Type Detect(Kernel kernel, JsonDeserializer deserializer, JsonObject json)
+            public Type Detect(Kernel kernel, JsonDeserializer deserializer, JsonNode json)
             {
-                JsonDictionary dictJson = json as JsonDictionary;
+                JsonObject dictJson = json as JsonObject;
                 if (dictJson == null)
                 {
                     return null;
                 }
 
-                if (dictJson.Contains(nameof(EqlNumberPaging.Number)))
+                if (dictJson.ContainsKey(nameof(EqlNumberPaging.Number)))
                 {
                     return typeof(EqlNumberPaging);
                 }
-                else if (dictJson.Contains(nameof(EqlOffsetPaging.Offset)))
+                else if (dictJson.ContainsKey(nameof(EqlOffsetPaging.Offset)))
                 {
                     return typeof(EqlOffsetPaging);
                 }
-                else if (dictJson.Contains(nameof(EqlKeyPaging.Next)))
+                else if (dictJson.ContainsKey(nameof(EqlKeyPaging.Next)))
                 {
                     return typeof(EqlKeyPaging);
                 }
-                else if (dictJson.Contains(nameof(EqlKeyPaging.Limit))){
+                else if (dictJson.ContainsKey(nameof(EqlKeyPaging.Limit))){
                     return typeof(EqlKeyPaging);
                 }
                 return null;

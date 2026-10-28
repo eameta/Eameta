@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -72,13 +72,13 @@ namespace Ea.Data.Filling
         /// <param name="fillingSettings"></param>
         protected override void Fill(IRunningContext runningContext, ExpressionContext expressionContext, string targetName, FillingSettings fillingSettings)
         {
-            JsonObject json = JsonBuilding.Build(runningContext, expressionContext);
+            JsonNode json = JsonBuilding.Build(runningContext, expressionContext);
 
             Edata targetData = expressionContext.VariableSources.Get<Edata>(runningContext, targetName);
             if (TargetBfield.EntityFields.Count == 1)
             {
                 EntityField entityField = TargetBfield.EntityFields[0];
-                targetData[entityField.Name] = json.ToString();
+                targetData[entityField.Name] = json.ToJsonString();
             }
         }
     }

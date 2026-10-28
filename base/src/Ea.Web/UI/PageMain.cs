@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -22,14 +22,12 @@ using Ea.Xml;
 namespace Ea.Web.UI;
 
 /// <summary>
-/// ÏµÍ³×ÔÓÃ¿Ø¼ş£¬²»Ö§³Ö×Ô¶¨Òå
+/// ç³»ç»Ÿè‡ªç”¨æ§ä»¶ï¼Œä¸æ”¯æŒè‡ªå®šä¹‰
 /// </summary>
-[XmlSerializable]
-[Children]
-[HtmlTag(HtmlTag.Main)]
-[GuidAttribute("ceb99703-fe07-40a1-9d1b-a98b21f7088d")] //0397b9ce07fea1409d1ba98b21f7088d
 public sealed class PageMain : AbstractHtmlContainerElementControl, INamingContainer
 {
+    private string csrfToken;
+
     /// <summary>
     /// 
     /// </summary>
@@ -61,6 +59,14 @@ public sealed class PageMain : AbstractHtmlContainerElementControl, INamingConta
     /// <summary>
     /// 
     /// </summary>
+    internal string CsrfToken
+    {
+        get => csrfToken ??= Responsive.CsrfToken.Create(RunningContext);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
     protected internal override void PreRender()
     {
         base.PreRender();
@@ -76,14 +82,20 @@ public sealed class PageMain : AbstractHtmlContainerElementControl, INamingConta
         }
 
         // partial panel parameter name
-        // ÎŞÇëÇó²ÎÊıÃû³Æ
+        // å±€éƒ¨æ›´æ–°é¢æ¿åçš„è¯·æ±‚å‚æ•°åç§°
         AddAttribute("ea-pppn", WebUtil.QUERY_PARAM_PPCI);
 
-        // ¿Í»§¶Ë»º´æ
+        // å®¢æˆ·ç«¯ç¼“å­˜
         AddAttribute("ea-client-cache", ResponderExtension.EnableClientCache ? "on": "off");
 
-        // µØÖ·
+        // åœ°å€
         AddAttribute("ea-page-src", Request.UnrewritedUrl);
+
+        // csrf-token
+        AddAttribute("ea-csrf-token", CsrfToken);
+
+        // Nonceå‚æ•°å
+        AddAttribute("ea-noncen", WebUtil.QUERY_PARAM_NONCE);
     }
 
     /// <summary>
@@ -92,8 +104,12 @@ public sealed class PageMain : AbstractHtmlContainerElementControl, INamingConta
     /// <param name="writer"></param>
     protected override void Render(HtmlWriter writer)
     {
-        // Ò³Ãæ±êÌâ£¬·ÅÔÚÕâÀïÈ·±£ÒÑ³õÊ¼»¯Íê±Ï
+        // é¡µé¢æ ‡é¢˜ï¼Œæ”¾åœ¨è¿™é‡Œç¡®ä¿å·²åˆå§‹åŒ–å®Œæ¯•
         AddAttribute("ea-page-title", PageTitle);
+        if (!writer.Nonce.IsEmpty)
+        {
+            AddAttribute("ea-nonce", writer.Nonce.ToString());
+        }
         base.Render(writer);
     }
 
@@ -103,39 +119,39 @@ public sealed class PageMain : AbstractHtmlContainerElementControl, INamingConta
     /// <param name="writer"></param>
     protected override void RenderChildren(HtmlWriter writer)
     {
-        // Ò³ÃæÌØÊâÉùÃ÷µÄÑùÊ½
+        // é¡µé¢ç‰¹æ®Šå£°æ˜çš„æ ·å¼
         RenderCss(writer);
 
         base.RenderChildren(writer);
 
         if (!Responder.Mold.DisableJs)
         {
-            // ³ÊÏÖÒ³Ãæ´íÎó
+            // å‘ˆç°é¡µé¢é”™è¯¯
             if (Page.InternalExceptionManager.Count > 0)
             {
                 Page.InternalExceptionManager.Render(writer);
             }
 
-            // Ò³Ãæ¼ÓÔØÌõ
-            JsonDictionary options = new JsonDictionary()
-                .Add("css", CssName.ToString(RunningContext, PageLoadingCssName.Loading));
+            // é¡µé¢åŠ è½½æ¡
+            JsonObject options = new JsonObject()
+                .AddValue("css", CssName.ToString(RunningContext, PageLoadingCssName.Loading));
             writer.RenderInbuiltScript(new JavascriptBuilder("Ea.PageLoading(").JQuery(this).Comma(options).Append(");").ToString());
         }
     }
 
     /// <summary>
-    /// ´¦ÀíÒ³ÃæÉÏµÄÑùÊ½
+    /// å¤„ç†é¡µé¢ä¸Šçš„æ ·å¼
     /// </summary>
     /// <param name="writer"></param>
     private void RenderCss(HtmlWriter writer)
     {
-        // ²»ÔÊĞíÑùÊ½
+        // ä¸å…è®¸æ ·å¼
         if (Responder.Mold.DisableCss)
         {
             return;
         }
 
-        // Ò³ÃæÌØÊâÉùÃ÷µÄÑùÊ½£¨Õâ¸öĞèÒªÈ·ÈÏÊÇ·ñÉúĞ§£¬ÇÒÊÇ·ñ»á³åÍ»£©
+        // é¡µé¢ç‰¹æ®Šå£°æ˜çš„æ ·å¼ï¼ˆè¿™ä¸ªéœ€è¦ç¡®è®¤æ˜¯å¦ç”Ÿæ•ˆï¼Œä¸”æ˜¯å¦ä¼šå†²çªï¼‰
         if (Responder.Mold.CssResources.Count > 0)
         {
             CssResourceManager cssResourceManager = CssResourceManager.GetInstance(RunningContext);
@@ -146,21 +162,24 @@ public sealed class PageMain : AbstractHtmlContainerElementControl, INamingConta
             }
         }
 
-        // ÄÚÇ¶ÑùÊ½
-        IEnumerable<AnyCss> inbuiltCsses = Service<IAnyCssService>().GetCsses(Responder.GetExtension(RunningContext));
-        if (inbuiltCsses.Count() > 0)
+        // å†…åµŒæ ·å¼ï¼ˆä»…åœ¨æ­£å¸¸çŠ¶æ€ä¸‹ä½¿ç”¨ï¼‰
+        if (Kernel.Status == KernelStatus.Normal)
         {
-            writer.RenderBeginTag(HtmlTag.Style);
-            try
+            IEnumerable<AnyCss> inbuiltCsses = Service<IAnyCssService>().GetCsses(Responder.GetExtension(RunningContext));
+            if (inbuiltCsses.Any())
             {
-                foreach (AnyCss anyCss in inbuiltCsses)
+                writer.RenderBeginTag(HtmlTag.Style);
+                try
                 {
-                    writer.Write(anyCss.Compressed);
+                    foreach (AnyCss anyCss in inbuiltCsses)
+                    {
+                        writer.Write(anyCss.Compressed);
+                    }
                 }
-            }
-            finally
-            {
-                writer.RenderEndTag();
+                finally
+                {
+                    writer.RenderEndTag();
+                }
             }
         }
     }

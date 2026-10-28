@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,26 +21,26 @@ using static Ea.Expressive.Expression;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ±í´ïÊ½·ÖÎöÆ÷
+    /// è¡¨è¾¾å¼åˆ†æå™¨
     /// </summary>
     public static class ExpressionParser
     {
         /*
-         *  ÔËËã·ûÓÅÏÈ¼¶
+         *  è¿ç®—ç¬¦ä¼˜å…ˆçº§
          *  =========================================
-         *                        ½áºÏĞÔ    ÓÅÏÈ¼¶
+         *                        ç»“åˆæ€§    ä¼˜å…ˆçº§
          *  -----------------------------------------
-         *  function(º¯Êı)  ÓÒµ½×ó    1¼¶
-         *  !, -(¸ººÅ)        ÓÒµ½×ó    2¼¶
-         *  *, /                ×óµ½ÓÒ    3¼¶
-         *  +, -                ×óµ½ÓÒ    4¼¶
-         *  <, >, <=, >=     ×óµ½ÓÒ    5¼¶
-         *  ==, !=             ×óµ½ÓÒ    6¼¶
-         *  &&                  ×óµ½ÓÒ    7¼¶
-         *  ||                  ×óµ½ÓÒ    8¼¶
+         *  function(å‡½æ•°)  å³åˆ°å·¦    1çº§
+         *  !, -(è´Ÿå·)        å³åˆ°å·¦    2çº§
+         *  *, /                å·¦åˆ°å³    3çº§
+         *  +, -                å·¦åˆ°å³    4çº§
+         *  <, >, <=, >=     å·¦åˆ°å³    5çº§
+         *  ==, !=             å·¦åˆ°å³    6çº§
+         *  &&                  å·¦åˆ°å³    7çº§
+         *  ||                  å·¦åˆ°å³    8çº§
          *  -----------------------------------------
-         *  Èç¹û¸¸±í´ïÊ½µÄÓÅÏÈ¼¶¸ßÓÚ×Ó±í´ïÊ½µÄÓÅÏÈ¼¶£¬
-         *  ÔòÓ¦¸Ã½«×Ó±í´ïÊ½ÓÃÀ¨ºÅÀ©ÆğÀ´£¬ÒÔÌá¸ß×Ó±í´ïÊ½µÄÓÅÏÈ¼¶£¬±£Ö¤¼ÆËãË³ĞòµÄÕıÈ·ĞÔ
+         *  å¦‚æœçˆ¶è¡¨è¾¾å¼çš„ä¼˜å…ˆçº§é«˜äºå­è¡¨è¾¾å¼çš„ä¼˜å…ˆçº§ï¼Œ
+         *  åˆ™åº”è¯¥å°†å­è¡¨è¾¾å¼ç”¨æ‹¬å·æ‰©èµ·æ¥ï¼Œä»¥æé«˜å­è¡¨è¾¾å¼çš„ä¼˜å…ˆçº§ï¼Œä¿è¯è®¡ç®—é¡ºåºçš„æ­£ç¡®æ€§
          */
 
         /// <summary>
@@ -95,11 +95,14 @@ namespace Ea.Expressive
                 AstParserRuleReturnScope<CommonTree, IToken> expressionReturn = parser.expression();
 
                 CommonTree tree = expressionReturn.Tree;
-                return Create(kernel, null, tree);
+                Expression expression = Create(kernel, null, tree);
+                // è®°å½•åŸå§‹è¡¨è¾¾å¼æ–‡æœ¬ï¼ˆå«æ³¨é‡Šä¸ç©ºç™½ï¼‰ï¼Œä¾›æ— æŸåºåˆ—åŒ–å¾€è¿”ä½¿ç”¨
+                expression.RawText = expressionString;
+                return expression;
             }
             catch(Expression.ExpressionParsePositionException ex)
             {
-                // ·ÖÎöÏêÏ¸´íÎó
+                // åˆ†æè¯¦ç»†é”™è¯¯
                 throw new ExpressiveParseException(ex.Message, ex) { Markdown = BuildExceptionMessage(expressionString, ex) };
             }
             catch(Exception ex)
@@ -163,7 +166,7 @@ namespace Ea.Expressive
                 Expression.ExpressionParsePositionException eppe;
                 if (TrySyntaxError(tree, Resources.Ex_Ea_Expressive_ExpressionParser_SyntaxError, ex, out eppe))
                 {
-                    // ¿ÉÒÔ·ÖÎöÏ¸½ÚĞÅÏ¢£¬È»ºó·â×°ºóÅ×³ö
+                    // å¯ä»¥åˆ†æç»†èŠ‚ä¿¡æ¯ï¼Œç„¶åå°è£…åæŠ›å‡º
                     throw eppe;
                 }
                 throw new ExpressiveParseException(Resources.Ex_Ea_Expressive_ExpressionParser_SyntaxError);
@@ -180,7 +183,7 @@ namespace Ea.Expressive
 
             static TokenMapping()
             {
-                // ²Ù×÷·û
+                // æ“ä½œç¬¦
                 Operators = new Type[50];
                 Operators[AntlrExpressionLexer.ADD] = typeof (AddExpression);
                 Operators[AntlrExpressionLexer.ANDAND] = typeof (AndExpression);
@@ -198,7 +201,7 @@ namespace Ea.Expressive
                 Operators[AntlrExpressionLexer.SUB] = typeof (SubtractExpression);
                 Operators[AntlrExpressionLexer.MINUS] = typeof(MinusExpression);
 
-                // ²Ù×÷Êı
+                // æ“ä½œæ•°
                 Operands = new Func<IToken, Expression>[50];
                 Operands[AntlrExpressionLexer.BOOL_FALSE] = CreateFalse;
                 Operands[AntlrExpressionLexer.BOOL_TRUE] = CreateTrue;
@@ -399,7 +402,7 @@ namespace Ea.Expressive
             private static StringExpression CreateString(IToken token)
             {
                 string text = token.Text;
-                // È¥Ê×Î²ÒıºÅ
+                // å»é¦–å°¾å¼•å·
                 text = text[1..^1];
                 return new StringExpression(StringExpression.Unescape(text));
             }
@@ -440,23 +443,23 @@ namespace Ea.Expressive
                 {
                     if (TrySyntaxError(tree, Resources.Ex_Ea_Expressive_ExpressionParser_SyntaxError, null, out eppe))
                     {
-                        // ¿ÉÒÔ·ÖÎöÏ¸½ÚĞÅÏ¢£¬È»ºó·â×°ºóÅ×³ö
+                        // å¯ä»¥åˆ†æç»†èŠ‚ä¿¡æ¯ï¼Œç„¶åå°è£…åæŠ›å‡º
                         throw eppe;
                     }
                     throw new ExpressiveParseException(Resources.Ex_Ea_Expressive_ExpressionParser_SyntaxError);
                 }
 
-                // ÓÅÏÈ°´²Ù×÷·ûµÄÇé¿ö´¦Àí
+                // ä¼˜å…ˆæŒ‰æ“ä½œç¬¦çš„æƒ…å†µå¤„ç†
                 Type expressionType = Operators[token.Type];
                 if (expressionType != null)
                 {
                     if (expressionType == typeof(MinusExpression))
                     {
-                        // ´¦Àí¸ºÊıµÄÇé¿ö£¨²Ù×÷ÊıÇ°ÓĞ¸ººÅ£©
+                        // å¤„ç†è´Ÿæ•°çš„æƒ…å†µï¼ˆæ“ä½œæ•°å‰æœ‰è´Ÿå·ï¼‰
                         if (tree.ChildCount == 1)
                         {
                             ITree child = tree.Children[0];
-                            // ÏÂ¼¶ÀàĞÍÊÇÈçÏÂ²Ù×÷ÊıÊ±£¬²ÉÓÃÌØÊâµÄ¸ºÊı½âÎö
+                            // ä¸‹çº§ç±»å‹æ˜¯å¦‚ä¸‹æ“ä½œæ•°æ—¶ï¼Œé‡‡ç”¨ç‰¹æ®Šçš„è´Ÿæ•°è§£æ
                             switch (child.Type)
                             {
                                 case AntlrExpressionParser.FLOAT:
@@ -482,7 +485,7 @@ namespace Ea.Expressive
                     return kernel.CreateInstance<Expression>(expressionType);
                 }
 
-                // Æä´Î°´²Ù×÷ÊıµÄÇé¿ö´¦Àí
+                // å…¶æ¬¡æŒ‰æ“ä½œæ•°çš„æƒ…å†µå¤„ç†
                 Func<IToken, Expression> handler = Operands[token.Type];
                 if (handler != null)
                 {
@@ -499,10 +502,10 @@ namespace Ea.Expressive
                     return new LikeExpression();
                 }
 
-                // ×îºó°´º¯Êı´¦Àí
+                // æœ€åæŒ‰å‡½æ•°å¤„ç†
                 if (token.Type == AntlrExpressionLexer.ID)
                 {
-                    // Ç¿ÀàĞÍ²Ù×÷Êı½èÓÃº¯ÊıµÄĞ´·¨£¬Òò´ËĞèÒªÓèÒÔÇø±ğ´¦Àí
+                    // å¼ºç±»å‹æ“ä½œæ•°å€Ÿç”¨å‡½æ•°çš„å†™æ³•ï¼Œå› æ­¤éœ€è¦äºˆä»¥åŒºåˆ«å¤„ç†
                     if (tree.Children != null && tree.Children.Count > 0)
                     {
                         string valueString = tree.Children[0].Text;
@@ -513,6 +516,9 @@ namespace Ea.Expressive
 
                             case DateTimeExpression.TOKEN:
                                 return new DateTimeExpression(Plain.DeserializeDateTime(valueString.Substring(1, valueString.Length - 2)));
+
+                            case DateTimeOffsetExpression.TOKEN:
+                                return new DateTimeOffsetExpression(Plain.DeserializeDateTimeOffset(valueString.Substring(1, valueString.Length - 2)));
 
                             case DecimalExpression.TOKEN:
                                 return new DecimalExpression(Plain.DeserializeDecimal(valueString));
@@ -552,7 +558,7 @@ namespace Ea.Expressive
                 string message = Formatter.String(Resources.Ex_Ea_Expressive_ExpressionParser_Create_Fail, token);
                 if (TrySyntaxError(tree, message, null, out eppe))
                 {
-                    // ¿ÉÒÔ·ÖÎöÏ¸½ÚĞÅÏ¢£¬Ôò·â×°ºóÅ×³ö
+                    // å¯ä»¥åˆ†æç»†èŠ‚ä¿¡æ¯ï¼Œåˆ™å°è£…åæŠ›å‡º
                     throw eppe;
                 }
                 throw new ExpressiveParseException(message);
@@ -581,7 +587,7 @@ namespace Ea.Expressive
                 return true;
             }
 
-            // ·ÖÎöÆäËü´íÎó£¬Èç£º<unexpected: [@4,18:18='',<32>,1:18], resync=>
+            // åˆ†æå…¶å®ƒé”™è¯¯ï¼Œå¦‚ï¼š<unexpected: [@4,18:18='',<32>,1:18], resync=>
             string stringTree = tree.ToStringTree();
             if (stringTree.Contains('['))
             {

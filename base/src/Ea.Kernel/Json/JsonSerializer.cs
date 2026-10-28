@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -82,7 +82,7 @@ namespace Ea.Json
         /// <param name="kernel"></param>
         /// <param name="json"></param>
         /// <param name="value"></param>
-        public void Serialize(Kernel kernel, JsonDictionary json, object value)
+        public void Serialize(Kernel kernel, JsonObject json, object value)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckNull(nameof(json), json);
@@ -95,11 +95,11 @@ namespace Ea.Json
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="value"></param>
-        public JsonDictionary Serialize(Kernel kernel, object value)
+        public JsonObject Serialize(Kernel kernel, object value)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckNull(nameof(value), value);
-            JsonDictionary json = new JsonDictionary();
+            JsonObject json = new JsonObject();
             InternalSerialize(kernel, json, value);
             return json;
         }
@@ -111,7 +111,7 @@ namespace Ea.Json
         /// <param name="json"></param>
         /// <param name="value"></param>
         /// <returns></returns>
-        internal void InternalSerialize(Kernel kernel, JsonDictionary json, object value)
+        internal void InternalSerialize(Kernel kernel, JsonObject json, object value)
         {
 #if DEBUG
             Debug.AssertIsNotNull(kernel);

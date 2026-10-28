@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -54,7 +54,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñÆô¶¯Íê³É
+        /// æ˜¯å¦å¯åŠ¨å®Œæˆ
         /// </summary>
         public bool IsStarted
         {
@@ -83,10 +83,10 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´ø·µ»Ø½á¹ûµÄÆô¶¯£¨Á½¸öÆô¶¯·½Ê½ÈÎÑ¡ÆäÒ»£©
+        /// å¸¦è¿”å›ç»“æœçš„å¯åŠ¨ï¼ˆä¸¤ä¸ªå¯åŠ¨æ–¹å¼ä»»é€‰å…¶ä¸€ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <returns>´íÎóĞÅÏ¢£¬ÎŞ´íÔòÎª¿Õ</returns>
+        /// <returns>é”™è¯¯ä¿¡æ¯ï¼Œæ— é”™åˆ™ä¸ºç©º</returns>
         protected virtual string OnStartWithResult(IRunningContext runningContext)
         {
             OnStart(runningContext);
@@ -94,7 +94,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ²»´ø·µ»Ø½á¹ûµÄÆô¶¯£¨Á½¸öÆô¶¯·½Ê½ÈÎÑ¡ÆäÒ»£©
+        /// ä¸å¸¦è¿”å›ç»“æœçš„å¯åŠ¨ï¼ˆä¸¤ä¸ªå¯åŠ¨æ–¹å¼ä»»é€‰å…¶ä¸€ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         protected virtual void OnStart(IRunningContext runningContext)

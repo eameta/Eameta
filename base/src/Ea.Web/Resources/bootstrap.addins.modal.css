@@ -90,6 +90,26 @@
     background-image: url("data:image/svg+xml,%3csvg id='i-fullscreen-exit' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M5 11 L11 11 11 5 M21 5 L21 11 27 11 M5 21 L11 21 11 27 M27 21 L21 21 21 27'%3e%3c/path%3e%3c/svg%3e");
     opacity: 0.6;
 }
+        .modal-iframe .modal-header .modal-toolbar .btn-open-mdi,
+        .modal-iframe .modal-header .modal-toolbar .btn-open-blank {
+            box-sizing: content-box;
+            width: 1em;
+            height: 1em;
+            color: #000;
+            background-color: transparent;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 75% 75%;
+            opacity: 0.6;
+        }
+        /* 新标签中打开 */
+        .modal-iframe .modal-header .modal-toolbar .btn-open-mdi {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M6 4 L26 4 26 28 6 28 Z M6 11 L26 11'%3e%3c/path%3e%3c/svg%3e");
+        }
+        /* 新窗口中打开 */
+        .modal-iframe .modal-header .modal-toolbar .btn-open-blank {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M4 12 L20 12 20 28 4 28 Z'%3e%3c/path%3e%3cpath d='M12 12 L12 4 28 4 28 20 20 20'%3e%3c/path%3e%3c/svg%3e");
+        }
     .modal-iframe .modal-header .modal-toolbar .btn-close {
         background-size: 60% 60%;
     }

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ using System.Text;
 namespace Ea
 {
     /// <summary>
-    /// Òì³£»ùÀà
+    /// å¼‚å¸¸åŸºç±»
     /// </summary>
     [Serializable]
     public class EaException : ApplicationException
@@ -27,17 +27,17 @@ namespace Ea
 
         private readonly EaException highestException;
 
-        #region ¹¹Ôìº¯Êı
+        #region æ„é€ å‡½æ•°
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         public EaException() : this(ExceptionLevel.Error, null, null, null)
         {
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="innerException"></param>
         public EaException(Exception innerException)
@@ -46,7 +46,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="message"></param>
         public EaException(string message) : this(ExceptionLevel.Error, message, null, null)
@@ -54,7 +54,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="message"></param>
         /// <param name="innerException"></param>
@@ -64,7 +64,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="level"></param>
         public EaException(ExceptionLevel level) : this(level, null, null, null)
@@ -72,7 +72,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="level"></param>
         /// <param name="innerException"></param>
@@ -82,7 +82,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="level"></param>
         /// <param name="message"></param>
@@ -91,7 +91,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="level"></param>
         /// <param name="message"></param>
@@ -102,7 +102,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="level"></param>
         /// <param name="message"></param>
@@ -132,7 +132,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì³£»ùÀà
+        /// å¼‚å¸¸åŸºç±»
         /// </summary>
         /// <param name="info"></param>
         /// <param name="context"></param>
@@ -159,7 +159,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// µ½µ±Ç°Òì³£ÎªÖ¹µÄÕû¸öÒì³£Á´ÖĞµÄ×î¸ßÒì³£¼¶±ğ
+        /// åˆ°å½“å‰å¼‚å¸¸ä¸ºæ­¢çš„æ•´ä¸ªå¼‚å¸¸é“¾ä¸­çš„æœ€é«˜å¼‚å¸¸çº§åˆ«
         /// </summary>
         public ExceptionLevel HighestLevel
         {
@@ -167,17 +167,17 @@ namespace Ea
         }
 
         /// <summary>
-        /// µ½µ±Ç°Òì³£ÎªÖ¹µÄÕû¸öÒì³£Á´ÖĞµÄ×î¸ß¼¶±ğÒì³££¨Í¬µÈ¼¶µÄÈ¡×î½üÒ»¸ö£©
+        /// åˆ°å½“å‰å¼‚å¸¸ä¸ºæ­¢çš„æ•´ä¸ªå¼‚å¸¸é“¾ä¸­çš„æœ€é«˜çº§åˆ«å¼‚å¸¸ï¼ˆåŒç­‰çº§çš„å–æœ€è¿‘ä¸€ä¸ªï¼‰
         /// </summary>
         public EaException HighestException
         {
             get { return highestException ?? this; }
         }
 
-        #region ¹¤¾ß·½·¨
+        #region å·¥å…·æ–¹æ³•
 
         /// <summary>
-        /// »ñÈ¡Òì³£µÄÏûÏ¢ĞÅÏ¢
+        /// è·å–å¼‚å¸¸çš„æ¶ˆæ¯ä¿¡æ¯
         /// </summary>
         /// <param name="ex"></param>
         /// <returns></returns>
@@ -200,7 +200,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡Òì³£µÄÏûÏ¢ºÍ¶ÑÕ»
+        /// è·å–å¼‚å¸¸çš„æ¶ˆæ¯å’Œå †æ ˆ
         /// </summary>
         /// <param name="ex"></param>
         /// <returns></returns>

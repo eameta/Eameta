@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -49,7 +49,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ä¿±ê±íÊÇ·ñÊÇÊ÷ĞÎ±í
+        /// ç›®æ ‡è¡¨æ˜¯å¦æ˜¯æ ‘å½¢è¡¨
         /// </summary>
         /// <returns></returns>
         public bool IsTree()
@@ -58,7 +58,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇÒ»¶ÔÒ»¹ØÁª£¨±ÈÈç£ºÑÜÉú±íÖĞ¹ØÁªµ½À´Ô´±íµÄÒıÓÃµ¥±í¾ÍÊÇÒ»¶ÔÒ»¹ØÁª£©
+        /// æ˜¯å¦æ˜¯ä¸€å¯¹ä¸€å…³è”ï¼ˆæ¯”å¦‚ï¼šè¡ç”Ÿè¡¨ä¸­å…³è”åˆ°æ¥æºè¡¨çš„å¼•ç”¨å•è¡¨å°±æ˜¯ä¸€å¯¹ä¸€å…³è”ï¼‰
         /// </summary>
         public bool IsOneToOneJoin
         {
@@ -122,7 +122,7 @@ namespace Ea.Data
 
             if (string.IsNullOrEmpty(TargetEntityName))
             {
-                throw new EntityException($"{runningContext.GetString(GetType())}¡°{Parent.Name}.{Name}¡±Î´Ö¸¶¨Ä¿±ê±í¡£");
+                throw new EntityException($"{runningContext.GetString(GetType())}â€œ{Parent.Name}.{Name}â€æœªæŒ‡å®šç›®æ ‡è¡¨ã€‚");
             }
 
             TargetEntity = entityConfigurator.Get(TargetEntityName);
@@ -167,7 +167,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ´´½¨ÕıÏò¹ØÏµÆ¬¶Î
+        /// åˆ›å»ºæ­£å‘å…³ç³»ç‰‡æ®µ
         /// </summary>
         /// <returns></returns>
         public JoinSegment CreatePositiveJoinSegment()
@@ -176,7 +176,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ´´½¨¸ºÏò¹ØÏµÆ¬¶Î
+        /// åˆ›å»ºè´Ÿå‘å…³ç³»ç‰‡æ®µ
         /// </summary>
         /// <returns></returns>
         public JoinSegment CreateNegativeJoinSegment()
@@ -244,7 +244,7 @@ namespace Ea.Data
         {
             if (!IsTree())
             {
-                throw new NotSupportedException($"¡°{GetFullName()}¡±µÄÄ¿±ê±í²»ÊÇÊ÷ĞÎ±í£¬²»Ö§³Ö±¾·½·¨¡£");
+                throw new NotSupportedException($"â€œ{GetFullName()}â€çš„ç›®æ ‡è¡¨ä¸æ˜¯æ ‘å½¢è¡¨ï¼Œä¸æ”¯æŒæœ¬æ–¹æ³•ã€‚");
             }
 
             if (TargetEntity.Tree.Spread)

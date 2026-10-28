@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,13 +11,17 @@
 
 using Ea.Data.Filling;
 using Ea.Expressive;
+using Ea.Xml;
 using System;
+using System.Runtime.InteropServices;
 
 namespace Ea.Data.Importable
 {
     /// <summary>
-    /// µ¼ÈëÄ£°æÀ´Ô´Ïîµ½ÒµÎñÔªËØ
+    /// å¯¼å…¥æ¨¡ç‰ˆæ¥æºé¡¹åˆ°ä¸šåŠ¡å…ƒç´ 
     /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("1a2b3c4d-5e6f-4071-8293-a4b5c6d7e8f9")] //036f5e4d3c2b71048293a4b5c6d7e8f9
     public sealed class ImportPlanSourceItemToBizElement : AbstractSuperExpressionToBizElement
     {
         private ImportPlanSourceItem item;
@@ -33,7 +37,7 @@ namespace Ea.Data.Importable
         }
 
         /// <summary>
-        /// À´Ô´Ïî±êÊ¶
+        /// æ¥æºé¡¹æ ‡è¯†
         /// </summary>
         public Comb ItemId
         {
@@ -56,14 +60,15 @@ namespace Ea.Data.Importable
         protected override void Initialize(IRunningContext runningContext)
         {
             item = runningContext.Service<ImportPlanService>().Get(PlanId).Source.Items.Get(ItemId);
-            expression = new ParameterExpression(item.IdentityName);
+            // å‚æ•°åä½¿ç”¨æ•°æ®é¡¹èµ„æºçš„å…¨å±€åç§°ï¼Œä¸è¿è¡Œæ—¶ï¼ˆImportionï¼‰æ³¨å…¥æ¥æºåˆ—å€¼æ‰€ç”¨çš„åç§°ä¿æŒä¸€è‡´
+            expression = new ParameterExpression(item.DataItemResource.GlobalName);
             base.Initialize(runningContext);
         }
 
-        #region ÒıÓÃ¶à±íºÍÒıÓÃµ¥±í
+        #region å¼•ç”¨å¤šè¡¨å’Œå¼•ç”¨å•è¡¨
 
         /// <summary>
-        /// ÒıÓÃ¶à±íºÍÒıÓÃµ¥±í
+        /// å¼•ç”¨å¤šè¡¨å’Œå¼•ç”¨å•è¡¨
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="island"></param>
@@ -91,21 +96,21 @@ namespace Ea.Data.Importable
         {
             Bentity foreignBizTable = targetBizForeign.TargetBentity;
 
-            // ¶à¼¶·ÖÀà
+            // å¤šçº§åˆ†ç±»
             if (foreignBizTable.Entity.Tree != null)
             {
 
             }
 
-            // ÆÕÍ¨±í
+            // æ™®é€šè¡¨
         }
 
         #endregion
 
-        #region µ¥×Ö¶Î
+        #region å•å­—æ®µ
 
         /// <summary>
-        /// µ¥×Ö¶Î
+        /// å•å­—æ®µ
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>

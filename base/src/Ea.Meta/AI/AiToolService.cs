@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -23,6 +23,7 @@ namespace Ea.AI;
 [ServiceAttribute(typeof(IAiToolService))]
 sealed class AiToolService : AbstractPrimaryMetaModelService, IAiToolService
 {
+    private List<AiTool> metaModels;
     private Dictionary<Comb, AiTool> idMap;
     private Dictionary<string, AiTool> nameMap;
 
@@ -61,6 +62,15 @@ sealed class AiToolService : AbstractPrimaryMetaModelService, IAiToolService
     /// <summary>
     /// 
     /// </summary>
+    /// <returns></returns>
+    public ICollection<AiTool> GetAllMetaModels()
+    {
+        return metaModels.AsReadOnly();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="runningContext"></param>
     /// <returns></returns>
     protected override IEnumerable GetModels(IRunningContext runningContext)
@@ -77,6 +87,7 @@ sealed class AiToolService : AbstractPrimaryMetaModelService, IAiToolService
     {
         string result = null;
         Kernel kernel = runningContext.Kernel;
+        metaModels = new List<AiTool>();
         idMap = new Dictionary<Comb, AiTool>();
         nameMap = new Dictionary<string, AiTool>();
 
@@ -99,6 +110,15 @@ sealed class AiToolService : AbstractPrimaryMetaModelService, IAiToolService
                 throw;
             }
 
+            idMap.Add(tool.Id, tool);
+            nameMap.Add(tool.Name, tool);
+            metaModels.Add(tool);
+        }
+
+        // 获取内嵌工具
+        foreach(var tool in kernel.Extension.CreateInstances<AiInbuiltFuncTool>())
+        {
+            ((IPrimaryMetaModel)tool).Initialize(runningContext);
             idMap.Add(tool.Id, tool);
             nameMap.Add(tool.Name, tool);
         }

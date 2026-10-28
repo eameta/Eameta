@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Web.Css;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -62,8 +63,27 @@ namespace Ea.Web.UI
                 return;
             }
 
+            JavascriptBuilder js = new JavascriptBuilder(AbstractHtmlElementControl.STYLE_JS_MIN)
+                .Append("(")
+                .Append(System.Text.Json.JsonSerializer.Serialize(CssMin.Minify(Css)))
+                .Append(");");
+            writer.RenderInbuiltScript(js.ToString(), useCurrentScript: true);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected internal override void RenderOnDesigning(HtmlWriter writer)
+        {
+            if (String.IsNullOrEmpty(Css))
+            {
+                return;
+            }
+
+            writer.TryAddNonce();
             writer.RenderBeginTag(HtmlTag.Style);
-            writer.Write(Css);
+            writer.WriteLine(CssMin.Minify(Css));
             writer.RenderEndTag();
         }
     }

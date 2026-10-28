@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using Ea.Data;
 using Ea.Data.Grouping;
+using Ea.Data.Printing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -253,6 +254,36 @@ namespace Ea.ValueRanging
                 foreach (Bentity bentity in runningContext.Service<IBentityService>().Configurator.Bentities)
                 {
                     if(runningContext.Service<IGroupByService>().GetAll(bentity.EntityName).Count > 0)
+                    {
+                        bentities.Add(bentity);
+                    }
+                }
+                return bentities;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public sealed class HasPrintTemplate : IBentityValueRangeBentityGetter
+        {
+            /// <summary>
+            /// 
+            /// </summary>
+            bool IBentityValueRangeBentityGetter.IntIdOptional => true;
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="runningContext"></param>
+            /// <returns></returns>
+            /// <param name="arg"></param>
+            public ICollection<Bentity> Get(IRunningContext runningContext, string arg)
+            {
+                List<Bentity> bentities = new List<Bentity>();
+                foreach (Bentity bentity in runningContext.Service<IBentityService>().Configurator.Bentities)
+                {
+                    if (runningContext.Service<IPrintTemplateService>().GetAll(bentity.EntityName).Count > 0)
                     {
                         bentities.Add(bentity);
                     }

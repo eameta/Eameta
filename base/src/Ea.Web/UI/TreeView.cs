@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -47,6 +47,7 @@ namespace Ea.Web.UI
         /// <param name="writer"></param>
         protected override void RenderChildren(HtmlWriter writer)
         {
+            int initialOpenLevel = GetInitialOpenLevel();
             int currentIndex = Int32.MinValue;
             LineType[] lineTypes = new LineType[50];
             int divCounter = 0;
@@ -74,7 +75,7 @@ namespace Ea.Web.UI
                         if (previousTreeNode.Children.Count > 0)
                         {
                             divCounter++;
-                            if (Toggleable && divCounter > InitialOpenLevel)
+                            if (Toggleable && divCounter > initialOpenLevel)
                             {
                                 writer.AddAttribute(HtmlAttribute.Class, "c");
                             }
@@ -102,7 +103,7 @@ namespace Ea.Web.UI
                     }
 
                     // 呈现树节点头部
-                    RenderTreeNodeBegin(treeNode, lineTypes, spaceSrc, writer);
+                    RenderTreeNodeBegin(treeNode, initialOpenLevel, lineTypes, spaceSrc, writer);
                     currentIndex = groupIndex;
                     previousTreeNode = treeNode;
                 }
@@ -135,10 +136,11 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         /// <param name="treeNode"></param>
+        /// <param name="initialOpenLevel"></param>
         /// <param name="lineTypeBuffer"></param>
         /// <param name="spaceSrc"></param>
         /// <param name="writer"></param>
-        private void RenderTreeNodeBegin(ITree treeNode, LineType[] lineTypeBuffer, string spaceSrc, HtmlWriter writer)
+        private void RenderTreeNodeBegin(ITree treeNode, int initialOpenLevel, LineType[] lineTypeBuffer, string spaceSrc, HtmlWriter writer)
         {
             // 计算线型
             int lineTypeLength = CalculateLineTypes(treeNode, lineTypeBuffer);
@@ -162,7 +164,7 @@ namespace Ea.Web.UI
 
                 // 图片
                 writer.AddAttribute(HtmlAttribute.Src, spaceSrc);
-                if (Toggleable && lineTypeLength > InitialOpenLevel)
+                if (Toggleable && lineTypeLength > initialOpenLevel)
                 {
                     writer.AddAttribute(HtmlAttribute.Class, "c");
                 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// ÃüÃûÒş²ØÊäÈë¿ò£¬ÓÃÓÚ´æ´¢Íâ²¿ÇëÇóÌá½»µÄÖµ£¬ÒÔ±ãÔÚ»Ø·¢ºó¼ÌĞøÊ¹ÓÃ
+    /// å‘½åéšè—è¾“å…¥æ¡†ï¼Œç”¨äºå­˜å‚¨å¤–éƒ¨è¯·æ±‚æäº¤çš„å€¼ï¼Œä»¥ä¾¿åœ¨å›å‘åç»§ç»­ä½¿ç”¨
     /// </summary>
     public sealed class NamedInputHidden : AbstractHtmlElementControl
     {
@@ -47,7 +47,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ³õÊ¼Öµ
+        /// åˆå§‹å€¼
         /// </summary>
         public string InitialValue
         {

@@ -51,6 +51,17 @@
         z-index: 2;
     }
 
+/* 动态表格（子表编辑）冻结：冻结格与冻结表头需要压住随滚动移动的单元格内容 */
+.ea-table-dynamic > thead.frozing {
+    position: relative;
+    z-index: 3;
+}
+.ea-table-dynamic td.frozing,
+.ea-table-dynamic th.frozing {
+    position: relative;
+    z-index: 2;
+}
+
 /* 响应式表格 */
 .table-responsive .table {
     margin-bottom: 0;
@@ -89,3 +100,20 @@
             overflow: hidden;
             transition: height 0.1s ease;
         }
+
+/* 动态表格（子表编辑）的单元格里有快捷下拉等浮层控件，不能被响应式表格规则变成裁剪容器
+   （优先级需高于 .table-responsive .table td，因此多写一层 table.ea-table-dynamic） */
+.table-responsive table.ea-table-dynamic td,
+.table-responsive table.ea-table-dynamic th {
+    overflow: visible;
+}
+
+/* 动态表格（子表编辑）无数据时的提示空行：点击整行即可新增数据 */
+.table.ea-table-dynamic > tbody > tr.ea-empty-row > td {
+    cursor: pointer;
+}
+.table.ea-table-dynamic > tbody > tr.ea-empty-row > td .ea-empty-row-tip {
+    margin-bottom: 0;
+    color: var(--bs-secondary);
+    border-style: dashed;
+}

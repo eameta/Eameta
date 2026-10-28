@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -10,11 +10,11 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data.Driver;
-using Ea.Json;
 using Ea.Security;
 using Ea.Web.UI;
 using Quartz.Util;
 using System;
+using System.Text.Json.Nodes;
 using System.Xml;
 
 namespace Ea.Web
@@ -61,6 +61,9 @@ namespace Ea.Web
 
         readonly HtmlText othersTitle;
         readonly HtmlInputString othersInput;
+
+        readonly HtmlText skipSchemaSynchronizationTitle;
+        readonly BooleanCheckBox skipSchemaSynchronizationInput;
 
         readonly HtmlDiv tryConnectAlert;
         readonly HtmlButton tryConnectButton;
@@ -151,6 +154,9 @@ namespace Ea.Web
             cellPanel.CreateFormTitle(othersTitle = new HtmlText());
             cellPanel.CreateFormContent(othersInput = new HtmlInputString());
 
+            cellPanel.CreateFormTitle(skipSchemaSynchronizationTitle = new HtmlText());
+            cellPanel.CreateFormContent((skipSchemaSynchronizationInput = new()).ToSwitch(false));
+
             cellPanel.CreateFormTitle();
             cellPanel.CreateFormContent(tryConnectButton = new HtmlButton());
             tryConnectButton.AddSubmit(TryConnect)
@@ -207,12 +213,13 @@ namespace Ea.Web
             connectionTimeoutTitle.Value = GetPropertyString<AbstractConnectionString>(nameof(AbstractConnectionString.ConnectionTimeout));
             connectionTimeoutInput.SetPlaceHolder(GetString(UsualText.DefaultBrackets));
             othersTitle.Value = GetPropertyString<AbstractConnectionString>(nameof(AbstractConnectionString.Others));
+            skipSchemaSynchronizationTitle.Value = GetPropertyString<DataConfigurationSection>(nameof(DataConfigurationSection.SkipSchemaSynchronization));
             tryConnectButton.SetContent("测试数据库连接");
 
-            XmlDocument xmlDoc = DataContext.Get<XmlDocument>();
-            XmlElement root = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(DataConfigurationSection.CONFIGURATION_SECTION);
+            JsonObject jsonRoot = DataContext.Get<JsonObject>();
+            JsonNode jsonData = jsonRoot[DataConfigurationSection.CONFIGURATION_SECTION];
 
-            DataConfigurationSection dataConfigurationSection = root == null ? new DataConfigurationSection() : new DataConfigurationSection(root);
+            DataConfigurationSection dataConfigurationSection = jsonData == null ? new DataConfigurationSection() : new DataConfigurationSection(jsonData);
             EnsureDatabaseTypeSelectOptions();
             databaseTypeSelect.InitialValue = dataConfigurationSection.Type;
             DatabaseType databaseType = databaseTypeSelect.GetCurrentValue();
@@ -229,12 +236,12 @@ namespace Ea.Web
             portInput.SetPlaceHolder(Formatter.String(Kernel, UsualTextTemplate.DefaultValue0, connectionString.PortDefault));
 
             // 创建数据库链接
-            JsonDictionary options = new JsonDictionary()
-                .Add("type", databaseTypeSelect.ClientId)
-                .Add("server", serverInput.ClientId)
-                .Add("port", portInput.ClientId)
-                .Add("hyperlink", createDatabaseHyperlink.ClientId)
-                .Add("url", UrlBuilder.Create<DatabaseList>(Kernel).ToAbsoluteUrl(RunningContext, Request));
+            Ea.Json.JsonObject options = new Ea.Json.JsonObject()
+                .AddValue("type", databaseTypeSelect.ClientId)
+                .AddValue("server", serverInput.ClientId)
+                .AddValue("port", portInput.ClientId)
+                .AddValue("hyperlink", createDatabaseHyperlink.ClientId)
+                .AddValue("url", UrlBuilder.Create<DatabaseList>(Kernel).ToAbsoluteUrl(RunningContext, Request));
             Script.RegisterAfterJs(new JavascriptBuilder(JS).Append("(").Append(options).Append(");"));
             createDatabaseHyperlink.SetContent("新建数据库")
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnLink, BtnCssName.BtnInline);
@@ -247,6 +254,8 @@ namespace Ea.Web
 
             connectionTimeoutInput.InitialValue = connectionString.ConnectionTimeout;
             othersInput.InitialValue = connectionString.Others;
+
+            skipSchemaSynchronizationInput.InitialChecked = dataConfigurationSection.SkipSchemaSynchronization;
         }
 
         /// <summary>
@@ -330,22 +339,35 @@ namespace Ea.Web
             string iv = AesCrypt.GenerateIv();
             string protectedConnectionString = AesCrypt.Encrypt(iv, plainConnectionString);
 
-            XmlDocument xmlDoc = DataContext.Get<XmlDocument>();
-            XmlElement root = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(DataConfigurationSection.CONFIGURATION_SECTION);
-            if (root == null)
+            JsonObject jsonRoot = DataContext.Get<JsonObject>();
+            JsonObject jsonData;
+            if (jsonRoot.ContainsKey(DataConfigurationSection.CONFIGURATION_SECTION))
             {
-                root = xmlDoc.CreateElement(DataConfigurationSection.CONFIGURATION_SECTION);
-                xmlDoc.DocumentElement.AppendChild(root);
+                jsonData = jsonRoot[DataConfigurationSection.CONFIGURATION_SECTION].AsObject();
+            }
+            else
+            {
+                jsonData = new JsonObject();
+                jsonRoot.Add(DataConfigurationSection.CONFIGURATION_SECTION, jsonData);
             }
 
-            XmlUtil.SetAttribute(root, nameof(DataConfigurationSection.Type), connectionString.DatabaseType.ToString());
+            jsonData[nameof(DataConfigurationSection.Type)] = connectionString.DatabaseType.ToString();
+            jsonData[nameof(DataConfigurationSection.SkipSchemaSynchronization)] = JsonValue.Create(skipSchemaSynchronizationInput.IsChecked());
             
-            XmlElement connStrNode = XmlUtil.EnsureElement(root, nameof(DataConfigurationSection.ConnectionString));
-            XmlUtil.SetAttribute(connStrNode, nameof(DatabaseConnectionString.IsPlain), "false");
-            XmlUtil.EnsureElement(connStrNode, nameof(DatabaseConnectionString.Plain)).InnerText = string.Empty;
-            XmlUtil.EnsureElement(connStrNode, nameof(DatabaseConnectionString.Protected)).InnerText = protectedConnectionString;
-            XmlUtil.EnsureElement(connStrNode, nameof(DatabaseConnectionString.Iv)).InnerText = iv;
-            XmlUtil.EnsureComment(connStrNode, debugConnectionString);
+            JsonObject connStrNode;
+            if (jsonData.ContainsKey(nameof(DataConfigurationSection.ConnectionString)))
+            {
+                connStrNode = jsonData[nameof(DataConfigurationSection.ConnectionString)].AsObject();
+            }
+            else
+            {
+                jsonData.Add(nameof(DataConfigurationSection.ConnectionString), connStrNode = new JsonObject());
+            }
+
+            connStrNode[nameof(DatabaseConnectionString.IsPlain)] = JsonValue.Create(false);
+            connStrNode[nameof(DatabaseConnectionString.Plain)] = JsonValue.Create(string.Empty);
+            connStrNode[nameof(DatabaseConnectionString.Protected)] = JsonValue.Create(protectedConnectionString);
+            connStrNode[nameof(DatabaseConnectionString.Iv)] = JsonValue.Create(iv);
         }
     }
 }

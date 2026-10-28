@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -75,11 +75,12 @@ namespace Ea.Authentication.Configuration
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="ipAddressString"></param>
+        /// <param name="ipAddress"></param>
         /// <returns></returns>
-        public bool Check(string ipAddressString)
+        public bool Check(IPAddress ipAddress)
         {
-            IPAddress ipAddress = IPAddress.Parse(ipAddressString);
+            if (ipAddress == null) return false;
+
             foreach(DesignAccessItem item in Items)
             {
                 if (item.Include(ipAddress))
@@ -100,21 +101,6 @@ namespace Ea.Authentication.Configuration
         {
             XmlElement rootNode = XmlUtil.CreateChildElement(parentNode, nameof(DesignAccess));
             Items.Serialize(runningContext, rootNode);
-        }
-
-        /// <summary>
-        /// 获取指定会话对应的系统角色
-        /// </summary>
-        /// <param name="identity"></param>
-        /// <returns></returns>
-        public SystemRoles GetSystemRoles(Identity identity)
-        {
-            SystemRoles roles = SystemRoles.None;
-            if (Check(identity.Client.Ip?.ToString()))
-            {
-                roles |= SystemRoles.Diagnosticians;
-            }
-            return roles;
         }
     }
 }

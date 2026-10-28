@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,7 +26,8 @@ namespace Ea.Authentication
     /// <summary>
     /// 可登录用户（登录账号）规格说明
     /// </summary>
-    [BentityDescription(TokenBfield = nameof(LoginNameBfieldName))]
+    [BentityDescription(TokenBfield = nameof(LoginNameBfieldName),
+        UniqueBfields = new string[] { nameof(UserBfieldName)})]
     [MetaModelRequires(typeof(Bentity))]
     [XmlSerializable]
     [GuidAttribute("95576d03-5367-40a1-a61b-0ce44ad24a0e")] //036d57956753a140a61b0ce44ad24a0e
@@ -90,8 +91,8 @@ namespace Ea.Authentication
         /// 
         /// </summary>
         [XmlIgnore]
-        [DateTimeBfieldDescription(DateTimePrecise.Second)]
-        public DateTimeBfield PasswordTimeBfield
+        [DateTimeOffsetHighBfieldDescription(InitialUsualValue = FieldUsualValue.Max)]
+        public DateTimeOffsetHighBfield PasswordTimeBfield
         {
             get;
             private set;

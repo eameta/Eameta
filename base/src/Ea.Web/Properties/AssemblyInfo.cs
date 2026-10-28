@@ -15,7 +15,6 @@ using System.Runtime.CompilerServices;
 using Ea;
 using Ea.Web;
 using Ea.Web.Css;
-using Ea.Web.Deployment;
 using Ea.Web.Properties;
 using Ea.Web.Resource;
 using Ea.Web.Script;
@@ -37,30 +36,24 @@ using Ea.Web.Script;
         "cls",
         "ba-throttle-debounce",
         "rangyinputs",
-        "ui",
-        // JSON格式化显示
-        "jsonview",
+        "easing",
+        "sortable",
         // tagify
         ".Ea.Web.Resources.tagify",
-        // daterangepicker依赖moment
-        ".Ea.Web.Resources.moment",
         // bootstrap引入，用于弹出层控制，如下拉框、提示框等
         ".Ea.Web.Resources.popper",
         // 图片查看
         ".Ea.Web.Resources.viewer",
         // 全屏
         ".Ea.Web.Resources.screenfull",
-        // 瀑布式排版
-        ".Ea.Web.Resources.masonry",
-        // 滚动日期控件（用于手机）
-        ".Ea.Web.Resources.rolldate",
-        // 日期范围输入控件
-        ".Ea.Web.Resources.daterangepicker" })]
+        // 日志组件（带级别控制）
+        ".Ea.Web.Resources.loglevel"
+    })]
 // bootstrap.bundle.js
 [assembly: ScriptResource("Ea.Web.Resources.bootstrap.bundle.js", true,
     Requires = new string[] { "Ea.Web.Resources.jquery.js" },
     Children = new string[] {
-        ".Ea.Web.Resources.jedate",
+        ".Ea.Web.Resources.flatpickr",
         ".Ea.Web.Resources.bootstrap-select",
         ".Ea.Web.Resources.bootstrap-select.lang"
     })]
@@ -71,16 +64,19 @@ using Ea.Web.Script;
         "minimum",
         // 下面的顺序不要调整，因为顺序是按依赖关系来的
         "Md5",
+        "Api",
         "Authentication",
         "Authorization",
+        "Logout",
         "PageAccessor",
-        "FormSubmit",
         "PageInfo",
         "FrameInfo",
         "FrameManager",
         "Page",
         "Open",
         "Modal",
+        // 链接右键菜单（在对话框、新标签、新窗口中打开）
+        "LinkMenu",
         "Alert",
         "Confirm",
         "Forbid",
@@ -109,6 +105,7 @@ using Ea.Web.Script;
         "BentityScalar",
         "BiciteBfieldInput",
         "BooleanBfieldCheckBox",
+        "CiteDropdown",
         "DataIdInput",
         "DateTimeBfieldInput",
         "DecimalBfieldInput",
@@ -157,7 +154,6 @@ using Ea.Web.Script;
         "bpButton",
         "DropdownCheckBoxList",
         "Focus",
-        "HtmlEditor",
         "listActive",
         "multipleButton",
         "OneDimCellPanel",
@@ -183,10 +179,22 @@ using Ea.Web.Script;
     Requires = new string[] { "Ea.Web.Resources.Ea.js" },
     Children = new string[] { "Iframes", "Region", "Tabs" })]
 [assembly: ScriptResource("Ea.Web.Deployment.ApplicationPackageImportPreview.js")]
-// Ea.AjaxLogin
-[assembly: ScriptResource("Ea.Web.Authentication.AjaxLogin.js", ScriptType.Module)]
+
+/*
+ * 以下是模块化脚本（由控件来决定是否加载，且加载位置与控件相同）
+ */
+// Ea.Login
+[assembly: ScriptResource("Ea.Web.Authentication.Login.js", ScriptType.Module)]
+// Ea.Web.Data.Operational.BentityPollingIsExists.js
+[assembly: ScriptResource("Ea.Web.Data.Operational.BentityWaitForIsExists.js", ScriptType.Module)]
+// Ea.UI.Int32KeyValueTagifyInput.js 文本和Int32键值的TagifyInput控件
+[assembly: ScriptResource("Ea.Web.Resources.Ea.UI.Int32KeyValueTagifyInput.js", ScriptType.Module)]
 // Captcha
 [assembly: ScriptResource("Ea.Web.Resources.Ea.Captcha.js", ScriptType.Module)]
+// JSON格式化显示
+[assembly: ScriptResource("Ea.Web.Resources.jquery.jsonview.js", ScriptType.Module)]
+// 滚动日期编辑
+[assembly: ScriptResource("Ea.Web.Resources.rolldate.js", ScriptType.Module)]
 // UEditor编辑控件
 [assembly: ScriptResource("Ea.Web.Resources.ueditor.ueditor.config.js", ScriptType.Module)]
 [assembly: ScriptResource("Ea.Web.Resources.ueditor.ueditor.all.js", ScriptType.Module)]
@@ -208,17 +216,16 @@ using Ea.Web.Script;
         "modal",
         "offcanvas",
         "queries",
-        "navs",
         // 角标
         "subscript",
         "table",
         "table-tree",
         "tooltip",
-        ".Ea.Web.Resources.jedate",
+        // 日期时间控件
+        ".Ea.Web.Resources.flatpickr",
         ".Ea.Web.Resources.bootstrap-select",
+        // 图片查看控件
         ".Ea.Web.Resources.viewer",
-        // 日期范围输入
-        ".Ea.Web.Resources.daterangepicker",
         // tagify
         ".Ea.Web.Resources.tagify"
     })]

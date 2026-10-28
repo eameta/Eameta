@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,7 +19,7 @@ using Microsoft.SqlServer.Server;
 namespace Ea.Service
 {
     /// <summary>
-    /// ·şÎñÎ´×¢²áÒì³£
+    /// æœåŠ¡æœªæ³¨å†Œå¼‚å¸¸
     /// </summary>
     [Serializable]
     public class ServiceNotRegisteredException: EaException
@@ -27,7 +27,7 @@ namespace Ea.Service
         private readonly Type serviceType;
 
         /// <summary>
-        /// ·şÎñÎ´×¢²áÒì³£
+        /// æœåŠ¡æœªæ³¨å†Œå¼‚å¸¸
         /// </summary>
         /// <param name="serviceType"></param>
         public ServiceNotRegisteredException(Type serviceType)

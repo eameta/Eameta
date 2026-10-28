@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -134,6 +134,16 @@ namespace Ea.Web.Data.Appearance.Bentitial
         {
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        protected Type DynamicTableColumnType
+        {
+            get;
+            set;
+        }
+
         #endregion
 
         /// <summary>
@@ -200,6 +210,25 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <param name="designing"></param>
         /// <param name="table"></param>
         protected abstract void LoadDynamicPresenceImpl(IRunningContext runningContext, bool designing, Table table);
+
+        /// <summary>
+        /// 载入动态布局（根据设置自动生成）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="designing"></param>
+        /// <param name="table"></param>
+        internal void LoadDynamicPresence(IRunningContext runningContext, bool designing, DynamicTable table)
+        {
+            LoadDynamicPresenceImpl(runningContext, designing, table);
+        }
+
+        /// <summary>
+        /// 载入动态布局（根据设置自动生成）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="designing"></param>
+        /// <param name="table"></param>
+        protected abstract void LoadDynamicPresenceImpl(IRunningContext runningContext, bool designing, DynamicTable table);
 
         /// <summary>
         /// 

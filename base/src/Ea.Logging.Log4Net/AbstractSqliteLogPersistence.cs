@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -371,12 +371,12 @@ namespace Ea.Logging.Log4Net
                 criteria.Add(VariableExpression.Eq(CommonPersistence.FIELD_KERNEL_ID, LogContext.Current.KernelId));
             }
 
-            if (filtercondition.Start > DateTimeUtil.MinValue)
+            if (filtercondition.Start > DateTimeType.Default.MinValue)
             {
                 criteria.Add(VariableExpression.Ge(CommonPersistence.FIELD_DATE, filtercondition.Start.Ticks));
             }
 
-            if (filtercondition.End < DateTimeUtil.MaxValue)
+            if (filtercondition.End < DateTimeType.Default.MaxValue)
             {
                 criteria.Add(VariableExpression.Le(CommonPersistence.FIELD_DATE, filtercondition.End.Ticks));
             }

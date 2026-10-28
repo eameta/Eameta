@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -259,7 +259,8 @@ namespace Ea.Web.Configuration
                 return false;
             }
 
-            Identity identity = runningContext.Service<IIdentityService>().EnsureByApiKey(runningContext, new PcBrowserClient(request.Client.Ip, request.Client.IsLocal), apiKey);
+            PcBrowserClient client = ClientManager.GetInstance(runningContext.Kernel).Get<PcBrowserClient>();
+            Identity identity = runningContext.Service<IIdentityService>().LoginByApiKey(runningContext, client, apiKey, httpContext.Request.Ip, httpContext.Request.IsLocal);
             identityId = identity.Id;
             return true;
         }
@@ -323,14 +324,14 @@ namespace Ea.Web.Configuration
         /// <returns></returns>
         private static bool TryParseAuthorization(IRunningContext runningContext, string authorization, out (HashType HashType, Comb AccessKey, string Nonce, long Timestamp, string Signature) result, out string errMsg)
         {
-            if (string.IsNullOrWhiteSpace(authorization) || !authorization.StartsWith("EA-"))
+            if (string.IsNullOrWhiteSpace(authorization) || !authorization.StartsWith("EA-HMAC"))
             {
                 result = default;
                 errMsg = "Authorization内容为空或格式错误";
                 return false;
             }
 
-            HashType hashType = HashType.Sm3;
+            HashType hashType;
 
             int spacePosition = authorization.IndexOf(' ');
             string[] nameValues = authorization.Substring(spacePosition + 1).Split(',');
@@ -417,12 +418,16 @@ namespace Ea.Web.Configuration
                 return false;
             }
 
-            if (!runningContext.Service<IHmacClientService>().Contains(accessKey))
+            IHmacClientService clientService = runningContext.Service<IHmacClientService>();
+            if (!clientService.Contains(accessKey))
             {
                 result = default;
                 errMsg = $"Access Key不存在";
                 return false;
             }
+
+            // 签名算法取自该HMAC客户端上登记的"签名算法"
+            hashType = clientService.Get(accessKey).SignType;
 
             if (!runningContext.Service<IHmacNonceService>().CheckNonce(runningContext, accessKey, nonce))
             {
@@ -480,7 +485,7 @@ namespace Ea.Web.Configuration
 
             HmacClient hmacClient = runningContext.Service<IHmacClientService>().Get(authorization.AccessKey);
 
-            string hash = HashUtil.ComputeHmac(authorization.HashType, BinaryFormatType.Base64, hmacClient.SecretKey, contentBuilder.ToString(), Encoding.UTF8);
+            string hash = HashUtil.ComputeHmac(authorization.HashType, BinaryFormatType.Hex, hmacClient.SecretKey, contentBuilder.ToString(), Encoding.UTF8);
             if (hash != authorization.Signature)
             {
                 identityId = default;
@@ -488,7 +493,7 @@ namespace Ea.Web.Configuration
                 return false;
             }
 
-            identityId = hmacClient.EnsureIdentity(runningContext, httpRequest.Client.Ip).Id;
+            identityId = hmacClient.EnsureIdentity(runningContext, httpRequest.Ip).Id;
             errMsg = null;
             return true;
         }
@@ -526,7 +531,7 @@ namespace Ea.Web.Configuration
 
             HmacClient hmacClient = runningContext.Service<IHmacClientService>().Get(authorization.AccessKey);
 
-            string hash = HashUtil.ComputeHmac(authorization.HashType, BinaryFormatType.Base64, hmacClient.SecretKey, contentBuilder.ToString(), Encoding.UTF8);
+            string hash = HashUtil.ComputeHmac(authorization.HashType, BinaryFormatType.Hex, hmacClient.SecretKey, contentBuilder.ToString(), Encoding.UTF8);
             if (hash != authorization.Signature)
             {
                 identityId = default;
@@ -534,7 +539,7 @@ namespace Ea.Web.Configuration
                 return false;
             }
 
-            identityId = hmacClient.EnsureIdentity(runningContext, httpRequest.Client.Ip).Id;
+            identityId = hmacClient.EnsureIdentity(runningContext, httpRequest.Ip).Id;
             errMsg = null;
             return true;
         }

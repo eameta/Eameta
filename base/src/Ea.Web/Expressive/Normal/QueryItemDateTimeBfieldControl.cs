@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data;
+using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Extensive;
 using Ea.Json;
@@ -29,6 +30,7 @@ namespace Ea.Web.Expressive.Normal
     [XmlSerializable]
     [GuidAttribute("d0b98203-3aca-4580-a66e-a3016a93d2e1")] //0382b9d0ca3a8045a66ea3016a93d2e1
     [Product(typeof(AbstractDateTimeBfield))]
+    [Product(typeof(AbstractDateTimeOffsetHighBfield))]
     [ControlTag(ControlTag.Query)]
     public sealed class QueryItemDateTimeBfieldControl: QueryItemBfieldControl
     {
@@ -54,53 +56,26 @@ $(this).val(picker.startDate.format('YYYY-MM-DD') + ' / ' + picker.endDate.forma
         {
             base.PreRender();
 
-            AbstractDateTimeBfield bfield = QueryItemBfield.Bfield.As<AbstractDateTimeBfield>();
-            if (bfield.EditingPrecise < DateTimePrecise.Hour)
-            {
-                input.AddCss(FormCssName.FormDateRange);
-            }
-            else
+            Bfield bfield = QueryItemBfield.Bfield;
+            if (bfield is AbstractDateTimeBfield dateTimeBfield && dateTimeBfield.EditingPrecise >= DateTimePrecise.Hour)
             {
                 input.AddCss(FormCssName.FormDateTimeRange);
             }
+            else
+            {
+                input.AddCss(FormCssName.FormDateRange);
+            }
 
-            string format4Js = "YYYY-MM-DD";
-            string format4Net = "yyyy-MM-dd";
+            JsonObject options = new JsonObject()
+                .AddValue("locale", "zh")
+                .AddValue("firstDayOfWeek", Service<ICalendarSettingsService>().Model.SundayIsFirstDay ? 0 : 1)
+                .AddValue("mode", "range")
+                .AddValue("dateFormat", "Y-m-d");
 
-            JsonDictionary locale = new JsonDictionary()
-                .Add("format", format4Js)
-                .Add("separator", " / ")
-                .Add("applyLabel", "确定")
-                .Add("cancelLabel", "清空")
-                .Add("fromLabel", "从")
-                .Add("toLabel", "到")
-                .Add("customRangeLabel", "自定义")
-                .Add("firstDay", 1)
-                .Add("daysOfWeek",new JsonArray().AddRange(new string[] { "日","一", "二", "三", "四", "五", "六" }))
-                .Add("monthNames", new JsonArray().AddRange(new string[] { "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月" }));
-
-            DateTimeRange current = new DateTimeRange(DateTimeUtil.Now().Date, DateTimeUtil.Now().Date);
-            DateTimeRange range = bfield.GetQueryRange(RunningContext);
-            JsonDictionary options = new JsonDictionary()
-                .Add("startDate", current.Start.ToString(format4Net))
-                .Add("endDate", current.End.ToString(format4Net))
-                .Add("minDate", range.Start.ToString(format4Net))
-                .Add("maxDate", range.End.ToString(format4Net))
-                .Add("autoUpdateInput", false)
-                .Add("opens", Inline ? "right" : "left")
-                .Add("showDropdowns", true)
-                .Add("linkedCalendars", false)
-                .Add("ranges", GetRanges())
-                .Add("showCustomRangeLabel", true)
-                .Add("locale", locale);
-
-            JavascriptBuilder js = new JavascriptBuilder().JQuery(input)
-                .Append(".daterangepicker(")
-                .Append(options)
-                .Append(")")
-                // on
-                .Append(".on(").String("apply.daterangepicker").Comma().Append(FN).Append(")")
-                .Append(".on(").String("cancel.daterangepicker").Comma().Append("function(){$(this).val('');}").Append(")");
+            JavascriptBuilder js = new JavascriptBuilder("flatpickr_ea(")
+                .JQuery(input).Append(".get(0)")
+                .Comma(options)
+                .Append(");");
 
 
             Script.RegisterAfterJs(js);
@@ -110,9 +85,9 @@ $(this).val(picker.startDate.format('YYYY-MM-DD') + ' / ' + picker.endDate.forma
         /// 
         /// </summary>
         /// <returns></returns>
-        private JsonDictionary GetRanges()
+        private JsonObject GetRanges()
         {
-            JsonDictionary ranges = new JsonDictionary();
+            JsonObject ranges = new JsonObject();
             DateTime now = DateTimeUtil.Now().Date;
             //AddRange(ranges, "今天", now, now);
             //AddRange(ranges, "昨天", now.AddDays(-1), now.AddDays(-1));
@@ -134,7 +109,7 @@ $(this).val(picker.startDate.format('YYYY-MM-DD') + ' / ' + picker.endDate.forma
         /// <param name="label"></param>
         /// <param name="start"></param>
         /// <param name="end"></param>
-        private static void AddRange(JsonDictionary ranges, string label, DateTime start, DateTime end)
+        private static void AddRange(JsonObject ranges, string label, DateTime start, DateTime end)
         {
             ranges.Add(label, new JsonArray()
                 .Add(start.ToString("yyyy-MM-dd"))
@@ -155,20 +130,35 @@ $(this).val(picker.startDate.format('YYYY-MM-DD') + ' / ' + picker.endDate.forma
                     return null;
                 }
 
-                DateTimeRange range = DateTimeRange.Parse(text, "/");
+                DateTimeRange range = DateTimeRange.Parse(text);
                 if (range.IsFull())
                 {
                     return null;
                 }
 
                 Expression condition = null;
-                if (range.Start > DateTimeUtil.MinValue)
+                if (QueryItemBfield.Bfield is AbstractDateTimeOffsetHighBfield)
                 {
-                    condition = new GeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(range.Start));
+                    // 绝对时间：以本地日期范围构造 DateTimeOffset 字面量
+                    if (range.Start > DateTimeType.Default.MinValue)
+                    {
+                        condition = new GeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(new DateTimeOffset(range.Start)));
+                    }
+                    if (range.End < DateTimeType.Default.MaxValue)
+                    {
+                        condition = Expression.And(condition, new LeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(new DateTimeOffset(range.End))));
+                    }
                 }
-                if (range.End < DateTimeUtil.MaxValue)
+                else
                 {
-                    condition = Expression.And(condition, new LeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(range.End)));
+                    if (range.Start > DateTimeType.Default.MinValue)
+                    {
+                        condition = new GeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(range.Start));
+                    }
+                    if (range.End < DateTimeType.Default.MaxValue)
+                    {
+                        condition = Expression.And(condition, new LeExpression(QueryItemBfield.Variables[0], ValueExpression.Create(range.End)));
+                    }
                 }
                 return condition;
             }

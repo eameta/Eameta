@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -27,6 +27,6 @@ namespace Ea.Web.Script
         /// <param name="runningContext"></param>
         /// <param name="httpRequest"></param>
         /// <returns></returns>
-        JsonDictionary Create(IRunningContext runningContext, HttpRequest httpRequest);
+        JsonObject Create(IRunningContext runningContext, HttpRequest httpRequest);
     }
 }

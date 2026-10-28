@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -37,7 +37,7 @@ namespace Ea.Web
         /// <param name="mold"></param>
         /// <param name="ex"></param>
         /// <param name="debug"></param>
-        public static void RenderUnauthorizedException(HttpContext httpContext, ResponderMold mold, UnauthorizedException ex, bool debug)
+        public static async Task RenderUnauthorizedExceptionAsync(HttpContext httpContext, ResponderMold mold, UnauthorizedException ex, bool debug)
         {
             if (mold.ExceptionResponseHandler != null)
             {
@@ -53,9 +53,16 @@ namespace Ea.Web
                 var unauthorizedResponderExtension = unauthorizedResponder.GetExtension<UnauthorizedResponderExtension>(runningContext);
                 if (unauthorizedResponderExtension.Enable)
                 {
-                    IHttpHandler httpHandler = unauthorizedResponder.CreateHandler(runningContext);
+                    IHttpHandler httpHandler = unauthorizedResponder.CreateHandler(runningContext, httpContext.CspNonce);
                     httpContext.Items[Unauthorized.KEY] = ex;
-                    httpHandler.ProcessRequest(runningContext, httpContext);
+                    if (httpHandler is IAsyncHttpHandler asyncHttpHandler)
+                    {
+                        await asyncHttpHandler.ProcessRequestAsync(runningContext, httpContext);
+                    }
+                    else
+                    {
+                        httpHandler.ProcessRequest(runningContext, httpContext);
+                    }
                     return;
                 }
             }

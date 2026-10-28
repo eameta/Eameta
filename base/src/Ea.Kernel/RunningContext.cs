@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -40,12 +40,12 @@ namespace Ea
         private readonly List<ICommand> executedCommands = new();
         private readonly HashSet<string> executedCommandIdentities = new();
         private readonly List<ICommand> transactedCommands = new();
-        // ÊÂÎñÌá½»ºóÃüÁî¼¯ºÏ
+        // äº‹åŠ¡æäº¤åå‘½ä»¤é›†åˆ
         private readonly List<ICommand> transactionEndCommands = new();
         private readonly Stack<IDataIsland> dataIslands = new();
-        // ÕıÔÚÖ´ĞĞÖĞµÄÃüÁîÊı£¨²»º¬ºó¼Ì×ÓÃüÁî£©
+        // æ­£åœ¨æ‰§è¡Œä¸­çš„å‘½ä»¤æ•°ï¼ˆä¸å«åç»§å­å‘½ä»¤ï¼‰
         private int executingCommandWithoutSubsequencesCount = 0;
-        // Ö´ĞĞÖĞµÄÃüÁî£¨²»º¬ºó¼Ì×ÓÃüÁî£©ÊıÉÏÏŞ
+        // æ‰§è¡Œä¸­çš„å‘½ä»¤ï¼ˆä¸å«åç»§å­å‘½ä»¤ï¼‰æ•°ä¸Šé™
         private const int ExecutingCommandMaxCount = 50;
 
         private LogContext logContextCache;
@@ -62,6 +62,7 @@ namespace Ea
 #endif
             this.kernel = kernel;
             startingTime = DateTimeUtil.PreciseNow();
+            StartingTimeOffset = new DateTimeOffset(startingTime);
             LogContext.SetCurrent(kernel);
             string logKey = StringPool.Intern($"{nameof(RunningContext)} {comment}");
             Logger.Start(logKey, nameof(RunningContext));
@@ -71,14 +72,14 @@ namespace Ea
             }
             catch
             {
-                // ´´½¨³ö´íÊ±£¬±ÕºÏĞÔÄÜ±êÇ©
+                // åˆ›å»ºå‡ºé”™æ—¶ï¼Œé—­åˆæ€§èƒ½æ ‡ç­¾
                 Logger.Stop();
                 throw;
             }
         }
 
         /// <summary>
-        /// ÄÚºË
+        /// å†…æ ¸
         /// </summary>
         public Kernel Kernel
         {
@@ -86,7 +87,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÔËĞĞÉÏÏÂÎÄÆô¶¯Ê±¼ä
+        /// è¿è¡Œä¸Šä¸‹æ–‡å¯åŠ¨æ—¶é—´
         /// </summary>
         public DateTime StartingTime
         {
@@ -94,7 +95,15 @@ namespace Ea
         }
 
         /// <summary>
-        /// ±¸×¢
+        /// è¿è¡Œä¸Šä¸‹æ–‡å¯åŠ¨æ—¶é—´
+        /// </summary>
+        public DateTimeOffset StartingTimeOffset
+        {
+            get;
+        }
+
+        /// <summary>
+        /// å¤‡æ³¨
         /// </summary>
         public string Comment
         {
@@ -103,7 +112,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¼òµ¥Ç¿ÀàĞÍÊı¾İ×ª»»Æ÷
+        /// ç®€å•å¼ºç±»å‹æ•°æ®è½¬æ¢å™¨
         /// </summary>
         public Plain Plain
         {
@@ -111,7 +120,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÈÕÖ¾ÉÏÏÂÎÄ£¨»º´æÌáËÙ£©
+        /// æ—¥å¿—ä¸Šä¸‹æ–‡ï¼ˆç¼“å­˜æé€Ÿï¼‰
         /// </summary>
         public LogContext LogContext
         {
@@ -148,7 +157,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨ÀàĞÍ·şÎñ
+        /// è·å–æŒ‡å®šç±»å‹æœåŠ¡
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
@@ -158,7 +167,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÍ·ÅÖ¸¶¨ÀàĞÍµÄ·şÎñ
+        /// é‡Šæ”¾æŒ‡å®šç±»å‹çš„æœåŠ¡
         /// </summary>
         /// <typeparam name="T"></typeparam>
         public void ReleaseService<T>()
@@ -166,10 +175,10 @@ namespace Ea
             kernel.Services.Release(this, typeof (T));
         }
 
-        #region Ö´ĞĞÀà
+        #region æ‰§è¡Œç±»
 
         /// <summary>
-        /// »ñÈ¡ÕıÔÚÖ´ĞĞµÄÃüÁî£¬Ã»ÓĞÔò·µ»Ø¿Õ
+        /// è·å–æ­£åœ¨æ‰§è¡Œçš„å‘½ä»¤ï¼Œæ²¡æœ‰åˆ™è¿”å›ç©º
         /// </summary>
         /// <returns></returns>
         public ICommand GetCurrentExecuting()
@@ -182,7 +191,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÕıÔÚÖ´ĞĞµÄ¸ùÃüÁî£¬Ã»ÓĞÔò·µ»Ø¿Õ
+        /// è·å–æ­£åœ¨æ‰§è¡Œçš„æ ¹å‘½ä»¤ï¼Œæ²¡æœ‰åˆ™è¿”å›ç©º
         /// </summary>
         /// <returns></returns>
         public ICommand GetRootExecuting()
@@ -191,7 +200,24 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî
+        /// 
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public T FindExecuting<T>(Predicate<T> predicate) where T: ICommand
+        {
+            foreach(ICommand command in executingCommands)
+            {
+                if (command is T typeCommand && predicate(typeCommand))
+                {
+                    return typeCommand;
+                }
+            }
+            return default;
+        }
+
+        /// <summary>
+        /// æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="command"></param>
         public void Execute(ICommand command)
@@ -201,7 +227,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî¼¯ºÏ
+        /// æ‰§è¡Œå‘½ä»¤é›†åˆ
         /// </summary>
         /// <param name="commands"></param>
         public void Execute(params ICommand[] commands)
@@ -218,13 +244,13 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ö´ĞĞÃüÁî
+        /// æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="command"></param>
         internal void InternalExecute(ICommand command)
         {
             command.RunningContext = this;
-            // Ö´ĞĞÇ°Ñ¹Õ»
+            // æ‰§è¡Œå‰å‹æ ˆ
             executingCommands.Push(command);
             try
             {
@@ -232,7 +258,7 @@ namespace Ea
             }
             finally
             {
-                // Ö´ĞĞºó³öÕ»
+                // æ‰§è¡Œåå‡ºæ ˆ
                 executingCommands.Pop();
             }
 
@@ -244,12 +270,12 @@ namespace Ea
 
             if (currentTransaction != null)
             {
-                // ÊÂÎñÇé¿öÏÂ£¬½«µ±Ç°ÃüÁî×¢²áµ½ÊÂÎñÃüÁî¼¯ºÏÖĞ£¬ÒÔ±ãÓÚ»Ø¹ö
+                // äº‹åŠ¡æƒ…å†µä¸‹ï¼Œå°†å½“å‰å‘½ä»¤æ³¨å†Œåˆ°äº‹åŠ¡å‘½ä»¤é›†åˆä¸­ï¼Œä»¥ä¾¿äºå›æ»š
                 transactedCommands.Add(command);
             }
             else
             {
-                // ·ÇÊÂÎñÇé¿öÏÂ£¬Á¢¼´ÊÍ·ÅÊÜµ±Ç°ÃüÁîÓ°ÏìµÄ·şÎñ
+                // éäº‹åŠ¡æƒ…å†µä¸‹ï¼Œç«‹å³é‡Šæ”¾å—å½“å‰å‘½ä»¤å½±å“çš„æœåŠ¡
                 foreach (Type serviceType in CommandProfile.GetManager(kernel).Get(command.GetType()).InfectedServiceTypes)
                 {
                     kernel.Services.Release(this, serviceType);
@@ -258,7 +284,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ö´ĞĞ»ò¼ÓÈëÊÂÎñºóÃüÁî£¬µ±Ç°Îª·ÇÊÂÎñÊ±£¬Ö±½ÓÖ´ĞĞ
+        /// æ‰§è¡Œæˆ–åŠ å…¥äº‹åŠ¡åå‘½ä»¤ï¼Œå½“å‰ä¸ºéäº‹åŠ¡æ—¶ï¼Œç›´æ¥æ‰§è¡Œ
         /// </summary>
         /// <param name="command"></param>
         public void TranscationEnd(ICommand command)
@@ -271,13 +297,13 @@ namespace Ea
             }
             else
             {
-                // Á¢¼´Ö´ĞĞ
+                // ç«‹å³æ‰§è¡Œ
                 InternalExecute(command);
             }
         }
 
         /// <summary>
-        /// Ö¸¶¨±êÊ¶ÃüÁîÊÇ·ñÒÑÖ´ĞĞ
+        /// æŒ‡å®šæ ‡è¯†å‘½ä»¤æ˜¯å¦å·²æ‰§è¡Œ
         /// </summary>
         /// <param name="identity"></param>
         /// <returns></returns>
@@ -292,23 +318,23 @@ namespace Ea
 
         #endregion
 
-        #region ÊÂÎñÀà
+        #region äº‹åŠ¡ç±»
 
         /// <summary>
-        /// ³¢ÊÔÊÍ·ÅÖ´ĞĞÆ÷£¬ÕıÔÚÊÂÎñÖĞÊ±²»Ö´ĞĞ£¬²»Å×³öÒì³££¨ÊÍ·Å°º¹ó×ÊÔ´£¬±ÈÈç£ºÊı¾İ¿âÁ¬½ÓµÈ£©
+        /// å°è¯•é‡Šæ”¾æ‰§è¡Œå™¨ï¼Œæ­£åœ¨äº‹åŠ¡ä¸­æ—¶ä¸æ‰§è¡Œï¼Œä¸æŠ›å‡ºå¼‚å¸¸ï¼ˆé‡Šæ”¾æ˜‚è´µèµ„æºï¼Œæ¯”å¦‚ï¼šæ•°æ®åº“è¿æ¥ç­‰ï¼‰
         /// </summary>
         public void TryReleaseActuators()
         {
             if (currentTransaction != null)
             {
-                // ÊÂÎñÖĞÊ±£¬²»ÊÍ·Å
+                // äº‹åŠ¡ä¸­æ—¶ï¼Œä¸é‡Šæ”¾
                 return;
             }
             actuatorManager.Reload();
         }
 
         /// <summary>
-        /// Æô¶¯ÊÂÎñ£¨£¨×¢ÒâÖØ¸´Æô¶¯ÊÂÎñÊ±£¬·µ»ØµÄÊÇ³õ´ÎÆô¶¯µÄÊÂÎñ£©
+        /// å¯åŠ¨äº‹åŠ¡ï¼ˆï¼ˆæ³¨æ„é‡å¤å¯åŠ¨äº‹åŠ¡æ—¶ï¼Œè¿”å›çš„æ˜¯åˆæ¬¡å¯åŠ¨çš„äº‹åŠ¡ï¼‰
         /// </summary>
         /// <param name="comment"></param>
         /// <returns></returns>
@@ -332,11 +358,11 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ìá½»ÊÂÎñ
+        /// æäº¤äº‹åŠ¡
         /// </summary>
         public void CommitTransaction()
         {
-            // ²»Ö§³ÖÌá½»ÊÂÎñ
+            // ä¸æ”¯æŒæäº¤äº‹åŠ¡
             throw new CodeException(Resources.Ex_Ea_RunningContext_CommitFailWhenTransactionIsNotStarting);
         }
 
@@ -356,14 +382,14 @@ namespace Ea
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="executingEndCommand">Ö´ĞĞÊÂÎñºóÃüÁî</param>
+        /// <param name="executingEndCommand">æ‰§è¡Œäº‹åŠ¡åå‘½ä»¤</param>
         private void OnTransactionEnd(bool executingEndCommand)
         {
-            // ÉèÖÃÔËĞĞÉÏÏÂÎÄÎª·ÇÊÂÎñ×´Ì¬
+            // è®¾ç½®è¿è¡Œä¸Šä¸‹æ–‡ä¸ºéäº‹åŠ¡çŠ¶æ€
             actuatorManager.Reload();
             currentTransaction = null;
 
-            // Ö´ĞĞÊÂÎñºóÃüÁî
+            // æ‰§è¡Œäº‹åŠ¡åå‘½ä»¤
             if (executingEndCommand && transactionEndCommands.Count > 0)
             {
                 foreach(ICommand command in transactionEndCommands)
@@ -375,10 +401,10 @@ namespace Ea
             Comment = null;
         }
 
-        #region ÊÂÎñÖ´ĞĞ¿ì½İ·½·¨
+        #region äº‹åŠ¡æ‰§è¡Œå¿«æ·æ–¹æ³•
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="command"></param>
         public void Transact(ICommand command)
@@ -387,7 +413,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="command"></param>
@@ -403,7 +429,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî¼¯ºÏ
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤é›†åˆ
         /// </summary>
         /// <param name="commands"></param>
         public void Transact(params ICommand[] commands)
@@ -412,7 +438,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÃüÁî¼¯ºÏ
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡Œå‘½ä»¤é›†åˆ
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="commands"></param>
@@ -434,7 +460,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÖ¸¶¨·½·¨
+        /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡ŒæŒ‡å®šæ–¹æ³•
         /// </summary>
         /// <param name="comment"></param>
         /// <param name="handler"></param>
@@ -452,23 +478,23 @@ namespace Ea
 
         #endregion
 
-        #region Ö´ĞĞÃüÁîÊÂ¼ş´¦Àí
+        #region æ‰§è¡Œå‘½ä»¤äº‹ä»¶å¤„ç†
 
         /// <summary>
-        /// Ö´ĞĞÃüÁîÇ°µ÷ÓÃ£¨±ÈÈç£º¼ì²éÎŞÏŞÑ­»·£©
+        /// æ‰§è¡Œå‘½ä»¤å‰è°ƒç”¨ï¼ˆæ¯”å¦‚ï¼šæ£€æŸ¥æ— é™å¾ªç¯ï¼‰
         /// </summary>
         /// <param name="command"></param>
         void IRunningContext.OnExecutingCommand(ICommand command)
         {
             if (executingCommandWithoutSubsequencesCount >= ExecutingCommandMaxCount)
             {
-                throw new EaException("ÔËĞĞÖĞµÄÃüÁîÊıÁ¿³¬¹ıÉÏÏŞ£¬Çë¼ì²éÊÇ·ñ´æÔÚÎŞÏŞÑ­»·£¡");
+                throw new EaException("è¿è¡Œä¸­çš„å‘½ä»¤æ•°é‡è¶…è¿‡ä¸Šé™ï¼Œè¯·æ£€æŸ¥æ˜¯å¦å­˜åœ¨æ— é™å¾ªç¯ï¼");
             }
             executingCommandWithoutSubsequencesCount++;
         }
 
         /// <summary>
-        /// Ö´ĞĞÃüÁîºóµ÷ÓÃ
+        /// æ‰§è¡Œå‘½ä»¤åè°ƒç”¨
         /// </summary>
         /// <param name="command"></param>
         void IRunningContext.OnExecutedCommand(ICommand command)
@@ -478,13 +504,13 @@ namespace Ea
 
         #endregion
 
-        #region ´æÈ¡¶ÔÏó·½·¨
+        #region å­˜å–å¯¹è±¡æ–¹æ³•
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="name"></param>
-        /// <param name="value">Öµ£¨ÔÊĞíÎª¿Õ£©</param>
+        /// <param name="value">å€¼ï¼ˆå…è®¸ä¸ºç©ºï¼‰</param>
         public void SetObject(string name, object value)
         {
             ArgumentValidation.CheckNull(nameof(name), name);
@@ -495,7 +521,7 @@ namespace Ea
         /// 
         /// </summary>
         /// <param name="name"></param>
-        /// <returns>ÕÒ²»µ½Ê±·µ»Ønull</returns>
+        /// <returns>æ‰¾ä¸åˆ°æ—¶è¿”å›null</returns>
         public object GetObject(string name)
         {
             ArgumentValidation.CheckNull(nameof(name), name);
@@ -550,6 +576,8 @@ namespace Ea
 
         #endregion
 
+        #region è·å–æ–‡æœ¬èµ„æº
+
         /// <summary>
         /// 
         /// </summary>
@@ -560,10 +588,12 @@ namespace Ea
             return Kernel.Resource.GetString(value);
         }
 
-        #region Êı¾İµº
+        #endregion
+
+        #region æ•°æ®å²›
 
         /// <summary>
-        /// ´´½¨³õÊ¼Êı¾İµº
+        /// åˆ›å»ºåˆå§‹æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
         public IDataIsland CreateDataIsland()
@@ -574,7 +604,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// É¾³ıµ±Ç°Êı¾İµº
+        /// åˆ é™¤å½“å‰æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
         public IDataIsland DeleteDataIsland()
@@ -600,7 +630,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñÓĞÊı¾İµº
+        /// æ˜¯å¦æœ‰æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
         public bool HasDataIsland()
@@ -609,7 +639,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡µ±Ç°Êı¾İµº£¬Ã»ÓĞÊ±Å×³öÒì³£
+        /// è·å–å½“å‰æ•°æ®å²›ï¼Œæ²¡æœ‰æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <returns></returns>
         public IDataIsland GetDataIsland()
@@ -622,7 +652,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// È·±£ÔËĞĞÉÏÏÂÎÄµÄÊı¾İµº£¬²¢·µ»Ø£¨ÓĞÔò·µ»Ø£¬Ã»ÓĞÔò´´½¨²¢·µ»Ø£©
+        /// ç¡®ä¿è¿è¡Œä¸Šä¸‹æ–‡çš„æ•°æ®å²›ï¼Œå¹¶è¿”å›ï¼ˆæœ‰åˆ™è¿”å›ï¼Œæ²¡æœ‰åˆ™åˆ›å»ºå¹¶è¿”å›ï¼‰
         /// </summary>
         /// <returns></returns>
         public IDataIsland EnsureDataIsland()
@@ -635,7 +665,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡µ±Ç°Êı¾İµº£¬Ã»ÓĞÊ±·µ»Ø¿ÕÖµ
+        /// è·å–å½“å‰æ•°æ®å²›ï¼Œæ²¡æœ‰æ—¶è¿”å›ç©ºå€¼
         /// </summary>
         /// <returns></returns>
         public IDataIsland NullSafeGetDataIsland()
@@ -648,10 +678,10 @@ namespace Ea
         }
 
         /// <summary>
-        /// °ü×°µ±Ç°Êı¾İµºÎªÊÂÎñĞÍÊı¾İµº£»Èçµ±Ç°ÎŞÊı¾İµº£¬ÔòĞÂÔöÊı¾İµº²¢°ü×°ÎªÊÂÎñĞÍÊı¾İµº
+        /// åŒ…è£…å½“å‰æ•°æ®å²›ä¸ºäº‹åŠ¡å‹æ•°æ®å²›ï¼›å¦‚å½“å‰æ— æ•°æ®å²›ï¼Œåˆ™æ–°å¢æ•°æ®å²›å¹¶åŒ…è£…ä¸ºäº‹åŠ¡å‹æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
-        /// <remarks>°ü×°³öµÄÊÂÎñĞÍÊı¾İµºÎª¿ÕÊı¾İµº£¬Ô­Êı¾İµºÎªÉÏÒ»²ã</remarks>
+        /// <remarks>åŒ…è£…å‡ºçš„äº‹åŠ¡å‹æ•°æ®å²›ä¸ºç©ºæ•°æ®å²›ï¼ŒåŸæ•°æ®å²›ä¸ºä¸Šä¸€å±‚</remarks>
         public IDataIslandTransaction InheritDataIslandTransaction()
         {
             if (dataIslands.Count == 0)
@@ -664,16 +694,16 @@ namespace Ea
         }
 
         /// <summary>
-        /// È·±£×ª»»µ±Ç°Êı¾İµºÎªÊÂÎñĞÍÊı¾İµº¡£µ±Ç°ÒÑÊÇ£¬Ö±½Ó·µ»Ø£»µ±Ç°²»ÊÇÔò·â×°ÎªÊÂÎñĞÍ£»Èçµ±Ç°ÎŞÊı¾İµº£¬ÔòĞÂ½¨Êı¾İµº²¢×ª»»ÎªÊÂÎñĞÍÊı¾İµº
+        /// ç¡®ä¿è½¬æ¢å½“å‰æ•°æ®å²›ä¸ºäº‹åŠ¡å‹æ•°æ®å²›ã€‚å½“å‰å·²æ˜¯ï¼Œç›´æ¥è¿”å›ï¼›å½“å‰ä¸æ˜¯åˆ™å°è£…ä¸ºäº‹åŠ¡å‹ï¼›å¦‚å½“å‰æ— æ•°æ®å²›ï¼Œåˆ™æ–°å»ºæ•°æ®å²›å¹¶è½¬æ¢ä¸ºäº‹åŠ¡å‹æ•°æ®å²›
         /// </summary>
         /// <returns></returns>
-        /// <remarks>×ª»»³öµÄÊÂÎñĞÍÊı¾İµºÎªÔ­Êı¾İµºµÄÊı¾İ</remarks>
+        /// <remarks>è½¬æ¢å‡ºçš„äº‹åŠ¡å‹æ•°æ®å²›ä¸ºåŸæ•°æ®å²›çš„æ•°æ®</remarks>
         public IDataIslandTransaction ConvertDataIslandTransaction()
         {
             IDataIslandTransaction dataIslandTransaction;
             if (dataIslands.Count == 0)
             {
-                // Îª¿ÕÔòÖ±½ÓĞÂ½¨
+                // ä¸ºç©ºåˆ™ç›´æ¥æ–°å»º
                 CreateDataIsland();
                 dataIslandTransaction = new DataIslandTransaction(dataIslands.Pop());
                 dataIslands.Push(dataIslandTransaction);
@@ -683,12 +713,12 @@ namespace Ea
                 IDataIsland dataIsland = dataIslands.Pop();
                 if (dataIsland is IDataIslandTransaction dit)
                 {
-                    // µ±Ç°ÒÑ¾­ÊÇÊÂÎñĞÍÊı¾İµº£¬Ö±½Ó·µ»Ø¼´¿É
+                    // å½“å‰å·²ç»æ˜¯äº‹åŠ¡å‹æ•°æ®å²›ï¼Œç›´æ¥è¿”å›å³å¯
                     dataIslandTransaction = dit;
                 }
                 else
                 {
-                    // ×ª»»µ±Ç°Êı¾İµºÎªÊÂÎñĞÍÊı¾İµº
+                    // è½¬æ¢å½“å‰æ•°æ®å²›ä¸ºäº‹åŠ¡å‹æ•°æ®å²›
                     DataIslandTransaction ndit = new DataIslandTransaction(new DataIsland(dataIsland.Id));
                     ((DataIsland)dataIsland).RecurseOriginal(did =>
                     {
@@ -702,14 +732,14 @@ namespace Ea
         }
 
         /// <summary>
-        /// ³Ö¾Ã»¯Êı¾İµº£¬²¢Õ¹Æ½ËùÓĞÊÂÎñ·â×°
+        /// æŒä¹…åŒ–æ•°æ®å²›ï¼Œå¹¶å±•å¹³æ‰€æœ‰äº‹åŠ¡å°è£…
         /// </summary>
         /// <returns></returns>
         public IDataIsland SaveDataIsland()
         {
             IDataIsland dataIsland = GetDataIsland();
 
-            // Õ¹Æ½ÊÂÎñ²¢±£´æ
+            // å±•å¹³äº‹åŠ¡å¹¶ä¿å­˜
             Service<IDataIslandService>().Save(this, dataIsland);
 
             IDataIsland root = dataIsland;
@@ -720,7 +750,7 @@ namespace Ea
 
             if (root != dataIsland)
             {
-                // Ìæ»»ÎªÕ¹Æ½ÊÂÎñºóµÄÊı¾İµº
+                // æ›¿æ¢ä¸ºå±•å¹³äº‹åŠ¡åçš„æ•°æ®å²›
                 dataIslands.Pop();
                 dataIslands.Push(root);
             }
@@ -728,14 +758,14 @@ namespace Ea
         }
 
         /// <summary>
-        /// ³Ö¾Ã»¯Êı¾İµº£¬²¢Õ¹Æ½ËùÓĞÊÂÎñ·â×°
+        /// æŒä¹…åŒ–æ•°æ®å²›ï¼Œå¹¶å±•å¹³æ‰€æœ‰äº‹åŠ¡å°è£…
         /// </summary>
         /// <returns></returns>
         public async Task<IDataIsland> SaveDataIslandAsync()
         {
             IDataIsland dataIsland = GetDataIsland();
 
-            // Õ¹Æ½ÊÂÎñ²¢±£´æ
+            // å±•å¹³äº‹åŠ¡å¹¶ä¿å­˜
             await Service<IDataIslandService>().SaveAsync(this, dataIsland);
 
             IDataIsland root = dataIsland;
@@ -746,7 +776,7 @@ namespace Ea
 
             if (root != dataIsland)
             {
-                // Ìæ»»ÎªÕ¹Æ½ÊÂÎñºóµÄÊı¾İµº
+                // æ›¿æ¢ä¸ºå±•å¹³äº‹åŠ¡åçš„æ•°æ®å²›
                 dataIslands.Pop();
                 dataIslands.Push(root);
             }
@@ -755,8 +785,10 @@ namespace Ea
 
         #endregion
 
+        #region é‡Šæ”¾ç›¸å…³æœåŠ¡
+
         /// <summary>
-        /// 
+        /// é‡Šæ”¾ç›¸å…³æœåŠ¡
         /// </summary>
         /// <param name="restart"></param>
         private void ReleaseServices(bool restart)
@@ -785,7 +817,9 @@ namespace Ea
             }
         }
 
-        #region ÊÍ·Å×ÊÔ´
+        #endregion
+
+        #region é‡Šæ”¾èµ„æº
 
         /// <summary>
         /// 
@@ -808,7 +842,7 @@ namespace Ea
         /// </summary>
         ~RunningContext()
         {
-            // Îö¹¹º¯Êı²»ÊÍ·ÅÍĞ¹Ü×ÊÔ´
+            // ææ„å‡½æ•°ä¸é‡Šæ”¾æ‰˜ç®¡èµ„æº
             Dispose(false);
         }
 
@@ -823,24 +857,24 @@ namespace Ea
                 return;
             }
 
-            // ÊÍ·ÅÍĞ¹Ü×ÊÔ´
+            // é‡Šæ”¾æ‰˜ç®¡èµ„æº
             if (disposing)
             {
-                // Çå¿ÕËùÓĞÒÑÖ´ĞĞÃüÁîµÄÔËĞĞÉÏÏÂÎÄ
+                // æ¸…ç©ºæ‰€æœ‰å·²æ‰§è¡Œå‘½ä»¤çš„è¿è¡Œä¸Šä¸‹æ–‡
                 foreach (ICommand command in executedCommands)
                 {
                     command.RunningContext = null;
                 }
                 executedCommands.Clear();
 
-                // ÊÍ·ÅÖ´ĞĞÆ÷
+                // é‡Šæ”¾æ‰§è¡Œå™¨
                 try
                 {
                     actuatorManager.Reload();
                 }
                 catch(Exception ex)
                 {
-                    // ÔÚÊÍ·Å×ÊÔ´Ê±³ö´í£¬ºöÂÔÒì³£
+                    // åœ¨é‡Šæ”¾èµ„æºæ—¶å‡ºé”™ï¼Œå¿½ç•¥å¼‚å¸¸
                     Logger.Error("Actuator manager reload error.", ex);
                 }
 
@@ -852,16 +886,16 @@ namespace Ea
                 kernel = null;
             }
 
-            // ÊÍ·Å·ÇÍĞ¹Ü×ÊÔ´
+            // é‡Šæ”¾éæ‰˜ç®¡èµ„æº
             disposed = true;
         }
 
         #endregion
 
-        #region ÊÂÎñ´¦ÀíÆ÷·â×°
+        #region äº‹åŠ¡å¤„ç†å™¨å°è£…
 
         /// <summary>
-        /// ÊÂÎñ´¦ÀíÆ÷·â×°
+        /// äº‹åŠ¡å¤„ç†å™¨å°è£…
         /// </summary>
         private sealed class RunningContextTransactionWrapper : ITransactionalRunningContext
         {
@@ -869,12 +903,12 @@ namespace Ea
             private readonly string comment;
             private bool committed;
             /// <summary>
-            /// µ±Ç°ÕıÔÚ½øĞĞÖĞµÄÊÂÎñÊı£¨ÒòÎªÊÂÎñËäÈ»¿ÉÒÔÖØ¸´·¢Æğ£¬µ«Êµ¼Ê´¦ÀíÊ±½öÓĞÒ»¸ö£¬Ö»ÊÇÊÂÎñÊıÔÚÔö¼Ó¶øÒÑ£©
+            /// å½“å‰æ­£åœ¨è¿›è¡Œä¸­çš„äº‹åŠ¡æ•°ï¼ˆå› ä¸ºäº‹åŠ¡è™½ç„¶å¯ä»¥é‡å¤å‘èµ·ï¼Œä½†å®é™…å¤„ç†æ—¶ä»…æœ‰ä¸€ä¸ªï¼Œåªæ˜¯äº‹åŠ¡æ•°åœ¨å¢åŠ è€Œå·²ï¼‰
             /// </summary>
             private int inTransacting;
 
             /// <summary>
-            /// ÊÂÎñ´¦ÀíÆ÷·â×°
+            /// äº‹åŠ¡å¤„ç†å™¨å°è£…
             /// </summary>
             /// <param name="runningContext"></param>
             /// <param name="comment"></param>
@@ -893,14 +927,14 @@ namespace Ea
                 }
                 catch
                 {
-                    // È·±£Òì³£Çé¿öÏÂ±ÕºÏ¼ÆÊ±±êÇ©
+                    // ç¡®ä¿å¼‚å¸¸æƒ…å†µä¸‹é—­åˆè®¡æ—¶æ ‡ç­¾
                     Logger.Stop();
                     throw;
                 }
             }
 
             /// <summary>
-            /// Ôö¼Ó½øĞĞÖĞµÄÊÂÎñÊı
+            /// å¢åŠ è¿›è¡Œä¸­çš„äº‹åŠ¡æ•°
             /// </summary>
             public void IncreaseInTransacting()
             {
@@ -908,7 +942,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// ¼õÉÙ½øĞĞÖĞµÄÊÂÎñÊı
+            /// å‡å°‘è¿›è¡Œä¸­çš„äº‹åŠ¡æ•°
             /// </summary>
             /// <returns></returns>
             private int DecreaseInTransaction()
@@ -923,6 +957,14 @@ namespace Ea
             DateTime IRunningContext.StartingTime
             {
                 get { return runningContext.StartingTime; }
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            DateTimeOffset IRunningContext.StartingTimeOffset
+            {
+                get => runningContext.StartingTimeOffset;
             }
 
             /// <summary>
@@ -1000,7 +1042,7 @@ namespace Ea
             {
                 if (inTransacting > 1)
                 {
-                    // »¹ÓĞÊÂÎñÔËĞĞ£¬²»Ö´ĞĞÌá½»
+                    // è¿˜æœ‰äº‹åŠ¡è¿è¡Œï¼Œä¸æ‰§è¡Œæäº¤
                     return;
                 }
 
@@ -1017,7 +1059,7 @@ namespace Ea
                 catch (Exception ex)
                 {
                     Logger.Error("Fail to commit transcation.", ex);
-                    // »Ø¹öÊÂÎñ
+                    // å›æ»šäº‹åŠ¡
                     if (rollbackable)
                     {
                         Rollback();
@@ -1026,7 +1068,7 @@ namespace Ea
                 }
                 finally
                 {
-                    // ÉèÖÃÔËĞĞÉÏÏÂÎÄÎª·ÇÊÂÎñ×´Ì¬
+                    // è®¾ç½®è¿è¡Œä¸Šä¸‹æ–‡ä¸ºéäº‹åŠ¡çŠ¶æ€
                     runningContext.OnTransactionEnd(success);
                 }
             }
@@ -1080,7 +1122,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// »ñÈ¡ÕıÔÚÖ´ĞĞµÄÃüÁî£¬Ã»ÓĞÔò·µ»Ø¿Õ
+            /// è·å–æ­£åœ¨æ‰§è¡Œçš„å‘½ä»¤ï¼Œæ²¡æœ‰åˆ™è¿”å›ç©º
             /// </summary>
             /// <returns></returns>
             ICommand IRunningContext.GetCurrentExecuting()
@@ -1089,12 +1131,23 @@ namespace Ea
             }
 
             /// <summary>
-            /// »ñÈ¡ÕıÔÚÖ´ĞĞµÄ¸ùÃüÁî£¬Ã»ÓĞÔò·µ»Ø¿Õ
+            /// è·å–æ­£åœ¨æ‰§è¡Œçš„æ ¹å‘½ä»¤ï¼Œæ²¡æœ‰åˆ™è¿”å›ç©º
             /// </summary>
             /// <returns></returns>
             ICommand IRunningContext.GetRootExecuting()
             {
                 return runningContext.GetRootExecuting();
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <typeparam name="T"></typeparam>
+            /// <param name="predicate"></param>
+            /// <returns></returns>
+            T IRunningContext.FindExecuting<T>(Predicate<T> predicate)
+            {
+                return runningContext.FindExecuting(predicate);
             }
 
             /// <summary>
@@ -1173,7 +1226,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// ÒÔÊÂÎñ·½Ê½Ö´ĞĞÖ¸¶¨·½·¨
+            /// ä»¥äº‹åŠ¡æ–¹å¼æ‰§è¡ŒæŒ‡å®šæ–¹æ³•
             /// </summary>
             /// <param name="comment"></param>
             /// <param name="handler"></param>
@@ -1182,10 +1235,10 @@ namespace Ea
                 handler(this);
             }
 
-            #region Ö´ĞĞÃüÁîÊÂ¼ş´¦Àí
+            #region æ‰§è¡Œå‘½ä»¤äº‹ä»¶å¤„ç†
 
             /// <summary>
-            /// Ö´ĞĞÃüÁîÇ°µ÷ÓÃ£¨±ÈÈç£º¼ì²éÎŞÏŞÑ­»·£©
+            /// æ‰§è¡Œå‘½ä»¤å‰è°ƒç”¨ï¼ˆæ¯”å¦‚ï¼šæ£€æŸ¥æ— é™å¾ªç¯ï¼‰
             /// </summary>
             /// <param name="command"></param>
             void IRunningContext.OnExecutingCommand(ICommand command)
@@ -1194,7 +1247,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// Ö´ĞĞÃüÁîºóµ÷ÓÃ
+            /// æ‰§è¡Œå‘½ä»¤åè°ƒç”¨
             /// </summary>
             /// <param name="command"></param>
             void IRunningContext.OnExecutedCommand(ICommand command)
@@ -1256,7 +1309,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// ´´ĞÂĞÂµÄÊı¾İµº£¬²¢°ó¶¨Êı¾İµºµ½ÔËĞĞÉÏÏÂÎÄ
+            /// åˆ›æ–°æ–°çš„æ•°æ®å²›ï¼Œå¹¶ç»‘å®šæ•°æ®å²›åˆ°è¿è¡Œä¸Šä¸‹æ–‡
             /// </summary>
             /// <returns></returns>
             public IDataIsland CreateDataIsland()
@@ -1265,7 +1318,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// É¾³ıµ±Ç°Êı¾İµº
+            /// åˆ é™¤å½“å‰æ•°æ®å²›
             /// </summary>
             /// <returns></returns>
             public IDataIsland DeleteDataIsland()
@@ -1274,7 +1327,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// °ó¶¨Êı¾İµºµ½ÔËĞĞÉÏÏÂÎÄ
+            /// ç»‘å®šæ•°æ®å²›åˆ°è¿è¡Œä¸Šä¸‹æ–‡
             /// </summary>
             /// <param name="dataIslandId"></param>
             /// <returns></returns>
@@ -1284,7 +1337,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// ÊÇ·ñÓĞÊı¾İµº
+            /// æ˜¯å¦æœ‰æ•°æ®å²›
             /// </summary>
             /// <returns></returns>
             public bool HasDataIsland()
@@ -1293,7 +1346,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// »ñÈ¡ÒÑ°ó¶¨µ½ÔËĞĞÉÏÏÂÎÄµÄÊı¾İµº
+            /// è·å–å·²ç»‘å®šåˆ°è¿è¡Œä¸Šä¸‹æ–‡çš„æ•°æ®å²›
             /// </summary>
             /// <returns></returns>
             public IDataIsland GetDataIsland()
@@ -1302,7 +1355,7 @@ namespace Ea
             }
 
             /// <summary>
-            /// È·±£ÔËĞĞÉÏÏÂÎÄµÄÊı¾İµº£¬²¢·µ»Ø£¨ÓĞÔò·µ»Ø£¬Ã»ÓĞÔò´´½¨²¢·µ»Ø£©
+            /// ç¡®ä¿è¿è¡Œä¸Šä¸‹æ–‡çš„æ•°æ®å²›ï¼Œå¹¶è¿”å›ï¼ˆæœ‰åˆ™è¿”å›ï¼Œæ²¡æœ‰åˆ™åˆ›å»ºå¹¶è¿”å›ï¼‰
             /// </summary>
             /// <returns></returns>
             public IDataIsland EnsureDataIsland()
@@ -1360,7 +1413,7 @@ namespace Ea
             {
                 try
                 {
-                    // ÄæĞòÖğÒ»»Ø¹öÊµÏÖÁË»Ø¹ö½Ó¿ÚµÄÃüÁî
+                    // é€†åºé€ä¸€å›æ»šå®ç°äº†å›æ»šæ¥å£çš„å‘½ä»¤
                     List<ICommand> commands = runningContext.transactedCommands;
                     for (int i = commands.Count - 1; i >= 0; i--)
                     {
@@ -1373,7 +1426,7 @@ namespace Ea
                             }
                             catch(Exception ex)
                             {
-                                // ÕâÀïÔÙÅ×Òì³£²»ºÏÊÊ£¬²»·½±ãÅÅ²éÕæÕıµÄ´íÎó£¬Ö»ÄÜ¼ÇÂ¼ÈÕÖ¾
+                                // è¿™é‡Œå†æŠ›å¼‚å¸¸ä¸åˆé€‚ï¼Œä¸æ–¹ä¾¿æ’æŸ¥çœŸæ­£çš„é”™è¯¯ï¼Œåªèƒ½è®°å½•æ—¥å¿—
                                 Logger.Error(string.Format("Transaction rollback command \"{0}\" error.", undoable.GetType()), ex);
                             }
                         }
@@ -1387,14 +1440,14 @@ namespace Ea
                 }
             }
 
-            #region ÊÍ·Å×ÊÔ´
+            #region é‡Šæ”¾èµ„æº
 
             /// <summary>
             /// 
             /// </summary>
             void IDisposable.Dispose()
             {
-                // »¹ÓĞÆäËüÊÂÎñÔÚÖ´ĞĞ£¬²»Ö´ĞĞ×ÊÔ´ÊÍ·Å
+                // è¿˜æœ‰å…¶å®ƒäº‹åŠ¡åœ¨æ‰§è¡Œï¼Œä¸æ‰§è¡Œèµ„æºé‡Šæ”¾
                 if (DecreaseInTransaction() > 0)
                 {
                     Logger.Stop();
@@ -1405,7 +1458,7 @@ namespace Ea
                 {
                     if (!committed)
                     {
-                        // »Ø¹öÊÂÎñ
+                        // å›æ»šäº‹åŠ¡
                         Rollback();
                     }
                 }
@@ -1413,7 +1466,7 @@ namespace Ea
                 {
                     try
                     {
-                        // ½áÊøÔËĞĞÉÏÏÂÎÄµÄÊÂÎñ×´Ì¬
+                        // ç»“æŸè¿è¡Œä¸Šä¸‹æ–‡çš„äº‹åŠ¡çŠ¶æ€
                         runningContext.OnTransactionEnd(false);
                     }
                     finally

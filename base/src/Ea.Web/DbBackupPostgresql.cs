@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -78,7 +78,7 @@ namespace Ea.Web
 
             string userName = userNameInput.GetPostBackValue();
             string password = passwordInput.GetPostBackValue();
-            string filePath = Path.Combine(Util.GetConfigDirectory(), string.Format("postgresql-{0}.sql", DateTime.Now.ToString("yyyyMMddHHmmss")));
+            string filePath = Path.Combine(Util.GetBaseDirectory(), string.Format("postgresql-{0}.sql", DateTime.Now.ToString("yyyyMMddHHmmss")));
             using (IRunningContext runningContext = Kernel.CreateRunningContext())
             {
                 IDao dao = runningContext.Actuator<IDao>();

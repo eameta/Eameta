@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -48,10 +48,10 @@ namespace Ea.Web.Iconic
                 return;
             }
 
-            JsonDictionary json = new JsonDictionary();
+            JsonObject json = new JsonObject();
             foreach(Icon icon in Service<IIconService>().GetAll())
             {
-                json.Add(icon.Key.ToString(), icon.GetHtml());
+                json.AddValue(icon.Key.ToString(), icon.GetHtml());
             }
             response.EnableCache(true);
             ReturnJavascript(new JavascriptBuilder().Append("var $ea_icons=").Append(json).Append(";").ToString());

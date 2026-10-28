@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,10 +9,11 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
 using Ea.Data;
 using Ea.Data.Filling;
 using Ea.Expressive;
-using Ea.Tasking;
+using Ea.SysTasking;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -249,10 +250,11 @@ namespace Ea.Acting
         {
             // 创建任务
             Comb taskId = Comb.NewComb();
-            TaskInstance taskInstance = new TaskInstance()
+            SysTaskInstance taskInstance = new SysTaskInstance()
             {
                 Id = taskId,
-                BehaviorId = PredefinedBehaviorId
+                BehaviorId = PredefinedBehaviorId,
+                UserKey = Principal.Current.Identity.UserKey
             };
             // 最大重试次数
             if (!Expression.IsNullOrEmpty(MaxRetryCount))
@@ -275,14 +277,14 @@ namespace Ea.Acting
             }
 
             // 登记任务
-            runningContext.Service<ITaskService>().Create(runningContext, taskInstance);
+            runningContext.Service<ISysTaskService>().Create(runningContext, taskInstance);
 
             // 异步执行
             switch (TaskBeginMoment)
             {
                 case TaskBeginMoment.TransactionEnd:
                     // 事务后执行
-                    runningContext.TranscationEnd(new TaskCommand(taskId));
+                    runningContext.TranscationEnd(new SysTaskCommand(taskId));
                     break;
 
                 case TaskBeginMoment.Defer:

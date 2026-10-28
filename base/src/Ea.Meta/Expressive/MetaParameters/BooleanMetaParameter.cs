@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -43,6 +43,38 @@ namespace Ea.Expressive.MetaParameters
         public override DataType GetDataType(IRunningContext runningContext)
         {
             return BooleanType.Default;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public override string GetDefaultValueDisplayText(IRunningContext runningContext)
+        {
+            return GetValueDisplayText(runningContext, (bool)GetDefaultValue(runningContext));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <returns></returns>
+        public override string GetValueDisplayText(IRunningContext runningContext, ExpressionContext expressionContext)
+        {
+            return GetValueDisplayText(runningContext, (bool)GetValue(runningContext, expressionContext));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private string GetValueDisplayText(IRunningContext runningContext, bool value)
+        {
+            return BooleanUtil.GetDisplayName(runningContext.Kernel, Meaning, value);
         }
     }
 }

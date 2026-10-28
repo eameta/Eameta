@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -44,7 +44,7 @@ namespace Ea.Data.Primitive
         }
 
         /// <summary>
-        /// Êı¾İÀàĞÍÃû³Æ
+        /// æ•°æ®ç±»å‹åç§°
         /// </summary>
         public override string Name
         {
@@ -52,7 +52,7 @@ namespace Ea.Data.Primitive
         }
 
         /// <summary>
-        /// Êı¾İÀàĞÍµÄÄ¬ÈÏÖµ
+        /// æ•°æ®ç±»å‹çš„é»˜è®¤å€¼
         /// </summary>
         public override object DefaultValue
         {
@@ -68,14 +68,14 @@ namespace Ea.Data.Primitive
         }
 
         /// <summary>
-        /// .NETÊı¾İÀàĞÍ
+        /// .NETæ•°æ®ç±»å‹
         /// </summary>
         public override Type NetType
         {
             get { return BaseTypeUtil.TypeDecimal; }
         }
 
-        #region IPrecisionBased ³ÉÔ±
+        #region IPrecisionBased æˆå‘˜
 
         DataType IPrecisionBased.Create(byte precision, byte scale)
         {
@@ -96,7 +96,31 @@ namespace Ea.Data.Primitive
         }
 
         /// <summary>
-        /// ¸ù¾İ¸ø¶¨ÖµµÄ¾«¶È£¬´´½¨¶ÔÓ¦µÄÊı¾İÀàĞÍ
+        /// æŒ‰æŒ‡å®šçš„å°æ•°èˆå…¥æ–¹å¼è§„èŒƒå¤„ç†æ•°æ®
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="rounding">å°æ•°èˆå…¥æ–¹å¼</param>
+        /// <returns></returns>
+        public override object Regular(object value, DecimalRounding rounding)
+        {
+            if (value == null)
+            {
+                return null;
+            }
+
+            // å¿…é¡»ç›´æ¥æŒ‰ç›®æ ‡èˆå…¥æ–¹å¼å¤„ç†åŸå§‹å€¼ï¼šè‹¥å…ˆæŒ‰é»˜è®¤æ–¹å¼è§„èŒƒä¸€æ¬¡ï¼Œä¸­ç‚¹å€¼å·²è¢«èˆå»ï¼Œæ— æ³•å†æŒ‰å…¶å®ƒæ–¹å¼èˆå…¥
+            MidpointRounding midpointRounding = DecimalRoundingUtil.ToMidpointRounding(rounding);
+            if (value is decimal decimalValue)
+            {
+                return decimal.Round(decimalValue, Scale, midpointRounding);
+            }
+
+            // å…¶å®ƒç±»å‹ï¼ˆæ•´æ•°ã€æ–‡æœ¬ç­‰ï¼‰å…ˆè½¬æ¢ä¸ºå°æ•°
+            return decimal.Round((decimal) Convert.ChangeType(value, BaseTypeUtil.TypeDecimal), Scale, midpointRounding);
+        }
+
+        /// <summary>
+        /// æ ¹æ®ç»™å®šå€¼çš„ç²¾åº¦ï¼Œåˆ›å»ºå¯¹åº”çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -107,14 +131,14 @@ namespace Ea.Data.Primitive
             int offsetLeft = valueString[0] == '-' ? -1 : 0;
 
             int dotPosition = valueString.IndexOf('.');
-            // ÓĞĞ¡Êı²¿·ÖµÄÇé¿ö
+            // æœ‰å°æ•°éƒ¨åˆ†çš„æƒ…å†µ
             if (dotPosition >= 0)
             {
                 int lengthWithoutDot = valueStringLength - 1;
                 return new DecimalType((byte)(lengthWithoutDot + offsetLeft), (byte)(lengthWithoutDot - dotPosition));
             }
 
-            // ÎŞĞ¡Êı²¿·ÖµÄÇé¿ö
+            // æ— å°æ•°éƒ¨åˆ†çš„æƒ…å†µ
             return new DecimalType((byte)valueStringLength, 0);
         }
     }

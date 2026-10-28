@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -83,7 +83,7 @@ namespace Ea.Data.Driver
                 }
             }
 
-            throw new QueryException(String.Format("ÕÒ²»µ½{0}Æ¥ÅäµÄÊı¾İ¿âÊı¾İÀàĞÍ¡£", dataType));
+            throw new QueryException(String.Format("æ‰¾ä¸åˆ°{0}åŒ¹é…çš„æ•°æ®åº“æ•°æ®ç±»å‹ã€‚", dataType));
         }
     }
 }

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <title>hiprint 集成验证</title>
+    <!-- 全部本地资源，不引 CDN（离线部署 + CSP） -->
+    <link href="content/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/hiprint.css" rel="stylesheet" />
+    <link href="css/print-lock.css" rel="stylesheet" />
+    <script src="plugins/jq-3.31.js"></script>
+    <script src="content/bootstrap.min.js"></script>
+    <script src="polyfill.min.js"></script>
+    <script src="hiprint.bundle.js"></script>
+    <style>
+        body {
+            padding: 16px;
+        }
+
+        #print-area {
+            margin-top: 16px;
+            max-height: 70vh;
+            overflow: auto;
+            background: #f5f5f5;
+            padding: 12px;
+        }
+
+        .checklist li {
+            line-height: 1.9;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>hiprint 集成验证（P0）</h1>
+    <p>
+        目的：在接入后端元数据之前，先确认 hiprint 在本平台的静态资源路径下可用、并且能满足打印模板的形态要求。
+    </p>
+
+    <div class="alert alert-info">
+        <strong>验收清单</strong>
+        <ol class="checklist">
+            <li>页面能正常加载（无 404、无控制台报错）—— 说明 <code>/hiprint/*</code> 静态资源可达。</li>
+            <li>点「预览」后能看到 2 张单据（批量多页）—— 说明 <code>getHtml(printData)</code> 正常。</li>
+            <li>单据上有二维码且与「单据编号」一致 —— 说明条码/二维码渲染正常。</li>
+            <li>表格能列出 <code>details</code> 的嵌套数组明细行 —— 说明<strong>主从数据</strong>可直接用数组字段承载。</li>
+            <li>字段名使用<strong>中文</strong>（如「单据编号」）仍能取值 —— 这是字段名契约（用 Bfield.Name）的前置条件。</li>
+            <li>点「打印」能弹出打印预览窗口；「打印 2 份」的份数行为请留意（不同 hiprint 版本对 copies 支持不同）。</li>
+        </ol>
+    </div>
+
+    <div class="btn-toolbar" role="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-preview">预览</button>
+        <button type="button" class="btn btn-danger" id="btn-print">打印</button>
+        <button type="button" class="btn btn-danger" id="btn-print-2">打印 2 份</button>
+        <button type="button" class="btn btn-default" id="btn-json">查看模板 JSON</button>
+        <button type="button" class="btn btn-default" id="btn-clear">清空预览</button>
+    </div>
+
+    <div id="print-area"></div>
+
+    <script>
+        // 模板 JSON：结构与 hiprint 设计器 getJson() 的产物一致
+        // 注意 field 即字段名（平台侧为 Bfield.Name），table 元素的 field 是「数据源字段」（主从时的数组字段）
+        var template = {
+            panels: [{
+                index: 0,
+                height: 297,
+                width: 210,
+                paperHeader: 30,
+                paperFooter: 800,
+                printElements: [
+                    {
+                        options: { left: 10, top: 10, width: 190, height: 14, fontSize: 16, fontWeight: '600', textAlign: 'center', title: '销 售 单 据' },
+                        printElementType: { title: '文本', type: 'text' }
+                    },
+                    {
+                        options: { left: 10, top: 30, width: 60, height: 10, field: '单据编号', title: '单据编号' },
+                        printElementType: { title: '文本', type: 'text' }
+                    },
+                    {
+                        options: { left: 10, top: 42, width: 60, height: 10, field: '客户', title: '客户' },
+                        printElementType: { title: '文本', type: 'text' }
+                    },
+                    {
+                        options: { left: 10, top: 54, width: 30, height: 30, field: '单据编号', textType: 'qrcode' },
+                        printElementType: { title: '文本', type: 'text' }
+                    },
+                    {
+                        options: {
+                            left: 10,
+                            top: 92,
+                            field: 'details',
+                            columns: [
+                                { field: '商品', title: '商品' },
+                                { field: '数量', title: '数量' },
+                                { field: '金额', title: '金额' }
+                            ]
+                        },
+                        printElementType: { title: '表格', type: 'table' }
+                    }
+                ],
+                paperNumberLeft: 110,
+                paperNumberTop: 900
+            }]
+        };
+
+        // 打印数据：一行为一张单据；主从的从表数据放在数组字段里
+        var printData = [
+            {
+                '单据编号': 'SO-2026-0001',
+                '客户': '成都某某商贸有限公司',
+                'details': [
+                    { '商品': 'A4 复印纸', '数量': 10, '金额': 250 },
+                    { '商品': '硒鼓 CF280A', '数量': 2, '金额': 760 }
+                ]
+            },
+            {
+                '单据编号': 'SO-2026-0002',
+                '客户': '重庆某某科技有限公司',
+                'details': [
+                    { '商品': '标签打印机', '数量': 1, '金额': 1280 }
+                ]
+            }
+        ];
+
+        // hiprint 初始化
+        hiprint.init();
+
+        var hiprintTemplate = new hiprint.PrintTemplate({ template: template });
+
+        document.getElementById('btn-preview').onclick = function() {
+            $('#print-area').html(hiprintTemplate.getHtml(printData));
+        };
+
+        document.getElementById('btn-print').onclick = function() {
+            hiprintTemplate.print(printData);
+        };
+
+        document.getElementById('btn-print-2').onclick = function() {
+            hiprintTemplate.print(printData, { copies: 2 });
+        };
+
+        document.getElementById('btn-json').onclick = function() {
+            alert(JSON.stringify(hiprintTemplate.getJson()));
+        };
+
+        document.getElementById('btn-clear').onclick = function() {
+            $('#print-area').empty();
+        };
+    </script>
+</body>
+
+</html>

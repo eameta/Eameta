@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,14 +9,15 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using Ea.Data.Command;
 using Ea.Data.Island;
+using Ea.Expressive;
 using Ea.Globalization;
 using Ea.Properties;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace Ea.Data.Operational
 {
@@ -43,6 +44,16 @@ namespace Ea.Data.Operational
         }
 
         /// <summary>
+        /// 支持批量导入（勾选后才允许为该新增操作配置批量导入模板）
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool IsBatchImportable
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 执行
         /// </summary>
         /// <param name="runningContext"></param>
@@ -63,6 +74,17 @@ namespace Ea.Data.Operational
                 {
                     // 筛除掉操作和表定义不允许的字段
                     FilterTo(runningContext, inputDataIsland, dataIslandBatcher);
+
+                    Edata data = new DataIslandInquiry(runningContext).Get(runningContext, dataKey);
+
+                    // 编辑后装填
+                    if (Postfilling != null && !Postfilling.IsEmpty)
+                    {
+                        ExpressionContext ec = ExpressionContext.Create(runningContext, Postfilling.ExpressionResource);
+                        ec.VariableSources.Set(Postfilling.TargetSourcePrefix, data);
+                        Postfilling.Fill(runningContext, ec);
+                    }
+
                     runningContext.Execute(new EdataAddCommand(dataKey));
                 }
 

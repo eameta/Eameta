@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data.Primitive;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -45,34 +46,34 @@ public sealed class BatchProcessingRunInfo
     /// <summary>
     /// 任务准备开始时间
     /// </summary>
-    public DateTime PrepareStart
+    public DateTimeOffset PrepareStart
     {
         get; set;
-    } = DateTime.MaxValue;
+    } = DateTimeOffsetType.High.MaxValue;
 
     /// <summary>
     /// 任务准备结束时间
     /// </summary>
-    public DateTime PrepareEnd
+    public DateTimeOffset PrepareEnd
     {
         get; set;
-    } = DateTime.MaxValue;
+    } = DateTimeOffsetType.High.MaxValue;
 
     /// <summary>
     /// 任务开始时间
     /// </summary>
-    public DateTime Start
+    public DateTimeOffset Start
     {
         get; set;
-    } = DateTime.MaxValue;
+    } = DateTimeOffsetType.High.MaxValue;
 
     /// <summary>
     /// 任务结束时间
     /// </summary>
-    public DateTime End
+    public DateTimeOffset End
     {
         get; set;
-    } = DateTime.MaxValue;
+    } = DateTimeOffsetType.High.MaxValue;
 
     /// <summary>
     /// 子项数

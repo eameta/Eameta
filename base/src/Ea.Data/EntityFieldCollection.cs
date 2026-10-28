@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,7 +9,13 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data.Properties;
+using Ea.Expressive;
+using Ea.Text;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Xml.Linq;
 
 namespace Ea.Data
 {
@@ -19,12 +25,34 @@ namespace Ea.Data
     [XmlEnumerable(typeof (EntityField))]
     public sealed class EntityFieldCollection : EntityItemCollection<EntityField>
     {
+        private const string SHORT_KEY_PREFIX = "f_";
+
+        private readonly Dictionary<string, EntityField> shortKeys = new Dictionary<string, EntityField>();
+
         /// <summary>
         /// 
         /// </summary>
         /// <param name="owner"></param>
         internal EntityFieldCollection(Entity owner) : base(owner, false)
         {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortKey"></param>
+        /// <returns></returns>
+        public EntityField GetByShortKey(string shortKey)
+        {
+            ArgumentNullException.ThrowIfNull(shortKey);
+            try
+            {
+                return shortKeys[shortKey];
+            }
+            catch (KeyNotFoundException ex)
+            {
+                throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_EntityItemCollection_KeyNotFound, Owner.Name, GetType().Name, shortKey), ex);
+            }
         }
 
         /// <summary>
@@ -49,6 +77,20 @@ namespace Ea.Data
         /// <param name="item"></param>
         protected override void OnBeforeAdding(EntityField item)
         {
+            if (string.IsNullOrEmpty(item.ShortKey))
+            {
+                const int Max = 100;
+                int counter = 0;
+                do
+                {
+                    if (++counter > Max)
+                    {
+                        throw new CodeException($"{counter}æ¬¡ç”Ÿæˆé‡å¤çš„éšæœºçŸ­é”®ã€‚");
+                    }
+                    item.ShortKey = ShortKeyGenerator.Generate(SHORT_KEY_PREFIX);
+                } while (shortKeys.ContainsKey(item.ShortKey));
+                shortKeys.Add(item.ShortKey, item);
+            }
             item.Index = Count;
         }
 
@@ -58,7 +100,9 @@ namespace Ea.Data
         /// <param name="item"></param>
         protected override void OnRemoved(EntityField item)
         {
-            // ÖØËãË÷ÒıÊı
+            shortKeys.Remove(item.ShortKey);
+
+            // é‡ç®—ç´¢å¼•æ•°
             int index = 0;
             foreach(EntityField field in this)
             {

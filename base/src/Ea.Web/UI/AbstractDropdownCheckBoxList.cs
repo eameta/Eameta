@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -191,20 +191,20 @@ namespace Ea.Web.UI
 
             displayInput.InitialValue = CUtil.Join(displayItems, Formatter.COMMA_SPACE);
             displayInput.AddAttribute(HtmlAttribute.ReadOnly, HtmlAttributeValue.ON);
-            valueInput.InitialValue = initials.ToString();
+            valueInput.InitialValue = initials.ToJsonString();
             button.AddAttribute("data-bs-toggle", "dropdown");
             button.AddAttribute("data-reference", "parent");
             dropdownMenu.AddAttribute("aria-labelledby", displayInput.ClientId);
 
-            JsonDictionary clientOptions = new JsonDictionary()
-                .Add("valueInput", valueInput.ClientId)
-                .Add("displayInput", displayInput.ClientId)
-                .Add("trigger", button.ClientId)
-                .Add("dropdownMenu", dropdownMenu.ClientId)
-                .Add("checkBoxName", checkBoxListOptions.Name)
+            JsonObject clientOptions = new JsonObject()
+                .AddValue("valueInput", valueInput.ClientId)
+                .AddValue("displayInput", displayInput.ClientId)
+                .AddValue("trigger", button.ClientId)
+                .AddValue("dropdownMenu", dropdownMenu.ClientId)
+                .AddValue("checkBoxName", checkBoxListOptions.Name)
                 .Add("dataItems", dataItems)
-                .Add("enableSelectedOrder", EnableSelectedOrder)
-                .Add("postBackOnChanged", PostBackOnChanged);
+                .AddValue("enableSelectedOrder", EnableSelectedOrder)
+                .AddValue("postBackOnChanged", PostBackOnChanged);
 
             JavascriptBuilder js = new JavascriptBuilder().Append("new Ea.UI.DropdownCheckBoxList(").Append(clientOptions).Append(");");
             Script.RegisterAfterJs(js);
@@ -216,12 +216,12 @@ namespace Ea.Web.UI
         /// <returns></returns>
         public T[] GetPostBackValue()
         {
-            JsonArray valueJson = JsonObject.Deserialize(valueInput.GetPostBackValue()).As<JsonArray>();
+            JsonArray valueJson = JsonNode.Parse(valueInput.GetPostBackValue()).AsArray();
 
             T[] values = new T[valueJson.Count];
             for (int i = 0; i < valueJson.Count; i++)
             {
-                values[i] = Kernel.Plain.Deserialize<T>((string) valueJson[i].As<JsonValue>().Value);
+                values[i] = Kernel.Plain.Deserialize<T>((string) valueJson[i].AsValue().Value);
             }
             return values;
         }
@@ -236,12 +236,12 @@ namespace Ea.Web.UI
             string postBackValue;
             if (valueInput.TryGetPostBackValue(out postBackValue))
             {
-                JsonArray valueJson = JsonObject.Deserialize(postBackValue).As<JsonArray>();
+                JsonArray valueJson = JsonNode.Parse(postBackValue).AsArray();
 
                 values = new T[valueJson.Count];
                 for (int i = 0; i < valueJson.Count; i++)
                 {
-                    values[i] = Kernel.Plain.Deserialize<T>((string)valueJson[i].As<JsonValue>().Value);
+                    values[i] = Kernel.Plain.Deserialize<T>((string)valueJson[i].AsValue().Value);
                 }
                 return true;
             }

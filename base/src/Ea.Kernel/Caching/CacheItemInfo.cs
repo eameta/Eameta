@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -40,16 +40,18 @@ namespace Ea.Caching
         public CacheItemInfo(string key, int dataLength, IEnumerable<string> tags, DateTime latestHitTime)
         {
             Debug.Assert(key != null);
-            Debug.Assert(tags != null);
 
             // 处理键，加上访问者标识
             this.key = key;
 
             // 处理标签，加上访问者标识
             this.tags = new List<string>();
-            foreach (string localTag in tags)
+            if (tags != null)
             {
-                this.tags.Add(localTag);
+                foreach (string localTag in tags)
+                {
+                    this.tags.Add(localTag);
+                }
             }
             this.tags = ((List<string>)this.tags).AsReadOnly();
 
@@ -59,9 +61,12 @@ namespace Ea.Caching
 
             // 总的大小
             size = dataSize + key.Length * 2 + sizeof(int) * 3 + sizeof(ulong) + 12;
-            foreach (string tag in tags)
+            if (tags != null)
             {
-                size += tag.Length * 2;
+                foreach (string tag in tags)
+                {
+                    size += tag.Length * 2;
+                }
             }
         }
 

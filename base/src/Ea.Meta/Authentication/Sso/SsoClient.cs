@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -177,7 +177,7 @@ namespace Ea.Authentication.Sso
             Edata data = runningContext.Service<IBentityService>().Get(bentitySpec.EntityName).CreateNew(runningContext, Comb.NewComb());
             data[bentitySpec.ClientBfield.EntitySicite.LocalIdFieldName] = Id;
             data[bentitySpec.IdentityBfield.EntitySicite.LocalIdFieldName] = identity.Id;
-            data[bentitySpec.ExpiryTimeBfield.EntityFieldName] = DateTimeUtil.Now().AddMinutes(10);
+            data[bentitySpec.ExpiryTimeBfield.EntityFieldName] = DateTimeUtil.NowOffset().AddMinutes(10);
             Data.Command.EdataCommand.Execute(runningContext, data);
             return data.Id;
         }
@@ -191,7 +191,7 @@ namespace Ea.Authentication.Sso
         {
             SsoCodeBentitySpec bentitySpec = BentitySpec.Get<SsoCodeBentitySpec>(runningContext);
             Edata data = Inquiry.Get(runningContext, bentitySpec.EntityName, code);
-            if (data.GetDateTime(bentitySpec.ExpiryTimeBfield.EntityFieldName) < DateTimeUtil.Now())
+            if (data.GetDateTimeOffset(bentitySpec.ExpiryTimeBfield.EntityFieldName) < DateTimeUtil.NowOffset())
             {
                 throw new EaException("单点认证码已失效");
             }

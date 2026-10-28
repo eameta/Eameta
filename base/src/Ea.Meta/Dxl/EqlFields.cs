@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -126,9 +126,9 @@ namespace Ea.Dxl
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
         /// <param name="value"></param>
-        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonObject json, object value)
+        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonNode json, object value)
         {
-            JsonArray jsonArray = json.As<JsonArray>();
+            JsonArray jsonArray = json.AsArray();
             foreach (EqlField eqlField in list)
             {
                 if (eqlField.IsPlain)
@@ -149,9 +149,9 @@ namespace Ea.Dxl
         /// <param name="deserializer"></param>
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
-        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonObject json)
+        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonNode json)
         {
-            foreach (JsonObject jsonMember in json.As<JsonArray>())
+            foreach (JsonNode jsonMember in json.AsArray())
             {
                 JsonValue jsonValue = jsonMember as JsonValue;
                 if (jsonValue != null)
@@ -160,7 +160,7 @@ namespace Ea.Dxl
                 }
                 else
                 {
-                    AddImpl(deserializer.Deserialize<EqlField>(kernel, jsonMember.As<JsonDictionary>()));
+                    AddImpl(deserializer.Deserialize<EqlField>(kernel, jsonMember.AsObject()));
                 }
             }
         }

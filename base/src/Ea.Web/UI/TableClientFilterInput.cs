@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -31,7 +31,7 @@ namespace Ea.Web.UI
         private Control forControl;
 
         /// <summary>
-        /// °ó¶¨µÄÄ¿±ê¿Ø¼şDesignId
+        /// ç»‘å®šçš„ç›®æ ‡æ§ä»¶DesignId
         /// </summary>
         [PropertyDesigner(DataType2 = typeof(IDesignIdControl))]
         public Comb For
@@ -77,7 +77,7 @@ namespace Ea.Web.UI
             
             if (PlaceHolder == null)
             {
-                PlaceHolder = "±¾Ò³É¸Ñ¡";
+                PlaceHolder = "æœ¬é¡µç­›é€‰";
             }
 
             if (ForControl == null)
@@ -88,7 +88,7 @@ namespace Ea.Web.UI
             {
                 JavascriptBuilder builder = new JavascriptBuilder().JQuery(this)
                     .Append(".tableFilter(")
-                    .Append(new JsonDictionary().Add("table", ForControl.ClientId))
+                    .Append(new JsonObject().AddValue("table", ForControl.ClientId))
                     .Append(");");
                 Script.RegisterAfterJs(builder);
             }
@@ -119,7 +119,7 @@ namespace Ea.Web.UI
             HttpUtil.HtmlEncode("", writer);
             writer.RenderEndTag();
 
-            // ÉÏÒ»¸ö
+            // ä¸Šä¸€ä¸ª
             writer.AddAttribute(HtmlAttribute.Class, "btn btn-secondary");
             writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
             writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.BUTTON);
@@ -127,7 +127,7 @@ namespace Ea.Web.UI
             HttpUtil.HtmlEncode("<", writer);
             writer.RenderEndTag();
 
-            // ÏÂÒ»¸ö
+            // ä¸‹ä¸€ä¸ª
             writer.AddAttribute(HtmlAttribute.Class, "btn btn-secondary");
             writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
             writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.BUTTON);

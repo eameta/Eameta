@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,20 +16,20 @@ using System.Text;
 namespace Ea.Meta
 {
     /// <summary>
-    /// ÔªÊı¾İÏîËÑË÷Éî¶È
+    /// å…ƒæ•°æ®é¡¹æœç´¢æ·±åº¦
     /// </summary>
     public enum MetaSearchDepth
     {
         /// <summary>
-        /// ×ÔÉí
+        /// è‡ªèº«
         /// </summary>
         Self,
         /// <summary>
-        /// ×ÔÉíÒÔ¼°Ö±½Ó×Ó½Úµã
+        /// è‡ªèº«ä»¥åŠç›´æ¥å­èŠ‚ç‚¹
         /// </summary>
         Children,
         /// <summary>
-        /// ×ÔÉíÒÔ¼°Ö±½Ó»ò¼ä½ÓÏÂ¼¶½Úµã
+        /// è‡ªèº«ä»¥åŠç›´æ¥æˆ–é—´æ¥ä¸‹çº§èŠ‚ç‚¹
         /// </summary>
         Descendant
     }

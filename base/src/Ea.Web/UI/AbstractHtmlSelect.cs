@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,7 +13,9 @@ using Ea.Globalization;
 using Ea.Net;
 using Ea.Web.Css;
 using Ea.Xml;
+using System;
 using System.Collections.Generic;
+using System.Reflection;
 
 namespace Ea.Web.UI
 {
@@ -23,6 +25,8 @@ namespace Ea.Web.UI
     [HtmlTag(HtmlTag.Select)]
     public abstract class AbstractHtmlSelect<TValue> : AbstractHtmlElementControl, IFormControl
     {
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         private TValue initialValue;
         private ControlDataItemCollection<TValue> options;
 
@@ -498,6 +502,28 @@ namespace Ea.Web.UI
                          : Kernel.Plain.Deserialize<TValue>(valueString);
         }
 
+        /// <summary>
+        /// 直接获取回发值，空回发（比如控件未呈现）时采用预设值。
+        /// </summary>
+        /// <param name="_default"></param>
+        /// <returns></returns>
+        public TValue GetPostBackValue(TValue _default)
+        {
+            string valueString = null;
+            try
+            {
+                valueString = Form.GetString(UniqueId);
+                return valueString == WebUtil.SELECT_NONSELECT_OPTION_VALUE
+                             ? (NonselectValueHandler == null ? default(TValue) : NonselectValueHandler())
+                             : Kernel.Plain.Deserialize<TValue>(valueString);
+            }
+            catch(Exception ex)
+            {
+                Logger.Warn(BuildMsgFailGetPostBackValue<TValue>(valueString), ex);
+                return _default;
+            }
+        }
+
         #endregion
 
         #endregion
@@ -516,6 +542,7 @@ namespace Ea.Web.UI
             if (EnhancePluginEnable)
             {
                 CssName.Remove(FormCssName.FormSelect);
+                AddStyle(HtmlStyle.Display, HtmlStyleValue.NONE);
                 Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".selectpicker();"));
             }
             else
@@ -580,7 +607,19 @@ namespace Ea.Web.UI
             {
                 if (NonselectValueHandler != null)
                 {
-                    writer.AddAttribute(HtmlAttribute.Value, Kernel.Plain.Serialize(NonselectValueHandler()));
+                    // 取值处理器可能读取不到请求参数（如非回发首次呈现时），此时退化为未选择选项的魔数值，
+                    // 与 NonselectValueHandler 为 null 的情形保持一致，避免渲染时抛出异常
+                    string nonselectValueString;
+                    try
+                    {
+                        nonselectValueString = Kernel.Plain.Serialize(NonselectValueHandler());
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Debug("Fail to get the nonselect option value, fall back to the nonselect option value constant.", ex);
+                        nonselectValueString = WebUtil.SELECT_NONSELECT_OPTION_VALUE;
+                    }
+                    writer.AddAttribute(HtmlAttribute.Value, nonselectValueString);
                 }
                 else
                 {

@@ -36,6 +36,11 @@ Ea.PageLoading = function (main, options) {
             'class': 'loading-text',
             'text': '加载中 ..'
         }).appendTo(loading);
+
+        // 读取元素的 offsetHeight 会强制触发浏览器重排（Reflow）
+        void backdrop.get(0).offsetHeight;
+        // 添加active，触发CSS过渡
+        backdrop.addClass('active');
     }
     this.show = show;
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -170,7 +170,17 @@ namespace Ea.Acting
         /// <summary>
         /// 
         /// </summary>
-        public override ExpressionResource ExpressionResource => base.ExpressionResource ?? ParentModel?.ExpressionResource;
+        [XmlIgnore]
+        public Func<ExpressionResource> ParentExpressionResourceHandler
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override ExpressionResource ExpressionResource => ParentExpressionResourceHandler?.Invoke() ?? ParentModel?.ExpressionResource;
 
         /// <summary>
         /// 
@@ -215,6 +225,11 @@ namespace Ea.Acting
         /// <param name="expressionContext"></param>
         public void Execute(IRunningContext runningContext, ExpressionContext expressionContext)
         {
+            if (IsEmpty)
+            {
+                return;
+            }
+
             EnsureInitialized(runningContext);
             foreach(Action action in Actions)
             {
@@ -230,11 +245,56 @@ namespace Ea.Acting
         /// <returns></returns>
         public async Task ExecuteAsync(IRunningContext runningContext, ExpressionContext expressionContext)
         {
+            if (IsEmpty)
+            {
+                return;
+            }
+
             EnsureInitialized(runningContext);
             foreach (Action action in Actions)
             {
                 await action.ExecuteAsync(runningContext, expressionContext);
             }
+        }
+
+        #endregion
+
+        #region 分析模型的依赖情况
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            (MetaModelDependentLevel, IMetaModel) breakable = default;
+            foreach (Action action in Actions)
+            {
+                (level, model) = ((ISecondaryMetaModel)action).ParseDependant(runningContext, targetModel);
+                if (level == MetaModelDependentLevel.Strong)
+                {
+                    return (level, model);
+                }
+                else if (breakable != default && level == MetaModelDependentLevel.Breakable)
+                {
+                    breakable = (level, model);
+                }
+            }
+
+            if (breakable != default)
+            {
+                return breakable;
+            }
+
+            return (MetaModelDependentLevel.None, this);
         }
 
         #endregion

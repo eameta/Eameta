@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,16 +17,19 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Nito.AsyncEx;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
@@ -39,33 +42,33 @@ namespace Ea.Web
     public class Program
     {
         /// <summary>
-        /// ÅäÖÃÎÄ¼ş
+        /// é…ç½®æ–‡ä»¶
         /// </summary>
-        internal const string APP_CONFIG_NAME = "Ea.Web.dll.config";
+        internal const string APPSETTING_JSON_NAME = "appsettings.json";
         /// <summary>
-        /// log4netÅäÖÃÎÄ¼ş
+        /// log4neté…ç½®æ–‡ä»¶
         /// </summary>
         internal const string LOG4NET_CONFIG_NAME = "log4net.config";
         /// <summary>
-        /// ´íÎóµÄÅäÖÃÎÄ¼ş£¬ÓÃÓÚ²Î¿¼
+        /// é”™è¯¯çš„é…ç½®æ–‡ä»¶ï¼Œç”¨äºå‚è€ƒ
         /// </summary>
-        internal const string APP_ERROR_CONFIG_NAME = "Ea.Web.dll.config.error";
+        internal const string APPSETTING_JSON_ERROR_NAME = "appsettings.json.error";
         /// <summary>
-        /// Õï¶Ï½øÈë°×Ãûµ¥
+        /// è¯Šæ–­è¿›å…¥ç™½åå•
         /// </summary>
         internal const string DIAGNOSIS_ACCESS_WHITELIST = "diagnosis-access-whitelist.txt";
         /// <summary>
-        /// Õï¶Ï½øÈëºÚÃûµ¥
+        /// è¯Šæ–­è¿›å…¥é»‘åå•
         /// </summary>
         internal const string DIAGNOSIS_ACCESS_BLACKLIST = "diagnosis-access-blacklist.txt";
         /// <summary>
-        /// Õï¶ÏÂë³¢ÊÔ´ÎÊıÎÄ¼ş£¨Ã¿ÌìÒ»¸ö£©
+        /// è¯Šæ–­ç å°è¯•æ¬¡æ•°æ–‡ä»¶ï¼ˆæ¯å¤©ä¸€ä¸ªï¼‰
         /// </summary>
         internal const string DIAGNOSIS_CODE_TRY_COUNTER = "diagnosis-code-try-counter-{0}.txt";
         private volatile static HashSet<string> diagnosisAccessWhitelist;
         private volatile static HashSet<string> diagnosisAccessBlacklist;
         /// <summary>
-        /// ÇĞ»»ÖÁÉı¼¶³ÌĞòÊ±¸øÉı¼¶³ÌĞòµÄĞÅÏ¢£¨Éı¼¶³ÌĞò½«¶ÁÈ¡¸ÃĞÅÏ¢£©
+        /// åˆ‡æ¢è‡³å‡çº§ç¨‹åºæ—¶ç»™å‡çº§ç¨‹åºçš„ä¿¡æ¯ï¼ˆå‡çº§ç¨‹åºå°†è¯»å–è¯¥ä¿¡æ¯ï¼‰
         /// </summary>
         private const string SWITCH_TO_UPDATE = "switch-to-update-task.txt";
 
@@ -82,41 +85,63 @@ namespace Ea.Web
         /// <param name="args"></param>
         public static async Task Main(string[] args)
         {
-            IConfigurationBuilder configurationBuilder = new ConfigurationBuilder()
-                .SetBasePath(Util.GetConfigDirectory())
-                .AddXmlFile(APP_CONFIG_NAME, optional: true, reloadOnChange: true);
-            ConfigurationAccessor.Initialize(configurationBuilder.Build());
-
-            Program.args = args;
-
             try
             {
-                error = null;
-                CheckConfig();
-                if (File.Exists(APP_ERROR_CONFIG_NAME))
-                {
-                    File.Delete(APP_ERROR_CONFIG_NAME);
-                }
-            }
-            catch (Exception ex)
-            {
-                // ÏÈ±£´æÓĞ´íµÄÅäÖÃÎÄ¼ş
-                if (File.Exists(APP_CONFIG_NAME))
-                {
-                    File.WriteAllText(APP_ERROR_CONFIG_NAME, File.ReadAllText(APP_CONFIG_NAME));
-                }
-                // ¼ÓÔØÄ¬ÈÏÅäÖÃ£¬ÈÃÓ¦ÓÃÕı³£Æô¶¯
-                File.WriteAllText(APP_CONFIG_NAME, Resources.config_template);
-                error = EaException.MessageAndStack(ex);
-            }
+                // å‡çº§è€é…ç½®æ–‡ä»¶ä¸ºæ–°é…ç½®æ–‡ä»¶
+                XmlConfig2Json.Migrate("Ea.Web.dll.config", APPSETTING_JSON_NAME);
 
-            IHost host = CreateHostBuilder(args).Build();
-            lifetime = host.Services.GetRequiredService<IHostApplicationLifetime>();
-            await host.RunAsync();
+                // ç¡®ä¿appsettings.json
+                if (!File.Exists(APPSETTING_JSON_NAME))
+                {
+                    File.WriteAllText(APPSETTING_JSON_NAME, Resources.appsettings_json);
+                }
+
+                IConfigurationBuilder configurationBuilder = new ConfigurationBuilder()
+                    .SetBasePath(Util.GetBaseDirectory())
+                    .AddJsonFile(APPSETTING_JSON_NAME, optional: false, reloadOnChange: true);
+                ConfigurationAccessor.Initialize(configurationBuilder.Build());
+
+                Program.args = args;
+
+                try
+                {
+                    error = null;
+
+                    CheckConfig();
+                    if (File.Exists(APPSETTING_JSON_ERROR_NAME))
+                    {
+                        File.Delete(APPSETTING_JSON_ERROR_NAME);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // å…ˆä¿å­˜æœ‰é”™çš„é…ç½®æ–‡ä»¶
+                    if (File.Exists(APPSETTING_JSON_NAME))
+                    {
+                        File.WriteAllText(APPSETTING_JSON_ERROR_NAME, File.ReadAllText(APPSETTING_JSON_NAME));
+                    }
+                    // åŠ è½½é»˜è®¤é…ç½®ï¼Œè®©åº”ç”¨æ­£å¸¸å¯åŠ¨
+                    File.WriteAllText(APPSETTING_JSON_NAME, Resources.appsettings_json);
+                    error = EaException.MessageAndStack(ex);
+                }
+
+                IHost host = CreateHostBuilder(args).Build();
+                lifetime = host.Services.GetRequiredService<IHostApplicationLifetime>();
+                await host.RunAsync();
+            }
+            catch(Exception ex)
+            {
+                // æ•è·æ‰€æœ‰æœªå¤„ç†çš„è‡´å‘½å¼‚å¸¸ï¼ˆå¦‚ LiteDB æ–‡ä»¶è¢«å ç”¨ã€é…ç½®å®Œå…¨æ— æ³•åŠ è½½ç­‰ï¼‰
+                Console.WriteLine($"[FATAL] åº”ç”¨ç¨‹åºå¯åŠ¨å¤±è´¥: {ex}");
+
+                // å¼ºåˆ¶é€€å‡ºï¼Œé˜²æ­¢åå°çº¿ç¨‹æˆ–åƒµå°¸è¿›ç¨‹æ®‹ç•™
+                // è¿”å›ç  1 è¡¨ç¤ºå¼‚å¸¸é€€å‡º
+                Environment.Exit(1);
+            }
         }
 
         /// <summary>
-        /// ½ø³ÌÆô¶¯Ê±µÄ´íÎóĞÅÏ¢
+        /// è¿›ç¨‹å¯åŠ¨æ—¶çš„é”™è¯¯ä¿¡æ¯
         /// </summary>
         internal static string Error
         {
@@ -124,7 +149,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ¹Ø±Õ½ø³Ì
+        /// å…³é—­è¿›ç¨‹
         /// </summary>
         internal static void Stop()
         {
@@ -133,7 +158,7 @@ namespace Ea.Web
                 RuntimePackageUpdater rpu = runtimePackageUpdater;
                 if (rpu != null)
                 {
-                    rpu.Stop("½ø³Ì¹Ø±Õ£¬Éı¼¶±»ÖĞÖ¹£¡");
+                    rpu.Stop("è¿›ç¨‹å…³é—­ï¼Œå‡çº§è¢«ä¸­æ­¢ï¼");
                 }
                 Kernel.DisposeCurrent();
                 lifetime.StopApplication();
@@ -141,7 +166,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// »ñÈ¡ÔËĞĞ¿âÉı¼¶ĞÅÏ¢
+        /// è·å–è¿è¡Œåº“å‡çº§ä¿¡æ¯
         /// </summary>
         /// <returns></returns>
         internal static RuntimePackageUpdater PeepUpdate()
@@ -150,7 +175,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// Éı¼¶ÔËĞĞ¿â
+        /// å‡çº§è¿è¡Œåº“
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="beta"></param>
@@ -161,7 +186,7 @@ namespace Ea.Web
         {
             lock (runtimePackageUpdaterLocker)
             {
-                // ÒÑ´¦ÓÚÉı¼¶ÖĞ
+                // å·²å¤„äºå‡çº§ä¸­
                 if (runtimePackageUpdater != null && !runtimePackageUpdater.IsCompleted && !runtimePackageUpdater.HasError)
                 {
                     return;
@@ -169,8 +194,8 @@ namespace Ea.Web
 
                 runtimePackageUpdater = new RuntimePackageUpdater(beta, debug, version, site: site);
 
-                // Ê¹ÓÃ Task.Run ÔÚºóÌ¨Ïß³ÌÆô¶¯£¬±ÜÃâ×èÈûµ÷ÓÃ·½
-                // Í¬Ê±ÔÚÄÚ²¿²¶»ñÒì³££¬·ÀÖ¹ async void µÄÒì³£ÌÓÒİ
+                // ä½¿ç”¨ Task.Run åœ¨åå°çº¿ç¨‹å¯åŠ¨ï¼Œé¿å…é˜»å¡è°ƒç”¨æ–¹
+                // åŒæ—¶åœ¨å†…éƒ¨æ•è·å¼‚å¸¸ï¼Œé˜²æ­¢ async void çš„å¼‚å¸¸é€ƒé€¸
                 _ = Task.Run(async () =>
                 {
                     try
@@ -179,7 +204,7 @@ namespace Ea.Web
                     }
                     catch (Exception ex)
                     {
-                        // È·±£Òì³£±»¼ÇÂ¼£¬¶ø²»ÊÇ¾²Ä¬¶ªÊ§
+                        // ç¡®ä¿å¼‚å¸¸è¢«è®°å½•ï¼Œè€Œä¸æ˜¯é™é»˜ä¸¢å¤±
                         runtimePackageUpdater.Fatal(ex);
                     }
                 });
@@ -202,7 +227,7 @@ namespace Ea.Web
         /// </summary>
         private static Task SwitchToUpdateImpl()
         {
-            // ¸øÉı¼¶³ÌĞòµÄÔ¤ÁôĞÅÏ¢
+            // ç»™å‡çº§ç¨‹åºçš„é¢„ç•™ä¿¡æ¯
             File.WriteAllText(SWITCH_TO_UPDATE, PeepUpdate().DownloadUnzipDirectory);
 
             const string FILE_NAME = "web.config";
@@ -245,14 +270,14 @@ namespace Ea.Web
                 {
                     webBuilder.ConfigureKestrel((context, options) =>
                         {
-                            // ±ÜÃâ±©Â¶·şÎñÆ÷ĞÅÏ¢
+                            // é¿å…æš´éœ²æœåŠ¡å™¨ä¿¡æ¯
                             options.AddServerHeader = false;
-                            // ×îĞ¡ÇëÇó´«ÊäËÙÂÊ£¨Ä¬ÈÏÊÇ240bytes/Ãë£©£¬±ÜÃâÂıËÙÁ¬½Ó¹¥»÷Õ¼ÓÃÁ¬½Ó×ÊÔ´
+                            // æœ€å°è¯·æ±‚ä¼ è¾“é€Ÿç‡ï¼ˆé»˜è®¤æ˜¯240bytes/ç§’ï¼‰ï¼Œé¿å…æ…¢é€Ÿè¿æ¥æ”»å‡»å ç”¨è¿æ¥èµ„æº
                             options.Limits.MinRequestBodyDataRate = new MinDataRate(bytesPerSecond: 1024, gracePeriod: TimeSpan.FromSeconds(10));
-                            // Ôö¼Ó×î´ó²¢·¢Á¬½ÓÊı
+                            // å¢åŠ æœ€å¤§å¹¶å‘è¿æ¥æ•°
                             options.Limits.MaxConcurrentConnections = 50000;
                             options.Limits.MaxConcurrentUpgradedConnections = 50000;
-                            // ´Ó Ea.Web.dll.config ÎÄ¼şÖĞ¶ÁÈ¡ Kestrel ÅäÖÃ
+                            // ä» Ea.Web.dll.config æ–‡ä»¶ä¸­è¯»å– Kestrel é…ç½®
                             options.Configure(context.Configuration.GetSection("Kestrel"));
                         })
                         .UseStartup<Startup>();
@@ -260,53 +285,62 @@ namespace Ea.Web
             return builder;
         }
 
-        #region ÅäÖÃÎÄ¼ş°ïÖúÀà
+        #region é…ç½®æ–‡ä»¶å¸®åŠ©ç±»
 
         /// <summary>
-        /// ¼ì²éµ±Ç°ÅäÖÃÎÄ¼ş
+        /// 
         /// </summary>
-        private static void CheckConfig()
+        /// <returns></returns>
+        internal static JsonSerializerOptions CreateJsonSerializerOptions()
         {
-            string filePath = Util.GetConfigFilePath();
-            if (!File.Exists(filePath))
+            return new JsonSerializerOptions
             {
-                throw new KernelErrorException("ÅäÖÃÎÄ¼şÈ±Ê§£¡", KernelErrorType.Other);
-            }
-
-            XmlDocument xmlDoc = new XmlDocument();
-            xmlDoc.Load(filePath);
+                PropertyNameCaseInsensitive = true,
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
         }
 
         /// <summary>
-        /// ¼ì²é¸ø¶¨µÄÅäÖÃÎÄ¼şÄÚÈİ
+        /// 
         /// </summary>
-        /// <param name="xml"></param>
-        internal static void CheckConfig(string xml)
+        /// <returns></returns>
+        internal static string GetConfigFilePath()
         {
-            XmlDocument xmlDoc = new XmlDocument();
-            xmlDoc.LoadXml(xml);
-            XmlElement root = xmlDoc.DocumentElement;
+            return Path.Combine(Util.GetBaseDirectory(), "appsettings.json");
+        }
 
-            if (root == null)
+        /// <summary>
+        /// æ£€æŸ¥å½“å‰é…ç½®æ–‡ä»¶
+        /// </summary>
+        private static void CheckConfig()
+        {
+            string filePath = GetConfigFilePath();
+            if (!File.Exists(filePath))
             {
-                throw new ValidatingException("ÅäÖÃÎÄ¼ş¸ñÊ½Òì³££ºÃ»ÓĞ¸ù½Úµã£¡");
+                throw new KernelErrorException("é…ç½®æ–‡ä»¶ç¼ºå¤±ï¼", KernelErrorType.Other);
             }
 
-            if (root.Name != "configuration")
-            {
-                throw new ValidatingException("ÅäÖÃÎÄ¼ş¸ñÊ½Òì³££º¸ù½Úµã²»ÊÇÆÚÍûµÄconfiguration£¡");
-            }
+            CheckConfig(File.ReadAllText(filePath));
+        }
 
-            XmlElement configSections = (XmlElement)root.SelectSingleNode("configSections");
-            foreach(XmlElement configSection in configSections.SelectNodes("section"))
+        /// <summary>
+        /// æ£€æŸ¥ç»™å®šçš„é…ç½®æ–‡ä»¶å†…å®¹
+        /// </summary>
+        /// <param name="jsonString"></param>
+        internal static void CheckConfig(string jsonString)
+        {
+            var options = new JsonDocumentOptions
             {
-                string name = configSection.GetAttribute("name");
-                XmlElement section = (XmlElement)root.SelectSingleNode(name);
-                if (section == null)
-                {
-                    throw new ValidatingException($"ÅäÖÃÎÄ¼ş¸ñÊ½Òì³££ºÈ±ÉÙ{name}ÅäÖÃ½Ú£¡");
-                }
-            }
+                CommentHandling = JsonCommentHandling.Skip,
+                AllowTrailingCommas = true
+            };
+            JsonObject jsonRoot = JsonNode.Parse(jsonString, documentOptions: options).AsObject();
+
+            jsonRoot["Ea"].AsObject();
+            jsonRoot["Ea.Data"].AsObject();
+            jsonRoot["Ea.FileStoring"].AsObject();
+            jsonRoot["Ea.Web"].AsObject();
         }
 
         /// <summary>
@@ -320,7 +354,7 @@ namespace Ea.Web
                 {
                     var hashSet = new HashSet<string>();
 
-                    // ³¤Ğ§
+                    // é•¿æ•ˆ
                     foreach (DiagnosisAccess diagnosisAccess in GetAllDiagnosisAccesses())
                     {
                         hashSet.Add(diagnosisAccess.Ip.ToString());
@@ -375,7 +409,7 @@ namespace Ea.Web
 
 
         /// <summary>
-        /// ÊÇ·ñÊÇÕï¶ÏIP
+        /// æ˜¯å¦æ˜¯è¯Šæ–­IP
         /// </summary>
         /// <param name="address"></param>
         /// <returns></returns>
@@ -389,27 +423,30 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ¼ÓÈëÖ¸¶¨IPµØÖ·µ½Õï¶ÏIPÖĞ
+        /// åŠ å…¥æŒ‡å®šIPåœ°å€åˆ°è¯Šæ–­IPä¸­
         /// </summary>
         /// <param name="address"></param>
         /// <param name="comment"></param>
         internal static void AddDiagnosisAccess(IPAddress address, string comment)
         {
-            string filePath = Util.GetConfigFilePath();
+            string filePath = GetConfigFilePath();
             if (File.Exists(filePath))
             {
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.Load(filePath);
+                var documentOptions = new JsonDocumentOptions
+                {
+                    CommentHandling = JsonCommentHandling.Skip,
+                    AllowTrailingCommas = true
+                };
+                JsonObject jsonRoot = JsonNode.Parse(File.ReadAllText(filePath), documentOptions: documentOptions).AsObject();
 
-                XmlElement authenticationElement = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME)
-                    .SelectSingleNode(nameof(EaConfigurationSection.Authentication));
-                IEnumerable<DiagnosisAccess> diagnosisAccesses = AuthenticationProperties.AddDiagnosisAccess(authenticationElement, address, comment);
+                JsonObject jsonAuthentication = jsonRoot[EaConfigurationSection.SECTION_NAME][nameof(EaConfigurationSection.Authentication)].AsObject();
+                IEnumerable<DiagnosisAccess> diagnosisAccesses = AuthenticationProperties.AddDiagnosisAccess(jsonAuthentication, address, comment);
 
-                // ±£´æµ½ÅäÖÃÎÄ¼ş
-                File.WriteAllText(filePath, XmlUtil.Format(xmlDoc, 2));
+                // ä¿å­˜åˆ°é…ç½®æ–‡ä»¶
+                File.WriteAllText(filePath, JsonSerializer.Serialize(jsonRoot, Program.CreateJsonSerializerOptions()));
             }
 
-            // Í¬²½±£´æµ½Õï¶ÏIPÎÄ¼ş£¬È·±£ÊµÊ±ÉúĞ§
+            // åŒæ­¥ä¿å­˜åˆ°è¯Šæ–­IPæ–‡ä»¶ï¼Œç¡®ä¿å®æ—¶ç”Ÿæ•ˆ
             List<string> ipsList = new List<string>();
             if (File.Exists(DIAGNOSIS_ACCESS_WHITELIST))
             {
@@ -431,21 +468,24 @@ namespace Ea.Web
         /// <param name="address"></param>
         internal static void DeleteDiagnosisAccess(IPAddress address)
         {
-            string filePath = Util.GetConfigFilePath();
+            string filePath = GetConfigFilePath();
             if (File.Exists(filePath))
             {
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.Load(filePath);
+                var documentOptions = new JsonDocumentOptions
+                {
+                    CommentHandling = JsonCommentHandling.Skip,
+                    AllowTrailingCommas = true
+                };
+                JsonObject jsonRoot = JsonNode.Parse(File.ReadAllText(filePath), documentOptions: documentOptions).AsObject();
 
-                XmlElement authenticationElement = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME)
-                    .SelectSingleNode(nameof(EaConfigurationSection.Authentication));
-                AuthenticationProperties.DeleteDiagnosisAccess(authenticationElement, address);
+                JsonObject jsonAuthentication = jsonRoot[EaConfigurationSection.SECTION_NAME][nameof(EaConfigurationSection.Authentication)].AsObject();
+                AuthenticationProperties.DeleteDiagnosisAccess(jsonAuthentication, address);
 
-                // ±£´æµ½ÅäÖÃÎÄ¼ş
-                File.WriteAllText(filePath, XmlUtil.Format(xmlDoc, 2));
+                // ä¿å­˜åˆ°é…ç½®æ–‡ä»¶
+                File.WriteAllText(filePath, JsonSerializer.Serialize(jsonRoot, Program.CreateJsonSerializerOptions()));
             }
 
-            // Í¬²½±£´æµ½Õï¶ÏIPÎÄ¼ş£¬È·±£ÊµÊ±ÉúĞ§
+            // åŒæ­¥ä¿å­˜åˆ°è¯Šæ–­IPæ–‡ä»¶ï¼Œç¡®ä¿å®æ—¶ç”Ÿæ•ˆ
             if (File.Exists(DIAGNOSIS_ACCESS_WHITELIST))
             {
                 string ips = File.ReadAllText(DIAGNOSIS_ACCESS_WHITELIST);
@@ -458,26 +498,29 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// »ñÈ¡configÎÄ¼şÖĞµÄÕï¶Ï°×Ãûµ¥
+        /// è·å–configæ–‡ä»¶ä¸­çš„è¯Šæ–­ç™½åå•
         /// </summary>
         /// <returns></returns>
         internal static IEnumerable<DiagnosisAccess> GetAllDiagnosisAccesses()
         {
-            string filePath = Util.GetConfigFilePath();
+            string filePath = GetConfigFilePath();
             if (File.Exists(filePath))
             {
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.Load(filePath);
+                var documentOptions = new JsonDocumentOptions
+                {
+                    CommentHandling = JsonCommentHandling.Skip,
+                    AllowTrailingCommas = true
+                };
+                JsonObject jsonRoot = JsonNode.Parse(File.ReadAllText(filePath), documentOptions: documentOptions).AsObject();
 
-                XmlElement authenticationElement = (XmlElement)xmlDoc.DocumentElement.SelectSingleNode(EaConfigurationSection.SECTION_NAME)
-                    .SelectSingleNode(nameof(EaConfigurationSection.Authentication));
-                return AuthenticationProperties.GetAllDiagnosisAccesses(authenticationElement);
+                JsonObject jsonAuthentication = jsonRoot[EaConfigurationSection.SECTION_NAME][nameof(EaConfigurationSection.Authentication)].AsObject();
+                return AuthenticationProperties.GetAllDiagnosisAccesses(jsonAuthentication);
             }
             return new List<DiagnosisAccess>();
         }
 
         /// <summary>
-        /// ¼ÓÈëºÚÃûµ¥£¬²¢¼ÆÊı
+        /// åŠ å…¥é»‘åå•ï¼Œå¹¶è®¡æ•°
         /// </summary>
         /// <param name="address"></param>
         internal static void AddBlacklist(IPAddress address)
@@ -531,7 +574,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// »ñÈ¡Õï¶ÏÂë³¢ÊÔ´ÎÊı
+        /// è·å–è¯Šæ–­ç å°è¯•æ¬¡æ•°
         /// </summary>
         /// <returns></returns>
         internal static int GetDiagnosisCodeTryCount()
@@ -554,7 +597,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ÀÛ¼ÓÕï¶ÏÂë³¢ÊÔ´ÎÊı
+        /// ç´¯åŠ è¯Šæ–­ç å°è¯•æ¬¡æ•°
         /// </summary>
         internal static void AddDiagnosisCodeTryCount()
         {
@@ -580,7 +623,7 @@ namespace Ea.Web
         #endregion
 
         /// <summary>
-        /// ÒÑ¼ÓÔØ²å¼şHashÖµ
+        /// å·²åŠ è½½æ’ä»¶Hashå€¼
         /// </summary>
         public static string AddinsHash
         {

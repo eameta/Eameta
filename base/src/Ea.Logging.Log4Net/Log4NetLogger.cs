@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -125,8 +125,8 @@ namespace Ea.Logging.Log4Net
             loggingEvent.Properties[CommonPersistence.FIELD_PROCESS_ID] = Kernel.ProcessId;
             loggingEvent.Properties[CommonPersistence.FIELD_KERNEL_ID] = logContext.KernelId;
             loggingEvent.Properties[LogPersistence.FIELD_THREAD_RUN_ID] = logContext.ThreadRunId;
-            loggingEvent.Properties[CommonPersistence.FIELD_TRACE_ID] = logContext.TraceId;
-            loggingEvent.Properties[CommonPersistence.FIELD_SPAN_ID] = logContext.SpanId;
+            loggingEvent.Properties[CommonPersistence.PROPERTY_TRACE_ID] = logContext.TraceId;
+            loggingEvent.Properties[CommonPersistence.PROPERTY_SPAN_ID] = logContext.SpanId;
             loggingEvent.Properties[LogPersistence.FIELD_IP_ADDRESS] = logContext.IpAddress?.ToString();
             loggingEvent.Properties[LogPersistence.FIELD_HTTP_STATUS_CODE] = logContext.HttpStatusCode;
             loggingEvent.Properties[LogPersistence.FIELD_RESPONDER_MOLD_ID] = logContext.ResponderMoldId;
@@ -137,7 +137,7 @@ namespace Ea.Logging.Log4Net
 
             if (model != null)
             {
-                // ÓÅÏÈ²ÉÓÃÖ±½Ó´«ÈëµÄÔªÄ£ĞÍ
+                // ä¼˜å…ˆé‡‡ç”¨ç›´æ¥ä¼ å…¥çš„å…ƒæ¨¡å‹
                 loggingEvent.Properties[LogPersistence.FIELD_META_MODEL_SOURCE] = (int)MetaUtil.GetPrimary(model).MetaModelSource;
                 loggingEvent.Properties[LogPersistence.FIELD_META_MODEL_KEY] = MetaUtil.BuildKey(model);
             }
@@ -696,7 +696,7 @@ namespace Ea.Logging.Log4Net
 
         #endregion
 
-        #region ĞÔÄÜÏà¹Ø
+        #region æ€§èƒ½ç›¸å…³
 
         /// <summary>
         /// 
@@ -745,7 +745,7 @@ namespace Ea.Logging.Log4Net
 
         #endregion
 
-        #region ¸ú×Ù
+        #region è·Ÿè¸ª
 
         /// <summary>
         /// 
@@ -822,10 +822,10 @@ namespace Ea.Logging.Log4Net
 
         #endregion
 
-        #region Êı¾İ²Ù×İ£¬¼´Êı¾İµÄÔöÉ¾¸Ä
+        #region æ•°æ®æ“çºµï¼Œå³æ•°æ®çš„å¢åˆ æ”¹
 
         /// <summary>
-        /// Êı¾İ²Ù×İ£¬¼´Êı¾İµÄÔöÉ¾¸Ä
+        /// æ•°æ®æ“çºµï¼Œå³æ•°æ®çš„å¢åˆ æ”¹
         /// </summary>
         /// <param name="dataKey"></param>
         /// <param name="dataStatus"></param>
@@ -839,7 +839,7 @@ namespace Ea.Logging.Log4Net
             loggingEvent.Properties[DmPersistence.FIELD_DATA_STATUS] = (int)dataStatus;
             loggingEvent.Properties[DmPersistence.FIELD_DETAIL] = detail ?? String.Empty;
 
-            // TODO: ÁÙÊ±¼ÇÂ¼Ò»ÏÂ£¬ÒÔºóÉ¾³ı
+            // TODO: ä¸´æ—¶è®°å½•ä¸€ä¸‹ï¼Œä»¥ååˆ é™¤
             //if (dataKey.EntitySn == 0)
             //{
                 StackTrace stackTrace = new StackTrace(true);
@@ -859,7 +859,7 @@ namespace Ea.Logging.Log4Net
             get { return LogContext.Current; }
         }
 
-        #region ¹¤¾ßÀà - ÈÕÖ¾µÈ¼¶
+        #region å·¥å…·ç±» - æ—¥å¿—ç­‰çº§
 
         /// <summary>
         /// 

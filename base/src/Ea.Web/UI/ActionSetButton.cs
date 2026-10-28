@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -22,7 +22,7 @@ using Ea.Xml;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// ¶¯×÷¼¯°´Å¥£¬Ìá½»Ê±Ö´ĞĞ´ÓÉÏÏÂÎÄÊÕ¼¯µÄ¶¯×÷ĞòÁĞ
+    /// åŠ¨ä½œé›†æŒ‰é’®ï¼Œæäº¤æ—¶æ‰§è¡Œä»ä¸Šä¸‹æ–‡æ”¶é›†çš„åŠ¨ä½œåºåˆ—
     /// </summary>
     [XmlSerializable]
     [Children]
@@ -34,7 +34,7 @@ namespace Ea.Web.UI
         ActionSet actionSet;
 
         /// <summary>
-        /// ¶¯×÷¼¯
+        /// åŠ¨ä½œé›†
         /// </summary>
         public ActionSet ActionSet
         {
@@ -54,7 +54,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÆôÓÃÊÂÎñ
+        /// å¯ç”¨äº‹åŠ¡
         /// </summary>
         [XmlIgnoreValue(true)]
         public bool TransactionEnable
@@ -64,7 +64,7 @@ namespace Ea.Web.UI
         } = true;
 
         /// <summary>
-        /// ¸üĞÂ¿Í»§¶ËÊı¾İµº
+        /// æ›´æ–°å®¢æˆ·ç«¯æ•°æ®å²›
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool UpdateClientIsland
@@ -74,7 +74,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¸üĞÂÄ¸´°¿Ú¿Í»§¶ËÊı¾İµº
+        /// æ›´æ–°æ¯çª—å£å®¢æˆ·ç«¯æ•°æ®å²›
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool UpdateOpenerClientIsland
@@ -84,7 +84,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »Ø·¢ÊÂ¼ş´¦Àíºóµ÷ÓÃ
+        /// å›å‘äº‹ä»¶å¤„ç†åè°ƒç”¨
         /// </summary>
         /// <param name="eventArgument"></param>
         protected override sealed void OnPostBackEventRaised(string eventArgument)
@@ -98,8 +98,8 @@ namespace Ea.Web.UI
                 ExpressionContext expressionContext = CreateExpressionContext();
                 if (TransactionEnable)
                 {
-                    // ÊÂÎñ·½Ê½
-                    Transact($"Ö´ĞĞ{GetString(GetType())}Ìá½»£º{GetDesigningDisplayName(RunningContext)}¡£", trc => ActionSet.Execute(trc, expressionContext));
+                    // äº‹åŠ¡æ–¹å¼
+                    Transact($"æ‰§è¡Œ{GetString(GetType())}æäº¤ï¼š{GetDesigningDisplayName(RunningContext)}ã€‚", trc => ActionSet.Execute(trc, expressionContext));
                 }
                 else
                 {
@@ -109,7 +109,7 @@ namespace Ea.Web.UI
                 batcher.Commit();
             }
 
-            // »ñÈ¡Êı¾İµºµÄËùÓĞ±ä»¯
+            // è·å–æ•°æ®å²›çš„æ‰€æœ‰å˜åŒ–
             if (UpdateClientIsland)
             {
                 IslandSyncResult result = new IslandSyncResult(RunningContext, (IDataIslandTransaction)RunningContext.GetDataIsland(), null, null);

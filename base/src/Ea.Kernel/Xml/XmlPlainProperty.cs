@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -56,7 +56,7 @@ namespace Ea.Xml
         /// <param name="serializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal override void Serialize(Kernel kernel, JsonSerializer serializer, JsonDictionary json, object instance)
+        internal override void Serialize(Kernel kernel, JsonSerializer serializer, JsonObject json, object instance)
         {
             if (instance == null)
             {
@@ -87,11 +87,11 @@ namespace Ea.Xml
             {
                 if (JsonValue.IsSupport(DataType))
                 {
-                    json.Add(Name, instance);
+                    json.AddValue(Name, instance);
                 }
                 else
                 {
-                    json.Add(Name, kernel.Plain.Serialize(instance));
+                    json.AddValue(Name, kernel.Plain.Serialize(instance));
                 }
             }
         }
@@ -115,11 +115,11 @@ namespace Ea.Xml
         /// <param name="deserializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal override void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonObject json, object instance)
+        internal override void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonNode json, object instance)
         {
             if (json is JsonValue)
             {
-                object jsonValue = json.As<JsonValue>().Value;
+                object jsonValue = json.AsValue().Value;
                 if (jsonValue == null)
                 {
                     return;

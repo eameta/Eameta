@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
 using Ea.Data;
 using Ea.Expressive;
 using System;
@@ -32,6 +33,24 @@ namespace Ea.Authentication
         /// 登录账号主键表达式
         /// </summary>
         public Expression LoginableId
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string ClientKey
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Expression AppendixKey
         {
             get;
             set;
@@ -72,8 +91,11 @@ namespace Ea.Authentication
         protected override void ExecuteImpl(IRunningContext runningContext, ExpressionContext expressionContext)
         {
             Comb loginableId = LoginableId.Evaluate<Comb>(runningContext, expressionContext);
-            IClient client = null;
-            Identity identity = runningContext.Service<IIdentityService>().EnsureByLoginable(runningContext, client, loginableId);
+            IClient client = ClientManager.GetInstance(runningContext.Kernel).Get(ClientKey);
+            string appendixKey = AppendixKey.Evaluate<string>(runningContext, expressionContext);
+
+            Identity identity = runningContext.Service<IIdentityService>()
+                .Login(runningContext, loginableId, client, appendixKey, true, false, Principal.Current.Identity.Ip, false);
 
             expressionContext = new ExpressionContext(expressionContext, ExpressionResource);
             expressionContext.Parameters.Set(IdentityId.GlobalName, identity.Id);

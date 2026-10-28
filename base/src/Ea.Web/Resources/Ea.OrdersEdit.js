@@ -1,4 +1,4 @@
-﻿/**
+/**
 逻辑表达式友好编辑控件
 @namespace Ea
 @class Ea.OrdersEdit
@@ -16,14 +16,14 @@
 **/
 Ea.OrdersEdit = function (handlerName, valueInputId, expressionResource, options) {
     window[handlerName] = this;
-    var valueInput = $('#' + valueInputId);
+    let valueInput = $('#' + valueInputId);
 
     /**
     弹出表达式编辑窗口。
     @method edit
     **/
     this.edit = function () {
-        var url = Ea.$.ordersEditUrl + '?' + $.param({ r: expressionResource, e: valueInput.val(), c: handlerName });
+        let url = Ea.$.ordersEditUrl + '?' + $.param({ r: expressionResource, e: valueInput.val(), c: handlerName });
         Ea.modalTop(url, 'Large');
     };
 
@@ -50,8 +50,8 @@ Ea.OrdersEdit.toggleShortcutSelect = function (value, plainInputId) {
  */
 Ea.OrdersEdit.Page = function (operationPanelContainerId, actionInputId, expressionResource) {
 
-    var operationPanelContainer = $('#' + operationPanelContainerId);
-    var actionInput = $('#' + actionInputId);
+    let operationPanelContainer = $('#' + operationPanelContainerId);
+    let actionInput = $('#' + actionInputId);
 
     // 插入表达式到当前位置
     function insert(expression, direction) {
@@ -59,7 +59,7 @@ Ea.OrdersEdit.Page = function (operationPanelContainerId, actionInputId, express
         Ea.pb(actionInputId);
     }
 
-    var addModal = new Ea.OrdersEdit.AddModal(expressionResource, insert);
+    let addModal = new Ea.OrdersEdit.AddModal(expressionResource, insert);
 
     // 插入与表达式按钮
     $('<button type="button" class="btn btn-primary btn-sm">新增排序项</button>')
@@ -73,7 +73,7 @@ Ea.OrdersEdit.Page = function (operationPanelContainerId, actionInputId, express
  * 新增条件表达式模式窗口
  */
 Ea.OrdersEdit.AddModal = function (expressionResource, insertHandler) {
-    var tabs = $('<div/>');
+    let tabs = $('<div/>');
 
     // 插入表达式到指定位置
     function insert(expression, direction) {
@@ -81,16 +81,16 @@ Ea.OrdersEdit.AddModal = function (expressionResource, insertHandler) {
     }
 
     // 标签区
-    var ul = $('<ul class="nav nav-tabs"/>').appendTo(tabs);
+    let ul = $('<ul class="nav nav-tabs"/>').appendTo(tabs);
     // 内容区
-    var tabContent = $('<div class="tab-content"/>').appendTo(tabs);
+    let tabContent = $('<div class="tab-content"/>').appendTo(tabs);
 
     Ea.OrdersEdit.BentityTab(ul, tabContent, true, expressionResource, insert);
     Ea.OrdersEdit.PlainTab(ul, tabContent, false, insert);
 
-    var modal = $('<div class="modal hide"/>');
-    var modalDialog = $('<div class="modal-dialog"/>').appendTo(modal);
-    var modalContent = $('<div class="modal-content"/>').appendTo(modalDialog);
+    let modal = $('<div class="modal hide"/>');
+    let modalDialog = $('<div class="modal-dialog"/>').appendTo(modal);
+    let modalContent = $('<div class="modal-content"/>').appendTo(modalDialog);
     Ea.setModalSize(modalDialog, 'Middle');
 
     // header
@@ -124,18 +124,18 @@ Ea.OrdersEdit.BentityTab = function (ul, tabContent, isActived, expressionResour
         }))
         .appendTo(ul);
 
-    var pane = $('<div class="tab-pane' + (isActived ? ' active' : '') + '" id="bentitytab">');
+    let pane = $('<div class="tab-pane' + (isActived ? ' active' : '') + '" id="bentitytab">');
 
-    var formPanel = $('<div class="mb-3">').appendTo(pane);
+    let formPanel = $('<div class="mb-3">').appendTo(pane);
 
     // 数据源前缀（表单）选择
-    var sourcePrefixSelect;
+    let sourcePrefixSelect;
     $('<div class="mb-3">')
         .append($('<label>', { 'class': 'form-label', text: '表单' }))
         .append(sourcePrefixSelect = $('<select>', {
             'class': 'form-select',
             change: function () {
-                var value = $.parseJSON($(this).val());
+                let value = $.parseJSON($(this).val());
                 refresh(value[0], value[1]);
             }
         }))
@@ -148,19 +148,19 @@ Ea.OrdersEdit.BentityTab = function (ul, tabContent, isActived, expressionResour
     });
 
     // 关系前缀（关联）选择
-    var joinPrefixSelect;
+    let joinPrefixSelect;
     $('<div class="mb-3">')
         .append($('<label>', { 'class': 'form-label', text: '关联关系' }))
         .append(joinPrefixSelect = $('<select>', {
             'class': 'form-select',
             change: function () {
-                var variableSource = $.parseJSON(sourcePrefixSelect.val());
+                let variableSource = $.parseJSON(sourcePrefixSelect.val());
                 refresh(variableSource[0], variableSource[1], joinPrefixSelect.val());
             }
         }))
         .appendTo(formPanel);
     function refreshJoins(joins) {
-        //Ea.log('refreshJoins');
+        //log.debug('refreshJoins');
         Ea.Select.add(joinPrefixSelect, '', '');
         if (joins)
             $.each(joins, function (i, join) {
@@ -169,7 +169,7 @@ Ea.OrdersEdit.BentityTab = function (ul, tabContent, isActived, expressionResour
     }
 
     // 字段选择
-    var bfieldSelect;
+    let bfieldSelect;
     $('<div class="mb-3">')
         .append($('<label>', { 'class': 'form-label', text: '字段' }))
         .append(bfieldSelect = $('<select>', {
@@ -177,7 +177,7 @@ Ea.OrdersEdit.BentityTab = function (ul, tabContent, isActived, expressionResour
         }))
         .appendTo(formPanel);
     function refreshBfields(bfields) {
-        //Ea.log(bfields);
+        //log.debug(bfields);
         bfieldSelect.empty();
         if (!bfields) return;
 
@@ -186,7 +186,7 @@ Ea.OrdersEdit.BentityTab = function (ul, tabContent, isActived, expressionResour
         });
     }
 
-    var defaultInfo = expressionResource['default'];
+    let defaultInfo = expressionResource['default'];
     if (defaultInfo) {
         refreshJoins(defaultInfo.joins);
         refreshBfields(defaultInfo.bfields);
@@ -194,7 +194,7 @@ Ea.OrdersEdit.BentityTab = function (ul, tabContent, isActived, expressionResour
 
     // 刷新选择项
     function refresh(sourcePrefix, entityName, joinPrefix) {
-        var url = Ea.$.Expressive.ordersUrl;
+        let url = Ea.$.Expressive.ordersUrl;
         if (joinPrefix || joinPrefix === '') url += '?' + $.param({ 'SourcePrefix': sourcePrefix, 'Entity': entityName, 'JoinPrefix': joinPrefix });
         else url += '?' + $.param({ 'SourcePrefix': sourcePrefix, 'Entity': entityName });
         $.ajax({
@@ -214,7 +214,7 @@ Ea.OrdersEdit.BentityTab = function (ul, tabContent, isActived, expressionResour
     }
 
     // 加入按钮
-    var buttons = $('<div class="text-center">').appendTo(pane);
+    let buttons = $('<div class="text-center">').appendTo(pane);
     $('<button>', {
         type: 'button',
         'class': 'btn btn-primary mx-2',
@@ -249,12 +249,12 @@ Ea.OrdersEdit.PlainTab = function (ul, tabContent, isActived, insertHandler) {
         }))
         .appendTo(ul);
 
-    var pane = $('<div class="tab-pane' + (isActived ? ' active' : '') + '" id="plaintab">');
+    let pane = $('<div class="tab-pane' + (isActived ? ' active' : '') + '" id="plaintab">');
 
-    var textarea = $('<textarea style="height:230px;width:100%">').appendTo($('<div class="textarea-container">').appendTo(pane));
+    let textarea = $('<textarea style="height:230px;width:100%">').appendTo($('<div class="textarea-container">').appendTo(pane));
 
     // 加入按钮
-    var buttons = $('<div class="text-center">').appendTo(pane);
+    let buttons = $('<div class="text-center">').appendTo(pane);
     $('<button>', {
         type: 'button',
         'class': 'btn btn-primary mx-2',

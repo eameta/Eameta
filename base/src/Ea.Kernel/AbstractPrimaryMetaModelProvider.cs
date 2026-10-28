@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,10 +9,11 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Meta;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Ea.Meta;
+using System.Reflection;
 
 namespace Ea
 {
@@ -96,6 +97,27 @@ namespace Ea
         /// </summary>
         public abstract Type ServiceType { get; }
 
+        /// <summary>
+        /// 获取本地Id的最大值
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        int IPrimaryMetaModelProvider.GetMaxLocalId(IRunningContext runningContext)
+        {
+            if (!typeof(ILocalIdMetaModel).IsAssignableFrom(typeof(T)))
+            {
+                // 不支持本地Id
+                return -1;
+            }
+
+            int maxLocalId = 0;
+            foreach(ILocalIdMetaModel localIdMetaModel in ((IPrimaryMetaModelProvider)this).GetModels(runningContext))
+            {
+                maxLocalId = Math.Max(maxLocalId, localIdMetaModel.LocalId);
+            }
+            return maxLocalId;
+        }
+
         #region 获取全部模型
 
         /// <summary>
@@ -174,6 +196,60 @@ namespace Ea
             clone.Initialize(runningContext);
             return clone;
         }
+
+        #endregion
+
+        #region 模型小错误
+
+        /// <summary>
+        /// 是否有元模型需要修正
+        /// </summary>
+        /// <param name="runningContext"></param>
+        bool IPrimaryMetaModelProvider.HasIncorrect(IRunningContext runningContext)
+        {
+            foreach (IPrimaryMetaModel model in ((IPrimaryMetaModelProvider)this).GetModels(runningContext))
+            {
+                if (model.IsIncorrect)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        #region 修正元模型
+
+        /// <summary>
+        /// 修正元模型
+        /// </summary>
+        /// <param name="runningContext"></param>
+        void IPrimaryMetaModelProvider.Correct(IRunningContext runningContext)
+        {
+            List<IPrimaryMetaModel> unfixed = new List<IPrimaryMetaModel>();
+            foreach (T model in ((IPrimaryMetaModelProvider)this).GetModels(runningContext))
+            {
+                if (!model.IsIncorrect)
+                {
+                    continue;
+                }
+
+                if (model.Correct(runningContext))
+                {
+                    unfixed.Add(model);
+                }
+            }
+
+            runningContext.Transact($"修正{typeof(T).Name}的小错误", trc =>
+            {
+                foreach (T model in unfixed)
+                {
+                    trc.Execute(MetaUtil.CreateSetCommand(model));
+                }
+            });
+        }
+
+        #endregion
 
         #endregion
     }

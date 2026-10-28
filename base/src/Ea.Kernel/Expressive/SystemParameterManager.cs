@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -55,7 +55,7 @@ namespace Ea.Expressive
         /// <returns></returns>
         public bool TryGet(string name, out IParameter parameter)
         {
-            ArgumentValidation.CheckNull("name", name);
+            ArgumentValidation.CheckNull(nameof(name), name);
             return nameDictionary.TryGetValue(name, out parameter) || friendlyNameDictionary.TryGetValue(name, out parameter);
         }
 
@@ -66,7 +66,7 @@ namespace Ea.Expressive
         /// <returns></returns>
         public bool Contains(string name)
         {
-            ArgumentValidation.CheckNull("name", name);
+            ArgumentValidation.CheckNull(nameof(name), name);
             return nameDictionary.ContainsKey(name) || friendlyNameDictionary.ContainsKey(name);
         }
 
@@ -98,6 +98,5 @@ namespace Ea.Expressive
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             return kernel.ObjectPool.GetSingleton<SystemParameterManager>(delegate { return new SystemParameterManager(kernel); });
         }
-
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -28,7 +28,8 @@ namespace Ea.Web.Data.Field
     [SpecialParent(typeof(DynamicTable), true)]
     [ControlTag(ControlTag.Field, nameof(BfieldControlTag.DateTime))]
     [DataControlDescription(DataControlTargets.Edit | DataControlTargets.View, typeof(AbstractDateTimeBfield))]
-    public sealed class DynamicTableDateTimeBfieldColumn : DynamicTableBfieldColumn<AbstractDateTimeBfield>
+    [DataControlDescription(DataControlTargets.Edit | DataControlTargets.View, typeof(AbstractDateTimeOffsetHighBfield))]
+    public sealed class DynamicTableDateTimeBfieldColumn : DynamicTableBfieldColumn<AbstractFieldBfield>
     {
         /// <summary>
         /// 
@@ -44,14 +45,14 @@ namespace Ea.Web.Data.Field
         /// </summary>
         /// <param name="columnOptions"></param>
         /// <param name="bentityRuntimeAccess"></param>
-        protected override void BuildColumnOptions(JsonDictionary columnOptions, BentityRuntimeAccess bentityRuntimeAccess)
+        protected override void BuildColumnOptions(JsonObject columnOptions, BentityRuntimeAccess bentityRuntimeAccess)
         {
             base.BuildColumnOptions(columnOptions, bentityRuntimeAccess);
 
             JeDateUtil.ParseOptions(Bfield, out string format, out bool onClose);
-            columnOptions.Add("je", new JsonDictionary()
-                .Add("format", format)
-                .Add("onClose", onClose));
+            columnOptions.Add("je", new JsonObject()
+                .AddValue("format", format)
+                .AddValue("onClose", onClose));
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Expressive;
+using Ea.Meta;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -24,6 +25,9 @@ namespace Ea.Data.Filling;
 [GuidAttribute("8e589f03-9594-42cc-b313-25735f2523dc")] //039f588e9495cc42b31325735f2523dc
 public sealed class EdataCloneFillingItem : AbstractEdataToAnyFillingItem
 {
+    private HashSet<string> includesHashSet;
+    private HashSet<string> excludesHashSet;
+
     /// <summary>
     /// 是否包含所有字段
     /// </summary>
@@ -44,13 +48,9 @@ public sealed class EdataCloneFillingItem : AbstractEdataToAnyFillingItem
     }
 
     /// <summary>
-    /// 
+    /// 包含字段名集合（延迟构建）
     /// </summary>
-    private HashSet<string> IncludesHashSet
-    {
-        get;
-        set;
-    }
+    private HashSet<string> IncludesHashSet => includesHashSet ??= new(Includes ?? Array.Empty<string>());
 
     /// <summary>
     /// 排除字段名集合
@@ -62,12 +62,49 @@ public sealed class EdataCloneFillingItem : AbstractEdataToAnyFillingItem
     }
 
     /// <summary>
-    /// 
+    /// 排除字段名集合（延迟构建）
     /// </summary>
-    private HashSet<string> ExcludesHashSet
+    private HashSet<string> ExcludesHashSet => excludesHashSet ??= new(Excludes ?? Array.Empty<string>());
+
+    /// <summary>
+    /// 判断目标字段是否允许被克隆（运行时与设计器共用同一口径）
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="bfield"></param>
+    /// <returns></returns>
+    public static bool IsClonableField(IRunningContext runningContext, Bfield bfield)
     {
-        get;
-        set;
+        ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+        ArgumentValidation.CheckNull(nameof(bfield), bfield);
+
+        // 标识字段参与克隆会改写目标数据的标识
+        if (bfield is IdBfield || bfield is IntIdBfield)
+        {
+            return false;
+        }
+
+        // 自动字段和不可输入字段由平台或公式维护，不参与克隆
+        return !bfield.IsAuto && bfield.GetIsInputable(runningContext);
+    }
+
+    /// <summary>
+    /// 获取允许被克隆的目标字段（运行时与设计器共用同一口径）
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="targetBentity"></param>
+    /// <returns></returns>
+    public static IEnumerable<Bfield> GetClonableFields(IRunningContext runningContext, Bentity targetBentity)
+    {
+        ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+        ArgumentValidation.CheckNull(nameof(targetBentity), targetBentity);
+
+        foreach (Bfield bfield in targetBentity.Fields)
+        {
+            if (IsClonableField(runningContext, bfield))
+            {
+                yield return bfield;
+            }
+        }
     }
 
     /// <summary>
@@ -86,15 +123,29 @@ public sealed class EdataCloneFillingItem : AbstractEdataToAnyFillingItem
         }
 
         Edata target = expressionContext.VariableSources.Get<Edata>(runningContext, targetName);
+        CopyFields(runningContext, sourceData, target);
+    }
 
-        foreach (Bfield bfield in Parent.TargetBentity.Fields)
+    /// <summary>
+    /// 按可克隆字段把来源数据的值复制到目标数据
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="sourceData"></param>
+    /// <param name="target"></param>
+    internal void CopyFields(IRunningContext runningContext, Edata sourceData, Edata target)
+    {
+        ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+        ArgumentValidation.CheckNull(nameof(sourceData), sourceData);
+        ArgumentValidation.CheckNull(nameof(target), target);
+
+        foreach (Bfield bfield in GetClonableFields(runningContext, Parent.TargetBentity))
         {
-            if (IsExclusive(bfield.Name))
+            if (IsExclusive(bfield))
             {
                 continue;
             }
 
-            foreach(EntityField entityField in bfield.EntityFields)
+            foreach (EntityField entityField in bfield.EntityFields)
             {
                 target[entityField.Index] = sourceData[entityField.Index];
             }
@@ -110,9 +161,22 @@ public sealed class EdataCloneFillingItem : AbstractEdataToAnyFillingItem
     protected override void Empty(IRunningContext runningContext, ExpressionContext expressionContext, string targetName)
     {
         Edata target = expressionContext.VariableSources.Get<Edata>(runningContext, targetName);
-        foreach (Bfield bfield in Parent.TargetBentity.Fields)
+        EmptyFields(runningContext, target);
+    }
+
+    /// <summary>
+    /// 按可克隆字段清空目标数据
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="target"></param>
+    internal void EmptyFields(IRunningContext runningContext, Edata target)
+    {
+        ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+        ArgumentValidation.CheckNull(nameof(target), target);
+
+        foreach (Bfield bfield in GetClonableFields(runningContext, Parent.TargetBentity))
         {
-            if (IsExclusive(bfield.Name))
+            if (IsExclusive(bfield))
             {
                 continue;
             }
@@ -121,31 +185,20 @@ public sealed class EdataCloneFillingItem : AbstractEdataToAnyFillingItem
     }
 
     /// <summary>
-    /// 
+    /// 判断目标字段是否被排除在克隆之外
     /// </summary>
-    /// <param name="bfieldName"></param>
+    /// <param name="bfield"></param>
     /// <returns></returns>
-    private bool IsExclusive(string bfieldName)
+    private bool IsExclusive(Bfield bfield)
     {
         if (IsIncludeAll)
         {
-            return ExcludesHashSet.Contains(bfieldName);
+            return ExcludesHashSet.Contains(bfield.Name);
         }
         else
         {
-            return !IncludesHashSet.Contains(bfieldName);
+            return !IncludesHashSet.Contains(bfield.Name);
         }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="runningContext"></param>
-    protected override void Initialize(IRunningContext runningContext)
-    {
-        base.Initialize(runningContext);
-
-        ExcludesHashSet = Excludes == null ? new() : new(Excludes);
     }
 
     /// <summary>
@@ -174,4 +227,33 @@ public sealed class EdataCloneFillingItem : AbstractEdataToAnyFillingItem
     {
         return $"{GetSourceDesigningPrompt(runningContext)} → {Parent.TargetBentity.GetDesigningDisplayName(runningContext)}";
     }
+
+    #region 分析模型的依赖情况
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="targetModel"></param>
+    /// <returns></returns>
+    protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+    {
+        (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+        if (level == MetaModelDependentLevel.Strong)
+        {
+            return (level, model);
+        }
+
+        // 包含/排除字段清单中列出的字段被删除后，仅需调整清单即可解除依赖，属可断开依赖
+        if (targetModel is Bfield bfield && bfield.Parent != null && Parent?.TargetBentity != null
+            && bfield.Parent.EntityName == Parent.TargetBentity.EntityName
+            && (IncludesHashSet.Contains(bfield.Name) || ExcludesHashSet.Contains(bfield.Name)))
+        {
+            return (MetaModelDependentLevel.Breakable, this);
+        }
+
+        return (level, model);
+    }
+
+    #endregion
 }

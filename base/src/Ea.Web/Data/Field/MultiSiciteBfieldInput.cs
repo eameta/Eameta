@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -89,7 +89,7 @@ public sealed class MultiSiciteBfieldInput: AbstractBfieldHtmlElementControl<Mul
             string token = inquiry.GetToken(RunningContext, siciteDataKey) ?? siciteDataKey.ToString();
             initialJson.Add(new JsonArray().Add(siciteDataKey.ToString()).Add(token));
         }
-        valueInput.InitialValue = initialJson.ToString();
+        valueInput.InitialValue = initialJson.ToJsonString();
 
         if (MultiSiciteBfieldMultiplePickerPopup.TryGetResponder(RunningContext, Bfield, out Responder responder))
         {
@@ -113,7 +113,7 @@ public sealed class MultiSiciteBfieldInput: AbstractBfieldHtmlElementControl<Mul
         JsonArray currentJsons;
         if (valueInput.TryGetPostBackValue(out string jsonString))
         {
-            currentJsons = JsonObject.Deserialize(jsonString).As<JsonArray>();
+            currentJsons = JsonNode.Parse(jsonString).AsArray();
         }
         else
         {
@@ -123,7 +123,7 @@ public sealed class MultiSiciteBfieldInput: AbstractBfieldHtmlElementControl<Mul
         HashSet<DataKey> siciteDataKeys = new HashSet<DataKey>();
         foreach (JsonArray currentJson in currentJsons)
         {
-            DataKey siciteDataKey = Plain.DeserializeDataKey((string)currentJson[0].As<JsonValue>().Value);
+            DataKey siciteDataKey = Plain.DeserializeDataKey((string)currentJson[0].AsValue().Value);
             siciteDataKeys.Add(siciteDataKey);
             if (!childDataDict.ContainsKey(siciteDataKey))
             {

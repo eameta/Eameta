@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,7 +24,7 @@ namespace Ea.Data.Expressive
     internal sealed class VariableExpressionSqlAdapter : AbstractExpressionSqlAdapter
     {
         /// <summary>
-        /// »ñÈ¡»ù´¡Êı¾İÀàĞÍ
+        /// è·å–åŸºç¡€æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -34,10 +34,10 @@ namespace Ea.Data.Expressive
         {
             VariableName variableName = new VariableName(((VariableExpression) expression).Name);
 
-            // Çø±ğ´¦Àí²éÑ¯Á¿ºÍ±äÁ¿
+            // åŒºåˆ«å¤„ç†æŸ¥è¯¢é‡å’Œå˜é‡
             if (!criteria.ExpressionContext.Resource.Queriables.Contains(variableName.SourcePrefix))
             {
-                // °´±äÁ¿´¦Àí
+                // æŒ‰å˜é‡å¤„ç†
                 string variableEntityName = criteria.ExpressionContext.Resource.Variables.Get(variableName.SourcePrefix).GetSpec<Entity>().Name;
                 return factory.EntityConfigurator.Get(variableEntityName).Fields[variableName.FieldName].DataType;
             }
@@ -45,34 +45,34 @@ namespace Ea.Data.Expressive
             ICriteria ownerCriteria;
             EntityVariable.ParseField(factory, criteria, variableName, out ownerCriteria);
 
-            // Ö÷²éÑ¯½Ó¿Ú »ò Join×Ó²éÑ¯½Ó¿Ú£¬Ö±½Ó»ñÈ¡ÊµÌå×Ö¶ÎµÄÊı¾İÀàĞÍ
+            // ä¸»æŸ¥è¯¢æ¥å£ æˆ– Joinå­æŸ¥è¯¢æ¥å£ï¼Œç›´æ¥è·å–å®ä½“å­—æ®µçš„æ•°æ®ç±»å‹
             if (!String.IsNullOrEmpty(ownerCriteria.EntityName))
             {
                 EntityPersister persister = ((DaoFactoryImpl) factory).GetPersister(ownerCriteria.EntityName);
                 return persister.Entity.Fields[variableName.FieldName].DataType;
             }
 
-            // Join×Ó²éÑ¯µÄÄÚÇ¶²éÑ¯£¬È¥ÄÚÇ¶²éÑ¯µÄÑ¡ÇøÏîÊı¾İÀàĞÍ
+            // Joinå­æŸ¥è¯¢çš„å†…åµŒæŸ¥è¯¢ï¼Œå»å†…åµŒæŸ¥è¯¢çš„é€‰åŒºé¡¹æ•°æ®ç±»å‹
             if (ownerCriteria is IJoinCriteria && ((IJoinCriteria) ownerCriteria).InbuiltCriteria != null)
             {
                 CriteriaImpl inbuiltCriteria = (CriteriaImpl) ((IJoinCriteria) ownerCriteria).InbuiltCriteria;
-                // ¶ÔÓÚÄÚÇ¶²éÑ¯£¬ÕâÀïµÄFieldNameÊÇAlias£¬¶ø²»ÊÇÊµ¼ÊµÄ×Ö¶Î
+                // å¯¹äºå†…åµŒæŸ¥è¯¢ï¼Œè¿™é‡Œçš„FieldNameæ˜¯Aliasï¼Œè€Œä¸æ˜¯å®é™…çš„å­—æ®µ
                 return inbuiltCriteria.SelectList[variableName.FieldName].DataType;
             }
 
-            // Ö÷²éÑ¯µÄÄÚÇ¶²éÑ¯£¬È¡ÄÚÇ¶²éÑ¯½Ó¿ÚµÄÑ¡ÇøÏîÊı¾İÀàĞÍ
+            // ä¸»æŸ¥è¯¢çš„å†…åµŒæŸ¥è¯¢ï¼Œå–å†…åµŒæŸ¥è¯¢æ¥å£çš„é€‰åŒºé¡¹æ•°æ®ç±»å‹
             if (criteria is CriteriaImpl && ((CriteriaImpl) criteria).InbuiltCriteria != null)
             {
-                // ¶ÔÓÚÄÚÇ¶²éÑ¯£¬ÕâÀïµÄFieldNameÊÇAlias£¬¶ø²»ÊÇÊµ¼ÊµÄ×Ö¶Î
+                // å¯¹äºå†…åµŒæŸ¥è¯¢ï¼Œè¿™é‡Œçš„FieldNameæ˜¯Aliasï¼Œè€Œä¸æ˜¯å®é™…çš„å­—æ®µ
                 return ((CriteriaImpl) criteria).InbuiltCriteria.SelectList[variableName.FieldName].DataType;
             }
 
-            // ÆäËûÇé¿ö£¬²»Ö§³Ö
+            // å…¶ä»–æƒ…å†µï¼Œä¸æ”¯æŒ
             throw new NotSupportedException();
         }
 
         /// <summary>
-        /// Éú³ÉSQLÓï¾ä
+        /// ç”ŸæˆSQLè¯­å¥
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -83,10 +83,10 @@ namespace Ea.Data.Expressive
         {
             VariableName variableName = new VariableName(((VariableExpression) expression).Name);
 
-            // Çø±ğ´¦Àí²éÑ¯Á¿ºÍ±äÁ¿£¬±äÁ¿×÷Îª²ÎÊı´¦Àí
+            // åŒºåˆ«å¤„ç†æŸ¥è¯¢é‡å’Œå˜é‡ï¼Œå˜é‡ä½œä¸ºå‚æ•°å¤„ç†
             if (!criteria.ExpressionContext.Resource.Queriables.Contains(variableName.SourcePrefix))
             {
-                // °´±äÁ¿´¦Àí
+                // æŒ‰å˜é‡å¤„ç†
                 string variableEntityName = criteria.ExpressionContext.Resource.Variables.Get(variableName.SourcePrefix).GetSpec<Entity>().Name;
                 Entity endEntity;
                 if (String.IsNullOrEmpty(variableName.JoinPrefix))
@@ -104,22 +104,22 @@ namespace Ea.Data.Expressive
                 return new SqlStringBuilder().Add(sqlParameter).ToSqlString();
             }
 
-            // ·ñÔò°´²éÑ¯Á¿´¦Àí
+            // å¦åˆ™æŒ‰æŸ¥è¯¢é‡å¤„ç†
             ICriteria ownerCriteria;
             EntityVariable.ParseField(factory, criteria, variableName, out ownerCriteria);
 
-            // Join×Ó¾äµÄÄÚÇ¶²éÑ¯
+            // Joinå­å¥çš„å†…åµŒæŸ¥è¯¢
             IJoinCriteria joinCriteria = ownerCriteria as IJoinCriteria;
             if (joinCriteria != null)
             {
-                // ´¦ÀíÄÚÇ¶²éÑ¯½Ó¿Ú
+                // å¤„ç†å†…åµŒæŸ¥è¯¢æ¥å£
                 if (joinCriteria.InbuiltCriteria != null)
                 {
                     return new SqlString(ownerCriteria.Alias, SqlString.DOT, new DbObjectName(factory.Driver, variableName.FieldName));
                 }
             }
 
-            // Ö÷²éÑ¯µÄÄÚÇ¶²éÑ¯
+            // ä¸»æŸ¥è¯¢çš„å†…åµŒæŸ¥è¯¢
             if (ownerCriteria is CriteriaImpl && ((CriteriaImpl) ownerCriteria).InbuiltCriteria != null)
             {
                 return new SqlString(ownerCriteria.Alias, SqlString.DOT, new DbObjectName(factory.Driver, variableName.FieldName));
@@ -141,14 +141,14 @@ namespace Ea.Data.Expressive
             VariableName variableName = new VariableName(((VariableExpression)expression).Name);
             ExpressionContext expressionContext = criteria.ExpressionContext;
 
-            // Çø±ğ´¦Àí²éÑ¯Á¿ºÍ±äÁ¿
+            // åŒºåˆ«å¤„ç†æŸ¥è¯¢é‡å’Œå˜é‡
             if (expressionContext.Resource.Queriables.Contains(variableName.SourcePrefix))
             {
-                // °´²éÑ¯Á¿´¦Àí
+                // æŒ‰æŸ¥è¯¢é‡å¤„ç†
                 return DataExpression.EmptyTypedValues;
             }
 
-            // °´±äÁ¿´¦Àí
+            // æŒ‰å˜é‡å¤„ç†
             Edata variableData = expressionContext.VariableSources.Get<Edata>(criteria.Dao.RunningContext, variableName.SourcePrefix);
             Edata endData;
             Entity endEntity;

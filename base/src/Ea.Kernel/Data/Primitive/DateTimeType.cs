@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,67 +12,186 @@
 using System;
 using System.Data;
 
-namespace Ea.Data.Primitive
+namespace Ea.Data.Primitive;
+
+/// <summary>
+/// 
+/// </summary>
+public sealed class DateTimeType : DataType, ILengthBased
 {
     /// <summary>
     /// 
     /// </summary>
-    public sealed class DateTimeType : DataType
+    public static readonly DateTime OldMinValue = new DateTime(1900, 1, 1);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public static readonly DateTime OldMaxValue = new DateTime(2999, 1, 1);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public const int DEFAULT_LENGTH = 6;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public const int HIGH_LENGTH = 8;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public static readonly DateTimeType Default = new DateTimeType();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public static readonly DateTimeType High = new DateTimeType(HIGH_LENGTH);
+
+    /// <summary>
+    /// æœ€å°å€¼
+    /// </summary>
+    public readonly DateTime MinValue;
+
+    /// <summary>
+    /// æœ€å¤§å€¼
+    /// </summary>
+    public readonly DateTime MaxValue;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public DateTimeType()
+        : this(DEFAULT_LENGTH)
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        public static readonly DateTimeType Default = new DateTimeType();
+    }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        public DateTimeType()
-            : base(DbType.DateTime)
+    /// <summary>
+    /// 
+    /// </summary>
+    public DateTimeType(int length)
+        : base(DbType.DateTime2, length <= DEFAULT_LENGTH ? DEFAULT_LENGTH: HIGH_LENGTH)
+    {
+        if (length <= DEFAULT_LENGTH)
         {
+            MinValue = new DateTime(DateTime.MinValue.Year, DateTime.MinValue.Month, DateTime.MinValue.Day,
+                                    DateTime.MinValue.Hour, DateTime.MinValue.Minute, DateTime.MinValue.Second, DateTimeKind.Unspecified);
+
+            MaxValue = new DateTime(DateTime.MaxValue.Year, DateTime.MaxValue.Month, DateTime.MaxValue.Day,
+                                    DateTime.MaxValue.Hour, DateTime.MaxValue.Minute, DateTime.MaxValue.Second, DateTimeKind.Unspecified);
+        }
+        else
+        {
+            MinValue = new DateTime(DateTime.MinValue.Year, DateTime.MinValue.Month, DateTime.MinValue.Day,
+                                    DateTime.MinValue.Hour, DateTime.MinValue.Minute, DateTime.MinValue.Second,
+                                    DateTime.MinValue.Millisecond, DateTimeKind.Unspecified);
+
+            MaxValue = new DateTime(DateTime.MaxValue.Year, DateTime.MaxValue.Month, DateTime.MaxValue.Day,
+                                    DateTime.MaxValue.Hour, DateTime.MaxValue.Minute, DateTime.MaxValue.Second,
+                                    DateTime.MaxValue.Millisecond, DateTimeKind.Unspecified).AddTicks(9990);
+        }
+    }
+
+    /// <summary>
+    /// æ•°æ®ç±»å‹åç§°
+    /// </summary>
+    public override string Name
+    {
+        get { return "DateTime"; }
+    }
+
+    /// <summary>
+    /// æ•°æ®ç±»å‹çš„é»˜è®¤å€¼
+    /// </summary>
+    public override object DefaultValue
+    {
+        get { return MinValue; }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public override object EmptyValue
+    {
+        get { return MinValue; }
+    }
+
+    /// <summary>
+    /// .NETæ•°æ®ç±»å‹
+    /// </summary>
+    public override Type NetType
+    {
+        get { return BaseTypeUtil.TypeDateTime; }
+    }
+
+    #region ILengthBased æˆå‘˜
+
+    DataType ILengthBased.Create(int length)
+    {
+        return length == DEFAULT_LENGTH ? Default : High;
+    }
+
+    #endregion
+
+    #region è§„èŒƒå¤„ç†æ•°æ®
+
+    /// <summary>
+    /// è§„èŒƒå¤„ç†æ•°æ®
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    protected override object RegularImpl(object value)
+    {
+        return Regular((DateTime)value);
+    }
+
+    /// <summary>
+    /// è§„èŒƒå¤„ç†æ•°æ®
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public DateTime Regular(DateTime value)
+    {
+        if (value <= OldMinValue)
+        {
+            value = MinValue;
+        }
+        else if (value >= OldMaxValue)
+        {
+            value = MaxValue;
         }
 
-        /// <summary>
-        /// Êı¾İÀàĞÍÃû³Æ
-        /// </summary>
-        public override string Name
+        if (Length == DEFAULT_LENGTH)
         {
-            get { return "DateTime"; }
+            return new DateTime(value.Year, value.Month, value.Day, value.Hour, value.Minute, value.Second);
         }
+        else
+        {
+            long ticks = value.Ticks - (value.Ticks % 10);
+            return new DateTime(ticks);
+        }
+    }
 
-        /// <summary>
-        /// Êı¾İÀàĞÍµÄÄ¬ÈÏÖµ
-        /// </summary>
-        public override object DefaultValue
-        {
-            get { return DateTimeUtil.MinValue; }
-        }
+    #endregion
 
-        /// <summary>
-        /// 
-        /// </summary>
-        public override object EmptyValue
-        {
-            get { return DateTimeUtil.MinValue; }
-        }
+    /// <summary>
+    /// æ˜¯å¦å®é™…å€¼ï¼ˆå³éè¾¹ç¼˜å€¼ï¼‰
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    protected override bool IsActualImpl(object value)
+    {
+        return IsActual((DateTime)value);
+    }
 
-        /// <summary>
-        /// .NETÊı¾İÀàĞÍ
-        /// </summary>
-        public override Type NetType
-        {
-            get { return BaseTypeUtil.TypeDateTime; }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        protected override object RegularImpl(object value)
-        {
-            DateTime typedValue = (DateTime) value;
-            return DateTimeUtil.Round(typedValue);
-        }
+    /// <summary>
+    /// æ˜¯å¦å®é™…å€¼ï¼ˆå³éè¾¹ç¼˜å€¼ï¼‰
+    /// </summary>
+    /// <param name="dateTime"></param>
+    /// <returns></returns>
+    public bool IsActual(DateTime dateTime)
+    {
+        return dateTime > MinValue && dateTime < MaxValue;
     }
 }

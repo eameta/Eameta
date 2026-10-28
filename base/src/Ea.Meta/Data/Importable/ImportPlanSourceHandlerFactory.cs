@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -34,7 +34,8 @@ namespace Ea.Data.Importable
             {
                 foreach (string extension in handler.Extensions)
                 {
-                    dictionary.Add(extension, handler);
+                    // 扩展名统一按小写登记，避免大小写不同导致查找失败
+                    dictionary[extension.ToLower()] = handler;
                 }
                 handlers.Add(handler);
             }
@@ -55,7 +56,7 @@ namespace Ea.Data.Importable
         /// <returns></returns>
         public bool Contains(string extension)
         {
-            return dictionary.ContainsKey(extension);
+            return !String.IsNullOrEmpty(extension) && dictionary.ContainsKey(extension.ToLower());
         }
 
         /// <summary>
@@ -67,7 +68,7 @@ namespace Ea.Data.Importable
         {
             try
             {
-                return dictionary[extension];
+                return dictionary[extension.ToLower()];
             }
             catch (KeyNotFoundException ex)
             {

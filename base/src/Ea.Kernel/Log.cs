@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Ea.Concurrent;
 using Ea.Logging;
 using Ea.Properties;
@@ -26,10 +27,45 @@ namespace Ea
         private static Exception factoryError;
         private static Exception appenderError;
 
-        #region »ñÈ¡ÈÕÖ¾´´½¨Æ÷
+        #region ActivitySources
 
         /// <summary>
-        /// »ñÈ¡ÈÕÖ¾´´½¨Æ÷
+        /// 
+        /// </summary>
+        public static class Sources
+        {
+            /// <summary>
+            /// 
+            /// </summary>
+            public readonly static ActivitySource Ea = new ActivitySource(nameof(Ea));
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="logger"></param>
+        /// <param name="eventName"></param>
+        public static void Timeconsuming(ILogger logger, string eventName)
+        {
+            var activity = Activity.Current;
+            if (activity == null) return;
+
+            string traceId = activity.TraceId.ToHexString();
+            string spanId = activity.SpanId.ToHexString();
+            string parentSpanId = activity.ParentSpanId.ToHexString();
+            string operationName = activity.DisplayName;
+            DateTime startTime = activity.StartTimeUtc;
+            TimeSpan timeConsuming = activity.Duration;
+
+            logger.InfoFormat("{0} {1} {2}", Formatter.TimeSpanWithColon(timeConsuming), startTime, eventName);
+        }
+
+        #region è·å–æ—¥å¿—åˆ›å»ºå™¨
+
+        /// <summary>
+        /// è·å–æ—¥å¿—åˆ›å»ºå™¨
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -60,7 +96,7 @@ namespace Ea
             {
                 LogProperties properties = EaConfigurationSection.GetCurrent().Log;
 
-                // ²ÉÓÃ¿Õ°×ÈÕÖ¾¼ÇÂ¼Æ÷
+                // é‡‡ç”¨ç©ºç™½æ—¥å¿—è®°å½•å™¨
                 if (string.IsNullOrEmpty(properties.Factory))
                 {
                     return new NullLoggerFactory();
@@ -71,8 +107,8 @@ namespace Ea
             }
             catch (Exception ex)
             {
-                // ÒÔ¿Õ°×ÈÕÖ¾¼ÇÂ¼Æ÷È¡´ú£¬²¢¼ÇÂ¼´íÎóĞÅÏ¢¡£
-                // ÕâÑù´¦ÀíÊÇÎªÁË±ÜÃâ¾²Ì¬³õÊ¼»¯³ö´í£¬µ¼ÖÂ¿´²»µ½ÏêÏ¸µÄ´íÎóĞÅÏ¢¡£
+                // ä»¥ç©ºç™½æ—¥å¿—è®°å½•å™¨å–ä»£ï¼Œå¹¶è®°å½•é”™è¯¯ä¿¡æ¯ã€‚
+                // è¿™æ ·å¤„ç†æ˜¯ä¸ºäº†é¿å…é™æ€åˆå§‹åŒ–å‡ºé”™ï¼Œå¯¼è‡´çœ‹ä¸åˆ°è¯¦ç»†çš„é”™è¯¯ä¿¡æ¯ã€‚
                 factoryError = ex;
                 return new NullLoggerFactory();
             }
@@ -80,10 +116,10 @@ namespace Ea
 
         #endregion
 
-        #region ½«»º³åÖĞµÄÈÕÖ¾È«²¿Ğ´Èë
+        #region å°†ç¼“å†²ä¸­çš„æ—¥å¿—å…¨éƒ¨å†™å…¥
 
         /// <summary>
-        /// ½«»º³åÖĞµÄÈÕÖ¾È«²¿Ğ´Èë
+        /// å°†ç¼“å†²ä¸­çš„æ—¥å¿—å…¨éƒ¨å†™å…¥
         /// </summary>
         public static void FlushBuffers()
         {
@@ -95,10 +131,10 @@ namespace Ea
 
         #endregion
 
-        #region ÈÕÖ¾¼ÇÂ¼¹¤³§´íÎó
+        #region æ—¥å¿—è®°å½•å·¥å‚é”™è¯¯
 
         /// <summary>
-        /// ÉèÖÃÈÕÖ¾¼ÇÂ¼¹¤³§´íÎó
+        /// è®¾ç½®æ—¥å¿—è®°å½•å·¥å‚é”™è¯¯
         /// </summary>
         /// <param name="error"></param>
         public static void SetAppenderError(Exception error)
@@ -107,7 +143,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÈÕÖ¾¼ÇÂ¼¹¤³§³õÊ¼»¯µÄ´íÎó
+        /// è·å–æ—¥å¿—è®°å½•å·¥å‚åˆå§‹åŒ–çš„é”™è¯¯
         /// </summary>
         /// <returns></returns>
         public static Exception GetError()
@@ -118,17 +154,17 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ÊÇ·ñÒÑ¹Ø±ÕÈÕÖ¾¼ÇÂ¼
+        /// æ˜¯å¦å·²å…³é—­æ—¥å¿—è®°å½•
         /// </summary>
         public static bool IsClosed
         {
             get { return Factory is NullLoggerFactory; }
         }
 
-        #region »ñÈ¡ÈÕÖ¾²éÑ¯½Ó¿Ú
+        #region è·å–æ—¥å¿—æŸ¥è¯¢æ¥å£
 
         /// <summary>
-        /// »ñÈ¡ÈÕÖ¾²éÑ¯½Ó¿Ú
+        /// è·å–æ—¥å¿—æŸ¥è¯¢æ¥å£
         /// </summary>
         /// <param name="kernel"></param>
         /// <returns></returns>

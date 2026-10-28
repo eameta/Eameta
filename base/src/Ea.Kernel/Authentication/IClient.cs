@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -35,15 +35,5 @@ namespace Ea.Authentication
         /// <param name="runningContext"></param>
         /// <returns></returns>
         string GetDisplayName(IRunningContext runningContext);
-
-        /// <summary>
-        /// IP地址
-        /// </summary>
-        IPAddress Ip { get; }
-
-        /// <summary>
-        /// 是否是本机
-        /// </summary>
-        bool IsLocal { get; }
     }
 }

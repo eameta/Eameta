@@ -38,6 +38,14 @@
         margin-left: 16px;
     }
 
+    .$ .uploader > .upload-progress {
+        margin-left: 8px;
+        width: 160px;
+        height: 8px;
+        vertical-align: middle;
+        accent-color: var(--bs-primary);
+    }
+
     .$ .list-view {
     }
 

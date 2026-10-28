@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Meta;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -152,6 +153,17 @@ namespace Ea.Data.Expressive
                 dictionary.Add(joinSequence.ToString(), result = new JoinEntityFieldBits(joinSequence));
             }
             return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="joinPrefix"></param>
+        /// <returns></returns>
+        public JoinEntityFieldBits GetJoinEntity(string joinPrefix)
+        {
+            ArgumentValidation.CheckNull(nameof(joinPrefix), joinPrefix);
+            return dictionary[joinPrefix];
         }
 
         /// <summary>

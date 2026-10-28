@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Text;
 namespace Ea.Data
 {
     /// <summary>
-    /// 聚合方式
+    /// 规约方式Reduction
     /// </summary>
     public enum AggregateMethod
     {
@@ -25,13 +25,17 @@ namespace Ea.Data
         /// </summary>
         None,
         /// <summary>
+        /// 计数
+        /// </summary>
+        Count,
+        /// <summary>
         /// 求和
         /// </summary>
         Sum,
         /// <summary>
-        /// 计数
+        /// 平均值
         /// </summary>
-        Count,
+        Average,
         /// <summary>
         /// 最大值
         /// </summary>
@@ -41,13 +45,13 @@ namespace Ea.Data
         /// </summary>
         Min,
         /// <summary>
-        /// 平均值
-        /// </summary>
-        Average,
-        /// <summary>
-        /// 哈希（用于感知子表的变化）
+        /// 哈希指纹（用于感知子表的变化）
         /// </summary>
         Hash,
+        /// <summary>
+        /// 取值（对符合条件的数据排序，取第一个数据的值）
+        /// </summary>
+        Fetch,
         /// <summary>
         /// 自定义聚合
         /// </summary>

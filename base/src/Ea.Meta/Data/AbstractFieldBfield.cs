@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
 using Ea.Data.Expressive;
+using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Properties;
 using Ea.Xml;
@@ -27,7 +28,6 @@ namespace Ea.Data
     {
         private IList<EntityField> entityFields;
         private IList<EntityItem> entityItems;
-        private BfieldChildAggregation childAggregation;
         private Expression editingDynamicCondition;
 
         /// <summary>
@@ -93,19 +93,13 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 子表聚合
+        /// 
         /// </summary>
-        public BfieldChildAggregation ChildAggregation
+        /// <param name="data"></param>
+        /// <returns></returns>
+        protected override object GetValueImpl(Edata data)
         {
-            get { return childAggregation; }
-            set
-            {
-                if (value != null)
-                {
-                    value.Parent = this;
-                }
-                childAggregation = value;
-            }
+            return data[EntityFieldName];
         }
 
         /// <summary>
@@ -124,11 +118,6 @@ namespace Ea.Data
                 {
                     segments.Add(EntityField.Expression.ToString());
                 }
-            }
-
-            if (ChildAggregation != null)
-            {
-                segments.Add(String.Format("子表聚合: {0}", ChildAggregation.GetDesignPrompt(runningContext)));
             }
         }
 
@@ -158,6 +147,57 @@ namespace Ea.Data
             EntityField = Parent.Entity.Fields[EntityFieldName];
             entityFields = new List<EntityField>(new EntityField[] { EntityField }).AsReadOnly();
             entityItems = new List<EntityItem>().AsReadOnly();
+
+            // 兼容历史定义：字段定义的数据类型与字段类型声明的类型不一致时（如 DateTime -> DateTimeOffset），按字段类型纠正
+            EnsureEntityFieldDataType( runningContext );
+        }
+
+        /// <summary>
+        /// 按字段类型（BfieldDataTypes 特征）纠正字段定义的数据类型。
+        /// 用于类型迁移过渡期：历史实体上的字段定义仍可能是旧类型（如 DateTime），
+        /// 纠正后 Schema 同步可据此生成 ALTER COLUMN（无损）并完成列类型迁移。
+        /// </summary>
+        private void EnsureEntityFieldDataType( IRunningContext runningContext )
+        {
+            if ( EntityField == null || EntityField.DataType == null )
+            {
+                return;
+            }
+
+            DataType expectedDataType = GetExpectedDataType();
+            if ( expectedDataType != null && EntityField.DataType.DbType != expectedDataType.DbType )
+            {
+                EntityField.DataType = expectedDataType;
+
+                // 字段定义的数据类型已改变，初始值必须按新类型重新解析：
+                // 否则 InitialObjectValue 会停留在旧类型的值上（如 DateTime），导致写入与列默认值出错。
+                EntityField.ReparseInitialValue( runningContext );
+            }
+        }
+
+        /// <summary>
+        /// 获取字段类型声明的期望数据类型（依据 BfieldDataTypes 特征）
+        /// </summary>
+        /// <returns></returns>
+        private DataType GetExpectedDataType()
+        {
+            BfieldDataTypesAttribute attribute = Util.GetSingleAttribute<BfieldDataTypesAttribute>( GetType(), true );
+            if ( attribute == null || attribute.Types == null || attribute.Types.Count == 0 )
+            {
+                return null;
+            }
+
+            Type expectedType = attribute.Types[0];
+
+            // 仅处理「绝对时间（DateTimeOffset）」的类型迁移：把历史 DateTime 定义纠正为 DateTimeOffset。
+            // 其它类型（如 String 长度、类型不匹配的历史配置）不做纠正，避免按声明覆盖既有定义而产生有损升级。
+            if ( expectedType != typeof(DateTimeOffsetType) )
+            {
+                return null;
+            }
+
+            // 绝对时间区分低精度/高精度，按具体字段类型给出对应精度
+            return this is AbstractDateTimeOffsetLowBfield ? DateTimeOffsetType.Low : DateTimeOffsetType.High;
         }
 
         /// <summary>
@@ -168,11 +208,6 @@ namespace Ea.Data
         public override void PostInitialize(IRunningContext runningContext, BentityConfigurator configurator)
         {
             base.PostInitialize(runningContext, configurator);
-            if (ChildAggregation != null && !ChildAggregation.IsEmpty)
-            {
-                ChildAggregation.InternalInitialize(runningContext, configurator);
-            }
-
             editingDynamicCondition = Expression.And(EditingDynamicCondition,
                 Expression.Not(SameAsParentPrecondition),
                 Expression.Not(Formula?.Precondition),

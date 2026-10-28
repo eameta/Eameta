@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Authentication.Configuration;
+using Ea.Authorization;
 using Ea.Data;
 using Ea.Scheduling;
 using System;
@@ -38,38 +39,20 @@ namespace Ea.Authentication
         /// <returns></returns>
         public async Task Execute()
         {
-            ConcurrentDictionary<Comb, ClassNullable<Identity>> dictionary;
+            IdentityCache cache;
             DateTime now;
             DateTime activeExpiryTime;
+            int saveIntervalSec;
             using(IRunningContext runningContext = Kernel.CreateRunningContext(nameof(IdentityPollingJobExecutor)))
             {
-                dictionary = ((IdentityService)runningContext.Service<IIdentityService>()).GetCachePool();
+                cache = ((IdentityService)runningContext.Service<IIdentityService>()).GetCache();
                 AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
                 activeExpiryTime = DateTimeUtil.Now().AddMinutes(-ac.SessionInactiveTimeout);
+                saveIntervalSec = ac.SessionSaveIntervalSec;
                 now = runningContext.StartingTime;
             }
-            
-            foreach(ClassNullable<Identity> item in dictionary.Values)
-            {
-                Identity identity = item.Value;
-                if (identity == null)
-                {
-                    continue;
-                }
 
-                if (identity.ActiveTime < activeExpiryTime || identity.ValidTime < now)
-                {
-                    // 注销超时会话
-                    Delete(identity);
-                    continue;
-                }
-
-                if (identity.SavingAt < identity.ActiveTime)
-                {
-                    // 保存最近活动时间
-                    Save(identity);
-                }
-            }
+            cache.Process(5000, activeExpiryTime, now, saveIntervalSec);
 
             await Task.CompletedTask;
         }
@@ -77,27 +60,11 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="identity"></param>
-        private void Delete(Identity identity)
+        /// <returns></returns>
+        public Task OnEnd()
         {
-            using (IRunningContext runningContext = Kernel.CreateRunningContext($"执行{nameof(IdentityPollingJobExecutor)}.{nameof(Delete)}。"))
-            {
-                runningContext.Service<IIdentityService>().Delete(runningContext, identity.Id, LogoutReason.SessionTimeout, null);
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="identity"></param>
-        private void Save(Identity identity)
-        {
-            using (IRunningContext runningContext = Kernel.CreateRunningContext($"执行{nameof(IdentityPollingJobExecutor)}.{nameof(Save)}。"))
-            {
-                IdentityService identityService = (IdentityService)runningContext.Service<IIdentityService>();
-                IdentityBentitySpec bentitySpec = BentitySpec.Get<IdentityBentitySpec>(runningContext);
-                runningContext.Transact($"更新{bentitySpec.Bentity.DisplayName.Get(runningContext)}的{bentitySpec.ActiveAtBfield.DisplayName.Get(runningContext)}：{identity.Id}。", trc => identityService.SaveActiveAt(trc, identity));
-            }
+            Principal.Clear();
+            return Task.CompletedTask;
         }
     }
 }

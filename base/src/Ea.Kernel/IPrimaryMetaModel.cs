@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -64,6 +64,8 @@ namespace Ea
         /// </summary>
         IList<Exception> XmlExceptions { get; }
 
+        #region 初始化
+
         /// <summary>
         /// 初始化
         /// </summary>
@@ -79,6 +81,35 @@ namespace Ea
         /// 是否初始化完成
         /// </summary>
         bool IsInitialized { get; }
+
+        #endregion
+
+        #region 小错误
+
+        /// <summary>
+        /// 有待修正小错误
+        /// </summary>
+        bool IsIncorrect
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 小错误细节
+        /// </summary>
+        string CorrectionDetails
+        {
+            get;
+        }
+
+        /// <summary>
+        /// 修正小错误
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns>发生修正动作</returns>
+        bool Correct(IRunningContext runningContext);
+
+        #endregion
 
         /// <summary>
         /// 分析模型的依赖情况

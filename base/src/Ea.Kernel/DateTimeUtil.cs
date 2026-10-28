@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,6 +13,7 @@ using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Ea.Data;
+using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Expressive.SystemParameters;
 
@@ -24,78 +25,77 @@ namespace Ea
     public static class DateTimeUtil
     {
         /// <summary>
-        /// ×îĞ¡Öµ
-        /// </summary>
-        public static readonly DateTime MinValue = new DateTime(1900, 1, 1);
-
-        /// <summary>
-        /// ×îĞ¡ÖµÏµÍ³²ÎÊıÃû
+        /// æœ€å°å€¼ç³»ç»Ÿå‚æ•°å
         /// </summary>
         public static readonly string MinValueParameterName = AbstractSystemParameter.BuildName(typeof(MinDateTimeParameter));
 
         /// <summary>
-        /// ×î´óÖµ£¨±ÜÃâÒòÎª¾«¶ÈÎÊÌâµ¼ÖÂ¼ÆËã²»ÕıÈ·£¬Ö»Òª´óÓÚµÈÓÚ±¾Öµ¾Í×÷Îª×î´óÈÕÆÚ£©
-        /// </summary>
-        public static readonly DateTime MaxValue = new DateTime(2999, 1, 1);
-
-        /// <summary>
-        /// ×î´óÖµÏµÍ³²ÎÊıÃû
+        /// æœ€å¤§å€¼ç³»ç»Ÿå‚æ•°å
         /// </summary>
         public static readonly string MaxValueParameterName = AbstractSystemParameter.BuildName(typeof(MaxDateTimeParameter));
 
         /// <summary>
-        /// Ò×ÔªÆ½Ì¨µÄÉúÈÕ£¨ÓÃÓÚÏµÍ³ÖĞµÄÒ»Ğ©¼ÆËã²Î¿¼£¬Èç£º¼ÆÊıÆ÷ÆğÊ¼µã£¬°æ±¾¼ò»¯¼ÆËã·½·¨µÈ£©
+        /// æ˜“å…ƒå¹³å°çš„ç”Ÿæ—¥ï¼ˆç”¨äºç³»ç»Ÿä¸­çš„ä¸€äº›è®¡ç®—å‚è€ƒï¼Œå¦‚ï¼šè®¡æ•°å™¨èµ·å§‹ç‚¹ï¼Œç‰ˆæœ¬ç®€åŒ–è®¡ç®—æ–¹æ³•ç­‰ï¼‰
         /// </summary>
         public static readonly DateTime EametaBirthday = new DateTime(2012, 5, 7);
 
         /// <summary>
-        /// UnixÊ±¼ä´ÁÆğÊ¼Ê±¼ä
+        /// Unixæ—¶é—´æˆ³èµ·å§‹æ—¶é—´
         /// </summary>
         public static readonly DateTime UnixTimestampStart = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         /// <summary>
-        /// Ò»ºÁÃë
+        /// ä¸€æ¯«ç§’
         /// </summary>
         public static readonly TimeSpan OneMillisecond = new TimeSpan(0, 0, 0, 0, 1);
 
         /// <summary>
-        /// Ò»Ãë
+        /// ä¸€ç§’
         /// </summary>
         public static readonly TimeSpan OneSecond = new TimeSpan(0, 0, 1);
 
         /// <summary>
-        /// Ò»·ÖÖÓ
+        /// ä¸€åˆ†é’Ÿ
         /// </summary>
         public static readonly TimeSpan OneMinute = new TimeSpan(0, 1, 0);
 
         /// <summary>
-        /// Ò»Ğ¡Ê±
+        /// ä¸€å°æ—¶
         /// </summary>
         public static readonly TimeSpan OneHour = new TimeSpan(1, 0, 0);
 
         /// <summary>
-        /// Ò»Ìì
+        /// ä¸€å¤©
         /// </summary>
         public static readonly TimeSpan OneDay = new TimeSpan(1, 0, 0, 0);
 
         /// <summary>
-        /// Ò»ÃëµÄµÎ´ğÊı
+        /// ä¸€ç§’çš„æ»´ç­”æ•°
         /// </summary>
         public static readonly long OneSecondTicks = new TimeSpan(0, 0, 1).Ticks;
 
         /// <summary>
-        /// Ò»ºÁÃëµÄµÎ´ğÊı
+        /// ä¸€æ¯«ç§’çš„æ»´ç­”æ•°
         /// </summary>
         public static readonly long OneMillisecondTicks = new TimeSpan(0, 0, 0, 0, 1).Ticks;
 
         /// <summary>
-        /// Ìá¹©¾«¶ÈÉáÈëµ½ÃëµÄµÍ¾«¶ÈÊ±¼ä
+        /// æä¾›ç²¾åº¦èˆå…¥åˆ°ç§’çš„ä½ç²¾åº¦æ—¶é—´
         /// </summary>
         /// <returns></returns>
         public static DateTime Now()
         {
             DateTime now = DateTime.Now;
             return new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+        }
+
+        /// <summary>
+        /// æä¾›ç²¾åº¦èˆå…¥åˆ°ç§’çš„ä½ç²¾åº¦æ—¶é—´ï¼ˆå¸¦æœ¬æœºæ—¶åŒºåç§»ï¼‰ï¼Œç”¨äºç›´æ¥èµ‹ç»™ DateTimeOffset ç±»å‹çš„å€¼
+        /// </summary>
+        /// <returns></returns>
+        public static DateTimeOffset NowOffset()
+        {
+            return ToDateTimeOffset(Now());
         }
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ä¿±êÖµ¾«¶È·¶Î§µÄ×î´óÖµ£¨¾«¶ÈÖ»Ö§³Öµ½Ãë£©
+        /// ç›®æ ‡å€¼ç²¾åº¦èŒƒå›´çš„æœ€å¤§å€¼ï¼ˆç²¾åº¦åªæ”¯æŒåˆ°ç§’ï¼‰
         /// </summary>
         /// <param name="dateTime"></param>
         /// <param name="precise"></param>
@@ -153,7 +153,7 @@ namespace Ea
                     return dateTime.Date.Add(new TimeSpan(dateTime.Hour, dateTime.Minute, 59));
 
                 case DateTimePrecise.Second:
-                    return Round(dateTime);
+                    return DateTimeType.Default.Regular(dateTime);
 
                 default:
                     throw new NotSupportedException(precise.ToString());
@@ -161,17 +161,44 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÉáÈë¸ø¶¨Ê±¼äµÄ¾«¶Èµ½Ãë
+        /// èˆå…¥ç»™å®šæ—¶é—´çš„ç²¾åº¦åˆ°ç§’
         /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
+        [Obsolete]
         public static DateTime Round(DateTime dateTime)
         {
             return new DateTime(dateTime.Year, dateTime.Month, dateTime.Day, dateTime.Hour, dateTime.Minute, dateTime.Second);
         }
 
         /// <summary>
-        /// »ñÈ¡¸ß¾«¶ÈÊ±¼ä£¬Í¨¹ıAPIµ÷ÓÃ»ñµÃ
+        /// å°† DateTime å®‰å…¨è½¬æ¢ä¸º DateTimeOffsetã€‚
+        /// é Utc æ—¶é—´æŒ‰æœ¬åœ°æ—¶åŒºå¤„ç†ï¼›æœ€å°/æœ€å¤§æ—¶é—´ç­‰è¾¹ç•Œå€¼ï¼ˆå¦‚ç©ºå€¼å“¨å…µï¼‰æŒ‰æœ¬åœ°æ—¶åŒºä¼šè¶Šç•Œï¼Œé€€å› UTCã€‚
+        /// </summary>
+        /// <param name="dateTime"></param>
+        /// <returns></returns>
+        public static DateTimeOffset ToDateTimeOffset(DateTime dateTime)
+        {
+            if (dateTime.Kind == DateTimeKind.Utc)
+            {
+                return new DateTimeOffset(dateTime);
+            }
+
+            // è¾¹ç•Œå€¼ï¼šæœ¬åœ°æ—¶åŒºåç§»ä¼šå¯¼è‡´è¶…å‡º DateTimeOffset èŒƒå›´ï¼Œç›´æ¥æŒ‰ UTC å¤„ç†ï¼ˆä¿ç•™å¢™é’Ÿæ—¶é—´ï¼‰
+            // æ³¨æ„ï¼šKind ä¸º Local çš„å€¼ä¸èƒ½ä¸ TimeSpan.Zero ç»„åˆï¼ˆDateTimeOffset æ„é€ å‡½æ•°ä¼šæŠ›
+            // ArgumentExceptionï¼šæœ¬åœ° dateTime å‚æ•°çš„ UTC åç§»é‡ä¸ offset å‚æ•°ä¸åŒ¹é…ï¼‰ï¼Œæ•…å…ˆå½’ä¸º Unspecified
+            if (dateTime <= DateTime.MinValue.AddDays(1) || dateTime >= DateTime.MaxValue.AddDays(-1))
+            {
+                return new DateTimeOffset(DateTime.SpecifyKind(dateTime, DateTimeKind.Unspecified), TimeSpan.Zero);
+            }
+
+            return dateTime.Kind == DateTimeKind.Local
+                ? new DateTimeOffset(dateTime)
+                : new DateTimeOffset(dateTime, TimeZoneInfo.Local.GetUtcOffset(dateTime));
+        }
+
+        /// <summary>
+        /// è·å–é«˜ç²¾åº¦æ—¶é—´ï¼Œé€šè¿‡APIè°ƒç”¨è·å¾—
         /// </summary>
         /// <returns></returns>
         public static DateTime PreciseNow()
@@ -180,7 +207,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡¸ß¾«¶ÈÊ±¼ä£¬Í¨¹ıAPIµ÷ÓÃ»ñµÃ
+        /// è·å–é«˜ç²¾åº¦æ—¶é—´ï¼Œé€šè¿‡APIè°ƒç”¨è·å¾—
         /// </summary>
         /// <returns></returns>
         public static DateTime PreciseNowUtc()
@@ -189,8 +216,8 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡´ÓÒ×ÔªÆ½Ì¨µ®Éúµ½ÏÖÔÚµÄµÎ´ğÊı£¨Ã¿Î¢Ãë10¸öµÎ´ğ£¬Ã¿ÃëÖÓÓĞ1Ç§Íò¸öµÎ´ğ£©£¬±¾·½·¨ÓÃÓÚÌá¹©¼ÆÊıÆ÷Æğµã¡£
-        /// µ±ÏµÍ³Ê±¼äÒì³££¨Ğ¡ÓÚÒ×ÔªÆ½Ì¨µ®ÉúÊ±¼äÊ±£©£¬²ÉÓÃµ±Ç°ÏµÍ³Ê±¼äµÄµÎ´ğÊı¡£
+        /// è·å–ä»æ˜“å…ƒå¹³å°è¯ç”Ÿåˆ°ç°åœ¨çš„æ»´ç­”æ•°ï¼ˆæ¯å¾®ç§’10ä¸ªæ»´ç­”ï¼Œæ¯ç§’é’Ÿæœ‰1åƒä¸‡ä¸ªæ»´ç­”ï¼‰ï¼Œæœ¬æ–¹æ³•ç”¨äºæä¾›è®¡æ•°å™¨èµ·ç‚¹ã€‚
+        /// å½“ç³»ç»Ÿæ—¶é—´å¼‚å¸¸ï¼ˆå°äºæ˜“å…ƒå¹³å°è¯ç”Ÿæ—¶é—´æ—¶ï¼‰ï¼Œé‡‡ç”¨å½“å‰ç³»ç»Ÿæ—¶é—´çš„æ»´ç­”æ•°ã€‚
         /// </summary>
         /// <returns></returns>
         public static long GetTicksFromBirthday()
@@ -299,18 +326,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñÎªÊµ¼ÊÖµ£¨¼´²»ÊÇ±ßÔµÖµ£©
-        /// </summary>
-        /// <param name="dateTime"></param>
-        /// <returns></returns>
-        public static bool IsActual(DateTime dateTime)
-        {
-            dateTime = Round(dateTime);
-            return dateTime > MinValue && dateTime < MaxValue;
-        }
-
-        /// <summary>
-        /// Ç°Ò»Ãë
+        /// å‰ä¸€ç§’
         /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
@@ -320,7 +336,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ºóÒ»Ãë
+        /// åä¸€ç§’
         /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
@@ -329,10 +345,10 @@ namespace Ea
             return dateTime.AddSeconds(1);
         }
 
-        #region ÖÜ¼ÆËã£¨ÓëÓ¦ÓÃÉèÖÃÏà¹Ø£©
+        #region å‘¨è®¡ç®—ï¼ˆä¸åº”ç”¨è®¾ç½®ç›¸å…³ï¼‰
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Ê±¼äÔÚÒ»ÖÜÖĞµÄË÷ÒıÎ»ÖÃ
+        /// è·å–æŒ‡å®šæ—¶é—´åœ¨ä¸€å‘¨ä¸­çš„ç´¢å¼•ä½ç½®
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="dateTime"></param>
@@ -344,7 +360,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Ê±¼äµÄÖÜ³õ
+        /// è·å–æŒ‡å®šæ—¶é—´çš„å‘¨åˆ
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="dateTime"></param>
@@ -357,10 +373,10 @@ namespace Ea
 
         #endregion
 
-        #region »ñÈ¡¾«È·Ê±¼äµÄ·â×°
+        #region è·å–ç²¾ç¡®æ—¶é—´çš„å°è£…
 
         /// <summary>
-        /// »ñÈ¡¾«È·Ê±¼äµÄ±¾µØµ÷ÓÃ·â×°
+        /// è·å–ç²¾ç¡®æ—¶é—´çš„æœ¬åœ°è°ƒç”¨å°è£…
         /// </summary>
         private static class PreciseTime
         {
@@ -381,8 +397,8 @@ namespace Ea
             /// </summary>
             /// <returns></returns>
             /// <remarks>
-            /// Õâ¸ö·µ»ØµÄ²»ÊÇÕæÕıµÄ¾«È·Ê±¼ä£¬µ«Ê±¼äÓëÊ±¼äµÄ²îÊÇ¾«È·µÄ¡£
-            /// GetExactNowÓëDateTime.NowµÄÆ«²î±ÈDateTime.NowµÄ¾«¶È»¹ÒªĞ¡£¬ËùÒÔËäÈ»·Ç¾«È·£¬µ«¾«¶È±ÈDateTime.NowÒª¸ß¡£
+            /// è¿™ä¸ªè¿”å›çš„ä¸æ˜¯çœŸæ­£çš„ç²¾ç¡®æ—¶é—´ï¼Œä½†æ—¶é—´ä¸æ—¶é—´çš„å·®æ˜¯ç²¾ç¡®çš„ã€‚
+            /// GetExactNowä¸DateTime.Nowçš„åå·®æ¯”DateTime.Nowçš„ç²¾åº¦è¿˜è¦å°ï¼Œæ‰€ä»¥è™½ç„¶éç²¾ç¡®ï¼Œä½†ç²¾åº¦æ¯”DateTime.Nowè¦é«˜ã€‚
             /// </remarks>
             public static DateTime GetExactNowUtc()
             {
@@ -394,8 +410,8 @@ namespace Ea
             /// </summary>
             /// <returns></returns>
             /// <remarks>
-            /// Õâ¸ö·µ»ØµÄ²»ÊÇÕæÕıµÄ¾«È·Ê±¼ä£¬µ«Ê±¼äÓëÊ±¼äµÄ²îÊÇ¾«È·µÄ¡£
-            /// GetExactNowÓëDateTime.NowµÄÆ«²î±ÈDateTime.NowµÄ¾«¶È»¹ÒªĞ¡£¬ËùÒÔËäÈ»·Ç¾«È·£¬µ«¾«¶È±ÈDateTime.NowÒª¸ß¡£
+            /// è¿™ä¸ªè¿”å›çš„ä¸æ˜¯çœŸæ­£çš„ç²¾ç¡®æ—¶é—´ï¼Œä½†æ—¶é—´ä¸æ—¶é—´çš„å·®æ˜¯ç²¾ç¡®çš„ã€‚
+            /// GetExactNowä¸DateTime.Nowçš„åå·®æ¯”DateTime.Nowçš„ç²¾åº¦è¿˜è¦å°ï¼Œæ‰€ä»¥è™½ç„¶éç²¾ç¡®ï¼Œä½†ç²¾åº¦æ¯”DateTime.Nowè¦é«˜ã€‚
             /// </remarks>
             public static DateTime GetExactNow()
             {

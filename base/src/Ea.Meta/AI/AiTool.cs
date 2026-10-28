@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,7 +26,8 @@ namespace Ea.AI;
 /// <summary>
 /// AI工具
 /// </summary>
-public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
+[GuidAttribute("6b22a303-8e3e-46d9-bafa-0e603299ba7c")] //03a3226b3e8ed946bafa0e603299ba7c
+public abstract class AiTool: PrimaryMetaModelWithDisplayName, ICombIdentified
 {
     /// <summary>
     /// 
@@ -37,6 +38,21 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// 
     /// </summary>
     private static readonly Regex NameRegex = new Regex(@"^[a-zA-Z][_a-zA-Z0-9]+$", RegexOptions.Compiled);
+
+    private Comb id;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public virtual Comb Id
+    {
+        get { return id; }
+        set
+        {
+            id = value;
+            ClearMetaPath();
+        }
+    }
 
     /// <summary>
     /// 函数名（只支持英文和下划线）
@@ -50,7 +66,7 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// <summary>
     /// 描述
     /// </summary>
-    public string Description
+    public virtual string Description
     {
         get;
         set;
@@ -69,7 +85,7 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// 
     /// </summary>
     [XmlIgnore]
-    public Module Module
+    public virtual Module Module
     {
         get;
         private set;
@@ -82,9 +98,9 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// </summary>
     /// <param name="runningContext"></param>
     /// <returns></returns>
-    internal JsonDictionary GetJsonSchema(IRunningContext runningContext)
+    internal JsonObject GetJsonSchema(IRunningContext runningContext)
     {
-        JsonDictionary json = new JsonDictionary();
+        JsonObject json = new JsonObject();
         ProcessJsonSchema(runningContext, json);
         return json;
     }
@@ -94,7 +110,7 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="root"></param>
-    protected virtual void ProcessJsonSchema(IRunningContext runningContext, JsonDictionary root)
+    protected virtual void ProcessJsonSchema(IRunningContext runningContext, JsonObject root)
     {
     }
 
@@ -103,9 +119,9 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// </summary>
     /// <param name="runningContext"></param>
     /// <returns></returns>
-    internal JsonDictionary GetJsonSchema4Choice(IRunningContext runningContext)
+    internal JsonObject GetJsonSchema4Choice(IRunningContext runningContext)
     {
-        JsonDictionary json = new JsonDictionary();
+        JsonObject json = new JsonObject();
         ProcessJsonSchema4Choice(runningContext, json);
         return json;
     }
@@ -115,7 +131,7 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="root"></param>
-    protected virtual void ProcessJsonSchema4Choice(IRunningContext runningContext, JsonDictionary root)
+    protected virtual void ProcessJsonSchema4Choice(IRunningContext runningContext, JsonObject root)
     {
     }
 
@@ -127,7 +143,7 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// <param name="runningContext"></param>
     /// <param name="toolCallJson"></param>
     /// <returns></returns>
-    public async Task<string> ExecuteAsync(IRunningContext runningContext, JsonDictionary toolCallJson)
+    public async Task<string> ExecuteAsync(IRunningContext runningContext, JsonObject toolCallJson)
     {
         return await ExecuteAsyncImpl(runningContext, toolCallJson);
     }
@@ -138,7 +154,7 @@ public abstract class AiTool: PrimaryMetaModelWithDisplayNameCombIdentified
     /// <param name="runningContext"></param>
     /// <param name="toolCallJson"></param>
     /// <returns></returns>
-    protected abstract Task<string> ExecuteAsyncImpl(IRunningContext runningContext, JsonDictionary toolCallJson);
+    protected abstract Task<string> ExecuteAsyncImpl(IRunningContext runningContext, JsonObject toolCallJson);
 
     /// <summary>
     /// 

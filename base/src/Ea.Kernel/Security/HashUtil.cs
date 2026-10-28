@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -158,7 +158,7 @@ namespace Ea.Security
         /// <param name="type"></param>
         /// <param name="formatType"></param>
         /// <param name="content"></param>
-        /// <param name="encoding">¿ÉÎª¿Õ£¬Ä¬ÈÏÓÃUtf-8</param>
+        /// <param name="encoding">å¯ä¸ºç©ºï¼Œé»˜è®¤ç”¨Utf-8</param>
         /// <returns></returns>
         public static string Compute(HashType type, BinaryFormatType formatType, string content, Encoding encoding)
         {
@@ -362,7 +362,7 @@ namespace Ea.Security
         /// <param name="formatType"></param>
         /// <param name="key"></param>
         /// <param name="content"></param>
-        /// <param name="encoding">¿ÉÎª¿Õ£¬Ä¬ÈÏÓÃUtf-8</param>
+        /// <param name="encoding">å¯ä¸ºç©ºï¼Œé»˜è®¤ç”¨Utf-8</param>
         /// <returns></returns>
         public static string ComputeHmac(HashType type, BinaryFormatType formatType, byte[] key, string content, Encoding encoding)
         {
@@ -382,7 +382,7 @@ namespace Ea.Security
         /// <param name="formatType"></param>
         /// <param name="key"></param>
         /// <param name="content"></param>
-        /// <param name="encoding">¿ÉÎª¿Õ£¬Ä¬ÈÏÓÃUtf-8</param>
+        /// <param name="encoding">å¯ä¸ºç©ºï¼Œé»˜è®¤ç”¨Utf-8</param>
         /// <returns></returns>
         public static string ComputeHmac(HashType type, BinaryFormatType formatType, string key, string content, Encoding encoding)
         {
@@ -462,13 +462,13 @@ namespace Ea.Security
 
         #endregion
 
-        #region ¹úÃÜ
+        #region å›½å¯†
 
         /// <summary>
-        /// 
+        /// å›½å¯†SM3ç®—æ³•
         /// </summary>
         /// <param name="content"></param>
-        /// <returns></returns>
+        /// <returns>32å­—èŠ‚</returns>
         public static byte[] Sm3(byte[] content)
         {
             ArgumentValidation.CheckNull(nameof(content), content);
@@ -482,11 +482,11 @@ namespace Ea.Security
         /// <returns></returns>
         private static byte[] Sm3Impl(byte[] content)
         {
-            // ´´½¨SM3ÕªÒªÊµÀı  
+            // åˆ›å»ºSM3æ‘˜è¦å®ä¾‹  
             IDigest digest = new SM3Digest();
-            // ¼ÆËãÕªÒª  
+            // è®¡ç®—æ‘˜è¦  
             digest.BlockUpdate(content, 0, content.Length);
-            // »ñÈ¡ÕªÒªµÄ×Ö½Ú±íÊ¾  
+            // è·å–æ‘˜è¦çš„å­—èŠ‚è¡¨ç¤º  
             byte[] hash = new byte[digest.GetDigestSize()];
             digest.DoFinal(hash, 0);
 
@@ -501,19 +501,19 @@ namespace Ea.Security
         /// <returns></returns>
         private static byte[] Sm3Impl(Stream stream, int bufferSize = 8192)
         {
-            // ´´½¨SM3ÕªÒªÊµÀı  
+            // åˆ›å»ºSM3æ‘˜è¦å®ä¾‹  
             IDigest digest = new SM3Digest();
-            // ¼ÆËãÕªÒª  
+            // è®¡ç®—æ‘˜è¦  
 
-            // Ê¹ÓÃ»º³åÇøÖğ¿é¶ÁÈ¡Êı¾İ
+            // ä½¿ç”¨ç¼“å†²åŒºé€å—è¯»å–æ•°æ®
             byte[] buffer = new byte[bufferSize];
             int bytesRead;
-            // Ñ­»·¶ÁÈ¡Á÷Ö±µ½½áÊø£¬²¢½«Ã¿Ò»¿éÊı¾İ¸üĞÂµ½ÕªÒªÖĞ
+            // å¾ªç¯è¯»å–æµç›´åˆ°ç»“æŸï¼Œå¹¶å°†æ¯ä¸€å—æ•°æ®æ›´æ–°åˆ°æ‘˜è¦ä¸­
             while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0)
             {
                 digest.BlockUpdate(buffer, 0, bytesRead);
             }
-            // »ñÈ¡ÕªÒªµÄ×Ö½Ú±íÊ¾  
+            // è·å–æ‘˜è¦çš„å­—èŠ‚è¡¨ç¤º  
             byte[] hash = new byte[digest.GetDigestSize()];
             digest.DoFinal(hash, 0);
 

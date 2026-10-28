@@ -61,9 +61,9 @@ Ea.Data.Island = function (islandId) {
     */
     this.updateByServer = function (islandResult) {
         //#if DEBUG
-        //Ea.log('[Island] updateByServer : ' + Ea.stringify(islandResult));
-        //Ea.log(islandResult);
-        //Ea.log(edataEventsPool.inspect());
+        //log.debug('[Island] updateByServer : ' + Ea.stringify(islandResult));
+        //log.debug(islandResult);
+        //log.debug(edataEventsPool.inspect());
         //#endif
 
         // 数据标志
@@ -94,7 +94,7 @@ Ea.Data.Island = function (islandId) {
                 var data = edataPool.nullSafeGet(edataModify.EntitySn, edataModify.DataId);
                 // 找不到数据时忽略
                 if (!data) {
-                    Ea.log('Skip update modifies, because cannot find data: ' + JSON.stringify(edataModify));
+                    log.debug('Skip update modifies, because cannot find data: ' + JSON.stringify(edataModify));
                     return;
                 }
 
@@ -158,7 +158,7 @@ Ea.Data.Island = function (islandId) {
 
         // 注册侦听
         Ea.Data.Bentities.asynGet(entitySn, dataHash, function (bentityJson) {
-            //Ea.log(bentityJson);
+            //log.debug(bentityJson);
             if (bentityJson.listens) {
                 $.each(bentityJson.listens, function (i, fieldName) {
                     edataEventsPool.sync(entitySn, dataId, fieldName);
@@ -221,7 +221,7 @@ Ea.Data.Island = function (islandId) {
         options = options || {};
         var isSelect = element.is('select');
         //#if DEBUG
-        //Ea.log('[Island] Observe "' + element.attr('id') + '" by edata(' + entitySn + '.' + dataId + ') in field ' + fieldName + '.');
+        //log.debug('[Island] Observe "' + element.attr('id') + '" by edata(' + entitySn + '.' + dataId + ') in field ' + fieldName + '.');
         //#endif
         var fn = function () {
             if (isSelect) {
@@ -240,7 +240,7 @@ Ea.Data.Island = function (islandId) {
         }
         element.on('change', function () {
             //#if DEBUG
-            //Ea.log('[Island] Onchange "' + ($(this).attr('id') || $(this).attr('name') || $(this).attr('tagName')) + '" value "' + $(this).val() + '" to edata(' + entitySn + '.' + dataId + ') in field ' + fieldName + '.');
+            //log.debug('[Island] Onchange "' + ($(this).attr('id') || $(this).attr('name') || $(this).attr('tagName')) + '" value "' + $(this).val() + '" to edata(' + entitySn + '.' + dataId + ') in field ' + fieldName + '.');
             //#endif
             var value = fn();
             if (options.beforeUpdate) options.beforeUpdate(value);
@@ -263,7 +263,7 @@ Ea.Data.Island = function (islandId) {
 
         $.each(fields, function (index, field) {
             //#if DEBUG
-            //Ea.log('[Island] Listen edata(' + entitySn + '.' + dataId + ') in field ' + field + '.');
+            //log.debug('[Island] Listen edata(' + entitySn + '.' + dataId + ') in field ' + field + '.');
             //#endif
             edataEventsPool.listen(entitySn, dataId, field, callback);
         });
@@ -365,4 +365,22 @@ Ea.Data.Island = function (islandId) {
     this.reorder = function (entitySn, ids) {
         batcher.reorderByClient(entitySn, ids);
     };
+};
+
+/**
+是否有数据岛正在与服务端交互
+@method isSyncing
+@return {Boolean} 是否正在交互
+*/
+Ea.Data.Island.isSyncing = function () {
+    return Ea.Data.IslandBatcher ? Ea.Data.IslandBatcher.isSyncing() : false;
+};
+
+/**
+等待所有进行中的数据岛交互完成（无交互时立即完成）
+@method waitSyncs
+@return {Promise} 全部交互完成后解决
+*/
+Ea.Data.Island.waitSyncs = function () {
+    return Ea.Data.IslandBatcher ? Ea.Data.IslandBatcher.waitSyncs() : Promise.resolve();
 };

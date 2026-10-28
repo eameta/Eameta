@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,9 +9,12 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Api;
 using Ea.Authorization;
+using Ea.FileStoring;
 using Ea.Text;
 using Ea.Web.Responsive;
+using Ea.Xml;
 using System;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -29,64 +32,83 @@ namespace Ea.Web.UI
     internal sealed class Page : Control, INamingContainer, IAsyncHttpHandler
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        const string JS_CHECKER = @"(function(){
+        /// <summary>
+        /// JSCSS_CHECKER_MINçš„éå‹ç¼©ç‰ˆæœ¬
+        /// </summary>
+        const string JSCSS_CHECKER = @"(function(){
 function getUrlKey(){
- const str=location.pathname+location.search;
- let hash=0;
- for(let i=0;i<str.length;i++){
-  const char=str.charCodeAt(i);
-  hash=(hash<<5)-hash+char;
-  hash=hash&hash;
- }
- return 'reloadCount_'+hash.toString(36);
+    const str=location.pathname+location.search;
+    let hash=0;
+    for(let i=0;i<str.length;i++){
+        const char=str.charCodeAt(i);
+        hash=(hash<<5)-hash+char;
+        hash=hash&hash;
+    }
+    return 'reloadCount_'+hash.toString(36);
 }
+
 const pageKey=getUrlKey();
 let reloadCount=parseInt(sessionStorage.getItem(pageKey)||'0',10);
 const MAX_RELOAD_TIMES=2;
 
 function isResourcesLoaded(){
- return ['$$Ea','$$Eam','$Ea','$Eam','Ea','jQuery'].every(name=>typeof window[name]!=='undefined');
+    const jsLoaded = ['$$Ea','$$Eam','$Ea','$Eam','Ea','jQuery'].every(name=>typeof window[name]!=='undefined');
+    if (!jsLoaded) return false;
+
+    const testEl = document.getElementById('ea-css-checker20260730');
+    if (!testEl) {
+        // è‹¥å…ƒç´ ç¼ºå¤±ï¼Œè§†ä¸ºæ­£å¸¸ï¼ˆé¿å…è¯¯æŠ¥ï¼‰ï¼Œä¹Ÿå¯æ ¹æ®ä¸šåŠ¡æŠ›å¼‚å¸¸
+        return true;
+    }
+    const computedColor = window.getComputedStyle(testEl).color;
+    // æ³¨æ„ï¼šgetComputedStyle è¿”å› rgb æ ¼å¼ï¼Œå¯¹åº” #ff00ff => rgb(255, 0, 255)
+    return computedColor === 'rgb(255, 0, 255)';
 }
 
 function tryReloadIfBroken(){
- if(isResourcesLoaded()){
-  sessionStorage.setItem(pageKey,'0');
-  return;
- }
+    if(isResourcesLoaded()){
+        sessionStorage.setItem(pageKey,'0');
+        return;
+    }
 
- if(reloadCount>=MAX_RELOAD_TIMES){
-  console.warn('ÒÑ´ïÉÏÏŞ£¬Í£Ö¹ÖØÔØ¡£');
-  return;
- }
+    if(reloadCount>=MAX_RELOAD_TIMES){
+        console.warn('æ•°ç©·ä¹ƒæ­¢ã€‚');
+        return;
+    }
 
- reloadCount++;
- console.error('¼ì²âµ½½Å±¾¼ÓÔØ´íÎó£¬ÖØÔØÒ³Ãæ¡£');
- sessionStorage.setItem(pageKey,String(reloadCount));
- location.reload();
+    reloadCount++;
+    console.error('è„šæœ¬æœ‰å¤±ï¼Œå¤è½½ä¹‹ã€‚');
+    sessionStorage.setItem(pageKey,String(reloadCount));
+    location.reload();
 }
 
 if(document.readyState==='loading'){
- window.addEventListener('DOMContentLoaded',()=>{setTimeout(tryReloadIfBroken,1000);});
+    window.addEventListener('DOMContentLoaded',()=>{setTimeout(tryReloadIfBroken,1000);});
 }else{
- setTimeout(tryReloadIfBroken,1000);
+    setTimeout(tryReloadIfBroken,1000);
 }
+
 })();";
+        /// <summary>
+        /// é‡‡ç”¨https://www.htool.com/dev/js.htmlçš„Tersetå‹ç¼©
+        /// </summary>
+        const string JSCSS_CHECKER_MIN = "!function(){const e=function(){const e=location.pathname+location.search;let t=0;for(let o=0;o<e.length;o++){t=(t<<5)-t+e.charCodeAt(o),t|=0}return\"reloadCount_\"+t.toString(36)}();let t=parseInt(sessionStorage.getItem(e)||\"0\",10);function o(){!function(){if(![\"$$Ea\",\"$$Eam\",\"$Ea\",\"$Eam\",\"Ea\",\"jQuery\"].every((e=>void 0!==window[e])))return!1;const e=document.getElementById(\"ea-css-checker20260730\");return!e||\"rgb(255, 0, 255)\"===window.getComputedStyle(e).color}()?t>=2?console.warn(\"æ•°ç©·ä¹ƒæ­¢ã€‚\"):(t++,console.error(\"è„šæœ¬æœ‰å¤±ï¼Œå¤è½½ä¹‹ã€‚\"),sessionStorage.setItem(e,String(t)),location.reload()):sessionStorage.setItem(e,\"0\")}\"loading\"===document.readyState?window.addEventListener(\"DOMContentLoaded\",(()=>{setTimeout(o,1e3)})):setTimeout(o,1e3)}();";
 
         private string title;
         private NameValueCollection headMetaItems = new NameValueCollection();
         private bool isPostBack;
-        // ÊÇ·ñÕıÔÚ»Ø·¢ÊÂ¼ş£¨´ËÊ±Ôİ²»Ëø¶¨Êı¾İÉÏÏÂÎÄ£©
+        // æ˜¯å¦æ­£åœ¨å›å‘äº‹ä»¶ï¼ˆæ­¤æ—¶æš‚ä¸é”å®šæ•°æ®ä¸Šä¸‹æ–‡ï¼‰
         private bool isRaisingPostBackEvent;
         private IRunningContext _runningContext;
         private HttpContext httpContext;
         private Responder responder;
         private ControlExceptionManager exceptionManager;
         private ControlValidatingExceptionManager validatingExceptionManager;
-        // Ä£Ì¬´°¿Ú±êÖ¾
+        // æ¨¡æ€çª—å£æ ‡å¿—
         private bool? modalFlag;
 
         /// <summary>
-        /// ±êÌâ
+        /// æ ‡é¢˜
         /// </summary>
         public string Title
         {
@@ -95,7 +117,7 @@ if(document.readyState==='loading'){
         }
 
         /// <summary>
-        /// ¸±±êÌâ
+        /// å‰¯æ ‡é¢˜
         /// </summary>
         public string Subtitle
         {
@@ -114,13 +136,23 @@ if(document.readyState==='loading'){
         /// <summary>
         /// 
         /// </summary>
+        [XmlIgnore]
+        public Comb Nonce
+        {
+            get;
+            internal set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public new bool IsPostBack
         {
             get { return isPostBack; }
         }
 
         /// <summary>
-        /// µ±Ç°Ò³ÃæÊÇ·ñÎªÄ£Ì¬´°¿ÚÒ³Ãæ
+        /// å½“å‰é¡µé¢æ˜¯å¦ä¸ºæ¨¡æ€çª—å£é¡µé¢
         /// </summary>
         internal bool InternalModalFlag
         {
@@ -128,7 +160,7 @@ if(document.readyState==='loading'){
         }
 
         /// <summary>
-        /// µ±Ç°Ò³ÃæÊÇ·ñÎªÄ£Ì¬´°¿ÚÒ³Ãæ
+        /// å½“å‰é¡µé¢æ˜¯å¦ä¸ºæ¨¡æ€çª—å£é¡µé¢
         /// </summary>
         /// <returns></returns>
         private bool? GetModalFlag()
@@ -151,8 +183,8 @@ if(document.readyState==='loading'){
             {
                 if (_runningContext == null)
                 {
-                    // ÏìÓ¦ÕßÖĞ´´½¨Ò³Ãæµ«ÕıÊ½Ö´ĞĞÖ®Ç°Ê¹ÓÃ
-                    // ´ËÊ±ĞèÒª¼ÓÔØ¿ÉÉè¼Æ²¼¾ÖµÈµÈ£¬ĞèÒªÔËĞĞÉÏÏÂÎÄµÄÖ§³Ö
+                    // å“åº”è€…ä¸­åˆ›å»ºé¡µé¢ä½†æ­£å¼æ‰§è¡Œä¹‹å‰ä½¿ç”¨
+                    // æ­¤æ—¶éœ€è¦åŠ è½½å¯è®¾è®¡å¸ƒå±€ç­‰ç­‰ï¼Œéœ€è¦è¿è¡Œä¸Šä¸‹æ–‡çš„æ”¯æŒ
                     if (designingRunningContext != null)
                     {
                         return designingRunningContext;
@@ -166,7 +198,7 @@ if(document.readyState==='loading'){
             }
         }
 
-        #region Êı¾İµº
+        #region æ•°æ®å²›
 
         /// <summary>
         /// 
@@ -179,7 +211,7 @@ if(document.readyState==='loading'){
         #endregion
 
         /// <summary>
-        /// µ±Ç°ÏìÓ¦Õß
+        /// å½“å‰å“åº”è€…
         /// </summary>
         internal Responder InternalResponder
         {
@@ -196,7 +228,7 @@ if(document.readyState==='loading'){
         }
 
         /// <summary>
-        /// Ä¸°åÕ¼Î»¿Ø¼ş
+        /// æ¯æ¿å ä½æ§ä»¶
         /// </summary>
         public MasterPagePlaceHolder MasterPagePlaceHolder
         {
@@ -205,7 +237,7 @@ if(document.readyState==='loading'){
         }
 
         /// <summary>
-        /// ÊÇ·ñÕıÔÚ´¦Àí»Ø·¢ÊÂ¼ş£¨´ËÊ±Ôİ²»Ëø¶¨Êı¾İÉÏÏÂÎÄ£©
+        /// æ˜¯å¦æ­£åœ¨å¤„ç†å›å‘äº‹ä»¶ï¼ˆæ­¤æ—¶æš‚ä¸é”å®šæ•°æ®ä¸Šä¸‹æ–‡ï¼‰
         /// </summary>
         internal bool IsRaisingPostBackEvent
         {
@@ -228,7 +260,7 @@ if(document.readyState==='loading'){
             get { return validatingExceptionManager ??= new ControlValidatingExceptionManager(); }
         }
 
-        #region IHttpHandler ³ÉÔ±
+        #region IHttpHandler æˆå‘˜
 
         /// <summary>
         /// 
@@ -275,22 +307,39 @@ if(document.readyState==='loading'){
             isPostBack = request.HasForm && request.RawForm.Count > 0;
             ResponderExtension responderExtension = InternalResponder.GetExtension(RunningContext);
 
-            // Ö´ĞĞÏìÓ¦ÕßÉÏµÄÁ÷³Ì
+            // æ‰§è¡Œå“åº”è€…ä¸Šçš„æµç¨‹
             if (responderExtension.BeforeReadyActionSet != null && !responderExtension.BeforeReadyActionSet.IsEmpty)
             {
                 ExpressionContext expressionContext = CreateExpressionContext();
-                RunningContext.Transact($"Ö´ĞĞ{GetString(GetType())}µÄ{GetPropertyString<ResponderExtension>(nameof(ResponderExtension.BeforeReadyActionSet))}£º{responderExtension.GetDesigningDisplayName(RunningContext)}¡£", trc => {
+                RunningContext.Transact($"æ‰§è¡Œ{GetString(GetType())}çš„{GetPropertyString<ResponderExtension>(nameof(ResponderExtension.BeforeReadyActionSet))}ï¼š{responderExtension.GetDesigningDisplayName(RunningContext)}ã€‚", trc => {
                     responderExtension.BeforeReadyActionSet.Execute(trc, expressionContext);
                 });
             }
 
-            // ¿Ø¼şÉúÃüÆÚ½×¶Î£¨¹²4²½£©£º
-            // [»Ø·¢´¦Àí¡¢]Ô¤±¸¡¢³ÊÏÖÇ°(º¬Êı¾İ°ó¶¨ÊÂ¼ş)¡¢³ÊÏÖ
-            // »Ø·¢´¦Àí²½Öè½öÔÚ»Ø·¢Çé¿öÏÂÓĞĞ§¡£
+            // æ§ä»¶ç”Ÿå‘½æœŸé˜¶æ®µï¼ˆå…±4æ­¥ï¼‰ï¼š
+            // [å›å‘å¤„ç†ã€]é¢„å¤‡ã€å‘ˆç°å‰(å«æ•°æ®ç»‘å®šäº‹ä»¶)ã€å‘ˆç°
+            // å›å‘å¤„ç†æ­¥éª¤ä»…åœ¨å›å‘æƒ…å†µä¸‹æœ‰æ•ˆã€‚
 
-            // »Ö¸´´´½¨³öËùÓĞ»Ø·¢Êı¾İµÄ¿Ø¼ş²¢´¥·¢»Ø·¢ÊÂ¼ş
+            // æ¢å¤åˆ›å»ºå‡ºæ‰€æœ‰å›å‘æ•°æ®çš„æ§ä»¶å¹¶è§¦å‘å›å‘äº‹ä»¶
             if (isPostBack)
             {
+                // æ£€æŸ¥CSRF
+                if (!CsrfToken.Check(RunningContext, Form.NullableGetString(HtmlForm.CSRF_INPUT_NAME)))
+                {
+                    if (Request.Raw.ContentType?.Contains("application/json", StringComparison.OrdinalIgnoreCase) == true)
+                    {
+                        HttpContext.WriteEndJson(ApiReturn.BuildJsonError("å®‰å…¨éªŒè¯å¤±è´¥ï¼Œè¯·åˆ·æ–°é¡µé¢åé‡è¯•"),
+                            403);
+                        return;
+                    }
+                    else
+                    {
+                        HttpContext.WriteEndHtml(ApiReturn.BuildHtmlError("å®‰å…¨éªŒè¯å¤±è´¥ï¼Œè¯·åˆ·æ–°é¡µé¢åé‡è¯•"),
+                            403);
+                        return;
+                    }
+                }
+
                 Logger.Start("ResumeFormControlAndRaisePostBackEvent", "PostBackProcess");
                 try
                 {
@@ -302,27 +351,31 @@ if(document.readyState==='loading'){
                 }
             }
 
-            // µİ¹é½øĞĞÔ¤±¸´¦Àí£¬²»ÄÜÊ¹ÓÃÊı¾İÉÏÏÂÎÄ
-            // ¿ÉÒÔÌáÇ°´¦Àí·ÇÉÏÏÂÎÄÊı¾İ¶Ô¿Ø¼şµÄ¿ØÖÆ£¬±ÈÈç£º±êÇ©¿Ø¼ş¸ù¾İ»Ø·¢Êı¾İÀ´È·¶¨µ±Ç°ÏÔÊ¾±êÇ©£¬²¢¿ÉºöÂÔÆäËü²»³ÊÏÖµÄ±êÇ©
+            // é€’å½’è¿›è¡Œé¢„å¤‡å¤„ç†ï¼Œä¸èƒ½ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡
+            // å¯ä»¥æå‰å¤„ç†éä¸Šä¸‹æ–‡æ•°æ®å¯¹æ§ä»¶çš„æ§åˆ¶ï¼Œæ¯”å¦‚ï¼šæ ‡ç­¾æ§ä»¶æ ¹æ®å›å‘æ•°æ®æ¥ç¡®å®šå½“å‰æ˜¾ç¤ºæ ‡ç­¾ï¼Œå¹¶å¯å¿½ç•¥å…¶å®ƒä¸å‘ˆç°çš„æ ‡ç­¾
             ReadyRecursiveInternal();
 
-            // µİ¹é½øĞĞ³ÊÏÖÇ°´¦Àí£¬¿ÉÒÔÊ¹ÓÃÊı¾İÉÏÏÂÎÄ
+            // é€’å½’è¿›è¡Œå‘ˆç°å‰å¤„ç†ï¼Œå¯ä»¥ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡
             PreRenderRecursiveInternal();
 
-            // µİ¹é½øĞĞ³ÊÏÖ´¦Àí£¬¿ÉÒÔÊ¹ÓÃÊı¾İÉÏÏÂÎÄ
+            // é€’å½’è¿›è¡Œå‘ˆç°å¤„ç†ï¼Œå¯ä»¥ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡
             string reloadPanelClientId = httpContext.Request.Query.NullableGetString(WebUtil.QUERY_PARAM_PPCI);
             using (StreamWriter sw = new StreamWriter(context.Response.Body, EncodingWithoutBom.Utf8, leaveOpen: true))
-            using (HtmlWriter writer = new HtmlWriter(sw, reloadPanelClientId))
+            using (HtmlWriter writer = new HtmlWriter(sw, reloadPanelClientId, Nonce))
             {
                 RenderControl(writer);
 
-                // ¼ì²âÒ³Ãæ½Å±¾¼ÓÔØÊÇ·ñÕıÈ·£¨¿ÉÄÜÊÇä¯ÀÀÆ÷»º´æËğ»µ£¬ĞèÒªÖØĞÂ¼ÓÔØÒ³Ãæ£©
+                // æ£€æµ‹é¡µé¢è„šæœ¬å’ŒCSSåŠ è½½æ˜¯å¦æ­£ç¡®ï¼ˆå¯èƒ½æ˜¯æµè§ˆå™¨ç¼“å­˜æŸåï¼Œéœ€è¦é‡æ–°åŠ è½½é¡µé¢ï¼‰
                 if (string.IsNullOrEmpty(reloadPanelClientId))
                 {
                     if (!InternalResponder.Mold.DisableJs)
                     {
-                        // ×îºó·ÅÉÏµ¥¶ÀµÄJS¼ì²éÆ÷£¬ÇëÈ·±£Ò³Ãæ×ÊÔ´¼ÓÔØÍêÈ«
-                        writer.RenderInbuiltScript(JS_CHECKER);
+                        // å¢åŠ æµ‹è¯•å—å±‚ç”¨äºæ£€æŸ¥CSSåŠ è½½æƒ…å†µ
+                        writer.AddAttribute(HtmlAttribute.Id, "ea-css-checker20260730");
+                        writer.RenderBeginTag(HtmlTag.Div);
+                        writer.RenderEndTag();
+                        // æœ€åæ”¾ä¸Šå•ç‹¬çš„JS+CSSæ£€æŸ¥å™¨ï¼Œè¯·ç¡®ä¿é¡µé¢èµ„æºåŠ è½½å®Œå…¨
+                        writer.RenderInbuiltScript(JSCSS_CHECKER_MIN);
                     }
                 }
                 writer.Flush();
@@ -330,20 +383,20 @@ if(document.readyState==='loading'){
 
             if (string.IsNullOrEmpty(reloadPanelClientId))
             {
-                // ÍêÕûäÖÈ¾Ê±£¬°´htmlÏìÓ¦
+                // å®Œæ•´æ¸²æŸ“æ—¶ï¼ŒæŒ‰htmlå“åº”
                 context.Response.ContentType = "text/html; charset=utf-8";
             }
             else
             {
-                // ²¿·ÖäÖÈ¾Ê±£¬°´¼òµ¥ÎÄ±¾ÏìÓ¦
+                // éƒ¨åˆ†æ¸²æŸ“æ—¶ï¼ŒæŒ‰ç®€å•æ–‡æœ¬å“åº”
                 context.Response.ContentType = "text/plain; charset=utf-8";
             }
         }
 
-        #region »Ö¸´´´½¨³öËùÓĞ»Ø·¢Êı¾İµÄ¿Ø¼ş²¢´¥·¢»Ø·¢ÊÂ¼ş
+        #region æ¢å¤åˆ›å»ºå‡ºæ‰€æœ‰å›å‘æ•°æ®çš„æ§ä»¶å¹¶è§¦å‘å›å‘äº‹ä»¶
 
         /// <summary>
-        /// »Ö¸´´´½¨³öËùÓĞ»Ø·¢Êı¾İµÄ¿Ø¼ş²¢´¥·¢»Ø·¢ÊÂ¼ş
+        /// æ¢å¤åˆ›å»ºå‡ºæ‰€æœ‰å›å‘æ•°æ®çš„æ§ä»¶å¹¶è§¦å‘å›å‘äº‹ä»¶
         /// </summary>
         /// <param name="httpRequest"></param>
         private async Task ResumeFormControlAndRaisePostBackEvent(HttpRequest httpRequest)
@@ -354,7 +407,7 @@ if(document.readyState==='loading'){
             {
                 Logger.Start("ResumeFormControl", "PostBackProcess");
 
-                // ÏÈ³¢ÊÔ»Ö¸´Ã¿Ò»¸ö»Ø·¢ÁËÖµµÄ¿Ø¼ş
+                // å…ˆå°è¯•æ¢å¤æ¯ä¸€ä¸ªå›å‘äº†å€¼çš„æ§ä»¶
                 foreach (string key in httpRequest.Form.AllKeys)
                 {
                     if (HtmlForm.EVENT_INPUT_NAME == key)
@@ -371,7 +424,7 @@ if(document.readyState==='loading'){
                 Logger.Stop();
             }
 
-            // ·ÖÎö³ö»Ø·¢ÊÂ¼şµÄ¿Ø¼ş¼°²ÎÊı£¬²¢´¥·¢ÊÂ¼ş
+            // åˆ†æå‡ºå›å‘äº‹ä»¶çš„æ§ä»¶åŠå‚æ•°ï¼Œå¹¶è§¦å‘äº‹ä»¶
             if (String.IsNullOrEmpty(eventString))
             {
                 return;
@@ -393,7 +446,7 @@ if(document.readyState==='loading'){
                 IPostBackEventHandler handler = eventControl as IPostBackEventHandler;
                 if (handler != null)
                 {
-                    // ÔÚÊÂ¼ş»Ø·¢ÖĞ¿ÉÄÜ»áÓÃµ½Êı¾İÉÏÏÂÎÄ£¬ËùÒÔÌØ±ğ½øĞĞ½âËø
+                    // åœ¨äº‹ä»¶å›å‘ä¸­å¯èƒ½ä¼šç”¨åˆ°æ•°æ®ä¸Šä¸‹æ–‡ï¼Œæ‰€ä»¥ç‰¹åˆ«è¿›è¡Œè§£é”
                     isRaisingPostBackEvent = true;
                     try
                     {

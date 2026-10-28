@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -33,30 +33,30 @@ namespace Ea.Web.Captcha
         /// </summary>
         protected override void ProcessRequest()
         {
-            JsonDictionary input = ReadPostJsonInput<JsonDictionary>();
+            JsonObject input = ReadPostJsonInput<JsonObject>();
 
             CaptchaVO captchaVO = new CaptchaVO();
-            if (input.Contains("captchaType"))
+            if (input.ContainsKey("captchaType"))
             {
                 captchaVO.setCaptchaType(input.GetValue<string>("captchaType"));
             }
 
-            if (input.Contains("pointJson"))
+            if (input.ContainsKey("pointJson"))
             {
                 captchaVO.setPointJson(input.GetValue<string>("pointJson"));
             }
 
-            if (input.Contains("token"))
+            if (input.ContainsKey("token"))
             {
                 captchaVO.setToken(input.GetValue<string>("token"));
             }
 
-            if (input.Contains("clientUid"))
+            if (input.ContainsKey("clientUid"))
             {
                 captchaVO.setClientUid(input.GetValue<string>("clientUid"));
             }
 
-            if (input.Contains("ts"))
+            if (input.ContainsKey("ts"))
             {
                 captchaVO.setTs(input.GetValue<long>("ts"));
             }
@@ -65,7 +65,7 @@ namespace Ea.Web.Captcha
 
             ICaptchaProvider captchaProvider = CaptchaManager.GetInstance(RunningContext).GetProvider();
             ResponseModel responseModel = captchaProvider.check(RunningContext, captchaVO);
-            ReturnJson(BuildJson(responseModel).ToString());
+            ReturnJson(BuildJson(responseModel).ToJsonString());
         }
     }
 }

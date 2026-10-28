@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -71,7 +71,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¼¯ºÏÖĞÊÇ·ñÓĞÈÎºÎ¿Ø¼ş¿É¼û
+        /// é›†åˆä¸­æ˜¯å¦æœ‰ä»»ä½•æ§ä»¶å¯è§
         /// </summary>
         /// <returns></returns>
         public bool IsAnyVisible()
@@ -97,7 +97,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »ñÈ¡µ±Ç°¿Ø¼şµÄÏÂÒ»¸ö¿Ø¼ş£¬Ã»ÓĞÏÂÒ»¸öÔò·µ»Ønull
+        /// è·å–å½“å‰æ§ä»¶çš„ä¸‹ä¸€ä¸ªæ§ä»¶ï¼Œæ²¡æœ‰ä¸‹ä¸€ä¸ªåˆ™è¿”å›null
         /// </summary>
         /// <param name="control"></param>
         /// <returns></returns>
@@ -113,7 +113,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ½«¾É¿Ø¼şÌæ»»ÎªĞÂ¿Ø¼ş
+        /// å°†æ—§æ§ä»¶æ›¿æ¢ä¸ºæ–°æ§ä»¶
         /// </summary>
         /// <param name="oldControl"></param>
         /// <param name="newControl"></param>
@@ -122,6 +122,8 @@ namespace Ea.Web.UI
         {
             if (list.Contains(oldControl))
             {
+                // å…ˆæ ¡éªŒï¼ˆæ–°æ§ä»¶æ˜¯è‡ªèº«/ä¸Šçº§æ—¶ä¼šå½¢æˆå¾ªç¯å¼•ç”¨ï¼‰ï¼Œä¿è¯æ ¡éªŒå¤±è´¥æ—¶é›†åˆä¸è¢«æ”¹è„
+                Control.EnsureNoCircularInsert(owner, newControl);
                 int index = IndexOf(oldControl);
                 Remove(oldControl);
                 list.Insert(index, newControl);
@@ -141,18 +143,20 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¼ÓÈë×Ó¿Ø¼ş£¨ÌØ±ğÌáĞÑ£º¼ÓÈë×Ó¿Ø¼şÇ°£¬ÇëÈ·±£ÊôĞÔÒÑÉèÖÃÍê±Ï£¬·ñÔòÓĞĞ©ÊÂ¼ş»òÊôĞÔ¿ÉÄÜ»á´í¹ıÉùÃ÷¶øµ¼ÖÂÔËĞĞÒì³££©
+        /// åŠ å…¥å­æ§ä»¶ï¼ˆç‰¹åˆ«æé†’ï¼šåŠ å…¥å­æ§ä»¶å‰ï¼Œè¯·ç¡®ä¿å±æ€§å·²è®¾ç½®å®Œæ¯•ï¼Œå¦åˆ™æœ‰äº›äº‹ä»¶æˆ–å±æ€§å¯èƒ½ä¼šé”™è¿‡å£°æ˜è€Œå¯¼è‡´è¿è¡Œå¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="control"></param>
         public void Add(Control control)
         {
             ArgumentValidation.CheckNull(nameof(control), control);
+            // å…ˆæ ¡éªŒï¼ˆè‡ªèº«/ä¸‹çº§æ’å…¥ä¼šå½¢æˆå¾ªç¯å¼•ç”¨ï¼‰ï¼Œä¿è¯æ ¡éªŒå¤±è´¥æ—¶é›†åˆä¸è¢«æ”¹è„
+            Control.EnsureNoCircularInsert(owner, control);
             list.Add(control);
             owner.AddedControl(control);
         }
 
         /// <summary>
-        /// ÅúÁ¿¼ÓÈë×Ó¿Ø¼ş£¨ÌØ±ğÌáĞÑ£º¼ÓÈë×Ó¿Ø¼şÇ°£¬ÇëÈ·±£ÊôĞÔÒÑÉèÖÃÍê±Ï£¬·ñÔòÓĞĞ©ÊÂ¼ş»òÊôĞÔ¿ÉÄÜ»á´í¹ıÉùÃ÷¶øµ¼ÖÂÔËĞĞÒì³££©
+        /// æ‰¹é‡åŠ å…¥å­æ§ä»¶ï¼ˆç‰¹åˆ«æé†’ï¼šåŠ å…¥å­æ§ä»¶å‰ï¼Œè¯·ç¡®ä¿å±æ€§å·²è®¾ç½®å®Œæ¯•ï¼Œå¦åˆ™æœ‰äº›äº‹ä»¶æˆ–å±æ€§å¯èƒ½ä¼šé”™è¿‡å£°æ˜è€Œå¯¼è‡´è¿è¡Œå¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="controls"></param>
         public void Add(params Control[] controls)
@@ -171,12 +175,14 @@ namespace Ea.Web.UI
         public void Insert(int index, Control control)
         {
             ArgumentValidation.CheckNull(nameof(control), control);
+            // å…ˆæ ¡éªŒï¼ˆè‡ªèº«/ä¸‹çº§æ’å…¥ä¼šå½¢æˆå¾ªç¯å¼•ç”¨ï¼‰ï¼Œä¿è¯æ ¡éªŒå¤±è´¥æ—¶é›†åˆä¸è¢«æ”¹è„
+            Control.EnsureNoCircularInsert(owner, control);
             list.Insert(index, control);
             owner.AddedControl(control);
         }
 
         /// <summary>
-        /// ÅúÁ¿¼ÓÈë×Ó¿Ø¼ş£¨ÌØ±ğÌáĞÑ£º¼ÓÈë×Ó¿Ø¼şÇ°£¬ÇëÈ·±£ÊôĞÔÒÑÉèÖÃÍê±Ï£¬·ñÔòÓĞĞ©ÊÂ¼ş»òÊôĞÔ¿ÉÄÜ»á´í¹ıÉùÃ÷¶øµ¼ÖÂÔËĞĞÒì³££©
+        /// æ‰¹é‡åŠ å…¥å­æ§ä»¶ï¼ˆç‰¹åˆ«æé†’ï¼šåŠ å…¥å­æ§ä»¶å‰ï¼Œè¯·ç¡®ä¿å±æ€§å·²è®¾ç½®å®Œæ¯•ï¼Œå¦åˆ™æœ‰äº›äº‹ä»¶æˆ–å±æ€§å¯èƒ½ä¼šé”™è¿‡å£°æ˜è€Œå¯¼è‡´è¿è¡Œå¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="controls"></param>
         /// <returns></returns>

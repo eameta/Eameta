@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Xml;
 
@@ -36,43 +37,15 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="xmlNode"></param>
-        internal DiagnosisAccessCollection(XmlNode xmlNode)
+        /// <param name="jsonRoot"></param>
+        internal DiagnosisAccessCollection(JsonNode jsonRoot)
         {
-            if (xmlNode == null)
+            if (jsonRoot == null)
             {
                 return;
             }
 
-            foreach(XmlNode childNode in xmlNode.SelectNodes(nameof(DiagnosisAccess)))
-            {
-                string ipString = XmlUtil.ReadAttr(childNode, nameof(DiagnosisAccess.Ip), null);
-                if (string.IsNullOrEmpty(ipString))
-                {
-                    continue;
-                }
-
-                try
-                {
-                    IPAddress ip = IPAddress.Parse(ipString);
-                    if (Contains(ip.ToString()))
-                    {
-                        continue;
-                    }
-
-                    dict.Add(ip.ToString(),
-                        new DiagnosisAccess()
-                        {
-                            Ip = ip.ToString(),
-                            Comment = XmlUtil.ReadAttr(childNode, nameof(DiagnosisAccess.Comment), null),
-                            CreatingAt = XmlUtil.ReadAttr(childNode, nameof(DiagnosisAccess.CreatingAt), null)
-                        });
-                }
-                catch
-                {
-                    continue;
-                }
-            }
+            AddRange(DiagnosisAccess.Parse(jsonRoot));
         }
 
         /// <summary>

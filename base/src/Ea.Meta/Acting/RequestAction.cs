@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -182,7 +182,7 @@ public sealed class RequestAction : AsyncAction, IMetaModelEasyExpressionResourc
             switch (ResponseContentType)
             {
                 case WebResponseContentType.Json:
-                    Add(jsonDir = DataItemResource.Create<JsonObject>(false, Id, "ResponseJson", "ResponseJson")
+                    Add(jsonDir = DataItemResource.Create<JsonNode>(false, Id, "ResponseJson", "ResponseJson")
                         .AddDisplayName(new PlainMultilingualText("请求响应Json")));
                     break;
 
@@ -425,7 +425,7 @@ public sealed class RequestAction : AsyncAction, IMetaModelEasyExpressionResourc
                 switch (action.ResponseContentType)
                 {
                     case WebResponseContentType.Json:
-                        JsonObject jsonObject = JsonObject.Deserialize(responseString);
+                        JsonNode jsonObject = JsonNode.Parse(responseString);
                         expressionContext.Parameters.Set(action.jsonDir.GlobalName, jsonObject);
                         break;
 
@@ -453,10 +453,10 @@ public sealed class RequestAction : AsyncAction, IMetaModelEasyExpressionResourc
                 switch (action.ResponseContentType)
                 {
                     case WebResponseContentType.Json:
-                        JsonObject jsonObject;
+                        JsonNode jsonObject;
                         using (var fileStream = new FileStream(tempFilePath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, useAsync: true))
                         {
-                            jsonObject = JsonObject.Deserialize(fileStream);
+                            jsonObject = JsonNode.Deserialize(fileStream);
                         }
                         expressionContext.Parameters.Set(action.jsonDir.GlobalName, jsonObject);
                         break;

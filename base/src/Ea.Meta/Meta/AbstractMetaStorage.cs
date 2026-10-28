@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ namespace Ea.Meta
     internal abstract class AbstractMetaStorage : IMetaStorage
     {
         /// <summary>
-        /// ´æ´¢ÀàĞÍ
+        /// å­˜å‚¨ç±»å‹
         /// </summary>
         public abstract MetaStoreType Type { get; }
 
@@ -33,7 +33,7 @@ namespace Ea.Meta
         internal abstract AbstractMetaAccessObject GetMao(IRunningContext runningContext);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶µÄÔªÊı¾İÏî£¬ÕÒ²»µ½Ê±Å×³öÒì³£
+        /// è·å–æŒ‡å®šè·¯å¾„çš„å…ƒæ•°æ®é¡¹ï¼Œæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -68,12 +68,12 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ²éÕÒÖ¸¶¨Â·¾¶ÏÂÊÇ·ñ´æÔÚÔªÊı¾İÏî
+        /// æŸ¥æ‰¾æŒ‡å®šè·¯å¾„ä¸‹æ˜¯å¦å­˜åœ¨å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
         /// <param name="searchDepth"></param>
-        /// <param name="excludeSelf">ÊÇ·ñ°üº¬×ÔÉí</param>
+        /// <param name="excludeSelf">æ˜¯å¦åŒ…å«è‡ªèº«</param>
         /// <returns></returns>
         public bool Contains(IRunningContext runningContext, string metaPath, MetaSearchDepth searchDepth, bool excludeSelf)
         {
@@ -81,7 +81,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Ö¸¶¨Â·¾¶ÏÂµÄÔªÊı¾İÏî
+        /// å°è¯•è·å–æŒ‡å®šè·¯å¾„ä¸‹çš„å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -102,7 +102,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶ÏÂ·ûºÏËÑË÷Ìõ¼şµÄËùÓĞÔªÊı¾İÏî
+        /// è·å–æŒ‡å®šè·¯å¾„ä¸‹ç¬¦åˆæœç´¢æ¡ä»¶çš„æ‰€æœ‰å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -117,7 +117,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶ÏÂ·ûºÏËÑË÷Ìõ¼şµÄËùÓĞÔªÊı¾İÏî
+        /// è·å–æŒ‡å®šè·¯å¾„ä¸‹ç¬¦åˆæœç´¢æ¡ä»¶çš„æ‰€æœ‰å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -131,7 +131,7 @@ namespace Ea.Meta
             return GetMao(runningContext).Select(metaPath, searchDepth, excludeSelf, ref pagingInfo, lazyLoad);
         }
 
-        #region ÈÕÖ¾Àà
+        #region æ—¥å¿—ç±»
 
         /// <summary>
         /// 
@@ -205,7 +205,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Â·¾¶µÄÔªÊı¾İÏî£¬ÕÒ²»µ½Ê±Å×³öÒì³£
+        /// è·å–æŒ‡å®šè·¯å¾„çš„å…ƒæ•°æ®é¡¹ï¼Œæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -222,7 +222,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »ñÈ¡ÏÂÒ»¼¶Â·¾¶£¬½öÔÚÖ§³Ö»º´æÊ±¿ÉÒÔµ÷ÓÃ
+        /// è·å–ä¸‹ä¸€çº§è·¯å¾„ï¼Œä»…åœ¨æ”¯æŒç¼“å­˜æ—¶å¯ä»¥è°ƒç”¨
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="current"></param>
@@ -243,7 +243,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »ñÈ¡ÔªÊı¾İÏî×ÜÊıÁ¿
+        /// è·å–å…ƒæ•°æ®é¡¹æ€»æ•°é‡
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
@@ -253,7 +253,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Çå³ıËùÓĞÔªÊı¾İÏî
+        /// æ¸…é™¤æ‰€æœ‰å…ƒæ•°æ®é¡¹
         /// </summary>
         /// <param name="runningContext"></param>
         public void Clear(IRunningContext runningContext)
@@ -262,7 +262,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »ñÈ¡ÔªÊı¾İ½ÚµãµÄHashÖµ£¨¸ÃhashÖµ°üº¬ÁË½Úµã±¾Éí¼°ÏÂ¼¶µÄËùÓĞ±ä»¯£©
+        /// è·å–å…ƒæ•°æ®èŠ‚ç‚¹çš„Hashå€¼ï¼ˆè¯¥hashå€¼åŒ…å«äº†èŠ‚ç‚¹æœ¬èº«åŠä¸‹çº§çš„æ‰€æœ‰å˜åŒ–ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaPath"></param>
@@ -273,7 +273,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÂÖÑ¯Êı¾İºÍ×ÊÔ´£¨ÓÃÓÚÔªÊı¾İµ¼³ö£©
+        /// è½®è¯¢æ•°æ®å’Œèµ„æºï¼ˆç”¨äºå…ƒæ•°æ®å¯¼å‡ºï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="pagingInfo"></param>
@@ -295,7 +295,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ´´½¨ÔªÊı¾İÉ¾³ıÃüÁî£¨É¾³ıÔªÊı¾İ±¾ÉíÒÔ¼°¸½Êô×ÊÔ´£©
+        /// åˆ›å»ºå…ƒæ•°æ®åˆ é™¤å‘½ä»¤ï¼ˆåˆ é™¤å…ƒæ•°æ®æœ¬èº«ä»¥åŠé™„å±èµ„æºï¼‰
         /// </summary>
         /// <param name="metaItem"></param>
         /// <returns></returns>
@@ -327,5 +327,121 @@ namespace Ea.Meta
             ArgumentValidation.CheckNull(nameof(enumerable), enumerable);
             return new MetaItemBatchAddCommand(Type, enumerable, true);
         }
+
+        #region å˜æ›´äº‹åŠ¡
+
+        /// <summary>
+        /// å¼€å¯å…ƒæ•°æ®å˜æ›´äº‹åŠ¡
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="comment">ä»»åŠ¡æè¿°</param>
+        /// <returns></returns>
+        public MetaTransaction BeginChangeTransaction(IRunningContext runningContext, string comment)
+        {
+            return GetMao(runningContext).BeginChangeTransaction(comment);
+        }
+
+        /// <summary>
+        /// è·å–æŒ‡å®šæ ‡è¯†çš„å˜æ›´äº‹åŠ¡ï¼ˆæ‰¾ä¸åˆ°æ—¶è¿”å›ç©ºå€¼ï¼‰
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        public MetaTransaction GetChangeTransaction(IRunningContext runningContext, Comb transactionId)
+        {
+            return GetMao(runningContext).GetChangeTransaction(transactionId);
+        }
+
+        /// <summary>
+        /// è·å–æŒ‡å®šçŠ¶æ€çš„å˜æ›´äº‹åŠ¡é›†åˆ
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="status"></param>
+        /// <returns></returns>
+        public ICollection<MetaTransaction> GetChangeTransactions(IRunningContext runningContext, MetaTransactionStatus? status)
+        {
+            return GetMao(runningContext).GetChangeTransactions(status);
+        }
+
+        /// <summary>
+        /// å°è¯•å ç”¨ï¼ˆé”å®šï¼‰æŒ‡å®šè·¯å¾„çš„å…ƒæ•°æ®é¡¹
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        /// <param name="metaPath"></param>
+        /// <param name="occupiedBy"></param>
+        /// <returns></returns>
+        public bool TryOccupy(IRunningContext runningContext, Comb transactionId, string metaPath, out MetaTransactionItem occupiedBy)
+        {
+            return GetMao(runningContext).TryOccupy(transactionId, metaPath, out occupiedBy);
+        }
+
+        /// <summary>
+        /// æŸ¥æ‰¾æŒ‡å®šè·¯å¾„å½“å‰çš„æœ‰æ•ˆå ç”¨
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="metaPath"></param>
+        /// <returns></returns>
+        public MetaTransactionItem FindOccupation(IRunningContext runningContext, string metaPath)
+        {
+            return GetMao(runningContext).FindOccupation(metaPath);
+        }
+
+        /// <summary>
+        /// è·å–æŒ‡å®šäº‹åŠ¡çš„æš‚å­˜å†…å®¹
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        public List<MetaItem> GetStagedItems(IRunningContext runningContext, Comb transactionId)
+        {
+            return GetMao(runningContext).GetStagedItems(transactionId);
+        }
+
+        /// <summary>
+        /// æäº¤å˜æ›´äº‹åŠ¡
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        public void CommitChangeTransaction(IRunningContext runningContext, Comb transactionId)
+        {
+            GetMao(runningContext).CommitChangeTransaction(transactionId);
+        }
+
+        /// <summary>
+        /// æ”¾å¼ƒå˜æ›´äº‹åŠ¡
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="transactionId"></param>
+        public void AbandonChangeTransaction(IRunningContext runningContext, Comb transactionId)
+        {
+            GetMao(runningContext).AbandonChangeTransaction(transactionId);
+        }
+
+        /// <summary>
+        /// åˆ›å»ºäº‹åŠ¡å†…è®¾ç½®å…ƒæ•°æ®é¡¹çš„å‘½ä»¤
+        /// </summary>
+        /// <param name="metaItem"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        public ICommand CreateSetTransactionCommand(MetaItem metaItem, Comb transactionId)
+        {
+            ArgumentValidation.CheckNull(nameof(metaItem), metaItem);
+            return new MetaItemSetTransactionCommand(metaItem, transactionId);
+        }
+
+        /// <summary>
+        /// åˆ›å»ºäº‹åŠ¡å†…åˆ é™¤å…ƒæ•°æ®é¡¹çš„å‘½ä»¤
+        /// </summary>
+        /// <param name="metaItem"></param>
+        /// <param name="transactionId"></param>
+        /// <returns></returns>
+        public ICommand CreateDeleteTransactionCommand(MetaItem metaItem, Comb transactionId)
+        {
+            ArgumentValidation.CheckNull(nameof(metaItem), metaItem);
+            return new MetaItemDeleteTransactionCommand(metaItem.StoreType, metaItem.Path, metaItem.Lcid, transactionId);
+        }
+
+        #endregion
     }
 }

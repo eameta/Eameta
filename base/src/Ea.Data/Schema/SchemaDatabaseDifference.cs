@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -47,14 +47,14 @@ namespace Ea.Data.Schema
             DaoFactoryImpl daoFactory = entityConfigurator.DaoFactoryImpl;
             tables = new SchemaTableDifferenceCollection();
 
-            // ¶ÁÈ¡Êı¾İ¿â±íµÄ¼Ü¹¹
+            // è¯»å–æ•°æ®åº“è¡¨çš„æ¶æ„
             Dictionary<string, SchemaTable> acutalTables = new Dictionary<string, SchemaTable>();
             foreach (SchemaTable actualTable in daoFactory.Driver.GetSchemaTables(dao))
             {
                 acutalTables.Add(actualTable.Name.ToLower(), actualTable);
             }
 
-            // ÖğÒ»¶Ô±ÈÊµÌå
+            // é€ä¸€å¯¹æ¯”å®ä½“
             foreach (Entity entity in entityConfigurator.Entities)
             {
                 if (entity.Type != EntityType.Table)
@@ -65,7 +65,7 @@ namespace Ea.Data.Schema
                 EntityPersister entityPersister;
                 if (!daoFactory.TryGetPersister(entity.Name, out entityPersister))
                 {
-                    // ÉĞÎ´ÅäÖÃ×Ö¶ÎµÄÊµÌå£¬ÎŞ³Ö¾Ã»¯Æ÷
+                    // å°šæœªé…ç½®å­—æ®µçš„å®ä½“ï¼Œæ— æŒä¹…åŒ–å™¨
                     continue;
                 }
 
@@ -90,10 +90,10 @@ namespace Ea.Data.Schema
         }
 
         /// <summary>
-        /// Í¬²½¼Ü¹¹
+        /// åŒæ­¥æ¶æ„
         /// </summary>
         /// <param name="dao"></param>
-        /// <param name="includeLoss">ÊÇ·ñ°üº¬ÓĞËğÉı¼¶</param>
+        /// <param name="includeLoss">æ˜¯å¦åŒ…å«æœ‰æŸå‡çº§</param>
         internal void SynchronizeSchema(IDao dao, bool includeLoss)
         {
             StringBuilder sqlLogger = new StringBuilder();
@@ -129,7 +129,7 @@ namespace Ea.Data.Schema
                 }
             }
 
-            // Õı³£Çé¿ö¼ÇÂ¼
+            // æ­£å¸¸æƒ…å†µè®°å½•
             Logger.Info(String.Format("Synchronization schema {0} tables success.{1}{2}", tables.Count, Environment.NewLine, sqlLogger));
         }
 

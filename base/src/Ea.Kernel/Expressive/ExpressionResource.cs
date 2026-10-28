@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -44,7 +44,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±í´ïÊ½×ÊÔ´£¬²ÉÓÃÓ³Éä·½Ê½
+        /// è¡¨è¾¾å¼èµ„æºï¼Œé‡‡ç”¨æ˜ å°„æ–¹å¼
         /// </summary>
         /// <param name="original"></param>
         /// <param name="mapping"></param>
@@ -55,7 +55,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÉÏ¼¶Êı¾İ×ÊÔ´£¨Ò²¿ÉÒÔÊÇÓ³ÉäÇ°Êı¾İ×ÊÔ´£©
+        /// ä¸Šçº§æ•°æ®èµ„æºï¼ˆä¹Ÿå¯ä»¥æ˜¯æ˜ å°„å‰æ•°æ®èµ„æºï¼‰
         /// </summary>
         public ExpressionResource Parent
         {
@@ -72,7 +72,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÊÇ·ñÕıÔÚ·´ĞòÁĞ»¯£¬ÕıÔÚ·´ĞòÁĞ»¯Ê±Ôİ²»¼ì²é³õÊ¼»¯
+        /// æ˜¯å¦æ­£åœ¨ååºåˆ—åŒ–ï¼Œæ­£åœ¨ååºåˆ—åŒ–æ—¶æš‚ä¸æ£€æŸ¥åˆå§‹åŒ–
         /// </summary>
         internal bool IsDeserializing
         {
@@ -89,7 +89,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// Ö»¶Á
+        /// åªè¯»
         /// </summary>
         public bool ReadOnly
         {
@@ -98,7 +98,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ²éÑ¯Á¿¼¯ºÏ£¨ÉùÃ÷Ä³Ğ©±äÁ¿ÊÇ·ñÎª²éÑ¯Á¿£©
+        /// æŸ¥è¯¢é‡é›†åˆï¼ˆå£°æ˜æŸäº›å˜é‡æ˜¯å¦ä¸ºæŸ¥è¯¢é‡ï¼‰
         /// </summary>
         public QueriableSourceResourceCollection Queriables
         {
@@ -106,7 +106,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±äÁ¿À´Ô´£¨¿ÉÄÜÊÇ±äÁ¿¡¢Ò²¿ÉÄÜÊÇ²éÑ¯Á¿£©
+        /// å˜é‡æ¥æºï¼ˆå¯èƒ½æ˜¯å˜é‡ã€ä¹Ÿå¯èƒ½æ˜¯æŸ¥è¯¢é‡ï¼‰
         /// </summary>
         public VariableSourceResourceCollection Variables
         {
@@ -114,7 +114,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±í´ïÊ½²ÎÊı×ÊÔ´¼¯ºÏ
+        /// è¡¨è¾¾å¼å‚æ•°èµ„æºé›†åˆ
         /// </summary>
         public ParameterResourceCollection Parameters
         {
@@ -122,7 +122,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// Ìá¹©Æ÷¼¯ºÏ
+        /// æä¾›å™¨é›†åˆ
         /// </summary>
         public ExpressionResourceProviderCollection Providers
         {
@@ -134,7 +134,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// »ñÈ¡¿ÉÓÃ±ğÃû£¨¼´×îÓÅÏÈ³öÏÖ£¬ÈçÎŞ±ğÃû»òÒÑ±»±ğµÄ±ğÃû¸²¸Ç£¬Ôò·µ»Ønull£©
+        /// è·å–å¯ç”¨åˆ«åï¼ˆå³æœ€ä¼˜å…ˆå‡ºç°ï¼Œå¦‚æ— åˆ«åæˆ–å·²è¢«åˆ«çš„åˆ«åè¦†ç›–ï¼Œåˆ™è¿”å›nullï¼‰
         /// </summary>
         /// <param name="dir"></param>
         /// <returns></returns>
@@ -154,13 +154,13 @@ namespace Ea.Expressive
                 }
                 else
                 {
-                    // ±ğÃûÒÑ±»ÓÅÏÈ¼¶¸ü¸ßÕßÕ¼ÓÃ
+                    // åˆ«åå·²è¢«ä¼˜å…ˆçº§æ›´é«˜è€…å ç”¨
                     return null;
                 }
             }
             else
             {
-                // ±ğÃûÎ¨Ò»
+                // åˆ«åå”¯ä¸€
                 return dir.Alias;
             }
         }
@@ -185,7 +185,7 @@ namespace Ea.Expressive
                 return sourcePrefixOrAlias;
             }
 
-            // ³¢ÊÔÕÒµ½±ğÃû¶ÔÓ¦µÄÈ«Ãû
+            // å°è¯•æ‰¾åˆ°åˆ«åå¯¹åº”çš„å…¨å
             if(Variables.TryGet(sourcePrefixOrAlias, out DataItemResource dir))
             {
                 return dir.GlobalName;
@@ -195,7 +195,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ²éÕÒÖ¸¶¨Êı¾İÔ´Ç°×ºµÄÊı¾İÏî×ÊÔ´£¨Í¨¹ı±ğÃûºÍÊı¾İÔ´Ç°×º²éÕÒ£©
+        /// æŸ¥æ‰¾æŒ‡å®šæ•°æ®æºå‰ç¼€çš„æ•°æ®é¡¹èµ„æºï¼ˆé€šè¿‡åˆ«åå’Œæ•°æ®æºå‰ç¼€æŸ¥æ‰¾ï¼‰
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <returns></returns>
@@ -217,7 +217,7 @@ namespace Ea.Expressive
             }
         }
 
-        #region ³õÊ¼»¯
+        #region åˆå§‹åŒ–
 
         /// <summary>
         /// 
@@ -232,7 +232,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±í´ïÊ½³õÊ¼»¯
+        /// è¡¨è¾¾å¼åˆå§‹åŒ–
         /// </summary>
         /// <param name="runningContext"></param>
         public ExpressionResource Initialize(IRunningContext runningContext)
@@ -252,7 +252,7 @@ namespace Ea.Expressive
         #endregion
 
         /// <summary>
-        /// ½«À´Ô´Êı¾İÔ´µÄ±í´ïÊ½Ó³ÉäÎªÄ¿±êÊı¾İÔ´µÄ±í´ïÊ½
+        /// å°†æ¥æºæ•°æ®æºçš„è¡¨è¾¾å¼æ˜ å°„ä¸ºç›®æ ‡æ•°æ®æºçš„è¡¨è¾¾å¼
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -274,7 +274,7 @@ namespace Ea.Expressive
             return expression;
         }
 
-        #region Êı¾İ¼ìÊÓ
+        #region æ•°æ®æ£€è§†
 
         /// <summary>
         /// 
@@ -308,30 +308,30 @@ namespace Ea.Expressive
             writer.Indent();
             try
             {
-                // ²éÑ¯Á¿
+                // æŸ¥è¯¢é‡
                 foreach (DataItemResource dir in Queriables)
                 {
-                    writer.Write("²éÑ¯Á¿ ");
+                    writer.Write("æŸ¥è¯¢é‡ ");
                     dir.Inspect(runningContext, writer);
                 }
 
-                // ±äÁ¿
+                // å˜é‡
                 foreach (DataItemResource dir in Variables)
                 {
-                    writer.Write("±äÁ¿ ");
+                    writer.Write("å˜é‡ ");
                     dir.Inspect(runningContext, writer);
                 }
 
-                // ²ÎÊı
+                // å‚æ•°
                 foreach (IParameter parameter in Parameters)
                 {
                     if (runningContext == null)
                     {
-                        writer.WriteLine("²ÎÊı @{0} [{1}]", parameter.Name, parameter.Type.Name);
+                        writer.WriteLine("å‚æ•° @{0} [{1}]", parameter.Name, parameter.Type.Name);
                     }
                     else
                     {
-                        writer.WriteLine("²ÎÊı @{0} [{1}] {2}", parameter.Name, parameter.Type.Name, parameter.GetDisplayName(runningContext));
+                        writer.WriteLine("å‚æ•° @{0} [{1}] {2}", parameter.Name, parameter.Type.Name, parameter.GetDisplayName(runningContext));
                     }
                 }
             }
@@ -344,20 +344,20 @@ namespace Ea.Expressive
         #endregion
 
         /// <summary>
-        /// ´´½¨´ø»ù±¾²ÎÊıÌá¹©Æ÷µÄ±í´ïÊ½×ÊÔ´£¨°üÀ¨¶¯Ì¬×ÊÔ´£©
+        /// åˆ›å»ºå¸¦åŸºæœ¬å‚æ•°æä¾›å™¨çš„è¡¨è¾¾å¼èµ„æºï¼ˆåŒ…æ‹¬åŠ¨æ€èµ„æºï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
         public static ExpressionResource Create(IRunningContext runningContext)
         {
             Kernel kernel = runningContext.Kernel;
-            // ÄÚºË·¢ÉúÖÂÃüÒì³£Ê±²»¼ÓÔØ¶¯Ì¬Êı¾İ£¬¾¡Á¿ÈÃÏµÍ³±£³Ö¿É·ÃÎÊ×´Ì¬
+            // å†…æ ¸å‘ç”Ÿè‡´å‘½å¼‚å¸¸æ—¶ä¸åŠ è½½åŠ¨æ€æ•°æ®ï¼Œå°½é‡è®©ç³»ç»Ÿä¿æŒå¯è®¿é—®çŠ¶æ€
             bool includeDynamic = kernel.Status != KernelStatus.Fatal;
             return Create(runningContext, includeDynamic);
         }
 
         /// <summary>
-        /// ´´½¨´ø»ù±¾²ÎÊıÌá¹©Æ÷µÄ±í´ïÊ½×ÊÔ´
+        /// åˆ›å»ºå¸¦åŸºæœ¬å‚æ•°æä¾›å™¨çš„è¡¨è¾¾å¼èµ„æº
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="includeDynamic"></param>

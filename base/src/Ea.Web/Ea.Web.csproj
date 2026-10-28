@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
@@ -8,6 +8,7 @@
     <DelaySign>true</DelaySign>
     <IsPackable>true</IsPackable>
     <BaseOutputPath></BaseOutputPath>
+    <Nullable>warnings</Nullable>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <OutputPath>..\..\build\</OutputPath>
@@ -25,7 +26,6 @@
     <Content Remove="app.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Remove="config.template.xml" />
     <None Remove="Expressive\ExpressionViewCssName.Normal.css" />
     <None Remove="Expressive\OrderTogglerCssName.Normal.css" />
     <None Remove="Iconic\bootstrap-icons.svg" />
@@ -1666,8 +1666,6 @@
     <None Remove="Resources\bootstrap.addins.table-tree.css" />
     <None Remove="Resources\bootstrap.addins.table.css" />
     <None Remove="Resources\bootstrap.bundle.min.js" />
-    <None Remove="Resources\daterangepicker.css" />
-    <None Remove="Resources\daterangepicker.js" />
     <None Remove="Resources\Ea.AdvancedConditionEdit.BentityTab.js" />
     <None Remove="Resources\Ea.AdvancedConditionEdit.SpecialTab.js" />
     <None Remove="Resources\Ea.Captcha.js" />
@@ -1707,15 +1705,16 @@
     <None Remove="Resources\Ea.UI.Switch.js" />
     <None Remove="Resources\Ea.UI.tableAdjustment.js" />
     <None Remove="Resources\Ea.UI.tableFrozen.js" />
-    <None Remove="Resources\jedate.css" />
-    <None Remove="Resources\jedate.js" />
-    <None Remove="Resources\jedate.min.js" />
+    <None Remove="Resources\flatpickr.css" />
+    <None Remove="Resources\flatpickr.js" />
+    <None Remove="Resources\flatpickr.lang-zh.js" />
+    <None Remove="Resources\flatpickr.min.css" />
+    <None Remove="Resources\flatpickr.min.js" />
+    <None Remove="Resources\flatpickr.zh.js" />
     <None Remove="Resources\jquery.appendix.js" />
     <None Remove="Resources\jquery.ba-throttle-debounce.js" />
-    <None Remove="Resources\masonry.js" />
-    <None Remove="Resources\masonry.min.js" />
-    <None Remove="Resources\moment.js" />
-    <None Remove="Resources\moment.min.js" />
+    <None Remove="Resources\loglevel.js" />
+    <None Remove="Resources\loglevel.min.js" />
     <None Remove="Resources\popper.js" />
     <None Remove="Resources\popper.min.js" />
     <None Remove="Resources\rolldate.js" />
@@ -1947,8 +1946,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="config.template.xml" />
+    <EmbeddedResource Include="appsettings.json.template" />
     <EmbeddedResource Include="Data\Field\BiciteBfieldHtmlCssName.Normal.css" />
+    <EmbeddedResource Include="Data\Operational\BentityWaitForIsExists.js" />
     <EmbeddedResource Include="Expressive\ExpressionViewCssName.Normal.css" />
     <EmbeddedResource Include="Expressive\OrderTogglerCssName.Normal.css" />
     <EmbeddedResource Include="Iconic\bootstrap-icons.svg" />
@@ -3585,8 +3585,9 @@
     <EmbeddedResource Include="Resources\bootstrap.addins.queries.css" />
     <EmbeddedResource Include="Resources\bootstrap.addins.offcanvas.css" />
     <EmbeddedResource Include="Resources\bootstrap.bundle.min.js" />
-    <EmbeddedResource Include="Resources\daterangepicker.css" />
-    <EmbeddedResource Include="Resources\daterangepicker.js" />
+    <EmbeddedResource Include="Resources\Ea.Logout.js" />
+    <EmbeddedResource Include="Resources\Ea.Api.js" />
+    <EmbeddedResource Include="Resources\Ea.UI.Int32KeyValueTagifyInput.js" />
     <EmbeddedResource Include="Resources\Ea.UI.ScrollPanel.js" />
     <EmbeddedResource Include="Resources\Ea.Data.Int64BfieldInput.js" />
     <EmbeddedResource Include="Resources\Ea.UI.multipleButton.js" />
@@ -3632,13 +3633,15 @@
     <EmbeddedResource Include="Resources\Ea.Data.TextBfieldInput.js" />
     <EmbeddedResource Include="Resources\Ea.PageLoading.js" />
     <EmbeddedResource Include="Resources\Ea.UI.bpButton.js" />
-    <EmbeddedResource Include="Resources\jedate.css" />
-    <EmbeddedResource Include="Resources\jedate.js" />
-    <EmbeddedResource Include="Resources\jedate.min.js" />
-    <EmbeddedResource Include="Resources\masonry.js" />
-    <EmbeddedResource Include="Resources\masonry.min.js" />
-    <EmbeddedResource Include="Resources\moment.js" />
-    <EmbeddedResource Include="Resources\moment.min.js" />
+    <EmbeddedResource Include="Resources\flatpickr.css" />
+    <EmbeddedResource Include="Resources\flatpickr.js" />
+    <EmbeddedResource Include="Resources\flatpickr.lang-zh.js" />
+    <EmbeddedResource Include="Resources\flatpickr.min.css" />
+    <EmbeddedResource Include="Resources\flatpickr.min.js" />
+    <EmbeddedResource Include="Resources\jquery.sortable.js" />
+    <EmbeddedResource Include="Resources\jquery.easing.js" />
+    <EmbeddedResource Include="Resources\loglevel.js" />
+    <EmbeddedResource Include="Resources\loglevel.min.js" />
     <EmbeddedResource Include="Resources\popper.js" />
     <EmbeddedResource Include="Resources\bootstrap.addins.modal.css" />
     <EmbeddedResource Include="Resources\bootstrap.addins.avatar.css" />
@@ -3856,6 +3859,9 @@
     <EmbeddedResource Include="Data\Field\MultiPickerControlCssName.Edit.css" />
     <EmbeddedResource Include="UI\FileControlCssName.FileListThumbInput.css" />
     <EmbeddedResource Include="UI\FileControlCssName.FileThumbInput.css" />
+    <EmbeddedResource Include="UI\FormCssName.CiteInput.css" />
+    <EmbeddedResource Include="UI\FormCssName.CiteNull.css" />
+    <EmbeddedResource Include="UI\FormCssName.CiteDropdown.css" />
     <EmbeddedResource Include="UI\ModalCssName.ModalConfirm.css" />
     <EmbeddedResource Include="UI\ModalCssName.ModalAlert.css" />
     <EmbeddedResource Include="UI\AccountCssName.BtnAccount.css" />
@@ -3866,10 +3872,10 @@
     <EmbeddedResource Include="UI\MdiPartCssName.PaginationOthers.css" />
     <EmbeddedResource Include="UI\SelectTransferCssName.Normal.css" />
     <EmbeddedResource Include="UI\TableCssName.GroupBy.css" />
+    <EmbeddedResource Include="UI\TabControlCssName.Base.css" />
     <EmbeddedResource Include="UI\UlTreeViewCssName.Normal.css" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
     <None Include="Ea.Web.build" />
     <None Include="Ea.Web.nuspec" />
     <None Include="Eameta.public.snk" />
@@ -3900,7 +3906,7 @@
     <EmbeddedResource Include="UI\MdiPartCssName.Foot.css" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Authentication\AjaxLogin.js" />
+    <EmbeddedResource Include="Authentication\Login.js" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\MdiController.css" />
@@ -3943,6 +3949,9 @@
     <EmbeddedResource Include="Resources\Ea.Modal.js" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Resources\Ea.LinkMenu.js" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Resources\Ea.UI.Tabs.js" />
   </ItemGroup>
   <ItemGroup>
@@ -3953,9 +3962,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\Ea.Open.js" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\jquery.ui.js" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\Ea.Alert.js" />
@@ -4009,6 +4015,9 @@
     <EmbeddedResource Include="Resources\Ea.Data.SiciteBfieldInput.js" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Resources\Ea.Data.CiteDropdown.js" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Resources\Ea.UI.DropdownCheckBoxList.js" />
   </ItemGroup>
   <ItemGroup>
@@ -4044,9 +4053,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\Ea.UI.TreeView.js" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\Ea.FormSubmit.js" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\Ea.PageInfo.js" />
@@ -4098,14 +4104,11 @@
     <EmbeddedResource Include="Resources\Ea.UI.UlTreeView.js" />
     <EmbeddedResource Include="Resources\bootstrap.addins.btn.css" />
     <EmbeddedResource Include="Resources\bootstrap.addins.icon.css" />
-    <EmbeddedResource Include="Resources\bootstrap.addins.navs.css" />
     <EmbeddedResource Include="Resources\jquery.ui.css" />
     <EmbeddedResource Include="Resources\bootstrap.bundle.js" />
     <EmbeddedResource Include="Resources\Ea.Data.BiciteBfieldInput.js" />
     <EmbeddedResource Include="Resources\bootstrap.addins.form.css" />
-    <EmbeddedResource Include="Resources\Ea.UI.HtmlEditor.js" />
     <EmbeddedResource Include="UI\VerticalTreeViewCssName.Normal.css" />
-    <EmbeddedResource Include="UI\HtmlEditorCssName.Editor.css" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="UI\FileControlCssName.FileListInput.css" />
@@ -4115,9 +4118,6 @@
   <ItemGroup>
     <EmbeddedResource Include="Resources\viewer.js" />
     <EmbeddedResource Include="Resources\viewer.min.js" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\jquery.ui.min.js" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Iconic\Icons\Home.svg" />

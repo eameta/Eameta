@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -104,7 +104,7 @@ namespace Ea.Json
         /// <param name="kernel"></param>
         /// <param name="json"></param>
         /// <returns></returns>
-        public T Deserialize<T>(Kernel kernel, JsonDictionary json)
+        public T Deserialize<T>(Kernel kernel, JsonObject json)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckNull(nameof(json), json);
@@ -117,7 +117,7 @@ namespace Ea.Json
         /// <param name="kernel"></param>
         /// <param name="json"></param>
         /// <returns></returns>
-        public object Deserialize(Kernel kernel, JsonDictionary json)
+        public object Deserialize(Kernel kernel, JsonObject json)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
             ArgumentValidation.CheckNull(nameof(json), json);                                                                                                                                            
@@ -131,13 +131,13 @@ namespace Ea.Json
         /// <param name="json"></param>
         /// <param name="possibleType">可能的类型，允许为空</param>
         /// <returns></returns>
-        internal object InternalDeserialize(Kernel kernel, JsonObject json, Type possibleType)
+        internal object InternalDeserialize(Kernel kernel, JsonNode json, Type possibleType)
         {
             XmlClass xmlClass = null;
 
-            if (json is JsonDictionary)
+            if (json is JsonObject)
             {
-                string typeIdString = json.As<JsonDictionary>().GetValue<string>(XmlClass.PROPERTY_TYPE_ID, null);
+                string typeIdString = json.AsObject().GetValue<string>(XmlClass.PROPERTY_TYPE_ID, null);
                 if (typeIdString != null)
                 {
                     // 获取显式声明的类型标识

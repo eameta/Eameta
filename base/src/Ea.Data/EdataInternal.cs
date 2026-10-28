@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -48,7 +48,7 @@ namespace Ea.Data
         private string hash;
         private BitArray bits;
 
-        #region ³õÊ¼»¯
+        #region åˆå§‹åŒ–
 
         /// <summary>
         /// 
@@ -58,7 +58,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ³õÊ¼»¯
+        /// åˆå§‹åŒ–
         /// </summary>
         /// <param name="entity"></param>
         /// <param name="status"></param>
@@ -74,7 +74,7 @@ namespace Ea.Data
             originals = new object[count];
             this.status = status;
 
-            // ÉèÖÃ³õÊ¼Öµ
+            // è®¾ç½®åˆå§‹å€¼
             int fieldIndex = 0;
             foreach (EntityField field in entity.Fields)
             {
@@ -105,7 +105,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊµÌåÃû
+        /// å®ä½“å
         /// </summary>
         public string EntityName
         {
@@ -127,7 +127,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡¶àÖµÊı×é
+        /// è·å–å¤šå€¼æ•°ç»„
         /// </summary>
         /// <param name="indexes"></param>
         /// <returns></returns>
@@ -164,7 +164,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ë÷Òı·½Ê½´æÈ¡
+        /// ç´¢å¼•æ–¹å¼å­˜å–
         /// </summary>
         public object this[int index]
         {
@@ -173,7 +173,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÉèÖÃÖµ
+        /// è®¾ç½®å€¼
         /// </summary>
         /// <param name="index"></param>
         /// <param name="value"></param>
@@ -188,7 +188,7 @@ namespace Ea.Data
             object original = originals[index];
             if (Equals(original, value))
             {
-                // ÉèÖÃ»Ø³õÊ¼Öµ
+                // è®¾ç½®å›åˆå§‹å€¼
                 currents[index] = value;
                 originals[index] = null;
                 isUpdated = CalculateUpdated();
@@ -203,7 +203,7 @@ namespace Ea.Data
                 currents[index] = value;
                 if (originals[index] == null)
                 {
-                    // ³õ´Î¸ü¸ÄµÄÇé¿ö
+                    // åˆæ¬¡æ›´æ”¹çš„æƒ…å†µ
                     originals[index] = current;
                 }
                 isUpdated = true;
@@ -238,7 +238,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¼ÆËãÊÇ·ñ·¢Éú¸üĞÂ
+        /// è®¡ç®—æ˜¯å¦å‘ç”Ÿæ›´æ–°
         /// </summary>
         /// <returns></returns>
         private bool CalculateUpdated()
@@ -254,7 +254,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ·¢Éú¹ı¸üĞÂ
+        /// æ˜¯å¦å‘ç”Ÿè¿‡æ›´æ–°
         /// </summary>
         /// <param name="index"></param>
         /// <returns></returns>
@@ -264,7 +264,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ·¢Éú¹ı¸üĞÂ
+        /// æ˜¯å¦å‘ç”Ÿè¿‡æ›´æ–°
         /// </summary>
         internal bool IsUpdated()
         {
@@ -272,7 +272,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ëù³ÖÓĞµÄ¶ÔÏóÊıÁ¿
+        /// æ‰€æŒæœ‰çš„å¯¹è±¡æ•°é‡
         /// </summary>
         public int Count
         {
@@ -280,7 +280,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊµÌå±àºÅ
+        /// å®ä½“ç¼–å·
         /// </summary>
         public int EntitySn
         {
@@ -307,7 +307,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Êı¾İ×´Ì¬ÊÇ·ñ·¢Éú±ä»¯
+        /// æ•°æ®çŠ¶æ€æ˜¯å¦å‘ç”Ÿå˜åŒ–
         /// </summary>
         /// <returns></returns>
         internal bool IsStatusChanged()
@@ -316,7 +316,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÒÑ±£´æ£¨ÊÇ·ñÒÑÖ´ĞĞ³Ö¾Ã»¯£¬Èç£ºÒÑĞÂÔö¡¢ÒÑĞŞ¸Ä¡¢ÒÑÉ¾³ı£©
+        /// æ˜¯å¦å·²ä¿å­˜ï¼ˆæ˜¯å¦å·²æ‰§è¡ŒæŒä¹…åŒ–ï¼Œå¦‚ï¼šå·²æ–°å¢ã€å·²ä¿®æ”¹ã€å·²åˆ é™¤ï¼‰
         /// </summary>
         public bool Saved
         {
@@ -325,7 +325,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÌø¹ı¼ì²é¸üĞÂ£¨ÔÚ´ÓÊı¾İ¿âÌî³äÊı¾İÊ±½¨Òé¿ªÆô£¬´ıÌî³äÍê³Éºó¹Ø±Õ£¬ÕâÑù¿ÉÒÔÌá¸ßĞÔÄÜ£©
+        /// æ˜¯å¦è·³è¿‡æ£€æŸ¥æ›´æ–°ï¼ˆåœ¨ä»æ•°æ®åº“å¡«å……æ•°æ®æ—¶å»ºè®®å¼€å¯ï¼Œå¾…å¡«å……å®Œæˆåå…³é—­ï¼Œè¿™æ ·å¯ä»¥æé«˜æ€§èƒ½ï¼‰
         /// </summary>
         internal bool SkipUpdatingCheck
         {
@@ -334,7 +334,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡¸ù¾İÄÚÈİ¼ÆËãµÄ¹şÏ£Öµ
+        /// è·å–æ ¹æ®å†…å®¹è®¡ç®—çš„å“ˆå¸Œå€¼
         /// </summary>
         internal string Hash
         {
@@ -347,7 +347,7 @@ namespace Ea.Data
         /// <returns></returns>
         private string CalculateHash()
         {
-            // ÕâÀï²ÉÓÃBase64±àÂë£¬ÒòÎªBase64µÄĞÔÄÜ×îºÃ
+            // è¿™é‡Œé‡‡ç”¨Base64ç¼–ç ï¼Œå› ä¸ºBase64çš„æ€§èƒ½æœ€å¥½
             return HashUtil.Compute(HashType.Sha1, BinaryFormatType.Base64, SimpleSerialization.GetBytes(currents));
         }
 
@@ -374,7 +374,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡³õÊ¼Öµ£¨¼´Î´¸ü¸ÄÇ°µÄÖµ£©
+        /// è·å–åˆå§‹å€¼ï¼ˆå³æœªæ›´æ”¹å‰çš„å€¼ï¼‰
         /// </summary>
         /// <returns></returns>
         internal EdataInternal GetOriginal()
@@ -400,7 +400,7 @@ namespace Ea.Data
             return edataInternal;
         }
 
-        #region ICloneable ³ÉÔ±
+        #region ICloneable æˆå‘˜
 
         /// <summary>
         /// 
@@ -421,9 +421,9 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¿ËÂ¡£¨Ç³±í¸´ÖÆ£¬Ö»ÊÇ¸´ÖÆÁËÈİÆ÷£©
+        /// å…‹éš†ï¼ˆæµ…è¡¨å¤åˆ¶ï¼Œåªæ˜¯å¤åˆ¶äº†å®¹å™¨ï¼‰
         /// </summary>
-        /// <returns>×÷Îª´ËÊµÀı¸±±¾µÄĞÂ¶ÔÏó¡£</returns>
+        /// <returns>ä½œä¸ºæ­¤å®ä¾‹å‰¯æœ¬çš„æ–°å¯¹è±¡ã€‚</returns>
         object ICloneable.Clone()
         {
             return Clone();
@@ -432,7 +432,7 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
-        /// Çå³ıÀúÊ·
+        /// æ¸…é™¤å†å²
         /// </summary>
         internal void ClearHistory()
         {
@@ -446,20 +446,20 @@ namespace Ea.Data
         /// <param name="kernel"></param>
         /// <param name="entity"></param>
         /// <returns></returns>
-        internal JsonDictionary ToKeyValueJson(Kernel kernel, Entity entity)
+        internal JsonObject ToKeyValueJson(Kernel kernel, Entity entity)
         {
-            JsonDictionary dictionary = new JsonDictionary();
+            JsonObject dictionary = new JsonObject();
             for (int i = 0; i < currents.Length; i++)
             {
                 object value = currents[i];
                 if (value is bool)
                 {
-                    // ÌØÊâ´¦Àí²¼¶û£¬ÒòÎª²¼¶ûÎŞÆçÒå¼°¾«¶ÈÎÊÌâ
-                    dictionary.Add(entity.Fields[i].Name, value);
+                    // ç‰¹æ®Šå¤„ç†å¸ƒå°”ï¼Œå› ä¸ºå¸ƒå°”æ— æ­§ä¹‰åŠç²¾åº¦é—®é¢˜
+                    dictionary.AddValue(entity.Fields[i].Name, value);
                 }
                 else
                 {
-                    dictionary.Add(entity.Fields[i].Name, kernel.Plain.Serialize(value));
+                    dictionary.AddValue(entity.Fields[i].Name, kernel.Plain.Serialize(value));
                 }
             }
             return dictionary;
@@ -484,7 +484,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡¼üÖµ¶Ô·½Ê½µÄÖµÄÚÈİ
+        /// è·å–é”®å€¼å¯¹æ–¹å¼çš„å€¼å†…å®¹
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>

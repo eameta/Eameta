@@ -1,4 +1,4 @@
-﻿/*
+/*
     标签高度及边框颜色
 */
 .$, .$ .tab {
@@ -123,6 +123,19 @@
         }
 
         .$ .tab li.active a:hover {
+            color: #333;
+            background-color: var(--bs-light);
+        }
+
+        /*
+            平铺模式下，鼠标悬停在对应卡片上时标签的悬停外观
+        */
+        .$ .tab a.ea-mditabs-card-hover {
+            color: #333;
+            background-color: var(--bs-light);
+        }
+
+        .$ .tab li.active a.ea-mditabs-card-hover {
             color: #333;
             background-color: var(--bs-light);
         }
@@ -291,6 +304,9 @@
 
     .$ .tabs .tabs-scrollable {
         display: table;
+        /* 滚动动画：替代 jQuery animate(left)，GPU 合成不触发 reflow */
+        will-change: transform;
+        transition: transform 500ms cubic-bezier(1, 0, 0, 1);
     }
 
     .$ .tabs ul {

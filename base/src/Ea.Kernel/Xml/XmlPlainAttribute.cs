@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Text;
 namespace Ea.Xml
 {
     /// <summary>
-    /// ±ê×¼ÊôĞÔ°´¼òµ¥ÊôĞÔ´¦Àí£¬Ä¿Ç°ÔİÊ±Ã»ÓÃÉÏ
+    /// æ ‡å‡†å±æ€§æŒ‰ç®€å•å±æ€§å¤„ç†ï¼Œç›®å‰æš‚æ—¶æ²¡ç”¨ä¸Š
     /// </summary>
     [AttributeUsage( AttributeTargets.Property, AllowMultiple = false, Inherited = false )]
     public sealed class XmlPlainAttribute : Attribute

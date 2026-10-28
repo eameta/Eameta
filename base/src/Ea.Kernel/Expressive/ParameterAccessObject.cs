@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -35,7 +35,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÉèÖÃ²ÎÊıÖµ
+        /// è®¾ç½®å‚æ•°å€¼
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -46,7 +46,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// Ô­Î»ÉèÖÃ²ÎÊıÖµ£¨¼´ÔÚ²ÎÊıÉùÃ÷µÄµØ·½ÉèÖÃ£©
+        /// åŸä½è®¾ç½®å‚æ•°å€¼ï¼ˆå³åœ¨å‚æ•°å£°æ˜çš„åœ°æ–¹è®¾ç½®ï¼‰
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -57,7 +57,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// Ô­Î»ÉèÖÃ²ÎÊıÖµ£¨¼´ÔÚ²ÎÊıÉùÃ÷µÄµØ·½ÉèÖÃ£©
+        /// åŸä½è®¾ç½®å‚æ•°å€¼ï¼ˆå³åœ¨å‚æ•°å£°æ˜çš„åœ°æ–¹è®¾ç½®ï¼‰
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -74,7 +74,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// Ìæ»»²ÎÊıÖµ£¬ÕÒµ½²ÎÊıÖµµÄÔ´£¬Ìæ»»Ô´Öµ
+        /// æ›¿æ¢å‚æ•°å€¼ï¼Œæ‰¾åˆ°å‚æ•°å€¼çš„æºï¼Œæ›¿æ¢æºå€¼
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -103,10 +103,10 @@ namespace Ea.Expressive
             }
         }
 
-        #region »ñÈ¡²ÎÊıÖµ
+        #region è·å–å‚æ•°å€¼
 
         /// <summary>
-        /// »ñÈ¡²ÎÊıÖµ
+        /// è·å–å‚æ•°å€¼
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="name"></param>
@@ -122,7 +122,7 @@ namespace Ea.Expressive
                 {
                     if (dirm.IsExpression)
                     {
-                        // ¼ÆËã±í´ïÊ½
+                        // è®¡ç®—è¡¨è¾¾å¼
                         return dirm.Expression.Evaluate(runningContext, owner.Original, dirm.MappedType);
                     }
                     else
@@ -155,7 +155,7 @@ namespace Ea.Expressive
                 return owner.Parent.Parameters.Get(runningContext, name);
             }
 
-            // ¼ì²é²ÎÊıÊÇ·ñÎ´ÉùÃ÷
+            // æ£€æŸ¥å‚æ•°æ˜¯å¦æœªå£°æ˜
             _ = owner.Resource.Parameters.Get(runningContext, name);
 
             throw new ExpressiveException(Formatter.String(Resources.Ex_Ea_Expressive_ParameterAccessObject_NotFound, name));
@@ -163,10 +163,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ³¢ÊÔ»ñÈ¡²ÎÊıÖµ
+        #region å°è¯•è·å–å‚æ•°å€¼
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡²ÎÊıÖµ
+        /// å°è¯•è·å–å‚æ•°å€¼
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="name"></param>
@@ -183,7 +183,7 @@ namespace Ea.Expressive
                 {
                     if (dirm.IsExpression)
                     {
-                        // ¼ÆËã±í´ïÊ½
+                        // è®¡ç®—è¡¨è¾¾å¼
                         value = dirm.Expression.Evaluate(runningContext, owner.Original, dirm.MappedType);
                         return true;
                     }

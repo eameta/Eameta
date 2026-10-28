@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,17 +9,18 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
 using Ea.Data.Expressive;
 using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Globalization;
 using Ea.Xml;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Ea.Data.Source
 {
@@ -103,6 +104,7 @@ namespace Ea.Data.Source
         /// <summary>
         /// 采用随机顺序
         /// </summary>
+        [Obsolete]
         [XmlIgnoreValue(false)]
         public bool IsRandomOrder
         {
@@ -111,9 +113,38 @@ namespace Ea.Data.Source
         }
 
         /// <summary>
-        /// 排序条件
+        /// 排序类型
+        /// </summary>
+        [XmlIgnoreValue(OrderType.Standard)]
+        public OrderType OrderType
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 标准排序条件
         /// </summary>
         public OrderCollection Orders
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 按数组排序-数组值
+        /// </summary>
+        public Expression OrderArrayValue
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 按数组排序-目标字段
+        /// </summary>
+        [XmlIgnoreValue("")]
+        public string OrderArrayFieldName
         {
             get;
             set;
@@ -169,16 +200,27 @@ namespace Ea.Data.Source
             {
                 ExpressionResource primaryExpressionResource = Parent.ExpressionResource;
                 primaryExpressionResource.Providers.Add(CreateTargetQueryExpressionResourceProvider(runningContext, runningContext.Service<IBentityService>().Get(Bentity.Entity.ViewPrimaryEntityName)));
-                builder.AppendFormat(", 主表条件：{0}", primaryExpressionResource);
+                builder.AppendFormat(", 主表条件：{0}", ExpressionDisplayTextPlain.Get(runningContext, primaryExpressionResource, PrimaryCondition, ExpressionDisplayOptions.Default));
             }
 
-            if (IsRandomOrder)
+            switch (OrderType)
             {
-                builder.Append(", 随机排序");
-            }
-            else if (Orders != null && Orders.Count > 0)
-            {
-                builder.AppendFormat(", 排序：{0}", ExpressionDisplayTextPlain.Get(runningContext, expressionResource, Orders, ExpressionDisplayOptions.Default));
+                case OrderType.Standard:
+                    if (Orders != null && Orders.Count > 0)
+                    {
+                        builder.Append(", ").Append(runningContext.GetString(OrderType.Standard))
+                            .AppendFormat("：{0}", ExpressionDisplayTextPlain.Get(runningContext, expressionResource, Orders, ExpressionDisplayOptions.Default));
+                    }
+                    break;
+
+                case OrderType.Random:
+                    builder.Append(", ").Append(runningContext.GetString(OrderType.Random));
+                    break;
+
+                case OrderType.ByArray:
+                    builder.Append(", ").Append(runningContext.GetString(OrderType.ByArray))
+                        .AppendFormat("：{0}, {1}", OrderArrayFieldName, ExpressionDisplayTextPlain.Get(runningContext, Parent.ExpressionResource, OrderArrayValue, ExpressionDisplayOptions.Default));
+                    break;
             }
 
             if (!Expression.IsNullOrEmpty(UpperLimit))
@@ -326,16 +368,24 @@ namespace Ea.Data.Source
                 }
             }
 
-            if (IsRandomOrder)
+            switch (OrderType)
             {
-                Random random = new Random();
-                filtered = filtered.OrderBy(d => random.Next()).ToList();
-            }
-            else if (Orders.Count > 0)
-            {
-                // 只支持字段排序，不支持表达式或带先决条件的排序
-                EdataSorte edataSorte = new EdataSorte(runningContext, Bentity.Entity, Orders);
-                filtered.Sort(edataSorte.Compare);
+                case OrderType.Standard:
+                    if (Orders.Count > 0)
+                    {
+                        // 只支持字段排序，不支持表达式或带先决条件的排序
+                        EdataSorte edataSorte = new EdataSorte(runningContext, Bentity.Entity, Orders);
+                        filtered.Sort(edataSorte.Compare);
+                    }
+                    break;
+
+                case OrderType.Random:
+                    filtered = filtered.OrderBy(d => RandomNumberGenerator.GetInt32(int.MinValue, int.MaxValue)).ToList();
+                    break;
+
+                case OrderType.ByArray:
+                    ProcessByArrayOrder(runningContext, expressionContext, filtered);
+                    break;
             }
 
             return filtered;
@@ -356,16 +406,22 @@ namespace Ea.Data.Source
             expressionContext = new ExpressionContext(expressionContext, expressionResource);
 
             ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(expressionContext, true);
-            if (IsRandomOrder)
+            switch (OrderType)
             {
-                criteria.IsRandomOrder = true;
-            }
-            else
-            {
-                if (Orders != null)
-                {
-                    criteria.AddOrder(Orders);
-                }
+                case OrderType.Standard:
+                    if (Orders != null)
+                    {
+                        criteria.AddOrder(Orders);
+                    }
+                    break;
+
+                case OrderType.Random:
+                    criteria.IsRandomOrder = true;
+                    break;
+
+                case OrderType.ByArray:
+                    // 按数组排序，不处理查询接口，在查询后处理结果
+                    break;
             }
             criteria.Add(FilterCondition, true);
 
@@ -386,7 +442,47 @@ namespace Ea.Data.Source
                     criteria.SetMaxResults(upperLimitValue);
                 }
             }
-            return criteria.List();
+            List<Edata> results = criteria.List();
+
+            // 处理按数组排序
+            if (OrderType == OrderType.ByArray)
+            {
+                ProcessByArrayOrder(runningContext, expressionContext, results);
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <param name="results"></param>
+        private void ProcessByArrayOrder(IRunningContext runningContext, ExpressionContext expressionContext, List<Edata> results)
+        {
+            Array orderArray = OrderArrayValue.Evaluate<Array>(runningContext, expressionContext);
+            EntityField orderArrayField = Bentity.Entity.Fields[OrderArrayFieldName];
+            Dictionary<object, int> orderMap = new();
+            int index = 0;
+            foreach (var orderItem in orderArray)
+            {
+                orderMap[orderItem] = index++;
+            }
+            results.Sort((d1, d2) =>
+            {
+                object key1 = d1[orderArrayField.Index];
+                if (!orderMap.TryGetValue(key1, out int index1))
+                {
+                    index1 = int.MaxValue;
+                }
+                object key2 = d2[orderArrayField.Index];
+                if (!orderMap.TryGetValue(key2, out int index2))
+                {
+                    index2 = int.MaxValue;
+                }
+                return Comparer<int>.Default.Compare(index1, index2);
+            });
         }
 
         /// <summary>

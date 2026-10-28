@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -43,9 +43,9 @@ namespace Ea.Extensive
         private volatile Dictionary<Comb, Type> cachedTypes;
 
         /// <summary>
-        /// ²å¼ş
+        /// æ’ä»¶
         /// </summary>
-        /// <param name="fileName">ÎÄ¼şÃû£¨º¬Â·¾¶£©</param>
+        /// <param name="fileName">æ–‡ä»¶åï¼ˆå«è·¯å¾„ï¼‰</param>
         /// <param name="id"></param>
         /// <param name="assemblyName"></param>
         /// <param name="loadingEntry"></param>
@@ -77,7 +77,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// Î¨Ò»±êÊ¶
+        /// å”¯ä¸€æ ‡è¯†
         /// </summary>
         public Comb Id
         {
@@ -85,7 +85,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ÎÄ¼şÈ«Ãæ£¨º¬Â·¾¶£©
+        /// æ–‡ä»¶å…¨é¢ï¼ˆå«è·¯å¾„ï¼‰
         /// </summary>
         public string FileName
         {
@@ -101,7 +101,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ³ÌĞò¼¯ÍêÕû±êÊ¶
+        /// ç¨‹åºé›†å®Œæ•´æ ‡è¯†
         /// </summary>
         public AssemblyName AssemblyName
         {
@@ -109,7 +109,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ÔØÈëµã
+        /// è½½å…¥ç‚¹
         /// </summary>
         public string LoadingEntry
         {
@@ -117,7 +117,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ²å¼şÀàĞÍ
+        /// æ’ä»¶ç±»å‹
         /// </summary>
         public AddinTypes AddinTypes
         {
@@ -125,7 +125,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ÊÇ·ñÈ±Ê¡²å¼ş£¨Î»ÓÚWeb³ÌĞòµÄbinÄ¿Â¼»òWinForm³ÌĞòµÄµ±Ç°Ä¿Â¼ÏÂµÄ¶¼ÊÇÈ±Ê¡¼ÓÔØµÄ²å¼ş£©
+        /// æ˜¯å¦ç¼ºçœæ’ä»¶ï¼ˆä½äºWebç¨‹åºçš„binç›®å½•æˆ–WinFormç¨‹åºçš„å½“å‰ç›®å½•ä¸‹çš„éƒ½æ˜¯ç¼ºçœåŠ è½½çš„æ’ä»¶ï¼‰
         /// </summary>
         public bool IsDefault
         {
@@ -133,7 +133,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// Éè¼ÆÄ¿±ê²å¼ş±êÊ¶£¨¼´µ±Ç°²å¼şÊÇÖ¸¶¨±êÊ¶²å¼şµÄÅäÌ×Éè¼Æ²å¼ş£©
+        /// è®¾è®¡ç›®æ ‡æ’ä»¶æ ‡è¯†ï¼ˆå³å½“å‰æ’ä»¶æ˜¯æŒ‡å®šæ ‡è¯†æ’ä»¶çš„é…å¥—è®¾è®¡æ’ä»¶ï¼‰
         /// </summary>
         public Comb DesignFor
         {
@@ -141,7 +141,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ÒÀÀµ²å¼ş±êÊ¶¼¯ºÏ
+        /// ä¾èµ–æ’ä»¶æ ‡è¯†é›†åˆ
         /// </summary>
         internal ICollection<Comb> Dependents
         {
@@ -149,7 +149,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// µÚÈı·½ÒÀÀµ×é¼ş
+        /// ç¬¬ä¸‰æ–¹ä¾èµ–ç»„ä»¶
         /// </summary>
         internal ICollection<string> ThirdParties
         {
@@ -157,7 +157,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ÓÑºÃ±êÌâ
+        /// å‹å¥½æ ‡é¢˜
         /// </summary>
         public string Title
         {
@@ -165,7 +165,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// Òì³£ÏûÏ¢£¨Îª¿Õ±íÊ¾Ã»ÓĞÒì³££©
+        /// å¼‚å¸¸æ¶ˆæ¯ï¼ˆä¸ºç©ºè¡¨ç¤ºæ²¡æœ‰å¼‚å¸¸ï¼‰
         /// </summary>
         public string ExceptionMessage
         {
@@ -174,7 +174,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ¼ÓÔØºÄÊ±
+        /// åŠ è½½è€—æ—¶
         /// </summary>
         public TimeSpan TimeConsuming
         {
@@ -190,7 +190,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// ³õÊ¼»¯
+        /// åˆå§‹åŒ–
         /// </summary>
         /// <param name="logger"></param>
         internal void Initialize(ILogger logger)
@@ -200,7 +200,7 @@ namespace Ea.Extensive
 
             if (String.IsNullOrEmpty(loadingEntry))
             {
-                throw new AddinLoadException(String.Format("ÎŞ·¨¼ÓÔØ²å¼ş¡°{0}£¨{1}£©¡±£¬¸Ã²å¼şµÄÔØÈëµãÎª¿Õ¡£", fileName, assemblyName));
+                throw new AddinLoadException(String.Format("æ— æ³•åŠ è½½æ’ä»¶â€œ{0}ï¼ˆ{1}ï¼‰â€ï¼Œè¯¥æ’ä»¶çš„è½½å…¥ç‚¹ä¸ºç©ºã€‚", fileName, assemblyName));
             }
 
             Type loadingEntryType;
@@ -210,12 +210,12 @@ namespace Ea.Extensive
             }
             catch (Exception ex)
             {
-                throw new AddinLoadException(String.Format("³¢ÊÔÊ¹ÓÃ²å¼ş¡°{0}£¨{1}£©¡±µÄ½øÈëµã¡°{2}¡±½øĞĞ¼ÓÔØÊ±·¢Éú´íÎó¡£", fileName, assemblyName, loadingEntry), ex);
+                throw new AddinLoadException(String.Format("å°è¯•ä½¿ç”¨æ’ä»¶â€œ{0}ï¼ˆ{1}ï¼‰â€çš„è¿›å…¥ç‚¹â€œ{2}â€è¿›è¡ŒåŠ è½½æ—¶å‘ç”Ÿé”™è¯¯ã€‚", fileName, assemblyName, loadingEntry), ex);
             }
 
             if (loadingEntryType == null)
             {
-                throw new AddinLoadException(String.Format("ÎŞ·¨¼ÓÔØ²å¼ş¡°{0}£¨{1}£©¡±£¬ÎŞ·¨ÕÒµ½½øÈëµã¡°{2}¡±¡£", fileName, assemblyName, loadingEntry));
+                throw new AddinLoadException(String.Format("æ— æ³•åŠ è½½æ’ä»¶â€œ{0}ï¼ˆ{1}ï¼‰â€ï¼Œæ— æ³•æ‰¾åˆ°è¿›å…¥ç‚¹â€œ{2}â€ã€‚", fileName, assemblyName, loadingEntry));
             }
 
             assembly = loadingEntryType.Assembly;
@@ -238,7 +238,7 @@ namespace Ea.Extensive
         }
 
         /// <summary>
-        /// »ñÈ¡ÀàĞÍ
+        /// è·å–ç±»å‹
         /// </summary>
         /// <param name="fullName"></param>
         /// <param name="throwOnError"></param>
@@ -312,10 +312,10 @@ namespace Ea.Extensive
             return (T)kernel.CreateInstance(types.First());
         }
 
-        #region ¹¤¾ßÀà£ºÕì²â³öËùÓĞ¿ÉÒÔÅäÖÃ²å¼ş£¨·Ç±ØÒª¡¢·ÇÉè¼Æ¡¢·Çµ÷ÊÔ£©
+        #region å·¥å…·ç±»ï¼šä¾¦æµ‹å‡ºæ‰€æœ‰å¯ä»¥é…ç½®æ’ä»¶ï¼ˆéå¿…è¦ã€éè®¾è®¡ã€éè°ƒè¯•ï¼‰
 
         /// <summary>
-        /// Õì²â³öËùÓĞ¿ÉÒÔÅäÖÃ²å¼ş£¨·Ç±ØÒª¡¢·ÇÉè¼Æ¡¢·Çµ÷ÊÔ£©
+        /// ä¾¦æµ‹å‡ºæ‰€æœ‰å¯ä»¥é…ç½®æ’ä»¶ï¼ˆéå¿…è¦ã€éè®¾è®¡ã€éè°ƒè¯•ï¼‰
         /// </summary>
         /// <param name="kernelProperties"></param>
         /// <returns></returns>

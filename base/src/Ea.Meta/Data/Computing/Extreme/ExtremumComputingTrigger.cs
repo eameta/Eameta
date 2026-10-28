@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -276,7 +276,7 @@ namespace Ea.Data.Computing.Extreme
                 foreach (Edata target in targets)
                 {
                     object targetValue = target[targetItemName];
-                    if (item.TargetBfield is AbstractDateTimeBfield)
+                    if (item.TargetBfield.IsDateTimeBfield())
                     {
                         // 日期时间比较
                         DateTime targetValueD = (DateTime)targetValue;
@@ -292,7 +292,7 @@ namespace Ea.Data.Computing.Extreme
                         else
                         {
                             // 取小值
-                            if (valueD > targetValueD)
+                            if (valueD < targetValueD)
                             {
                                 target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
                             }
@@ -345,7 +345,7 @@ namespace Ea.Data.Computing.Extreme
                     // 注意：这里使用目标实体项名来获取值，而不是用当前目标实体项名
                     object value = values[targetItemName];
                     object targetValue = target[targetItemName];
-                    if (item.TargetBfield is AbstractDateTimeBfield)
+                    if (item.TargetBfield.IsDateTimeBfield())
                     {
                         // 日期时间比较
                         DateTime targetValueD = (DateTime)targetValue;
@@ -404,7 +404,7 @@ namespace Ea.Data.Computing.Extreme
                     }
 
                     object targetValue = target[targetItemName];
-                    if (item.TargetBfield is AbstractDateTimeBfield)
+                    if (item.TargetBfield.IsDateTimeBfield())
                     {
                         // 日期时间比较
                         DateTime targetValueD = (DateTime)targetValue;
@@ -485,25 +485,25 @@ namespace Ea.Data.Computing.Extreme
                         // 注意：这里使用目标实体项名来获取值，而不是用当前目标实体项名
                         object value = values[targetItemName];
                         object targetValue = target[targetItemName];
-                        if (item.TargetBfield is AbstractDateTimeBfield)
+                        if (item.TargetBfield.IsDateTimeBfield())
                         {
                             // 日期时间比较
                             DateTime valueD = (DateTime)value;
                             DateTime targetValueD = (DateTime)targetValue;
                             if (item.Direction)
                             {
-                                // 取大值
-                                if (targetValueD > valueD)
+                                // 取大值（重算值与现值取大者）
+                                if (valueD > targetValueD)
                                 {
-                                    target[targetItemName] = Convert.ChangeType(targetValueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
                                 }
                             }
                             else
                             {
-                                // 取小值
-                                if (targetValueD > valueD)
+                                // 取小值（重算值与现值取小者）
+                                if (valueD < targetValueD)
                                 {
-                                    target[targetItemName] = Convert.ChangeType(targetValueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
                                 }
                             }
                         }
@@ -514,18 +514,18 @@ namespace Ea.Data.Computing.Extreme
                             Decimal targetValueD = Convert.ToDecimal(targetValue);
                             if (item.Direction)
                             {
-                                // 取大值
-                                if (targetValueD > valueD)
+                                // 取大值（重算值与现值取大者）
+                                if (valueD > targetValueD)
                                 {
-                                    target[targetItemName] = Convert.ChangeType(targetValueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
                                 }
                             }
                             else
                             {
-                                // 取小值
-                                if (targetValueD < valueD)
+                                // 取小值（重算值与现值取小者）
+                                if (valueD < targetValueD)
                                 {
-                                    target[targetItemName] = Convert.ChangeType(targetValueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
                                 }
                             }
                         }

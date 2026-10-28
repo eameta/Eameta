@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -157,7 +157,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Î¨Ò»Ô¼Êø×Ö¶Î
+        /// å”¯ä¸€çº¦æŸå­—æ®µ
         /// </summary>
         public Dictionary<string, (IList<string>, string)> UniqueFields
         {
@@ -186,10 +186,10 @@ namespace Ea.Data.Engine
             return blobs[field.Index];
         }
 
-        #region Éú³ÉSqlÓï¾ä
+        #region ç”ŸæˆSqlè¯­å¥
 
         /// <summary>
-        /// Éú³ÉINSERTÓï¾ä
+        /// ç”ŸæˆINSERTè¯­å¥
         /// </summary>
         /// <returns></returns>
         private SqlString BuildSqlStringOfInsert()
@@ -206,7 +206,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³É INSERT INTO ... SELECT ×Ó¾ä
+        /// ç”Ÿæˆ INSERT INTO ... SELECT å­å¥
         /// </summary>
         /// <param name="targetFieldNames"></param>
         /// <param name="selectSqlString"></param>
@@ -236,7 +236,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³É UPDATE...FROM...Óï¾ä£¨¶ÔÓÚ²»Ö§³Ö¶ÔÊÓÍ¼½øĞĞ¸üĞÂµÄÇé¿ö£¬¼ò»¯Îª¼òµ¥·½Ê½£©
+        /// ç”Ÿæˆ UPDATE...FROM...è¯­å¥ï¼ˆå¯¹äºä¸æ”¯æŒå¯¹è§†å›¾è¿›è¡Œæ›´æ–°çš„æƒ…å†µï¼Œç®€åŒ–ä¸ºç®€å•æ–¹å¼ï¼‰
         /// </summary>
         /// <param name="criteriaImpl"></param>
         /// <param name="entityAlias"></param>
@@ -249,7 +249,7 @@ namespace Ea.Data.Engine
 
             if (criteriaImpl.SelectList.Count != targetFieldNames.Length)
             {
-                // ÅúÁ¿¸üĞÂµÄÄ¿±ê×Ö¶ÎÊıÁ¿Óë²éÑ¯Ìá¹©µÄ×Ö¶ÎÊıÁ¿²»Ò»ÖÂ¡£
+                // æ‰¹é‡æ›´æ–°çš„ç›®æ ‡å­—æ®µæ•°é‡ä¸æŸ¥è¯¢æä¾›çš„å­—æ®µæ•°é‡ä¸ä¸€è‡´ã€‚
                 throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_BuildSqlStringOfUpdateFromFieldCountNotEqual, targetFieldNames.Length, criteriaImpl.SelectList.Count));
             }
 
@@ -270,17 +270,17 @@ namespace Ea.Data.Engine
 
             if (driver.IsSupportUpdateFrom)
             {
-                // Êı¾İ¿âÖ§³ÖUPDATE...FROM...ĞÎÊ½µÄSQLÓï¾ä
+                // æ•°æ®åº“æ”¯æŒUPDATE...FROM...å½¢å¼çš„SQLè¯­å¥
                 return builder.ToSqlString(criteriaImpl.GetSqlStringOfList(false), entityAlias);
-                // TODO: PostgreSQL ÖĞ£¬UPDATE ºóÃæµÄÄ¿±ê±í²»ÄÜÔÚ FROM ÖĞÖØ¸´
-                // Èç¹ûÖØ¸´³öÏÖ£¬±ØĞëÒÔ×Ó²éÑ¯µÄ·½Ê½³öÏÖ
+                // TODO: PostgreSQL ä¸­ï¼ŒUPDATE åé¢çš„ç›®æ ‡è¡¨ä¸èƒ½åœ¨ FROM ä¸­é‡å¤
+                // å¦‚æœé‡å¤å‡ºç°ï¼Œå¿…é¡»ä»¥å­æŸ¥è¯¢çš„æ–¹å¼å‡ºç°
             }
 
-            // ²»Ö§³Ö¸´ÔÓµÄÕë¶ÔÊÓÍ¼£¨Á¬½Ó±í£©µÄ¸üĞÂ
+            // ä¸æ”¯æŒå¤æ‚çš„é’ˆå¯¹è§†å›¾ï¼ˆè¿æ¥è¡¨ï¼‰çš„æ›´æ–°
             if (criteriaImpl.Joins.Count > 0)
             {
-                // ´æÔÚ¶à¸ö×Ó¾äÊ±£¬±ØĞë°´UPDATE...FROM...JOIN...µÄĞÎÊ½¡£
-                // µ«µ±Ç°Êı¾İ¿â²»Ö§³ÖÕâÖÖ¸ñÊ½µÄSQLÓï¾ä¡£
+                // å­˜åœ¨å¤šä¸ªå­å¥æ—¶ï¼Œå¿…é¡»æŒ‰UPDATE...FROM...JOIN...çš„å½¢å¼ã€‚
+                // ä½†å½“å‰æ•°æ®åº“ä¸æ”¯æŒè¿™ç§æ ¼å¼çš„SQLè¯­å¥ã€‚
                 throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_NotSupportUpdateFromStatement, driver.GetType().Name));
             }
 
@@ -288,7 +288,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³É DELETE...FROM... ×Ó¾ä
+        /// ç”Ÿæˆ DELETE...FROM... å­å¥
         /// </summary>
         /// <param name="criteriaImpl"></param>
         /// <param name="tableAlias"></param>
@@ -309,7 +309,7 @@ namespace Ea.Data.Engine
             }
             else
             {
-                // ²»Ö§³Ö¸´ÔÓµÄÕë¶ÔÊÓÍ¼£¨Á¬½Ó±í£©µÄÉ¾³ı
+                // ä¸æ”¯æŒå¤æ‚çš„é’ˆå¯¹è§†å›¾ï¼ˆè¿æ¥è¡¨ï¼‰çš„åˆ é™¤
                 if (criteriaImpl.Joins.Count > 0)
                 {
                     throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_NotSupportUpdateFromStatement, driver.GetType().Name));
@@ -321,7 +321,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¼òµ¥µÄUPDATEÓï¾ä
+        /// ç®€å•çš„UPDATEè¯­å¥
         /// </summary>
         /// <param name="includeFields"></param>
         /// <returns></returns>
@@ -360,9 +360,9 @@ namespace Ea.Data.Engine
         /// 
         /// </summary>
         /// <param name="daoImpl"></param>
-        /// <param name="useId">ÊÇ·ñÊ¹ÓÃÖ÷¼ü</param>
-        /// <param name="fieldNameValues">´ı¸üĞÂ×Ö¶ÎÃûºÍÖµÁĞ±í</param>
-        /// <param name="condition">Ìõ¼ş±í´ïÊ½</param>
+        /// <param name="useId">æ˜¯å¦ä½¿ç”¨ä¸»é”®</param>
+        /// <param name="fieldNameValues">å¾…æ›´æ–°å­—æ®µåå’Œå€¼åˆ—è¡¨</param>
+        /// <param name="condition">æ¡ä»¶è¡¨è¾¾å¼</param>
         /// <returns></returns>
         private SqlStringOfUpdateBuilder CreateSqlStringOfUpdateBuilder(DaoImpl daoImpl, bool useId, NameObjectCollection fieldNameValues, Expression condition)
         {
@@ -412,7 +412,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³ÉÅĞ¶ÏÊı¾İÊÇ·ñ´æÔÚµÄÓï¾ä
+        /// ç”Ÿæˆåˆ¤æ–­æ•°æ®æ˜¯å¦å­˜åœ¨çš„è¯­å¥
         /// </summary>
         /// <returns></returns>
         private SqlString BuildSqlStringOfContains()
@@ -529,7 +529,7 @@ namespace Ea.Data.Engine
                 index++;
             }
 
-            // °æ±¾¼ì²éÌõ¼ş
+            // ç‰ˆæœ¬æ£€æŸ¥æ¡ä»¶
             if (originalValues != null)
             {
                 for (int i = 0; i < includeFields.Length; i++)
@@ -575,7 +575,7 @@ namespace Ea.Data.Engine
                 index++;
             }
 
-            // ²éÑ¯Ìõ¼ş
+            // æŸ¥è¯¢æ¡ä»¶
             if (!Expression.IsNullOrEmpty(condition))
             {
                 ICriteria criteria = daoImpl.CreateCriteria(entity.Name);
@@ -591,15 +591,15 @@ namespace Ea.Data.Engine
             return index;
         }
 
-        #region ²éÑ¯
+        #region æŸ¥è¯¢
 
-        #region Êı¾İÔØÈë
+        #region æ•°æ®è½½å…¥
 
         /// <summary>
-        /// ÔØÈëÊı¾İÊµÌå
+        /// è½½å…¥æ•°æ®å®ä½“
         /// </summary>
-        /// <param name="id">Êı¾İ±êÊ¶</param>
-        /// <param name="daoImpl">Êı¾İ·ÃÎÊ¶ÔÏó</param>
+        /// <param name="id">æ•°æ®æ ‡è¯†</param>
+        /// <param name="daoImpl">æ•°æ®è®¿é—®å¯¹è±¡</param>
         /// <returns></returns>
         public Edata Load(DaoImpl daoImpl, Comb id)
         {
@@ -607,20 +607,20 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÔØÈëÊı¾İÊµÌå
+        /// è½½å…¥æ•°æ®å®ä½“
         /// </summary>
-        /// <param name="id">Êı¾İ±êÊ¶</param>
-        /// <param name="daoImpl">Êı¾İ·ÃÎÊ¶ÔÏó</param>
+        /// <param name="id">æ•°æ®æ ‡è¯†</param>
+        /// <param name="daoImpl">æ•°æ®è®¿é—®å¯¹è±¡</param>
         /// <returns></returns>
         public async Task<Edata> LoadAsync(DaoImpl daoImpl, Comb id)
         {
             return loader.Load(daoImpl, id);
         }
 
-        #region Êı¾İÔØÈë×Ó¾äµÄÉú³É
+        #region æ•°æ®è½½å…¥å­å¥çš„ç”Ÿæˆ
 
         /// <summary>
-        /// µÃµ½ FROM ×Ó¾äÖĞµÄ±íÃû³ÆÆ¬¶Ï
+        /// å¾—åˆ° FROM å­å¥ä¸­çš„è¡¨åç§°ç‰‡æ–­
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="alias"></param>
@@ -650,7 +650,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ´´½¨ÊÓÍ¼µÄ»ù±¾SQLÓï¾ä
+        /// åˆ›å»ºè§†å›¾çš„åŸºæœ¬SQLè¯­å¥
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="viewCriteriaCreated"></param>
@@ -659,7 +659,7 @@ namespace Ea.Data.Engine
         {
             if (!Entity.HasAggregation)
             {
-                // ²»º¬¾ÛºÏÊ±£¬Ö±½Ó°´ÆÕÍ¨SELECT²éÑ¯´¦Àí
+                // ä¸å«èšåˆæ—¶ï¼Œç›´æ¥æŒ‰æ™®é€šSELECTæŸ¥è¯¢å¤„ç†
                 ICriteria criteria = daoImpl.CreateCriteria(Entity.ViewPrimaryEntityName);
                 if (!Expression.IsNullOrEmpty(Entity.ViewPrimaryCondition))
                 {
@@ -674,15 +674,15 @@ namespace Ea.Data.Engine
                 return (CriteriaImpl) criteria;
             }
 
-            // º¬ÓĞ¾ÛºÏÊ±£¬ĞèÒªÌØ±ğ´¦Àí£¬ÒòÎªÈç¹û´æÔÚ·¢É¢ĞÍ×Ó±í²éÑ¯£¬ÔòÊı¾İ¾Í¿ÉÄÜ·¢Éú´íÎó
-            // ËùÒÔĞèÒªÊ¹ÓÃ´øÓĞDISTINCTµÄÄÚÇ¶²éÑ¯£¬È»ºó¶ÔÄÚÇ¶²éÑ¯½øĞĞ¾ÛºÏ
+            // å«æœ‰èšåˆæ—¶ï¼Œéœ€è¦ç‰¹åˆ«å¤„ç†ï¼Œå› ä¸ºå¦‚æœå­˜åœ¨å‘æ•£å‹å­è¡¨æŸ¥è¯¢ï¼Œåˆ™æ•°æ®å°±å¯èƒ½å‘ç”Ÿé”™è¯¯
+            // æ‰€ä»¥éœ€è¦ä½¿ç”¨å¸¦æœ‰DISTINCTçš„å†…åµŒæŸ¥è¯¢ï¼Œç„¶åå¯¹å†…åµŒæŸ¥è¯¢è¿›è¡Œèšåˆ
 
             ICriteria inbuiltCriteria = daoImpl.CreateCriteria(Entity.ViewPrimaryEntityName).Distinct();
             if (!Expression.IsNullOrEmpty(Entity.ViewPrimaryCondition))
             {
                 inbuiltCriteria.Add(Entity.ViewPrimaryCondition);
             }
-            // 1. ·ÖÎö³öÊÓÍ¼ÊµÌåÏîÊ¹ÓÃµÄËùÓĞÔ­ÉúÊµÌåÏî£¬²¢°´ÏÔÊ¾Ãû³Æ½¨Á¢±ğÃûºÍÔ­ÉúÊµÌåÏî±í´ïÊ½µÄÓ³Éä
+            // 1. åˆ†æå‡ºè§†å›¾å®ä½“é¡¹ä½¿ç”¨çš„æ‰€æœ‰åŸç”Ÿå®ä½“é¡¹ï¼Œå¹¶æŒ‰æ˜¾ç¤ºåç§°å»ºç«‹åˆ«åå’ŒåŸç”Ÿå®ä½“é¡¹è¡¨è¾¾å¼çš„æ˜ å°„
             Dictionary<string, string> viewOriginalFieldAliasMap = new Dictionary<string, string>();
             foreach (EntityField field in Entity.Fields)
             {
@@ -695,22 +695,22 @@ namespace Ea.Data.Engine
                 }
             }
 
-            // 2. ½«Ô­ÉúÊµÌåÏî×÷ÎªÄÚÇ¶²éÑ¯µÄÑ¡ÔñÏî
+            // 2. å°†åŸç”Ÿå®ä½“é¡¹ä½œä¸ºå†…åµŒæŸ¥è¯¢çš„é€‰æ‹©é¡¹
             foreach (KeyValuePair<string, string> pair in viewOriginalFieldAliasMap)
             {
                 inbuiltCriteria.AddSelect(new VariableExpression(pair.Key), pair.Value);
             }
-            // ÌØ±ğ×¢Òâ½«Ô­ÉúÊµÌåµÄ±êÊ¶ÊµÌåÏî¼ÓÈë£¬ÕâÑùÊ¹ÓÃDISTINCT²ÅÕıÈ·
+            // ç‰¹åˆ«æ³¨æ„å°†åŸç”Ÿå®ä½“çš„æ ‡è¯†å®ä½“é¡¹åŠ å…¥ï¼Œè¿™æ ·ä½¿ç”¨DISTINCTæ‰æ­£ç¡®
             Entity viewPrimaryEntity = daoImpl.EntityConfigurator.Get(inbuiltCriteria.EntityName);
             if (viewPrimaryEntity.HasIdField)
             {
                 inbuiltCriteria.AddSelect(viewPrimaryEntity.IdField.ToExpression());
             }
 
-            // 3. ¶ÔÄÚÇ¶²éÑ¯µ÷ÓÃÍâ²¿Î¯ÍĞ·½·¨
+            // 3. å¯¹å†…åµŒæŸ¥è¯¢è°ƒç”¨å¤–éƒ¨å§”æ‰˜æ–¹æ³•
             viewCriteriaCreated?.Invoke(daoImpl, inbuiltCriteria);
 
-            // 4. ´´½¨Õë¶ÔÄÚÇ¶²éÑ¯µÄ¾ÛºÏ²éÑ¯
+            // 4. åˆ›å»ºé’ˆå¯¹å†…åµŒæŸ¥è¯¢çš„èšåˆæŸ¥è¯¢
             ICriteria convergingCriteria = daoImpl.CreateCriteria((CriteriaImpl) inbuiltCriteria);
             foreach (EntityField field in Entity.Fields)
             {
@@ -741,7 +741,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ±íÃû³Æ
+        /// è¡¨åç§°
         /// </summary>
         public string TableName
         {
@@ -753,10 +753,10 @@ namespace Ea.Data.Engine
         #endregion
 
         /// <summary>
-        /// ÅĞ¶Ï¾ßÓĞÖ¸¶¨ÖµµÄÊı¾İÊÇ·ñ´æÔÚ
+        /// åˆ¤æ–­å…·æœ‰æŒ‡å®šå€¼çš„æ•°æ®æ˜¯å¦å­˜åœ¨
         /// </summary>
         /// <param name="dao"></param>
-        /// <param name="id">Êı¾İ±êÊ¶</param>
+        /// <param name="id">æ•°æ®æ ‡è¯†</param>
         /// <returns></returns>
         public bool Contains(DaoImpl dao, Comb id)
         {
@@ -792,22 +792,22 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Êı¾İĞÂÔö¡¢É¾³ı¡¢ĞŞ¸Ä
+        #region æ•°æ®æ–°å¢ã€åˆ é™¤ã€ä¿®æ”¹
 
-        #region ĞÂÔö
+        #region æ–°å¢
 
         /// <summary>
-        /// ²åÈëÊı¾İÊµÌå
+        /// æ’å…¥æ•°æ®å®ä½“
         /// </summary>
-        /// <param name="daoImpl">Êı¾İ·ÃÎÊ¶ÔÏó</param>
-        /// <param name="values">½øĞĞ²Ù×÷µÄ×Ö¶ÎÁĞ±í</param>
+        /// <param name="daoImpl">æ•°æ®è®¿é—®å¯¹è±¡</param>
+        /// <param name="values">è¿›è¡Œæ“ä½œçš„å­—æ®µåˆ—è¡¨</param>
         /// <param name="data"></param>
         /// <returns></returns>
         public int Insert(DaoImpl daoImpl, object[] values, Edata data)
         {
             if (!Entity.Writable)
             {
-                throw new NotSupportedException("ÊµÌå²»ÔÊĞíĞ´Èë¶¯×÷£¬²»Ö§³ÖÊı¾İ²åÈë¡£");
+                throw new NotSupportedException("å®ä½“ä¸å…è®¸å†™å…¥åŠ¨ä½œï¼Œä¸æ”¯æŒæ•°æ®æ’å…¥ã€‚");
             }
 
             IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlStringOfInsert);
@@ -829,7 +829,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ²åÈëËùÓĞ²éÑ¯½á¹û
+        /// æ’å…¥æ‰€æœ‰æŸ¥è¯¢ç»“æœ
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="targetFieldNames"></param>
@@ -839,7 +839,7 @@ namespace Ea.Data.Engine
         {
             if (!Entity.Writable)
             {
-                throw new NotSupportedException(String.Format("ÊµÌå¡°{0}¡±²»Ö§³ÖÊı¾İ²åÈë²Ù×÷", Entity.Name));
+                throw new NotSupportedException(String.Format("å®ä½“â€œ{0}â€ä¸æ”¯æŒæ•°æ®æ’å…¥æ“ä½œ", Entity.Name));
             }
 
             SqlString sqlString = BuildSqlStringOfInsertSelect(targetFieldNames, criteria.GetSqlStringOfList(true));
@@ -880,7 +880,7 @@ namespace Ea.Data.Engine
                 return;
             }
 
-            // Ö§³ÖÅúÁ¿²åÈëÊ±£¬Ö±½Óµ÷ÓÃÅúÁ¿²åÈë·½·¨
+            // æ”¯æŒæ‰¹é‡æ’å…¥æ—¶ï¼Œç›´æ¥è°ƒç”¨æ‰¹é‡æ’å…¥æ–¹æ³•
             if (daoImpl.Factory.Driver.IsSupportBulkCopy)
             {
                 Logger.Start(dt.EntityName, "SqlExecute", "SqlExecute BulkCopy");
@@ -896,9 +896,9 @@ namespace Ea.Data.Engine
                 return;
             }
 
-            // Èç¹û²ÎÊı¹ı¶à£¬»á±¨ÏÂÃæµÄ´íÎó£º
-            // ´«ÈëµÄ±í¸ñ¸ñÊ½Êı¾İÁ÷(TDS)Ô¶³Ì¹ı³Ìµ÷ÓÃ(RPC)Ğ­ÒéÁ÷²»ÕıÈ·¡£´Ë RPC ÇëÇóÖĞÌá¹©ÁË¹ı¶àµÄ²ÎÊı¡£×î¶àÓ¦Îª 2100¡£
-            // ËùÒÔÕâÀïÏÈ½«Êı¾İ·Ö×é£¬Ã¿´ÎÖ´ĞĞÒ»¸ö·Ö×é£¬±ÜÃâ³öÏÖ²ÎÊı¹ı¶àµÄÇé¿ö¡£
+            // å¦‚æœå‚æ•°è¿‡å¤šï¼Œä¼šæŠ¥ä¸‹é¢çš„é”™è¯¯ï¼š
+            // ä¼ å…¥çš„è¡¨æ ¼æ ¼å¼æ•°æ®æµ(TDS)è¿œç¨‹è¿‡ç¨‹è°ƒç”¨(RPC)åè®®æµä¸æ­£ç¡®ã€‚æ­¤ RPC è¯·æ±‚ä¸­æä¾›äº†è¿‡å¤šçš„å‚æ•°ã€‚æœ€å¤šåº”ä¸º 2100ã€‚
+            // æ‰€ä»¥è¿™é‡Œå…ˆå°†æ•°æ®åˆ†ç»„ï¼Œæ¯æ¬¡æ‰§è¡Œä¸€ä¸ªåˆ†ç»„ï¼Œé¿å…å‡ºç°å‚æ•°è¿‡å¤šçš„æƒ…å†µã€‚
             IEnumerable<EdataTable> groups = Split(dt);
 
             foreach (EdataTable group in groups)
@@ -940,10 +940,10 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         private IEnumerable<EdataTable> Split(EdataTable dt)
         {
-            // Èç¹û²ÎÊı¹ı¶à£¬»á±¨ÏÂÃæµÄ´íÎó£º
-            // ´«ÈëµÄ±í¸ñ¸ñÊ½Êı¾İÁ÷(TDS)Ô¶³Ì¹ı³Ìµ÷ÓÃ(RPC)Ğ­ÒéÁ÷²»ÕıÈ·¡£´Ë RPC ÇëÇóÖĞÌá¹©ÁË¹ı¶àµÄ²ÎÊı¡£×î¶àÓ¦Îª 2100¡£
-            // ËùÒÔÕâÀïÏÈ½«Êı¾İ·Ö×é£¬Ã¿´ÎÖ´ĞĞÒ»¸ö·Ö×é£¬±ÜÃâ³öÏÖ²ÎÊı¹ı¶àµÄÇé¿ö¡£
-            // ÓÉÓÚÃüÁî»áÔö¼ÓÒ»Ğ©²ÎÊı£¬ËùÒÔ½«²ÎÊıÉÏÏŞ¶¨Îª2000
+            // å¦‚æœå‚æ•°è¿‡å¤šï¼Œä¼šæŠ¥ä¸‹é¢çš„é”™è¯¯ï¼š
+            // ä¼ å…¥çš„è¡¨æ ¼æ ¼å¼æ•°æ®æµ(TDS)è¿œç¨‹è¿‡ç¨‹è°ƒç”¨(RPC)åè®®æµä¸æ­£ç¡®ã€‚æ­¤ RPC è¯·æ±‚ä¸­æä¾›äº†è¿‡å¤šçš„å‚æ•°ã€‚æœ€å¤šåº”ä¸º 2100ã€‚
+            // æ‰€ä»¥è¿™é‡Œå…ˆå°†æ•°æ®åˆ†ç»„ï¼Œæ¯æ¬¡æ‰§è¡Œä¸€ä¸ªåˆ†ç»„ï¼Œé¿å…å‡ºç°å‚æ•°è¿‡å¤šçš„æƒ…å†µã€‚
+            // ç”±äºå‘½ä»¤ä¼šå¢åŠ ä¸€äº›å‚æ•°ï¼Œæ‰€ä»¥å°†å‚æ•°ä¸Šé™å®šä¸º2000
             List<EdataTable> groups = new List<EdataTable>();
             int groupMemberCount = 2000/Entity.Fields.Count;
             EdataTable group = new EdataTable(dt.Entity);
@@ -965,14 +965,14 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region É¾³ı
+        #region åˆ é™¤
 
         /// <summary>
-        /// É¾³ıÊı¾İ
+        /// åˆ é™¤æ•°æ®
         /// </summary>
-        /// <param name="daoImpl">Êı¾İ·ÃÎÊ¶ÔÏó</param>
-        /// <param name="id">Êı¾İ±êÊ¶</param>
-        /// <param name="values">±êÊ¶×Ö¶Î</param>
+        /// <param name="daoImpl">æ•°æ®è®¿é—®å¯¹è±¡</param>
+        /// <param name="id">æ•°æ®æ ‡è¯†</param>
+        /// <param name="values">æ ‡è¯†å­—æ®µ</param>
         /// <param name="data"></param>
         /// <returns></returns>
         public int Delete(DaoImpl daoImpl, Comb id, object[] values, Edata data)
@@ -1000,11 +1000,11 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// É¾³ıËùÓĞ·ûºÏÌõ¼şµÄÊı¾İ
+        /// åˆ é™¤æ‰€æœ‰ç¬¦åˆæ¡ä»¶çš„æ•°æ®
         /// </summary>
-        /// <param name="daoImpl">Êı¾İ·ÃÎÊ¶ÔÏó</param>
-        /// <param name="entityAlias">´ıÉ¾³ı±í±ğÃû</param>
-        /// <param name="criteria">²éÑ¯½Ó¿Ú</param>
+        /// <param name="daoImpl">æ•°æ®è®¿é—®å¯¹è±¡</param>
+        /// <param name="entityAlias">å¾…åˆ é™¤è¡¨åˆ«å</param>
+        /// <param name="criteria">æŸ¥è¯¢æ¥å£</param>
         public int Delete(DaoImpl daoImpl, string entityAlias, CriteriaImpl criteria)
         {
             SqlString sqlString = BuildSqlStringOfDeleteFrom(criteria, entityAlias);
@@ -1029,17 +1029,17 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ¸üĞÂ
+        #region æ›´æ–°
 
-        #region ¸üĞÂÖ¸¶¨µÄÊı¾İ
+        #region æ›´æ–°æŒ‡å®šçš„æ•°æ®
 
         /// <summary>
-        /// ¸üĞÂÖ¸¶¨µÄÊı¾İ
+        /// æ›´æ–°æŒ‡å®šçš„æ•°æ®
         /// </summary>
         /// <param name="daoImpl"></param>
-        /// <param name="id">±êÊ¶ÁĞ</param>
-        /// <param name="values">¸üĞÂºó×Ö¶ÎÖµÁĞ±í</param>
-        /// <param name="dirties">ĞèÒª¸üĞÂµÄ×Ö¶Î</param>
+        /// <param name="id">æ ‡è¯†åˆ—</param>
+        /// <param name="values">æ›´æ–°åå­—æ®µå€¼åˆ—è¡¨</param>
+        /// <param name="dirties">éœ€è¦æ›´æ–°çš„å­—æ®µ</param>
         /// <param name="data"></param>
         public int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, Edata data)
         {
@@ -1062,16 +1062,16 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ¸üĞÂÖ¸¶¨µÄÊı¾İ
+        #region æ›´æ–°æŒ‡å®šçš„æ•°æ®
 
         /// <summary>
-        /// ¸üĞÂÖ¸¶¨µÄÊı¾İ
+        /// æ›´æ–°æŒ‡å®šçš„æ•°æ®
         /// </summary>
-        /// <param name="daoImpl">Êı¾İ·ÃÎÊ¶ÔÏó</param>
-        /// <param name="id">±êÊ¶ÁĞ</param>
-        /// <param name="values">¸üĞÂºó×Ö¶ÎÖµÁĞ±í</param>
-        /// <param name="dirties">½«Òª½øĞĞ¸üĞÂ²Ù×÷µÄ×Ö¶ÎÁĞ±í</param>
-        /// <param name="sqlString">¸üĞÂÓï¾ä£¬<see cref="SqlString"/>¡£</param>
+        /// <param name="daoImpl">æ•°æ®è®¿é—®å¯¹è±¡</param>
+        /// <param name="id">æ ‡è¯†åˆ—</param>
+        /// <param name="values">æ›´æ–°åå­—æ®µå€¼åˆ—è¡¨</param>
+        /// <param name="dirties">å°†è¦è¿›è¡Œæ›´æ–°æ“ä½œçš„å­—æ®µåˆ—è¡¨</param>
+        /// <param name="sqlString">æ›´æ–°è¯­å¥ï¼Œ<see cref="SqlString"/>ã€‚</param>
         /// <param name="data"></param>
         private int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, SqlString sqlString, Edata data)
         {
@@ -1103,14 +1103,14 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ¸üĞÂÖ¸¶¨µÄÊı¾İ£¨´øÌõ¼ş£©
+        #region æ›´æ–°æŒ‡å®šçš„æ•°æ®ï¼ˆå¸¦æ¡ä»¶ï¼‰
 
         /// <summary>
-        /// ¸üĞÂÖ¸¶¨µÄÊı¾İ£¨´øÌõ¼ş£©
+        /// æ›´æ–°æŒ‡å®šçš„æ•°æ®ï¼ˆå¸¦æ¡ä»¶ï¼‰
         /// </summary>
         /// <param name="daoImpl"></param>
-        /// <param name="id">±êÊ¶ÁĞ</param>
-        /// <param name="fieldNameValues">´ı¸üĞÂ×Ö¶ÎÃûºÍÖµÁĞ±í</param>
+        /// <param name="id">æ ‡è¯†åˆ—</param>
+        /// <param name="fieldNameValues">å¾…æ›´æ–°å­—æ®µåå’Œå€¼åˆ—è¡¨</param>
         /// <param name="condition"></param>
         public int Update(DaoImpl daoImpl, Comb id, NameObjectCollection fieldNameValues, Expression condition)
         {
@@ -1147,14 +1147,14 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Òì²½¸üĞÂÖ¸¶¨µÄÊı¾İ£¨´øÌõ¼ş£©
+        #region å¼‚æ­¥æ›´æ–°æŒ‡å®šçš„æ•°æ®ï¼ˆå¸¦æ¡ä»¶ï¼‰
 
         /// <summary>
-        /// Òì²½¸üĞÂÖ¸¶¨µÄÊı¾İ£¨´øÌõ¼ş£©
+        /// å¼‚æ­¥æ›´æ–°æŒ‡å®šçš„æ•°æ®ï¼ˆå¸¦æ¡ä»¶ï¼‰
         /// </summary>
         /// <param name="daoImpl"></param>
-        /// <param name="id">±êÊ¶ÁĞ</param>
-        /// <param name="fieldNameValues">´ı¸üĞÂ×Ö¶ÎÃûºÍÖµÁĞ±í</param>
+        /// <param name="id">æ ‡è¯†åˆ—</param>
+        /// <param name="fieldNameValues">å¾…æ›´æ–°å­—æ®µåå’Œå€¼åˆ—è¡¨</param>
         /// <param name="condition"></param>
         /// <returns></returns>
         public async Task<int> UpdateAsync(DaoImpl daoImpl, Comb id, NameObjectCollection fieldNameValues, Expression condition)
@@ -1192,10 +1192,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Ê¹ÓÃ²éÑ¯½Ó¿ÚÅúÁ¿¸üĞÂËùÓĞÖ¸¶¨×Ö¶Î
+        #region ä½¿ç”¨æŸ¥è¯¢æ¥å£æ‰¹é‡æ›´æ–°æ‰€æœ‰æŒ‡å®šå­—æ®µ
 
         /// <summary>
-        /// Ê¹ÓÃ²éÑ¯½Ó¿ÚÅúÁ¿¸üĞÂËùÓĞÖ¸¶¨×Ö¶Î
+        /// ä½¿ç”¨æŸ¥è¯¢æ¥å£æ‰¹é‡æ›´æ–°æ‰€æœ‰æŒ‡å®šå­—æ®µ
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="entityAlias"></param>
@@ -1229,10 +1229,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Ê¹ÓÃ²éÑ¯½Ó¿ÚÅúÁ¿¸üĞÂËùÓĞÖ¸¶¨×Ö¶Î£¬²¢·µ»Ø¸üĞÂÊı¾İµÄÖ¸¶¨×Ö¶ÎÖµ
+        #region ä½¿ç”¨æŸ¥è¯¢æ¥å£æ‰¹é‡æ›´æ–°æ‰€æœ‰æŒ‡å®šå­—æ®µï¼Œå¹¶è¿”å›æ›´æ–°æ•°æ®çš„æŒ‡å®šå­—æ®µå€¼
 
         /// <summary>
-        /// Ê¹ÓÃ²éÑ¯½Ó¿ÚÅúÁ¿¸üĞÂËùÓĞÖ¸¶¨×Ö¶Î£¬²¢·µ»Ø¸üĞÂÊı¾İµÄÖ¸¶¨×Ö¶ÎÖµ
+        /// ä½¿ç”¨æŸ¥è¯¢æ¥å£æ‰¹é‡æ›´æ–°æ‰€æœ‰æŒ‡å®šå­—æ®µï¼Œå¹¶è¿”å›æ›´æ–°æ•°æ®çš„æŒ‡å®šå­—æ®µå€¼
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="entityAlias"></param>
@@ -1284,10 +1284,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Òì²½Ê¹ÓÃ²éÑ¯½Ó¿ÚÅúÁ¿¸üĞÂËùÓĞÖ¸¶¨×Ö¶Î£¬²¢·µ»Ø¸üĞÂÊı¾İµÄÖ¸¶¨×Ö¶ÎÖµ
+        #region å¼‚æ­¥ä½¿ç”¨æŸ¥è¯¢æ¥å£æ‰¹é‡æ›´æ–°æ‰€æœ‰æŒ‡å®šå­—æ®µï¼Œå¹¶è¿”å›æ›´æ–°æ•°æ®çš„æŒ‡å®šå­—æ®µå€¼
 
         /// <summary>
-        /// Ê¹ÓÃ²éÑ¯½Ó¿ÚÅúÁ¿¸üĞÂËùÓĞÖ¸¶¨×Ö¶Î£¬²¢·µ»Ø¸üĞÂÊı¾İµÄÖ¸¶¨×Ö¶ÎÖµ
+        /// ä½¿ç”¨æŸ¥è¯¢æ¥å£æ‰¹é‡æ›´æ–°æ‰€æœ‰æŒ‡å®šå­—æ®µï¼Œå¹¶è¿”å›æ›´æ–°æ•°æ®çš„æŒ‡å®šå­—æ®µå€¼
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="entityAlias"></param>
@@ -1342,11 +1342,11 @@ namespace Ea.Data.Engine
         #endregion
 
         /// <summary>
-        /// ¶ÔÃüÁî¶ÔÏó½øĞĞ¸³Öµ
+        /// å¯¹å‘½ä»¤å¯¹è±¡è¿›è¡Œèµ‹å€¼
         /// </summary>
         /// <param name="dt"></param>
-        /// <param name="includeFields">ĞèÒª½øĞĞ´¦ÀíµÄÁĞ±í</param>
-        /// <param name="command">Êı¾İ·ÃÎÊÃüÁî¶ÔÏó</param>
+        /// <param name="includeFields">éœ€è¦è¿›è¡Œå¤„ç†çš„åˆ—è¡¨</param>
+        /// <param name="command">æ•°æ®è®¿é—®å‘½ä»¤å¯¹è±¡</param>
         /// <returns></returns>
         private int FillCommand(IEnumerable<Edata> dt, bool[] includeFields, IDbCommand command)
         {

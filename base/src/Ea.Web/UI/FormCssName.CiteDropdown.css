@@ -1,0 +1,53 @@
+/* 引用表下拉样式 */
+.$ {
+    min-width: 100%;
+    max-width: fit-content;
+}
+/* 表格中的下拉样式 */
+.position-static .$ {
+    min-width: initial;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.$.show {
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.$ > li.dropdown-item > .level1,
+.bootstrap-select .dropdown-menu a.dropdown-item > .text > .level1 {
+    padding: 0;
+}
+
+.$ > li.dropdown-item > .level2,
+.bootstrap-select .dropdown-menu a.dropdown-item > .text > .level2 {
+    padding: 0 0.6rem;
+}
+
+.$ > li.dropdown-item > .level3,
+.bootstrap-select .dropdown-menu a.dropdown-item > .text > .level3 {
+    padding: 0 1.2rem;
+}
+
+.$ > li.dropdown-item > .level4,
+.bootstrap-select .dropdown-menu a.dropdown-item > .text > .level4 {
+    padding: 0 1.8rem;
+}
+
+.$ > li.dropdown-item > .level5,
+.bootstrap-select .dropdown-menu a.dropdown-item > .text > .level5 {
+    padding: 0 2.4rem;
+}
+
+.$ > li.dropdown-item.hover,
+.$ > li.dropdown-item:hover {
+    color: var(--bs-primary);
+    background-color: var(--bs-dropdown-link-hover-bg);
+}
+/* 选中 */
+.$ > li.dropdown-item.actived {
+    font-weight: bold;
+}

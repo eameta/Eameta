@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,13 +16,14 @@ using System.Text;
 using System.Xml;
 using Ea.Authorization;
 using Ea.Customization.Configuration;
+using Ea.Security;
 
 namespace Ea.Web.Configuration
 {
     /// <summary>
     /// 
     /// </summary>
-    [Ea.Customization.Configuration.ConfigurationSectionAttribute(SECTION_NAME)]
+    [ConfigurationSectionAttribute(SECTION_NAME)]
     public sealed class RequestConfiguration: Ea.Customization.Configuration.EaConfigurationSection
     {
         /// <summary>
@@ -30,7 +31,23 @@ namespace Ea.Web.Configuration
         /// </summary>
         public const string SECTION_NAME = "Ea.Request";
 
-        private const int Default_LogBodyMaxLength = 1024 * 100;
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string Default_CsrfSecretKey = "www.EAMETA.com@201205";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public static readonly byte[] Default_CspNonceKey = HashUtil.Sm3(Encoding.UTF8.GetBytes(Default_CsrfSecretKey)).AsSpan()[..16].ToArray();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private const int Default_LogBodyMaxLength = 1024 * 10;
+
+        private byte[] csrfSecretKeyBytes;
+        private byte[] cspNonceKey;
 
         /// <summary>
         /// 
@@ -43,6 +60,8 @@ namespace Ea.Web.Configuration
                 return;
             }
 
+            CsrfSecretKey = XmlUtil.ReadAttr(rootNode, nameof(CsrfSecretKey), Default_CsrfSecretKey);
+
             EnableLog = XmlUtil.ReadAttrBoolean(rootNode, nameof(EnableLog), true);
             if (EnableLog)
             {
@@ -54,6 +73,27 @@ namespace Ea.Web.Configuration
                 IsLogResponseBody = XmlUtil.ReadAttrBoolean(rootNode, nameof(IsLogResponseBody), false);
                 LogResponseBodyMaxLength = XmlUtil.ReadAttrInt32(rootNode, nameof(LogResponseBodyMaxLength), Default_LogBodyMaxLength);
             }
+        }
+
+        /// <summary>
+        /// CSRF密钥（用于防止跨站请求伪造）
+        /// </summary>
+        public string CsrfSecretKey { get; private set; } = Default_CsrfSecretKey;
+
+        /// <summary>
+        /// CSRF密钥（用于防止跨站请求伪造）
+        /// </summary>
+        public byte[] CsrfSecretKeyBytes
+        {
+            get => csrfSecretKeyBytes ??= Encoding.UTF8.GetBytes(CsrfSecretKey ?? Default_CsrfSecretKey);
+        }
+
+        /// <summary>
+        /// Nonce密钥（用于CSP的script和style内嵌nonce属性值加密解密）
+        /// </summary>
+        public byte[] CspNonceKey
+        {
+            get => cspNonceKey ??= HashUtil.Sm3(CsrfSecretKeyBytes).AsSpan()[..16].ToArray();
         }
 
         /// <summary>
@@ -106,6 +146,8 @@ namespace Ea.Web.Configuration
         /// <param name="rootNode"></param>
         protected override void Serialize(IRunningContext runningContext, XmlNode rootNode)
         {
+            XmlUtil.AddAttribute(rootNode, nameof(CsrfSecretKey), CsrfSecretKey);
+
             XmlUtil.AddAttribute(rootNode, nameof(EnableLog), Plain.Serialize(EnableLog));
             if (EnableLog)
             {

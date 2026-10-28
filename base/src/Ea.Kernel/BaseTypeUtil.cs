@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using ProtoBuf;
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -25,7 +26,9 @@ namespace Ea
         public static readonly Type TypeBoolean = typeof (Boolean);
         public static readonly Type TypeByte = typeof (Byte);
         public static readonly Type TypeChar = typeof(Char);
+        public static readonly Type TypeDate = typeof(DateOnly);
         public static readonly Type TypeDateTime = typeof(DateTime);
+        public static readonly Type TypeDateTimeOffset = typeof(DateTimeOffset);
         public static readonly Type TypeDecimal = typeof(Decimal);
         public static readonly Type TypeDouble = typeof(Double);
         public static readonly Type TypeComb = typeof(Comb);
@@ -35,9 +38,12 @@ namespace Ea
         public static readonly Type TypeSByte = typeof(SByte);
         public static readonly Type TypeSingle = typeof(Single);
         public static readonly Type TypeString = typeof(String);
+        public static readonly Type TypeTime = typeof(TimeOnly);
         public static readonly Type TypeUInt16 = typeof(UInt16);
         public static readonly Type TypeUInt32 = typeof(UInt32);
         public static readonly Type TypeUInt64 = typeof(UInt64);
+
+        public static readonly Type TypeDataKey = typeof(DataKey);
 
         // 其它常用类型
         public static readonly Type TypeObject = typeof (object);
@@ -79,9 +85,24 @@ namespace Ea
                 return BaseType.Char;
             }
 
+            if (TypeDate == type)
+            {
+                return BaseType.Date;
+            }
+
             if (TypeDateTime == type)
             {
                 return BaseType.DateTime;
+            }
+
+            if (TypeDateTimeOffset == type)
+            {
+                return BaseType.DateTimeOffset;
+            }
+
+            if (TypeTime == type)
+            {
+                return BaseType.Time;
             }
 
             if (TypeDecimal == type)
@@ -144,6 +165,11 @@ namespace Ea
                 return BaseType.UInt64;
             }
 
+            if (TypeDataKey == type)
+            {
+                return BaseType.DataKey;
+            }
+
             return BaseType.Other;
         }
 
@@ -169,8 +195,17 @@ namespace Ea
                 case BaseType.Char:
                     return TypeChar;
 
+                case BaseType.Date:
+                    return TypeDate;
+
                 case BaseType.DateTime:
                     return TypeDateTime;
+
+                case BaseType.DateTimeOffset:
+                    return TypeDateTimeOffset;
+
+                case BaseType.Time:
+                    return TypeTime;
 
                 case BaseType.Decimal:
                     return TypeDecimal;
@@ -208,6 +243,9 @@ namespace Ea
                 case BaseType.UInt64:
                     return TypeUInt64;
 
+                case BaseType.DataKey:
+                    return TypeDataKey;
+
                 default:
                     throw new NotSupportedException(baseType.ToString());
             }
@@ -235,8 +273,17 @@ namespace Ea
                 case "System.Char":
                     return TypeChar;
 
+                case "System.Date":
+                    return TypeDate;
+
                 case "System.DateTime":
                     return TypeDateTime;
+
+                case "System.DateTimeOffset":
+                    return TypeDateTimeOffset;
+
+                case "System.Time":
+                    return TypeTime;
 
                 case "System.Decimal":
                     return TypeDecimal;
@@ -459,8 +506,23 @@ namespace Ea
                         ms.Write(((Comb)value).ToByteArray());
                         break;
 
+                    case BaseType.Date:
+                        ms.Write(BitConverter.GetBytes(((DateOnly)value).DayNumber));
+                        break;
+
                     case BaseType.DateTime:
                         ms.Write(BitConverter.GetBytes(((DateTime)value).Ticks));
+                        break;
+
+                    case BaseType.DateTimeOffset:
+                        var dto = (DateTimeOffset)value;
+                        ms.Write(BitConverter.GetBytes(dto.UtcTicks));
+                        ms.Write(BitConverter.GetBytes((int)dto.Offset.TotalMinutes));
+                        break;
+
+                    case BaseType.Time:
+                        var time = (TimeOnly)value;
+                        ms.Write(BitConverter.GetBytes(time.Hour * 3600 + time.Minute * 60 + time.Second));
                         break;
 
                     case BaseType.Decimal:
@@ -504,6 +566,10 @@ namespace Ea
 
                     case BaseType.UInt64:
                         ms.Write(BitConverter.GetBytes((UInt64)value));
+                        break;
+
+                    case BaseType.DataKey:
+                        ms.Write(((DataKey)value).ToByteArray());
                         break;
 
                     default:
@@ -566,9 +632,30 @@ namespace Ea
                         index += 16;
                         break;
 
+                    case BaseType.Date:
+                        result = DateOnly.FromDayNumber(BitConverter.ToInt32(bytes, index));
+                        index += 4;
+                        break;
+
                     case BaseType.DateTime:
                         result = new DateTime(BitConverter.ToInt64(bytes, index));
                         index += 8;
+                        break;
+
+                    case BaseType.DateTimeOffset:
+                        var utcTicks = BitConverter.ToInt64(bytes, index);
+                        index += 8;
+                        var offsetMinutes = BitConverter.ToInt32(bytes, index);
+                        index += 4;
+                        // 写入的是 UTC 刻度，需先按 UTC 还原再转换到原偏移
+                        // （new DateTimeOffset(ticks, offset) 的 ticks 语义是墙上时间，不能直接用 UTC 刻度）
+                        result = new DateTimeOffset(utcTicks, TimeSpan.Zero).ToOffset(TimeSpan.FromMinutes(offsetMinutes));
+                        break;
+
+                    case BaseType.Time:
+                        var seconds = BitConverter.ToInt32(bytes, index);
+                        result = new TimeOnly(seconds / 3600, (seconds % 3600) / 60, seconds % 60);
+                        index += 4;
                         break;
 
                     case BaseType.Decimal:
@@ -627,6 +714,11 @@ namespace Ea
                     case BaseType.UInt64:
                         result = BitConverter.ToUInt64(bytes, index);
                         index += 8;
+                        break;
+
+                    case BaseType.DataKey:
+                        result = DataKey.FromByteArray(bytes, index);
+                        index += 20;
                         break;
 
                     default:

@@ -5,59 +5,109 @@
 @param options.container 容器
 @param options.uploadUrl 上传目标地址
 @param options.multiple 允许批量选择
-@param options.accepts 允许的文件类型
+@param options.accept 允许的文件类型
+@param options.uploading 上传中回调，参数为（已发送字节数, 总字节数, 百分比）
+@param options.uploaded 上传成功回调，参数为新文件信息数组
+@param options.error 上传失败回调，参数为错误信息
 */
-Ea.UI.Uploader = function(options) {
+Ea.UI.Uploader = function (options) {
     var container = options.container;
-    if($.type(container) === 'string') container = $('#' + container);
-   
-    // Input file控件容器
-    var inputContainer = $('<span/>', {'class': 'btn btn-outline-secondary btn-sm'}).appendTo(container);
-    
-    // 创建iframe用于接收提交上传文件
-    var iframeName = Ea.uniqueId();
-    $('<iframe name="' + iframeName + '" src="about:blank" style="display:none" />').insertAfter(container);
+    if ($.type(container) === 'string') container = $('#' + container);
 
-    // 上传后回调
-    var uploadedCallbackFnName = Ea.uniqueId() + '_Uploaded';
-    window[uploadedCallbackFnName] = function (newFiles) {
-        inputContainer.empty();
-        createInputFile();
-        if (options.uploaded) options.uploaded(newFiles);
-    };
-    
-    // 创建form用于提交上传文件
-    let uploadUrl = options.uploadUrl + (options.uploadUrl.indexOf('?') >= 0 ? '&' : '?') + 'callback=' + uploadedCallbackFnName;
+    // Input file控件容器
+    var inputContainer = $('<span/>', { 'class': 'btn btn-outline-secondary btn-sm' }).appendTo(container);
+
+    // 上传进度条（仅上传过程中显示）
+    var progressBar = $('<progress/>', { 'class': 'upload-progress', max: 100, value: 0 }).hide().appendTo(container);
+
+    // 上传目标地址
+    var uploadUrl = options.uploadUrl;
     if (Ea.Island) {
-        uploadUrl += '&' + $Ea.islandParamName + '=' + Ea.Island.id;
+        uploadUrl += (uploadUrl.indexOf('?') >= 0 ? '&' : '?') + $Ea.islandParamName + '=' + Ea.Island.id;
     }
-    var form = $('<form/>', {
-        target: iframeName,
-        method: 'post',
-        action: uploadUrl,
-        enctype: 'multipart/form-data',
-        css: {
-            display: 'none'
+
+    // 上传结束后的收尾处理：恢复文件选择控件
+    function resetInput() {
+        progressBar.hide().attr('value', 0);
+        inputContainer.empty().show();
+        createInputFile();
+    }
+
+    // 执行上传（原生 XMLHttpRequest + FormData 直接发送，支持上传进度）
+    function upload(inputFile) {
+        var fileList = inputFile.get(0).files;
+        if (!fileList || fileList.length === 0) return;
+
+        var formData = new FormData();
+        for (var i = 0; i < fileList.length; i++) {
+            formData.append('file', fileList[i]);
         }
-    });
-    var lastForm = $('form').last();
-    if(lastForm) lastForm.after(form);
-    else container.after(form);
-    
-    // 执行上传
-    // 由于input file控件不能直接赋值，只能将当前有值的控件移动到form中提交。
-    function upload() {
-        form.empty();
-        inputContainer.children().appendTo(form);
-        inputContainer.empty();
-        inputContainer.append('正在上传文件，请稍候 ...');
-        form.submit();
+
+        // 进入上传状态
+        inputContainer.hide();
+        progressBar.attr('value', 0).show();
+
+        // 登记本次上传，供页面提交前等待上传完成
+        var doneUpload;
+        var pendingUpload = new Promise(function (resolve) { doneUpload = resolve; });
+        Ea.UI.Uploader.pendingUploads.push(pendingUpload);
+        function finishUpload() {
+            var index = Ea.UI.Uploader.pendingUploads.indexOf(pendingUpload);
+            if (index >= 0) Ea.UI.Uploader.pendingUploads.splice(index, 1);
+            doneUpload();
+        }
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', uploadUrl, true);
+
+        // 上传进度
+        if (xhr.upload) {
+            xhr.upload.onprogress = function (e) {
+                var percent = 0;
+                if (e.lengthComputable && e.total > 0) {
+                    percent = Math.round(e.loaded / e.total * 100);
+                }
+                progressBar.attr('value', percent);
+                if (options.uploading) options.uploading(e.loaded, e.total, percent);
+            };
+        }
+
+        // 上传完成（服务端返回新文件信息的 JSON 数组）
+        xhr.onload = function () {
+            resetInput();
+            try {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    var newFiles = [];
+                    try { newFiles = JSON.parse(xhr.responseText) || []; } catch (e) { }
+                    if (options.uploaded) options.uploaded(newFiles);
+                }
+                else if (options.error) {
+                    options.error('上传失败（HTTP ' + xhr.status + '）。');
+                }
+            }
+            finally {
+                finishUpload();
+            }
+        };
+
+        // 上传出错
+        xhr.onerror = function () {
+            resetInput();
+            try {
+                if (options.error) options.error('上传失败，请检查网络连接。');
+            }
+            finally {
+                finishUpload();
+            }
+        };
+
+        xhr.send(formData);
     }
 
     // 创建<input type="file" />控件，并加入
     function createInputFile() {
         var inputFileId = Ea.uniqueId();
-        
+
         // label
         $('<label/>', {
             'for': inputFileId,
@@ -65,19 +115,40 @@ Ea.UI.Uploader = function(options) {
             'title': (options.multiple ? '可多选' : '仅单选'),
             text: '选择文件...'
         }).appendTo(inputContainer);
-        
+
         // input
-        var inputFileOptions = { type: 'file', name: 'file', id: inputFileId };
+        var inputFileOptions = { type: 'file', id: inputFileId };
         if (options.multiple) inputFileOptions['multiple'] = true;
-        if (options.accept) inputFileOptions["accept"] = options.accept;
+        if (options.accept) inputFileOptions['accept'] = options.accept;
         var inputFile = $('<input/>', inputFileOptions);
         inputContainer.append(inputFile);
-        inputFile.change(upload);
-        
+        inputFile.change(function () { upload(inputFile); });
+
         return inputFile;
     }
 
     createInputFile();
+};
+
+/**
+正在进行的文件上传（用于页面提交前等待上传完成）
+*/
+Ea.UI.Uploader.pendingUploads = [];
+
+/**
+是否有文件正在上传
+@return {Boolean} 是否有上传进行中
+*/
+Ea.UI.Uploader.isUploading = function () {
+    return Ea.UI.Uploader.pendingUploads.length > 0;
+};
+
+/**
+等待所有进行中的文件上传完成（无上传时立即完成）
+@return {Promise} 全部上传完成后解决
+*/
+Ea.UI.Uploader.waitUploads = function () {
+    return Promise.all(Ea.UI.Uploader.pendingUploads.slice());
 };
 
 
@@ -334,14 +405,11 @@ Ea.UI.FileInput = function (options) {
     Ea.UI.Uploader({
         container: uploaderContainer,
         multiple: options.CountUpperLimit > 1,
-        uploadUrl: options.IframeUploadUrl,
+        uploadUrl: options.UploadUrl,
         accept: options.Accept,
-        // 上传中
-        uploading: function () {
-            $('<div/>', {
-                'class': 'uploading',
-                text: '上传中，请耐心等待...'
-            }).appendTo(viewerContainer);
+        // 上传失败
+        error: function (message) {
+            Ea.alert(message);
         },
         // 上传后
         uploaded: function (uploadFiles) {

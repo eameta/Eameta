@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,7 +11,9 @@
 
 using System;
 using System.Runtime.InteropServices;
+using Ea.Authorization;
 using Ea.Data;
+using Ea.Data.Operational;
 using Ea.Globalization;
 using Ea.Web.Responsive;
 using Ea.Web.UI;
@@ -46,10 +48,12 @@ namespace Ea.Web.Mold.Entitic
             base.DataContextInitialize(parent, current);
 
             string entityName = GetResponderExtension().EntityName;
+            QueryOperation queryOperation = GetResponderExtension().QueryOperation;
             Edata data = GetDao().Load(entityName, QueryString.Get<Comb>(PARAM_ID));
+            queryOperation.CheckDataRange(RunningContext, Principal.Current, data, false);
             current.Set(data);
             current.Set(data.DataKey);
-            current.Set(GetResponderExtension().QueryOperation.GetRuntimeReadAccess(RunningContext));
+            current.Set(queryOperation.GetRuntimeReadAccess(RunningContext));
         }
 
         /// <summary>

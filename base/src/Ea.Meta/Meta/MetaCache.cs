@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ namespace Ea.Meta
     /// <summary>
     /// 
     /// </summary>
-    internal sealed class MetaCache
+    internal sealed partial class MetaCache
     {
         private readonly MetaStoreType storeType;
         private readonly KeyTree<string, MetaCacheNode> root = new KeyTree<string, MetaCacheNode>(String.Empty);
@@ -73,7 +73,7 @@ namespace Ea.Meta
                 }
             }
 
-            // Éî¶ÈÓÅÏÈµİ¹é¼ÆËã³ö½ÚµãHashÖµ£¨¼´°üÀ¨ÁË×ÔÉíHashºÍÏÂ¼¶½ÚµãHashÖµµÄ½ÚµãHash£©
+            // æ·±åº¦ä¼˜å…ˆé€’å½’è®¡ç®—å‡ºèŠ‚ç‚¹Hashå€¼ï¼ˆå³åŒ…æ‹¬äº†è‡ªèº«Hashå’Œä¸‹çº§èŠ‚ç‚¹Hashå€¼çš„èŠ‚ç‚¹Hashï¼‰
             RecursiveCalculateFullHash(root);
 
             return this;
@@ -103,7 +103,7 @@ namespace Ea.Meta
         {
             MetaCacheNode node = current.Value;
 
-            // È·±£»º´æ½ÚµãÒÑÉú³É
+            // ç¡®ä¿ç¼“å­˜èŠ‚ç‚¹å·²ç”Ÿæˆ
             if (node == null)
             {
                 node = new MetaCacheNode(Comb.Empty, GetPath(current), 0, String.Empty, true, 0, 0);
@@ -112,18 +112,18 @@ namespace Ea.Meta
 
             if (node.NodeHash != null)
             {
-                // ÒÑ¾­¼ÆËãÁËÍêÈ«HashÖµÊ±£¬Ö±½Ó·µ»Ø¸ÃÖµ
+                // å·²ç»è®¡ç®—äº†å®Œå…¨Hashå€¼æ—¶ï¼Œç›´æ¥è¿”å›è¯¥å€¼
                 return node.NodeHash;
             }
 
             if (current.Children.Count == 0)
             {
-                // Ã»ÓĞÏÂ¼¶½ÚµãÊ±£¬Hash¾ÍÊÇ½ÚµãHashÖµ
+                // æ²¡æœ‰ä¸‹çº§èŠ‚ç‚¹æ—¶ï¼ŒHashå°±æ˜¯èŠ‚ç‚¹Hashå€¼
                 node.NodeHash = node.Hash;
                 return node.NodeHash;
             }
 
-            // »ñÈ¡ËùÓĞÏÂ¼¶½ÚµãµÄ½ÚµãHash£¬Óë×ÔÉíµÄHashÒ»Æğ¼ÆËã³ö½ÚµãHash
+            // è·å–æ‰€æœ‰ä¸‹çº§èŠ‚ç‚¹çš„èŠ‚ç‚¹Hashï¼Œä¸è‡ªèº«çš„Hashä¸€èµ·è®¡ç®—å‡ºèŠ‚ç‚¹Hash
             StringBuilder builder = new StringBuilder();
             builder.AppendLine(node.Hash);
             int childItemCount = 0;
@@ -141,7 +141,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »ñÈ¡ËùÓĞÔªÊı¾İ½Úµã£¨ÅÅ³ıÃ»ÓĞÄÚÈİµÄ´¿Ä¿Â¼½Úµã£©
+        /// è·å–æ‰€æœ‰å…ƒæ•°æ®èŠ‚ç‚¹ï¼ˆæ’é™¤æ²¡æœ‰å†…å®¹çš„çº¯ç›®å½•èŠ‚ç‚¹ï¼‰
         /// </summary>
         /// <returns></returns>
         public int GetTotal()
@@ -149,10 +149,10 @@ namespace Ea.Meta
             return root.Children.GetTotal(delegate(KeyTree<string, MetaCacheNode> treeNode) { return !treeNode.Value.IsDirectory; });
         }
 
-        #region »ñÈ¡·ûºÏÌõ¼şµÄËùÓĞÔªÊı¾İÏî£¬²¢Ö§³Ö·ÖÒ³
+        #region è·å–ç¬¦åˆæ¡ä»¶çš„æ‰€æœ‰å…ƒæ•°æ®é¡¹ï¼Œå¹¶æ”¯æŒåˆ†é¡µ
 
         /// <summary>
-        /// »ñÈ¡·ûºÏÌõ¼şµÄËùÓĞÔªÊı¾İÏî£¬²¢Ö§³Ö·ÖÒ³
+        /// è·å–ç¬¦åˆæ¡ä»¶çš„æ‰€æœ‰å…ƒæ•°æ®é¡¹ï¼Œå¹¶æ”¯æŒåˆ†é¡µ
         /// </summary>
         /// <param name="path"></param>
         /// <param name="excludeSelf"></param>
@@ -167,7 +167,7 @@ namespace Ea.Meta
             KeyTree<string, MetaCacheNode> currentRoot;
             if (String.IsNullOrEmpty(path))
             {
-                // Â·¾¶Îª¿ÕÊ±±íÊ¾²éÑ¯È«²¿ÔªÊı¾İ£¬ËùÒÔÖ±½Ó´Ó¸ù¿ªÊ¼¼ÓÔØ
+                // è·¯å¾„ä¸ºç©ºæ—¶è¡¨ç¤ºæŸ¥è¯¢å…¨éƒ¨å…ƒæ•°æ®ï¼Œæ‰€ä»¥ç›´æ¥ä»æ ¹å¼€å§‹åŠ è½½
                 currentRoot = root;
                 excludeSelf = true;
             }
@@ -175,23 +175,23 @@ namespace Ea.Meta
             {
                 if (!root.TryGet(MetaUtil.Split(path), out currentRoot))
                 {
-                    // ÕÒ²»µ½Ö¸¶¨Â·¾¶µÄ½ÚµãÊ±£¬Ö±½Ó·µ»Ø¿Õ¼¯ºÏ
+                    // æ‰¾ä¸åˆ°æŒ‡å®šè·¯å¾„çš„èŠ‚ç‚¹æ—¶ï¼Œç›´æ¥è¿”å›ç©ºé›†åˆ
                     return results;
                 }
             }
 
-            // ´ÓÔªÊı¾İ»º´æÖĞ»ñÈ¡
+            // ä»å…ƒæ•°æ®ç¼“å­˜ä¸­è·å–
 
-            // ´¦Àí½öËÑË÷×ÔÉíµÄÇé¿ö
+            // å¤„ç†ä»…æœç´¢è‡ªèº«çš„æƒ…å†µ
             if (searchDepth == MetaSearchDepth.Self)
             {
                 if (excludeSelf)
                 {
-                    // ÅÅ³ı×ÔÉíÇÒËÑË÷Éî¶È½öÎª×ÔÉíÊ±£¬Ö±½Ó·µ»Ø¿Õ¼¯ºÏ
+                    // æ’é™¤è‡ªèº«ä¸”æœç´¢æ·±åº¦ä»…ä¸ºè‡ªèº«æ—¶ï¼Œç›´æ¥è¿”å›ç©ºé›†åˆ
                     return results;
                 }
 
-                // ¼ÓÈëµ±Ç°½Úµã
+                // åŠ å…¥å½“å‰èŠ‚ç‚¹
                 if (IsMetaItem(currentRoot))
                 {
                     MetaItem metaItem = currentRoot.Value.CreateItem(storeType);
@@ -204,7 +204,7 @@ namespace Ea.Meta
             }
             else
             {
-                // ¼ÆËãÆğÊ¼ºÍ½áÊø¼ÇÂ¼µÄË÷ÒıÊı
+                // è®¡ç®—èµ·å§‹å’Œç»“æŸè®°å½•çš„ç´¢å¼•æ•°
                 int start, end;
                 if (pagingInfo != null)
                 {
@@ -222,7 +222,7 @@ namespace Ea.Meta
                     int index = -1;
                     bool isRequireItemCount = (pagingInfo != null) && pagingInfo.IsInquiringItemCount;
 
-                    // ÌØ±ğ´¦Àíµ±Ç°¸ù½Úµã
+                    // ç‰¹åˆ«å¤„ç†å½“å‰æ ¹èŠ‚ç‚¹
                     if (!excludeSelf && IsMetaItem(currentRoot))
                     {
                         index++;
@@ -237,20 +237,20 @@ namespace Ea.Meta
                     {
                         if (IsDirectory(node))
                         {
-                            // Ìø¹ıÄ¿Â¼½Úµã£¬»ò´¦ÀíÅÅ³ı×ÔÉíµÄÇé¿ö
+                            // è·³è¿‡ç›®å½•èŠ‚ç‚¹ï¼Œæˆ–å¤„ç†æ’é™¤è‡ªèº«çš„æƒ…å†µ
                             continue;
                         }
 
                         index++;
                         if (index < start)
                         {
-                            // Î´´ïµ½ÆğÊ¼Î»ÖÃ
+                            // æœªè¾¾åˆ°èµ·å§‹ä½ç½®
                             continue;
                         }
 
                         if (index > end)
                         {
-                            // ³¬¹ı½áÊøÎ»ÖÃ
+                            // è¶…è¿‡ç»“æŸä½ç½®
                             if (isRequireItemCount)
                             {
                                 continue;
@@ -270,7 +270,7 @@ namespace Ea.Meta
                 }
                 else
                 {
-                    // ´¦Àí×ÔÉí¼°ÏÂ¼¶µÄÇé¿ö
+                    // å¤„ç†è‡ªèº«åŠä¸‹çº§çš„æƒ…å†µ
                     int index = -1;
                     bool isRequireItemCount = (pagingInfo != null) && pagingInfo.IsInquiringItemCount;
 
@@ -278,20 +278,20 @@ namespace Ea.Meta
                     {
                         if (IsDirectory(node) || (excludeSelf && node == currentRoot))
                         {
-                            // Ìø¹ı´¿Ä¿Â¼½Úµã£¬»ò´¦ÀíÅÅ³ı×ÔÉíµÄÇé¿ö
+                            // è·³è¿‡çº¯ç›®å½•èŠ‚ç‚¹ï¼Œæˆ–å¤„ç†æ’é™¤è‡ªèº«çš„æƒ…å†µ
                             continue;
                         }
 
                         index++;
                         if (index < start)
                         {
-                            // Î´´ïµ½ÆğÊ¼Î»ÖÃ
+                            // æœªè¾¾åˆ°èµ·å§‹ä½ç½®
                             continue;
                         }
 
                         if (index > end)
                         {
-                            // ³¬¹ı½áÊøÎ»ÖÃ
+                            // è¶…è¿‡ç»“æŸä½ç½®
                             if (isRequireItemCount)
                             {
                                 continue;
@@ -310,7 +310,7 @@ namespace Ea.Meta
                 }
             }
 
-            // ÎŞĞè¼ÓÔØÄÚÈİ
+            // æ— éœ€åŠ è½½å†…å®¹
             if (batchLoader != null && results.Count > 0)
             {
                 batchLoader(results);
@@ -341,12 +341,18 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ³¢ÊÔ¼ÓÔØÄÚÈİ
+        /// å°è¯•åŠ è½½å†…å®¹
         /// </summary>
         /// <param name="metaItem"></param>
         /// <returns></returns>
         private MetaItem TryWithContent(MetaItem metaItem)
         {
+            if (metaItem.IsStaging)
+            {
+                // æš‚å­˜ï¼ˆä¿®è®¢ä¸­ï¼‰å†…å®¹ä¸è¿›å…¥æ­£å¼åŒºçš„å†…å®¹ç¼“å­˜ï¼ˆ.ldbï¼‰ï¼Œç›´æ¥ä½¿ç”¨æš‚å­˜å†…å®¹
+                return metaItem;
+            }
+
             if (ContentCache != null && ContentCache.TryGet(metaItem.Path, metaItem.Lcid, metaItem.Version, out string content))
             {
                 metaItem.SetContent(content, false);
@@ -441,7 +447,7 @@ namespace Ea.Meta
         {
             if (current.Children.Count > 0)
             {
-                // »ñÈ¡ËùÓĞÏÂ¼¶½ÚµãµÄ½ÚµãHash£¬Óë×ÔÉíµÄHashÒ»Æğ¼ÆËã³ö½ÚµãHash
+                // è·å–æ‰€æœ‰ä¸‹çº§èŠ‚ç‚¹çš„èŠ‚ç‚¹Hashï¼Œä¸è‡ªèº«çš„Hashä¸€èµ·è®¡ç®—å‡ºèŠ‚ç‚¹Hash
                 StringBuilder builder = new StringBuilder();
                 builder.AppendLine(current.Value.Hash);
                 foreach (KeyTree<string, MetaCacheNode> child in current.Children)
@@ -500,7 +506,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇÄ¿Â¼½Úµã
+        /// æ˜¯å¦æ˜¯ç›®å½•èŠ‚ç‚¹
         /// </summary>
         /// <param name="node"></param>
         /// <returns></returns>

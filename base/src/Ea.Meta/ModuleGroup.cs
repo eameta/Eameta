@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,16 +9,17 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Collections;
+using Ea.Globalization;
+using Ea.Properties;
+using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
-using Ea.Collections;
-using Ea.Globalization;
-using Ea.Properties;
-using Ea.Xml;
+using System.Text.Json;
 
 namespace Ea
 {
@@ -27,7 +28,7 @@ namespace Ea
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("33d67403-bab4-4aaf-83b2-37576b24c619")] //0374d633b4baaf4a83b237576b24c619
-    public sealed class ModuleGroup: PrimaryMetaModel, ICombIdentified, IMetaModelDisplayName, IComparable, IComparable<ModuleGroup>
+    public sealed class ModuleGroup: PrimaryMetaModelWithDisplayNameCombIdentified, IComparable, IComparable<ModuleGroup>
     {
         internal const string META_PATH_ROOT = "ModuleGroup";
 
@@ -69,7 +70,7 @@ namespace Ea
         /// <summary>
         /// 唯一标识
         /// </summary>
-        public Comb Id
+        public override Comb Id
         {
             get { return id; }
             set
@@ -86,9 +87,9 @@ namespace Ea
         /// <summary>
         /// 
         /// </summary>
-        public MetaMultilingualText DisplayName
+        public override MetaMultilingualText DisplayName
         {
-            get { return displayName ?? (displayName = new MetaMultilingualText(this)); }
+            get { return displayName ??= new MetaMultilingualText(this); }
         }
 
         /// <summary>

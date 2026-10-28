@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -84,8 +84,8 @@ public sealed class DesktopEaConfiguration : AbstractPageControl
             {
                 Type type = dataContext.Get<Type>();
                 string sectionName = dataContext.Get<string>(nameof(ConfigurationSectionAttribute.Name));
-                DateTime modifyTime = control.Kernel.Configuration.GetSection(sectionName, type).ModifyTime;
-                htmlText.Value = DateTimeUtil.IsActual(modifyTime) ? Plain.Serialize(modifyTime) : GetString(UsualText.EmptyBrackets);
+                DateTimeOffset modifyTime = control.Kernel.Configuration.GetSection(sectionName, type).ModifyTime;
+                htmlText.Value = modifyTime != DateTimeOffset.MaxValue ? Plain.Serialize(modifyTime) : GetString(UsualText.EmptyBrackets);
             });
         });
         grid.ColumnHtmlA<Type>(GetString(UsualText.Configure),

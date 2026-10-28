@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,13 +9,14 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Reflection;
 using Ea.Data.Expressive;
 using Ea.Data.Island;
 using Ea.Expressive;
+using Ea.Meta;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
 
 namespace Ea.Data.Filling
 {
@@ -118,6 +119,12 @@ namespace Ea.Data.Filling
         {
             get { return Items.Count == 0; }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [XmlIgnore]
+        public override ExpressionResource ExpressionResource => ParentModel.ExpressionResource;
 
         #region 初始化
 
@@ -299,12 +306,14 @@ namespace Ea.Data.Filling
                     continue;
                 }
                 fillingItem.InternalFill(runningContext, expressionContext, TargetSourcePrefix, settings);
-            }
 
-            Edata target = expressionContext.VariableSources.Get<Edata>(runningContext, TargetSourcePrefix);
-            if (settings.FillingIsland && runningContext.HasDataIsland())
-            {
-                runningContext.GetDataIsland().Set(target.DataKey, target.Diff());
+                // 正式装填（FillingIsland=true）时确保装填结果写入数据岛；
+                // 若当前无数据岛则自动创建，避免仅写入Edata内存导致后续保存命令取不到装填结果
+                if (settings.FillingIsland)
+                {
+                    Edata target = expressionContext.VariableSources.Get<Edata>(runningContext, TargetSourcePrefix);
+                    runningContext.EnsureDataIsland().Set(target.DataKey, target.Diff());
+                }
             }
         }
 
@@ -353,5 +362,46 @@ namespace Ea.Data.Filling
             }
             return $"{Items.Count}个装填项";
         }
+
+        #region 分析模型的依赖情况
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            // 与目标表强依赖
+            if (MetaUtil.IsSameKey(targetModel, TargetBentity) || MetaUtil.IsSameKey(targetModel, TargetBentity.Entity))
+            {
+                return (MetaModelDependentLevel.Strong, this);
+            }
+
+            var (level3, model3) = (MetaModelDependentLevel.None, (IMetaModel)this);
+            foreach (BentityFillingItem item in Items)
+            {
+                var (level2, model2) = ((ISecondaryMetaModel)item).ParseDependant(runningContext, targetModel);
+                if (level2 == MetaModelDependentLevel.Strong)
+                {
+                    return (level2, model2);
+                }
+                else if (level2 == MetaModelDependentLevel.Breakable)
+                {
+                    (level3, model3) = (level2, model2);
+                }
+            }
+
+            return Max((level, model), (level3, model3));
+        }
+
+        #endregion
     }
 }

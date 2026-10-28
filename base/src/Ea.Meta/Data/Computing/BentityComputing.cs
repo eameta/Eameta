@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,21 +9,23 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Ea.Data.Expressive;
 using Ea.Data.Triggering;
 using Ea.Expressive;
 using Ea.Properties;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
 
 namespace Ea.Data.Computing
 {
     /// <summary>
     /// 表计算模型基类
     /// </summary>
+    [GuidAttribute("4f22a303-68d8-40f3-9c03-a4818f33b145")] //03a3224fd868f3409c03a4818f33b145
     public abstract class BentityComputing: PrimaryMetaModelWithCombIdentified, IByModule
     {
         /// <summary>
@@ -108,27 +110,27 @@ namespace Ea.Data.Computing
         /// <summary>
         /// 
         /// </summary>
-        public string TargetEntityName { get; set; }
+        public virtual string TargetEntityName { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
-        public Bentity TargetBentity { get; private set; }
+        public virtual Bentity TargetBentity { get; private set; }
 
         /// <summary>
         /// 
         /// </summary>
-        public string TargetSourcePrefix { get; private set; }
+        public virtual string TargetSourcePrefix { get; private set; }
 
         /// <summary>
         /// 
         /// </summary>
-        public DataItemResource TargetDataItemResource { get; private set; }
+        public virtual DataItemResource TargetDataItemResource { get; private set; }
 
         /// <summary>
         /// 目标约束条件
         /// </summary>
-        public Expression TargetCondition { get; set; }
+        public virtual Expression TargetCondition { get; set; }
 
         /// <summary>
         /// 允许多目标
@@ -258,13 +260,14 @@ namespace Ea.Data.Computing
         /// 包含来源的表达式上下文
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="computingId"></param>
         /// <param name="sourceEntityName"></param>
         /// <returns></returns>
-        public ExpressionResource CreateSourceExpressionResource(IRunningContext runningContext, string sourceEntityName)
+        public static ExpressionResource CreateSourceExpressionResource(IRunningContext runningContext, Comb computingId, string sourceEntityName)
         {
             Bentity sourceBentity = runningContext.Service<IBentityService>().Get(sourceEntityName);
-            ExpressionResource expressionResource = new ExpressionResource(base.ExpressionResource);
-            expressionResource.Providers.Add(new VariableExpressionResourceProvider(Id, DIR_SOURCE, sourceBentity, DIR_SOURCE)
+            ExpressionResource expressionResource = ExpressionResource.Create(runningContext, true);
+            expressionResource.Providers.Add(new VariableExpressionResourceProvider(computingId, DIR_SOURCE, sourceBentity, DIR_SOURCE)
             {
                 DisplayName = $"{Resources.TypeRes_Ea_Data_Computing_BentityComputing_SourceSourcePrefix}"
             });
@@ -275,17 +278,20 @@ namespace Ea.Data.Computing
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="computingId"></param>
+        /// <param name="sourceEntityName"></param>
+        /// <param name="targetEntityName"></param>
         /// <returns></returns>
-        public ExpressionResource CreateTargetExpressionResource(IRunningContext runningContext, string sourceEntityName, string targetEntityName)
+        public static ExpressionResource CreateTargetExpressionResource(IRunningContext runningContext, Comb computingId, string sourceEntityName, string targetEntityName)
         {
             Bentity sourceBentity = runningContext.Service<IBentityService>().Get(sourceEntityName);
             Bentity targetBentity = runningContext.Service<IBentityService>().Get(targetEntityName);
-            ExpressionResource expressionResource = new ExpressionResource(base.ExpressionResource);
-            expressionResource.Providers.Add(new VariableExpressionResourceProvider(Id, DIR_SOURCE, sourceBentity, DIR_SOURCE)
+            ExpressionResource expressionResource = ExpressionResource.Create(runningContext, true);
+            expressionResource.Providers.Add(new VariableExpressionResourceProvider(computingId, DIR_SOURCE, sourceBentity, DIR_SOURCE)
             {
                 DisplayName = $"{Resources.TypeRes_Ea_Data_Computing_BentityComputing_SourceSourcePrefix}"
             });
-            expressionResource.Providers.Add(new VariableExpressionResourceProvider(Id, DIR_TARGET, targetBentity, DIR_TARGET)
+            expressionResource.Providers.Add(new VariableExpressionResourceProvider(computingId, DIR_TARGET, targetBentity, DIR_TARGET)
             {
                 DisplayName = $"{Resources.TypeRes_Ea_Data_Computing_BentityComputing_TargetSourcePrefix}"
             });
@@ -369,7 +375,14 @@ namespace Ea.Data.Computing
         /// <returns></returns>
         protected override string InnerGetDesigningDisplayName(IRunningContext runningContext)
         {
-            return $"{SourceBentity.DisplayName.Get(runningContext)}→{TargetBentity.DisplayName.Get(runningContext)}:{ModelComment}";
+            if (string.IsNullOrEmpty(ModelComment))
+            {
+                return $"{SourceBentity.DisplayName.Get(runningContext)}→{TargetBentity.DisplayName.Get(runningContext)}";
+            }
+            else
+            {
+                return $"{SourceBentity.DisplayName.Get(runningContext)}→{TargetBentity.DisplayName.Get(runningContext)}:{ModelComment}";
+            }
         }
 
         /// <summary>

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -74,8 +74,8 @@ namespace Ea.Web
             cellPanel.CreateFormTitle(GetPropertyString<Identity>(nameof(Identity.Client)));
             cellPanel.CreateFormContent(HtmlText.Eval<Identity>(nameof(Identity.Client)));
 
-            cellPanel.CreateFormTitle(GetPropertyString<Identity>(nameof(Identity.ActiveTime)));
-            cellPanel.CreateFormContent(HtmlText.Eval<Identity>(nameof(Identity.ActiveTime)));
+            cellPanel.CreateFormTitle(GetPropertyString<Identity>(nameof(Identity.ActiveAt)));
+            cellPanel.CreateFormContent(HtmlText.Eval<Identity>(nameof(Identity.ActiveAt)));
 
             cellPanel.CreateFormTitle(GetPropertyString<Identity>(nameof(Identity.UserKey)));
             cellPanel.CreateFormContent(HtmlText.Eval<Identity>(nameof(Identity.UserKey)));
@@ -84,7 +84,7 @@ namespace Ea.Web
             cellPanel.CreateFormContent(HtmlText.EvalResource<Principal>(nameof(Principal.AdditionalRoles)));
 
             cellPanel.CreateFormTitle("IP");
-            cellPanel.CreateFormContent(new HtmlText(Request.Client.Ip.ToString()));
+            cellPanel.CreateFormContent(new HtmlText(Request.Ip.ToString()));
 
             cellPanel.CreateFormTitle("Host");
             cellPanel.CreateFormContent(new HtmlText(Request.Raw.Host));

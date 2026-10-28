@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -34,7 +34,7 @@ namespace Ea
     public static class Util
     {
         /// <summary>
-        /// ÈÎÒâ¶ÔÏóÖµ
+        /// ä»»æ„å¯¹è±¡å€¼
         /// </summary>
         public static readonly object AnyObject = new object();
         /// <summary>
@@ -68,14 +68,14 @@ namespace Ea
             }
             catch
             {
-                // ºöÂÔ´íÎó
+                // å¿½ç•¥é”™è¯¯
             }
 
             return Environment.OSVersion.ToString();
         }
 
         /// <summary>
-        /// ½»»»Á½Öµ
+        /// äº¤æ¢ä¸¤å€¼
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="value1"></param>
@@ -87,10 +87,10 @@ namespace Ea
             value2 = temporay;
         }
 
-        #region ÌØÕ÷
+        #region ç‰¹å¾
 
         /// <summary>
-        /// ´ÓÀàĞÍÖĞ»ñÈ¡Ö¸¶¨µÄÎ¨Ò»ÌØÕ÷£¬ÕÒ²»µ½Ê±·µ»Ø¿Õ£¬ÕÒµ½¶à¸öÊ±Å×³öÒì³£
+        /// ä»ç±»å‹ä¸­è·å–æŒ‡å®šçš„å”¯ä¸€ç‰¹å¾ï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›ç©ºï¼Œæ‰¾åˆ°å¤šä¸ªæ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="type"></param>
@@ -108,7 +108,7 @@ namespace Ea
 
             if (attrs.Length > 1)
             {
-                throw new EaException(String.Format("ÀàĞÍ{0}º¬ÓĞ¶à¸ö{1}ÌØÕ÷¡£", type, typeof (T)));
+                throw new EaException(String.Format("ç±»å‹{0}å«æœ‰å¤šä¸ª{1}ç‰¹å¾ã€‚", type, typeof (T)));
             }
 
             return default(T);
@@ -116,7 +116,7 @@ namespace Ea
 
 
         /// <summary>
-        /// ÀàĞÍÖĞÊÇ·ñº¬ÓĞÖ¸¶¨µÄÒ»ÌØÕ÷£¬ÕÒ²»µ½Ê±·µ»Ø¿Õ£¬ÕÒµ½¶à¸öÊ±Å×³öÒì³£
+        /// ç±»å‹ä¸­æ˜¯å¦å«æœ‰æŒ‡å®šçš„ä¸€ç‰¹å¾ï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›ç©ºï¼Œæ‰¾åˆ°å¤šä¸ªæ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="type"></param>
@@ -129,14 +129,27 @@ namespace Ea
             return attrs.Length > 0;
         }
 
+        /// <summary>
+        /// ä»ç±»å‹ä¸­è·å–æŒ‡å®šçš„å”¯ä¸€ç‰¹å¾ï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›ç©ºï¼Œæ‰¾åˆ°å¤šä¸ªæ—¶æŠ›å‡ºå¼‚å¸¸
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="type"></param>
+        /// <param name="inherit"></param>
+        /// <returns></returns>
+        public static T[] GetAttributes<T>(Type type, bool inherit) where T : Attribute
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            object[] attrs = type.GetCustomAttributes(typeof(T), inherit);
+            return Array.ConvertAll<object, T>(attrs, obj => (T)obj);
+        }
 
         #endregion
 
         /// <summary>
-        /// È·±£Ö¸¶¨Ä¿Â¼ÒÑÉú³É
+        /// ç¡®ä¿æŒ‡å®šç›®å½•å·²ç”Ÿæˆ
         /// </summary>
         /// <param name="directoryPath"></param>
-        /// <param name="clean">ÊÇ·ñÇå¿ÕÄ¿Â¼ÏÂµÄÄÚÈİ</param>
+        /// <param name="clean">æ˜¯å¦æ¸…ç©ºç›®å½•ä¸‹çš„å†…å®¹</param>
         public static void EnsureDirectory(string directoryPath, bool clean = false)
         {
             ArgumentValidation.CheckNull(nameof(directoryPath), directoryPath);
@@ -190,7 +203,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¿ÕÖµ°²È«µÄToString
+        /// ç©ºå€¼å®‰å…¨çš„ToString
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -199,7 +212,7 @@ namespace Ea
             return value == null ? null : value.ToString();
         }
 
-        #region ÈÕÖ¾
+        #region æ—¥å¿—
 
         /// <summary>
         /// 
@@ -238,7 +251,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ½«µ÷ÓÃÕ»¼ÇÈëÈÕÖ¾
+        /// å°†è°ƒç”¨æ ˆè®°å…¥æ—¥å¿—
         /// </summary>
         /// <param name="logger"></param>
         /// <param name="stackTrace"></param>
@@ -287,10 +300,10 @@ namespace Ea
 
         #endregion
 
-        #region »¥³âÌåµ÷ÓÃ
+        #region äº’æ–¥ä½“è°ƒç”¨
 
         /// <summary>
-        /// »¥³âÌåµ÷ÓÃ
+        /// äº’æ–¥ä½“è°ƒç”¨
         /// </summary>
         /// <param name="name"></param>
         /// <param name="handler"></param>
@@ -314,7 +327,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »¥³âÌåµ÷ÓÃ
+        /// äº’æ–¥ä½“è°ƒç”¨
         /// </summary>
         /// <typeparam name="TR"></typeparam>
         /// <param name="name"></param>
@@ -341,10 +354,10 @@ namespace Ea
 
         #endregion
 
-        #region ÅúÁ¿¸´ÖÆ
+        #region æ‰¹é‡å¤åˆ¶
 
         /// <summary>
-        /// ÅúÁ¿¸´ÖÆÀ´Ô´ÎÄ¼ş¼ĞÖĞµÄËùÓĞÄÚÈİµ½Ä¿±êÎÄ¼ş¼ĞÏÂ£¬°üÀ¨ÎÄ¼şºÍ×ÓÎÄ¼ş¼Ğ£¬ÔÊĞí¸²¸ÇÏÖÓĞÎÄ¼ş
+        /// æ‰¹é‡å¤åˆ¶æ¥æºæ–‡ä»¶å¤¹ä¸­çš„æ‰€æœ‰å†…å®¹åˆ°ç›®æ ‡æ–‡ä»¶å¤¹ä¸‹ï¼ŒåŒ…æ‹¬æ–‡ä»¶å’Œå­æ–‡ä»¶å¤¹ï¼Œå…è®¸è¦†ç›–ç°æœ‰æ–‡ä»¶
         /// </summary>
         /// <param name="sourceDirectory"></param>
         /// <param name="targetDirectory"></param>
@@ -356,7 +369,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÅúÁ¿¸´ÖÆÀ´Ô´ÎÄ¼ş¼ĞÖĞµÄËùÓĞÄÚÈİµ½Ä¿±êÎÄ¼ş¼ĞÏÂ£¬°üÀ¨ÎÄ¼şºÍ×ÓÎÄ¼ş¼Ğ£¬ÔÊĞí¸²¸ÇÏÖÓĞÎÄ¼ş
+        /// æ‰¹é‡å¤åˆ¶æ¥æºæ–‡ä»¶å¤¹ä¸­çš„æ‰€æœ‰å†…å®¹åˆ°ç›®æ ‡æ–‡ä»¶å¤¹ä¸‹ï¼ŒåŒ…æ‹¬æ–‡ä»¶å’Œå­æ–‡ä»¶å¤¹ï¼Œå…è®¸è¦†ç›–ç°æœ‰æ–‡ä»¶
         /// </summary>
         /// <param name="sourceDirectory"></param>
         /// <param name="targetDirectory"></param>
@@ -369,7 +382,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÅúÁ¿¸´ÖÆÀ´Ô´ÎÄ¼ş¼ĞÖĞµÄËùÓĞÄÚÈİµ½Ä¿±êÎÄ¼ş¼ĞÏÂ£¬°üÀ¨ÎÄ¼şºÍ×ÓÎÄ¼ş¼Ğ£¬ÔÊĞí¸²¸ÇÏÖÓĞÎÄ¼ş
+        /// æ‰¹é‡å¤åˆ¶æ¥æºæ–‡ä»¶å¤¹ä¸­çš„æ‰€æœ‰å†…å®¹åˆ°ç›®æ ‡æ–‡ä»¶å¤¹ä¸‹ï¼ŒåŒ…æ‹¬æ–‡ä»¶å’Œå­æ–‡ä»¶å¤¹ï¼Œå…è®¸è¦†ç›–ç°æœ‰æ–‡ä»¶
         /// </summary>
         /// <param name="sourceDirectory"></param>
         /// <param name="targetDirectory"></param>
@@ -399,7 +412,7 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// »ñÈ¡ÊıÖµµÄÊı×ÖÎ»Êı
+        /// è·å–æ•°å€¼çš„æ•°å­—ä½æ•°
         /// </summary>
         /// <param name="number"></param>
         /// <returns></returns>
@@ -468,37 +481,27 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÄÚºË³ÌĞò¼¯ËùÔÚÄ¿Â¼
+        /// è·å–å†…æ ¸ç¨‹åºé›†æ‰€åœ¨ç›®å½•
         /// </summary>
         /// <returns></returns>
         public static string GetKernelAssemblyDirectory()
         {
-            // ×¢ÒâÕâÀï²ÉÓÃEscapedCodeBase¶ø²»ÊÇCodeBase
+            // æ³¨æ„è¿™é‡Œé‡‡ç”¨EscapedCodeBaseè€Œä¸æ˜¯CodeBase
             Uri uri = new Uri(Assembly.GetExecutingAssembly().Location);
             return Path.GetDirectoryName(uri.LocalPath);
         }
 
         /// <summary>
-        /// »ñÈ¡ÅäÖÃÎÄ¼şÂ·¾¶
+        /// è·å–åŸºç¡€ç›®å½•ï¼ˆå¯ç”¨äºè®¡ç®—é…ç½®æ–‡ä»¶ä¸­çš„ç›¸å¯¹è·¯å¾„ï¼‰
         /// </summary>
         /// <returns></returns>
-        public static string GetConfigFilePath()
+        public static string GetBaseDirectory()
         {
-            return ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None).FilePath;
+            return AppContext.BaseDirectory;
         }
 
         /// <summary>
-        /// »ñÈ¡ÅäÖÃÎÄ¼şËùÔÚÄ¿Â¼£¨¿ÉÓÃÓÚ¼ÆËãÅäÖÃÎÄ¼şÖĞµÄÏà¶ÔÂ·¾¶£©
-        /// </summary>
-        /// <returns></returns>
-        public static string GetConfigDirectory()
-        {
-            string configFilePath = GetConfigFilePath();
-            return Path.GetDirectoryName(configFilePath);
-        }
-
-        /// <summary>
-        /// »ñÈ¡ÀàĞÍ¹Ì¶¨µÄÎ¨Ò»±êÊ¶£¬²»ÊÇ¹Ì¶¨±êÊ¶ÔòÅ×³öÒì³£
+        /// è·å–ç±»å‹å›ºå®šçš„å”¯ä¸€æ ‡è¯†ï¼Œä¸æ˜¯å›ºå®šæ ‡è¯†åˆ™æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -522,7 +525,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡ÀàĞÍ¹Ì¶¨µÄÎ¨Ò»±êÊ¶£¬ÎŞ¹Ì¶¨±êÊ¶·µ»Ø¼Ù
+        /// å°è¯•è·å–ç±»å‹å›ºå®šçš„å”¯ä¸€æ ‡è¯†ï¼Œæ— å›ºå®šæ ‡è¯†è¿”å›å‡
         /// </summary>
         /// <param name="type"></param>
         /// <param name="typeId"></param>
@@ -550,7 +553,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Éú³ÉËæ»ú×Ö½ÚÊı×é£¬¿ÉÓÃÓÚÉú³ÉIV¡¢ÑÎÖµµÈ³¡¾°
+        /// ç”Ÿæˆéšæœºå­—èŠ‚æ•°ç»„ï¼Œå¯ç”¨äºç”ŸæˆIVã€ç›å€¼ç­‰åœºæ™¯
         /// </summary>
         /// <param name="size"></param>
         /// <returns></returns>
@@ -565,10 +568,10 @@ namespace Ea
             return randomBytes;
         }
 
-        #region ¶ş½øÖÆĞòÁĞ»¯
+        #region äºŒè¿›åˆ¶åºåˆ—åŒ–
 
         /// <summary>
-        /// ¶ş½øÖÆĞòÁĞ»¯
+        /// äºŒè¿›åˆ¶åºåˆ—åŒ–
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
@@ -619,10 +622,10 @@ namespace Ea
 
         #endregion
 
-        #region Ä¬ÈÏ×Ö½Ú»¯
+        #region é»˜è®¤å­—èŠ‚åŒ–
 
         /// <summary>
-        /// Ä¬ÈÏ×Ö½Ú»¯
+        /// é»˜è®¤å­—èŠ‚åŒ–
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -693,7 +696,7 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ±È½Ï²¢Ğ´ÈëÎÄ±¾£¨µ±ÎÄ¼ş´æÔÚ²¢ÇÒÄÚÈİÏàÍ¬Ê±²»Ğ´Èë£©£¬·µ»Ø½á¹ûËµÃ÷ÊÇ·ñ·¢ÉúĞ´Èë
+        /// æ¯”è¾ƒå¹¶å†™å…¥æ–‡æœ¬ï¼ˆå½“æ–‡ä»¶å­˜åœ¨å¹¶ä¸”å†…å®¹ç›¸åŒæ—¶ä¸å†™å…¥ï¼‰ï¼Œè¿”å›ç»“æœè¯´æ˜æ˜¯å¦å‘ç”Ÿå†™å…¥
         /// </summary>
         /// <param name="filePath"></param>
         /// <param name="content"></param>
@@ -733,7 +736,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨³ÌĞò¼¯µÄ×¼È·°æ±¾£¬ÓÅÏÈÊ¹ÓÃÎÄ¼ş°æ±¾
+        /// è·å–æŒ‡å®šç¨‹åºé›†çš„å‡†ç¡®ç‰ˆæœ¬ï¼Œä¼˜å…ˆä½¿ç”¨æ–‡ä»¶ç‰ˆæœ¬
         /// </summary>
         /// <param name="assembly"></param>
         /// <returns></returns>
@@ -741,7 +744,7 @@ namespace Ea
         {
             ArgumentValidation.CheckNull(nameof(assembly), assembly);
 
-            // Ê¹ÓÃÎÄ¼ş°æ±¾
+            // ä½¿ç”¨æ–‡ä»¶ç‰ˆæœ¬
             object[] attrs = assembly.GetCustomAttributes(typeof(AssemblyFileVersionAttribute), false);
             if (attrs.Length > 0)
             {
@@ -749,7 +752,7 @@ namespace Ea
                 return new Version(attr.Version);
             }
 
-            // ³¢ÊÔÊ¹ÓÃÆäËü°æ±¾
+            // å°è¯•ä½¿ç”¨å…¶å®ƒç‰ˆæœ¬
             attrs = assembly.GetCustomAttributes(typeof(AssemblyInformationalVersionAttribute), false);
             if (attrs.Length > 0)
             {
@@ -761,7 +764,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÕıÔòÆ¥Åä
+        /// æ­£åˆ™åŒ¹é…
         /// </summary>
         /// <param name="target"></param>
         /// <param name="regex"></param>
@@ -799,10 +802,10 @@ namespace Ea
             return null;
         }
 
-        #region ¶ş½øÖÆÑ¹Ëõ
+        #region äºŒè¿›åˆ¶å‹ç¼©
 
         /// <summary>
-        /// Ñ¹Ëõ¶ş½øÖÆ
+        /// å‹ç¼©äºŒè¿›åˆ¶
         /// </summary>
         /// <param name="unzip"></param>
         /// <returns></returns>
@@ -817,7 +820,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ½âÑ¹¶ş½øÖÆ
+        /// è§£å‹äºŒè¿›åˆ¶
         /// </summary>
         /// <param name="zip"></param>
         /// <returns></returns>
@@ -838,10 +841,10 @@ namespace Ea
 
         #endregion
 
-        #region ÎÄ±¾Ñ¹Ëõ
+        #region æ–‡æœ¬å‹ç¼©
 
         /// <summary>
-        /// Ñ¹ËõÎÄ±¾£¬utf8±àÂë¡¢Ñ¹Ëõ¡¢²¢×ª»»ÎªUrlÓÑºÃµÄBase64±àÂëĞÎÊ½
+        /// å‹ç¼©æ–‡æœ¬ï¼Œutf8ç¼–ç ã€å‹ç¼©ã€å¹¶è½¬æ¢ä¸ºUrlå‹å¥½çš„Base64ç¼–ç å½¢å¼
         /// </summary>
         /// <param name="unzipText"></param>
         /// <returns></returns>
@@ -863,10 +866,10 @@ namespace Ea
         }
 
         /// <summary>
-        /// ½âÑ¹ËõÎÄ±¾£¬½«UrlÓÑºÃµÄBase64±àÂëĞÎÊ½ÎÄ±¾½âÂë¡¢½âÑ¹Ëõ¡¢ÔÙ²ÉÓÃutf8½âÂëÎªÎÄ±¾
+        /// è§£å‹ç¼©æ–‡æœ¬ï¼Œå°†Urlå‹å¥½çš„Base64ç¼–ç å½¢å¼æ–‡æœ¬è§£ç ã€è§£å‹ç¼©ã€å†é‡‡ç”¨utf8è§£ç ä¸ºæ–‡æœ¬
         /// </summary>
         /// <param name="zipText"></param>
-        /// <param name="maxDecompressedSize">×î´ó½âÑ¹´óĞ¡£¬·ÀÖ¹Ñ¹ËõÕ¨µ¯</param>
+        /// <param name="maxDecompressedSize">æœ€å¤§è§£å‹å¤§å°ï¼Œé˜²æ­¢å‹ç¼©ç‚¸å¼¹</param>
         /// <returns></returns>
         public static string UnzipBase64Url(string zipText, int maxDecompressedSize = 10 * 1024 * 1024)
         {
@@ -881,8 +884,8 @@ namespace Ea
             using var brotli = new BrotliStream(input, CompressionMode.Decompress);
             using var output = new MemoryStream();
 
-            // ÊÖ¶¯¶ÁÈ¡²¢ÏŞÖÆ´óĞ¡
-            byte[] buffer = new byte[8192]; // 8KB »º³åÇø
+            // æ‰‹åŠ¨è¯»å–å¹¶é™åˆ¶å¤§å°
+            byte[] buffer = new byte[8192]; // 8KB ç¼“å†²åŒº
             int bytesRead;
             long totalBytes = 0;
 
@@ -891,7 +894,7 @@ namespace Ea
                 totalBytes += bytesRead;
                 if (totalBytes > maxDecompressedSize)
                 {
-                    throw new ArgumentException($"½âÑ¹ÎÄ¼ş´óĞ¡³¬ÏŞ£¨ÉÏÏŞ£º{Formatter.MemorySize(maxDecompressedSize)}£©¡£", nameof(zipText));
+                    throw new ArgumentException($"è§£å‹æ–‡ä»¶å¤§å°è¶…é™ï¼ˆä¸Šé™ï¼š{Formatter.MemorySize(maxDecompressedSize)}ï¼‰ã€‚", nameof(zipText));
                 }
                 output.Write(buffer, 0, bytesRead);
             }
@@ -902,7 +905,7 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ×ª»»×Ö·û´®µÄÈ«½Ç×Ö·ûÎª°ë½Ç×Ö·û
+        /// è½¬æ¢å­—ç¬¦ä¸²çš„å…¨è§’å­—ç¬¦ä¸ºåŠè§’å­—ç¬¦
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>

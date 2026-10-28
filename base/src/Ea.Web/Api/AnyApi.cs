@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -75,7 +75,7 @@ public sealed class AnyApi: AbstractHttpHandler
         switch (extension.RequestContentType)
         {
             case Ea.Net.WebRequestContentType.Json:
-                expressionContext.Parameters.Set(extension.InputJsonObject.GlobalName, ReadPostJsonInput<JsonObject>());
+                expressionContext.Parameters.Set(extension.InputJsonObject.GlobalName, ReadPostJsonInput<JsonNode>());
                 break;
 
             case Ea.Net.WebRequestContentType.Xml:
@@ -92,11 +92,11 @@ public sealed class AnyApi: AbstractHttpHandler
         switch (extension.ResponseContentMode)
         {
             case ResponseContentMode.Json:
-                ReturnJson((JsonObject)result);
+                ReturnJson((JsonNode)result);
                 return;
 
             case ResponseContentMode.ApiJson:
-                ReturnJson(JsonUtil.Serialize(Kernel, true, new ApiRawStringReturn() { Data = ((JsonObject)result).ToString() }));
+                ReturnJson(JsonUtil.Serialize(Kernel, true, new ApiRawStringReturn() { Data = ((JsonNode)result).ToJsonString() }));
                 return;
 
             case ResponseContentMode.Xml:

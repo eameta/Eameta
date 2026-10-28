@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -79,7 +79,7 @@ namespace Ea.Web.Authorization
 
             tabControl.AddAttribute("ea-authorize-module-groups", CUtil.Join(moduleGroupIds, ","));
 
-            JsonDictionary options = new JsonDictionary().Add("tabControlId", tabControl.ClientId)
+            JsonObject options = new JsonObject().AddValue("tabControlId", tabControl.ClientId)
                 .Add("moduleGroupIds", new JsonArray().AddRange<Comb>(moduleGroupIds, delegate(Comb id) { return (object)Plain.Serialize(id); }));
 
             Script.RegisterAfterJs(new JavascriptBuilder().JQuery(tabControl).Append(".EaAuthorize();"));

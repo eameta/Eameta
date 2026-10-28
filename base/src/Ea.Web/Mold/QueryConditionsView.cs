@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -41,6 +41,7 @@ namespace Ea.Web.Mold
         /// <summary>
         /// 当前表达式资源
         /// </summary>
+        [XmlIgnore]
         public ExpressionResource EditExpressionResource
         {
             get;
@@ -123,10 +124,10 @@ namespace Ea.Web.Mold
             {
                 RenderGroupTitle(writer, "固定条件");
 
-                string displayHtml = queryConditions.FixedCondition.GetDisplayHtml(RunningContext, expressionResource);
+                string displayText = queryConditions.FixedCondition.GetDisplayPlain(RunningContext, expressionResource);
                 writer.AddAttribute(HtmlAttribute.Class, Css.CssName.ToString(RunningContext, ExpressionViewCssName.Normal));
                 writer.RenderBeginTag(HtmlTag.Span);
-                writer.Write(displayHtml);
+                HttpUtil.HtmlEncode(displayText, writer);
                 writer.RenderEndTag();
                 writer.Write(Formatter.SPACE);
             }
@@ -164,10 +165,10 @@ namespace Ea.Web.Mold
                 }
 
                 // 表达式
-                string displayHtml = condition.GetDisplayHtml(RunningContext, expressionResource);
+                string displayText = condition.GetDisplayPlain(RunningContext, expressionResource);
                 writer.AddAttribute(HtmlAttribute.Class, Css.CssName.ToString(RunningContext, ExpressionViewCssName.Normal));
                 writer.RenderBeginTag(HtmlTag.Span);
-                writer.Write(displayHtml);
+                HttpUtil.HtmlEncode(displayText, writer);
                 writer.RenderEndTag();
                 writer.Write(Formatter.SPACE);
             }

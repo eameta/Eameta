@@ -1,4 +1,4 @@
-﻿/**
+/**
 引用表字段编辑
 @class $.SiciteBfieldInput
 */
@@ -46,134 +46,8 @@
                 pickerHandlerName = Ea.uniqueId(),
                 dropdownMenuEl = $this.next('.dropdown-menu');
 
-            // 快捷选取区类
-            function DropdownMenu(container) {
-                container.addClass('cite-dropdown')
-                    .on('click', function (event) {
-                        if (event.target.tagName === 'LI') {
-                            let li = $(event.target);
-                            setValue(li.attr('data-id'), li.text());
-                        }
-                    });
-
-                let current = -1;
-                let count = 0;
-                function toCurrent() {
-                    if (current === -1) {
-                        // 指向本身
-                        return;
-                    } else {
-                        let lis = container.find('li');
-                        let li = lis.get(current);
-                        lis.each(function () { $(this).removeClass('hover'); });
-                        $(li).addClass('hover');
-                    }
-                }
-
-                return {
-                    empty: function (text) {
-                        container.empty();
-                        text = text || '<没有匹配的数据>';
-                        $('<h6/>', {
-                            'class': 'dropdown-header',
-                            text: text
-                        }).appendTo($('<li/>').appendTo(container));
-                    },
-                    update: function (data) {
-                        if (data.Count > 0) {
-                            container.empty();
-                            $.each(data.Items, function () {
-                                let liOptions = {
-                                    'class': 'dropdown-item' + (this.Id === hostFieldValue ? ' actived' : ''),
-                                    'data-id': this.Id,
-                                    'data-token': this.Token
-                                }
-                                if (this.TokenHtml) liOptions.html = this.TokenHtml;
-                                else liOptions.text = this.Token;
-
-                                $('<li/>', liOptions).appendTo(container);
-                            });
-                        } else {
-                            this.empty(data.Comment);
-                        }
-                        count = data.Count;
-                        current = -1;
-                    },
-
-                    down: function () {
-                        if (count === 0) {
-                            current = -1;
-                        } else {
-                            current++;
-                            if (current >= count) {
-                                current = 0;
-                            }
-                        }
-                        toCurrent();
-                    },
-
-                    up: function () {
-                        if (count === 0) {
-                            current = -1;
-                        } else {
-                            current--;
-                            if (current < 0) {
-                                current = count - 1;
-                            }
-                        }
-                        toCurrent();
-                    },
-
-                    selectIt: function () {
-                        if (count === 0) {
-                            return false;
-                        } else {
-                            let li = container.children('li').get(current);
-                            if (li) {
-                                setValue($(li).attr('data-id'), $(li).attr('data-token'));
-                                return true;
-                            }
-                        }
-                        return false;
-                    }
-                };
-            }
-
-            // 快捷选取区
-            let dropdownMenu;
-            if (!isReadOnly) {
-                dropdownMenu = new DropdownMenu(dropdownMenuEl);
-                $this.attr('data-bs-toggle', 'dropdown');
-                const dropdownObj = new bootstrap.Dropdown($this.get(0));
-                $this.on('input', $.debounce(500, function () {
-                    if (!dropdownMenuEl.hasClass('show')) dropdownObj.show();
-                    showDropdown();
-                }));
-                $this.on('keydown', function (event) {
-                    if (event.which === 38) {
-                        // 上
-                        dropdownMenu.up();
-                    } else if (event.which === 40) {
-                        // 下
-                        if (!dropdownMenuEl.hasClass('show')) dropdownObj.show();
-                        dropdownMenu.down();
-                    } else if (event.which === 13) {
-                        // 回车选中
-                        if (dropdownMenu.selectIt()) {
-                            setTimeout(function () { dropdownObj.hide(); }, 100);
-                        }
-                    }
-                });
-                $this.on('blur', function () {
-                    if (idInput.val() != Ea.Data.COMB_EMPTY) {
-                        // 没做任何改变时，恢复原来的Token
-                        $this.val(hostToken);
-                    }
-                });
-                $this.parent().get(0).addEventListener('show.bs.dropdown', function () {
-                    showDropdown();
-                });
-            }
+            // 快捷选取区（引用表快捷下拉）
+            let dropdown = null;
 
             const inquiryParams = {
                 op: targetOperation,
@@ -182,32 +56,47 @@
             };
             // 作为查询控件时没有主数据
             if (hostDataId) inquiryParams.hosi = hostDataId;
+            if (island) inquiryParams[$Ea.islandParamName] = island.id;
             const inquiry = new Ea.Data.SiciteInquiry($Ea.getIdTokensUrl, inquiryParams, function (data, isChanged) {
-                if (isChanged) dropdownMenu.update(data);
-                else if (data.Count === 0) dropdownMenu.empty(data.Comment);
+                if (dropdown) dropdown.applyResult(data, isChanged);
             });
 
-            let previousToken = null;
-            // 显示下拉
-            function showDropdown() {
-                //debugger;
-                let currentToken = $this.val();
-                if (currentToken === previousToken) {
-                    // 关键词无变化
-                    return;
-                }
-
-                dropdownMenu.empty('加载中 ...');
-                previousToken = currentToken;
-                inquiry.query(currentToken);
+            // 只读时不处理快捷下拉
+            if (!isReadOnly) {
+                dropdown = new Ea.Data.CiteDropdown(dropdownMenuEl, {
+                    // 快捷项选中
+                    onSelect: function (value, token) {
+                        setValue(value, token);
+                    },
+                    // 当前关键词
+                    keywordGetter: function () {
+                        return $this.val();
+                    },
+                    // 当前选中数据Id
+                    currentIdGetter: function () {
+                        return idInput.val();
+                    },
+                    // 关键词查询
+                    query: function (keyword) {
+                        inquiry.query(keyword);
+                    }
+                });
+                dropdown.bind($this, {
+                    // 失焦时，没做任何改变则恢复原来的Token
+                    onBlur: function () {
+                        if (idInput.val() != Ea.Data.COMB_EMPTY) {
+                            $this.val(hostToken);
+                        }
+                    }
+                });
             }
 
             // 切换样式
             function toggleInput(value) {
                 if (value === Ea.Data.COMB_EMPTY) {
-                    $this.addClass('cite-null');
+                    $this.addClass('ea-cite-null');
                 } else {
-                    $this.removeClass('cite-null');
+                    $this.removeClass('ea-cite-null');
                 }
             }
             toggleInput(hostFieldValue);
@@ -319,78 +208,6 @@
     };
 
 })(jQuery);
-
-/**
- * 引用单表查询器
- */
-Ea.Data.SiciteInquiry = function (url, params, callback) {
-
-    let cache = {};
-    let emptyResult = null, emptyCache = {};
-    let previousResult = null;
-
-    // 查询
-    function query(keyword) {
-        keyword = keyword || '';
-
-        // 使用已有查询，不重复查
-        let result = cache[keyword];
-        if (result) {
-            let isChanged = !(previousResult === result);
-            previousResult = result;
-            callback(result, isChanged);
-            return;
-        }
-
-        // 避免重复空查询
-        if (emptyResult) {
-            let existed = false, isEq = false;
-            if (emptyCache[keyword]) {
-                // 关键词相同
-                existed = true;
-                isEq = true;
-            } else {
-                // 关键词包含
-                $.each(emptyCache, function (key, value) {
-                    if (keyword.indexOf(key) >= 0) {
-                        existed = true;
-                        return false;
-                    }
-                });
-            }
-            
-            if (existed) {
-                if (!isEq) emptyCache[keyword] = true;
-                let isChanged = !(previousResult === emptyResult);
-                previousResult = emptyResult;
-                callback(emptyResult, isChanged);
-                return;
-            }
-        }
-
-        params.k = keyword;
-
-        Ea.api({
-            url: url + '?' + $.param(params),
-            apiSuccess: function (data) {
-                cache[keyword] = data;
-                if (data.Count === 0) {
-                    if(emptyResult === null) emptyResult = data;
-                    emptyCache[keyword] = true;
-                }
-                previousResult = data;
-                callback(data, true);
-            }
-        });
-    }
-
-    return {
-        /**
-         * 用关键词查询
-         */
-        query: query
-    };
-};
 
 /**
 引用单表选择器，用于弹出页面中选择数据的控制

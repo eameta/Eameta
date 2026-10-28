@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,8 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Expressive;
+using Ea.Expressive.SystemParameters;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -41,12 +43,30 @@ namespace Ea.Data.Field
         }
 
         /// <summary>
-        /// 是否为协调世界时
+        /// 绝对时间字段名的属性
         /// </summary>
-        public bool IsUtc
+        public string LinkedBfield
         {
             get;
             set;
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        protected override Expression GetInitialValue(Kernel kernel, FieldUsualValue value)
+        {
+            if (value == FieldUsualValue.Min)
+            {
+                return AbstractSystemParameter.BuildExpression<MinDateTimeParameter>();
+            }
+            else if (value == FieldUsualValue.Max)
+            {
+                return AbstractSystemParameter.BuildExpression<MaxDateTimeParameter>();
+            }
+            return null;
         }
     }
 }

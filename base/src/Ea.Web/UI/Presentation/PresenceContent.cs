@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -134,12 +134,47 @@ namespace Ea.Web.UI.Presentation
         }
 
         /// <summary>
+        /// 确认控件树中没有循环引用（同一实例不能出现在自己或自己的下级中）。
+        /// 采用显式栈迭代遍历，避免在检测到环之前自己先递归到栈溢出。
+        /// </summary>
+        /// <param name="root">控件树根</param>
+        private static void EnsureTreeIsAcyclic(Control root)
+        {
+            if (root == null)
+            {
+                return;
+            }
+
+            Stack<Control> stack = new Stack<Control>();
+            // 按引用比较：控件若将来重写 Equals，也不会把不同实例误判为同一个
+            HashSet<Control> visited = new HashSet<Control>(ReferenceEqualityComparer.Instance);
+            stack.Push(root);
+            while (stack.Count > 0)
+            {
+                Control current = stack.Pop();
+                // 同一实例在树上出现两次（含自己是自己的下级），说明已经形成循环引用
+                if (!visited.Add(current))
+                {
+                    throw new PresenceException(Formatter.String(Resources.Ex_Ea_Web_UI_Control_InvalidInsert, current.GetType().Name, current.GetType().Name));
+                }
+
+                foreach (Control child in current.Controls)
+                {
+                    stack.Push(child);
+                }
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="control"></param>
         private void InnerSetRoot(Kernel kernel, Control control)
         {
+            // 控件树一旦有循环引用，下面的遍历与序列化都会无限递归（栈溢出无法捕获），必须先拦下
+            EnsureTreeIsAcyclic(control);
+
             designIdMap = new Dictionary<Comb, Control>();
             dynamicDesignIdMap = new();
             XmlClass.Recursive(kernel, control, delegate(Kernel k, XmlClass xmlClass, object instance)
@@ -327,15 +362,15 @@ namespace Ea.Web.UI.Presentation
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
         /// <param name="value"></param>
-        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonObject json, object value)
+        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonNode json, object value)
         {
             if (root == null)
             {
                 return;
             }
 
-            JsonDictionary rootJson = new JsonDictionary();
-            json.As<JsonDictionary>().Add(nameof(Root), rootJson);
+            JsonObject rootJson = new JsonObject();
+            json.AsObject().Add(nameof(Root), rootJson);
             new JsonSerializer(serializer.ClassPool, serializer.IgnoreTypeId, new ControlJsonSerializingListener()).Serialize(kernel, rootJson, root);
         }
 
@@ -346,10 +381,10 @@ namespace Ea.Web.UI.Presentation
         /// <param name="deserializer"></param>
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
-        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonObject json)
+        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonNode json)
         {
-            JsonDictionary rootJson;
-            if (!json.As<JsonDictionary>().TryGet(nameof(Root), out rootJson))
+            JsonObject rootJson;
+            if (!json.AsObject().TryGet(nameof(Root), out rootJson))
             {
                 return;
             }

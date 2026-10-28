@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -30,7 +30,7 @@ namespace Ea.Web.Data.File
     /// <summary>
     /// 
     /// </summary>
-    [Api(WebRequestMethod.Get, null, null)]
+    [Api(WebRequestMethod.GET, null, null)]
     [QueryString(PARAM_DATA_ID, typeof(Comb), true, CommentRes = nameof(Resources.TypeRes_Ea_Web_Data_File_FileGet_id))]
     [QueryString(PARAM_DATA_DOWNLOAD, typeof(bool), false, CommentRes = nameof(Resources.TypeRes_Ea_Web_Data_File_FileGet_download))]
     [GuidAttribute("c60a6d03-f9b0-4fa6-aa25-0e4d27639356")] //036d0ac6b0f9a64faa250e4d27639356

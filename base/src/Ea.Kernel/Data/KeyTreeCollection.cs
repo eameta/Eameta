@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -37,7 +37,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 直接子节点数
+        /// 鐩存帴瀛愯妭鐐规暟
         /// </summary>
         public int Count
         {
@@ -45,7 +45,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 获取符合条件的后代节点数
+        /// 鑾峰彇绗﹀悎鏉′欢鐨勫悗浠ｈ妭鐐规暟
         /// </summary>
         public int GetTotal(Predicate<KeyTree<K, V>> predicate)
         {
@@ -73,7 +73,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 确保获得指定标识的子节点
+        /// 纭繚鑾峰緱鎸囧畾鏍囪瘑鐨勫瓙鑺傜偣
         /// </summary>
         /// <param name="key"></param>
         internal KeyTree<K, V> EnsureGet(K key)
@@ -127,7 +127,7 @@ namespace Ea.Data
             dictionary.Remove(key);
         }
 
-        #region IEnumerable<KeyTree<K,V>> 成员
+        #region IEnumerable<KeyTree<K,V>> 鎴愬憳
 
         IEnumerator<KeyTree<K, V>> IEnumerable<KeyTree<K, V>>.GetEnumerator()
         {
@@ -136,7 +136,7 @@ namespace Ea.Data
 
         #endregion
 
-        #region IEnumerable 成员
+        #region IEnumerable 鎴愬憳
 
         IEnumerator IEnumerable.GetEnumerator()
         {

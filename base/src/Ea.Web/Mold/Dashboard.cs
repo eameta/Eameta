@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,7 +25,7 @@ using System.Text;
 namespace Ea.Web.Mold
 {
     /// <summary>
-    /// ´óÆÁÒ³Ãæ
+    /// å¤§å±é¡µé¢
     /// </summary>
     [Presence]
     [XmlSerializable]
@@ -36,7 +36,7 @@ namespace Ea.Web.Mold
     public sealed class Dashboard : AbstractDesignablePageControl<DashboardResponderExtension>
     {
         /// <summary>
-        /// ¿í¶È
+        /// å®½åº¦
         /// </summary>
         public int Width
         {
@@ -45,7 +45,7 @@ namespace Ea.Web.Mold
         }
 
         /// <summary>
-        /// ¸ß¶È
+        /// é«˜åº¦
         /// </summary>
         public int Height
         {
@@ -107,9 +107,9 @@ namespace Ea.Web.Mold
         {
             if (string.IsNullOrEmpty(BackgroundColor))
             {
-                // ÉîÀ¶¿Æ¼¼É«£¨×î³£ÓÃ£© #0A192F
-                // º£¾üÀ¶£¨ÕşÎñ / ÆóÒµ´óÆÁ³£ÓÃ£©#165DFF
-                // Éî¿ÕÀ¶£¨3D ´óÆÁ±³¾°£©#001E3C
+                // æ·±è“ç§‘æŠ€è‰²ï¼ˆæœ€å¸¸ç”¨ï¼‰ #0A192F
+                // æµ·å†›è“ï¼ˆæ”¿åŠ¡ / ä¼ä¸šå¤§å±å¸¸ç”¨ï¼‰#165DFF
+                // æ·±ç©ºè“ï¼ˆ3D å¤§å±èƒŒæ™¯ï¼‰#001E3C
                 return "#0A192F";
             }
             return BackgroundColor;
@@ -132,11 +132,11 @@ namespace Ea.Web.Mold
             writer.AddAttribute(HtmlAttribute.Class, CssName.ToString(RunningContext, DashboardCssName.Page));
             if (IsDesigningControl)
             {
-                // Éè¼ÆÊ±°´px
+                // è®¾è®¡æ—¶æŒ‰px
                 writer.AddStyleAttribute(HtmlStyle.Width, $"{width}px");
                 writer.AddStyleAttribute(HtmlStyle.Height, $"{GetHeight()}px");
             }
-            // ±³¾°
+            // èƒŒæ™¯
             if (string.IsNullOrEmpty(BackgroundImgSrc))
             {
                 writer.AddStyleAttribute(HtmlStyle.BackgroundColor, GetBackgroundColor());

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -104,7 +104,7 @@ namespace Ea.Globalization.Chinese
             string birth = idNumber.Substring(6, 8).Insert(6, "-").Insert(4, "-");
             DateTime time = new DateTime();
             // 日期格式不对或者日期不在有效范围内
-            if (DateTime.TryParse(birth, out time) == false || !DateTimeUtil.IsActual(time))
+            if (DateTime.TryParse(birth, out time) == false)
             {
                 return false;//生日验证  
             }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -87,11 +87,11 @@ namespace Ea.Data.Importable
         /// </summary>
         /// <param name="expressionContext"></param>
         /// <param name="intermediateData"></param>
-        internal void SetScatteredParameters(ExpressionContext expressionContext, Edata intermediateData)
+        internal void SetParameters(ParameterAccessObject parameters, Edata intermediateData)
         {
             foreach (ImportPlanSourceItem sourceItem in Items)
             {
-                sourceItem.SetScatteredParameters(expressionContext, intermediateData);
+                sourceItem.SetParameters(parameters, intermediateData);
             }
         }
 
@@ -137,6 +137,8 @@ namespace Ea.Data.Importable
 
             // 序号列
             entity.Fields.Add(EntityField.Create(FIELD_NUMBER, Int32Type.Default));
+            // 来源工作簿序号（0表示单工作簿或第一个工作簿）
+            entity.Fields.Add(EntityField.Create(FIELD_SHEET, Int32Type.Default));
             // 导入成功列
             entity.Fields.Add(EntityField.Create(FIELD_SKIP, BooleanType.Default));
             // 导入成功列
@@ -174,6 +176,11 @@ namespace Ea.Data.Importable
         /// 数据序号列（从1开始）
         /// </summary>
         public const string FIELD_NUMBER = "NUMBER_6999da665c754b22954f9d5800c20d24";
+
+        /// <summary>
+        /// 来源工作簿序号列（从0开始）
+        /// </summary>
+        public const string FIELD_SHEET = "SHEET_a94ce7a30c384414aeb99d5900b9b58b";
 
         /// <summary>
         /// 是否跳过

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -29,6 +29,11 @@ namespace Ea.Web.Data.File
     [GuidAttribute("16056d03-9fd2-48b9-a896-7223ed0bbaad")] //036d0516d29fb948a8967223ed0bbaad
     public class FileThumb: HtmlImg, IEdataControl
     {
+        /// <summary>
+        /// 图片加载失败事件
+        /// </summary>
+        private const string ATTRIBUTE_ONERROR = "onerror";
+
         private bool? isImage;
         private string extension;
 
@@ -156,6 +161,36 @@ namespace Ea.Web.Data.File
             {
                 Src = FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase);
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        protected override void PrepareAttributeJustRender(HtmlAttributes value)
+        {
+            base.PrepareAttributeJustRender(value);
+
+            PrepareNullImageFallback(value);
+        }
+
+        /// <summary>
+        /// 图片加载失败时（文件已丢失、缩略图生成失败、存储或权限受限等），使用空图替代
+        /// </summary>
+        /// <param name="value"></param>
+        private void PrepareNullImageFallback(HtmlAttributes value)
+        {
+            if (IsDesigningControl
+                || NullImageType == NullImageType.None
+                || String.IsNullOrEmpty(Src)
+                || (isImage.HasValue && !isImage.Value)) // 非图片文件走图标分支，不挂载本事件
+            {
+                return;
+            }
+
+            JavascriptBuilder js = new JavascriptBuilder("this.onerror=null;this.src=")
+                .String(CreateNullImageUrl());
+            value.Add(ATTRIBUTE_ONERROR, js.ToString());
         }
 
         /// <summary>

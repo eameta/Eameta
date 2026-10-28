@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -192,7 +192,7 @@ namespace Ea.Data.Computing.Extreme
             List<DisplayNamedExpressions> expressions = new List<DisplayNamedExpressions>();
             foreach (AbstractFieldBfield bfield in SourceBentity.GetFields<AbstractFieldBfield>())
             {
-                if (bfield is AbstractDateTimeBfield || bfield is AbstractNumericBfield)
+                if (bfield.IsDateTimeBfield() || bfield is AbstractNumericBfield)
                 {
                     Expression expression = new VariableExpression(new VariableName(SourceSourcePrefix, null, bfield.EntityFieldName));
                     string displayName = $"{bfield.DisplayName.Get(runningContext)} {bfield.GetFullName()}";

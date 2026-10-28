@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -69,8 +69,9 @@ namespace Ea.Data.Driver
             // 
             DbTypeRegistry.Register(DbType.Date, new DriverDbType("date"));
             DbTypeRegistry.Register(DbType.DateTime, new DriverDbType("timestamp without time zone"));
-            //DbTypeRegistry.Register(DbType.DateTime, new DriverDbType("timestamp"));
-            DbTypeRegistry.Register(DbType.Time, new DriverDbType("time"));
+            DbTypeRegistry.Register(DbType.DateTime2, new DriverDbType("timestamp without time zone"));
+            DbTypeRegistry.Register(DbType.DateTimeOffset, new DriverDbType("timestamp with time zone"));
+            DbTypeRegistry.Register(DbType.Time, new DriverDbType("time without time zone"));
 
             DbTypeRegistry.RegisterLengthBased(DbType.Binary, new DriverDbType("bytea", true), Int32.MaxValue);
         }
@@ -614,8 +615,9 @@ END $$;";
         /// <param name="columnName"></param>
         /// <param name="columnType"></param>
         /// <returns></returns>
-        public override SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType)
+        public override SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType, SchemaColumn actualColumn = null)
         {
+            // PostgreSQL 的 ALTER COLUMN ... TYPE 只变更类型、自动保留 NOT NULL 与默认值，故无需使用 actualColumn。
             return new SqlStringBuilder()
                 // ALTER TABLE 表名
                 .Add("ALTER TABLE ").Add(BuildTableNameSqlString(null, tableName)).Add(SqlString.WHITESPACE)
@@ -658,7 +660,7 @@ END $$;";
             else
             {
                 // 带默认值的非空列
-                builder.Add(BuildCreateDefaultSqlString(tableName, column.Name, DataTypes.ObjectToSql(column.DataType, column.DataType.EmptyValue)))
+                builder.Add(BuildCreateDefaultSqlString(tableName, column.Name, DataTypes.ObjectToSql(column.DataType, column.DefaultValue)))
                     .Add(SqlString.WHITESPACE).Add(" NOT NULL");
                 sqlStrings.Add(builder.ToSqlString());
             }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -123,14 +123,24 @@ namespace Ea.Web.Data.Appearance.Bentitial
         {
             Bfield = Parent.Parent.Bentity.Get(BfieldName);
 
-            ControlCreationOptions creationOptions = new ControlCreationOptions(new HtmlDiv(), null);
-            creationOptions.Bfield = Bfield;
-            Control contentControl;
-            if (ControlAnatomy.TryCreateBfield(runningContext, creationOptions, out contentControl, DataControlTargets.View))
+            // 查看控件
+            ControlCreationOptions viewCreationOptions = new ControlCreationOptions(new HtmlDiv(), null);
+            viewCreationOptions.Bfield = Bfield;
+            if (ControlAnatomy.TryCreateBfield(runningContext, viewCreationOptions, out Control viewControl, DataControlTargets.View))
             {
-                SetViewDefaultControlType(runningContext.Kernel, contentControl.GetType());
+                SetViewDefaultControlType(runningContext.Kernel, viewControl.GetType());
+            }
+
+            // 动态编辑列
+            ControlCreationOptions dynamicTableColumnCreationOptions = new ControlCreationOptions(new ChildBfieldDynamicTable(), null);
+            dynamicTableColumnCreationOptions.Bfield = Bfield;
+            if (ControlAnatomy.TryCreateBfield(runningContext, dynamicTableColumnCreationOptions, out Control dynamicTableColumn, DataControlTargets.Edit))
+            {
+                DynamicTableColumnType = dynamicTableColumn.GetType();
             }
         }
+
+        #region 加载布局
 
         /// <summary>
         /// 
@@ -326,5 +336,28 @@ namespace Ea.Web.Data.Appearance.Bentitial
             tableCell.Append(control);
         }
 
+        #endregion
+
+        /// <summary>
+        /// 加载布局
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="designing"></param>
+        /// <param name="table"></param>
+        protected override void LoadDynamicPresenceImpl(IRunningContext runningContext, bool designing, DynamicTable table)
+        {
+            if (DynamicTableColumnType == null)
+            {
+                return;
+            }
+
+            DynamicTableColumn column = (DynamicTableColumn)runningContext.Kernel.CreateInstance(DynamicTableColumnType);
+            if (column is DynamicTableBfieldColumn bfieldColumn)
+            {
+                bfieldColumn.EntityName = Parent.Parent.EntityName;
+                bfieldColumn.BfieldName = BfieldName;
+            }
+            table.Controls.Add(column);
+        }
     }
 }

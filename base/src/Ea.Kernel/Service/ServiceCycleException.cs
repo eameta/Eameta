@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +18,7 @@ using Ea.Properties;
 namespace Ea.Service
 {
     /// <summary>
-    /// 服务循环引用异常
+    /// 鏈嶅姟寰幆寮曠敤寮傚父
     /// </summary>
     [Serializable]
     public class ServiceCycleException: EaException
@@ -26,7 +26,7 @@ namespace Ea.Service
         private readonly Type serviceType;
 
         /// <summary>
-        /// 服务循环引用异常
+        /// 鏈嶅姟寰幆寮曠敤寮傚父
         /// </summary>
         /// <param name="serviceType"></param>
         public ServiceCycleException(Type serviceType)

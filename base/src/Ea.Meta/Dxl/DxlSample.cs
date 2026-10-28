@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -49,6 +49,7 @@ namespace Ea.Dxl
     /// <summary>
     /// 数据动作语言示例
     /// </summary>
+    [GuidAttribute("5d22a303-35ce-4dfb-a656-5e4f7992e34d")] //03a3225dce35fb4da6565e4f7992e34d
     public abstract class DxlSample: PrimaryMetaModelWithDisplayNameCombIdentified
     {
         /// <summary>

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,19 +9,20 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.Eventing.Reader;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Xml;
 using Ea.Data;
+using Ea.Data.Primitive;
 using Ea.Net;
 using Ea.Web.Data.Appearance.Bentitial;
 using Ea.Web.Mold;
 using Ea.Web.Responsive;
 using Ea.Web.UI;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Xml;
 
 namespace Ea.Web.Data.Field
 {
@@ -145,8 +146,7 @@ namespace Ea.Web.Data.Field
             {
                 Edata data = GetEdata(DataContext);
                 DateTime dateTime = data.GetDateTime(Bfield.EntityField);
-
-                if (!IsShowEdge && !DateTimeUtil.IsActual(dateTime))
+                if (!IsShowEdge && !Bfield.EntityField.DataType.IsActual(dateTime))
                 {
                     Visible = false;
                     return;
@@ -154,11 +154,11 @@ namespace Ea.Web.Data.Field
 
                 string formatString = FormatString;
 
-                if (!string.IsNullOrEmpty(FormatStringWhenMin) && DateTimeUtil.MinValue == dateTime)
+                if (!string.IsNullOrEmpty(FormatStringWhenMin) && DateTimeType.Default.MinValue == dateTime)
                 {
                     formatString = FormatStringWhenMin;
                 }
-                else if (!string.IsNullOrEmpty(FormatStringWhenMax) && DateTimeUtil.MaxValue == dateTime)
+                else if (!string.IsNullOrEmpty(FormatStringWhenMax) && DateTimeType.Default.MaxValue == dateTime)
                 {
                     formatString = FormatStringWhenMax;
                 }
@@ -227,7 +227,9 @@ namespace Ea.Web.Data.Field
             Bentity bentity = GetBentity(EntityName);
             writer.AddAttribute(HtmlAttribute.Id, ClientId);
             writer.RenderBeginTag(HtmlTag.Bdo);
-            text = bentity.Get(BfieldName).Format(RunningContext, DateTimeUtil.Now(), FormatString);
+            Bfield designBfield = bentity.Get(BfieldName);
+            object sample = designBfield is AbstractDateTimeOffsetHighBfield ? (object)DateTimeOffset.Now : DateTimeUtil.Now();
+            text = designBfield.Format(RunningContext, sample, FormatString);
             writer.Write(text);
             writer.RenderEndTag();
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -48,10 +48,10 @@ public abstract class BatchProcessingButton<T>: AbstractHtmlButton where T: Batc
             CssName.Add(BtnCssName.Btn, BtnCssName.BtnPrimary);
         }
 
-        JsonDictionary clientOptions = new JsonDictionary()
-            .Add("button", ClientId)
-            .Add("createUrl", GetCreateTaskUrlBuilder().ToAbsoluteUrl(RunningContext, Request))
-            .Add("moveNextUrl", UrlBuilder.Create<BatchProcessingMoveNext>(Kernel).ToAbsoluteUrl(RunningContext, Request));
+        JsonObject clientOptions = new JsonObject()
+            .AddValue("button", ClientId)
+            .AddValue("createUrl", GetCreateTaskUrlBuilder().ToAbsoluteUrl(RunningContext, Request))
+            .AddValue("moveNextUrl", UrlBuilder.Create<BatchProcessingMoveNext>(Kernel).ToAbsoluteUrl(RunningContext, Request));
 
         Script.RegisterAfterJs(new JavascriptBuilder().Append("Ea.UI.bpButton")
             .LeftBracket().Append(clientOptions).RightBracketSemicolon());

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,20 +9,23 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
+using Ea.Data.Primitive;
+using Ea.Json;
+using Ea.Web.Script;
+using Ea.Web.UI;
+using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-using Ea.Data;
-using Ea.Json;
-using Ea.Web.UI;
-using Ea.Xml;
 
 namespace Ea.Web.Data.Field
 {
     /// <summary>
     /// 滚动型日期编辑
     /// </summary>
+    [Script(AfterImports = new string[] { "Ea.Web.Resources.rolldate.js" })]
     [DataControlDescription(DataControlTargets.Edit, typeof(DateTimeBfield), IsDefault = false)]
     [ControlTag(ControlTag.Field, nameof(BfieldControlTag.DateTime))]
     [XmlSerializable]
@@ -112,13 +115,13 @@ namespace Ea.Web.Data.Field
                     break;
             }
 
-            DateTime lowerLimit = DateTimeUtil.MinValue;
+            DateTime lowerLimit = DateTimeType.Default.MinValue;
             if (Bfield.LowerLimit != null)
             {
                 lowerLimit = Bfield.LowerLimit.Evaluate<DateTime>(RunningContext, CreateExpressionContext());
             }
 
-            DateTime upperLimit = DateTimeUtil.MaxValue;
+            DateTime upperLimit = DateTimeType.Default.MaxValue;
             if (Bfield.UpperLimit != null)
             {
                 upperLimit = Bfield.UpperLimit.Evaluate<DateTime>(RunningContext, CreateExpressionContext());
@@ -127,25 +130,25 @@ namespace Ea.Web.Data.Field
             Edata data = GetEdata(DataContext);
             DateTime value = data.GetDateTime(Bfield.EntityFieldName);
 
-            JsonDictionary options = new JsonDictionary()
-                    .Add("el", "#" + ClientId)
-                    .Add("title", Bfield.DisplayName.Get(RunningContext))
-                    .Add("format", format)
-                    .Add("beginYear", lowerLimit.Year)
-                    .Add("endYear", upperLimit.Year);
-            if (DateTimeUtil.IsActual(value))
+            JsonObject options = new JsonObject()
+                    .AddValue("el", "#" + ClientId)
+                    .AddValue("title", Bfield.DisplayName.Get(RunningContext))
+                    .AddValue("format", format)
+                    .AddValue("beginYear", lowerLimit.Year)
+                    .AddValue("endYear", upperLimit.Year);
+            if (Bfield.EntityField.DataType.IsActual(value))
             {
                 // 测试发现：初值只能接收完全格式的日期时间
-                options.Add("value", value.ToString("yyyy-MM-dd HH:mm:ss"));
+                options.AddValue("value", value.ToString("yyyy-MM-dd HH:mm:ss"));
             }
 
-            JavascriptBuilder builder = new JavascriptBuilder("new rolldate(").Append(options).Append(");");
-            if (DateTimeUtil.IsActual(value))
+            JavascriptBuilder builder = new JavascriptBuilder("new Rolldate(").Append(options).Append(");");
+            if (Bfield.EntityField.DataType.IsActual(value))
             {
                 // 修正初值只能接收完全格式的日期时间的bug
                 builder.JQuery(this).Append(".val(").String(value.ToString(format4Net)).Append(");");
             }
-            Script.RegisterAfterJs(builder);
+            Script.RegisterAfterJs(builder, isModule: true);
         }
     }
 }

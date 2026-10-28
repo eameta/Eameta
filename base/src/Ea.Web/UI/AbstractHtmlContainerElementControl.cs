@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,7 +20,7 @@ using System;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// ÈİÆ÷ĞÍ¿Ø¼ş£¬ÔÊĞíÓĞ×Ó¿Ø¼ş
+    /// å®¹å™¨å‹æ§ä»¶ï¼Œå…è®¸æœ‰å­æ§ä»¶
     /// </summary>
     [Children]
     public abstract class AbstractHtmlContainerElementControl : AbstractHtmlElementControl
@@ -52,7 +52,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÄÚÈİ£¨Éè¼ÆÊ±£©
+        /// å†…å®¹ï¼ˆè®¾è®¡æ—¶ï¼‰
         /// </summary>
         [XmlIgnoreValue("")]
         public virtual string DesigningContent
@@ -132,7 +132,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÄÚÈİ×÷ÎªHTML³ÊÏÖ
+        /// å†…å®¹ä½œä¸ºHTMLå‘ˆç°
         /// </summary>
         [XmlIgnoreValue(false)]
         public virtual bool ContentAsHtml
@@ -142,7 +142,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÄÚÈİ³ÊÏÖµÄÎ»ÖÃ
+        /// å†…å®¹å‘ˆç°çš„ä½ç½®
         /// </summary>
         [XmlIgnoreValue(HtmlContentPosition.Begin)]
         public virtual HtmlContentPosition ContentPosition
@@ -163,7 +163,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼şÎª¿ÕÊ±Òş²Ø
+        /// æ§ä»¶ä¸ºç©ºæ—¶éšè—
         /// </summary>
         [XmlIgnoreValue(false)]
         public virtual bool IsHiddenIfEmpty
@@ -173,7 +173,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃ¿Ø¼şÎª¿ÕÊ±Òş²Ø
+        /// è®¾ç½®æ§ä»¶ä¸ºç©ºæ—¶éšè—
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -184,7 +184,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Éè¼ÆÊ±ÏÔÊ¾
+        /// è®¾è®¡æ—¶æ˜¾ç¤º
         /// </summary>
         [XmlIgnoreValue(false)]
         public virtual bool ShowOnDesigning
@@ -235,7 +235,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃËæ»úÍ¼±ê£¨ÓÃÓÚÉè¼ÆÊ±Éú³É²¼¾Ö£©
+        /// è®¾ç½®éšæœºå›¾æ ‡ï¼ˆç”¨äºè®¾è®¡æ—¶ç”Ÿæˆå¸ƒå±€ï¼‰
         /// </summary>
         /// <returns></returns>
         public AbstractHtmlContainerElementControl SetIconRandom()
@@ -289,7 +289,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ³ÊÏÖÍ¼±ê
+        /// å‘ˆç°å›¾æ ‡
         /// </summary>
         /// <param name="writer"></param>
         protected virtual void RenderIcon(HtmlWriter writer)
@@ -299,7 +299,7 @@ namespace Ea.Web.UI
             {
                 if (Tag == HtmlTag.I)
                 {
-                    // ±ÜÃâÖØ¸´³ÊÏÖI±êÇ©
+                    // é¿å…é‡å¤å‘ˆç°Iæ ‡ç­¾
                     writer.Write(icon.GetHtml());
                 }
                 else
@@ -359,17 +359,17 @@ namespace Ea.Web.UI
             base.RenderChildren(writer);
             RenderEndContent(writer);
 
-            if (IsDesignable)
+            if (IsDesigningControl)
             {
                 if (IsEmptyContent() && Controls.Count == 0)
                 {
-                    DesignableRenderIfEmpty(writer);
+                    RenderOnDesigningIfEmpty(writer);
                 }
             }
         }
 
         /// <summary>
-        /// Ö±½ÓÄÚÈİÊÇ·ñÎª¿Õ
+        /// ç›´æ¥å†…å®¹æ˜¯å¦ä¸ºç©º
         /// </summary>
         /// <returns></returns>
         public virtual bool IsEmptyContent()
@@ -381,12 +381,12 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         /// <param name="writer"></param>
-        protected virtual void DesignableRenderIfEmpty(HtmlWriter writer)
+        protected virtual void RenderOnDesigningIfEmpty(HtmlWriter writer)
         {
         }
 
         /// <summary>
-        /// ³ÊÏÖÎÄ±¾ÄÚÈİ
+        /// å‘ˆç°æ–‡æœ¬å†…å®¹
         /// </summary>
         /// <param name="writer"></param>
         /// <param name="beforeSpace"></param>
@@ -401,7 +401,7 @@ namespace Ea.Web.UI
             string content = null;
             if (IsDesigningControl && !string.IsNullOrEmpty(DesigningContent))
             {
-                // ÓÑºÃµÄÉè¼ÆÊ±ÄÚÈİ
+                // å‹å¥½çš„è®¾è®¡æ—¶å†…å®¹
                 content = DesigningContent;
             }
             else

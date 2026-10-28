@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -33,10 +33,10 @@ namespace Ea.Expressive
             this.owner = owner;
         }
 
-        #region »ñÈ¡Ö¸¶¨Ãû³ÆµÄ±äÁ¿
+        #region è·å–æŒ‡å®šåç§°çš„å˜é‡
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Ãû³ÆµÄ±äÁ¿
+        /// è·å–æŒ‡å®šåç§°çš„å˜é‡
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="runningContext"></param>
@@ -53,7 +53,7 @@ namespace Ea.Expressive
                 {
                     if (dirm.IsExpression)
                     {
-                        // ¼ÆËã±í´ïÊ½
+                        // è®¡ç®—è¡¨è¾¾å¼
                         return dirm.Expression.Evaluate<T>(runningContext, owner.Original);
                     }
                     else
@@ -67,7 +67,7 @@ namespace Ea.Expressive
                 }
             }
 
-            // ½«±ğÃû»»³ÉÈ«¾ÖÃû
+            // å°†åˆ«åæ¢æˆå…¨å±€å
             string sourcePrefix = owner.Resource.EnsureGetSourcePrefix(sourcePrefixOrAlias);
 
             IVariableSource value;
@@ -94,10 +94,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ³¢ÊÔ»ñÈ¡Ö¸¶¨Ãû³ÆµÄ±äÁ¿
+        #region å°è¯•è·å–æŒ‡å®šåç§°çš„å˜é‡
 
         /// <summary>
-        /// ³¢ÊÔ»ñÈ¡Ö¸¶¨Ãû³ÆµÄ±äÁ¿
+        /// å°è¯•è·å–æŒ‡å®šåç§°çš„å˜é‡
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="sourcePrefixOrAlias"></param>
@@ -115,7 +115,7 @@ namespace Ea.Expressive
                 {
                     if (dirm.IsExpression)
                     {
-                        // ¼ÆËã±í´ïÊ½
+                        // è®¡ç®—è¡¨è¾¾å¼
                         object valueObject = dirm.Expression.Evaluate<object>(runningContext, owner.Original);
                         if (valueObject is IVariableSource variableSource)
                         {
@@ -136,7 +136,7 @@ namespace Ea.Expressive
                 }
             }
 
-            // ½«±ğÃû»»³ÉÈ«¾ÖÃû
+            // å°†åˆ«åæ¢æˆå…¨å±€å
             string sourcePrefix = owner.Resource.EnsureGetSourcePrefix(sourcePrefixOrAlias);
 
             if (dictionary.TryGetValue(sourcePrefix, out IVariableSource vs))
@@ -155,7 +155,7 @@ namespace Ea.Expressive
 
             if (owner.Parent != null)
             {
-                // ¼ÌĞøÓÃÈ«¾ÖÃûÏòÏÂ²éÑ¯£¬ÒòÎªÔÙ±ğÃû¾Í²»·ûºÏµ±Ç°±ğÃû¸²¸ÇµÄÔ­Ôò
+                // ç»§ç»­ç”¨å…¨å±€åå‘ä¸‹æŸ¥è¯¢ï¼Œå› ä¸ºå†åˆ«åå°±ä¸ç¬¦åˆå½“å‰åˆ«åè¦†ç›–çš„åŸåˆ™
                 return owner.Parent.VariableSources.TryGet(runningContext, sourcePrefix, out value);
             }
 
@@ -166,7 +166,7 @@ namespace Ea.Expressive
         #endregion
 
         /// <summary>
-        /// ÉèÖÃÖ¸¶¨Ãû³ÆµÄ±äÁ¿
+        /// è®¾ç½®æŒ‡å®šåç§°çš„å˜é‡
         /// </summary>
         /// <param name="sourcePrefixOrAlias"></param>
         /// <param name="value"></param>

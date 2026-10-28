@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -31,7 +31,7 @@ namespace Ea.Web
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        #region Ö´ĞĞ·½·¨£¨Òì²½£©
+        #region æ‰§è¡Œæ–¹æ³•ï¼ˆå¼‚æ­¥ï¼‰
 
         /// <summary>
         /// 
@@ -48,10 +48,10 @@ namespace Ea.Web
 
             ResponderExtension responderExtension = Responder.GetExtension(RunningContext);
 
-            // Ö´ĞĞÏìÓ¦ÕßÉÏµÄ¶¯×÷¼¯
+            // æ‰§è¡Œå“åº”è€…ä¸Šçš„åŠ¨ä½œé›†
             if (responderExtension.BeforeReadyActionSet != null && !responderExtension.BeforeReadyActionSet.IsEmpty)
             {
-                RunningContext.Transact($"Ö´ĞĞ{runningContext.GetString(GetType())}µÄ{runningContext.Kernel.Resource.GetPropertyString<ResponderExtension>(nameof(ResponderExtension.BeforeReadyActionSet))}£º{responderExtension.GetDesigningDisplayName(runningContext)}¡£", trc =>
+                RunningContext.Transact($"æ‰§è¡Œ{runningContext.GetString(GetType())}çš„{runningContext.Kernel.Resource.GetPropertyString<ResponderExtension>(nameof(ResponderExtension.BeforeReadyActionSet))}ï¼š{responderExtension.GetDesigningDisplayName(runningContext)}ã€‚", trc =>
                 {
                     responderExtension.BeforeReadyActionSet.Execute(trc, ExpressionContext);
                 });
@@ -85,10 +85,10 @@ namespace Ea.Web
         /// 
         /// </summary>
         /// <param name="jsonObject"></param>
-        protected async Task ReturnJson(JsonObject jsonObject)
+        protected async Task ReturnJson(JsonNode jsonObject)
         {
             HttpResponse response = PrepareResponse(CONTENT_TYPE_JSON);
-            await WriteFlushEnd(response, jsonObject == null ? String.Empty : jsonObject.ToString());
+            await WriteFlushEnd(response, jsonObject == null ? String.Empty : jsonObject.ToJsonString());
         }
 
         /// <summary>

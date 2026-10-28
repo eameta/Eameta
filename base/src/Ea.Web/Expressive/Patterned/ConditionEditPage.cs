@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -199,8 +199,8 @@ Ea.pb(expressionInput);
                 string actionJsonString = actionInput.GetPostBackValue();
                 if (!string.IsNullOrEmpty(actionJsonString))
                 {
-                    JsonArray actionJson = JsonObject.Deserialize(actionJsonString).As<JsonArray>();
-                    string action = (string)actionJson[0].As<JsonValue>().Value;
+                    JsonArray actionJson = JsonNode.Parse(actionJsonString).AsArray();
+                    string action = (string)actionJson[0].AsValue().Value;
                     switch (action)
                     {
                         case "insert":
@@ -241,7 +241,7 @@ Ea.pb(expressionInput);
         /// <returns></returns>
         private Expression ExecuteInsert(ExpressionResource resource, Expression current, JsonArray actionJson, ref int[] selectedCoordinates)
         {
-            string insertExpressionString = (string)actionJson[3].As<JsonValue>().Value;
+            string insertExpressionString = (string)actionJson[3].AsValue().Value;
             if (string.IsNullOrEmpty(insertExpressionString))
             {
                 return current;
@@ -256,7 +256,7 @@ Ea.pb(expressionInput);
             }
 
             Expression root = tree.Value.Expression;
-            string coordinatesString = (string)actionJson[1].As<JsonValue>().Value;
+            string coordinatesString = (string)actionJson[1].AsValue().Value;
             Expression insertTarget;
             int[] targetCoordinates;
             if (string.IsNullOrEmpty(coordinatesString))
@@ -270,7 +270,7 @@ Ea.pb(expressionInput);
                 insertTarget = tree.Find(targetCoordinates).Value.Expression;
             }
 
-            string @operator = (string) actionJson[2].As<JsonValue>().Value;
+            string @operator = (string) actionJson[2].AsValue().Value;
             bool newLevel;
             Expression replaced;
             switch(@operator)
@@ -333,7 +333,7 @@ Ea.pb(expressionInput);
             }
 
             Expression root = tree.Value.Expression;
-            string coordinatesString = (string)actionJson[1].As<JsonValue>().Value;
+            string coordinatesString = (string)actionJson[1].AsValue().Value;
 
             if (string.IsNullOrEmpty(coordinatesString))
             {
@@ -427,8 +427,8 @@ Ea.pb(expressionInput);
             }
 
             Expression root = tree.Value.Expression;
-            bool isAdd = (bool)actionJson[1].As<JsonValue>().Value;
-            string coordinatesString = (string)actionJson[2].As<JsonValue>().Value;
+            bool isAdd = (bool)actionJson[1].AsValue().Value;
+            string coordinatesString = (string)actionJson[2].AsValue().Value;
             Expression removeTarget;
             int[] coordinates;
             if (string.IsNullOrEmpty(coordinatesString))
@@ -556,17 +556,24 @@ Ea.pb(expressionInput);
             JsonArray specialsJson = new JsonArray();
             foreach(ISpecialExpressionPattern pattern in Kernel.Extension.CreateInstances<ISpecialExpressionPattern>())
             {
-                Expression specialExpression = pattern.CreateStandard(RunningContext, expressionResource);
-                if (specialExpression != null)
+                try
                 {
-                    specialsJson.Add(new JsonDictionary()
-                        .Add("displayName", Resource.GetString(pattern.GetType()) ?? (Resource.GetString(specialExpression.GetType()) ?? pattern.GetType().Name))
-                        .Add("expression", specialExpression.ToString()));
+                    Expression specialExpression = pattern.CreateStandard(RunningContext, expressionResource);
+                    if (specialExpression != null)
+                    {
+                        specialsJson.Add(new JsonObject()
+                            .AddValue("displayName", Resource.GetString(pattern.GetType()) ?? (Resource.GetString(specialExpression.GetType()) ?? pattern.GetType().Name))
+                            .AddValue("expression", specialExpression.ToString()));
+                    }
+                }
+                catch
+                {
+                    continue;
                 }
             }
             specialsJson.Sort((jo1, jo2) =>
             {
-                return string.Compare(jo1.As<JsonDictionary>().GetValue<string>("displayName"), jo2.As<JsonDictionary>().GetValue<string>("displayName"));
+                return string.Compare(jo1.AsObject().GetValue<string>("displayName"), jo2.AsObject().GetValue<string>("displayName"));
             });
 
             JavascriptBuilder jsBuilder = new JavascriptBuilder().Append("Ea.PatternedConditionEdit.Page(")
@@ -599,13 +606,13 @@ Ea.pb(expressionInput);
         /// </summary>
         /// <param name="expressionResource"></param>
         /// <returns></returns>
-        private JsonDictionary CreateExpressionResourceJson(ExpressionResource expressionResource)
+        private JsonObject CreateExpressionResourceJson(ExpressionResource expressionResource)
         {
-            JsonDictionary root = new JsonDictionary();
+            JsonObject root = new JsonObject();
             string defaultEntityName = null, defaultSourcePrefix = null;
 
             // 序列化内容
-            root.Add("serialization", Kernel.Plain.Serialize(expressionResource));
+            root.AddValue("serialization", Kernel.Plain.Serialize(expressionResource));
 
             SortedDataItemResources sdirs = new(expressionResource);
 
@@ -637,7 +644,7 @@ Ea.pb(expressionInput);
 
             if (!String.IsNullOrEmpty(defaultEntityName))
             {
-                root.Add("default", new JsonDictionary()
+                root.Add("default", new JsonObject()
                                               .Add("joins", GetJoins(RunningContext, defaultEntityName))
                                               .Add("bfields", GetBfields(RunningContext, expressionResource, defaultSourcePrefix, defaultEntityName, null)));
             }
@@ -651,13 +658,13 @@ Ea.pb(expressionInput);
         /// <param name="dir"></param>
         /// <param name="expressionResource"></param>
         /// <returns></returns>
-        private JsonDictionary BuildVariableSource(DataItemResource dir, ExpressionResource expressionResource)
+        private JsonObject BuildVariableSource(DataItemResource dir, ExpressionResource expressionResource)
         {
             string entityName = dir.GetSpec<Entity>().Name;
-            return new JsonDictionary()
-                .Add("name", dir.GetAliasOrGlobalName(expressionResource))
-                .Add("entity", entityName)
-                .Add("displayName", string.Format("{0} {1}", GetBentity(entityName).DisplayName.Get(RunningContext), dir.DisplayName.Get(RunningContext)));
+            return new JsonObject()
+                .AddValue("name", dir.GetAliasOrGlobalName(expressionResource))
+                .AddValue("entity", entityName)
+                .AddValue("displayName", string.Format("{0} {1}", GetBentity(entityName).DisplayName.Get(RunningContext), dir.DisplayName.Get(RunningContext)));
         }
 
         #endregion
@@ -1014,9 +1021,9 @@ Ea.pb(expressionInput);
             JsonArray joinSequencesJson = new JsonArray();
             foreach (JoinSequence joinSequence in JoinSequence.FindCandidates(runningContext, entityName, false))
             {
-                joinSequencesJson.Add(new JsonDictionary()
-                                                      .Add("joinPrefix", joinSequence.ToString())
-                                                      .Add("displayName", JoinSequenceUtil.GetDisplayName(runningContext, joinSequence)));
+                joinSequencesJson.Add(new JsonObject()
+                                                      .AddValue("joinPrefix", joinSequence.ToString())
+                                                      .AddValue("displayName", JoinSequenceUtil.GetDisplayName(runningContext, joinSequence)));
             }
             return joinSequencesJson;
         }
@@ -1046,9 +1053,9 @@ Ea.pb(expressionInput);
                 JsonArray patterns = GetPatterns(runningContext, expressionResource, sourcePrefix, joinPrefix, bfield);
                 if (patterns.Count > 0)
                 {
-                    results.Add(new JsonDictionary()
-                                        .Add("name", bfield.Name)
-                                        .Add("displayName", bfield.GetDesigningDisplayName(runningContext))
+                    results.Add(new JsonObject()
+                                        .AddValue("name", bfield.Name)
+                                        .AddValue("displayName", bfield.GetDesigningDisplayName(runningContext))
                                         .Add("patterns", patterns));
                 }
             }
@@ -1070,9 +1077,9 @@ Ea.pb(expressionInput);
             JsonArray results = new JsonArray();
             foreach (Duality<IBfieldExpressionPattern, Expression> pattern in patternManager.Match(runningContext, expressionResource, sourcePrefix, joinPrefix, bfield))
             {
-                results.Add(new JsonDictionary()
-                                    .Add("displayName", runningContext.Kernel.Resource.GetString(pattern.One.GetType()) ?? pattern.One.GetType().FullName)
-                                    .Add("template", pattern.Two.ToString()));
+                results.Add(new JsonObject()
+                                    .AddValue("displayName", runningContext.Kernel.Resource.GetString(pattern.One.GetType()) ?? pattern.One.GetType().FullName)
+                                    .AddValue("template", pattern.Two.ToString()));
             }
             return results;
         }
@@ -1110,7 +1117,7 @@ Ea.pb(expressionInput);
                 string entityName = QueryString.Get<string>(PARAM_ENTITY);
                 ExpressionResource expressionResource = Kernel.Plain.Deserialize<ExpressionResource>(ReadPostInput()).Initialize(RunningContext);
 
-                JsonDictionary results = new JsonDictionary();
+                JsonObject results = new JsonObject();
 
                 string joinPrefix;
                 if (QueryString.TryGet(PARAM_RELATION_PREFIX, out joinPrefix))
@@ -1124,7 +1131,7 @@ Ea.pb(expressionInput);
                         .Add("bfields", GetBfields(RunningContext, expressionResource, sourcePrefix, entityName, string.Empty));
                 }
 
-                ReturnPlain(results.ToString());
+                ReturnPlain(results.ToJsonString());
             }
         }
 

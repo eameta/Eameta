@@ -23,6 +23,9 @@
     .icon-lg, .icon-lg svg {
         font-size: 1.25rem;
     }
+    .icon-sm, .icon-sm svg {
+        font-size: 0.75rem;
+    }
     .icon-20, .icon-20 svg {
         font-size: 1.25rem;
     }

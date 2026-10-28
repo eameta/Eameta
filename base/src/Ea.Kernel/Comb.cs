@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,18 +20,18 @@ using System.Security.Cryptography;
 namespace Ea
 {
     /// <summary>
-    /// COMBÉú³ÉÆ÷£¨¸ÄÁ¼µÄGuid£¬·â×°Guid£¬·½±ãºóÆÚÀ©Õ¹¹¦ÄÜ£©
+    /// COMBç”Ÿæˆå™¨ï¼ˆæ”¹è‰¯çš„Guidï¼Œå°è£…Guidï¼Œæ–¹ä¾¿åæœŸæ‰©å±•åŠŸèƒ½ï¼‰
     /// </summary>
     /// <remarks>
-    /// Éè¼ÆË¼Â·ºÍ´úÂëÀ´Ô´£º
+    /// è®¾è®¡æ€è·¯å’Œä»£ç æ¥æºï¼š
     /// The Cost of GUIDs as Primary Keys
     /// Jimmy Nilsson
     /// http://www.informit.com/articles/article.asp?p=25862 seqNum=1
-    /// ½áºÏÆäËüÊı¾İ¿âÖĞGuidÀàĞÍµÄ´æ´¢ºÍÅÅĞò£¬½«ÈÕÆÚÊ±¼ä×Ö¶Î·ÅÔÚÇ°°Ë¸ö×Ö½Ú¡£
-    /// |     8×Ö½ÚÊ±¼ä´Á      |         8×Ö½ÚËæ»úÎ»     |
+    /// ç»“åˆå…¶å®ƒæ•°æ®åº“ä¸­Guidç±»å‹çš„å­˜å‚¨å’Œæ’åºï¼Œå°†æ—¥æœŸæ—¶é—´å­—æ®µæ”¾åœ¨å‰å…«ä¸ªå­—èŠ‚ã€‚
+    /// |     8å­—èŠ‚æ—¶é—´æˆ³      |         8å­—èŠ‚éšæœºä½     |
     /// 0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15
     /// -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-    /// ¿ªÍ·8Î»´Ó 00 00 00 00 00 00 00 00 µ½ 2b ca 28 75 f4 37 3f ff£¬¼´¸ø¶¨Ê±¼äµÄticksÊı
+    /// å¼€å¤´8ä½ä» 00 00 00 00 00 00 00 00 åˆ° 2b ca 28 75 f4 37 3f ffï¼Œå³ç»™å®šæ—¶é—´çš„ticksæ•°
     /// 6E2DD870-BC5A-41E4-8514-AC6A011BE42D
     /// 371BB67E-1CD9-40AF-8529-AC6A011BE42D
     /// 3B664875-99A6-44DC-87AA-AC6A011BE42D
@@ -157,11 +157,11 @@ namespace Ea
             Span<byte> bytes1 = stackalloc byte[16];
             Span<byte> bytes2 = stackalloc byte[16];
 
-            // .NET Standard 2.1+ / .NET 6 Ö§³Ö
+            // .NET Standard 2.1+ / .NET 6 æ”¯æŒ
             guid.TryWriteBytes(bytes1);
             value.guid.TryWriteBytes(bytes2);
 
-            // ÊÖ¶¯×ÖµäĞò±È½Ï£¨ÎŞ·ÖÖ§Ô¤²âÓÑºÃĞ´·¨£©
+            // æ‰‹åŠ¨å­—å…¸åºæ¯”è¾ƒï¼ˆæ— åˆ†æ”¯é¢„æµ‹å‹å¥½å†™æ³•ï¼‰
             for (int i = 0; i < 16; i++)
             {
                 byte b1 = bytes1[i];
@@ -221,6 +221,20 @@ namespace Ea
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="bytes"></param>
+        /// <param name="startIndex"></param>
+        /// <returns></returns>
+        public static Comb FromByteArray(byte[] bytes, int startIndex = 0)
+        {
+            ArgumentValidation.CheckNull(nameof(bytes), bytes);
+            ArgumentValidation.CheckRange(nameof(startIndex), startIndex, 0, bytes.Length);
+            ArgumentValidation.CheckRange(nameof(bytes.Length), bytes.Length, startIndex + 16, int.MaxValue);
+            return new Comb(new Guid(bytes.AsSpan(startIndex, 16)));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <returns></returns>
         public readonly Guid ToGuid()
         {
@@ -228,7 +242,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì»ò¼ÆËã£¬±£Áôµ±Ç°µÄÊ±¼ä´Á²¿·Ö
+        /// å¼‚æˆ–è®¡ç®—ï¼Œä¿ç•™å½“å‰çš„æ—¶é—´æˆ³éƒ¨åˆ†
         /// </summary>
         /// <param name="target"></param>
         /// <returns></returns>
@@ -245,7 +259,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Òì»ò¼ÆËã£¬ÓÃ´«ÈëµÄÄ¿±ê¼ÆËã³öCombÀ´½øĞĞÒì»ò£¬±£Áôµ±Ç°µÄÊ±¼ä´Á²¿·Ö
+        /// å¼‚æˆ–è®¡ç®—ï¼Œç”¨ä¼ å…¥çš„ç›®æ ‡è®¡ç®—å‡ºCombæ¥è¿›è¡Œå¼‚æˆ–ï¼Œä¿ç•™å½“å‰çš„æ—¶é—´æˆ³éƒ¨åˆ†
         /// </summary>
         /// <param name="targets"></param>
         /// <returns></returns>
@@ -284,6 +298,32 @@ namespace Ea
                 throw new ArgumentException("input format error.", nameof(input));
             }
             return new Comb(new Guid(Formatter.HexToBytes(input)));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="comb"></param>
+        /// <returns></returns>
+        public static bool TryParse(string input, out Comb comb)
+        {
+            if (input == null || input.Length != 32)
+            {
+                comb = Empty;
+                return false;
+            }
+
+            try
+            {
+                comb = new Comb(new Guid(Formatter.HexToBytes(input)));
+                return true;
+            }
+            catch
+            {
+                comb = Empty;
+                return false;
+            }
         }
 
         /// <summary>
@@ -339,15 +379,15 @@ namespace Ea
         }
         
         /// <summary>
-        /// ÄÚÈİ¼ÆËãHash
+        /// å†…å®¹è®¡ç®—Hash
         /// </summary>
         /// <param name="args"></param>
         /// <returns></returns>
         public static Comb NewComb(params object[] args)
         {
-            // ÒÔ»»ĞĞ·û·Ö¸ô
+            // ä»¥æ¢è¡Œç¬¦åˆ†éš”
             const byte SPLIT = 10;
-            // ÒÔÍË¸ñ·û×÷Îª¿ÕÒıÓÃ£¬ÕâÑù¿ÉÒÔ½â¾ö¿ÕÒıÓÃµÄÎÊÌâ
+            // ä»¥é€€æ ¼ç¬¦ä½œä¸ºç©ºå¼•ç”¨ï¼Œè¿™æ ·å¯ä»¥è§£å†³ç©ºå¼•ç”¨çš„é—®é¢˜
             const byte NULL = 8;
 
             Hasher hasher = new Hasher(HashType.Md5);
@@ -383,10 +423,10 @@ namespace Ea
             return new Comb(new Guid(bytes));
         }
 
-        #region ¹¤¾ß·½·¨ - ´¦ÀíÊ±¼ä²¿·Ö
+        #region å·¥å…·æ–¹æ³• - å¤„ç†æ—¶é—´éƒ¨åˆ†
 
         /// <summary>
-        /// ¸ù¾İ¸ø¶¨ÈÕÆÚÊ±¼äÉú³ÉGUID£¬ºó8Î»È¡Ëæ»ú
+        /// æ ¹æ®ç»™å®šæ—¥æœŸæ—¶é—´ç”ŸæˆGUIDï¼Œå8ä½å–éšæœº
         /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
@@ -399,7 +439,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÉèÖÃGUIDµÄÊ±¼äĞÅÏ¢£¬²¢·µ»ØÉèÖÃºóµÄGUID
+        /// è®¾ç½®GUIDçš„æ—¶é—´ä¿¡æ¯ï¼Œå¹¶è¿”å›è®¾ç½®åçš„GUID
         /// </summary>
         /// <param name="guid"></param>
         /// <param name="dateTime"></param>
@@ -441,7 +481,7 @@ namespace Ea
                 Array.Reverse(ticksArray);
             }
 
-            // »ñµÃTickÊı 
+            // è·å¾—Tickæ•° 
             long ticks = BitConverter.ToInt64(ticksArray, 0);
 
             if (ticks >= DateTime.MaxValue.Ticks)
@@ -458,7 +498,7 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// Ö¸¶¨GuidÖµÊÇ·ñ¿ÉÒÔ×ª»»ÎªÓĞĞ§µÄCombÖµ
+        /// æŒ‡å®šGuidå€¼æ˜¯å¦å¯ä»¥è½¬æ¢ä¸ºæœ‰æ•ˆçš„Combå€¼
         /// </summary>
         /// <param name="guid"></param>
         /// <returns></returns>
@@ -471,7 +511,7 @@ namespace Ea
                 Array.Reverse(ticksArray);
             }
 
-            // »ñµÃºÁÃëÊı 
+            // è·å¾—æ¯«ç§’æ•° 
             long ticks = BitConverter.ToInt64(ticksArray, 0);
             return ticks >= DateTime.MinValue.Ticks && ticks <= DateTime.MaxValue.Ticks;
         }

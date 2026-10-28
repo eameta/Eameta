@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -135,7 +135,7 @@ namespace Ea.Data
         {
             itemSize = Math.Max(itemSize, 1);
             EdataBatchProcessing task = (EdataBatchProcessing)BatchProcessingInquiry.Get(runningContext, taskId);
-            task.RunInfo.PrepareStart = DateTimeUtil.Now();
+            task.RunInfo.PrepareStart = DateTimeUtil.NowOffset();
             task.Save(runningContext);
 
             task = (EdataBatchProcessing)BatchProcessingInquiry.Get(runningContext, task.Id);
@@ -152,7 +152,7 @@ namespace Ea.Data
 
                     BatchProcessingItem taskItem = new BatchProcessingItem();
                     taskItem.Id = Comb.NewComb();
-                    taskItem.TaskId = task.Id;
+                    taskItem.BatchProcessingId = task.Id;
                     taskItem.Ordinal = itemTotal;
                     if (contentBuild != null)
                     {
@@ -196,7 +196,7 @@ namespace Ea.Data
             }
 
             task.RunInfo.ItemTotal = itemTotal;
-            task.RunInfo.PrepareEnd = DateTimeUtil.Now();
+            task.RunInfo.PrepareEnd = DateTimeUtil.NowOffset();
             task.Save(runningContext);
 
             return task;
@@ -297,7 +297,7 @@ namespace Ea.Data
         protected static EdataBatchProcessing Prepare(IRunningContext runningContext, Comb taskId, string entityName, Func<string, Expression, string> contentBuild, Expression condition)
         {
             EdataBatchProcessing task = (EdataBatchProcessing)BatchProcessingInquiry.Get(runningContext, taskId);
-            task.RunInfo.PrepareStart = DateTimeUtil.Now();
+            task.RunInfo.PrepareStart = DateTimeUtil.NowOffset();
             task.Save(runningContext);
 
             task = (EdataBatchProcessing)BatchProcessingInquiry.Get(runningContext, task.Id);
@@ -307,7 +307,7 @@ namespace Ea.Data
 
             BatchProcessingItem taskItem = new BatchProcessingItem();
             taskItem.Id = Comb.NewComb();
-            taskItem.TaskId = task.Id;
+            taskItem.BatchProcessingId = task.Id;
             taskItem.Ordinal = 0;
             if (contentBuild != null)
             {
@@ -324,7 +324,7 @@ namespace Ea.Data
             runningContext.Actuator<IDao>().Insert(taskItemDataTable);
 
             task.RunInfo.ItemTotal = 1;
-            task.RunInfo.PrepareEnd = DateTimeUtil.Now();
+            task.RunInfo.PrepareEnd = DateTimeUtil.NowOffset();
             task.Save(runningContext);
 
             return task;

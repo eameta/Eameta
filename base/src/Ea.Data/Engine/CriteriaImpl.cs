@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ using Ea.Expressive;
 namespace Ea.Data.Engine
 {
     /// <summary>
-    /// ÊµÏÖ½Ó¿ÚICriteria
+    /// å®ç°æ¥å£ICriteria
     /// </summary>
     internal sealed class CriteriaImpl : ICriteria
     {
@@ -63,34 +63,34 @@ namespace Ea.Data.Engine
         private ICriteriaConverging converging;
         private bool includeLob;
 
-        // ÊÇ·ñ½øĞĞ¹ÀÖµ»¯¼ò
+        // æ˜¯å¦è¿›è¡Œä¼°å€¼åŒ–ç®€
         private bool reduceEvaluation = true;
 
-        // ÊÇ·ñÒÑ¶Ô±í´ïÊ½½øĞĞÁËÌáÇ°¹ÀÖµ
+        // æ˜¯å¦å·²å¯¹è¡¨è¾¾å¼è¿›è¡Œäº†æå‰ä¼°å€¼
         private bool reduceEvaluated;
         private Hashtable items;
 
-        #region ¹¹Ôìº¯Êı
+        #region æ„é€ å‡½æ•°
 
         /// <summary>
-        /// ÊµÏÖ½Ó¿ÚICriteria
+        /// å®ç°æ¥å£ICriteria
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="entityName"></param>
         /// <param name="temporaryTableName"></param>
-        /// <param name="includeLob">Ñ¡ÔñÏîÊÇ·ñ°üº¬³¤Êı¾İ</param>
+        /// <param name="includeLob">é€‰æ‹©é¡¹æ˜¯å¦åŒ…å«é•¿æ•°æ®</param>
         internal CriteriaImpl(DaoImpl daoImpl, string entityName, string temporaryTableName, bool includeLob)
             : this(daoImpl, BuildExpressionResource(daoImpl.RunningContext, daoImpl.EntityConfigurator, entityName), temporaryTableName, includeLob)
         {
         }
 
         /// <summary>
-        /// ÊµÏÖ½Ó¿ÚICriteria
+        /// å®ç°æ¥å£ICriteria
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="expressionResource"></param>
         /// <param name="temporaryTableName"></param>
-        /// <param name="includeLob">Ñ¡ÔñÏîÊÇ·ñ°üº¬³¤Êı¾İ</param>
+        /// <param name="includeLob">é€‰æ‹©é¡¹æ˜¯å¦åŒ…å«é•¿æ•°æ®</param>
         internal CriteriaImpl(DaoImpl daoImpl, ExpressionResource expressionResource, string temporaryTableName, bool includeLob)
             : this(daoImpl)
         {
@@ -99,7 +99,7 @@ namespace Ea.Data.Engine
             Debug.AssertIsNotNull(expressionResource);
 #endif
             var queriables = expressionResource.Queriables;
-            // °ü×°Ò»²ã£¬±ãÓÚ²éÑ¯Ê±Ôö¼ÓÊı¾İÔ´£¨Èç£ºJoin±í£©
+            // åŒ…è£…ä¸€å±‚ï¼Œä¾¿äºæŸ¥è¯¢æ—¶å¢åŠ æ•°æ®æºï¼ˆå¦‚ï¼šJoinè¡¨ï¼‰
             expressionResource = new ExpressionResource(expressionResource);
 
             DataItemResource dir = queriables.First();
@@ -118,12 +118,12 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊµÏÖ½Ó¿ÚICriteria
+        /// å®ç°æ¥å£ICriteria
         /// </summary>
         /// <param name="daoImpl"></param>
         /// <param name="expressionContext"></param>
         /// <param name="temporaryTableName"></param>
-        /// <param name="includeLob">Ñ¡ÔñÏîÊÇ·ñ°üº¬³¤Êı¾İ</param>
+        /// <param name="includeLob">é€‰æ‹©é¡¹æ˜¯å¦åŒ…å«é•¿æ•°æ®</param>
         internal CriteriaImpl(DaoImpl daoImpl, ExpressionContext expressionContext, string temporaryTableName, bool includeLob)
             : this(daoImpl)
         {
@@ -132,7 +132,7 @@ namespace Ea.Data.Engine
             Debug.AssertIsNotNull(expressionContext);
 #endif
             var queriables = expressionContext.Resource.Queriables;
-            // °ü×°Ò»²ã£¬±ãÓÚ²éÑ¯Ê±Ôö¼ÓÊı¾İÔ´£¨Èç£ºJoin±í£©
+            // åŒ…è£…ä¸€å±‚ï¼Œä¾¿äºæŸ¥è¯¢æ—¶å¢åŠ æ•°æ®æºï¼ˆå¦‚ï¼šJoinè¡¨ï¼‰
             ExpressionResource expressionResource = new ExpressionResource(expressionContext.Resource);
 
             DataItemResource dir = queriables.First();
@@ -150,17 +150,17 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊµÏÖ½Ó¿ÚICriteria
+        /// å®ç°æ¥å£ICriteria
         /// </summary>
         /// <param name="daoImpl"></param>
-        /// <param name="inbuiltCriteria">ÄÚÇ¶²éÑ¯½Ó¿Ú</param>
+        /// <param name="inbuiltCriteria">å†…åµŒæŸ¥è¯¢æ¥å£</param>
         public CriteriaImpl(DaoImpl daoImpl, CriteriaImpl inbuiltCriteria)
             : this(daoImpl)
         {
             this.inbuiltCriteria = inbuiltCriteria;
             Entity entity = daoImpl.Factory.EntityConfigurator.Get(inbuiltCriteria.EntityName);
 
-            // ¹¹½¨Æ¥ÅäÄÚÇ¶²éÑ¯µÄ±í´ïÊ½×ÊÔ´
+            // æ„å»ºåŒ¹é…å†…åµŒæŸ¥è¯¢çš„è¡¨è¾¾å¼èµ„æº
             ExpressionResource expressionResource = new ExpressionResource(inbuiltCriteria.ExpressionContext.Resource);
 
             EntityExpressionResourceProvider expressionResourceProvider = new EntityExpressionResourceProvider(Comb.Empty, string.Empty, entity, string.Empty);
@@ -213,7 +213,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¼ì²é±í´ïÊ½ÖĞÊÇ·ñº¬ÓĞ·¢É¢ĞÍÊı¾İ¹ØÁª
+        /// æ£€æŸ¥è¡¨è¾¾å¼ä¸­æ˜¯å¦å«æœ‰å‘æ•£å‹æ•°æ®å…³è”
         /// </summary>
         /// <param name="expression"></param>
         private void CheckRadiantJoin(Expression expression)
@@ -222,7 +222,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¼ì²é±í´ïÊ½ÖĞÊÇ·ñº¬ÓĞ·¢É¢ĞÍÊı¾İ¹ØÁª
+        /// æ£€æŸ¥è¡¨è¾¾å¼ä¸­æ˜¯å¦å«æœ‰å‘æ•£å‹æ•°æ®å…³è”
         /// </summary>
         /// <param name="criteria"></param>
         /// <param name="expression"></param>
@@ -245,7 +245,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÑéÖ¤ÊÇ·ñ´æÔÚÖ¸¶¨µÄAlias
+        /// éªŒè¯æ˜¯å¦å­˜åœ¨æŒ‡å®šçš„Alias
         /// </summary>
         /// <param name="alias"></param>
         /// <returns></returns>
@@ -264,11 +264,11 @@ namespace Ea.Data.Engine
                 }
             }
 
-            throw new QueryException(String.Format("±í±ğÃû¡°{0}¡±ÔÚ²éÑ¯½Ó¿ÚÖĞ²»´æÔÚ¡£", alias));
+            throw new QueryException(String.Format("è¡¨åˆ«åâ€œ{0}â€åœ¨æŸ¥è¯¢æ¥å£ä¸­ä¸å­˜åœ¨ã€‚", alias));
         }
 
         /// <summary>
-        /// »ñÈ¡±ğÃû¶ÔÓ¦µÄÊµÌåÃû
+        /// è·å–åˆ«åå¯¹åº”çš„å®ä½“å
         /// </summary>
         /// <param name="alias"></param>
         /// <returns></returns>
@@ -287,13 +287,13 @@ namespace Ea.Data.Engine
                 }
             }
 
-            throw new QueryException(String.Format("ÕÒ²»µ½±ğÃû¡°{0}¡±¶ÔÓ¦µÄÊµÌå¡£", alias));
+            throw new QueryException(String.Format("æ‰¾ä¸åˆ°åˆ«åâ€œ{0}â€å¯¹åº”çš„å®ä½“ã€‚", alias));
         }
 
-        #region Êı¾İÔ´Ç°×ºÏà¹Ø·½·¨
+        #region æ•°æ®æºå‰ç¼€ç›¸å…³æ–¹æ³•
 
         /// <summary>
-        /// Éú³ÉJoin×Ó¾äµÄÊı¾İÔ´Ç°×º
+        /// ç”ŸæˆJoinå­å¥çš„æ•°æ®æºå‰ç¼€
         /// </summary>
         /// <returns></returns>
         public string GenerateSourcePrefix()
@@ -301,7 +301,7 @@ namespace Ea.Data.Engine
             const int max = 1000;
             while (joinKeyCounter < max)
             {
-                // ¼ÓÇ°×º±ÜÃâÖØ¸´
+                // åŠ å‰ç¼€é¿å…é‡å¤
                 string result = string.Concat("txsabc", SqlString.Underscore, joinKeyCounter++);
                 if (!key2Joins.ContainsKey(result))
                 {
@@ -337,7 +337,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÁÙÊ±±íÃû³Æ£¨Îª¿Õ±íÊ¾²»Ê¹ÓÃÁÙÊ±±í£©
+        /// ä¸´æ—¶è¡¨åç§°ï¼ˆä¸ºç©ºè¡¨ç¤ºä¸ä½¿ç”¨ä¸´æ—¶è¡¨ï¼‰
         /// </summary>
         public string TemporaryTableName
         {
@@ -345,7 +345,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÉèÖÃÁÙÊ±±íÃû³Æ
+        /// è®¾ç½®ä¸´æ—¶è¡¨åç§°
         /// </summary>
         /// <param name="tableName"></param>
         /// <returns></returns>
@@ -356,7 +356,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ½ûÓÃ²éÑ¯½Ó¿Ú£¬±¾²Ù×÷»á¶Ï¿ª²éÑ¯½Ó¿ÚµÄÊı¾İ¿âÁ¬½Ó
+        /// ç¦ç”¨æŸ¥è¯¢æ¥å£ï¼Œæœ¬æ“ä½œä¼šæ–­å¼€æŸ¥è¯¢æ¥å£çš„æ•°æ®åº“è¿æ¥
         /// </summary>
         /// <returns></returns>
         public ICriteria Disable()
@@ -376,20 +376,20 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÆôÓÃ²éÑ¯½Ó¿Ú
+        /// å¯ç”¨æŸ¥è¯¢æ¥å£
         /// </summary>
         /// <param name="dao"></param>
         public ICriteria Enable(IDao dao)
         {
             ArgumentValidation.CheckNull(nameof(dao), dao);
 
-            // ÄÚÇ¶²éÑ¯½Ó¿Ú
+            // å†…åµŒæŸ¥è¯¢æ¥å£
             if (inbuiltCriteria != null)
             {
                 inbuiltCriteria.Enable(dao);
             }
 
-            // Á¬½Ó×Ó¾ä
+            // è¿æ¥å­å¥
             foreach (JoinEntry joinEntry in Joins)
             {
                 ((Subcriteria) joinEntry.Criteria).Enable(dao);
@@ -410,7 +410,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÉèÖÃ»òÈ¡ÏûÉèÖÃ²éÑ¯½Ó¿ÚÎª¿Õ²éÑ¯£¨¼´Ã»ÓĞÈÎºÎ½á¹ûµÄ²éÑ¯£©
+        /// è®¾ç½®æˆ–å–æ¶ˆè®¾ç½®æŸ¥è¯¢æ¥å£ä¸ºç©ºæŸ¥è¯¢ï¼ˆå³æ²¡æœ‰ä»»ä½•ç»“æœçš„æŸ¥è¯¢ï¼‰
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -421,7 +421,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇ¿Õ²éÑ¯
+        /// æ˜¯å¦æ˜¯ç©ºæŸ¥è¯¢
         /// </summary>
         public bool IsNothing
         {
@@ -429,7 +429,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÉèÖÃËø¶¨Ñ¡Ïî
+        /// è®¾ç½®é”å®šé€‰é¡¹
         /// </summary>
         /// <param name="lockOptions"></param>
         /// <returns></returns>
@@ -440,7 +440,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¶ÁÈ¡µ±Ç°Ëø¶¨Ñ¡Ïî
+        /// è¯»å–å½“å‰é”å®šé€‰é¡¹
         /// </summary>
         public LockOptions LockOptions
         {
@@ -457,7 +457,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ±í´ïÊ½ÉÏÏÂÎÄ
+        /// è¡¨è¾¾å¼ä¸Šä¸‹æ–‡
         /// </summary>
         public ExpressionContext ExpressionContext
         {
@@ -465,7 +465,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÅúÁ¿¼ÓÈë±äÁ¿
+        /// æ‰¹é‡åŠ å…¥å˜é‡
         /// </summary>
         /// <param name="nameValues"></param>
         /// <returns></returns>
@@ -484,7 +484,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡¾ßÓĞÖ¸¶¨±êÊ¶µÄÁ¬½Ó×Ó¾äµÄÊµÌå»ñÈ¡½Ó¿Ú
+        /// è·å–å…·æœ‰æŒ‡å®šæ ‡è¯†çš„è¿æ¥å­å¥çš„å®ä½“è·å–æ¥å£
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <param name="joinPrefix"></param>
@@ -492,7 +492,7 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         public bool TryGetJoinedCriteria(string sourcePrefix, string joinPrefix, out ICriteria criteria)
         {
-            // ÌØÊâ´¦Àí¸ùÊı¾İÔ´µÄÇé¿ö£¬¿ÕÊı¾İÔ´Ä¬ÈÏÎª¸ùÊı¾İÔ´µÄ±ğÃû£¬¼´Ê¹¸ùÊı¾İÔ´ÁíÓĞ±ğÃû
+            // ç‰¹æ®Šå¤„ç†æ ¹æ•°æ®æºçš„æƒ…å†µï¼Œç©ºæ•°æ®æºé»˜è®¤ä¸ºæ ¹æ•°æ®æºçš„åˆ«åï¼Œå³ä½¿æ ¹æ•°æ®æºå¦æœ‰åˆ«å
             if (string.IsNullOrEmpty(joinPrefix)
                 && ExpressionContext.Resource.Queriables.Count == 1
                 && string.IsNullOrEmpty(sourcePrefix))
@@ -525,7 +525,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡Êı¾İÔ´Ç°×º¶ÔÓ¦µÄÊı¾İÔ´²éÑ¯½Ó¿Ú
+        /// è·å–æ•°æ®æºå‰ç¼€å¯¹åº”çš„æ•°æ®æºæŸ¥è¯¢æ¥å£
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <returns></returns>
@@ -545,10 +545,10 @@ namespace Ea.Data.Engine
             throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_CriteriaImpl_NotFoundCriteriaBySourcePrefix, sourcePrefix));
         }
 
-        #region ²éÑ¯ÊµÌåÃû³Æ
+        #region æŸ¥è¯¢å®ä½“åç§°
 
         /// <summary>
-        /// ²éÑ¯ÊµÌåÃû³Æ
+        /// æŸ¥è¯¢å®ä½“åç§°
         /// </summary>
         public string EntityName
         {
@@ -573,7 +573,7 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ÉèÖÃ·ÖÒ³ºÍ³¬Ê±²ÎÊı
+        #region è®¾ç½®åˆ†é¡µå’Œè¶…æ—¶å‚æ•°
 
         /// <summary>
         /// 
@@ -622,7 +622,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÉèÖÃÊÇ·ñÈ±Ê¡°üº¬³¤Êı¾İ
+        /// è®¾ç½®æ˜¯å¦ç¼ºçœåŒ…å«é•¿æ•°æ®
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -644,10 +644,10 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊÇ·ñº¬ÓĞÖ¸¶¨Ç°×ºµÄJoin×Ó¾ä
+        /// æ˜¯å¦å«æœ‰æŒ‡å®šå‰ç¼€çš„Joinå­å¥
         /// </summary>
-        /// <param name="sourcePrefix">Êı¾İÔ´Ç°×º</param>
-        /// <param name="joinPrefix">¹ØÏµÇ°×º</param>
+        /// <param name="sourcePrefix">æ•°æ®æºå‰ç¼€</param>
+        /// <param name="joinPrefix">å…³ç³»å‰ç¼€</param>
         /// <returns></returns>
         public bool ContainsJoin(string sourcePrefix, string joinPrefix)
         {
@@ -657,12 +657,12 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ÉèÖÃ²éÑ¯Ô¼¶¨
+        #region è®¾ç½®æŸ¥è¯¢çº¦å®š
 
-        #region Á¬½Ó×Ó¾ä
+        #region è¿æ¥å­å¥
 
         /// <summary>
-        /// Ìí¼ÓÁ¬½Ó±í²éÑ¯
+        /// æ·»åŠ è¿æ¥è¡¨æŸ¥è¯¢
         /// </summary>
         /// <param name="joinEntityName"></param>
         /// <param name="sourcePrefix"></param>
@@ -699,7 +699,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÁ¬½Ó±í²éÑ¯
+        /// æ·»åŠ è¿æ¥è¡¨æŸ¥è¯¢
         /// </summary>
         /// <param name="joinType"></param>
         /// <param name="joinEntityName"></param>
@@ -736,7 +736,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÁ¬½Ó±í²éÑ¯
+        /// æ·»åŠ è¿æ¥è¡¨æŸ¥è¯¢
         /// </summary>
         /// <param name="inbuilt"></param>
         /// <param name="sourcePrefix"></param>
@@ -746,7 +746,7 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         public ICriteria Join(ICriteria inbuilt, string sourcePrefix, string joinPrefix, Expression condition, out ICriteria joinClauseCriteria)
         {
-            // TODO: ÔÚ¼ÓÈëJOIN×Ó¾äÊ±£¬Ó¦¿ÉÒÔÌØÊâËµÃ÷ÊÇ·ñÊÇ·¢É¢¹ØÏµ
+            // TODO: åœ¨åŠ å…¥JOINå­å¥æ—¶ï¼Œåº”å¯ä»¥ç‰¹æ®Šè¯´æ˜æ˜¯å¦æ˜¯å‘æ•£å…³ç³»
 
             string key = VariableName.BuildVariablePrefix(sourcePrefix, joinPrefix);
             joinClauseCriteria = new Subcriteria(this, (CriteriaImpl) inbuilt, GenerateJoinAlias(sourcePrefix, joinPrefix), key);
@@ -764,7 +764,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³ÉÁ¬½Ó×Ó±í±ğÃû
+        /// ç”Ÿæˆè¿æ¥å­è¡¨åˆ«å
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <param name="joinPrefix"></param>
@@ -781,10 +781,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Where Ìõ¼ş
+        #region Where æ¡ä»¶
 
         /// <summary>
-        /// Çå³ıÈ«²¿²éÑ¯Ìõ¼ş
+        /// æ¸…é™¤å…¨éƒ¨æŸ¥è¯¢æ¡ä»¶
         /// </summary>
         /// <returns></returns>
         public ICriteria ClearCondition()
@@ -794,7 +794,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÒ»¸ö±í´ïÊ½
+        /// æ·»åŠ ä¸€ä¸ªè¡¨è¾¾å¼
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -804,10 +804,10 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÒ»¸ö±í´ïÊ½
+        /// æ·»åŠ ä¸€ä¸ªè¡¨è¾¾å¼
         /// </summary>
-        /// <param name="expression">±í´ïÊ½</param>
-        /// <param name="ignoreNull">Îª¿ÕÊ±ºöÂÔ</param>
+        /// <param name="expression">è¡¨è¾¾å¼</param>
+        /// <param name="ignoreNull">ä¸ºç©ºæ—¶å¿½ç•¥</param>
         /// <returns></returns>
         public ICriteria Add(Expression expression, bool ignoreNull)
         {
@@ -819,7 +819,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÒ»¸ö±í´ïÊ½
+        /// æ·»åŠ ä¸€ä¸ªè¡¨è¾¾å¼
         /// </summary>
         /// <param name="_base"></param>
         /// <param name="expression"></param>
@@ -838,10 +838,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Êı¾İÑ¡Ôñ
+        #region æ•°æ®é€‰æ‹©
 
         /// <summary>
-        /// Ìí¼ÓÒ»¸öÑ¡Ôñ
+        /// æ·»åŠ ä¸€ä¸ªé€‰æ‹©
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -851,7 +851,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÒ»¸öÑ¡Ôñ£¨Ê¹ÓÃÖ¸¶¨±ğÃû£©
+        /// æ·»åŠ ä¸€ä¸ªé€‰æ‹©ï¼ˆä½¿ç”¨æŒ‡å®šåˆ«åï¼‰
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="alias"></param>
@@ -862,7 +862,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÒ»¸öÑ¡Ôñ£¨Ê¹ÓÃÖ¸¶¨±ğÃû£©
+        /// æ·»åŠ ä¸€ä¸ªé€‰æ‹©ï¼ˆä½¿ç”¨æŒ‡å®šåˆ«åï¼‰
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="alias"></param>
@@ -874,10 +874,10 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Á¢¼´¼ÓÈëµ±Ç°±íµÄÈ«²¿×Ö¶Î£¨ÔÚÅÅ³ı³¤Êı¾İÊ±£¬Ö»¼ÓÈëÈ«²¿¶ÌÊı¾İ×Ö¶Î£©
+        /// ç«‹å³åŠ å…¥å½“å‰è¡¨çš„å…¨éƒ¨å­—æ®µï¼ˆåœ¨æ’é™¤é•¿æ•°æ®æ—¶ï¼ŒåªåŠ å…¥å…¨éƒ¨çŸ­æ•°æ®å­—æ®µï¼‰
         /// </summary>
         /// <returns></returns>
-        /// <remarks>Ò»°ã²»ĞèÒªµ÷ÓÃ±¾½Ó¿Ú£¬³ı·ÇÓĞÌØÊâµÄÑ¡ÔñĞèÒª¼ÓÈëÊ±£¬ÏÈ°Ñµ±Ç°±íµÄÈ«²¿×Ö¶Î¼ÓÈëµÄÇé¿ö</remarks>
+        /// <remarks>ä¸€èˆ¬ä¸éœ€è¦è°ƒç”¨æœ¬æ¥å£ï¼Œé™¤éæœ‰ç‰¹æ®Šçš„é€‰æ‹©éœ€è¦åŠ å…¥æ—¶ï¼Œå…ˆæŠŠå½“å‰è¡¨çš„å…¨éƒ¨å­—æ®µåŠ å…¥çš„æƒ…å†µ</remarks>
         public ICriteria AddSelect()
         {
             selectList.EnsureInitialized();
@@ -885,7 +885,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼ÓÒ»¸öÑ¡Ôñ£¨Ê¹ÓÃÖ¸¶¨±ğÃû£©
+        /// æ·»åŠ ä¸€ä¸ªé€‰æ‹©ï¼ˆä½¿ç”¨æŒ‡å®šåˆ«åï¼‰
         /// </summary>
         /// <param name="_base"></param>
         /// <param name="expression"></param>
@@ -902,7 +902,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡Select²¿·ÖµÄSqlÓï¾ä
+        /// è·å–Selectéƒ¨åˆ†çš„Sqlè¯­å¥
         /// </summary>
         /// <param name="index"></param>
         /// <param name="sqlOptions"></param>
@@ -914,7 +914,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Éú³ÉÌØ±ğµÄÑ¡Ôñ±ğÃû
+        /// ç”Ÿæˆç‰¹åˆ«çš„é€‰æ‹©åˆ«å
         /// </summary>
         /// <returns></returns>
         public string GenerateSelectAlias()
@@ -923,7 +923,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡Ñ¡ÔñµÄ±ğÃû
+        /// è·å–é€‰æ‹©çš„åˆ«å
         /// </summary>
         /// <param name="index"></param>
         /// <returns></returns>
@@ -933,7 +933,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Çå¿ÕËùÓĞÑ¡Ôñ
+        /// æ¸…ç©ºæ‰€æœ‰é€‰æ‹©
         /// </summary>
         /// <returns></returns>
         public ICriteria ClearSelect()
@@ -944,10 +944,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ²ÎÊı
+        #region å‚æ•°
 
         /// <summary>
-        /// ¼ÓÈë²ÎÊı
+        /// åŠ å…¥å‚æ•°
         /// </summary>
         /// <param name="name"></param>
         /// <param name="value"></param>
@@ -958,7 +958,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨²ÎÊı£¨ÕÒ²»µ½Ê±Å×³öÒì³££©
+        /// è·å–æŒ‡å®šå‚æ•°ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="name"></param>
         /// <returns></returns>
@@ -967,7 +967,7 @@ namespace Ea.Data.Engine
             object value = parameters[name];
             if (value == null)
             {
-                throw new ArgumentOutOfRangeException("name", name, "ÕÒ²»µ½Ö¸¶¨Ãû³ÆµÄ²ÎÊı");
+                throw new ArgumentOutOfRangeException("name", name, "æ‰¾ä¸åˆ°æŒ‡å®šåç§°çš„å‚æ•°");
             }
             return value;
         }
@@ -977,7 +977,7 @@ namespace Ea.Data.Engine
         #region Group By
 
         /// <summary>
-        /// ·Ö×éÊıÁ¿
+        /// åˆ†ç»„æ•°é‡
         /// </summary>
         public int GroupByCount
         {
@@ -985,7 +985,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Çå¿ÕËùÓĞ·Ö×é
+        /// æ¸…ç©ºæ‰€æœ‰åˆ†ç»„
         /// </summary>
         /// <returns></returns>
         public ICriteria ClearGroupBy()
@@ -995,7 +995,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼Ó·Ö×é
+        /// æ·»åŠ åˆ†ç»„
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -1005,10 +1005,10 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼Ó·Ö×é
+        /// æ·»åŠ åˆ†ç»„
         /// </summary>
         /// <param name="expression"></param>
-        /// <param name="addSelect">ÊÇ·ñÍ¬Ê±Ìí¼ÓÑ¡ÔñÏî</param>
+        /// <param name="addSelect">æ˜¯å¦åŒæ—¶æ·»åŠ é€‰æ‹©é¡¹</param>
         /// <returns></returns>
         public ICriteria AddGroupBy(Expression expression, bool addSelect)
         {
@@ -1016,7 +1016,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼Ó·Ö×é
+        /// æ·»åŠ åˆ†ç»„
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="alias"></param>
@@ -1027,7 +1027,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ìí¼Ó·Ö×é
+        /// æ·»åŠ åˆ†ç»„
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="dataType"></param>
@@ -1078,7 +1078,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Çå¿ÕËùÓĞÅÅĞò
+        /// æ¸…ç©ºæ‰€æœ‰æ’åº
         /// </summary>
         /// <returns></returns>
         public ICriteria ClearOrder()
@@ -1141,10 +1141,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Ïû³ıÖØ¸´Ïî
+        #region æ¶ˆé™¤é‡å¤é¡¹
 
         /// <summary>
-        /// Ïû³ıÖØ¸´Ïî
+        /// æ¶ˆé™¤é‡å¤é¡¹
         /// </summary>
         /// <returns></returns>
         public ICriteria Distinct()
@@ -1153,7 +1153,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ïû³ıÖØ¸´Ïî
+        /// æ¶ˆé™¤é‡å¤é¡¹
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -1164,7 +1164,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÉèÖÃµ±´æÔÚÊı¾İ·¢Éú¹ØÏµÊ±ÊÇ·ñÏû³ıÖØ¸´Ïî
+        /// è®¾ç½®å½“å­˜åœ¨æ•°æ®å‘ç”Ÿå…³ç³»æ—¶æ˜¯å¦æ¶ˆé™¤é‡å¤é¡¹
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -1176,10 +1176,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ÊÇ·ñ°üº¬´óÊı¾İ£¨¶ş½øÖÆ»òÎÄ±¾£©
+        #region æ˜¯å¦åŒ…å«å¤§æ•°æ®ï¼ˆäºŒè¿›åˆ¶æˆ–æ–‡æœ¬ï¼‰
 
         /// <summary>
-        /// ÉèÖÃÊÇ·ñ°üº¬´óÊı¾İ£¨¶ş½øÖÆ»òÎÄ±¾£©
+        /// è®¾ç½®æ˜¯å¦åŒ…å«å¤§æ•°æ®ï¼ˆäºŒè¿›åˆ¶æˆ–æ–‡æœ¬ï¼‰
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -1190,7 +1190,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊÇ·ñ°üº¬´óÊı¾İ£¨¶ş½øÖÆ»òÎÄ±¾£©£¬×¢Òâ£ºµ±ÅÅ³ıÖØ¸´ÏîÊ±£¬±ØÈ»²»ÄÜ°üº¬´óÊı¾İ
+        /// æ˜¯å¦åŒ…å«å¤§æ•°æ®ï¼ˆäºŒè¿›åˆ¶æˆ–æ–‡æœ¬ï¼‰ï¼Œæ³¨æ„ï¼šå½“æ’é™¤é‡å¤é¡¹æ—¶ï¼Œå¿…ç„¶ä¸èƒ½åŒ…å«å¤§æ•°æ®
         /// </summary>
         public bool IsIncludeLob
         {
@@ -1199,10 +1199,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region EntitySnÏà¹Ø·½·¨
+        #region EntitySnç›¸å…³æ–¹æ³•
 
         /// <summary>
-        /// »ñÈ¡Éæ¼°µ½µÄÊµÌåÃû±àºÅ£¨ÓÃÓÚ»º´æµÄÓ°Ïì·ÖÎö£©
+        /// è·å–æ¶‰åŠåˆ°çš„å®ä½“åç¼–å·ï¼ˆç”¨äºç¼“å­˜çš„å½±å“åˆ†æï¼‰
         /// </summary>
         /// <returns></returns>
         internal ICollection<int> GetEntitySns()
@@ -1213,7 +1213,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¼ÓÈëÉæ¼°µ½µÄÊµÌå±àºÅ¼¯ºÏ£¨ÓÃÓÚ»º´æµÄÓ°Ïì·ÖÎö£©
+        /// åŠ å…¥æ¶‰åŠåˆ°çš„å®ä½“ç¼–å·é›†åˆï¼ˆç”¨äºç¼“å­˜çš„å½±å“åˆ†æï¼‰
         /// </summary>
         /// <param name="results"></param>
         /// <returns></returns>
@@ -1261,10 +1261,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ±í´ïÊ½Ô¤¹ÀÖµ£¬ÓÃÓÚÓÅ»¯²éÑ¯Ğ§ÂÊºÍ±ÜÃâINNER JOINÔì³ÉORÌõ¼şÊ§Ğ§µÄ´íÎó
+        #region è¡¨è¾¾å¼é¢„ä¼°å€¼ï¼Œç”¨äºä¼˜åŒ–æŸ¥è¯¢æ•ˆç‡å’Œé¿å…INNER JOINé€ æˆORæ¡ä»¶å¤±æ•ˆçš„é”™è¯¯
 
         /// <summary>
-        /// ÊÇ·ñ½øĞĞ¹ÀÖµ»¯¼ò
+        /// æ˜¯å¦è¿›è¡Œä¼°å€¼åŒ–ç®€
         /// </summary>
         internal bool ReduceEvaluation
         {
@@ -1280,7 +1280,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// È·±£±í´ïÊ½Ô¤¹ÀÖµÍê³É
+        /// ç¡®ä¿è¡¨è¾¾å¼é¢„ä¼°å€¼å®Œæˆ
         /// </summary>
         internal void EnsureReduceEvaluated()
         {
@@ -1294,34 +1294,34 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »¯¼ò¹ÀÖµ±í´ïÊ½
+        /// åŒ–ç®€ä¼°å€¼è¡¨è¾¾å¼
         /// </summary>
         private void ReduceEvaluateExpression()
         {
             IRunningContext runningContext = Dao.RunningContext;
 
-            // Ñ¡ÔñÁĞ±í
+            // é€‰æ‹©åˆ—è¡¨
             selectList.ReduceEvaluate(runningContext, expressionContext);
 
-            // Ìõ¼ş±í´ïÊ½
+            // æ¡ä»¶è¡¨è¾¾å¼
             foreach (ExpressionEntry expressionEntry in expressions)
             {
                 expressionEntry.ReduceEvaluate(runningContext, expressionContext);
             }
 
-            // ÅÅĞò±í´ïÊ½
+            // æ’åºè¡¨è¾¾å¼
             foreach (Order order in orders)
             {
                 order.ReduceEvaluate(runningContext, expressionContext);
             }
 
-            // Á¬½Ó×Ó¾äÖĞµÄ±í´ïÊ½µÄ±í´ïÊ½ÉÏÏÂÎÄ×ø±êÓĞ±ä»¯£¬ËùÒÔÄ¿Ç°Ôİ²»»¯¼ò¹ÀÖµ
+            // è¿æ¥å­å¥ä¸­çš„è¡¨è¾¾å¼çš„è¡¨è¾¾å¼ä¸Šä¸‹æ–‡åæ ‡æœ‰å˜åŒ–ï¼Œæ‰€ä»¥ç›®å‰æš‚ä¸åŒ–ç®€ä¼°å€¼
             /*
             foreach ( JoinEntry joinEntry in joins )
             {
             }*/
 
-            // ·Ö×é±í´ïÊ½
+            // åˆ†ç»„è¡¨è¾¾å¼
             foreach (ExpressionEntry expressionEntry in groupBys)
             {
                 expressionEntry.ReduceEvaluate(runningContext, expressionContext);
@@ -1330,10 +1330,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region Ö´ĞĞ²éÑ¯
+        #region æ‰§è¡ŒæŸ¥è¯¢
 
         /// <summary>
-        /// ÁĞ±í
+        /// åˆ—è¡¨
         /// </summary>
         /// <returns></returns>
         public List<Edata> List()
@@ -1342,7 +1342,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ·µ»Ø¶àÌõÊı¾İ£¬ÀàĞÍÎª<see cref="Edata"/>
+        /// è¿”å›å¤šæ¡æ•°æ®ï¼Œç±»å‹ä¸º<see cref="Edata"/>
         /// </summary>
         /// <param name="viewCriteriaCreated"></param>
         /// <returns></returns>
@@ -1352,7 +1352,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡²éÑ¯½á¹ûÊı¾İµÄ±êÊ¶ÁĞ±í
+        /// è·å–æŸ¥è¯¢ç»“æœæ•°æ®çš„æ ‡è¯†åˆ—è¡¨
         /// </summary>
         /// <returns></returns>
         public List<Comb> GetIds()
@@ -1362,7 +1362,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÖğÌõ²éÑ¯Êı¾İ£¬²¢ÖğÒ»µ÷ÓÃÖ¸¶¨·½·¨£¬µ±·½·¨·µ»Ø¼ÙÊ±Í£Ö¹²éÑ¯
+        /// é€æ¡æŸ¥è¯¢æ•°æ®ï¼Œå¹¶é€ä¸€è°ƒç”¨æŒ‡å®šæ–¹æ³•ï¼Œå½“æ–¹æ³•è¿”å›å‡æ—¶åœæ­¢æŸ¥è¯¢
         /// </summary>
         /// <param name="predicate"></param>
         public void ForEach(Predicate<Edata> predicate)
@@ -1372,7 +1372,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÖğÌõ²éÑ¯Êı¾İ£¬²¢ÖğÒ»µ÷ÓÃÖ¸¶¨·½·¨£¬µ±·½·¨·µ»Ø¼ÙÊ±Í£Ö¹²éÑ¯
+        /// é€æ¡æŸ¥è¯¢æ•°æ®ï¼Œå¹¶é€ä¸€è°ƒç”¨æŒ‡å®šæ–¹æ³•ï¼Œå½“æ–¹æ³•è¿”å›å‡æ—¶åœæ­¢æŸ¥è¯¢
         /// </summary>
         /// <param name="predicate"></param>
         /// <param name="viewCriteriaCreated"></param>
@@ -1383,7 +1383,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨²éÑ¯±í´ïÊ½½á¹ûÁĞ±í
+        /// è·å–æŒ‡å®šæŸ¥è¯¢è¡¨è¾¾å¼ç»“æœåˆ—è¡¨
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="includeNull"></param>
@@ -1394,7 +1394,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡ÁĞ±í²éÑ¯Óï¾ä
+        /// è·å–åˆ—è¡¨æŸ¥è¯¢è¯­å¥
         /// </summary>
         /// <returns></returns>
         public string GetSql()
@@ -1417,7 +1417,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡ÁĞ±í²éÑ¯Óï¾ä£¨±¾·½·¨Ö÷ÒªÓÃÓÚÇ¶Ì×²éÑ¯£©
+        /// è·å–åˆ—è¡¨æŸ¥è¯¢è¯­å¥ï¼ˆæœ¬æ–¹æ³•ä¸»è¦ç”¨äºåµŒå¥—æŸ¥è¯¢ï¼‰
         /// </summary>
         /// <param name="includeSelectClause"></param>
         /// <returns></returns>
@@ -1427,10 +1427,10 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡ÁĞ±í²éÑ¯Óï¾ä£¨±¾·½·¨Ö÷ÒªÓÃÓÚÇ¶Ì×²éÑ¯£©
+        /// è·å–åˆ—è¡¨æŸ¥è¯¢è¯­å¥ï¼ˆæœ¬æ–¹æ³•ä¸»è¦ç”¨äºåµŒå¥—æŸ¥è¯¢ï¼‰
         /// </summary>
         /// <param name="includeSelectClause"></param>
-        /// <param name="withoutTableAlias">²»Ê¹ÓÃ±í±ğÃû£¨½öÊÊÓÃÓÚµ¥±í²éÑ¯Ä£Ê½£©</param>
+        /// <param name="withoutTableAlias">ä¸ä½¿ç”¨è¡¨åˆ«åï¼ˆä»…é€‚ç”¨äºå•è¡¨æŸ¥è¯¢æ¨¡å¼ï¼‰</param>
         /// <returns></returns>
         internal SqlString GetSqlStringOfList(bool includeSelectClause, bool withoutTableAlias)
         {
@@ -1438,7 +1438,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡²»°üº¬FROM×Ó¾äµÄSELECT²éÑ¯Óï¾ä£¨±¾·½·¨Ö÷ÒªÓÃÓÚÇ¶Ì×²éÑ¯£©
+        /// è·å–ä¸åŒ…å«FROMå­å¥çš„SELECTæŸ¥è¯¢è¯­å¥ï¼ˆæœ¬æ–¹æ³•ä¸»è¦ç”¨äºåµŒå¥—æŸ¥è¯¢ï¼‰
         /// </summary>
         /// <returns></returns>
         internal SqlString GetSqlStringOfSelectWithoutFrom()
@@ -1447,7 +1447,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ½«²ÎÊı¼ÓÈëµ½Ö¸¶¨µÄ²éÑ¯ÃüÁîÖĞ
+        /// å°†å‚æ•°åŠ å…¥åˆ°æŒ‡å®šçš„æŸ¥è¯¢å‘½ä»¤ä¸­
         /// </summary>
         /// <param name="command"></param>
         internal void AddParameters(IDbCommand command)
@@ -1456,7 +1456,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ·µ»ØÒ»¸öÎ¨Ò»Öµ
+        /// è¿”å›ä¸€ä¸ªå”¯ä¸€å€¼
         /// </summary>
         /// <returns></returns>
         public Edata UniqueResult()
@@ -1472,12 +1472,12 @@ namespace Ea.Data.Engine
             }
             else
             {
-                throw new QueryException("²éÑ¯½á¹û²»Î¨Ò»£¡");
+                throw new QueryException("æŸ¥è¯¢ç»“æœä¸å”¯ä¸€ï¼");
             }
         }
 
         /// <summary>
-        /// Ö´ĞĞ²éÑ¯
+        /// æ‰§è¡ŒæŸ¥è¯¢
         /// </summary>
         /// <returns></returns>
         public SimpleTable GetSimpleTable()
@@ -1486,7 +1486,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ö´ĞĞ²éÑ¯
+        /// æ‰§è¡ŒæŸ¥è¯¢
         /// </summary>
         /// <param name="viewCriteriaCreated"></param>
         /// <returns></returns>
@@ -1496,7 +1496,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ö´ĞĞÒ»¸ö±êÁ¿²éÑ¯
+        /// æ‰§è¡Œä¸€ä¸ªæ ‡é‡æŸ¥è¯¢
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -1508,7 +1508,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// Ö´ĞĞÒ»¸ö±êÁ¿Êı×é²éÑ¯
+        /// æ‰§è¡Œä¸€ä¸ªæ ‡é‡æ•°ç»„æŸ¥è¯¢
         /// </summary>
         /// <param name="expressions"></param>
         /// <returns></returns>
@@ -1531,7 +1531,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ³£ÓÃ¾ÛºÏ²éÑ¯
+        /// å¸¸ç”¨èšåˆæŸ¥è¯¢
         /// </summary>
         public ICriteriaConverging Converging
         {
@@ -1546,7 +1546,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚ¼ÇÂ¼
+        /// æ˜¯å¦å­˜åœ¨è®°å½•
         /// </summary>
         /// <returns></returns>
         public bool Exists()
@@ -1555,7 +1555,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡¼ÇÂ¼ÌõÊı
+        /// è·å–è®°å½•æ¡æ•°
         /// </summary>
         /// <returns></returns>
         public int GetRecordCount()
@@ -1564,7 +1564,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// »ñÈ¡¼ÇÂ¼ÌõÊı
+        /// è·å–è®°å½•æ¡æ•°
         /// </summary>
         /// <param name="viewCriteriaCreated"></param>
         /// <returns></returns>
@@ -1574,7 +1574,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¸üĞÂÖ¸¶¨ÊµÌå
+        /// æ›´æ–°æŒ‡å®šå®ä½“
         /// </summary>
         /// <param name="fieldName"></param>
         /// <param name="value"></param>
@@ -1587,7 +1587,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¸üĞÂÖ¸¶¨ÊµÌå
+        /// æ›´æ–°æŒ‡å®šå®ä½“
         /// </summary>
         /// <param name="fieldNames"></param>
         /// <param name="values"></param>
@@ -1596,7 +1596,7 @@ namespace Ea.Data.Engine
         {
             if (DaoImpl.EntityConfigurator.Get(EntityName).HasIdField)
             {
-                // ÓĞ±êÊ¶µÄ±í²ÉÓÃÖğÌõ¸üĞÂ·½Ê½
+                // æœ‰æ ‡è¯†çš„è¡¨é‡‡ç”¨é€æ¡æ›´æ–°æ–¹å¼
                 int number = 0;
                 IList<Edata> list = DaoImpl.BatchFind(this);
                 foreach (Edata data in list)
@@ -1612,7 +1612,7 @@ namespace Ea.Data.Engine
             }
             else
             {
-                // ÎŞ±êÊ¶µÄ±í²ÉÓÃÅúÁ¿¸üĞÂ·½Ê½
+                // æ— æ ‡è¯†çš„è¡¨é‡‡ç”¨æ‰¹é‡æ›´æ–°æ–¹å¼
                 foreach (object value in values)
                 {
                     AddSelect(ValueExpression.Create(value));
@@ -1622,7 +1622,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// É¾³ıÌõ¼şËùÏŞ¶¨µÄËùÓĞÊı¾İ
+        /// åˆ é™¤æ¡ä»¶æ‰€é™å®šçš„æ‰€æœ‰æ•°æ®
         /// </summary>
         /// <returns></returns>
         public int Delete()
@@ -1632,7 +1632,7 @@ namespace Ea.Data.Engine
             EntityPersister entityPersister = DaoImpl.GetEntityPersister(EntityName);
             if (entityPersister.HasIdentifier)
             {
-                // ÓĞ±êÊ¶µÄÓÃ±ê×¼É¾³ı·½Ê½
+                // æœ‰æ ‡è¯†çš„ç”¨æ ‡å‡†åˆ é™¤æ–¹å¼
                 foreach (Edata data in DaoImpl.BatchFind(this))
                 {
                     data.Status = DataStatus.Deleting;
@@ -1642,7 +1642,7 @@ namespace Ea.Data.Engine
             }
             else
             {
-                // Ã»ÓĞ±êÊ¶µÄÊµÌåµÄÉ¾³ıÓÃÅúÁ¿É¾³ı·½Ê½
+                // æ²¡æœ‰æ ‡è¯†çš„å®ä½“çš„åˆ é™¤ç”¨æ‰¹é‡åˆ é™¤æ–¹å¼
                 number = DaoImpl.BatchDelete(this);
             }
 
@@ -1651,10 +1651,10 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region »ñÈ¡²éÑ¯Ô¼¶¨
+        #region è·å–æŸ¥è¯¢çº¦å®š
 
         /// <summary>
-        /// Ìõ¼ş±í´ïÊ½ÊµÌå
+        /// æ¡ä»¶è¡¨è¾¾å¼å®ä½“
         /// </summary>
         /// <returns></returns>
         internal IEnumerable Expressions
@@ -1663,7 +1663,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÅÅĞò¹æÔò
+        /// æ’åºè§„åˆ™
         /// </summary>
         /// <returns></returns>
         internal IEnumerable Orders
@@ -1672,7 +1672,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¹ØÁªÊµÌå
+        /// å…³è”å®ä½“
         /// </summary>
         internal IList<JoinEntry> Joins
         {
@@ -1703,7 +1703,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÊÇ·ñÅÅ³ıÖØ¸´Êı¾İ
+        /// æ˜¯å¦æ’é™¤é‡å¤æ•°æ®
         /// </summary>
         public bool IsDistinct
         {
@@ -1711,7 +1711,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// µ±·¢É¢Ê±ÊÇ·ñÅÅ³ıÖØ¸´Êı¾İ
+        /// å½“å‘æ•£æ—¶æ˜¯å¦æ’é™¤é‡å¤æ•°æ®
         /// </summary>
         internal bool IsDistinctIfRadiant
         {
@@ -1719,7 +1719,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ÌØÊâÖ¸¶¨µÄÑ¡ÔñÁĞ±í
+        /// ç‰¹æ®ŠæŒ‡å®šçš„é€‰æ‹©åˆ—è¡¨
         /// </summary>
         internal SelectList SelectList
         {
@@ -1727,7 +1727,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ·Ö×éÔ¼¶¨
+        /// åˆ†ç»„çº¦å®š
         /// </summary>
         internal ICollection<ExpressionEntry> GroupBys
         {
@@ -1736,12 +1736,12 @@ namespace Ea.Data.Engine
 
         #endregion
 
-        #region ²éÑ¯Ô¼¶¨°ü×°
+        #region æŸ¥è¯¢çº¦å®šåŒ…è£…
 
-        #region Join·â×°
+        #region Joinå°è£…
 
         /// <summary>
-        /// Ö±½ÓSQLÓï¾äµÄJOIN×Ó¾ä·â×°
+        /// ç›´æ¥SQLè¯­å¥çš„JOINå­å¥å°è£…
         /// </summary>
         [Serializable]
         internal class SqlJoinEntry
@@ -1750,7 +1750,7 @@ namespace Ea.Data.Engine
             private TypedValue[] typedValues;
 
             /// <summary>
-            /// Ö±½ÓSQLÓï¾äµÄJOIN×Ó¾ä·â×°
+            /// ç›´æ¥SQLè¯­å¥çš„JOINå­å¥å°è£…
             /// </summary>
             /// <param name="sql"></param>
             /// <param name="typedValues"></param>
@@ -1823,7 +1823,7 @@ namespace Ea.Data.Engine
             }
 
             /// <summary>
-            /// Á¬½ÓÀàĞÍ£¨¹ØÏµĞòÁĞ×îºóÒ»¸öÆ¬¶ÎµÄÁ¬½ÓÀàĞÍ»òÊı¾İÔ´±¾ÉíµÄÁ¬½ÓÀàĞÍ£©
+            /// è¿æ¥ç±»å‹ï¼ˆå…³ç³»åºåˆ—æœ€åä¸€ä¸ªç‰‡æ®µçš„è¿æ¥ç±»å‹æˆ–æ•°æ®æºæœ¬èº«çš„è¿æ¥ç±»å‹ï¼‰
             /// </summary>
             public JoinType JoinType
             {
@@ -1831,7 +1831,7 @@ namespace Ea.Data.Engine
             }
 
             /// <summary>
-            /// Ö÷±í
+            /// ä¸»è¡¨
             /// </summary>
             public ICriteria PrimaryCriteria
             {
@@ -1839,7 +1839,7 @@ namespace Ea.Data.Engine
             }
 
             /// <summary>
-            /// Á¬½Ó×Ó±í
+            /// è¿æ¥å­è¡¨
             /// </summary>
             public IJoinCriteria Criteria
             {
@@ -1847,7 +1847,7 @@ namespace Ea.Data.Engine
             }
 
             /// <summary>
-            /// Á¬½ÓÌõ¼ş
+            /// è¿æ¥æ¡ä»¶
             /// </summary>
             public ExpressionEntry Condition
             {
@@ -1855,7 +1855,7 @@ namespace Ea.Data.Engine
             }
 
             /// <summary>
-            /// ±êÊ¶
+            /// æ ‡è¯†
             /// </summary>
             public string Key
             {
@@ -1884,7 +1884,7 @@ namespace Ea.Data.Engine
         #endregion
 
         /// <summary>
-        /// ¿ËÂ¡
+        /// å…‹éš†
         /// </summary>
         /// <returns></returns>
         public ICriteria Clone()
@@ -1901,7 +1901,7 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
-        /// ¹²ÏíÊı¾İ¼ü/Öµ¶Ô
+        /// å…±äº«æ•°æ®é”®/å€¼å¯¹
         /// </summary>
         public Hashtable Items
         {

@@ -1,6 +1,6 @@
 ﻿/**
 可排序的Ul控件
-@class $.reorderable
+@class $.eaSortable
 */
 (function ($) {
 

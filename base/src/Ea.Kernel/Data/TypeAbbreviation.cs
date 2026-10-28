@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -48,6 +48,7 @@ namespace Ea.Data
             Abbres[(int)BaseType.UInt16] = "ushort";
             Abbres[(int)BaseType.UInt32] = "uint";
             Abbres[(int)BaseType.UInt64] = "ulong";
+            Abbres[(int)BaseType.DataKey] = "datakey";
 
             OtherAbbres = new ConcurrentDictionary<Type, string>();
         }
@@ -78,6 +79,17 @@ namespace Ea.Data
             if (type == BaseTypeUtil.TypeObject)
             {
                 return "object";
+            }
+
+            // 基本类型数组
+            if (type.IsArray)
+            {
+                BaseType baseType = BaseTypeUtil.GetBaseType(type.GetElementType());
+                if (baseType != BaseType.Other)
+                {
+                    // 数组末尾加
+                    return $"{Abbres[(int)baseType]}s";
+                }
             }
 
             // 优先用缩写特征定义的缩写

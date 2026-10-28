@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -28,6 +28,7 @@ namespace Ea.Expressive
     /// <summary>
     /// 自定义函数
     /// </summary>
+    [GuidAttribute("6722a303-b377-4794-b2d7-31ae9957d94e")] //03a3226777b39447b2d731ae9957d94e
     public abstract class CustomFun : PrimaryMetaModelWithCombIdentified
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 using Ea.Data.Primitive;
 using Ea.Expressive;
 using Ea.Xml;
@@ -424,6 +426,74 @@ namespace Ea.Data
             fields[0] = idField;
             fields[1] = targetField;
             items = new EntityItem[] { bicite };
+        }
+
+        #endregion
+
+        #region AI分析类方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public override void ExportTurtle(IRunningContext runningContext, TextWriter writer)
+        {
+            base.ExportTurtle(runningContext, writer);
+
+            writer.WriteLine($"meta:{GetFullName()} meta:polymorphicMapping [");
+            writer.WriteLine("    a meta:PolymorphicMapping ;");
+            writer.WriteLine($"    meta:idField meta:{EntityBicite.LocalIdFieldName} ;");
+            writer.WriteLine($"    meta:targetField meta:{EntityBicite.LocalTargetFieldName} ;");
+
+            writer.Write("meta:allowedTargets ");
+            bool first = true;
+            foreach(EntityBiciteItem item in EntityBicite.Items)
+            {
+                if (first)
+                {
+                    first = false;
+                }
+                else
+                {
+                    writer.Write(", ");
+                }
+                writer.Write($"meta:{item.TargetEntityName}");
+            }
+            writer.WriteLine(" .");
+
+            writer.WriteLine("] .");
+            writer.WriteLine();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected override void ExportTurtleHeader(IRunningContext runningContext, TextWriter writer)
+        {
+            writer.WriteLine($"meta:Bfield_{Id} a meta:PolymorphicReferenceField ;");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected override void ExportAiJsonMore(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            base.ExportAiJsonMore(runningContext, writer);
+            writer.WriteString(nameof(EntityBicite.LocalIdField), EntityBicite.LocalIdFieldName);
+            writer.WriteString(nameof(EntityBicite.LocalTargetField), EntityBicite.LocalTargetFieldName);
+
+            writer.WritePropertyName("Targets");
+            writer.WriteStartArray();
+            foreach (EntityBiciteItem item in EntityBicite.Items)
+            {
+                writer.WriteStringValue(item.TargetEntityName);
+            }
+            writer.WriteEndArray();
         }
 
         #endregion

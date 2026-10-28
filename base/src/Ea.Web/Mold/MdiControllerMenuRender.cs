@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -56,7 +56,7 @@ namespace Ea.Web.Mold
                 else
                 {
                     // 多区域
-                    builder.Append(".open(").String(item.HRef).Comma(new JsonDictionary().Add("region", region.ToString())).Append(")");
+                    builder.Append(".open(").String(item.HRef).Comma(new JsonObject().AddValue("region", region.ToString())).Append(")");
                 }
 
                 // 加入反激活调用

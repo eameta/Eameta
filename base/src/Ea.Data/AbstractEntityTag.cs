@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Security;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -20,10 +21,20 @@ namespace Ea.Data
     /// </summary>
     public abstract class AbstractEntityTag: IEntityTag
     {
+        private string shortKey;
+
         /// <summary>
         /// 标签名称
         /// </summary>
         public abstract string Name { get; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string ShortKey
+        {
+            get => shortKey??= string.Concat(EntityTag.SHORT_KEY_PREFIX, HashUtil.Compute(HashType.Md5, BinaryFormatType.Base32, Name)[0..4]);
+        }
 
         /// <summary>
         /// 获取显示名

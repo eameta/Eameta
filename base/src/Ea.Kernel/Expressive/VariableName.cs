@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,7 +15,7 @@ using Ea.Properties;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ±äÁ¿Ãû£¨·ÖÎöºóµÄ½á¹û£©
+    /// å˜é‡åï¼ˆåˆ†æåçš„ç»“æœï¼‰
     /// </summary>
     public sealed class VariableName
     {
@@ -27,7 +27,7 @@ namespace Ea.Expressive
         private string joinFieldNameCache;
 
         /// <summary>
-        /// ±äÁ¿Ãû£¨·ÖÎöºóµÄ½á¹û£©
+        /// å˜é‡åï¼ˆåˆ†æåçš„ç»“æœï¼‰
         /// </summary>
         /// <param name="fullName"></param>
         public VariableName(string fullName)
@@ -38,7 +38,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ±äÁ¿Ãû£¨·ÖÎöºóµÄ½á¹û£©
+        /// å˜é‡åï¼ˆåˆ†æåçš„ç»“æœï¼‰
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <param name="joinPrefix"></param>
@@ -68,7 +68,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ¹ØÏµÇ°×º
+        /// å…³ç³»å‰ç¼€
         /// </summary>
         public string JoinPrefix
         {
@@ -76,7 +76,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÊµÌå×Ö¶ÎÃû
+        /// å®ä½“å­—æ®µå
         /// </summary>
         public string FieldName
         {
@@ -134,7 +134,7 @@ namespace Ea.Expressive
             return fullName;
         }
 
-        #region ¹¤¾ß·½·¨
+        #region å·¥å…·æ–¹æ³•
 
         /// <summary>
         /// 
@@ -147,7 +147,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ×é×°±äÁ¿Ç°×º£¨°üÀ¨Êı¾İÔ´Ç°×ººÍ¹ØÏµÇ°×º£©
+        /// ç»„è£…å˜é‡å‰ç¼€ï¼ˆåŒ…æ‹¬æ•°æ®æºå‰ç¼€å’Œå…³ç³»å‰ç¼€ï¼‰
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <param name="joinPrefix"></param>
@@ -162,7 +162,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ×é×°±äÁ¿Ãû
+        /// ç»„è£…å˜é‡å
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <param name="joinPrefix"></param>
@@ -178,12 +178,12 @@ namespace Ea.Expressive
                 return fieldName;
             }
 
-            // ´¦Àí¹ØÏµÇ°×ºÎª¿ÕµÄÇé¿ö
+            // å¤„ç†å…³ç³»å‰ç¼€ä¸ºç©ºçš„æƒ…å†µ
             return String.IsNullOrEmpty(joinPrefix) ? String.Concat(variablePrefix, VariableExpression.SOURCE_PREFIX_DIVIDER, fieldName) : String.Concat(variablePrefix, fieldName);
         }
 
         /// <summary>
-        /// ×é×°±äÁ¿Ãû
+        /// ç»„è£…å˜é‡å
         /// </summary>
         /// <param name="variablePrefix"></param>
         /// <param name="fieldName"></param>
@@ -197,7 +197,7 @@ namespace Ea.Expressive
                 return fieldName;
             }
 
-            // ´¦Àí¹ØÏµÇ°×ºÎª¿ÕµÄÇé¿ö
+            // å¤„ç†å…³ç³»å‰ç¼€ä¸ºç©ºçš„æƒ…å†µ
             if (variablePrefix[variablePrefix.Length - 1] != VariableExpression.JOIN_PREFIX_END_CHAR)
             {
                 return string.Concat(variablePrefix, VariableExpression.SOURCE_PREFIX_DIVIDER, fieldName);
@@ -243,15 +243,15 @@ namespace Ea.Expressive
             }
         }
 
-        #region ·Ö¸î±äÁ¿ÃûÎªÊı¾İÔ´Ç°×º¡¢¹ØÏµÇ°×ººÍÏîÃû
+        #region åˆ†å‰²å˜é‡åä¸ºæ•°æ®æºå‰ç¼€ã€å…³ç³»å‰ç¼€å’Œé¡¹å
 
         /// <summary>
-        /// ·Ö¸î±äÁ¿ÃûÎªÊı¾İÔ´Ç°×º¡¢¹ØÏµÇ°×ººÍÏîÃû
+        /// åˆ†å‰²å˜é‡åä¸ºæ•°æ®æºå‰ç¼€ã€å…³ç³»å‰ç¼€å’Œé¡¹å
         /// </summary>
-        /// <param name="variableName">±äÁ¿Ãû</param>
-        /// <param name="sourcePrefix">Êı¾İÔ´Ç°×º</param>
-        /// <param name="joinPrefix">¹ØÁªÇ°×º</param>
-        /// <param name="fieldName">×Ö¶ÎÃû</param>
+        /// <param name="variableName">å˜é‡å</param>
+        /// <param name="sourcePrefix">æ•°æ®æºå‰ç¼€</param>
+        /// <param name="joinPrefix">å…³è”å‰ç¼€</param>
+        /// <param name="fieldName">å­—æ®µå</param>
         public static void Split(string variableName, out string sourcePrefix, out string joinPrefix, out string fieldName)
         {
             ArgumentValidation.CheckEmpty(variableName, nameof(variableName));
@@ -259,34 +259,34 @@ namespace Ea.Expressive
             sourcePrefix = String.Empty;
             joinPrefix = String.Empty;
 
-            // ²éÕÒ[µÄÎ»ÖÃ
+            // æŸ¥æ‰¾[çš„ä½ç½®
             int bracketIndex = variableName.IndexOf(VariableExpression.JOIN_PREFIX_BEGIN_CHAR);
             if (bracketIndex < 0)
             {
-                // ÕÒ²»µ½Ê±²éÕÒ:µÄÎ»ÖÃ£¬[ºÍ:¶¼¿ÉÒÔÓÃÓÚ·Ö¸ôÊı¾İÔ´Ç°×º
+                // æ‰¾ä¸åˆ°æ—¶æŸ¥æ‰¾:çš„ä½ç½®ï¼Œ[å’Œ:éƒ½å¯ä»¥ç”¨äºåˆ†éš”æ•°æ®æºå‰ç¼€
                 int colonIndex = variableName.IndexOf(VariableExpression.SOURCE_PREFIX_DIVIDER_CHAR);
                 if (colonIndex < 0)
                 {
-                    // ĞÎÈçxxxxµÄ£¬Ö»ÓĞÏîÃû
+                    // å½¢å¦‚xxxxçš„ï¼Œåªæœ‰é¡¹å
                     fieldName = variableName;
                 }
                 else
                 {
-                    // ĞÎÈçxxxx:yyyyµÄ£¬Ö»ÓĞÊı¾İÔ´Ç°×ººÍÏîÃû
+                    // å½¢å¦‚xxxx:yyyyçš„ï¼Œåªæœ‰æ•°æ®æºå‰ç¼€å’Œé¡¹å
                     sourcePrefix = variableName.Substring(0, colonIndex);
                     fieldName = variableName.Substring(colonIndex + 1);
                 }
             }
             else
             {
-                // ²éÕÒ¹ØÏµÇ°×º½áÊø·Ö¸ô·û]
+                // æŸ¥æ‰¾å…³ç³»å‰ç¼€ç»“æŸåˆ†éš”ç¬¦]
                 int endBracketIndex = variableName.IndexOf(VariableExpression.JOIN_PREFIX_END_CHAR);
                 if (endBracketIndex < 0)
                 {
                     throw new ArgumentException(Formatter.String(Resources.Ex_Ea_Expressive_VariableExpression_Split_VariableNameBadFormat, variableName), "variableName");
                 }
 
-                // ĞÎÈç[xxxx]yyyy»òÕßxxxx[rrrr]yyyyµÄ£¬ÍêÈ«¸ñÊ½µÄ±äÁ¿
+                // å½¢å¦‚[xxxx]yyyyæˆ–è€…xxxx[rrrr]yyyyçš„ï¼Œå®Œå…¨æ ¼å¼çš„å˜é‡
                 if (variableName[0] != VariableExpression.JOIN_PREFIX_BEGIN_CHAR)
                 {
                     sourcePrefix = variableName.Substring(0, bracketIndex);
@@ -297,7 +297,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ·Ö¸î±äÁ¿Ç°×ºÎªÊı¾İÔ´Ç°×ººÍ¹ØÏµÇ°×º
+        /// åˆ†å‰²å˜é‡å‰ç¼€ä¸ºæ•°æ®æºå‰ç¼€å’Œå…³ç³»å‰ç¼€
         /// </summary>
         /// <param name="variablePrefix"></param>
         /// <param name="sourcePrefix"></param>
@@ -317,19 +317,19 @@ namespace Ea.Expressive
             int bracketIndex = variablePrefix.IndexOf(VariableExpression.JOIN_PREFIX_BEGIN_CHAR);
             if (bracketIndex < 0)
             {
-                // ĞÎÈçxxxxµÄ£¬Ö»ÓĞÊı¾İÔ´Ç°×º
+                // å½¢å¦‚xxxxçš„ï¼Œåªæœ‰æ•°æ®æºå‰ç¼€
                 sourcePrefix = variablePrefix;
             }
             else
             {
                 if (bracketIndex == 0)
                 {
-                    // ĞÎÈç[yyyy]µÄ£¬Ö»ÓĞ¹ØÏµÇ°×º
+                    // å½¢å¦‚[yyyy]çš„ï¼Œåªæœ‰å…³ç³»å‰ç¼€
                     joinPrefix = variablePrefix.Substring(1, variablePrefix.Length - 2);
                 }
                 else
                 {
-                    // ĞÎÈçxxxx[yyyy]µÄ£¬¼ÈÓĞÊı¾İÔ´Ç°×º£¬ÓÖÓĞ¹ØÏµÇ°×º
+                    // å½¢å¦‚xxxx[yyyy]çš„ï¼Œæ—¢æœ‰æ•°æ®æºå‰ç¼€ï¼Œåˆæœ‰å…³ç³»å‰ç¼€
                     sourcePrefix = variablePrefix.Substring(0, bracketIndex);
                     joinPrefix = variablePrefix.Substring(bracketIndex + 1, variablePrefix.Length - bracketIndex - 2);
                 }

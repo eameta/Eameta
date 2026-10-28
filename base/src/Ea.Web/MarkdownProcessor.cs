@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,18 +13,11 @@ using Ea.Data.FileStoring;
 using Ea.Net;
 using Ea.Web.Configuration;
 using Ea.Web.Data.File;
-using Markdig;
-using Markdig.Renderers.Normalize;
-using Markdig.Syntax;
-using Markdig.Syntax.Inlines;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Reflection.Metadata;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 
 namespace Ea.Web
 {
@@ -73,22 +66,9 @@ namespace Ea.Web
             this.httpRequest = httpRequest;
             this.local = local;
             pathBase = httpRequest?.PathBase ?? string.Empty;
-            bentitySpec = BentitySpec.Get<BentityFileBentitySpec>(runningContext);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="content"></param>
-        /// <returns></returns>
-        private static string FixMarkdownOutput(string content)
-        {
-            if (string.IsNullOrEmpty(content))
-                return content;
-
-            // 移除末尾的链接定义残留
-            content = Regex.Replace(content, @"\s*\[\s*[^\]]*\s*\]\s*:\s*$", "", RegexOptions.Multiline);
-            return content.TrimEnd();
+            bentitySpec = runningContext.Kernel.Status == KernelStatus.Normal
+                ? BentitySpec.Get<BentityFileBentitySpec>(runningContext)
+                : null;
         }
 
         /// <summary>
@@ -102,15 +82,29 @@ namespace Ea.Web
             // 链接 [text](url)
             markdown = Regex.Replace(
                 markdown,
-                @"\[(?<text>[^\]]*)\]\((?<url>[^)]+)\)",
-                m => $"[{m.Groups["text"].Value}]({urlHandler(m.Groups["url"].Value)})",
+                @"\[(?<text>[^\]]*)\]\((?<url>[^""\s)]+)(?:\s+""(?<title>[^""]*)"")?\)",
+                m =>
+                {
+                    string text = m.Groups["text"].Value;
+                    string rawUrl = m.Groups["url"].Value;
+                    string newUrl = urlHandler(rawUrl);
+                    string titlePart = m.Groups["title"].Success ? $" \"{m.Groups["title"].Value}\"" : string.Empty;
+                    return $"[{text}]({newUrl}{titlePart})";
+                },
                 RegexOptions.Compiled);
 
             // 图片 ![alt](url)
             markdown = Regex.Replace(
                 markdown,
-                @"!\[(?<alt>[^\]]*)\]\((?<url>[^)]+)\)",
-                m => $"![{m.Groups["alt"].Value}]({urlHandler(m.Groups["url"].Value)})",
+                @"!\[(?<alt>[^\]]*)\]\((?<url>[^""\s)]+)(?:\s+""(?<title>[^""]*)"")?\)",
+                m =>
+                {
+                    string alt = m.Groups["alt"].Value;
+                    string rawUrl = m.Groups["url"].Value;
+                    string newUrl = urlHandler(rawUrl);
+                    string titlePart = m.Groups["title"].Success ? $" \"{m.Groups["title"].Value}\"" : string.Empty;
+                    return $"![{alt}]({newUrl}{titlePart})";
+                },
                 RegexOptions.Compiled);
 
             return markdown;
@@ -272,6 +266,12 @@ namespace Ea.Web
             /// <returns></returns>
             private bool TryGetAttachment(Comb id, out Edata attachment)
             {
+                if (bentitySpec == null)
+                {
+                    attachment = null;
+                    return false;
+                }
+
                 DataKey dataKey = new DataKey(bentitySpec.Bentity.Entity.Sn, id);
                 if (inquiry != null)
                 {
@@ -296,8 +296,7 @@ namespace Ea.Web
                     // 符合条件，按本地附件处理
                     SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder(relativeUrl);
                     Comb attachmentId = urlBuilder.Get<Comb>(runningContext.Kernel, FileGet.PARAM_DATA_ID);
-                    Edata attachment;
-                    if (TryGetAttachment(attachmentId, out attachment))
+                    if (TryGetAttachment(attachmentId, out Edata attachment))
                     {
                         return FileGet.CreateUrl(runningContext, attachment, local: local).ToAbsoluteUrl(runningContext, pathBase);
                     }

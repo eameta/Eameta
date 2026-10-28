@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,7 +20,7 @@ using System.Xml;
 namespace Ea.Xml
 {
     /// <summary>
-    /// XML·´ĞòÁĞ»¯Æ÷
+    /// XMLååºåˆ—åŒ–å™¨
     /// </summary>
     public sealed class XmlDeserializer
     {
@@ -32,7 +32,7 @@ namespace Ea.Xml
         private readonly List<Exception> exceptions = new List<Exception>();
 
         /// <summary>
-        /// XML·´ĞòÁĞ»¯Æ÷
+        /// XMLååºåˆ—åŒ–å™¨
         /// </summary>
         /// <param name="classPool"></param>
         public XmlDeserializer(XmlClassPool classPool)
@@ -43,7 +43,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// XML·´ĞòÁĞ»¯Æ÷
+        /// XMLååºåˆ—åŒ–å™¨
         /// </summary>
         /// <param name="classPool"></param>
         /// <param name="options"></param>
@@ -125,13 +125,13 @@ namespace Ea.Xml
             }
             catch (Exception ex)
             {
-                Logger.Error($"Xml·´ĞòÁĞ»¯Òì³££º{xml}", ex);
+                Logger.Error($"Xmlååºåˆ—åŒ–å¼‚å¸¸ï¼š{xml}", ex);
                 throw;
             }
         }
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯
+        /// ååºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="xml"></param>
@@ -146,13 +146,13 @@ namespace Ea.Xml
             }
             catch(Exception ex)
             {
-                Logger.Error($"Xml·´ĞòÁĞ»¯Òì³££º{xml}", ex);
+                Logger.Error($"Xmlååºåˆ—åŒ–å¼‚å¸¸ï¼š{xml}", ex);
                 throw;
             }
         }
 
         /// <summary>
-        /// ÒÆ³ıUTF-8 BOM
+        /// ç§»é™¤UTF-8 BOM
         /// </summary>
         /// <param name="xml"></param>
         /// <returns></returns>
@@ -161,21 +161,21 @@ namespace Ea.Xml
             if (string.IsNullOrEmpty(xml))
                 return xml;
 
-            // ÒÆ³ı UTF-8 BOM£¨Èç¹û´æÔÚ£©
-            // ×¢Òâ£ºÕâÀï²»ÄÜÓÃxml.StartsWith("\uFEFF")À´ÅĞ¶Ï£¬ÒòÎªÔÚÄ¬ÈÏµÄÖĞÎÄ»·¾³ÖĞ\uFEFF±»ÊÓÎª¡°¿ÉºöÂÔµÄ¸ñÊ½×Ö·û¡±
-            // ÓÃxml.StartsWith("\uFEFF", StringComparison.Ordinal)ĞòÊı´Ê·½Ê½¿ÉÒÔµÃµ½ÕıÈ·½á¹û¡£
-            // »ñÈ¡Ö±½ÓÓÃ×Ö·û±È½ÏÒ²¿ÉÒÔ¡£
+            // ç§»é™¤ UTF-8 BOMï¼ˆå¦‚æœå­˜åœ¨ï¼‰
+            // æ³¨æ„ï¼šè¿™é‡Œä¸èƒ½ç”¨xml.StartsWith("\uFEFF")æ¥åˆ¤æ–­ï¼Œå› ä¸ºåœ¨é»˜è®¤çš„ä¸­æ–‡ç¯å¢ƒä¸­\uFEFFè¢«è§†ä¸ºâ€œå¯å¿½ç•¥çš„æ ¼å¼å­—ç¬¦â€
+            // ç”¨xml.StartsWith("\uFEFF", StringComparison.Ordinal)åºæ•°è¯æ–¹å¼å¯ä»¥å¾—åˆ°æ­£ç¡®ç»“æœã€‚
+            // è·å–ç›´æ¥ç”¨å­—ç¬¦æ¯”è¾ƒä¹Ÿå¯ä»¥ã€‚
             if (xml[0] == '\uFEFF') // Unicode BOM as char
                 xml = xml.Substring(1);
 
             return xml;
 
-            // »òÕß¸üÍ¨ÓÃ£ºÒÆ³ı³£¼û¿Õ°××Ö·û£¨°üÀ¨Áã¿í¿Õ¸ñµÈ£©
+            // æˆ–è€…æ›´é€šç”¨ï¼šç§»é™¤å¸¸è§ç©ºç™½å­—ç¬¦ï¼ˆåŒ…æ‹¬é›¶å®½ç©ºæ ¼ç­‰ï¼‰
             //.Trim('\0', '\uFEFF', ' ', '\r', '\n', '\t');
         }
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯
+        /// ååºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="xmlReader"></param>
@@ -188,7 +188,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯£¨¸ù¶ÔÏóÒÑ´´½¨£©
+        /// ååºåˆ—åŒ–ï¼ˆæ ¹å¯¹è±¡å·²åˆ›å»ºï¼‰
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="xmlReader"></param>
@@ -218,7 +218,7 @@ namespace Ea.Xml
                 }
             } while (xmlReader.Read());
 
-            // ¸ù¾İXmlÉÏÉùÃ÷µÄÊı¾İÀàĞÍIdÀ´»ñÈ¡ÀàĞÍ¶ÔÓ¦µÄXmlClass
+            // æ ¹æ®Xmlä¸Šå£°æ˜çš„æ•°æ®ç±»å‹Idæ¥è·å–ç±»å‹å¯¹åº”çš„XmlClass
             XmlClass xmlClass;
             try
             {
@@ -232,7 +232,7 @@ namespace Ea.Xml
             }
             catch (Exception ex)
             {
-                throw new XmlException(String.Format("ÎŞ·¨·ÖÎöXml±êÇ©{0}µÄ·´ĞòÁĞ»¯ÀàĞÍ", xmlReader.Name), ex);
+                throw new XmlException(String.Format("æ— æ³•åˆ†æXmlæ ‡ç­¾{0}çš„ååºåˆ—åŒ–ç±»å‹", xmlReader.Name), ex);
             }
 
             Stack<object> deserializeStack = new Stack<object>();
@@ -279,7 +279,7 @@ namespace Ea.Xml
 
             XmlClass xmlClass = classPool.Get(instance.GetType());
 
-            // ÑéÖ¤ÊµÀıÀàĞÍÓëXmlÉÏÉùÃ÷µÄÊı¾İÀàĞÍÊÇ·ñÒ»ÖÂ
+            // éªŒè¯å®ä¾‹ç±»å‹ä¸Xmlä¸Šå£°æ˜çš„æ•°æ®ç±»å‹æ˜¯å¦ä¸€è‡´
             string typeIdString = xmlReader.GetAttribute(XmlClass.PROPERTY_TYPE_ID);
             if (typeIdString == null)
             {

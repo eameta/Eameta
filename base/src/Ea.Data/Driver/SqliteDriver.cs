@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -40,8 +40,34 @@ namespace Ea.Data.Driver
             DbTypeRegistry.Register(DbType.Single, new DriverDbType("SINGLE"));
             DbTypeRegistry.RegisterLengthBased(DbType.String, new DriverDbType("NVARCHAR", StringType.UNDER_LOB_MAX), StringType.UNDER_LOB_MAX);
             DbTypeRegistry.RegisterLengthBased(DbType.String, new DriverDbType("TEXT", true), Int32.MaxValue);
+            DbTypeRegistry.Register(DbType.Date, new DriverDbType("DATETIME"));
             DbTypeRegistry.Register(DbType.DateTime, new DriverDbType("DATETIME"));
+            DbTypeRegistry.Register(DbType.DateTime2, new DriverDbType("DATETIME"));
+            DbTypeRegistry.Register(DbType.Time, new DriverDbType("DATETIME"));
+            // SQLite 没有时区类型，DateTimeOffset 与 DateTime 同列型，统一按 UTC 墙钟时间存放
+            DbTypeRegistry.Register(DbType.DateTimeOffset, new DriverDbType("DATETIME"));
             DbTypeRegistry.Register(DbType.Boolean, new DriverDbType("BOOLEAN"));
+        }
+
+        /// <summary>
+        /// 处理数据参数。System.Data.SQLite 不认识 DbType.DateTime2 / Date / Time / DateTimeOffset，会退化为按区域格式字符串绑定，
+        /// 导致读回时无法按 DATETIME 列解析；故统一映射为 DbType.DateTime（列声明为 DATETIME），由适配器负责 CLR 类型转换。
+        /// </summary>
+        /// <param name="dbDataParameter"></param>
+        /// <param name="dataType"></param>
+        protected override void ProcessDbDataParameter(IDbDataParameter dbDataParameter, DataType dataType)
+        {
+            base.ProcessDbDataParameter(dbDataParameter, dataType);
+
+            switch (dbDataParameter.DbType)
+            {
+                case DbType.DateTime2:
+                case DbType.Date:
+                case DbType.Time:
+                case DbType.DateTimeOffset:
+                    dbDataParameter.DbType = DbType.DateTime;
+                    break;
+            }
         }
 
         #region Comb特殊处理（主要是作为主键的排序问题）
@@ -317,6 +343,21 @@ namespace Ea.Data.Driver
         /// 
         /// </summary>
         public override bool IsSupportDropColumn => false;
+
+        /// <summary>
+        /// 生成删除列语句。
+        /// SQLite 不支持删除列（<see cref="IsSupportDropColumn"/> 为 false）：架构同步会改用
+        /// 「新建表 + 复制数据 + 删除旧表」的方式（见 SchemaTableDifference），不应走到这里。
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <param name="column"></param>
+        /// <param name="defaultSchema"></param>
+        /// <returns></returns>
+        /// <exception cref="NotSupportedException"></exception>
+        public override SqlString BuildDropColumnSqlString(string tableName, SchemaColumn column, string defaultSchema)
+        {
+            throw new NotSupportedException();
+        }
 
         /// <summary>
         /// 

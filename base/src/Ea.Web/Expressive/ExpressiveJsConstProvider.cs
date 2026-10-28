@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,17 +39,17 @@ namespace Ea.Web.Expressive
         /// <param name="runningContext"></param>
         /// <param name="httpRequest"></param>
         /// <returns></returns>
-        public JsonDictionary Create(IRunningContext runningContext, HttpRequest httpRequest)
+        public JsonObject Create(IRunningContext runningContext, HttpRequest httpRequest)
         {
             Kernel kernel = runningContext.Kernel;
-            JsonDictionary dictionary = new JsonDictionary();
+            JsonObject dictionary = new JsonObject();
 
             // 条件表达式信息获取页面
-            dictionary.Add("logicalBentityInfoUrl", UrlBuilder.Create<ConditionEditPage.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
+            dictionary.AddValue("logicalBentityInfoUrl", UrlBuilder.Create<ConditionEditPage.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
                 // 排序表达式信息获取页面
-                .Add("ordersUrl", UrlBuilder.Create<OrdersEditPage.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
+                .AddValue("ordersUrl", UrlBuilder.Create<OrdersEditPage.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
                 // 任意表达式信息获取
-                .Add("expressionBentityInfoUrl", UrlBuilder.Create<PropertyExpressionEdit.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
+                .AddValue("expressionBentityInfoUrl", UrlBuilder.Create<PropertyExpressionEdit.GetBentityExpressionInfo>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
                 // 函数信息获取
                 .Add("functions", BuildFunctions(runningContext, httpRequest));
             
@@ -69,24 +69,24 @@ namespace Ea.Web.Expressive
             JsonArray results = new JsonArray();
             // 函数信息获取
             FunctionCategory category = FunctionCategory.Usual;
-            JsonDictionary categoryJson = null;
+            JsonObject categoryJson = null;
             foreach (FunctionInfo functionInfo in FunctionExpressionRegistry.Get(runningContext.Kernel).GetSortedInfos())
             {
                 if (category != functionInfo.Category || categoryJson == null)
                 {
                     category = functionInfo.Category;
-                    categoryJson = new JsonDictionary()
-                        .Add("displayName", kernel.Resource.GetString(category))
-                        .Add("name", category.ToString())
+                    categoryJson = new JsonObject()
+                        .AddValue("displayName", kernel.Resource.GetString(category))
+                        .AddValue("name", category.ToString())
                         .Add("funs", new JsonArray());
                     results.Add(categoryJson);
                 }
                 categoryJson.Get<JsonArray>("funs")
-                    .Add(new JsonDictionary()
-                                .Add("token", functionInfo.Token)
-                                .Add("displayName", kernel.Resource.GetString(functionInfo.Type))
-                                .Add("result", kernel.Resource.GetString(functionInfo.ResultType) ?? functionInfo.ResultType.Name)
-                                .Add("detail", MarkdownUtil.ToHtml(runningContext, httpRequest, kernel.Resource.GetDetail(functionInfo.Type))));
+                    .Add(new JsonObject()
+                                .AddValue("token", functionInfo.Token)
+                                .AddValue("displayName", kernel.Resource.GetString(functionInfo.Type))
+                                .AddValue("result", kernel.Resource.GetString(functionInfo.ResultType) ?? functionInfo.ResultType.Name)
+                                .AddValue("detail", MarkdownUtil.ToHtml(runningContext, httpRequest, kernel.Resource.GetDetail(functionInfo.Type))));
             }
             return results;
         }

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,29 +16,29 @@ using Ea.Properties;
 namespace Ea.Data
 {
     /// <summary>
-    /// ·ÖÒ³ĞÅÏ¢
+    /// åˆ†é¡µä¿¡æ¯
     /// </summary>
     [Serializable]
     [TypeAbbreviation(nameof(PagingInfo))]
     public sealed class PagingInfo
     {
-        // »ù±¾ÊôĞÔ
+        // åŸºæœ¬å±æ€§
         private readonly int index;
         private readonly int size;
         private readonly int itemCount;
         private readonly bool isInquiringItemCount;
 
-        // ¼ÆËãÊôĞÔ
+        // è®¡ç®—å±æ€§
         private readonly int number;
         private readonly int firstItemIndex;
 
         private readonly int pageItemCount;
         private readonly int count;
 
-        #region ³õÊ¼»¯
+        #region åˆå§‹åŒ–
 
         /// <summary>
-        /// ·ÖÒ³ĞÅÏ¢
+        /// åˆ†é¡µä¿¡æ¯
         /// </summary>
         public PagingInfo()
             : this(1, 0, -1)
@@ -46,7 +46,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ·ÖÒ³ĞÅÏ¢
+        /// åˆ†é¡µä¿¡æ¯
         /// </summary>
         /// <param name="size"></param>
         public PagingInfo(int size)
@@ -55,17 +55,17 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ·ÖÒ³ĞÅÏ¢
+        /// åˆ†é¡µä¿¡æ¯
         /// </summary>
         /// <param name="size"></param>
-        /// <param name="isInquiringItemCount">ÊÇ·ñ²éÑ¯×Ü¼ÇÂ¼Êı</param>
+        /// <param name="isInquiringItemCount">æ˜¯å¦æŸ¥è¯¢æ€»è®°å½•æ•°</param>
         public PagingInfo(int size, bool isInquiringItemCount)
             : this(size, 0, -1, isInquiringItemCount)
         {
         }
 
         /// <summary>
-        /// ·ÖÒ³ĞÅÏ¢
+        /// åˆ†é¡µä¿¡æ¯
         /// </summary>
         /// <param name="size"></param>
         /// <param name="index"></param>
@@ -74,7 +74,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ·ÖÒ³ĞÅÏ¢
+        /// åˆ†é¡µä¿¡æ¯
         /// </summary>
         /// <param name="size"></param>
         /// <param name="index"></param>
@@ -84,7 +84,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ·ÖÒ³ĞÅÏ¢
+        /// åˆ†é¡µä¿¡æ¯
         /// </summary>
         /// <param name="size"></param>
         /// <param name="index"></param>
@@ -102,13 +102,13 @@ namespace Ea.Data
             firstItemIndex = size * index;
             this.isInquiringItemCount = isInquiringItemCount;
 
-            // ¼ÇÂ¼ÊıĞ¡ÓÚÁã£¬ÎŞĞè¼ÌĞø¼ÆËã
+            // è®°å½•æ•°å°äºé›¶ï¼Œæ— éœ€ç»§ç»­è®¡ç®—
             if (itemCount < 0)
             {
                 return;
             }
 
-            // ¼ÇÂ¼ÊıµÈÓÚÁã£¬×ÜÒ³ÊıºÍµ±Ç°Ò³¼ÇÂ¼Êı¶¼ÎªÁã
+            // è®°å½•æ•°ç­‰äºé›¶ï¼Œæ€»é¡µæ•°å’Œå½“å‰é¡µè®°å½•æ•°éƒ½ä¸ºé›¶
             if (itemCount == 0)
             {
                 count = 0;
@@ -116,15 +116,15 @@ namespace Ea.Data
                 return;
             }
 
-            // ¼ÆËã×ÜÒ³Êı
+            // è®¡ç®—æ€»é¡µæ•°
             count = (itemCount - 1) / size + 1;
 
-            // ¹æ·¶»¯Ò³ÂëÊı¾İ
-            // µ±Ò³Âë´óÓÚµÈÓÚ1£¬ÔÚ×ÜÒ³Êı²»µÈÓÚÁãÊ±Ğ¡ÓÚµÈÓÚ×ÜÒ³Êı
+            // è§„èŒƒåŒ–é¡µç æ•°æ®
+            // å½“é¡µç å¤§äºç­‰äº1ï¼Œåœ¨æ€»é¡µæ•°ä¸ç­‰äºé›¶æ—¶å°äºç­‰äºæ€»é¡µæ•°
             if (index >= count)
             {
-                // Ò³Ë÷ÒıÊı±ØĞëĞ¡ÓÚ×ÜÒ³Êı
-                // ÕâÀïÓÃÁËÊôĞÔÖµ¸³Öµ£¬´¥·¢ÖØËã
+                // é¡µç´¢å¼•æ•°å¿…é¡»å°äºæ€»é¡µæ•°
+                // è¿™é‡Œç”¨äº†å±æ€§å€¼èµ‹å€¼ï¼Œè§¦å‘é‡ç®—
                 this.index = count - 1;
                 number = this.index + 1;
                 firstItemIndex = size * this.index;
@@ -142,10 +142,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region »ù±¾ÊôĞÔ
+        #region åŸºæœ¬å±æ€§
 
         /// <summary>
-        /// Ò³Ë÷Òı
+        /// é¡µç´¢å¼•
         /// </summary>
         public int Index
         {
@@ -163,7 +163,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ò³Âë
+        /// é¡µç 
         /// </summary>
         public int Number
         {
@@ -171,7 +171,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ã¿Ò³¼ÇÂ¼Êı
+        /// æ¯é¡µè®°å½•æ•°
         /// </summary>
         public int Size
         {
@@ -189,7 +189,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ê×¼ÇÂ¼Ë÷ÒıÊı
+        /// é¦–è®°å½•ç´¢å¼•æ•°
         /// </summary>
         public int FirstItemIndex
         {
@@ -197,7 +197,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ×Ü¼ÇÂ¼Êı
+        /// æ€»è®°å½•æ•°
         /// </summary>
         public int ItemCount
         {
@@ -205,10 +205,10 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ²éÑ¯×Ü¼ÇÂ¼Êı
+        /// æ˜¯å¦æŸ¥è¯¢æ€»è®°å½•æ•°
         /// </summary>
         /// <remarks>
-        /// ±¾ÊôĞÔÎª·ñÊ±£¬Ò²»áÓĞ¼ÇÂ¼×ÜÊı£¬µ«²¢²»Ò»¶¨×¼È·¡£ÔÚ´óÊı¾İÁ¿Ê±£¬±¾ÊôĞÔ¿ÉÄÜµ¼ÖÂĞÔÄÜÎÊÌâ£¬ÒòÎª»áÔö¼ÓÒ»¸ö²éÑ¯×Ü¼ÇÂ¼ÊıµÄ²éÑ¯¡£
+        /// æœ¬å±æ€§ä¸ºå¦æ—¶ï¼Œä¹Ÿä¼šæœ‰è®°å½•æ€»æ•°ï¼Œä½†å¹¶ä¸ä¸€å®šå‡†ç¡®ã€‚åœ¨å¤§æ•°æ®é‡æ—¶ï¼Œæœ¬å±æ€§å¯èƒ½å¯¼è‡´æ€§èƒ½é—®é¢˜ï¼Œå› ä¸ºä¼šå¢åŠ ä¸€ä¸ªæŸ¥è¯¢æ€»è®°å½•æ•°çš„æŸ¥è¯¢ã€‚
         /// </remarks>
         public bool IsInquiringItemCount
         {
@@ -238,10 +238,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ¸ß¼¶ÊôĞÔ
+        #region é«˜çº§å±æ€§
 
         /// <summary>
-        /// ×ÜÒ³Êı
+        /// æ€»é¡µæ•°
         /// </summary>
         public int Count
         {
@@ -249,7 +249,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// µ±Ç°ÊÇ·ñÎª×îºóÒ»Ò³
+        /// å½“å‰æ˜¯å¦ä¸ºæœ€åä¸€é¡µ
         /// </summary>
         public bool IsLastPage
         {
@@ -257,7 +257,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// µ±Ç°Ò³Ãæ¼ÇÂ¼Êı
+        /// å½“å‰é¡µé¢è®°å½•æ•°
         /// </summary>
         public int PageItemCount
         {
@@ -265,7 +265,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ·­µ½ÏÂÒ»Ò³
+        /// ç¿»åˆ°ä¸‹ä¸€é¡µ
         /// </summary>
         /// <returns></returns>
         public PagingInfo Next()
@@ -280,21 +280,21 @@ namespace Ea.Data
 
         #endregion
 
-        #region Ö¸¶¨ÒªÏÔÊ¾µÄÒ³ÂëÏî×ÜÊı£¬¼ÆËãÒ³ÃæÆğÊ¼·¶Î§£¨ÓÃÓÚ·ÖÒ³¿Ø¼şÏÔÊ¾£©¡£
+        #region æŒ‡å®šè¦æ˜¾ç¤ºçš„é¡µç é¡¹æ€»æ•°ï¼Œè®¡ç®—é¡µé¢èµ·å§‹èŒƒå›´ï¼ˆç”¨äºåˆ†é¡µæ§ä»¶æ˜¾ç¤ºï¼‰ã€‚
 
         /// <summary>
-        /// Ö¸¶¨ÒªÏÔÊ¾µÄÒ³ÂëÏî×ÜÊı£¬¼ÆËãÒ³ÃæÆğÊ¼·¶Î§£¨ÓÃÓÚ·ÖÒ³¿Ø¼şÏÔÊ¾£©¡£
+        /// æŒ‡å®šè¦æ˜¾ç¤ºçš„é¡µç é¡¹æ€»æ•°ï¼Œè®¡ç®—é¡µé¢èµ·å§‹èŒƒå›´ï¼ˆç”¨äºåˆ†é¡µæ§ä»¶æ˜¾ç¤ºï¼‰ã€‚
         /// </summary>
-        /// <param name="numberItemCount">Ò³ÂëÏî×ÜÊı</param>
-        /// <param name="start">ÆğÊ¼Ò³Âë</param>
-        /// <param name="end">½áÊøÒ³Âë</param>
+        /// <param name="numberItemCount">é¡µç é¡¹æ€»æ•°</param>
+        /// <param name="start">èµ·å§‹é¡µç </param>
+        /// <param name="end">ç»“æŸé¡µç </param>
         public void GetNumberRange(int numberItemCount, out int start, out int end)
         {
             numberItemCount = Math.Max(numberItemCount, 2);
 
             if (numberItemCount >= Count)
             {
-                // µ±ÏÔÊ¾Ò³ÂëÊıĞ¡ÓÚµÈÓÚ×ÜÒ³ÊıÊ±
+                // å½“æ˜¾ç¤ºé¡µç æ•°å°äºç­‰äºæ€»é¡µæ•°æ—¶
                 start = 1;
                 end = Count;
             }
@@ -312,7 +312,7 @@ namespace Ea.Data
                     end = Count;
                 }
 
-                // ´¦Àíµ±Ç°Ò³Ãæ´¦ÓÚ×îºó¼¸Ò³µÄÇé¿ö£¬ÕâÊ±ºòÓ¦µ÷Õû¿ªÊ¼Î»ÖÃ
+                // å¤„ç†å½“å‰é¡µé¢å¤„äºæœ€åå‡ é¡µçš„æƒ…å†µï¼Œè¿™æ—¶å€™åº”è°ƒæ•´å¼€å§‹ä½ç½®
                 /*
                 if ((end - start) < numberItemCount)
                 {
@@ -328,7 +328,7 @@ namespace Ea.Data
         #endregion
 
         /// <summary>
-        /// »ñÈ¡µ±Ç°·ÖÒ³¶ÎÄÚµÄ¼¯ºÏ
+        /// è·å–å½“å‰åˆ†é¡µæ®µå†…çš„é›†åˆ
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="all"></param>
@@ -353,7 +353,7 @@ namespace Ea.Data
             return new WritablePagingInfo(this);
         }
 
-        #region ¸ñÊ½»¯
+        #region æ ¼å¼åŒ–
 
         /// <summary>
         /// 
@@ -375,10 +375,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region ·ÖÒ³·½·¨
+        #region åˆ†é¡µæ–¹æ³•
 
         /// <summary>
-        /// ·ÖÒ³·½Ê½Ö´ĞĞ´«Èë·½·¨
+        /// åˆ†é¡µæ–¹å¼æ‰§è¡Œä¼ å…¥æ–¹æ³•
         /// </summary>
         /// <param name="pageSize"></param>
         /// <param name="handler"></param>

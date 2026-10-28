@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -163,7 +163,7 @@ namespace Ea.Web.UI
             {
                 IsShowClientId = true;
                 JavascriptBuilder js = new JavascriptBuilder("new Viewer(").JQuery(this).Append(".get(0)")
-                    .Comma(new JsonDictionary().Add("url", "data-original")).Append(");");
+                    .Comma(new JsonObject().AddValue("url", "data-original")).Append(");");
                 Script.RegisterAfterJs(js);
             }
         }
@@ -180,7 +180,7 @@ namespace Ea.Web.UI
             {
                 if (NullImageType != NullImageType.None)
                 {
-                    value.Add(HtmlAttribute.Src, WebUtil.BuildSvgInline(CreateNullImageSvg()));
+                    value.Add(HtmlAttribute.Src, CreateNullImageUrl());
                 }
             }
             else
@@ -233,10 +233,19 @@ namespace Ea.Web.UI
         #region 空图-可以为文字或头像
 
         /// <summary>
+        /// 生成空图片的地址（内联 SVG，可用于图片地址或背景地址）
+        /// </summary>
+        /// <returns></returns>
+        protected internal string CreateNullImageUrl()
+        {
+            return WebUtil.BuildSvgInline(CreateNullImageSvg());
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        private string CreateNullImageSvg()
+        protected string CreateNullImageSvg()
         {
             switch (NullImageType)
             {

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -151,12 +151,12 @@ namespace Ea.Data
         {
             Debug.Assert(type != null);
 
-            if (resource.Mapping != null)
+            if (resource.Mapping != null
+                && resource.Mapping.Items.TryGetByMappedContainerKey(containerKey, out DataItemResourceMapping dirm))
             {
-                DataItemResourceMapping dirm = resource.Mapping.Items.GetByMappedContainerKey(containerKey);
                 if (parent == null)
                 {
-                    throw new DataContextException($"控件{resource.DebugInfo}({resource.OwnerId})缺少必须的上级数据上下文。");
+                    throw new DataContextException(Formatter.String(Resources.Ex_Ea_Data_DataContext_MissingParentDataContext, resource.DebugInfo, resource.OwnerId));
                 }
                 return parent.InternalGet(type, dirm.ItemKey, dirm.ContainerKey);
             }
@@ -412,7 +412,7 @@ namespace Ea.Data
                 {
                     if (parent == null)
                     {
-                        throw new DataContextException($"控件{resource.DebugInfo}({resource.OwnerId})缺少必须的上级数据上下文。");
+                        throw new DataContextException(Formatter.String(Resources.Ex_Ea_Data_DataContext_MissingParentDataContext, resource.DebugInfo, resource.OwnerId));
                     }
                     return parent.InternalContains(type, dirm.ItemKey, dirm.ContainerKey);
                 }
@@ -589,12 +589,12 @@ namespace Ea.Data
             Debug.AssertIsNotNull(type);
             Debug.AssertIsNotNull(containerKey);
 #endif
-            if (resource.Mapping != null && resource.Mapping.MultiItems.Count > 0)
+            if (resource.Mapping != null && resource.Mapping.MultiItems.Count > 0
+                && resource.Mapping.MultiItems.TryGetByMappedContainerKey(containerKey, out DataItemResourceMapping dirm))
             {
-                DataItemResourceMapping dirm = resource.Mapping.MultiItems.GetByMappedContainerKey(containerKey);
                 if (parent == null)
                 {
-                    throw new DataContextException($"控件{resource.DebugInfo}({resource.OwnerId})缺少必须的上级数据上下文。");
+                    throw new DataContextException(Formatter.String(Resources.Ex_Ea_Data_DataContext_MissingParentDataContext, resource.DebugInfo, resource.OwnerId));
                 }
                 return parent.InternalGetMultiItem(type, dirm.ItemKey, dirm.ContainerKey);
             }
@@ -635,7 +635,7 @@ namespace Ea.Data
                 {
                     if (parent == null)
                     {
-                        throw new DataContextException($"控件{resource.DebugInfo}({resource.OwnerId})缺少必须的上级数据上下文。");
+                        throw new DataContextException(Formatter.String(Resources.Ex_Ea_Data_DataContext_MissingParentDataContext, resource.DebugInfo, resource.OwnerId));
                     }
                     return parent.InternalTryGet(dirm.ContainerKey, index, out value);
                 }
@@ -672,7 +672,7 @@ namespace Ea.Data
         /// <returns></returns>
         public bool ContainsMulti<T>()
         {
-            return InternalContainsMulti(typeof (T), string.Empty, string.Empty);
+            return InternalContainsMulti(typeof (T), string.Empty, DataItemResource.BuildContainerKey(typeof (T), string.Empty));
         }
 
         /// <summary>
@@ -684,7 +684,7 @@ namespace Ea.Data
         public bool ContainsMulti(Type type, string itemKey)
         {
             ArgumentValidation.CheckNull(nameof(type), type);
-            return InternalContainsMulti(type, itemKey, string.Empty);
+            return InternalContainsMulti(type, itemKey ?? string.Empty, DataItemResource.BuildContainerKey(type, itemKey));
         }
 
         /// <summary>
@@ -703,6 +703,10 @@ namespace Ea.Data
             {
                 if (resource.Mapping.MultiItems.TryGetByMappedItemKey(type, itemKey, out DataItemResourceMapping dirm))
                 {
+                    if (parent == null)
+                    {
+                        throw new DataContextException(Formatter.String(Resources.Ex_Ea_Data_DataContext_MissingParentDataContext, resource.DebugInfo, resource.OwnerId));
+                    }
                     return parent.InternalContainsMulti(type, dirm.ItemKey, dirm.ContainerKey);
                 }
             }
@@ -735,6 +739,10 @@ namespace Ea.Data
         {
             if (resource.Mapping != null && resource.Mapping.MultiItems.Count > 0)
             {
+                if (parent == null)
+                {
+                    throw new DataContextException(Formatter.String(Resources.Ex_Ea_Data_DataContext_MissingParentDataContext, resource.DebugInfo, resource.OwnerId));
+                }
                 return parent.CountMulti();
             }
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,7 +20,7 @@ namespace Ea.Web.Data.Field
     /// <summary>
     /// 
     /// </summary>
-    [DataControlDescription(DataControlTargets.Edit, typeof(BooleanBfield))]
+    [DataControlDescription(DataControlTargets.Edit, typeof(AbstractBooleanBfield))]
     [ControlTag(ControlTag.Field, nameof(BfieldControlTag.Boolean))]
     [XmlSerializable(IgnoreProperties = new string[]{ nameof(Controls) })]
     [GuidAttribute("86f36c03-133e-4d90-bdc9-ac9e5103504f")] //036cf3863e13904dbdc9ac9e5103504f
@@ -31,7 +31,7 @@ namespace Ea.Web.Data.Field
         private readonly HtmlInputRadio falseRadio;
         private readonly HtmlLabel falseLabel;
 
-        private BooleanBfield bfield;
+        private AbstractBooleanBfield bfield;
 
         /// <summary>
         /// 
@@ -93,9 +93,9 @@ namespace Ea.Web.Data.Field
         /// <summary>
         /// 
         /// </summary>
-        private BooleanBfield Bfield
+        private AbstractBooleanBfield Bfield
         {
-            get { return bfield ??= (BooleanBfield)GetBentity(EntityName).Get(BfieldName); }
+            get { return bfield ??= (AbstractBooleanBfield)GetBentity(EntityName).Get(BfieldName); }
         }
 
         /// <summary>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -118,332 +118,332 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Ex_Ea_ActuatorFactoryManager_ActuatorFactoryIsExisted" xml:space="preserve">
-    <value>无法注册执行器工厂类“{0}”，已存在执行器类型为“{0}”的执行器工厂。</value>
+    <value>Failed to register the actuator factory class "{0}" because an actuator factory for actuator type "{0}" already exists.</value>
   </data>
   <data name="Ex_Ea_ActuatorFactoryManager_ActuatorFactoryNotFound" xml:space="preserve">
-    <value>找不到执行器类型为“{0}”的执行器工厂。</value>
+    <value>No actuator factory for actuator type "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_Extensive_ExtensionFinder_AddinReflectionTypeLoadException" xml:space="preserve">
-    <value>在反射插件“{0}”的所有类型时发生异常。
+    <value>An error occurred while reflecting over all types of addin "{0}".
 {1}</value>
   </data>
   <data name="Ex_Ea_CommandProfileManager_NotFound" xml:space="preserve">
-    <value>类型“{0}”不是命令类型，不能进行命令剖析。</value>
+    <value>Type "{0}" is not a command type, so command profiling cannot be performed.</value>
   </data>
   <data name="Ex_Ea_CUtil_First__IsEmpty" xml:space="preserve">
-    <value>集合为空，无法获取第一个成员。</value>
+    <value>The collection is empty, so the first member cannot be obtained.</value>
   </data>
   <data name="Ex_Ea_CUtil_Last__IsEmpty" xml:space="preserve">
-    <value>集合为空，无法获取最后一个成员。</value>
+    <value>The collection is empty, so the last member cannot be obtained.</value>
   </data>
   <data name="Ex_Ea_Data_DataContext_ItemInvalidCast" xml:space="preserve">
-    <value>转换键值为“{0}”的数据项的类型“{1}”为“{2}”时发生异常。</value>
+    <value>An error occurred while casting the data item with key "{0}" from type "{1}" to "{2}".</value>
   </data>
   <data name="Ex_Ea_Data_DataContext_ItemNotFound" xml:space="preserve">
-    <value>找不到类型“{0}”，键值为“{1}”的数据项。</value>
+    <value>No data item of type "{0}" with key "{1}" was found.</value>
   </data>
   <data name="Ex_Ea_Data_DataContext_MultiItemNotFound" xml:space="preserve">
-    <value>找不到键值为“{0}”的多数据项。</value>
+    <value>No multi data item with key "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_DataKey_InvalidFormat" xml:space="preserve">
-    <value>“{0}”不是正确的数据标识格式。</value>
+    <value>"{0}" is not a valid data key format.</value>
   </data>
   <data name="Ex_Ea_Emit_EvalStatementParser_MethodNotFound" xml:space="preserve">
-    <value>在类型“{0}”中找不到名称为“{1}”的函数。</value>
+    <value>No function named "{1}" was found in type "{0}".</value>
   </data>
   <data name="Ex_Ea_Format_String__FormatError" xml:space="preserve">
-    <value>格式字符串“{0}”错误，不支持{1}个参数的格式化。</value>
+    <value>The format string "{0}" is invalid; formatting with {1} arguments is not supported.</value>
   </data>
   <data name="Ex_Ea_Kernel_Create_CircularReference" xml:space="preserve">
-    <value>内核初始化时发生循环调用错误。</value>
+    <value>A circular reference error occurred while initializing the kernel.</value>
   </data>
   <data name="Ex_Ea_Meta_MetaStorageManager_NoneStoreType" xml:space="preserve">
-    <value>空存储类型不对应任何存储器。</value>
+    <value>The empty storage type does not correspond to any storage.</value>
   </data>
   <data name="Ex_Ea_MetaUtil_StoreTypeCannotConvertToMetaModelSource" xml:space="preserve">
-    <value>存储类型“{0}”无法对应任何元模型来源。</value>
+    <value>The storage type "{0}" cannot correspond to any meta-model source.</value>
   </data>
   <data name="Ex_Ea_Meta_MetaStorageManager_UnexceptedStoreType" xml:space="preserve">
-    <value>存储类型“{0}”不对应任何存储器。</value>
+    <value>The storage type "{0}" does not correspond to any storage.</value>
   </data>
   <data name="Ex_Ea_Data_Graphic_NodeCollection__G_NodeIsExisted" xml:space="preserve">
-    <value>已存在键值为“{0}”的节点。</value>
+    <value>A node with key "{0}" already exists.</value>
   </data>
   <data name="Ex_Ea_Extensive_AddinDetector_NodeIsExisted" xml:space="preserve">
-    <value>标识为{0}（路径为{1}）的插件与已有插件（路径为{2}）的标识相同，发生冲突。</value>
+    <value>The addin with ID {0} (path {1}) has the same ID as an existing addin (path {2}), causing a conflict.</value>
   </data>
   <data name="Ex_Ea_Extensive_AddinDetector_NotFoundDependent" xml:space="preserve">
-    <value>插件{0}的依赖插件（标识为{1}）不存在。</value>
+    <value>The dependent addin (ID {1}) of addin {0} does not exist.</value>
   </data>
   <data name="Ex_Ea_Meta_MetaItem_ContentLazyLoading" xml:space="preserve">
-    <value>元数据“{0}”的内容为延迟加载，不允许直接读取内容。</value>
+    <value>The content of metadata "{0}" is lazy-loaded and cannot be read directly.</value>
   </data>
   <data name="Ex_Ea_Globalization_ResourceManager_NotFound" xml:space="preserve">
-    <value>程序集“{0}”没有资源管理器。</value>
+    <value>Assembly "{0}" has no resource manager.</value>
   </data>
   <data name="Ex_Ea_Data_DataContext_CannotCountMulti" xml:space="preserve">
-    <value>找不到多数据项，无法对多数据项进行计数。</value>
+    <value>No multi data item was found, so multi data items cannot be counted.</value>
   </data>
   <data name="Ex_Ea_Extensive_ProductFactory_ProductNotFound" xml:space="preserve">
-    <value>找不到标识为“{0}”的产品类型（扩展点为：{1}）。</value>
+    <value>No product type with ID "{0}" was found (extension point: {1}).</value>
   </data>
   <data name="Enum_Ea_UsualText_Add" xml:space="preserve">
-    <value>新增</value>
+    <value>Add</value>
   </data>
   <data name="Enum_Ea_UsualText_Delete" xml:space="preserve">
-    <value>删除</value>
+    <value>Delete</value>
   </data>
   <data name="Enum_Ea_UsualText_Modify" xml:space="preserve">
-    <value>修改</value>
+    <value>Modify</value>
   </data>
   <data name="Enum_Ea_UsualText_Save" xml:space="preserve">
-    <value>保存</value>
+    <value>Save</value>
   </data>
   <data name="Ex_Ea_Xml_XmlClassPool_NotFoundByType" xml:space="preserve">
-    <value>找不到类型{0}的Xml序列化分析器。</value>
+    <value>No Xml serializer for type {0} was found.</value>
   </data>
   <data name="Enum_Ea_UsualText_Detail" xml:space="preserve">
-    <value>详情</value>
+    <value>Details</value>
   </data>
   <data name="Enum_Ea_UsualText_Profile" xml:space="preserve">
-    <value>基本信息</value>
+    <value>Basic Information</value>
   </data>
   <data name="Enum_Ea_UsualText_Length" xml:space="preserve">
-    <value>长度</value>
+    <value>Length</value>
   </data>
   <data name="Enum_Ea_UsualText_Type" xml:space="preserve">
-    <value>类型</value>
+    <value>Type</value>
   </data>
   <data name="Enum_Ea_UsualText_DesignPrompt" xml:space="preserve">
-    <value>设计提示</value>
+    <value>Design Tip</value>
   </data>
   <data name="Enum_Ea_UsualText_DisplayName" xml:space="preserve">
-    <value>显示名</value>
+    <value>Display Name</value>
   </data>
   <data name="Enum_Ea_UsualText_Culture" xml:space="preserve">
-    <value>文化区域</value>
+    <value>Culture</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_Content" xml:space="preserve">
-    <value>元数据内容</value>
+    <value>Metadata Content</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_Cultures" xml:space="preserve">
-    <value>文化区域资源集</value>
+    <value>Culture Resource Set</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_Hash" xml:space="preserve">
-    <value>内容HASH</value>
+    <value>Content HASH</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_Id" xml:space="preserve">
-    <value>元数据标识</value>
+    <value>Metadata ID</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_LCID" xml:space="preserve">
-    <value>文化区域</value>
+    <value>Culture</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_Path" xml:space="preserve">
-    <value>元数据路径</value>
+    <value>Metadata Path</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_Version" xml:space="preserve">
-    <value>版本</value>
+    <value>Version</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_Length" xml:space="preserve">
-    <value>内容长度</value>
+    <value>Content Length</value>
   </data>
   <data name="Ex_Ea_Xml_XmlClassPool_NotFoundByTypeId" xml:space="preserve">
-    <value>找不到类型标识{0}的Xml序列化分析器。</value>
+    <value>No Xml serializer for type ID {0} was found.</value>
   </data>
   <data name="Ex_Ea_Xml_XmlDeserializer_TypeIdIsNull" xml:space="preserve">
-    <value>Xml反序列化时发生错误，在Xml根节点找不到TypeId属性，无法确定反序列化对象的数据类型。</value>
+    <value>An error occurred during Xml deserialization: the TypeId attribute could not be found on the Xml root node, so the data type of the object to deserialize cannot be determined.</value>
   </data>
   <data name="Ex_Ea_Concurrent_ConcurrentInitializer_NewValueIsNull" xml:space="preserve">
-    <value>初始化的新值不允许为空引用。</value>
+    <value>The new value for initialization cannot be a null reference.</value>
   </data>
   <data name="Ex_Ea_Concurrent_ConcurrentInitializer_ThreadConflict" xml:space="preserve">
-    <value>多线程冲突，目标变量赋值初始化失败。</value>
+    <value>A multi-thread conflict occurred; the target variable could not be initialized by assignment.</value>
   </data>
   <data name="Ex_Ea_Concurrent_KeyLockAllocator_KeyIsCreated" xml:space="preserve">
-    <value>已存在标识为“{0}”的锁，不允许重复创建。</value>
+    <value>A lock with ID "{0}" already exists and cannot be created again.</value>
   </data>
   <data name="Ex_Ea_Xml_XmlPropertyCollection_NotFound" xml:space="preserve">
-    <value>找不到名称为“{0}”的属性。</value>
+    <value>No property named "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_Xml_XmlDeserializer_InstanceTypeIsNotMatch" xml:space="preserve">
-    <value>给定实例的数据类型{0}与Xml根节点的类型标识{1}不一致。</value>
+    <value>The data type {0} of the given instance does not match the type ID {1} of the Xml root node.</value>
   </data>
   <data name="Ex_Ea_Util_GetTypeId_CombIsNotDefined" xml:space="preserve">
-    <value>类型{0}没有指定唯一标识。</value>
+    <value>No unique ID is specified for type {0}.</value>
   </data>
   <data name="Ex_Ea_Xml_XmlClass_Serialize_PropertySerializeFailed" xml:space="preserve">
-    <value>Xml序列化类型{0}的{1}属性时发生异常。</value>
+    <value>An error occurred while serializing property {1} of type {0} to Xml.</value>
   </data>
   <data name="Enum_Ea_UsualText_Property" xml:space="preserve">
-    <value>属性</value>
+    <value>Property</value>
   </data>
   <data name="Enum_Ea_UsualText_Configure" xml:space="preserve">
-    <value>配置</value>
+    <value>Configuration</value>
   </data>
   <data name="Enum_Ea_UsualText_False" xml:space="preserve">
-    <value>假</value>
+    <value>False</value>
   </data>
   <data name="Enum_Ea_UsualText_PropertyFalse" xml:space="preserve">
-    <value>否</value>
+    <value>No</value>
   </data>
   <data name="Enum_Ea_UsualText_PropertyTrue" xml:space="preserve">
-    <value>是</value>
+    <value>Yes</value>
   </data>
   <data name="Enum_Ea_UsualText_True" xml:space="preserve">
-    <value>真</value>
+    <value>True</value>
   </data>
   <data name="Enum_Ea_UsualText_Ok" xml:space="preserve">
-    <value>确定</value>
+    <value>OK</value>
   </data>
   <data name="Enum_Ea_UsualText_MetaModelSource" xml:space="preserve">
-    <value>元模型来源</value>
+    <value>Meta-model Source</value>
   </data>
   <data name="Enum_Ea_MetaModelSource_Basic" xml:space="preserve">
-    <value>基础级</value>
+    <value>Basic Level</value>
   </data>
   <data name="Enum_Ea_MetaModelSource_Implement" xml:space="preserve">
-    <value>实施级</value>
+    <value>Implementation Level</value>
   </data>
   <data name="Enum_Ea_MetaModelSource_None" xml:space="preserve">
-    <value>无</value>
+    <value>None</value>
   </data>
   <data name="Enum_Ea_MetaModelSource_Special" xml:space="preserve">
-    <value>行业级</value>
+    <value>Industry Level</value>
   </data>
   <data name="Enum_Ea_UsualText_MetaPath" xml:space="preserve">
-    <value>元模型路径</value>
+    <value>Meta-model Path</value>
   </data>
   <data name="Enum_Ea_UsualText_Reorder" xml:space="preserve">
-    <value>调序</value>
+    <value>Reorder</value>
   </data>
   <data name="Enum_Ea_UsualText_SelectIt" xml:space="preserve">
-    <value>选中</value>
+    <value>Select</value>
   </data>
   <data name="Enum_Ea_UsualText_Cancel" xml:space="preserve">
-    <value>取消</value>
+    <value>Cancel</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Items" xml:space="preserve">
-    <value>{0}项</value>
+    <value>{0} Items</value>
   </data>
   <data name="Enum_Ea_UsualText_ConfirmPlease" xml:space="preserve">
-    <value>请确认</value>
+    <value>Please Confirm</value>
   </data>
   <data name="Enum_Ea_TimeUnit_Day" xml:space="preserve">
-    <value>天</value>
+    <value>Day</value>
   </data>
   <data name="Enum_Ea_TimeUnit_Hour" xml:space="preserve">
-    <value>小时</value>
+    <value>Hour</value>
   </data>
   <data name="Enum_Ea_TimeUnit_Microsecond" xml:space="preserve">
-    <value>微秒</value>
+    <value>Microsecond</value>
   </data>
   <data name="Enum_Ea_TimeUnit_Millisecond" xml:space="preserve">
-    <value>毫秒</value>
+    <value>Millisecond</value>
   </data>
   <data name="Enum_Ea_TimeUnit_Minute" xml:space="preserve">
-    <value>分</value>
+    <value>Minute</value>
   </data>
   <data name="Enum_Ea_TimeUnit_Second" xml:space="preserve">
-    <value>秒</value>
+    <value>Second</value>
   </data>
   <data name="Ex_Ea_Data_DataItemResource_KeyInvalidFormat" xml:space="preserve">
-    <value>标识“{0}”的格式不正确，应该以数字或字母组成。</value>
+    <value>The format of ID "{0}" is invalid; it should consist of digits or letters.</value>
   </data>
   <data name="Ex_Ea_Data_TypeAbbreviation_AbbrInvalidFormat" xml:space="preserve">
-    <value>类型{0}的缩写“{1}”格式不正确，应该以数字或字母组成。</value>
+    <value>The abbreviation "{1}" of type {0} has an invalid format; it should consist of digits or letters.</value>
   </data>
   <data name="Ex_Ea_Data_TypeAbbreviation_AbbrIsNullOrEmpty" xml:space="preserve">
-    <value>类型{0}的缩写不允许为空。</value>
+    <value>The abbreviation of type {0} cannot be empty.</value>
   </data>
   <data name="Ex_Ea_Data_DataContext_ItemNotDeclaration" xml:space="preserve">
-    <value>数据项“{0}”未声明，不能加入。</value>
+    <value>Data item "{0}" is not declared and cannot be added.</value>
   </data>
   <data name="Ex_Ea_Data_DataContext_MultiItemNotDeclaration" xml:space="preserve">
-    <value>多数据项“{0}”未声明，不能加入。</value>
+    <value>Multi data item "{0}" is not declared and cannot be added.</value>
   </data>
   <data name="Enum_Ea_UsualText_Precise" xml:space="preserve">
-    <value>精度</value>
+    <value>Precision</value>
   </data>
   <data name="Enum_Ea_UsualText_Scale" xml:space="preserve">
-    <value>小数位</value>
+    <value>Scale</value>
   </data>
   <data name="Enum_Ea_UsualText_All" xml:space="preserve">
-    <value>全部</value>
+    <value>All</value>
   </data>
   <data name="Enum_Ea_UsualText_Create" xml:space="preserve">
-    <value>创建</value>
+    <value>Create</value>
   </data>
   <data name="Enum_Ea_UsualText_Run" xml:space="preserve">
-    <value>运行</value>
+    <value>Run</value>
   </data>
   <data name="Enum_Ea_UsualText_Presence" xml:space="preserve">
-    <value>布局</value>
+    <value>Layout</value>
   </data>
   <data name="Ex_Ea_PlainSerialization_TypedEnumPlainSerializer_NotFoundById" xml:space="preserve">
-    <value>找不到标识为“{0}”的枚举类型。</value>
+    <value>No enumeration type with ID "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_PlainSerialization_TypedEnumPlainSerializer_NotFoundByType" xml:space="preserve">
-    <value>枚举类型“{0}”没有定义GUID特征，不支持简单序列化。</value>
+    <value>Enumeration type "{0}" does not define a GUID attribute, so plain serialization is not supported.</value>
   </data>
   <data name="Type_Ea_Globalization_EnumText" xml:space="preserve">
-    <value>系统文本</value>
+    <value>System Text</value>
   </data>
   <data name="Type_Ea_Globalization_MetaText" xml:space="preserve">
-    <value>自定义文本</value>
+    <value>Custom Text</value>
   </data>
   <data name="Type_Ea_Globalization_PlainText" xml:space="preserve">
-    <value>直接文本</value>
+    <value>Direct Text</value>
   </data>
   <data name="Type_Ea_UsualText" xml:space="preserve">
-    <value>常用文字</value>
+    <value>Common Text</value>
   </data>
   <data name="Ex_Ea_Meta_MetaFileService_NotFoundById" xml:space="preserve">
-    <value>找不到标识为“{0}”的元数据型文件。</value>
+    <value>No metadata-type file with ID "{0}" was found.</value>
   </data>
   <data name="Enum_Ea_UsualText_FileName" xml:space="preserve">
-    <value>文件名</value>
+    <value>File Name</value>
   </data>
   <data name="Enum_Ea_UsualText_FileSize" xml:space="preserve">
-    <value>文件大小</value>
+    <value>File Size</value>
   </data>
   <data name="Enum_Ea_UsualText_Height" xml:space="preserve">
-    <value>高度</value>
+    <value>Height</value>
   </data>
   <data name="Enum_Ea_UsualText_Width" xml:space="preserve">
-    <value>宽度</value>
+    <value>Width</value>
   </data>
   <data name="Enum_Ea_UsualText_Content" xml:space="preserve">
-    <value>内容</value>
+    <value>Content</value>
   </data>
   <data name="Enum_Ea_UsualText_AddFiles" xml:space="preserve">
-    <value>添加文件</value>
+    <value>Add File</value>
   </data>
   <data name="Enum_Ea_UsualText_AddMoreFiles" xml:space="preserve">
-    <value>添加更多文件</value>
+    <value>Add More Files</value>
   </data>
   <data name="Enum_Ea_UsualText_Control" xml:space="preserve">
-    <value>控件</value>
+    <value>Control</value>
   </data>
   <data name="Enum_Ea_UsualText_Count" xml:space="preserve">
-    <value>数量</value>
+    <value>Count</value>
   </data>
   <data name="Enum_Ea_UsualText_Message" xml:space="preserve">
-    <value>消息</value>
+    <value>Message</value>
   </data>
   <data name="Ex_Ea_Service_ServiceContainer_ServiceNotRegistered" xml:space="preserve">
-    <value>尚未注册类型为“{0}”的服务。</value>
+    <value>No service of type "{0}" has been registered.</value>
   </data>
   <data name="Enum_Ea_UsualText_Default" xml:space="preserve">
-    <value>缺省</value>
+    <value>Default</value>
   </data>
   <data name="Ex_Ea_Data_Primitive_DataType_ValidateFailure" xml:space="preserve">
-    <value>数据类型验证失败，期望类型为{0}，实际类型为{1}。</value>
+    <value>Data type validation failed; the expected type is {0} but the actual type is {1}.</value>
   </data>
   <data name="Enum_Ea_UsualText_Parameter" xml:space="preserve">
-    <value>参数</value>
+    <value>Parameter</value>
   </data>
   <data name="Enum_Ea_UsualText_Clear" xml:space="preserve">
-    <value>清空</value>
+    <value>Clear</value>
   </data>
   <data name="Enum_Ea_Expressive_RelationalOperator_Eq" xml:space="preserve">
     <value>=</value>
@@ -464,148 +464,145 @@
     <value>≠</value>
   </data>
   <data name="Enum_Ea_Expressive_LogicalOperator_And" xml:space="preserve">
-    <value>与</value>
+    <value>And</value>
   </data>
   <data name="Enum_Ea_Expressive_LogicalOperator_Not" xml:space="preserve">
-    <value>否</value>
+    <value>Not</value>
   </data>
   <data name="Enum_Ea_Expressive_LogicalOperator_Or" xml:space="preserve">
-    <value>或</value>
+    <value>Or</value>
   </data>
   <data name="Ex_Ea_Data_DataTypeFactory_DbTypeNotSupport" xml:space="preserve">
-    <value>数据类型不支持数据库数据类型“{0}”。</value>
+    <value>The data type does not support the database data type "{0}".</value>
   </data>
   <data name="Ex_Ea_Data_DataTypeFactory_InvalidTypeFullName" xml:space="preserve">
-    <value>数据类型名称“{0}”的格式不正确。</value>
+    <value>The format of the data type name "{0}" is invalid.</value>
   </data>
   <data name="Ex_Ea_Data_DataTypeFactory_NetTypeNotSupport" xml:space="preserve">
-    <value>不支持.NET数据类型“{0}”。</value>
+    <value>The .NET data type "{0}" is not supported.</value>
   </data>
   <data name="Enum_Ea_UsualText_Empty" xml:space="preserve">
-    <value>空</value>
+    <value>Empty</value>
   </data>
   <data name="Enum_Ea_UsualText_Include" xml:space="preserve">
-    <value>包含</value>
+    <value>Include</value>
   </data>
   <data name="Enum_Ea_UsualText_Max" xml:space="preserve">
-    <value>最大值</value>
+    <value>Maximum</value>
   </data>
   <data name="Enum_Ea_UsualText_Min" xml:space="preserve">
-    <value>最小值</value>
+    <value>Minimum</value>
   </data>
   <data name="Enum_Ea_UsualText_Id" xml:space="preserve">
-    <value>标识</value>
+    <value>ID</value>
   </data>
   <data name="Enum_Ea_UsualText_Comment" xml:space="preserve">
-    <value>备注</value>
+    <value>Remark</value>
   </data>
   <data name="Enum_Ea_UsualText_Name" xml:space="preserve">
-    <value>名称</value>
+    <value>Name</value>
   </data>
   <data name="Enum_Ea_UsualNas_Auto" xml:space="preserve">
-    <value>自动</value>
+    <value>Automatic</value>
   </data>
   <data name="Enum_Ea_UsualNas_None" xml:space="preserve">
-    <value>无</value>
+    <value>None</value>
   </data>
   <data name="Enum_Ea_UsualNas_Special" xml:space="preserve">
-    <value>特殊</value>
+    <value>Special</value>
   </data>
   <data name="Enum_Ea_UsualText_PresenceDesign" xml:space="preserve">
-    <value>布局设计</value>
+    <value>Layout Design</value>
   </data>
   <data name="Ex_Ea_Xml_XmlClass_InternalDeserialize_PropertyDeserializeFailed" xml:space="preserve">
-    <value>Xml反序列化类型{0}的{1}属性时发生异常，位置{2}。</value>
+    <value>An error occurred while deserializing property {1} of type {0} from Xml, at position {2}.</value>
   </data>
   <data name="Ex_Ea_Xml_XmlEnumerableProperty_ItemDeserializeFailed" xml:space="preserve">
-    <value>Xml反序列化类型{0}的{1}属性的成员{2}时发生异常。</value>
+    <value>An error occurred while deserializing member {2} of property {1} of type {0} from Xml.</value>
   </data>
   <data name="Enum_Ea_UsualText_CreationTime" xml:space="preserve">
-    <value>创建时间</value>
+    <value>Creation Time</value>
   </data>
   <data name="Ex_Ea_Xml_XmlEnumerableTypeCollection_TypeIdIsExisted" xml:space="preserve">
-    <value>类型{0}和类型{1}标识重复。</value>
+    <value>Types {0} and {1} have duplicate IDs.</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_DataConstant" xml:space="preserve">
-    <value>常量数据</value>
+    <value>Constant Data</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_DataDemo" xml:space="preserve">
-    <value>演示数据</value>
+    <value>Demo Data</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_DataInitial" xml:space="preserve">
-    <value>初始数据</value>
+    <value>Initial Data</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_MetaBasic" xml:space="preserve">
-    <value>基础级元数据</value>
+    <value>Basic Level Metadata</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_MetaImplement" xml:space="preserve">
-    <value>实施级元数据</value>
+    <value>Implementation Level Metadata</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_MetaSpecial" xml:space="preserve">
-    <value>行业级元数据</value>
+    <value>Industry Level Metadata</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_None" xml:space="preserve">
-    <value>无</value>
+    <value>None</value>
   </data>
   <data name="TypeRes_Ea_Deployment_DeploymentProgress_DisplayText" xml:space="preserve">
-    <value>共{0}个阶段，总用时{1}，当前为第{2}阶段：{3}。</value>
+    <value>{0} stages in total, total time {1}, currently at stage {2}: {3}.</value>
   </data>
   <data name="TypeRes_Ea_Deployment_DeploymentProgress_StageDisplayText" xml:space="preserve">
-    <value>本阶段任务数{0}个，已完成{1}个，阶段用时{2}。</value>
+    <value>{0} tasks in this stage, {1} completed, stage time {2}.</value>
   </data>
   <data name="Property_Ea_Deployment_ApplicationSummary_ApplicationId" xml:space="preserve">
-    <value>应用标识</value>
+    <value>Application ID</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentExportStage_WriteSummary" xml:space="preserve">
-    <value>写入应用包摘要</value>
+    <value>Write Application Package Summary</value>
   </data>
   <data name="Enum_Ea_UsualText_NextStep" xml:space="preserve">
-    <value>下一步</value>
-  </data>
-  <data name="Type_Ea_Deployment_ApplicationSpecification" xml:space="preserve">
-    <value>应用包配置</value>
+    <value>Next Step</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_DataConstant" xml:space="preserve">
-    <value>常量数据</value>
+    <value>Constant Data</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_DataDemo" xml:space="preserve">
-    <value>演示数据</value>
+    <value>Demo Data</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_DataInitial" xml:space="preserve">
-    <value>初始数据</value>
+    <value>Initial Data</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_MetaBasic" xml:space="preserve">
-    <value>基础级元数据</value>
+    <value>Basic Level Metadata</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_MetaImplement" xml:space="preserve">
-    <value>实施级元数据</value>
+    <value>Implementation Level Metadata</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_MetaSpecial" xml:space="preserve">
-    <value>行业级元数据</value>
+    <value>Industry Level Metadata</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_None" xml:space="preserve">
-    <value>无</value>
+    <value>None</value>
   </data>
   <data name="Property_Ea_Deployment_ApplicationSummary_RuntimeVersion" xml:space="preserve">
-    <value>运行库版本</value>
+    <value>Runtime Library Version</value>
   </data>
   <data name="Property_Ea_Deployment_ApplicationSummary_DisplayName" xml:space="preserve">
-    <value>显示名</value>
+    <value>Display Name</value>
   </data>
   <data name="Property_Ea_Deployment_ApplicationSummary_MetaStoreType" xml:space="preserve">
-    <value>定义类型</value>
+    <value>Definition Type</value>
   </data>
   <data name="Property_Ea_Deployment_ApplicationSummary_BasicMeta" xml:space="preserve">
-    <value>基础级元数据</value>
+    <value>Basic Level Metadata</value>
   </data>
   <data name="Enum_Ea_Meta_MetaStoreType_Basic" xml:space="preserve">
-    <value>基础级元数据</value>
+    <value>Basic Level Metadata</value>
   </data>
   <data name="Enum_Ea_Meta_MetaStoreType_Implement" xml:space="preserve">
-    <value>实施级元数据</value>
+    <value>Implementation Level Metadata</value>
   </data>
   <data name="Enum_Ea_Meta_MetaStoreType_Special" xml:space="preserve">
-    <value>行业级元数据</value>
+    <value>Industry Level Metadata</value>
   </data>
   <data name="Enum_Ea_Authorization_SystemRoles_Administrators" xml:space="preserve">
     <value>Administrators</value>
@@ -632,1150 +629,1150 @@
     <value>，</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_IsAuthenticated" xml:space="preserve">
-    <value>是否验证身份</value>
+    <value>Identity Authenticated</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_LoginableId" xml:space="preserve">
-    <value>登录账号标识</value>
+    <value>Login Account ID</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_Id" xml:space="preserve">
-    <value>会话标识</value>
+    <value>Session ID</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_UserKey" xml:space="preserve">
-    <value>用户标识</value>
+    <value>User ID</value>
   </data>
   <data name="Property_Ea_Authorization_Principal_UserRoles" xml:space="preserve">
-    <value>角色</value>
+    <value>Roles</value>
   </data>
   <data name="Property_Ea_Authorization_Principal_AdditionalRoles" xml:space="preserve">
-    <value>常用角色</value>
+    <value>Common Roles</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_DataSchema" xml:space="preserve">
-    <value>数据架构同步</value>
+    <value>Data Schema Synchronization</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_KernelRenew" xml:space="preserve">
-    <value>刷新重启内核</value>
+    <value>Refresh and Restart Kernel</value>
   </data>
   <data name="Enum_Ea_UsualText_NextRecord" xml:space="preserve">
-    <value>下一条</value>
+    <value>Next Record</value>
   </data>
   <data name="Enum_Ea_UsualText_PreviousRecord" xml:space="preserve">
-    <value>上一条</value>
+    <value>Previous Record</value>
   </data>
   <data name="Enum_Ea_UsualText_PreviousStep" xml:space="preserve">
-    <value>上一步</value>
+    <value>Previous Step</value>
   </data>
   <data name="Enum_Ea_Data_DateTimePrecise_Day" xml:space="preserve">
-    <value>日</value>
+    <value>Day</value>
   </data>
   <data name="Enum_Ea_Data_DateTimePrecise_Hour" xml:space="preserve">
-    <value>时</value>
+    <value>Hour</value>
   </data>
   <data name="Enum_Ea_Data_DateTimePrecise_Minute" xml:space="preserve">
-    <value>分</value>
+    <value>Minute</value>
   </data>
   <data name="Enum_Ea_Data_DateTimePrecise_Month" xml:space="preserve">
-    <value>月</value>
+    <value>Month</value>
   </data>
   <data name="Enum_Ea_Data_DateTimePrecise_Second" xml:space="preserve">
-    <value>秒</value>
+    <value>Second</value>
   </data>
   <data name="Enum_Ea_Data_DateTimePrecise_Year" xml:space="preserve">
-    <value>年</value>
+    <value>Year</value>
   </data>
   <data name="Enum_Ea_Data_UsualTime_BeforeNoon" xml:space="preserve">
-    <value>中午前(11时59分59秒)</value>
+    <value>Before Noon (11:59:59)</value>
   </data>
   <data name="Enum_Ea_Data_UsualTime_Max" xml:space="preserve">
-    <value>最大值(23时59分59秒)</value>
+    <value>Maximum (23:59:59)</value>
   </data>
   <data name="Enum_Ea_Data_UsualTime_Min" xml:space="preserve">
-    <value>最小值(0时0分0秒)</value>
+    <value>Minimum (0:00:00)</value>
   </data>
   <data name="Enum_Ea_Data_UsualTime_None" xml:space="preserve">
-    <value>无</value>
+    <value>None</value>
   </data>
   <data name="Enum_Ea_Data_UsualTime_Noon" xml:space="preserve">
-    <value>中午(12时0分0秒)</value>
+    <value>Noon (12:00:00)</value>
   </data>
   <data name="Ex_Ea_Expressive_VariableExpression_Split_VariableNameBadFormat" xml:space="preserve">
-    <value>变量“{0}”格式异常。</value>
+    <value>The variable "{0}" has an invalid format.</value>
   </data>
   <data name="Ex_Ea_Expressive_VariableExpression_Split_VariablePrefixBadFormat" xml:space="preserve">
-    <value>变量前缀“{0}”格式异常。</value>
+    <value>The variable prefix "{0}" has an invalid format.</value>
   </data>
   <data name="Ex_Ea_Expressive_ExpressionParser_Create_Fail" xml:space="preserve">
-    <value>无法为Token“{0}”创建适合的实例。</value>
+    <value>Unable to create a suitable instance for token "{0}".</value>
   </data>
   <data name="Ex_Ea_Expressive_ExpressionParser_SyntaxError" xml:space="preserve">
-    <value>表达式语法错误。</value>
+    <value>Expression syntax error.</value>
   </data>
   <data name="Ex_Ea_Expressive_FunctionExpressionRegistry_NotFoundByToken" xml:space="preserve">
-    <value>找不到名称为“{0}”的函数。</value>
+    <value>No function named "{0}" was found.</value>
   </data>
   <data name="Enum_Ea_UsualText_Match" xml:space="preserve">
-    <value>匹配</value>
+    <value>Match</value>
   </data>
   <data name="Ex_Ea_Meta_MetaModelProviderManager_NotFoundByModelPath" xml:space="preserve">
-    <value>找不到路径为“{0}”的元模型的提供器。</value>
+    <value>No provider was found for the meta-model with path "{0}".</value>
   </data>
   <data name="Ex_Ea_ArgumentValidation_IntValueOutOfRangeLowerLimit" xml:space="preserve">
-    <value>参数“{0}”的值{1}超过下限{2}。</value>
+    <value>The value {1} of parameter "{0}" exceeds the lower limit {2}.</value>
   </data>
   <data name="Ex_Ea_ArgumentValidation_IntValueOutOfRangeUpperLimit" xml:space="preserve">
-    <value>参数“{0}”的值{1}超过上限{2}。</value>
+    <value>The value {1} of parameter "{0}" exceeds the upper limit {2}.</value>
   </data>
   <data name="Ex_Ea_ArgumentValidation_InvalidVariableName" xml:space="preserve">
-    <value>参数“{0}”错误，变量名“{1}”格式异常。</value>
+    <value>Parameter "{0}" is invalid: the variable name "{1}" has an invalid format.</value>
   </data>
   <data name="Ex_Ea_MetaModelProviderManager_NotFoundPrimaryModelByProvider" xml:space="preserve">
-    <value>提供器“{0}”无法提供路径为“{1}”的主元模型。</value>
+    <value>Provider "{0}" cannot provide the primary meta-model with path "{1}".</value>
   </data>
   <data name="Ex_Ea_MetaModelProviderManager_NotFoundProviderByPath" xml:space="preserve">
-    <value>找不到路径为“{0}”的主元模型对应的提供器。</value>
+    <value>No provider corresponding to the primary meta-model with path "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_MetaModelProviderManager_NotFoundSecondaryModel" xml:space="preserve">
-    <value>路径为“{0}”的主元模型中找不到标识为“{1}”的二级元模型。</value>
+    <value>No secondary meta-model with ID "{1}" was found in the primary meta-model with path "{0}".</value>
   </data>
   <data name="Ex_Ea_MetaModelProviderManager_NotImplementSecondaryMetaModelCreator" xml:space="preserve">
-    <value>元模型“{0}”没有实现二级元模型创建接口，无法创建二级元模型。</value>
+    <value>Meta-model "{0}" does not implement the secondary meta-model creation interface, so a secondary meta-model cannot be created.</value>
   </data>
   <data name="Ex_Ea_MetaUtil_CannotFindPrimary" xml:space="preserve">
-    <value>无法通过二级元模型“{0}”找到主元模型。</value>
+    <value>The primary meta-model could not be found through secondary meta-model "{0}".</value>
   </data>
   <data name="Ex_Ea_MetaUtil_InvalidMetaPath" xml:space="preserve">
-    <value>参数“{0}”错误，元数据路径“{1}”格式异常。</value>
+    <value>Parameter "{0}" is invalid: the metadata path "{1}" has an invalid format.</value>
   </data>
   <data name="Ex_Ea_MetaUtil_InvalidMetaPathSegment" xml:space="preserve">
-    <value>参数“{0}”错误，元数据路径片段“{1}”格式异常。</value>
+    <value>Parameter "{0}" is invalid: the metadata path segment "{1}" has an invalid format.</value>
   </data>
   <data name="Ex_Ea_MetaUtil_InvalidSecondaryMetaModelPath" xml:space="preserve">
-    <value>参数“{0}”错误，二级元模型路径“{1}”格式异常。</value>
+    <value>Parameter "{0}" is invalid: the secondary meta-model path "{1}" has an invalid format.</value>
   </data>
   <data name="Ex_Ea_MetaUtil_InvalidSecondaryMetaModelPathPropertyIndex" xml:space="preserve">
-    <value>参数“{0}”错误，二级元模型路径属性索引“{1}”格式异常。</value>
+    <value>Parameter "{0}" is invalid: the secondary meta-model path property index "{1}" has an invalid format.</value>
   </data>
   <data name="Ex_Ea_MetaUtil_ParentMetaModelCannotBeNull" xml:space="preserve">
-    <value>元模型“{0}”的上级模型不能为空。</value>
+    <value>The parent model of meta-model "{0}" cannot be empty.</value>
   </data>
   <data name="Ex_Ea_Meta_SecondaryMetaModelPathSegment_NotSupportCreate" xml:space="preserve">
-    <value>元模型“{0}”不支持带索引自动创建二级元模型。</value>
+    <value>Meta-model "{0}" does not support automatically creating a secondary meta-model with an index.</value>
   </data>
   <data name="Ex_Ea_Meta_SecondaryMetaModelPathSegment_NotImplementSecondaryMetaModelEnumerable" xml:space="preserve">
-    <value>类型“{0}”没有实现二级元模型枚举接口“{1}”，无法获取二级元模型。</value>
+    <value>Type "{0}" does not implement the secondary meta-model enumeration interface "{1}", so secondary meta-models cannot be obtained.</value>
   </data>
   <data name="Ex_Ea_Expressive_ExpressionResourceProviderCollection_ProviderMustBeInitialized" xml:space="preserve">
-    <value>表达式资源提供器“{0}”必须初始化之后再加入。</value>
+    <value>Expression resource provider "{0}" must be initialized before it can be added.</value>
   </data>
   <data name="Ex_Ea_Expressive_ExpressionResource_MustBeInitialized" xml:space="preserve">
-    <value>表达式资源尚未初始化，请初始化之后使用。</value>
+    <value>The expression resource has not been initialized; initialize it before use.</value>
   </data>
   <data name="Ex_Ea_Expressive_VariableSourceResourceCollection_NotFoundBySourcePrefix" xml:space="preserve">
-    <value>变量集合中找不到数据源前缀为“{0}”的数据源。</value>
+    <value>No data source with data source prefix "{0}" was found in the variable collection.</value>
   </data>
   <data name="Ex_Ea_Expressive_QueribleSourceResourceCollection_NotFoundBySourcePrefix" xml:space="preserve">
-    <value>查询量集合中找不到数据源前缀为“{0}”的数据源。</value>
+    <value>No data source with data source prefix "{0}" was found in the queryable collection.</value>
   </data>
   <data name="Ex_Ea_AbstractPrimaryMetaModel_MetaPathNotMatch" xml:space="preserve">
-    <value>元数据路径“{0}”与模型期望路径“{1}”不匹配。</value>
+    <value>The metadata path "{0}" does not match the model's expected path "{1}".</value>
   </data>
   <data name="Ex_Ea_Expressive_ExpressionParser_ParseError" xml:space="preserve">
-    <value>分析表达式“{0}”失败。</value>
+    <value>Failed to parse expression "{0}".</value>
   </data>
   <data name="Ex_Ea_Meta_MetaModelSetCommand_SecondaryMetaModelParentIsNull" xml:space="preserve">
-    <value>从属元模型“{0}”的父级模型不能为空。</value>
+    <value>The parent model of subordinate meta-model "{0}" cannot be empty.</value>
   </data>
   <data name="Enum_Ea_UsualText_DeleteConfirm" xml:space="preserve">
-    <value>确定要执行删除吗？</value>
+    <value>Are you sure you want to delete?</value>
   </data>
   <data name="Ex_Ea_Data_Json_JsonDictionary_KeyIsExisted" xml:space="preserve">
-    <value>已存在键值为“{0}”的节点。</value>
+    <value>A node with key "{0}" already exists.</value>
   </data>
   <data name="Ex_Ea_Data_DataItemResourceCollection_NotFoundResourceId" xml:space="preserve">
-    <value>找不到数据（类型为“{0}”，项名为“{1}”）对应的资源标识。</value>
+    <value>No resource ID was found for the data (type "{0}", item name "{1}").</value>
   </data>
   <data name="Ex_Ea_MetaModelProviderManager_NotFoundProviderByType" xml:space="preserve">
-    <value>找不到类型为“{0}”的主元模型对应的提供器。</value>
+    <value>No provider corresponding to the primary meta-model of type "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_MetaUtil_CloneModelError" xml:space="preserve">
-    <value>无法克隆类型为“{0}”，标识为“{1}”的元模型。</value>
+    <value>Unable to clone the meta-model of type "{0}" with ID "{1}".</value>
   </data>
   <data name="Ex_Ea_Service_ServiceCycleException_Message" xml:space="preserve">
-    <value>循环调用服务“{0}”。</value>
+    <value>Circular invocation of service "{0}".</value>
   </data>
   <data name="Ex_Ea_DataIntKey_InvalidFormat" xml:space="preserve">
-    <value>“{0}”不是正确的数据整型标识格式。</value>
+    <value>"{0}" is not a valid integer data key format.</value>
   </data>
   <data name="Ex_Ea_ArgumentValidation_AreEqual" xml:space="preserve">
-    <value>参数“{0}”的值不正确，期望值是“{1}”，而实际是“{2}”。</value>
+    <value>The value of parameter "{0}" is incorrect: the expected value is "{1}" but the actual value is "{2}".</value>
   </data>
   <data name="Enum_Ea_UsualText_Execute" xml:space="preserve">
-    <value>执行</value>
+    <value>Execute</value>
   </data>
   <data name="Property_Ea_Meta_MetaItem_StoreType" xml:space="preserve">
-    <value>存储类型</value>
+    <value>Storage Type</value>
   </data>
   <data name="Enum_Ea_UsualText_Search" xml:space="preserve">
-    <value>搜索</value>
+    <value>Search</value>
   </data>
   <data name="Ex_Ea_KernelPreparer_NotFoundKernelPreparation" xml:space="preserve">
-    <value>找不到实现接口“{0}”的内核准备器。</value>
+    <value>No kernel preparer implementing interface "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_KernelPreparer_TooMuchFunctionInitialization" xml:space="preserve">
-    <value>功能初始化次数超过最大次数({0}次)。</value>
+    <value>The number of function initializations exceeds the maximum ({0}).</value>
   </data>
   <data name="Ex_Ea_Time_InvalidFormat" xml:space="preserve">
-    <value>“{0}”不是正确的时间格式。</value>
+    <value>"{0}" is not a valid time format.</value>
   </data>
   <data name="Ex_Ea_EaProperties_NotFoundSection" xml:space="preserve">
-    <value>在配置文件“{0}”中找不到名称为“{1}”的配置节。</value>
+    <value>No configuration section named "{1}" was found in configuration file "{0}".</value>
   </data>
   <data name="Enum_Ea_UsualText_Operation" xml:space="preserve">
-    <value>操作</value>
+    <value>Operation</value>
   </data>
   <data name="Enum_Ea_UsualText_Append" xml:space="preserve">
-    <value>加入</value>
+    <value>Add</value>
   </data>
   <data name="Ex_Ea_Int32Dimension_InvalidFormat" xml:space="preserve">
-    <value>“{0}”不是正确的整数二维量格式。</value>
+    <value>"{0}" is not a valid two-dimensional integer format.</value>
   </data>
   <data name="Enum_Ea_UsualText_Move" xml:space="preserve">
-    <value>搬移</value>
+    <value>Move</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Add0" xml:space="preserve">
-    <value>新增{0}</value>
+    <value>Add {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_TheNumberOf0" xml:space="preserve">
-    <value>{0}数量</value>
+    <value>Number of {0}</value>
   </data>
   <data name="Ex_Ea_Globalization_ResourceManager_RecursiveGetString_Error" xml:space="preserve">
-    <value>获取类型“{0}”的{1}区域文本资源时发生异常。</value>
+    <value>An error occurred while getting the {1} culture text resource of type "{0}".</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Maintenance" xml:space="preserve">
-    <value>{0}维护</value>
+    <value>{0} Maintenance</value>
   </data>
   <data name="Enum_Ea_UsualText_SelectAll" xml:space="preserve">
-    <value>全选</value>
+    <value>Select All</value>
   </data>
   <data name="TypeRes_Ea_Extensive_AddinLoading_IsEmpty" xml:space="preserve">
-    <value>未配置插件加载</value>
+    <value>No addin loading is configured.</value>
   </data>
   <data name="Ex_Ea_Deployment_DeploymentPackage_UnzipFail" xml:space="preserve">
-    <value>包文件格式错误，无法正确解压缩。</value>
+    <value>The package file format is invalid and cannot be decompressed correctly.</value>
   </data>
   <data name="Enum_Ea_UsualText_LogoutConfirm" xml:space="preserve">
-    <value>确定要注销本次登录吗？</value>
+    <value>Are you sure you want to sign out of this session?</value>
   </data>
   <data name="Ex_Ea_Expressive_ParameterAccessObject_NotFound" xml:space="preserve">
-    <value>找不到名称为“{0}”的参数。</value>
+    <value>No parameter named "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_Expressive_VariableSourceAccessObject_NotFound" xml:space="preserve">
-    <value>找不到名称为“{0}”的变量源。</value>
+    <value>No variable source named "{0}" was found.</value>
   </data>
   <data name="Enum_Ea_UsualText_Correct" xml:space="preserve">
-    <value>修正</value>
+    <value>Correct</value>
   </data>
   <data name="Enum_Ea_UsualText_DirectionForUse" xml:space="preserve">
-    <value>使用说明</value>
+    <value>Instructions</value>
   </data>
   <data name="Enum_Ea_UsualText_AddChild" xml:space="preserve">
-    <value>新增子级</value>
+    <value>Add Child</value>
   </data>
   <data name="Enum_Ea_UsualText_ReorderChildren" xml:space="preserve">
-    <value>子级调序</value>
+    <value>Reorder Children</value>
   </data>
   <data name="Enum_Ea_UsualText_ReorderFirstLevel" xml:space="preserve">
-    <value>调序一级数据</value>
+    <value>Reorder First Level Data</value>
   </data>
   <data name="Ex_Ea_Formatter_ParseFormatString_Error" xml:space="preserve">
-    <value>分析格式字符串“{0}”错误，在位置{1}字符{2}处发生错误。</value>
+    <value>Failed to parse format string "{0}": an error occurred at position {1}, character {2}.</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_PageCount" xml:space="preserve">
-    <value>共{0}页</value>
+    <value>{0} pages in total</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_PageNumber" xml:space="preserve">
-    <value>第{0}页</value>
+    <value>Page {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_PageNumber0Count1" xml:space="preserve">
-    <value>{0}/{1}页</value>
+    <value>Page {0}/{1}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Records" xml:space="preserve">
-    <value>{0}条</value>
+    <value>{0} records</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Configure0" xml:space="preserve">
-    <value>配置{0}</value>
+    <value>Configure {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Modify0" xml:space="preserve">
-    <value>修改{0}</value>
+    <value>Modify {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Refresh0" xml:space="preserve">
-    <value>刷新{0}</value>
+    <value>Refresh {0}</value>
   </data>
   <data name="Enum_Ea_KernelStatus_Error" xml:space="preserve">
-    <value>发生错误</value>
+    <value>Error</value>
   </data>
   <data name="Enum_Ea_KernelStatus_Initial" xml:space="preserve">
-    <value>初始化中</value>
+    <value>Initializing</value>
   </data>
   <data name="Enum_Ea_KernelStatus_Maintenance" xml:space="preserve">
-    <value>维护中</value>
+    <value>Under Maintenance</value>
   </data>
   <data name="Enum_Ea_KernelStatus_Normal" xml:space="preserve">
-    <value>正常运行</value>
+    <value>Running Normally</value>
   </data>
   <data name="Property_Ea_Kernel_Status" xml:space="preserve">
-    <value>内核状态</value>
+    <value>Kernel Status</value>
   </data>
   <data name="Property_Ea_Kernel_Version" xml:space="preserve">
-    <value>内核版本</value>
+    <value>Kernel Version</value>
   </data>
   <data name="Enum_Ea_UsualText_Trigger" xml:space="preserve">
-    <value>触发器</value>
+    <value>Trigger</value>
   </data>
   <data name="Ex_Ea_Expressive_Expression_Evaluate_Error" xml:space="preserve">
-    <value>估值表达式“{0}”(输出类型{1})时发生错误。</value>
+    <value>An error occurred while evaluating expression "{0}" (output type {1}).</value>
   </data>
   <data name="Enum_Ea_UsualText_MetaModel" xml:space="preserve">
-    <value>元模型</value>
+    <value>Meta-model</value>
   </data>
   <data name="Enum_Ea_Meta_MetaModelDependentLevel_Breakable" xml:space="preserve">
-    <value>弱依赖</value>
+    <value>Weak Dependency</value>
   </data>
   <data name="Enum_Ea_Meta_MetaModelDependentLevel_None" xml:space="preserve">
-    <value>无关系</value>
+    <value>No Relation</value>
   </data>
   <data name="Enum_Ea_Meta_MetaModelDependentLevel_Strong" xml:space="preserve">
-    <value>强依赖</value>
+    <value>Strong Dependency</value>
   </data>
   <data name="Type_Ea_Meta_MetaModelDependentLevel" xml:space="preserve">
-    <value>依赖程度</value>
+    <value>Dependency Level</value>
   </data>
   <data name="Enum_Ea_UsualText_Reset" xml:space="preserve">
-    <value>重置</value>
+    <value>Reset</value>
   </data>
   <data name="Enum_Ea_UsualText_SearchAdd" xml:space="preserve">
-    <value>加搜索</value>
+    <value>Add Search</value>
   </data>
   <data name="Property_Ea_AbstractMetaModel_HasError" xml:space="preserve">
-    <value>模型错误</value>
+    <value>Model Error</value>
   </data>
   <data name="Ex_Ea_Data_DataItemResourceCollection_NotFoundByTypeKey" xml:space="preserve">
-    <value>找不到数据资源项（类型为“{0}”，项名为“{1}”）。</value>
+    <value>No data resource item was found (type "{0}", item name "{1}").</value>
   </data>
   <data name="Ex_Ea_RemoteUtil_NotRemotableObject" xml:space="preserve">
-    <value>根据特征码判断类型为“{0}”的对象不是远程对象，请检查该类型及远程配置是否正确。</value>
+    <value>According to the type ID, the object of type "{0}" is not a remote object; check whether the type and the remote configuration are correct.</value>
   </data>
   <data name="Ex_Ea_Net_SimpleUrlBuilder_NotFoundByName" xml:space="preserve">
-    <value>找不到名为{0}的请求参数。</value>
+    <value>No request parameter named {0} was found.</value>
   </data>
   <data name="Ex_Ea_Data_PlainDictionary_UnexpectedValueType" xml:space="preserve">
-    <value>键“{0}”对应的值不是期望的{1}类型.</value>
+    <value>The value corresponding to key "{0}" is not of the expected {1} type.</value>
   </data>
   <data name="Ex_Ea_Data_SimpleTable_TooMuchRowsWhenUnique" xml:space="preserve">
-    <value>找到{0}条数据，无法获取唯一数据。</value>
+    <value>{0} records were found; a unique record cannot be obtained.</value>
   </data>
   <data name="Ex_Ea_Service_ServiceContainer_ServiceHasRegistered" xml:space="preserve">
-    <value>类型为“{0}”的服务已经注册了实现类型“{1}”，不能重复注册。</value>
+    <value>The service of type "{0}" has already registered the implementation type "{1}" and cannot be registered again.</value>
   </data>
   <data name="Ex_Ea_Data_SimpleTableRow_Get_InvalidCast" xml:space="preserve">
-    <value>获取简单表“{0}”的字段“{1}”，并转换为“{2}”类型时发生错误。</value>
+    <value>An error occurred while getting field "{1}" of simple table "{0}" and converting it to type "{2}".</value>
   </data>
   <data name="Ex_Ea_Log_CreateInquiry_NotImplement" xml:space="preserve">
-    <value>尚未实现日志查询接口“{0}”。</value>
+    <value>The log query interface "{0}" has not been implemented.</value>
   </data>
   <data name="Ex_Ea_Log_CreateInquiry_NotOnlyImplement" xml:space="preserve">
-    <value>日志查询接口“{0}”的实现不唯一：{1}。</value>
+    <value>The implementation of log query interface "{0}" is not unique: {1}.</value>
   </data>
   <data name="Ex_Ea_RunningContext_CommitFailWhenTransactionIsNotStarting" xml:space="preserve">
-    <value>事务未启动，不能执行提交动作。</value>
+    <value>The transaction has not started, so the commit action cannot be performed.</value>
   </data>
   <data name="Ex_Ea_RunningContext_TransactionIsRunning" xml:space="preserve">
-    <value>事务已启动，不允许重复启动。</value>
+    <value>The transaction has already started and cannot be started again.</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Brief" xml:space="preserve">
-    <value>摘要</value>
+    <value>Summary</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Date" xml:space="preserve">
-    <value>时间</value>
+    <value>Time</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Level" xml:space="preserve">
-    <value>等级</value>
+    <value>Level</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Logger" xml:space="preserve">
-    <value>记录者</value>
+    <value>Logger</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_RunningNumber" xml:space="preserve">
-    <value>流水号</value>
+    <value>Running Number</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Thread" xml:space="preserve">
-    <value>线程</value>
+    <value>Thread</value>
   </data>
   <data name="Enum_Ea_Logging_LogLevel_ALL" xml:space="preserve">
-    <value>全部</value>
+    <value>All</value>
   </data>
   <data name="Enum_Ea_Logging_LogLevel_DEBUG" xml:space="preserve">
-    <value>调试</value>
+    <value>Debug</value>
   </data>
   <data name="Enum_Ea_Logging_LogLevel_ERROR" xml:space="preserve">
-    <value>错误</value>
+    <value>Error</value>
   </data>
   <data name="Enum_Ea_Logging_LogLevel_FATAL" xml:space="preserve">
-    <value>致命</value>
+    <value>Fatal</value>
   </data>
   <data name="Enum_Ea_Logging_LogLevel_INFO" xml:space="preserve">
-    <value>信息</value>
+    <value>Info</value>
   </data>
   <data name="Enum_Ea_Logging_LogLevel_OFF" xml:space="preserve">
-    <value>关闭</value>
+    <value>Off</value>
   </data>
   <data name="Enum_Ea_Logging_LogLevel_WARN" xml:space="preserve">
-    <value>警告</value>
+    <value>Warn</value>
   </data>
   <data name="Ex_Ea_Extensive_AddinManager_AddinAssemblyDuplicated" xml:space="preserve">
-    <value>插件“{0}”与插件“{1}”的程序集名称“{2}”重复，无法加载。</value>
+    <value>Addin "{0}" and addin "{1}" have the same assembly name "{2}" and cannot be loaded.</value>
   </data>
   <data name="Ex_Ea_Extensive_AddinManager_AddinFileNameDuplicated" xml:space="preserve">
-    <value>无法重复加载文件名为“{0}”的插件。</value>
+    <value>The addin with file name "{0}" cannot be loaded again.</value>
   </data>
   <data name="Ex_Ea_Extensive_AddinManager_AddinIdDuplicated" xml:space="preserve">
-    <value>插件“{0}”与插件“{1}”的唯一标识“{2}”重复，无法加载。</value>
+    <value>Addin "{0}" and addin "{1}" have the same unique ID "{2}" and cannot be loaded.</value>
   </data>
   <data name="Ex_Ea_Extensive_AddinManager_NotFoundByAssemblyName" xml:space="preserve">
-    <value>找不到程序集名称为“{0}”的插件。</value>
+    <value>No addin with assembly name "{0}" was found.</value>
   </data>
   <data name="Enum_Ea_Data_DateTimePrecise_Millisecond" xml:space="preserve">
-    <value>毫秒</value>
+    <value>Millisecond</value>
   </data>
   <data name="TypeRes_Ea_Data_PagingInfo_Format1" xml:space="preserve">
-    <value>共{0}条，当前显示{1}-{2}条</value>
+    <value>{0} records in total, currently showing {1}-{2}</value>
   </data>
   <data name="TypeRes_Ea_Data_PagingInfo_Format2" xml:space="preserve">
-    <value>共{0}条，当前显示{1}条</value>
+    <value>{0} records in total, currently showing {1}</value>
   </data>
   <data name="Ex_Ea_Collections_ListDictionary_IndexOutOfRange" xml:space="preserve">
-    <value>索引{0}超出列表（长度为{1}）的上下限。</value>
+    <value>The index {0} is outside the bounds of the list (length {1}).</value>
   </data>
   <data name="Ex_Ea_Collections_ListDictionary_Insert_ArgumentOutOfRange" xml:space="preserve">
-    <value>指定的插入点索引{0}超出列表（长度为{1}）的范围。</value>
+    <value>The specified insertion point index {0} is outside the range of the list (length {1}).</value>
   </data>
   <data name="Ex_Ea_Collections_ListDictionary_KeyArgumentException" xml:space="preserve">
-    <value>插入键为“{0}”的字典项时发生异常。</value>
+    <value>An error occurred while inserting the dictionary entry with key "{0}".</value>
   </data>
   <data name="Ex_Ea_Collections_ListDictionary_KeyNotFound" xml:space="preserve">
-    <value>找不到键为“{0}”的字典项。</value>
+    <value>No dictionary entry with key "{0}" was found.</value>
   </data>
   <data name="Ex_Ea_Plain_NotFoundSerializer" xml:space="preserve">
-    <value>找不到类型{0}对应的简单序列化器。</value>
+    <value>No plain serializer corresponding to type {0} was found.</value>
   </data>
   <data name="Ex_Ea_Formatter_HexToBytes_ArgumentError" xml:space="preserve">
-    <value>二进制字符串“{0}”格式错误，长度不是2的整数倍。</value>
+    <value>The binary string "{0}" has an invalid format; its length is not a multiple of 2.</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Exception0" xml:space="preserve">
     <value>[Exception] {0}</value>
   </data>
   <data name="Ex_Ea_MetaModelProviderManager_NotFoundSecondaryModelByIndex" xml:space="preserve">
-    <value>“{0}”中无法找到索引为“{1}”的二级元模型。</value>
+    <value>The secondary meta-model with index "{1}" could not be found in "{0}".</value>
   </data>
   <data name="Property_Ea_IMetaModelDisplayName_DisplayName" xml:space="preserve">
-    <value>显示名</value>
+    <value>Display Name</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_Average" xml:space="preserve">
-    <value>平均值</value>
+    <value>Average</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_Count" xml:space="preserve">
-    <value>计数</value>
+    <value>Count</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_Customized" xml:space="preserve">
-    <value>自定义..</value>
+    <value>Customized..</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_Max" xml:space="preserve">
-    <value>最大值</value>
+    <value>Maximum</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_Min" xml:space="preserve">
-    <value>最小值</value>
+    <value>Minimum</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_None" xml:space="preserve">
-    <value>&lt;不聚合&gt;</value>
+    <value>&lt;No Aggregation&gt;</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_Sum" xml:space="preserve">
-    <value>合计</value>
+    <value>Total</value>
   </data>
   <data name="Enum_Ea_UsualText_Status" xml:space="preserve">
-    <value>状态</value>
+    <value>Status</value>
   </data>
   <data name="Enum_Ea_UsualText_Stop" xml:space="preserve">
-    <value>停止</value>
+    <value>Stop</value>
   </data>
   <data name="Enum_Ea_UsualText_Release" xml:space="preserve">
-    <value>释放</value>
+    <value>Release</value>
   </data>
   <data name="Enum_Ea_UsualText_Service" xml:space="preserve">
-    <value>服务</value>
+    <value>Service</value>
   </data>
   <data name="Enum_Ea_UsualText_Timeconsuming" xml:space="preserve">
-    <value>耗时</value>
+    <value>Time Consumed</value>
   </data>
   <data name="Enum_Ea_Service_ServiceStatus_Error" xml:space="preserve">
-    <value>异常</value>
+    <value>Error</value>
   </data>
   <data name="Enum_Ea_Service_ServiceStatus_None" xml:space="preserve">
-    <value>未运行</value>
+    <value>Not Running</value>
   </data>
   <data name="Enum_Ea_Service_ServiceStatus_Run" xml:space="preserve">
-    <value>运行中</value>
+    <value>Running</value>
   </data>
   <data name="Enum_Ea_Service_ServiceStatus_Warn" xml:space="preserve">
-    <value>警告</value>
+    <value>Warning</value>
   </data>
   <data name="Enum_Ea_AddinTypes_None" xml:space="preserve">
-    <value>无类型</value>
+    <value>No Type</value>
   </data>
   <data name="Enum_Ea_AddinTypes_Design" xml:space="preserve">
-    <value>设计类</value>
+    <value>Design</value>
   </data>
   <data name="Enum_Ea_AddinTypes_Test" xml:space="preserve">
-    <value>测试类</value>
+    <value>Test</value>
   </data>
   <data name="Enum_Ea_AddinTypes_Web" xml:space="preserve">
-    <value>WEB类</value>
+    <value>WEB</value>
   </data>
   <data name="Enum_Ea_AddinTypes_WinForm" xml:space="preserve">
-    <value>窗体类</value>
+    <value>WinForm</value>
   </data>
   <data name="Enum_Ea_AddinTypes_Debug" xml:space="preserve">
-    <value>调试类</value>
+    <value>Debug</value>
   </data>
   <data name="Enum_Ea_UsualText_FilePath" xml:space="preserve">
-    <value>文件路径</value>
+    <value>File Path</value>
   </data>
   <data name="Enum_Ea_UsualText_Version" xml:space="preserve">
-    <value>版本</value>
+    <value>Version</value>
   </data>
   <data name="Enum_Ea_Text_TextFormatting_Html" xml:space="preserve">
     <value>HTML</value>
   </data>
   <data name="Enum_Ea_Text_TextFormatting_Plain" xml:space="preserve">
-    <value>纯文本</value>
+    <value>Plain Text</value>
   </data>
   <data name="Enum_Ea_UsualText_Keyword" xml:space="preserve">
-    <value>关键词</value>
+    <value>Keyword</value>
   </data>
   <data name="Enum_Ea_UsualText_Query" xml:space="preserve">
-    <value>查询</value>
+    <value>Query</value>
   </data>
   <data name="Ex_Ea_PlainSerialization_InvalidFormat" xml:space="preserve">
-    <value>“{0}”不是正确的{1}类型格式。</value>
+    <value>"{0}" is not a valid {1} type format.</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentDateParameter" xml:space="preserve">
-    <value>当前日期</value>
+    <value>Current Date</value>
   </data>
   <data name="Enum_Ea_UI_TextAlign_Auto" xml:space="preserve">
-    <value>自动</value>
+    <value>Automatic</value>
   </data>
   <data name="Enum_Ea_UI_TextAlign_Center" xml:space="preserve">
-    <value>居中</value>
+    <value>Center</value>
   </data>
   <data name="Enum_Ea_UI_TextAlign_Left" xml:space="preserve">
-    <value>居左</value>
+    <value>Left</value>
   </data>
   <data name="Enum_Ea_UI_TextAlign_Right" xml:space="preserve">
-    <value>居右</value>
+    <value>Right</value>
   </data>
   <data name="Enum_Ea_UsualText_Download" xml:space="preserve">
-    <value>下载</value>
+    <value>Download</value>
   </data>
   <data name="Enum_Ea_UsualText_System" xml:space="preserve">
-    <value>系统</value>
+    <value>System</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Create0" xml:space="preserve">
-    <value>创建{0}</value>
+    <value>Create {0}</value>
   </data>
   <data name="Enum_Ea_UsualText_Authentication" xml:space="preserve">
-    <value>身份认证</value>
+    <value>Identity Authentication</value>
   </data>
   <data name="Enum_Ea_UsualText_Authorization" xml:space="preserve">
-    <value>授权</value>
+    <value>Authorization</value>
   </data>
   <data name="Enum_Ea_UsualText_Common" xml:space="preserve">
-    <value>通用</value>
+    <value>General</value>
   </data>
   <data name="Property_Ea_IPrimaryMetaModel_Comment" xml:space="preserve">
-    <value>备注</value>
+    <value>Remark</value>
   </data>
   <data name="Enum_Ea_UsualText_Ordinal" xml:space="preserve">
-    <value>顺序</value>
+    <value>Order</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_MultipleSelect0" xml:space="preserve">
-    <value>多选{0}</value>
+    <value>Multi-select {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_SingleSelect0" xml:space="preserve">
-    <value>单选{0}</value>
+    <value>Single-select {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_List0" xml:space="preserve">
-    <value>{0}列表</value>
+    <value>{0} List</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Delete0" xml:space="preserve">
-    <value>删除{0}</value>
+    <value>Delete {0}</value>
   </data>
   <data name="Enum_Ea_UsualText_Direction" xml:space="preserve">
-    <value>方向</value>
+    <value>Direction</value>
   </data>
   <data name="Enum_Ea_UsualText_Item" xml:space="preserve">
-    <value>项</value>
+    <value>Item</value>
   </data>
   <data name="Enum_Ea_Expressive_OrderDirection_Asc" xml:space="preserve">
-    <value>正序</value>
+    <value>Asc</value>
   </data>
   <data name="Enum_Ea_Expressive_OrderDirection_Desc" xml:space="preserve">
-    <value>逆序</value>
+    <value>Desc</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Enable0" xml:space="preserve">
-    <value>启用{0}</value>
+    <value>Enable {0}</value>
   </data>
   <data name="Type_Ea_UsualTextTemplate" xml:space="preserve">
-    <value>常用文字模版</value>
+    <value>Common Text Template</value>
   </data>
   <data name="Enum_Ea_UsualText_BatchAdd" xml:space="preserve">
-    <value>批量新增</value>
+    <value>Batch Add</value>
   </data>
   <data name="Enum_Ea_UsualText_Path" xml:space="preserve">
-    <value>路径</value>
+    <value>Path</value>
   </data>
   <data name="Enum_Ea_UsualText_Url" xml:space="preserve">
     <value>Url</value>
   </data>
   <data name="Enum_Ea_UsualText_View" xml:space="preserve">
-    <value>查看</value>
+    <value>View</value>
   </data>
   <data name="Enum_Ea_UsualText_Visit" xml:space="preserve">
-    <value>访问</value>
+    <value>Visit</value>
   </data>
   <data name="Enum_Ea_UsualText_ModelComment" xml:space="preserve">
-    <value>模型备注</value>
+    <value>Model Remark</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Detail0" xml:space="preserve">
-    <value>{0}详情</value>
+    <value>{0} Details</value>
   </data>
   <data name="Enum_Ea_UsualText_Error" xml:space="preserve">
-    <value>错误</value>
+    <value>Error</value>
   </data>
   <data name="Enum_Ea_UsualText_Valid" xml:space="preserve">
-    <value>有效</value>
+    <value>Valid</value>
   </data>
   <data name="Enum_Ea_UsualText_Addin" xml:space="preserve">
-    <value>插件</value>
+    <value>Addin</value>
   </data>
   <data name="Enum_Ea_UsualText_AddMore" xml:space="preserve">
-    <value>添加更多</value>
+    <value>Add More</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_RequestParameter0" xml:space="preserve">
-    <value>请求参数{0}</value>
+    <value>Request Parameter {0}</value>
   </data>
   <data name="Enum_Ea_UsualText_BaseInfo" xml:space="preserve">
-    <value>基本信息</value>
+    <value>Basic Information</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Performance" xml:space="preserve">
-    <value>性能指标</value>
+    <value>Performance Metrics</value>
   </data>
   <data name="Property_Ea_Deployment_ApplicationSummary_ImplementMeta" xml:space="preserve">
-    <value>实施级元数据</value>
+    <value>Implementation Level Metadata</value>
   </data>
   <data name="Property_Ea_Deployment_ApplicationSummary_SpecialMeta" xml:space="preserve">
-    <value>行业级元数据</value>
+    <value>Industry Level Metadata</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_IpAddress" xml:space="preserve">
     <value>IP</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_GoodBad" xml:space="preserve">
-    <value>好/坏</value>
+    <value>Good/Bad</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_GoodBad_false" xml:space="preserve">
-    <value>坏</value>
+    <value>Bad</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_GoodBad_true" xml:space="preserve">
-    <value>好</value>
+    <value>Good</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_MaleFemale" xml:space="preserve">
-    <value>男/女</value>
+    <value>Male/Female</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_MaleFemale_false" xml:space="preserve">
-    <value>女</value>
+    <value>Female</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_MaleFemale_true" xml:space="preserve">
-    <value>男</value>
+    <value>Male</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PositiveNegative" xml:space="preserve">
-    <value>正/反</value>
+    <value>Positive/Negative</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PositiveNegative_false" xml:space="preserve">
-    <value>反</value>
+    <value>Negative</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PositiveNegative_true" xml:space="preserve">
-    <value>正</value>
+    <value>Positive</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_RightError" xml:space="preserve">
-    <value>正确/错误</value>
+    <value>Right/Wrong</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_RightError_false" xml:space="preserve">
-    <value>错误</value>
+    <value>Wrong</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_RightError_true" xml:space="preserve">
-    <value>正确</value>
+    <value>Right</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_TrueFalse" xml:space="preserve">
-    <value>真/假</value>
+    <value>True/False</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_TrueFalse_false" xml:space="preserve">
-    <value>假</value>
+    <value>False</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_TrueFalse_true" xml:space="preserve">
-    <value>真</value>
+    <value>True</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_YesNo" xml:space="preserve">
-    <value>是/否</value>
+    <value>Yes/No</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_YesNo_false" xml:space="preserve">
-    <value>否</value>
+    <value>No</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_YesNo_true" xml:space="preserve">
-    <value>是</value>
+    <value>Yes</value>
   </data>
   <data name="Type_Ea_Data_BooleanUsualMeaning" xml:space="preserve">
-    <value>常用布尔含义</value>
+    <value>Common Boolean Meaning</value>
   </data>
   <data name="Enum_Ea_UsualText_Clone" xml:space="preserve">
-    <value>克隆</value>
+    <value>Clone</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_HttpStatusCode" xml:space="preserve">
-    <value>状态</value>
+    <value>Status</value>
   </data>
   <data name="Ex_Ea_Util_GetTypeId_CombIsInvalid" xml:space="preserve">
-    <value>类型{0}指定的唯一标识不符合数据键格式。</value>
+    <value>The unique ID specified for type {0} does not conform to the data key format.</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentDateTimeParameter" xml:space="preserve">
-    <value>当前日期时间</value>
+    <value>Current Date and Time</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_MaxDateTimeParameter" xml:space="preserve">
-    <value>最大日期时间</value>
+    <value>Maximum Date and Time</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_MinDateTimeParameter" xml:space="preserve">
-    <value>最小日期时间</value>
+    <value>Minimum Date and Time</value>
   </data>
   <data name="Enum_Ea_UsualText_Button" xml:space="preserve">
-    <value>按钮</value>
+    <value>Button</value>
   </data>
   <data name="Enum_Ea_Data_DataStatus_Deleting" xml:space="preserve">
-    <value>删除</value>
+    <value>Delete</value>
   </data>
   <data name="Enum_Ea_Data_DataStatus_Existing" xml:space="preserve">
-    <value>修改</value>
+    <value>Modify</value>
   </data>
   <data name="Enum_Ea_Data_DataStatus_New" xml:space="preserve">
-    <value>新增</value>
+    <value>Add</value>
   </data>
   <data name="Enum_Ea_UsualText_Action" xml:space="preserve">
-    <value>动作</value>
+    <value>Action</value>
   </data>
   <data name="Enum_Ea_UsualText_ModuleOnly" xml:space="preserve">
-    <value>仅模块</value>
+    <value>Module Only</value>
   </data>
   <data name="Enum_Ea_UsualText_Role" xml:space="preserve">
-    <value>角色</value>
+    <value>Role</value>
   </data>
   <data name="Enum_Ea_UsualText_NotTaken" xml:space="preserve">
-    <value>未选择</value>
+    <value>Not Selected</value>
   </data>
   <data name="Enum_Ea_UsualText_NotTakenBrackets" xml:space="preserve">
-    <value>&lt;未选择&gt;</value>
+    <value>&lt;Not Selected&gt;</value>
   </data>
   <data name="Property_Ea_Api_ApiReturn_Data" xml:space="preserve">
-    <value>返回数据</value>
+    <value>Returned Data</value>
   </data>
   <data name="Property_Ea_Api_ApiReturn_Data_" xml:space="preserve">
-    <value>API返回的实际业务数据，仅当HasErr=false时有值</value>
+    <value>The actual business data returned by the API; has a value only when HasErr=false</value>
   </data>
   <data name="Property_Ea_Api_ApiReturn_ErrId" xml:space="preserve">
-    <value>错误异常Id</value>
+    <value>Error Exception ID</value>
   </data>
   <data name="Property_Ea_Api_ApiReturn_ErrId_" xml:space="preserve">
-    <value>异常类的唯一标识，允许为空</value>
+    <value>The unique ID of the exception class; may be empty</value>
   </data>
   <data name="Property_Ea_Api_ApiReturn_ErrMsg" xml:space="preserve">
-    <value>错误文本描述</value>
+    <value>Error Text Description</value>
   </data>
   <data name="Property_Ea_Api_ApiReturn_HasErr" xml:space="preserve">
-    <value>是否有错误</value>
+    <value>Has Error</value>
   </data>
   <data name="Enum_Ea_UsualText_Precondition" xml:space="preserve">
-    <value>先决条件</value>
+    <value>Precondition</value>
   </data>
   <data name="Ex_Ea_Xml_JsonDeserializer_CanNotDetectType" xml:space="preserve">
-    <value>Json反序列化{0}的属性{1}时发生错误，找不到type-id且属性的数据类型{2}为虚类。</value>
+    <value>An error occurred while deserializing property {1} of {0} from Json: no type-id was found and the property data type {2} is an abstract class.</value>
   </data>
   <data name="Ex_Ea_Xml_JsonDeserializer_CanNotDetectType2" xml:space="preserve">
-    <value>Json反序列化时发生错误，找不到类型{0}为不可序列化类型（没有声明XmlSerializable特征）。</value>
+    <value>An error occurred during Json deserialization: type {0} could not be found because it is not serializable (no XmlSerializable attribute is declared).</value>
   </data>
   <data name="Ex_Ea_Xml_JsonDeserializer_NotFoundByTypeId" xml:space="preserve">
-    <value>找不到Json中的type-id属性，反序列化失败。</value>
+    <value>The type-id attribute in the Json could not be found; deserialization failed.</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentMonthBeginParameter" xml:space="preserve">
-    <value>本月初</value>
+    <value>Beginning of This Month</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentMonthEndParameter" xml:space="preserve">
-    <value>本月末</value>
+    <value>End of This Month</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentWeekBeginParameter" xml:space="preserve">
-    <value>本周初</value>
+    <value>Beginning of This Week</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentWeekEndParameter" xml:space="preserve">
-    <value>本周末</value>
+    <value>End of This Week</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentYearBeginParameter" xml:space="preserve">
-    <value>本年初</value>
+    <value>Beginning of This Year</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_CurrentYearEndParameter" xml:space="preserve">
-    <value>本年末</value>
+    <value>End of This Year</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_LastMonthBeginParameter" xml:space="preserve">
-    <value>上月初</value>
+    <value>Beginning of Last Month</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_LastMonthEndParameter" xml:space="preserve">
-    <value>上月末</value>
+    <value>End of Last Month</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_LastWeekBeginParameter" xml:space="preserve">
-    <value>上周初</value>
+    <value>Beginning of Last Week</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_LastWeekEndParameter" xml:space="preserve">
-    <value>上周末</value>
+    <value>End of Last Week</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_LastYearBeginParameter" xml:space="preserve">
-    <value>上年初</value>
+    <value>Beginning of Last Year</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_LastYearEndParameter" xml:space="preserve">
-    <value>上年末</value>
+    <value>End of Last Year</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_NextMonthBeginParameter" xml:space="preserve">
-    <value>下月初</value>
+    <value>Beginning of Next Month</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_NextMonthEndParameter" xml:space="preserve">
-    <value>下月末</value>
+    <value>End of Next Month</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_NextWeekBeginParameter" xml:space="preserve">
-    <value>下周初</value>
+    <value>Beginning of Next Week</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_NextWeekEndParameter" xml:space="preserve">
-    <value>下周末</value>
+    <value>End of Next Week</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_NextYearBeginParameter" xml:space="preserve">
-    <value>明年初</value>
+    <value>Beginning of Next Year</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_NextYearEndParameter" xml:space="preserve">
-    <value>明年末</value>
+    <value>End of Next Year</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_TodayBeginParameter" xml:space="preserve">
-    <value>本日初</value>
+    <value>Beginning of Today</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_TodayEndParameter" xml:space="preserve">
-    <value>本日末</value>
+    <value>End of Today</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_AngleBrackets0" xml:space="preserve">
     <value>&lt;{0}&gt;</value>
   </data>
   <data name="Enum_Ea_UsualText_Exclude" xml:space="preserve">
-    <value>排除</value>
+    <value>Exclude</value>
   </data>
   <data name="Enum_Ea_UsualText_IncludeAll" xml:space="preserve">
-    <value>包括全部</value>
+    <value>Include All</value>
   </data>
   <data name="Enum_Ea_UsualText_Nonuse" xml:space="preserve">
-    <value>不使用</value>
+    <value>Not Used</value>
   </data>
   <data name="Enum_Ea_UsualText_Update" xml:space="preserve">
-    <value>更新</value>
+    <value>Update</value>
   </data>
   <data name="Enum_Ea_UsualText_Start" xml:space="preserve">
-    <value>启动</value>
+    <value>Start</value>
   </data>
   <data name="Enum_Ea_UsualText_Refresh" xml:space="preserve">
-    <value>刷新</value>
+    <value>Refresh</value>
   </data>
   <data name="Type_Ea_CalendarSettings" xml:space="preserve">
-    <value>Calendar Model</value>
+    <value>Calendar Settings</value>
   </data>
   <data name="Property_Ea_CalendarSettings_SundayIsFirstDay" xml:space="preserve">
-    <value>将周日作为第一天</value>
+    <value>Use Sunday as the First Day</value>
   </data>
   <data name="Property_Ea_CalendarSettings_CalendarWeekRule" xml:space="preserve">
-    <value>每年第一周规则</value>
+    <value>First Week of Year Rule</value>
   </data>
   <data name="Type_Ea_Customization_ICustomService" xml:space="preserve">
-    <value>客制化服务</value>
+    <value>Customization Service</value>
   </data>
   <data name="Type_Ea_Data_IDataIslandService" xml:space="preserve">
-    <value>数据岛服务</value>
-  </data>
-  <data name="Type_Ea_Deployment_IApplicationSpecificationService" xml:space="preserve">
-    <value>应用设计规格服务</value>
+    <value>Data Island Service</value>
   </data>
   <data name="Type_Ea_ICalendarSettingsService" xml:space="preserve">
-    <value>日历设置服务</value>
+    <value>Calendar Settings Service</value>
   </data>
   <data name="Type_Ea_Meta_IMetaFileService" xml:space="preserve">
-    <value>元数据文件服务</value>
+    <value>Metadata File Service</value>
   </data>
   <data name="Type_Ea_Scheduling_ISchedulerService" xml:space="preserve">
-    <value>任务调度器服务</value>
+    <value>Scheduler Service</value>
   </data>
   <data name="Enum_Ea_UsualText_FilterCondition" xml:space="preserve">
-    <value>筛选条件</value>
+    <value>Filter Condition</value>
+  </data>
+  <data name="Enum_Ea_UsualText_FollowGlobalBrackets" xml:space="preserve">
+    <value>&lt;Follow Global&gt;</value>
   </data>
   <data name="Property_Ea_Acting_ActionSet_Actions" xml:space="preserve">
-    <value>动作集合</value>
+    <value>Action Set</value>
   </data>
   <data name="Property_Ea_Acting_ActionSet_DataSources" xml:space="preserve">
-    <value>数据源</value>
+    <value>Data Sources</value>
   </data>
   <data name="Property_Ea_Acting_Action_DisplayName" xml:space="preserve">
-    <value>动作名称</value>
+    <value>Action Name</value>
   </data>
   <data name="Enum_Ea_UsualText_DefaultValue" xml:space="preserve">
-    <value>缺省值</value>
+    <value>Default Value</value>
   </data>
   <data name="Enum_Ea_UsualText_LowerLimit" xml:space="preserve">
-    <value>下限</value>
+    <value>Lower Limit</value>
   </data>
   <data name="Enum_Ea_UsualText_MaxLength" xml:space="preserve">
-    <value>最大长度</value>
+    <value>Max Length</value>
   </data>
   <data name="Enum_Ea_UsualText_UpperLimit" xml:space="preserve">
-    <value>上限</value>
+    <value>Upper Limit</value>
   </data>
   <data name="Enum_Ea_UsualText_Value" xml:space="preserve">
-    <value>值</value>
+    <value>Value</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_EnableDisable" xml:space="preserve">
-    <value>启用/停用</value>
+    <value>Enable/Disable</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_EnableDisable_false" xml:space="preserve">
-    <value>停用</value>
+    <value>Disable</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_EnableDisable_true" xml:space="preserve">
-    <value>启用</value>
+    <value>Enable</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_None" xml:space="preserve">
-    <value>&lt;无&gt;</value>
+    <value>&lt;None&gt;</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_OpenClose" xml:space="preserve">
-    <value>开启/关闭</value>
+    <value>Open/Close</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_OpenClose_false" xml:space="preserve">
-    <value>关闭</value>
+    <value>Close</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_OpenClose_true" xml:space="preserve">
-    <value>开启</value>
+    <value>Open</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PermitForbid" xml:space="preserve">
-    <value>允许/禁止</value>
+    <value>Permit/Forbid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PermitForbid_false" xml:space="preserve">
-    <value>禁止</value>
+    <value>Forbid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PermitForbid_true" xml:space="preserve">
-    <value>允许</value>
+    <value>Permit</value>
   </data>
   <data name="Enum_Ea_UsualText_RecordCount" xml:space="preserve">
-    <value>记录数</value>
+    <value>Record Count</value>
   </data>
   <data name="Enum_Ea_UsualText_Second" xml:space="preserve">
-    <value>秒</value>
+    <value>Second</value>
   </data>
   <data name="Property_Ea_Acting_Action_Children" xml:space="preserve">
-    <value>子动作集</value>
+    <value>Child Action Set</value>
   </data>
   <data name="Enum_Ea_Expressive_ParameterType_Meta" xml:space="preserve">
-    <value>元模型参数</value>
+    <value>Meta-model Parameter</value>
   </data>
   <data name="Enum_Ea_Expressive_ParameterType_Sys" xml:space="preserve">
-    <value>系统参数</value>
+    <value>System Parameter</value>
   </data>
   <data name="Enum_Ea_Expressive_ParameterType_Var" xml:space="preserve">
-    <value>局部参数</value>
+    <value>Local Parameter</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_TraceId" xml:space="preserve">
-    <value>跟踪标识</value>
+    <value>Trace ID</value>
   </data>
   <data name="Enum_Ea_UsualText_Unspecified" xml:space="preserve">
-    <value>未特殊指定</value>
+    <value>Unspecified</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceDeclaration_IsMulti" xml:space="preserve">
-    <value>是否多项</value>
+    <value>Is Multiple</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceDeclaration_ItemKey" xml:space="preserve">
-    <value>数据项名</value>
+    <value>Data Item Name</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceDeclaration_Type" xml:space="preserve">
-    <value>数据项类型</value>
+    <value>Data Item Type</value>
   </data>
   <data name="Type_Ea_Data_DataItemResourceDeclaration" xml:space="preserve">
-    <value>数据项资源声明</value>
+    <value>Data Item Resource Declaration</value>
   </data>
   <data name="Type_Ea_Data_DataResourceDeclaration" xml:space="preserve">
-    <value>数据资源声明</value>
+    <value>Data Resource Declaration</value>
   </data>
   <data name="Enum_Ea_UsualText_Invalid" xml:space="preserve">
-    <value>无效</value>
+    <value>Invalid</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_SwitchTo0" xml:space="preserve">
-    <value>切换为{0}</value>
+    <value>Switch to {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_ReferTo0" xml:space="preserve">
-    <value>参照{0}</value>
+    <value>Refer to {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_More0Ellipsis" xml:space="preserve">
-    <value>更多{0}..</value>
+    <value>More {0}..</value>
   </data>
   <data name="Type_Ea_Acting_Action" xml:space="preserve">
-    <value>动作</value>
+    <value>Action</value>
   </data>
   <data name="Type_Ea_Data_AggregateMethod" xml:space="preserve">
-    <value>聚合方法</value>
+    <value>Aggregation Method</value>
   </data>
   <data name="Enum_Ea_UsualText_Precision" xml:space="preserve">
-    <value>精度</value>
+    <value>Precision</value>
   </data>
   <data name="Type_Ea_Data_Source_DataSource" xml:space="preserve">
-    <value>数据源</value>
+    <value>Data Source</value>
   </data>
   <data name="Property_Ea_Acting_Action_DataSources" xml:space="preserve">
-    <value>数据源</value>
+    <value>Data Sources</value>
   </data>
   <data name="Property_Ea_Data_Source_DataSource_IsMultiple" xml:space="preserve">
-    <value>多数据</value>
+    <value>Multiple Data</value>
   </data>
   <data name="Type_Ea_Data_Primitive_BinaryType" xml:space="preserve">
-    <value>二进制串</value>
+    <value>Binary String</value>
   </data>
   <data name="Type_Ea_Data_Primitive_BooleanType" xml:space="preserve">
-    <value>布尔</value>
+    <value>Boolean</value>
   </data>
   <data name="Type_Ea_Data_Primitive_ByteType" xml:space="preserve">
-    <value>字节</value>
+    <value>Byte</value>
   </data>
   <data name="Type_Ea_Data_Primitive_CombType" xml:space="preserve">
-    <value>数据键</value>
+    <value>Data Key</value>
   </data>
   <data name="Type_Ea_Data_Primitive_DateTimeType" xml:space="preserve">
-    <value>日期时间</value>
+    <value>Date and Time</value>
   </data>
   <data name="Type_Ea_Data_Primitive_DecimalType" xml:space="preserve">
-    <value>高精度数</value>
+    <value>Decimal</value>
   </data>
   <data name="Type_Ea_Data_Primitive_DoubleType" xml:space="preserve">
-    <value>双精度数</value>
+    <value>Double</value>
   </data>
   <data name="Type_Ea_Data_Primitive_Int16Type" xml:space="preserve">
-    <value>整数(16位)</value>
+    <value>Integer (16-bit)</value>
   </data>
   <data name="Type_Ea_Data_Primitive_Int32Type" xml:space="preserve">
-    <value>整数</value>
+    <value>Integer</value>
   </data>
   <data name="Type_Ea_Data_Primitive_Int64Type" xml:space="preserve">
-    <value>整数(64位)</value>
+    <value>Integer (64-bit)</value>
   </data>
   <data name="Type_Ea_Data_Primitive_ObjectType" xml:space="preserve">
-    <value>对象</value>
+    <value>Object</value>
   </data>
   <data name="Type_Ea_Data_Primitive_SingleType" xml:space="preserve">
-    <value>单精度数</value>
+    <value>Single</value>
   </data>
   <data name="Type_Ea_Data_Primitive_StringType" xml:space="preserve">
-    <value>字符串</value>
+    <value>String</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_NotUse0" xml:space="preserve">
-    <value>不使用{0}</value>
+    <value>Do Not Use {0}</value>
   </data>
   <data name="Enum_Ea_UsualText_Help" xml:space="preserve">
-    <value>帮助</value>
+    <value>Help</value>
   </data>
   <data name="Enum_Ea_UsualText_Shortcut" xml:space="preserve">
-    <value>快捷</value>
+    <value>Shortcut</value>
   </data>
   <data name="Enum_Ea_UsualText_ShortcutCondition" xml:space="preserve">
-    <value>快捷条件</value>
+    <value>Shortcut Condition</value>
   </data>
   <data name="Enum_Ea_Text_TextPaddingType_Left" xml:space="preserve">
-    <value>左填充（文本右对齐）</value>
+    <value>Left Padding (Text Right-aligned)</value>
   </data>
   <data name="Enum_Ea_Text_TextPaddingType_None" xml:space="preserve">
-    <value>不填充</value>
+    <value>No Padding</value>
   </data>
   <data name="Enum_Ea_Text_TextPaddingType_Right" xml:space="preserve">
-    <value>右填充（文本左对齐）</value>
+    <value>Right Padding (Text Left-aligned)</value>
   </data>
   <data name="Enum_Ea_UsualText_Zero" xml:space="preserve">
-    <value>零</value>
+    <value>Zero</value>
   </data>
   <data name="Enum_Ea_UsualText_ZeroMeansUnlimiting" xml:space="preserve">
-    <value>0表示不限制</value>
+    <value>0 means unlimited</value>
   </data>
   <data name="Type_Ea_Acting_ActionDataSources" xml:space="preserve">
-    <value>动作数据源</value>
+    <value>Action Data Sources</value>
   </data>
   <data name="Type_Ea_Acting_ActionSet" xml:space="preserve">
-    <value>动作集</value>
+    <value>Action Set</value>
   </data>
   <data name="Type_Ea_Acting_ActionSetDataSources" xml:space="preserve">
-    <value>动作集数据源</value>
+    <value>Action Set Data Sources</value>
   </data>
   <data name="Enum_Ea_Scheduling_UsualJobGroup_Polling" xml:space="preserve">
-    <value>轮询</value>
+    <value>Polling</value>
   </data>
   <data name="Enum_Ea_Scheduling_UsualJobGroup_Schedule" xml:space="preserve">
-    <value>定时</value>
+    <value>Scheduled</value>
   </data>
   <data name="Property_Ea_Scheduling_JobSituation_Description" xml:space="preserve">
-    <value>描述</value>
+    <value>Description</value>
   </data>
   <data name="Property_Ea_Scheduling_JobSituation_Group" xml:space="preserve">
-    <value>分组</value>
+    <value>Group</value>
   </data>
   <data name="Property_Ea_Scheduling_JobSituation_Name" xml:space="preserve">
-    <value>名称</value>
+    <value>Name</value>
   </data>
   <data name="Property_Ea_Scheduling_JobSituation_NextFireTime" xml:space="preserve">
-    <value>下次触发时间</value>
+    <value>Next Fire Time</value>
   </data>
   <data name="Property_Ea_Scheduling_JobSituation_PreviousFireTime" xml:space="preserve">
-    <value>上次触发时间</value>
+    <value>Previous Fire Time</value>
   </data>
   <data name="Type_Ea_Customization_CustomItem" xml:space="preserve">
-    <value>客制数据项</value>
+    <value>Custom Data Item</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_MaxMin" xml:space="preserve">
-    <value>极大值/极小值</value>
+    <value>Max/Min</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_MaxMin_false" xml:space="preserve">
-    <value>极小值</value>
+    <value>Min</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_MaxMin_true" xml:space="preserve">
-    <value>极大值</value>
+    <value>Max</value>
   </data>
   <data name="Enum_Ea_Expressive_RelationalOperator_In" xml:space="preserve">
-    <value>含有</value>
+    <value>In</value>
   </data>
   <data name="Enum_Ea_Expressive_RelationalOperator_Like" xml:space="preserve">
-    <value>相似</value>
+    <value>Like</value>
   </data>
   <data name="Type_Ea_Expressive_InExpression" xml:space="preserve">
-    <value>含有</value>
+    <value>In</value>
   </data>
   <data name="Type_Ea_Expressive_LikeExpression" xml:space="preserve">
-    <value>相似</value>
+    <value>Like</value>
   </data>
   <data name="Enum_Ea_UsualText_Page" xml:space="preserve">
-    <value>页面</value>
+    <value>Page</value>
   </data>
   <data name="Enum_Ea_UsualText_Week" xml:space="preserve">
-    <value>周</value>
+    <value>Week</value>
   </data>
   <data name="Enum_Ea_Expressive_ArithmeticOperator_Add" xml:space="preserve">
     <value>+</value>
@@ -1784,7 +1781,7 @@
     <value>÷</value>
   </data>
   <data name="Enum_Ea_Expressive_ArithmeticOperator_Mod" xml:space="preserve">
-    <value>取余</value>
+    <value>Modulo</value>
   </data>
   <data name="Enum_Ea_Expressive_ArithmeticOperator_Multiple" xml:space="preserve">
     <value>×</value>
@@ -1793,492 +1790,532 @@
     <value>-</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceDeclaration_Alias" xml:space="preserve">
-    <value>别名</value>
+    <value>Alias</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceDeclaration_EnableAlias" xml:space="preserve">
-    <value>支持别名</value>
+    <value>Support Alias</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceDeclaration_SpecKey" xml:space="preserve">
-    <value>规格键</value>
+    <value>Specification Key</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceMapping_ItemKey" xml:space="preserve">
-    <value>数据项名</value>
+    <value>Data Item Name</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceMapping_MappedItemKey" xml:space="preserve">
-    <value>映射后标识</value>
+    <value>Mapped ID</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceMapping_MappedType" xml:space="preserve">
-    <value>数据类型</value>
+    <value>Data Type</value>
   </data>
   <data name="Property_Ea_Data_DataItemResourceMapping_OwnerIdString" xml:space="preserve">
-    <value>数据拥有者标识</value>
+    <value>Data Owner ID</value>
   </data>
   <data name="Enum_Ea_UsualText_Current" xml:space="preserve">
-    <value>当前</value>
+    <value>Current</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_PageSize0" xml:space="preserve">
-    <value>{0}条/页</value>
+    <value>{0} records/page</value>
   </data>
   <data name="Type_Ea_Authorization_SystemRoles" xml:space="preserve">
-    <value>系统角色</value>
+    <value>System Roles</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Danger" xml:space="preserve">
-    <value>危险</value>
+    <value>Danger</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Dark" xml:space="preserve">
-    <value>深色</value>
+    <value>Dark</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Info" xml:space="preserve">
-    <value>信息</value>
+    <value>Info</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Light" xml:space="preserve">
-    <value>浅色</value>
+    <value>Light</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Primary" xml:space="preserve">
-    <value>首要</value>
+    <value>Primary</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Secondary" xml:space="preserve">
-    <value>次要</value>
+    <value>Secondary</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Success" xml:space="preserve">
-    <value>成功</value>
+    <value>Success</value>
   </data>
   <data name="Enum_Ea_UI_ColorType_Warning" xml:space="preserve">
-    <value>警告</value>
+    <value>Warning</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_ActiveTime" xml:space="preserve">
-    <value>活动时间</value>
+    <value>Active Time</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_Client" xml:space="preserve">
-    <value>客户端</value>
+    <value>Client</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_Key" xml:space="preserve">
-    <value>会话标识</value>
+    <value>Session ID</value>
   </data>
   <data name="Property_Ea_Authentication_Identity_LoginableKey" xml:space="preserve">
-    <value>登录账号标识</value>
+    <value>Login Account ID</value>
   </data>
   <data name="Property_Ea_Meta_MetaLog_DateTime" xml:space="preserve">
-    <value>日期时间</value>
+    <value>Date and Time</value>
   </data>
   <data name="Type_Ea_Expressive_Expression" xml:space="preserve">
-    <value>表达式</value>
+    <value>Expression</value>
   </data>
   <data name="Property_Ea_Meta_MetaLog_Author" xml:space="preserve">
-    <value>作者</value>
+    <value>Author</value>
   </data>
   <data name="Enum_Ea_UsualText_Base" xml:space="preserve">
-    <value>基本</value>
+    <value>Basic</value>
   </data>
   <data name="Enum_Ea_UsualText_EmptyValue" xml:space="preserve">
-    <value>空值</value>
+    <value>Empty Value</value>
   </data>
   <data name="Enum_Ea_UsualText_Extension" xml:space="preserve">
-    <value>扩展</value>
+    <value>Extension</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_DataId" xml:space="preserve">
-    <value>数据ID</value>
+    <value>Data ID</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_DataStatus" xml:space="preserve">
-    <value>状态</value>
+    <value>Status</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Entity" xml:space="preserve">
-    <value>表</value>
+    <value>Table</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Method" xml:space="preserve">
-    <value>方法</value>
+    <value>Method</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_Path" xml:space="preserve">
-    <value>路径</value>
+    <value>Path</value>
   </data>
   <data name="Property_Ea_Logging_AbstractLogFiltercondition_BackupName" xml:space="preserve">
-    <value>备份名</value>
+    <value>Backup Name</value>
   </data>
   <data name="Property_Ea_Logging_AbstractLogFiltercondition_CurrentProcess" xml:space="preserve">
-    <value>本次进程</value>
+    <value>Current Process</value>
   </data>
   <data name="Property_Ea_Logging_AbstractLogFiltercondition_CurrentRun" xml:space="preserve">
-    <value>本次运行</value>
+    <value>Current Run</value>
   </data>
   <data name="Property_Ea_Logging_AbstractLogFiltercondition_End" xml:space="preserve">
-    <value>截止时间</value>
+    <value>End Time</value>
   </data>
   <data name="Property_Ea_Logging_AbstractLogFiltercondition_RequestId" xml:space="preserve">
-    <value>请求标识</value>
+    <value>Request ID</value>
   </data>
   <data name="Property_Ea_Logging_AbstractLogFiltercondition_Start" xml:space="preserve">
-    <value>起始时间</value>
+    <value>Start Time</value>
   </data>
   <data name="Property_Ea_Logging_DmFiltercondition_DataId" xml:space="preserve">
-    <value>数据ID</value>
+    <value>Data ID</value>
   </data>
   <data name="Property_Ea_Logging_DmFiltercondition_DataStatus" xml:space="preserve">
-    <value>数据状态</value>
+    <value>Data Status</value>
   </data>
   <data name="Property_Ea_Logging_DmFiltercondition_EntitySn" xml:space="preserve">
-    <value>表</value>
+    <value>Table</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Converge" xml:space="preserve">
-    <value>聚合</value>
+    <value>Converge</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Data" xml:space="preserve">
-    <value>数据</value>
+    <value>Data</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_DateTime" xml:space="preserve">
-    <value>日期时间</value>
+    <value>DateTime</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Numeric" xml:space="preserve">
-    <value>数值</value>
+    <value>Numeric</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Other" xml:space="preserve">
-    <value>其它</value>
+    <value>Other</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Purview" xml:space="preserve">
-    <value>权限</value>
+    <value>Purview</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Report" xml:space="preserve">
-    <value>高级报表</value>
+    <value>Report</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Security" xml:space="preserve">
-    <value>安全</value>
+    <value>Security</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Text" xml:space="preserve">
-    <value>文本</value>
+    <value>Text</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Usual" xml:space="preserve">
-    <value>常用</value>
+    <value>Usual</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Web" xml:space="preserve">
     <value>WEB</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Binary" xml:space="preserve">
-    <value>二进制</value>
+    <value>Binary</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_FormatBytesExpression" xml:space="preserve">
     <value>**FormatBytes**(*bytes*, *format*)
 
-格式化字节数组。
-- 返回值：*文本*
-- bytes *字节数组* 要计算的内容
-- format *文本* 格式类型（有ZBase32、Hex、HexUpper、Base64、
-                Base64UrlSafe、Base32、Base32Zero）</value>
+Formats a byte array.
+- Returns: *Text*
+- bytes *Byte array* the content to format
+- format *Text* the format type (ZBase32, Hex, HexUpper, Base64, Base64UrlSafe, Base32, Base32Zero)</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_HashExpression" xml:space="preserve">
+    <value>**Hash**(*hashType*, *data*)
+
+Computes the Hash value.
+- Return value: *byte array*
+- hashType *text* computation method (Md5, Sha1, Sha256, Sha3_224, Sha3_256, Sha3_384, Sha3_512, Sha384, Sha512, Sm3)
+- data *byte array* the content to compute</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_HmacExpression" xml:space="preserve">
+    <value>**Hmac**(*hashType*, *key*, *data*)
+
+Hash function with a key.
+- Return value: *byte array*
+- hashType *text* computation method (Md5, Sha1, Sha256, Sha3_224, Sha3_256, Sha3_384, Sha3_512, Sha384, Sha512)
+- key *byte array* the key
+- data *byte array* the content to compute</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_EncodingGetBytesExpression" xml:space="preserve">
     <value>**EncodingGetBytes**(*text*[, *encoding*])
 
-按字符集编码将文本转换为字节数组。
-- 返回值：*字节数组*
-- text *文本* 要转换的文本
-- encoding *文本* 转换使用的编码（不填默认为utf-8）</value>
+Converts text into a byte array with the specified character set encoding.
+- Returns: *Byte array*
+- text *Text* the text to convert
+- encoding *Text* the encoding to use (defaults to utf-8 when empty)</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesDecryptExpression" xml:space="preserve">
+    <value>**AesDecrypt**(*mode*, *padding*, *key*, *iv*, *data*)
+
+AES decryption
+- Return value: *byte array*
+- mode *text* CipherMode (CBC, CTS, ECB); defaults to ECB when empty
+- padding *text* padding mode (None, PKCS7, Zeros, ANSIX923, ISO10126);
+                defaults to PKCS7 when empty
+- key *byte array* the key
+- iv *byte array* the initialization vector; defaults to the key when empty
+- data *byte array* the content to decrypt</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesEncryptExpression" xml:space="preserve">
+    <value>**AesEncrypt**(*mode*, *padding*, *key*, *iv*, *data*)
+
+AES encryption
+- Return value: *byte array*
+- mode *text* CipherMode (CBC, CTS, ECB); defaults to ECB when empty
+- padding *text* padding mode (None, PKCS7, Zeros, ANSIX923, ISO10126);
+                defaults to PKCS7 when empty
+- key *byte array* the key
+- iv *byte array* the initialization vector; defaults to the key when empty
+- data *byte array* the content to encrypt</value>
   </data>
   <data name="Type_Ea_Expressive_FormatBytesExpression" xml:space="preserve">
-    <value>格式化字节数组</value>
+    <value>Format byte array</value>
   </data>
   <data name="Type_Ea_Expressive_FormatExpression" xml:space="preserve">
-    <value>格式化</value>
+    <value>Format</value>
   </data>
   <data name="Type_Ea_Security_HashExpression" xml:space="preserve">
-    <value>计算哈希值</value>
+    <value>Compute Hash Value</value>
   </data>
   <data name="Type_Ea_Security_HmacExpression" xml:space="preserve">
-    <value>计算哈希值(密钥)</value>
+    <value>Compute Hash Value (Key)</value>
   </data>
   <data name="Type_Ea_Expressive_EncodingGetBytesExpression" xml:space="preserve">
-    <value>按字符集编码转文本为字节数组</value>
+    <value>Encode text to bytes</value>
   </data>
   <data name="Type_Ea_Security_AesDecryptExpression" xml:space="preserve">
-    <value>AES解密</value>
+    <value>AES Decryption</value>
   </data>
   <data name="Type_Ea_Security_AesEncryptExpression" xml:space="preserve">
-    <value>AES加密</value>
+    <value>AES Encryption</value>
   </data>
   <data name="Enum_Ea_UsualText_AdvancedQuery" xml:space="preserve">
-    <value>高级查询</value>
+    <value>Advanced Query</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Column0" xml:space="preserve">
-    <value>第{0}列</value>
+    <value>Column {0}</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Row0" xml:space="preserve">
-    <value>第{0}行</value>
+    <value>Row {0}</value>
   </data>
   <data name="Property_Ea_Data_DataItemResource_Alias" xml:space="preserve">
-    <value>别名</value>
+    <value>Alias</value>
   </data>
   <data name="Property_Ea_Data_DataItemResource_GlobalName" xml:space="preserve">
-    <value>全局名</value>
+    <value>Global Name</value>
   </data>
   <data name="Property_Ea_Expressive_ExpressionResource_Parameters" xml:space="preserve">
-    <value>参数</value>
+    <value>Parameters</value>
   </data>
   <data name="Property_Ea_Expressive_ExpressionResource_Variables" xml:space="preserve">
-    <value>表变量</value>
+    <value>Table Variables</value>
   </data>
   <data name="Type_Ea_Data_DataContext" xml:space="preserve">
-    <value>数据上下文</value>
+    <value>Data Context</value>
   </data>
   <data name="Type_Ea_Data_DataItemResource" xml:space="preserve">
-    <value>数据项资源</value>
+    <value>Data Item Resource</value>
   </data>
   <data name="Type_Ea_Data_DataResource" xml:space="preserve">
-    <value>数据资源</value>
+    <value>Data Resource</value>
   </data>
   <data name="Type_Ea_Expressive_ExpressionContext" xml:space="preserve">
-    <value>表达式上下文</value>
+    <value>Expression context</value>
   </data>
   <data name="Type_Ea_Expressive_ExpressionResource" xml:space="preserve">
-    <value>表达式资源</value>
+    <value>Expression resource</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_NotSupported0" xml:space="preserve">
-    <value>不支持{0}</value>
+    <value>{0} is not supported</value>
   </data>
   <data name="Property_Ea_Data_Source_DataSources_Index" xml:space="preserve">
-    <value>索引</value>
+    <value>Index</value>
   </data>
   <data name="Property_Ea_Data_Source_DataSources_TotalCount" xml:space="preserve">
-    <value>总数量</value>
+    <value>Total Count</value>
   </data>
   <data name="Enum_Ea_UsualText_EmptyBrackets" xml:space="preserve">
-    <value>（空）</value>
+    <value>(Empty)</value>
   </data>
   <data name="Enum_Ea_UsualText_Result" xml:space="preserve">
-    <value>结果</value>
+    <value>Result</value>
   </data>
   <data name="Enum_Ea_UsualText_ResultType" xml:space="preserve">
-    <value>结果类型</value>
+    <value>Result Type</value>
   </data>
   <data name="Enum_Ea_UsualText_Advanced" xml:space="preserve">
-    <value>高级</value>
+    <value>Advanced</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_BracketNext0" xml:space="preserve">
-    <value>{0}(下一条)</value>
+    <value>{0} (Next)</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_BracketPrevious0" xml:space="preserve">
-    <value>{0}(上一条)</value>
+    <value>{0} (Previous)</value>
   </data>
   <data name="Enum_Ea_UsualText_Other" xml:space="preserve">
-    <value>其它</value>
+    <value>Other</value>
   </data>
   <data name="Enum_Ea_UsualText_Specified" xml:space="preserve">
-    <value>特殊指定</value>
+    <value>Specified</value>
   </data>
   <data name="Enum_Ea_UsualText_Usual" xml:space="preserve">
-    <value>常用</value>
+    <value>Common</value>
   </data>
   <data name="Enum_Ea_UsualText_DirectlyQueryEdata" xml:space="preserve">
-    <value>直接指定表</value>
+    <value>Directly Specify Table</value>
   </data>
   <data name="Property_Ea_Data_Source_DataSources_Ordinal" xml:space="preserve">
-    <value>序数</value>
+    <value>Ordinal</value>
   </data>
   <data name="Type_Ea_Data_Source_DataSources" xml:space="preserve">
-    <value>数据源</value>
+    <value>Data Sources</value>
   </data>
   <data name="Property_Ea_Data_Source_DataSources_ReverseOrdinal" xml:space="preserve">
-    <value>反向序数</value>
+    <value>Reverse Ordinal</value>
   </data>
   <data name="Enum_Ea_UsualText_Step" xml:space="preserve">
-    <value>步骤</value>
+    <value>Step</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_EnableDisable2" xml:space="preserve">
-    <value>启用/不启用</value>
+    <value>Enabled/Disabled</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_EnableDisable2_false" xml:space="preserve">
-    <value>不启用</value>
+    <value>Disabled</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_EnableDisable2_true" xml:space="preserve">
-    <value>启用</value>
+    <value>Enabled</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PermitForbid2" xml:space="preserve">
-    <value>允许/不允许</value>
+    <value>Permitted/Not Permitted</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PermitForbid2_false" xml:space="preserve">
-    <value>不允许</value>
+    <value>Not Permitted</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_PermitForbid2_true" xml:space="preserve">
-    <value>允许</value>
+    <value>Permitted</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_SupportNonsupport" xml:space="preserve">
-    <value>支持/不支持</value>
+    <value>Supported/Not Supported</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_SupportNonsupport_false" xml:space="preserve">
-    <value>不支持</value>
+    <value>Not Supported</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_SupportNonsupport_true" xml:space="preserve">
-    <value>支持</value>
+    <value>Supported</value>
   </data>
   <data name="Enum_Ea_UsualText_Insert" xml:space="preserve">
-    <value>插入</value>
+    <value>Insert</value>
   </data>
   <data name="Enum_Ea_UsualText_MetaPathSegmentRequirement" xml:space="preserve">
-    <value>仅支持大小写字母、数字、-和下划线_</value>
+    <value>Only upper- and lower-case letters, digits, - and underscore _ are supported</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_AnyExpression" xml:space="preserve">
     <value>**Any**(*case1*, *case2*, ..., *defaultExpression*)
 
-选取符合条件的第一个表达式（即*case1*、...、*caseN*），如果没有找到符合条件的表达式，则使用最后的缺省表达式（即：*defaultExpression*）。
-- 返回值：*任何值* 最终表达式的估值结果
-- case1 *Case表达式* 条件及表达式
-- defaultExpression *表达式* 缺省表达式</value>
+Selects the first matching expression (*case1*, ..., *caseN*); if none matches, uses the final default expression (*defaultExpression*).
+- Returns: *Any value* the evaluation result of the final expression
+- case1 *Case expression* condition and expression
+- defaultExpression *Expression* the default expression</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_RandomDecimalExpression" xml:space="preserve">
     <value>**RandomDecimal**(*min*, *max*)
 
-获取指定范围的随机高精度值。
-- 返回值：*高精度*
-- min *高精度* 范围下限(含)
-- max *高精度* 范围上限(不含)</value>
+Gets a random decimal value in the specified range.
+- Returns: *Decimal*
+- min *Decimal* the lower bound (inclusive)
+- max *Decimal* the upper bound (exclusive)</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_RandomInt32Expression" xml:space="preserve">
-    <value>**RandomDecimal**(*min*, *max*)
+    <value>**RandomInt32**(*min*, *max*)
 
-获取指定范围的随机高精度值。
-- 返回值：*高精度*
-- min *高精度* 范围下限(含)
-- max *高精度* 范围上限(不含)</value>
+Gets a random integer value in the specified range.
+- Returns: *Integer*
+- min *Integer* the lower bound (inclusive)
+- max *Integer* the upper bound (exclusive)</value>
   </data>
   <data name="Type_Ea_Expressive_BetweenExpression" xml:space="preserve">
-    <value>范围判断</value>
+    <value>Between</value>
   </data>
   <data name="Type_Ea_Expressive_RandomDecimalExpression" xml:space="preserve">
-    <value>随机高精度数</value>
+    <value>Random decimal</value>
   </data>
   <data name="Type_Ea_Expressive_RandomInt32Expression" xml:space="preserve">
-    <value>随机整数</value>
+    <value>Random integer</value>
   </data>
   <data name="Enum_Ea_UsualText_AutoBrackets" xml:space="preserve">
-    <value>&lt;自动&gt;</value>
+    <value>&lt;Automatic&gt;</value>
   </data>
   <data name="Enum_Ea_UsualText_Root" xml:space="preserve">
-    <value>根</value>
+    <value>Root</value>
   </data>
   <data name="Property_Ea_Data_Source_DataSources_IsMultiple" xml:space="preserve">
-    <value>多数据</value>
+    <value>Multiple Data</value>
   </data>
   <data name="Enum_Ea_Data_AggregateMethod_Hash" xml:space="preserve">
-    <value>哈希</value>
+    <value>Hash</value>
   </data>
   <data name="Enum_Ea_UsualText_Unconditional" xml:space="preserve">
-    <value>无条件</value>
+    <value>Unconditional</value>
   </data>
   <data name="Enum_Ea_BaseType_Boolean" xml:space="preserve">
-    <value>布尔</value>
+    <value>Boolean</value>
   </data>
   <data name="Enum_Ea_BaseType_Byte" xml:space="preserve">
-    <value>8位整数</value>
+    <value>Byte</value>
   </data>
   <data name="Enum_Ea_BaseType_Char" xml:space="preserve">
-    <value>字符</value>
+    <value>Charactor</value>
   </data>
   <data name="Enum_Ea_BaseType_Comb" xml:space="preserve">
-    <value>数据键</value>
+    <value>Data ID</value>
   </data>
   <data name="Enum_Ea_BaseType_DateTime" xml:space="preserve">
-    <value>日期时间</value>
+    <value>Datetime</value>
   </data>
   <data name="Enum_Ea_BaseType_Decimal" xml:space="preserve">
-    <value>高精度数</value>
+    <value>Decimal</value>
   </data>
   <data name="Enum_Ea_BaseType_Double" xml:space="preserve">
-    <value>双精度数</value>
+    <value>Double</value>
   </data>
   <data name="Enum_Ea_BaseType_Int16" xml:space="preserve">
-    <value>16位整数</value>
+    <value>16-bit Integer</value>
   </data>
   <data name="Enum_Ea_BaseType_Int32" xml:space="preserve">
-    <value>32位整数</value>
+    <value>32-bit Integer</value>
   </data>
   <data name="Enum_Ea_BaseType_Int64" xml:space="preserve">
-    <value>64位整数</value>
+    <value>64-bit Integer</value>
   </data>
   <data name="Enum_Ea_BaseType_Other" xml:space="preserve">
-    <value>其它</value>
+    <value>Other</value>
   </data>
   <data name="Enum_Ea_BaseType_SByte" xml:space="preserve">
-    <value>无符号8位整数</value>
+    <value>Unsigned 8-bit Integer</value>
   </data>
   <data name="Enum_Ea_BaseType_Single" xml:space="preserve">
-    <value>单精度数</value>
+    <value>Single</value>
   </data>
   <data name="Enum_Ea_BaseType_String" xml:space="preserve">
-    <value>字符串</value>
+    <value>String</value>
   </data>
   <data name="Enum_Ea_BaseType_UInt16" xml:space="preserve">
-    <value>无符号16位整数</value>
+    <value>Unsigned 16-bit Integer</value>
   </data>
   <data name="Enum_Ea_BaseType_UInt32" xml:space="preserve">
-    <value>无符号32位整数</value>
+    <value>Unsigned 32-bit Integer</value>
   </data>
   <data name="Enum_Ea_BaseType_UInt64" xml:space="preserve">
-    <value>无符号64位整数</value>
+    <value>Unsigned 64-bit Integer</value>
   </data>
   <data name="Enum_Ea_UsualText_MoveIn" xml:space="preserve">
-    <value>搬入</value>
+    <value>Move In</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Start0" xml:space="preserve">
-    <value>启动{0}</value>
+    <value>Start {0}</value>
   </data>
   <data name="Enum_Ea_UsualText_Purview" xml:space="preserve">
-    <value>权限</value>
+    <value>Purview</value>
   </data>
   <data name="Property_Ea_IPrimaryMetaModelProvider_RootPath" xml:space="preserve">
-    <value>基路径</value>
+    <value>Base Path</value>
   </data>
   <data name="Property_Ea_IPrimaryMetaModelProvider_RootType" xml:space="preserve">
-    <value>模型基类</value>
+    <value>Model Base Class</value>
   </data>
   <data name="Type_Ea_IPrimaryMetaModelProvider" xml:space="preserve">
-    <value>元模型提供器</value>
+    <value>Meta-model Provider</value>
   </data>
   <data name="Type_Ea_Meta_MetaFile" xml:space="preserve">
-    <value>元文件</value>
+    <value>Meta File</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_DefaultValue0" xml:space="preserve">
-    <value>默认值：{0}</value>
+    <value>Default value: {0}</value>
   </data>
   <data name="Enum_Ea_UsualText_Log" xml:space="preserve">
-    <value>日志</value>
+    <value>Log</value>
   </data>
   <data name="Enum_Ea_UsualText_History" xml:space="preserve">
-    <value>历史</value>
+    <value>History</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_IdentityId" xml:space="preserve">
-    <value>会话</value>
+    <value>Session</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_UserKey" xml:space="preserve">
-    <value>用户</value>
+    <value>User</value>
   </data>
   <data name="Enum_Ea_UsualText_Spread" xml:space="preserve">
-    <value>展开</value>
+    <value>Expand</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ExistNotExist" xml:space="preserve">
-    <value>存在/不存在</value>
+    <value>Exists/Does Not Exist</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ExistNotExist_false" xml:space="preserve">
-    <value>不存在</value>
+    <value>Does Not Exist</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ExistNotExist_true" xml:space="preserve">
-    <value>存在</value>
+    <value>Exists</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Colon0" xml:space="preserve">
     <value>{0}：</value>
   </data>
   <data name="Enum_Ea_UsualText_AnalyseDependants" xml:space="preserve">
-    <value>分析依赖</value>
+    <value>Analyze Dependencies</value>
   </data>
   <data name="Property_Ea_IMetaModel_IsMetaModel" xml:space="preserve">
-    <value>实模型</value>
+    <value>Is Meta-model</value>
   </data>
   <data name="Property_Ea_IPrimaryMetaModelProvider_IsSingleton" xml:space="preserve">
-    <value>单例</value>
+    <value>Singleton</value>
   </data>
   <data name="Property_Ea_IPrimaryMetaModel_MetaPath" xml:space="preserve">
-    <value>路径</value>
+    <value>Path</value>
   </data>
   <data name="Property_Ea_IPrimaryMetaModel_MetaStoreType" xml:space="preserve">
-    <value>存储类型</value>
+    <value>Storage Type</value>
   </data>
   <data name="Property_Ea_IPrimaryMetaModel_MetaVersion" xml:space="preserve">
-    <value>版本</value>
+    <value>Version</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Colon0_1" xml:space="preserve">
     <value>{0}：{1}</value>
@@ -2287,97 +2324,97 @@
     <value>{0}·{1}</value>
   </data>
   <data name="Enum_Ea_UsualText_DefaultBrackets" xml:space="preserve">
-    <value>（缺省）</value>
+    <value>(Default)</value>
   </data>
   <data name="Enum_Ea_UsualText_ProcessStartTime" xml:space="preserve">
-    <value>进程开始时间</value>
+    <value>Process Start Time</value>
   </data>
   <data name="Property_Ea_Authentication_AuthenticationProperties_DiagnosisAccessCode" xml:space="preserve">
-    <value>诊断码</value>
+    <value>Diagnosis Code</value>
   </data>
   <data name="Property_Ea_Authentication_AuthenticationProperties_DiagnosisAccessCode_" xml:space="preserve">
-    <value>用于获取诊断身份来进行高风险操作（如：升级运行库、应用基本配置、重启进程等）</value>
+    <value>Used to obtain a diagnosis identity for high-risk operations (such as upgrading the runtime library, applying basic configuration, restarting the process, etc.)</value>
   </data>
   <data name="Property_Ea_Authentication_AuthenticationProperties_DiagnosisAccessCode__" xml:space="preserve">
-    <value>为空表示不允许诊断码（最高安全级别）</value>
+    <value>Empty means the diagnosis code is not allowed (highest security level)</value>
   </data>
   <data name="Property_Ea_Authentication_AuthenticationProperties_DiagnosisAccessIps" xml:space="preserve">
-    <value>诊断IP</value>
+    <value>Diagnosis IPs</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Designable" xml:space="preserve">
-    <value>开启设计功能</value>
+    <value>Enable Design Feature</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Comment" xml:space="preserve">
-    <value>备注</value>
+    <value>Remark</value>
   </data>
   <data name="Type_Ea_EaConfigurationSection" xml:space="preserve">
-    <value>内核配置</value>
+    <value>Kernel Configuration</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Beta" xml:space="preserve">
-    <value>采用开发版</value>
+    <value>Use Development Version</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Beta_" xml:space="preserve">
-    <value>在升级运行库时下载开发版，开发版不是稳定版本，可能存在未知错误</value>
+    <value>Download the development version when upgrading the runtime library; the development version is not a stable version and may contain unknown errors</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Debug" xml:space="preserve">
-    <value>启用调试</value>
+    <value>Enable Debugging</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Debug_" xml:space="preserve">
-    <value>在升级运行库时下载带调试符号的版本，另外会在交互信息中暴露程序细节，有安全风险</value>
+    <value>Download the version with debug symbols when upgrading the runtime library; it also exposes program details in interactive messages, which is a security risk</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_SkipMetaError" xml:space="preserve">
-    <value>忽略元模型错误</value>
+    <value>Ignore Meta-model Errors</value>
   </data>
   <data name="Type_Ea_Customization_Configuration_EaConfigurationSection" xml:space="preserve">
-    <value>配置节</value>
+    <value>Configuration Section</value>
   </data>
   <data name="Enum_Ea_Expressive_LikeMatchMode_Advance" xml:space="preserve">
-    <value>高级</value>
+    <value>Advanced</value>
   </data>
   <data name="Enum_Ea_Expressive_LikeMatchMode_Any" xml:space="preserve">
-    <value>任意</value>
+    <value>Any</value>
   </data>
   <data name="Enum_Ea_Expressive_LikeMatchMode_End" xml:space="preserve">
-    <value>结尾</value>
+    <value>End</value>
   </data>
   <data name="Enum_Ea_Expressive_LikeMatchMode_Start" xml:space="preserve">
-    <value>起始</value>
+    <value>Start</value>
   </data>
   <data name="Ex_Ea_ArgumentValidation_Null" xml:space="preserve">
-    <value>参数“{0}”不能为空。</value>
+    <value>Parameter "{0}" cannot be empty.</value>
   </data>
   <data name="Enum_Ea_UsualText_User" xml:space="preserve">
-    <value>用户</value>
+    <value>User</value>
   </data>
   <data name="Ex_Ea_Expressive_Expression_Evaluate_ChangeTypeError" xml:space="preserve">
-    <value>转换表达式估值结果类型时发生错误，表达式：{0}，原结果类型：{1}，目标结果类型：{2}</value>
+    <value>An error occurred while converting the expression evaluation result type; expression: {0}, original result type: {1}, target result type: {2}</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_IfExpression" xml:space="preserve">
     <value>**If**(*condition*, *trueExpression*, *falseExpression*)
 
-简单条件表达式，符合条件就用*trueExpression*，否则就用*falseExpression*。
-- 返回值：*任何值* 最终表达式的估值结果
-- condition *条件表达式* 条件表达式
-- trueExpression *表达式* 条件为真时执行的表达式
-- falseExpression *表达式* 条件为假时执行的表达式</value>
+A simple conditional expression; uses *trueExpression* when the condition is met, otherwise *falseExpression*.
+- Returns: *Any value* the evaluation result of the final expression
+- condition *Condition expression* the condition expression
+- trueExpression *Expression* the expression evaluated when the condition is true
+- falseExpression *Expression* the expression evaluated when the condition is false</value>
   </data>
   <data name="Type_Ea_Expressive_IfExpression" xml:space="preserve">
-    <value>条件执行</value>
+    <value>Conditional execution</value>
   </data>
   <data name="Property_Ea_Customization_Configuration_EaConfigurationSection_ModifyTime" xml:space="preserve">
-    <value>修改时间</value>
+    <value>Modify Time</value>
   </data>
   <data name="Property_Ea_Customization_CustomItem_UserKey" xml:space="preserve">
-    <value>用户</value>
+    <value>User</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_AvailableInavailable" xml:space="preserve">
-    <value>可用/不可用</value>
+    <value>Available/Unavailable</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_AvailableInavailable_false" xml:space="preserve">
-    <value>不可用</value>
+    <value>Unavailable</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_AvailableInavailable_true" xml:space="preserve">
-    <value>可用</value>
+    <value>Available</value>
   </data>
   <data name="Enum_Ea_Security_HashType_Md5" xml:space="preserve">
     <value>MD5</value>
@@ -2395,178 +2432,178 @@
     <value>SHA512</value>
   </data>
   <data name="Enum_Ea_Security_HashType_Sm3" xml:space="preserve">
-    <value>国密SM3</value>
+    <value>SM3 (Chinese National Standard)</value>
   </data>
   <data name="Property_Ea_ISingletonMetaModel_IsEmpty" xml:space="preserve">
-    <value>是否为空</value>
+    <value>Is Empty</value>
   </data>
   <data name="Property_Ea_ISingletonMetaModel_IsInitialized" xml:space="preserve">
-    <value>是否已初始化</value>
+    <value>Is Initialized</value>
   </data>
   <data name="Property_Ea_ISingletonMetaModel_HasError" xml:space="preserve">
-    <value>是否有错</value>
+    <value>Has Error</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_EmptyCombParameter" xml:space="preserve">
-    <value>空数据键</value>
+    <value>Empty Data Key</value>
   </data>
   <data name="Property_Ea_Scheduling_JobSituation_IsPaused" xml:space="preserve">
-    <value>已暂停</value>
+    <value>Paused</value>
   </data>
   <data name="Enum_Ea_Acting_ActionFailTreating_Break" xml:space="preserve">
-    <value>中断</value>
+    <value>Abort</value>
   </data>
   <data name="Enum_Ea_Acting_ActionFailTreating_BreakStead" xml:space="preserve">
-    <value>中断并执行补偿</value>
+    <value>Abort and Run Compensation</value>
   </data>
   <data name="Enum_Ea_Acting_ActionFailTreating_Ignore" xml:space="preserve">
-    <value>忽略</value>
+    <value>Ignore</value>
   </data>
   <data name="Enum_Ea_Acting_ActionFailTreating_IgnoreStead" xml:space="preserve">
-    <value>忽略并执行补偿</value>
+    <value>Ignore and Run Compensation</value>
   </data>
   <data name="Property_Ea_Acting_Action_FailTreating" xml:space="preserve">
-    <value>失败处理动作集</value>
+    <value>Failure Handling Action Set</value>
   </data>
   <data name="Type_Ea_Authentication_DiagnosisAccess" xml:space="preserve">
-    <value>诊断许可项</value>
+    <value>Diagnosis Permit Item</value>
   </data>
   <data name="Property_Ea_Authentication_DiagnosisAccess_Ip" xml:space="preserve">
-    <value>IP地址</value>
+    <value>IP Address</value>
   </data>
   <data name="Property_Ea_Authentication_DiagnosisAccess_CreatingAt" xml:space="preserve">
-    <value>创建时间</value>
+    <value>Creation Time</value>
   </data>
   <data name="Property_Ea_Authentication_DiagnosisAccess_Comment" xml:space="preserve">
-    <value>备注</value>
+    <value>Remark</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_MaxInt32Parameter" xml:space="preserve">
-    <value>最大32位整数</value>
+    <value>Maximum 32-bit Integer</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_MinInt32Parameter" xml:space="preserve">
-    <value>最小32位整数</value>
+    <value>Minimum 32-bit Integer</value>
   </data>
   <data name="Type_Ea_Expressive_StringConcatExpression" xml:space="preserve">
-    <value>文本连接</value>
+    <value>Concatenate texts</value>
   </data>
   <data name="Type_Ea_Expressive_AnyExpression" xml:space="preserve">
-    <value>任一</value>
+    <value>Any</value>
   </data>
   <data name="Type_Ea_Expressive_CaseExpression" xml:space="preserve">
-    <value>条件式</value>
+    <value>Case</value>
   </data>
   <data name="Enum_Ea_UsualText_PleaseSelectAngleBrackets" xml:space="preserve">
-    <value>&lt;请选择&gt;</value>
+    <value>&lt;Please Select&gt;</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_IsChineseIdExpression" xml:space="preserve">
-    <value>是否为中国身份证号</value>
+    <value>Is Chinese ID number</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_GetBirthdayFromChineseIdExpression" xml:space="preserve">
-    <value>获取出生日期（从中国身份证号）</value>
+    <value>Get Birth Date (from Chinese ID Number)</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_IsMaleFromChineseIdExpression" xml:space="preserve">
-    <value>是否男性（从中国身份证号）</value>
+    <value>Is Male (from Chinese ID Number)</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_GetPinyinFirstExpression" xml:space="preserve">
-    <value>获取拼音首字母</value>
+    <value>Get pinyin initials</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_ToCnNumberExpression" xml:space="preserve">
-    <value>转换为中文数字</value>
+    <value>To Chinese numeral</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_ToRmbExpression" xml:space="preserve">
-    <value>转换为人民币大小</value>
+    <value>To RMB uppercase</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_SpanId" xml:space="preserve">
-    <value>跨度标识</value>
+    <value>Span ID</value>
   </data>
   <data name="Type_Ea_Expressive_DataKeyBuildExpression" xml:space="preserve">
-    <value>组装数据全键</value>
+    <value>Build data full key</value>
   </data>
   <data name="Enum_Ea_UsualText_Ref" xml:space="preserve">
-    <value>参考</value>
+    <value>Reference</value>
   </data>
   <data name="Type_Ea_DataKey" xml:space="preserve">
-    <value>数据全键</value>
+    <value>Full Data Key</value>
   </data>
   <data name="Type_Ea_DataIntKey" xml:space="preserve">
-    <value>整数全键</value>
+    <value>Full Integer Key</value>
   </data>
   <data name="Type_Ea_Data_Primitive_DataKeyType" xml:space="preserve">
-    <value>数据全键</value>
+    <value>Full Data Key</value>
   </data>
   <data name="Enum_Ea_UI_Grid12Colspan_Auto" xml:space="preserve">
-    <value>自动</value>
+    <value>Automatic</value>
   </data>
   <data name="Enum_Ea_UI_Grid12Colspan_Full" xml:space="preserve">
-    <value>整行</value>
+    <value>Full Row</value>
   </data>
   <data name="Enum_Ea_UI_Grid12Colspan_Half" xml:space="preserve">
-    <value>二分之一</value>
+    <value>One Half</value>
   </data>
   <data name="Enum_Ea_UI_Grid12Colspan_Four" xml:space="preserve">
-    <value>三分之一</value>
+    <value>One Third</value>
   </data>
   <data name="Enum_Ea_UI_Grid12Colspan_Three" xml:space="preserve">
-    <value>四分之一</value>
+    <value>One Quarter</value>
   </data>
   <data name="Enum_Ea_UI_Grid12Colspan_Two" xml:space="preserve">
-    <value>六分之一</value>
+    <value>One Sixth</value>
   </data>
   <data name="Enum_Ea_UsualText_Unlimited" xml:space="preserve">
-    <value>不限</value>
+    <value>Unlimited</value>
   </data>
   <data name="Type_Ea_Expressive_FunExpression" xml:space="preserve">
-    <value>调用自定义函数</value>
+    <value>Call custom function</value>
   </data>
   <data name="Type_Ea_Expressive_CustomFun" xml:space="preserve">
-    <value>自定义函数</value>
+    <value>Custom function</value>
   </data>
   <data name="Property_Ea_Expressive_CustomFun_Alias" xml:space="preserve">
-    <value>别名</value>
+    <value>Alias</value>
   </data>
   <data name="Property_Ea_Expressive_CustomFun_Args" xml:space="preserve">
-    <value>参数</value>
+    <value>Parameters</value>
   </data>
   <data name="Property_Ea_Expressive_CustomFunArg_Name" xml:space="preserve">
-    <value>参数名</value>
+    <value>Parameter Name</value>
   </data>
   <data name="Property_Ea_Expressive_CustomFunArg_DataNetType" xml:space="preserve">
-    <value>参数类型</value>
+    <value>Parameter Type</value>
   </data>
   <data name="Type_Ea_Expressive_CustomFunArg" xml:space="preserve">
-    <value>函数参数</value>
+    <value>Function argument</value>
   </data>
   <data name="Enum_Ea_Text_TextFormatting_Markdown" xml:space="preserve">
     <value>Markdown</value>
   </data>
   <data name="Enum_Ea_UsualText_Collapse" xml:space="preserve">
-    <value>收起</value>
+    <value>Collapse</value>
   </data>
   <data name="Enum_Ea_UsualText_More" xml:space="preserve">
-    <value>更多</value>
+    <value>More</value>
   </data>
   <data name="Enum_Ea_UsualText_ResetCondition" xml:space="preserve">
-    <value>重置条件</value>
+    <value>Reset Condition</value>
   </data>
   <data name="Type_Ea_KernelConfiguration" xml:space="preserve">
-    <value>内核配置</value>
+    <value>Kernel Configuration</value>
   </data>
   <data name="Property_Ea_KernelConfiguration_DataIslandCacheSizeLimit" xml:space="preserve">
-    <value>数据岛缓存大小上限</value>
+    <value>Data Island Cache Size Limit</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Designable_" xml:space="preserve">
-    <value>切换本项后请务必“重启进程”</value>
+    <value>Be sure to "restart the process" after toggling this item</value>
   </data>
   <data name="Enum_Ea_UsualText_ParameterSet" xml:space="preserve">
-    <value>参数设置</value>
+    <value>Parameter Settings</value>
   </data>
-  <data name="Enum_Ea_UsualText_" xml:space="preserve">
-    <value>主要</value>
+  <data name="Enum_Ea_UsualText_Main" xml:space="preserve">
+    <value>Main</value>
   </data>
   <data name="Enum_Ea_UsualText_IntCiteSet" xml:space="preserve">
-    <value>字典设置</value>
+    <value>Dictionary Settings</value>
   </data>
   <data name="Type_Ea_Global" xml:space="preserve">
-    <value>Global Model</value>
+    <value>Global Settings</value>
   </data>
   <data name="Type_Ea_IGlobalService" xml:space="preserve">
     <value>Global Model Service</value>
@@ -2575,413 +2612,438 @@
     <value>Table Input Char Filter</value>
   </data>
   <data name="Type_Ea_Text_VisibleClearlyCharFilter" xml:space="preserve">
-    <value>常用文字</value>
+    <value>Common Text</value>
   </data>
   <data name="Type_Ea_Text_NoneCharFilter" xml:space="preserve">
-    <value>常用文字</value>
+    <value>Common Text</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_UrlEncodeLowerExpression" xml:space="preserve">
     <value>**UrlEncodeLower**(*text*)
 
-表单数据编码，且%后的十六进制数为小写，除了字母、数字和少数符号（-._）外，其他字符（包括~波浪号）都会被编码。例如，~会被编码为%7e。将空格编码为+（这是application/x-www-form-urlencoded格式的专用约定，主要用于表单提交场景）。
-- 返回值：文本
-- text（文本）要转换的文本</value>
+Form data encoding with lowercase hexadecimal digits after %, encoding all characters except letters, digits and a few symbols (-._); for example ~ is encoded as %7e. Encodes space as + (the application/x-www-form-urlencoded convention, mainly for form submission).
+- Returns: *Text* the encoded text
+- text *Text* the text to encode</value>
   </data>
   <data name="Type_Ea_Expressive_UrlEncodeLowerExpression" xml:space="preserve">
-    <value>表单数据编码，且%后的十六进制数为小写</value>
+    <value>Url encode (lowercase hex)</value>
   </data>
   <data name="Type_Ea_Expressive_UrlEncodeUpperExpression" xml:space="preserve">
-    <value>表单数据编码，且%后的十六进制数为大写</value>
+    <value>Url encode (uppercase hex)</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_UrlEncodeUpperExpression" xml:space="preserve">
     <value>**UrlEncodeUpper**(*text*)
 
-表单数据编码，且%后的十六进制数为大写，除了字母、数字和少数符号（-._）外，其他字符（包括~波浪号）都会被编码。例如，~会被编码为%7E。将空格编码为+（这是application/x-www-form-urlencoded格式的专用约定，主要用于表单提交场景）。
-- 返回值：文本
-- text（文本）要转换的文本</value>
+Form data encoding with uppercase hexadecimal digits after %, encoding all characters except letters, digits and a few symbols (-._); for example ~ is encoded as %7E. Encodes space as + (the application/x-www-form-urlencoded convention, mainly for form submission).
+- Returns: *Text* the encoded text
+- text *Text* the text to encode</value>
   </data>
   <data name="Type_Ea_Expressive_UriEscapeDataStringExpression" xml:space="preserve">
-    <value>编码URL的路径、查询参数值、片段等部分，严格遵循URI规范，确保URL格式合法性</value>
+    <value>Uri escape data string</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_UriEscapeDataStringExpression" xml:space="preserve">
     <value>**UriEscapeDataString**(*text*)
 
-遵循 RFC 3986 标准，仅对 URL 中不允许直接出现的字符进行编码。允许保留的字符包括：A-Za-z0-9-._~（连字符、下划线、句点、波浪号），以及部分具有特殊含义的符号（如/在路径中、?在查询参数前等，视上下文而定）。将空格编码为%20（符合标准 URL 编码规范）。编码后的十六进制部分为大写（如%E4%BD%A0）。适用于编码 URL 的路径、查询参数值、片段等部分，严格遵循 URI 规范，确保 URL 格式合法性。
-- 返回值：文本
-- text（文本）要转换的文本</value>
+Encodes URL path, query parameter values, fragment and other parts, strictly following the URI specification to ensure the URL format is valid.
+- Returns: *Text* the encoded text
+- text *Text* the text to encode</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_BetweenExpression" xml:space="preserve">
     <value>*leftArg* **between** (*start*, *end*)
 
-==待判断值==是否处于==开始值==和==结束值==之间。
-- 返回值：*布尔*
-- leftArg *数值或日期时间* 待判断值
-- start *数值或日期时间* 开始值(含)
-- end *数值或日期时间* 结束值(含)</value>
+Checks whether the value to test is between the start value and the end value.
+- Returns: *Boolean*
+- leftArg *Number or DateTime* the value to test
+- start *Number or DateTime* the start value (inclusive)
+- end *Number or DateTime* the end value (inclusive)</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_CaseExpression" xml:space="preserve">
     <value>**Case**(*condition*, *expression*)
 
-可与Any同用，可以表示Any的成员项，表示一个条件分支。也可以单独使用，表示有先决条件的表达式。
-- 返回值：*任意值* 符合==condition==时为==expression==值，否则为==null==
-- condition *条件表达式* 先决条件
-- expression *表达式* 表达式</value>
+Can be used together with Any as a condition branch member, or alone as an expression with a precondition.
+- Returns: *Any value* the value of *expression* when *condition* is met, otherwise null
+- condition *Condition expression* the precondition
+- expression *Expression* the expression</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_InExpression" xml:space="preserve">
     <value>*leftArg* **in** (*arg1*, *arg2*, ..., *argN*)
 
-==待判断值==是否包含==arg1==、==arg2==和==argN==的值。
-- 返回值：*布尔*
-- leftArg *表达式* 待判断值
-- arg1 *表达式* 参数1
-- arg2 *表达式* 参数2
-- argN *表达式* 参数N</value>
+Checks whether the value to test is contained in *arg1*, *arg2* and *argN*.
+- Returns: *Boolean*
+- leftArg *Expression* the value to test
+- arg1 *Expression* parameter 1
+- arg2 *Expression* parameter 2
+- argN *Expression* parameter N</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_LikeExpression" xml:space="preserve">
     <value>*target* **like** *pattern*
 
-==待判断值==是否符合==pattern==的值。
-- 返回值：*布尔*
-- target *表达式* 待判断值
-- pattern *表达式* 模版</value>
+Checks whether the value to test matches *pattern*.
+- Returns: *Boolean*
+- target *Expression* the value to test
+- pattern *Expression* the pattern</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_DateAddExpression" xml:space="preserve">
     <value>**DateAdd**(*part*, *number*, *dateTime*)
 
-日期时间加和，即将==dateTime==加上==number==个==part==后的值。
-- 返回值：*日期时间*
-- part *文本* 日期时间部分：day 天、hour 小时、minute 分钟、second 秒、month 月、week 周、year 年
-- number *整数* 增加或减少值
-- dateTime *日期时间* 待计算的日期时间</value>
+Adds date time parts, i.e. adds *number* of *part* to *dateTime*.
+- Returns: *DateTime*
+- part *Text* date time part: day, hour, minute, second, month, week, year
+- number *Integer* the amount to add or subtract
+- dateTime *DateTime* the date time to calculate</value>
   </data>
   <data name="Type_Ea_Expressive_DateAddExpression" xml:space="preserve">
-    <value>日期时间加和</value>
+    <value>Date time add</value>
   </data>
   <data name="Type_Ea_Expressive_DateDiffExpression" xml:space="preserve">
-    <value>获取两个日期时间的差额</value>
+    <value>Date time diff</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_DateDiffExpression" xml:space="preserve">
     <value>**DateDiff**(*part*, *start*, *end*)
 
-获取两个日期时间的差额，并转换为指定单位，比较==start==和==end==的时间差，并转换为==part==后的值。
-- 返回值：*日期时间*
-- part *文本* 日期时间部分：day 天、hour 小时、minute 分钟、second 秒、month 月、week 周、year 年
-- start *日期时间* 开始时间
-- end *日期时间* 结束时间</value>
+Gets the difference between two date times and converts it into the specified unit, i.e. compares *start* and *end* and converts the result into *part*.
+- Returns: *Integer* the difference in the specified unit
+- part *Text* date time part: day, hour, minute, second, month, week, year
+- start *DateTime* the start time
+- end *DateTime* the end time</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_DateDiff2TimeSpanExpression" xml:space="preserve">
     <value>**DateDiff2TimeSpan**(*start*, *end*)
 
-获取两个日期时间差。
-- 返回值：*时长* TimeSpan类型
-- start *日期时间* 开始时间
-- end *日期时间* 结束时间</value>
+Gets the difference between two date times as a TimeSpan.
+- Returns: *Time span* TimeSpan type
+- start *DateTime* the start time
+- end *DateTime* the end time</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_DatePartExpression" xml:space="preserve">
     <value>**DatePart**(*part*, *dateTime*)
 
-获取日期时间的指定部分值，结果为整数。
-- 返回值：*整数*
-- part *文本* 日期时间部分：day 天、hour 小时、minute 分钟、second 秒、month 月、week 周、year 年
-- dateTime *日期时间* 待计算的日期时间</value>
+Gets the specified part of the date time; the result is an integer.
+- Returns: *Integer*
+- part *Text* date time part: day, hour, minute, second, month, week, year
+- dateTime *DateTime* the date time to calculate</value>
   </data>
   <data name="Type_Ea_Expressive_DatePartExpression" xml:space="preserve">
-    <value>获取日期时间的指定部分值，结果为整数</value>
+    <value>Get date time part</value>
   </data>
   <data name="Type_Ea_Expressive_FromUnixTimestampExpression" xml:space="preserve">
-    <value>从Unix时间戳（单位秒）转为日期时间</value>
+    <value>From Unix timestamp</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_FromUnixTimestampExpression" xml:space="preserve">
     <value>**FromUnixTimestamp**(*timestamp*)
 
-从Unix时间戳（单位秒）转为日期时间。
-- 返回值：*日期时间*
-- timestramp *整数* 待计算的Unix时间戳</value>
+Converts a Unix timestamp (in seconds) into a date time.
+- Returns: *DateTime*
+- timestamp *Integer* the Unix timestamp to convert</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_GetDateExpression" xml:space="preserve">
     <value>**GetDate**(*dateTime*)
 
-获取日期时间的日期部分。
-- 返回值：*日期时间*
-- dateTime *日期时间* 待计算的日期时间</value>
+Gets the date part of a date time.
+- Returns: *DateTime*
+- dateTime *DateTime* the date time to calculate</value>
   </data>
   <data name="Type_Ea_Expressive_DateDiff2TimeSpanExpression" xml:space="preserve">
-    <value>获取两个日期时间的差额，并转换为指定单位</value>
+    <value>Date time diff to TimeSpan</value>
   </data>
   <data name="Type_Ea_Expressive_GetDateExpression" xml:space="preserve">
-    <value>获取日期时间的日期部分（类型为DateTime类型）</value>
+    <value>Get date part</value>
   </data>
   <data name="Type_Ea_Expressive_GetDateTimeFromCombExpression" xml:space="preserve">
-    <value>提取Comb中的日期时间</value>
+    <value>Get date time from Comb</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_GetDateTimeFromCombExpression" xml:space="preserve">
     <value>**GetDateTimeFromComb**(*comb*)
 
-提取Comb中的日期时间。
-- 返回值：*日期时间*
-- comb *Comb* 待计算的Comb值</value>
+Extracts the date time from a Comb value.
+- Returns: *DateTime*
+- comb *Comb* the Comb value to calculate</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_GetDayEndExpression" xml:space="preserve">
     <value>**GetDayEnd**(*dateTime*)
 
-获取指定日期时间的当日末。
-- 返回值：*日期时间*
-- dateTime *日期时间* 待计算的日期时间</value>
+Gets the end of the day of the specified date time.
+- Returns: *DateTime*
+- dateTime *DateTime* the date time to calculate</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_GetEntitySnFromDataKeyExpression" xml:space="preserve">
     <value>**GetEntitySnFromDataKey**(*dataKey*)
 
-获取数据全键中的表序部分（类型为Int32类型）。
-- 返回值：*整数*
-- dataKey *DataKey* 待计算的DataKey值</value>
+Gets the entity serial number part from a data full key (of type Int32).
+- Returns: *Integer*
+- dataKey *Data key* the DataKey value to calculate</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_GetIdFromDataKeyExpression" xml:space="preserve">
     <value>**GetIdFromDataKey**(*dataKey*)
 
-获取数据全键中的数据键部分（类型为Comb类型）。
-- 返回值：*Comb*
-- dataKey *DataKey* 待计算的DataKey值</value>
+Gets the data key part from a data full key (of type Comb).
+- Returns: *Comb*
+- dataKey *Data key* the DataKey value to calculate</value>
   </data>
   <data name="Type_Ea_Expressive_GetEntitySnFromDataKeyExpression" xml:space="preserve">
-    <value>获取数据全键中的表序部分（类型为Int32类型）</value>
+    <value>Get entity Sn from data key</value>
   </data>
   <data name="Type_Ea_Expressive_GetIdFromDataKeyExpression" xml:space="preserve">
-    <value>获取数据全键中的数据键部分（类型为Comb类型）</value>
+    <value>Get id from data key</value>
   </data>
   <data name="Type_Ea_Expressive_GetDayEndExpression" xml:space="preserve">
-    <value>获取指定日期时间的当日末</value>
+    <value>Day end of the given datetime</value>
   </data>
   <data name="Type_Ea_Expressive_GetMonthEndExpression" xml:space="preserve">
-    <value>获取指定日期时间的当月末</value>
+    <value>Month end of the given datetime</value>
   </data>
   <data name="Type_Ea_Expressive_GetMonthStartExpression" xml:space="preserve">
-    <value>获取指定日期时间的当月初</value>
+    <value>Month start of the given datetime</value>
   </data>
   <data name="Type_Ea_Expressive_GetWeekStartExpression" xml:space="preserve">
-    <value>获取指定日期时间的当周初</value>
+    <value>Week start of the given datetime</value>
   </data>
   <data name="Type_Ea_Expressive_GetYearEndExpression" xml:space="preserve">
-    <value>获取指定日期时间的当年末</value>
+    <value>Year end of the given datetime</value>
   </data>
   <data name="Type_Ea_Expressive_GetYearStartExpression" xml:space="preserve">
-    <value>获取指定日期时间的当年初</value>
+    <value>Year start of the given datetime</value>
   </data>
   <data name="Type_Ea_Expressive_GetUnixTimestampExpression" xml:space="preserve">
-    <value>获取Unix时间戳（单位秒）</value>
+    <value>Unix second timestamp</value>
   </data>
   <data name="Type_Ea_Expressive_NextSecondExpression" xml:space="preserve">
-    <value>获取指定日期时间的下一秒的日期时间</value>
+    <value>Next second of the given datetime</value>
   </data>
   <data name="Type_Ea_Expressive_NowExpression" xml:space="preserve">
-    <value>获取当前日期时间</value>
+    <value>Get current datetime</value>
   </data>
   <data name="Type_Ea_Expressive_NowPreciseExpression" xml:space="preserve">
-    <value>获取当前日期时间（高精度）</value>
+    <value>Get current datetime (precise)</value>
   </data>
   <data name="Type_Ea_Expressive_SecondSpanExpression" xml:space="preserve">
-    <value>获取日期时间1到日期时间2的秒数（返回值为32位整数）</value>
+    <value>Second span</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_SecondSpanExpression" xml:space="preserve">
     <value>**SecondSpan**(*datetime1*, *datetime2*)
 
-获取==日期时间1==到==日期时间2==的秒数（返回值为32位整数）
-- 返回值：*整数*
-- datetime1 *日期时间* 日期时间1
-- datetime2 *日期时间* 日期时间2</value>
+Gets the seconds from datetime1 to datetime2 (the return value is a 32-bit integer).
+- Returns: *Integer* the second difference
+- datetime1 *DateTime* the start date time
+- datetime2 *DateTime* the end date time</value>
   </data>
   <data name="Type_Ea_Expressive_AbsExpression" xml:space="preserve">
-    <value>获取给的数值的绝对值（支持整数、高精度、双精度等）</value>
+    <value>Absolute value</value>
   </data>
   <data name="Type_Ea_Expressive_CeilingExpression" xml:space="preserve">
-    <value>返回不小于输入参数的最小整数</value>
+    <value>Ceiling</value>
   </data>
   <data name="Type_Ea_Expressive_FloorExpression" xml:space="preserve">
-    <value>返回小于或等于给定数值的最大整数值</value>
+    <value>Floor</value>
   </data>
   <data name="Type_Ea_Expressive_Div0Expression" xml:space="preserve">
-    <value>安全除法，除数为零时结果按零处理</value>
+    <value>Safe divide</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_Div0Expression" xml:space="preserve">
     <value>**Div0**(*dividend*, *divisor*)
 
-安全除法，除数为零时结果按零处理。
-- 返回值：*高精度数*
-- dividend *高精度数* 被除数
-- divisor *高精度数* 除数</value>
+Safe division; when the divisor is zero the result is treated as zero.
+- Returns: *Decimal* the division result
+- dividend *Decimal* the dividend
+- divisor *Decimal* the divisor</value>
   </data>
   <data name="Type_Ea_Expressive_RoundExpression" xml:space="preserve">
-    <value>返回输入参数的舍入结果，舍入方式根据参数设置</value>
+    <value>Round</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_RoundExpression" xml:space="preserve">
-    <value>**RandomDecimal**(*min*, *max*)
+    <value>**Round**(*argument*, *decimals*, *midpointRounding*)
 
-获取指定范围的随机高精度值。
-- 返回值：*高精度*
-- min *高精度* 范围下限(含)
-- max *高精度* 范围上限(不含)</value>
+Rounds the input argument; the rounding mode is determined by the arguments.
+- Returns: *Decimal* the rounded result
+- argument *Decimal* the value to round
+- decimals *Integer* the number of decimal places
+- midpointRounding *Text* the midpoint rounding mode</value>
   </data>
   <data name="Type_Ea_Expressive_BytesResizeExpression" xml:space="preserve">
-    <value>截断字节数组</value>
+    <value>Resize byte array</value>
   </data>
   <data name="Type_Ea_Expressive_StringTrimExpression" xml:space="preserve">
-    <value>去掉文本首尾的空白字符</value>
+    <value>Trim whitespace</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_FunExpression" xml:space="preserve">
     <value>**Fun**(*funName*, *arg1*, *arg2*, ..., *argN*)
 
-调用自定义函数，第一个参数为自定义函数名简名或函数唯一Id，之后的参数为自定义函数的参数。
-- 返回值：*任何值*
-- funName *文本* 自定义函数名简名或函数唯一Id
-- arg1, ..., argN *任何值* 参数1，...，参数N</value>
+Calls a custom function; the first argument is the short name or unique Id of the custom function, and the rest are its arguments.
+- Returns: *Any value*
+- funName *Text* the short name or unique Id of the custom function
+- arg1, ..., argN *Any value* arguments 1, ..., N</value>
   </data>
   <data name="Type_Ea_Security_Sm2EncryptExpression" xml:space="preserve">
-    <value>国密Sm2非对称加密</value>
+    <value>SM2 Asymmetric Encryption (Chinese National Standard)</value>
   </data>
   <data name="Type_Ea_Security_Sm2DecryptExpression" xml:space="preserve">
-    <value>国密Sm2非对称解密</value>
+    <value>GM SM2 asymmetric decrypt</value>
   </data>
   <data name="Type_Ea_Security_Sm4DecryptExpression" xml:space="preserve">
-    <value>国密Sm4对称解密</value>
+    <value>GM SM4 symmetric decrypt</value>
   </data>
   <data name="Type_Ea_Security_Sm4EncryptExpression" xml:space="preserve">
-    <value>国密Sm4对称加密</value>
+    <value>GM SM4 symmetric encrypt</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2EncryptExpression" xml:space="preserve">
+    <value>**Sm2Encrypt**(*mode*, *publicKey*, *data*)
+
+SM2 encryption algorithm (Chinese national standard).
+- Return value: *byte array*
+- mode *text* defaults to C1C2C3 when empty; Java defaults to C1C3C2
+- publicKey *byte array* the public key
+- data *byte array* the content to encrypt</value>
   </data>
   <data name="Type_Ea_Expressive_ICustomFunService" xml:space="preserve">
-    <value>自定义函数服务</value>
+    <value>Custom function service</value>
   </data>
   <data name="Type_Ea_Security_AesGcmDecryptExpression" xml:space="preserve">
-    <value>AES解密（采用GCM）</value>
+    <value>AES Decryption (GCM)</value>
   </data>
   <data name="Type_Ea_Security_AesGcmEncryptExpression" xml:space="preserve">
-    <value>AES加密（采用GCM）</value>
+    <value>AES Encryption (GCM)</value>
   </data>
   <data name="Type_Ea_Security_AesJavaSecureRandomKeyExpression" xml:space="preserve">
-    <value>Java方式生成随机密钥</value>
+    <value>Generate Random Key the Java Way</value>
   </data>
   <data name="Type_Ea_Expressive_CodedFun" xml:space="preserve">
-    <value>代码式自定义函数</value>
+    <value>Coded function</value>
   </data>
   <data name="Type_Ea_Expressive_CombinedFun" xml:space="preserve">
-    <value>组合式自定义函数</value>
+    <value>Combined function</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Execute0Times" xml:space="preserve">
-    <value>执行{0}次</value>
+    <value>Execute {0} times</value>
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Execute0TimesConsumptionColon" xml:space="preserve">
-    <value>执行{0}次耗时：</value>
+    <value>Time for executing {0} times:</value>
   </data>
   <data name="Enum_Ea_UsualText_EmptyCondition" xml:space="preserve">
     <value>Null Or Empty</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_InvalidValid" xml:space="preserve">
-    <value>无效/有效</value>
+    <value>Invalid/Valid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_InvalidValid_true" xml:space="preserve">
-    <value>无效</value>
+    <value>Invalid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_InvalidValid_false" xml:space="preserve">
-    <value>有效</value>
+    <value>Valid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ValidInvalid" xml:space="preserve">
-    <value>无效/有效</value>
+    <value>Invalid/Valid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ValidInvalid_false" xml:space="preserve">
-    <value>无效</value>
+    <value>Invalid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ValidInvalid_true" xml:space="preserve">
-    <value>有效</value>
+    <value>Valid</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ActiveInactive" xml:space="preserve">
-    <value>已激活/未激活</value>
+    <value>Activated/Not Activated</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ActiveInactive_false" xml:space="preserve">
-    <value>未激活</value>
+    <value>Not Activated</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_ActiveInactive_true" xml:space="preserve">
-    <value>已激活</value>
+    <value>Activated</value>
   </data>
   <data name="Enum_Ea_UsualText_Enable" xml:space="preserve">
-    <value>启用</value>
+    <value>Enable</value>
   </data>
   <data name="Enum_Ea_UsualText_Disable" xml:space="preserve">
-    <value>禁用</value>
+    <value>Disable</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_DisableEnable" xml:space="preserve">
-    <value>停用/启用</value>
+    <value>Disabled/Enabled</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_DisableEnable_false" xml:space="preserve">
-    <value>启用</value>
+    <value>Enabled</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_DisableEnable_true" xml:space="preserve">
-    <value>停用</value>
+    <value>Disabled</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_CompletedUncompleted" xml:space="preserve">
-    <value>完成/未完成</value>
+    <value>Completed/Uncompleted</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_CompletedUncompleted_false" xml:space="preserve">
-    <value>未完成</value>
+    <value>Uncompleted</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_CompletedUncompleted_true" xml:space="preserve">
-    <value>完成</value>
+    <value>Completed</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_CompletedUncompleted2" xml:space="preserve">
-    <value>办结/未办结</value>
+    <value>Closed/Not Closed</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_CompletedUncompleted2_false" xml:space="preserve">
-    <value>未办结</value>
+    <value>Not Closed</value>
   </data>
   <data name="Enum_Ea_Data_BooleanMeaning_CompletedUncompleted2_true" xml:space="preserve">
-    <value>办结</value>
+    <value>Closed</value>
   </data>
   <data name="Type_Ea_Data_PagingInfo" xml:space="preserve">
-    <value>分页信息</value>
+    <value>Paging Information</value>
   </data>
   <data name="Type_Ea_Data_WritablePagingInfo" xml:space="preserve">
-    <value>可写分页信息</value>
+    <value>Writable Paging Information</value>
   </data>
   <data name="Property_Ea_Global_CultureNames" xml:space="preserve">
     <value>Cultures</value>
   </data>
+  <data name="Property_Ea_Global_DecimalRounding" xml:space="preserve">
+    <value>Decimal Rounding</value>
+  </data>
   <data name="Property_Ea_Global_Cultures" xml:space="preserve">
     <value>Cultures</value>
   </data>
+  <data name="Enum_Ea_DecimalRounding_HalfEven" xml:space="preserve">
+    <value>Banker's Rounding (Half to Even)</value>
+  </data>
+  <data name="Enum_Ea_DecimalRounding_HalfAwayFromZero" xml:space="preserve">
+    <value>Half Away From Zero</value>
+  </data>
+  <data name="Enum_Ea_DecimalRounding_Truncate" xml:space="preserve">
+    <value>Truncate (Toward Zero)</value>
+  </data>
+  <data name="Type_Ea_DecimalRounding" xml:space="preserve">
+    <value>Decimal Rounding</value>
+  </data>
   <data name="Type_Ea_Expressive_EncodingGetStringExpression" xml:space="preserve">
-    <value>按字符集编码转字节数组为文本</value>
+    <value>Decode bytes to text</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_EncodingGetStringExpression" xml:space="preserve">
     <value>**EncodingGetString**(*bytes*[, *encoding*])
 
-按字符集编码将字节数组转换为文本。
-- 返回值：*文本*
-- bytes*字节数组* 要转换的文本
-- encoding *文本* 转换使用的编码（不填默认为utf-8）</value>
+Converts a byte array into text with the specified character set encoding.
+- Returns: *Text*
+- bytes *Byte array* the byte array to convert
+- encoding *Text* the encoding to use (defaults to utf-8 when empty)</value>
   </data>
   <data name="Type_Ea_Security_Sm2SignGmExpression" xml:space="preserve">
-    <value>国密Sm2签名算法，符合GM/T 0003-2012），返回格式为原始(r,s)</value>
+    <value>SM2 signature algorithm (Chinese national standard, compliant with GM/T 0003-2012); returns the raw (r,s) format</value>
   </data>
   <data name="Type_Ea_Security_Sm2VerifySignGmExpression" xml:space="preserve">
-    <value>国密Sm2验签算法，符合GM/T 0003-2012），支持原始(r,s)格式和ASN.1格式</value>
+    <value>SM2 signature verification algorithm (Chinese national standard, compliant with GM/T 0003-2012); supports the raw (r,s) format and the ASN.1 format</value>
   </data>
   <data name="Enum_Ea_UsualText_NotFoundBrackets" xml:space="preserve">
     <value>&lt;Not Found&gt;</value>
   </data>
   <data name="Ex_Ea_ArgumentValidation_StringLengthIsTooLong" xml:space="preserve">
-    <value>参数“{0}”的字符数{1}超过上限{2}。</value>
+    <value>The number of characters {1} of parameter "{0}" exceeds the upper limit {2}.</value>
   </data>
   <data name="Property_Ea_DigitalIdentityCredentialSlim_Id" xml:space="preserve">
-    <value>证书号</value>
+    <value>Certificate Number</value>
   </data>
   <data name="Property_Ea_DigitalIdentityCredentialSlim_Licensee" xml:space="preserve">
-    <value>持有人</value>
+    <value>Holder</value>
   </data>
   <data name="Property_Ea_DigitalIdentityCredential_Product" xml:space="preserve">
-    <value>产品</value>
+    <value>Product</value>
   </data>
   <data name="Property_Ea_DigitalIdentityCredential_Level" xml:space="preserve">
-    <value>等级</value>
+    <value>Level</value>
   </data>
   <data name="Property_Ea_DigitalIdentityCredentialSlim_Version" xml:space="preserve">
-    <value>版本</value>
+    <value>Version</value>
   </data>
   <data name="Enum_Ea_ProductLevel_Free" xml:space="preserve">
     <value>Free</value>
@@ -2993,26 +3055,26 @@
     <value>Trial</value>
   </data>
   <data name="TypeRes_Ea_DigitalIdentityCredential_Free" xml:space="preserve">
-    <value>1. 允许商业用途。
-2. 不含设计功能。
-3. 可购买商业证书升级功能，网站：[www.eameta.com](https://www.eameta.com/ "易元中间件平台")</value>
+    <value>1. Commercial use is permitted.
+2. The design feature is not included.
+3. Features can be upgraded by purchasing a commercial certificate; website: [www.eameta.com](https://www.eameta.com/ "Eameta Middleware Platform")</value>
   </data>
   <data name="TypeRes_Ea_DigitalIdentityCredential_Trial" xml:space="preserve">
-    <value>1. 不允许商业用途。
-2. 含设计功能。
-3. 不可分发应用包。
-4. 可购买商业证书升级功能，网站：[www.eameta.com](https://www.eameta.com/ "易元中间件平台")</value>
+    <value>1. Commercial use is not permitted.
+2. The design feature is included.
+3. Application packages cannot be distributed.
+4. Features can be upgraded by purchasing a commercial certificate; website: [www.eameta.com](https://www.eameta.com/ "Eameta Middleware Platform")</value>
   </data>
   <data name="TypeRes_Ea_DigitalIdentityCredential_Enterprise" xml:space="preserve">
-    <value>1. 允许商业用途。
-2. 含设计功能。
-3. 仅限自用，不可对外分发应用包。</value>
+    <value>1. Commercial use is permitted.
+2. The design feature is included.
+3. For internal use only; application packages cannot be distributed externally.</value>
   </data>
   <data name="Enum_Ea_UsualText_Import" xml:space="preserve">
-    <value>导入</value>
+    <value>Import</value>
   </data>
   <data name="Type_Ea_DigitalIdentityCredential" xml:space="preserve">
-    <value>正版证书</value>
+    <value>Genuine Certificate</value>
   </data>
   <data name="TypeRes_Ea_DigitalIdentityCredential_BriefTemplate" xml:space="preserve">
     <value>- ID: {0}
@@ -3022,7 +3084,7 @@
 - Count: {4}</value>
   </data>
   <data name="TypeRes_Ea_DigitalIdentityCredential_Verified_true" xml:space="preserve">
-    <value>正版</value>
+    <value>Genuine</value>
   </data>
   <data name="Enum_Ea_DigitalIdentityCredentialOptions_None" xml:space="preserve">
     <value>None</value>
@@ -3031,45 +3093,45 @@
     <value>Hide Copyright</value>
   </data>
   <data name="Property_Ea_DigitalIdentityCredential_Options" xml:space="preserve">
-    <value>选项</value>
+    <value>Options</value>
   </data>
   <data name="Type_Ea_DigitalIdentityCredentialOptions" xml:space="preserve">
-    <value>正版证书选项</value>
+    <value>Genuine Certificate Options</value>
   </data>
   <data name="Enum_Ea_ProductLevel_Distribution" xml:space="preserve">
     <value>Distribution</value>
   </data>
   <data name="TypeRes_Ea_DigitalIdentityCredential_Distribution" xml:space="preserve">
-    <value>1. 允许商业用途。
-2. 含设计功能。
-3. 可对外分发应用包。</value>
+    <value>1. Commercial use is permitted.
+2. The design feature is included.
+3. Application packages can be distributed externally.</value>
   </data>
   <data name="Property_Ea_DigitalIdentityCredentialSlim_DateTime" xml:space="preserve">
-    <value>发布时间</value>
+    <value>Release Time</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_KernelVersionParameter" xml:space="preserve">
-    <value>平台版本</value>
+    <value>Platform Version</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_KernelIsDebugBuildParameter" xml:space="preserve">
-    <value>平台启用调试</value>
+    <value>Platform Debug Enabled</value>
   </data>
   <data name="Type_Ea_Expressive_SystemParameters_KernelDesignableParameter" xml:space="preserve">
-    <value>平台开启设计</value>
+    <value>Platform Design Enabled</value>
   </data>
   <data name="Enum_Ea_QrBc_QrEccLevel_L" xml:space="preserve">
-    <value>纠错率约7%</value>
+    <value>Error Correction Rate about 7%</value>
   </data>
   <data name="Enum_Ea_QrBc_QrEccLevel_M" xml:space="preserve">
-    <value>纠错率约15%</value>
+    <value>Error Correction Rate about 15%</value>
   </data>
   <data name="Enum_Ea_QrBc_QrEccLevel_Q" xml:space="preserve">
-    <value>纠错率约25%</value>
+    <value>Error Correction Rate about 25%</value>
   </data>
   <data name="Enum_Ea_QrBc_QrEccLevel_H" xml:space="preserve">
-    <value>纠错率约30%</value>
+    <value>Error Correction Rate about 30%</value>
   </data>
   <data name="Enum_Ea_UsualText_UsualQuery" xml:space="preserve">
-    <value>常用查询</value>
+    <value>Common Query</value>
   </data>
   <data name="Type_Ea_AI_AiTool" xml:space="preserve">
     <value>AI Tool</value>
@@ -3087,13 +3149,13 @@
     <value>AI Account Group</value>
   </data>
   <data name="Enum_Ea_NullableBoolean_True" xml:space="preserve">
-    <value>真</value>
+    <value>True</value>
   </data>
   <data name="Enum_Ea_NullableBoolean_False" xml:space="preserve">
-    <value>假</value>
+    <value>False</value>
   </data>
   <data name="Enum_Ea_NullableBoolean_Null" xml:space="preserve">
-    <value>未定</value>
+    <value>Undetermined</value>
   </data>
   <data name="TypeRes_Ea_Acting_ActionSet_IsAsync_true" xml:space="preserve">
     <value>Async</value>
@@ -3121,5 +3183,877 @@
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Slash0_1_2" xml:space="preserve">
     <value>{0}/{1}/{2}</value>
+  </data>
+  <data name="Type_Ea_Security_HashAnyExpression" xml:space="preserve">
+    <value>Compute the Hash of Multiple Parameters of Different Types</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_HashAnyExpression" xml:space="preserve">
+    <value>**HashAny**(*hashType*, *data1*, ...,*dataN*)
+
+Computes the Hash value of multiple parameters of different types.
+- Return value: *byte array*
+- hashType *text* computation method (Md5, Sha1, Sha256, Sha3_224, Sha3_256, Sha3_384, Sha3_512, Sha384, Sha512, Sm3)
+- data1...dataN *multiple parameters* the contents to compute; they can be basic types other than byte[], and the function converts them in the standard way</value>
+  </data>
+  <data name="Enum_Ea_BaseType_DataKey" xml:space="preserve">
+    <value>Data Key</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Equal" xml:space="preserve">
+    <value>Equal</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_FloorExpression" xml:space="preserve">
+    <value>Returns the largest integer less than or equal to the given numeric value.</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_AbsExpression" xml:space="preserve">
+    <value>Gets the absolute value of the given number (supports integer, decimal, double etc.).</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_CeilingExpression" xml:space="preserve">
+    <value>Returns the smallest integer not less than the input argument.</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetWeekStartExpression" xml:space="preserve">
+    <value>Gets the week start of the specified date time.</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetYearEndExpression" xml:space="preserve">
+    <value>Gets the year end of the specified date time.</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetYearStartExpression" xml:space="preserve">
+    <value>Gets the year start of the specified date time.</value>
+  </data>
+  <data name="Type_Ea_Expressive_GetUnixTimestampExpression1" xml:space="preserve">
+    <value>Get Unix timestamp (seconds)</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2SignGmExpression" xml:space="preserve">
+    <value>SM2 signature algorithm (Chinese national standard, compliant with GM/T 0003-2012); returns the raw (r,s) format</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2VerifySignGmExpression" xml:space="preserve">
+    <value>SM2 signature verification algorithm (Chinese national standard, compliant with GM/T 0003-2012); supports the raw (r,s) format and the ASN.1 format</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesGcmDecryptExpression" xml:space="preserve">
+    <value>AES decryption (GCM)</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesGcmEncryptExpression" xml:space="preserve">
+    <value>AES encryption (GCM)</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesJavaSecureRandomKeyExpression" xml:space="preserve">
+    <value>Generate a random key the Java way</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_IsMaleFromChineseIdExpression" xml:space="preserve">
+    <value>Is Male (from Chinese ID Number)</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_GetBirthdayFromChineseIdExpression" xml:space="preserve">
+    <value>Get Birth Date (from Chinese ID Number)</value>
+  </data>
+  <data name="Enum_Ea_Data_BooleanMeaning_OfflineOnline" xml:space="preserve">
+    <value>Offline/Online</value>
+  </data>
+  <data name="Enum_Ea_Data_BooleanMeaning_OfflineOnline_false" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Enum_Ea_Data_BooleanMeaning_OfflineOnline_true" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Property_Ea_ILocalIdMetaModel_LocalId" xml:space="preserve">
+    <value>Local ID</value>
+  </data>
+  <data name="Type_Ea_Expressive_AndIfExpression" xml:space="preserve">
+    <value>And if</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_AndIfExpression" xml:space="preserve">
+    <value>**AndIf**(*case1*, *case2*, ..., *caseN*)
+
+Evaluates each condition branch in turn; returns true only when all conditions are true, false if any is false.
+- Returns: *Boolean* true when all conditions are true, otherwise false
+- case1 *Case expression* condition branch (condition and result expression)
+- caseN *Case expression* condition branch (condition and result expression)</value>
+  </data>
+  <data name="Type_Ea_Expressive_Base64ToBytesExpression" xml:space="preserve">
+    <value>Base64 decode</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_Base64ToBytesExpression" xml:space="preserve">
+    <value>**Base64ToBytes**(*text*)
+
+Decodes Base64 encoded text into a byte array.
+- Returns: *Byte array* the decoded byte array
+- text *Text* the Base64 text to decode</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_BytesResizeExpression" xml:space="preserve">
+    <value>**BytesResize**(*bytes*, *start*, *length*)
+
+Resizes the byte array by taking the specified number of bytes from the start position.
+- Returns: *Byte array* the extracted byte array
+- bytes *Byte array* the byte array to resize
+- start *Integer* the start position (0-based)
+- length *Integer* the number of bytes to take</value>
+  </data>
+  <data name="Type_Ea_Expressive_BytesToBase64Expression" xml:space="preserve">
+    <value>Base64 encode</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_BytesToBase64Expression" xml:space="preserve">
+    <value>**BytesToBase64**(*bytes*[, *options*])
+
+Encodes a byte array into Base64 text.
+- Returns: *Text* the Base64 encoded text
+- bytes *Byte array* the byte array to encode
+- options *Text* optional encoding option; InsertLineBreaks inserts line breaks into the output</value>
+  </data>
+  <data name="Type_Ea_Expressive_CombNewExpression" xml:space="preserve">
+    <value>New data key</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_CombNewExpression" xml:space="preserve">
+    <value>**CombNew**()
+
+Creates a new Comb value.
+- Returns: *Data key* a new Comb value</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_DataKeyBuildExpression" xml:space="preserve">
+    <value>**DataKeyBuild**(*entity*, *id*)
+
+Builds a full data key from the entity serial number and the data key value.
+- Returns: *Data full key* the built data full key
+- entity *Integer* the entity serial number (EntitySn)
+- id *Data key* the data key value (Comb)</value>
+  </data>
+  <data name="Type_Ea_Expressive_DigitalIdentityCredentialIsValidExpression" xml:space="preserve">
+    <value>Digital identity credential check</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_DigitalIdentityCredentialIsValidExpression" xml:space="preserve">
+    <value>**DigitalIdentityCredentialIsValid**(*credential*, *licensee*)
+
+Checks whether a digital identity credential is valid and the licensee matches the specified one.
+- Returns: *Boolean* true when the credential is valid and the licensee matches, otherwise false
+- credential *Text* the digital identity credential
+- licensee *Text* the licensee identifier</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_FormatExpression" xml:space="preserve">
+    <value>**Format**(*data*, *format*)
+
+Formats data by the format string (supports DateTime, numeric, Guid, TimeSpan etc.); returns the text serialization when the format is empty.
+- Returns: *Text* the formatted text
+- data *Any value* the data to format
+- format *Text* the format string (serialized to text when empty)</value>
+  </data>
+  <data name="Type_Ea_Expressive_GetLocalDateTimeFromCombExpression" xml:space="preserve">
+    <value>Extract data key datetime</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetLocalDateTimeFromCombExpression" xml:space="preserve">
+    <value>**GetLocalDateTimeFromComb**(*comb*)
+
+Extracts the DateTime embedded in a Comb value.
+- Returns: *DateTime* the DateTime carried by the Comb
+- comb *Data key* the Comb value to extract from</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetMonthEndExpression" xml:space="preserve">
+    <value>**GetMonthEnd**(*dateTime*)
+
+Gets the last day of the month of the specified datetime.
+- Returns: *DateTime* the month end of the specified datetime
+- dateTime *DateTime* the specified datetime</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetMonthStartExpression" xml:space="preserve">
+    <value>**GetMonthStart**(*dateTime*)
+
+Gets the first day of the month of the specified datetime.
+- Returns: *DateTime* the month start of the specified datetime
+- dateTime *DateTime* the specified datetime</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetUnixTimestampExpression" xml:space="preserve">
+    <value>**GetUnixTimestamp**(*dateTime*)
+
+Converts the specified datetime into a Unix second timestamp.
+- Returns: *64-bit integer* the Unix second timestamp
+- dateTime *DateTime* the specified datetime</value>
+  </data>
+  <data name="Type_Ea_Expressive_GetUtcDateTimeFromCombExpression" xml:space="preserve">
+    <value>Extract data key UTC time</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetUtcDateTimeFromCombExpression" xml:space="preserve">
+    <value>**GetUtcDateTimeFromComb**(*comb*)
+
+Extracts the UTC DateTime embedded in a Comb value.
+- Returns: *DateTime* the UTC DateTime carried by the Comb
+- comb *Data key* the Comb value to extract from</value>
+  </data>
+  <data name="Type_Ea_Expressive_IsNullOrEmptyExpression" xml:space="preserve">
+    <value>Is null or empty</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_IsNullOrEmptyExpression" xml:space="preserve">
+    <value>**IsNullOrEmpty**(*argument*)
+
+Checks whether the value is null or an empty string.
+- Returns: *Boolean* true when the value is null or empty, otherwise false
+- argument *Any value* the value to check</value>
+  </data>
+  <data name="Type_Ea_Expressive_NameValuesGetExpression" xml:space="preserve">
+    <value>Get name-value value</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NameValuesGetExpression" xml:space="preserve">
+    <value>**NameValuesGet**(*nameValues*, *name*)
+
+Gets the value of the specified name from a name-value collection.
+- Returns: *Text* the value of the specified name
+- nameValues *Text* the name-value collection (serialized text)
+- name *Text* the name to look up</value>
+  </data>
+  <data name="Type_Ea_Expressive_NameValuesParseExpression" xml:space="preserve">
+    <value>Parse name-value pairs</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NameValuesParseExpression" xml:space="preserve">
+    <value>**NameValuesParse**(*text*, *nameValueSeparator*, *groupSeparator*)
+
+Parses text into a name-value collection using the specified name-value separator and group separator.
+- Returns: *Any value* the parsed name-value collection
+- text *Text* the text to parse
+- nameValueSeparator *Text* the separator between name and value
+- groupSeparator *Text* the separator between name-value groups</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NextSecondExpression" xml:space="preserve">
+    <value>**NextSecond**(*dateTime*)
+
+Gets the next second of the specified datetime.
+- Returns: *DateTime* the next second of the specified datetime
+- dateTime *DateTime* the specified datetime</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NowExpression" xml:space="preserve">
+    <value>**Now**()
+
+Gets the current datetime.
+- Returns: *DateTime* the current datetime</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NowPreciseExpression" xml:space="preserve">
+    <value>**NowPrecise**()
+
+Gets the current datetime with high precision.
+- Returns: *DateTime* the current datetime with high precision</value>
+  </data>
+  <data name="Type_Ea_Expressive_RandomBytesExpression" xml:space="preserve">
+    <value>Random byte array</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_RandomBytesExpression" xml:space="preserve">
+    <value>**RandomBytes**(*length*)
+
+Generates a random byte array of the specified length.
+- Returns: *Byte array* the randomly generated byte array
+- length *Integer* the length of the byte array</value>
+  </data>
+  <data name="Type_Ea_Expressive_RegexMatchExpression" xml:space="preserve">
+    <value>Regex match</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_RegexMatchExpression" xml:space="preserve">
+    <value>**RegexMatch**(*text*, *pattern*, *index*, *group*)
+
+Matches text with a regular expression and returns the match result at the specified index and group.
+- Returns: *Text* the match result
+- text *Text* the text to match
+- pattern *Text* the regular expression
+- index *Integer* the index of the match
+- group *Text* the group name or number to get</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringConcatExpression" xml:space="preserve">
+    <value>**StringConcat**(*text1*, *text2*, ..., *textN*)
+
+Concatenates multiple texts into one.
+- Returns: *Text* the concatenated text
+- text1 *Text* the text to concatenate
+- textN *Text* the text to concatenate</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringContainsExpression" xml:space="preserve">
+    <value>Contains</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringContainsExpression" xml:space="preserve">
+    <value>**StringContains**(*text*, *target*)
+
+Checks whether the text contains the specified substring.
+- Returns: *Boolean* true when the substring is contained, otherwise false
+- text *Text* the text to check
+- target *Text* the substring to find</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringEndsWithExpression" xml:space="preserve">
+    <value>Ends with</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringEndsWithExpression" xml:space="preserve">
+    <value>**StringEndsWith**(*text*, *target*)
+
+Checks whether the text ends with the specified substring.
+- Returns: *Boolean* true when it ends with the substring, otherwise false
+- text *Text* the text to check
+- target *Text* the ending substring</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringIndexOfExpression" xml:space="preserve">
+    <value>Find substring position</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringIndexOfExpression" xml:space="preserve">
+    <value>**StringIndexOf**(*text*, *target*)
+
+Finds the first occurrence position of the specified substring in the text.
+- Returns: *Integer* the first occurrence position (0-based), -1 when not found
+- text *Text* the original text
+- target *Text* the substring to find</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringLastIndexOfExpression" xml:space="preserve">
+    <value>Find substring last position</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringLastIndexOfExpression" xml:space="preserve">
+    <value>**StringLastIndexOf**(*text*, *target*)
+
+Finds the last occurrence position of the specified substring in the text.
+- Returns: *Integer* the last occurrence position (0-based), -1 when not found
+- text *Text* the original text
+- target *Text* the substring to find</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringLengthExpression" xml:space="preserve">
+    <value>Text length</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringLengthExpression" xml:space="preserve">
+    <value>**StringLength**(*text*)
+
+Gets the length (character count) of the text.
+- Returns: *Integer* the text length
+- text *Text* the text to measure</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringPadLeftExpression" xml:space="preserve">
+    <value>Pad left</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringPadLeftExpression" xml:space="preserve">
+    <value>**StringPadLeft**(*text*, *totalWidth*, *paddingChar*)
+
+Pads the text on the left with the specified character up to the total width.
+- Returns: *Text* the padded text
+- text *Text* the original text
+- totalWidth *Integer* the total width after padding
+- paddingChar *Text* the character used for padding</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringPadRightExpression" xml:space="preserve">
+    <value>Pad right</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringPadRightExpression" xml:space="preserve">
+    <value>**StringPadRight**(*text*, *totalWidth*, *paddingChar*)
+
+Pads the text on the right with the specified character up to the total width.
+- Returns: *Text* the padded text
+- text *Text* the original text
+- totalWidth *Integer* the total width after padding
+- paddingChar *Text* the character used for padding</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringReplaceExpression" xml:space="preserve">
+    <value>String replace</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringReplaceExpression" xml:space="preserve">
+    <value>**StringReplace**(*text*, *oldValue*, *newValue*)
+
+Replaces the specified substring in the text with new content.
+- Returns: *Text* the replaced text
+- text *Text* the original text
+- oldValue *Text* the substring to replace
+- newValue *Text* the replacement content</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringStartsWithExpression" xml:space="preserve">
+    <value>Starts with</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringStartsWithExpression" xml:space="preserve">
+    <value>**StringStartsWith**(*text*, *target*)
+
+Checks whether the text starts with the specified substring.
+- Returns: *Boolean* true when it starts with the substring, otherwise false
+- text *Text* the text to check
+- target *Text* the starting substring</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringTrimExpression" xml:space="preserve">
+    <value>**StringTrim**(*text*)
+
+Removes leading and trailing whitespace from the text.
+- Returns: *Text* the trimmed text
+- text *Text* the text to process</value>
+  </data>
+  <data name="Type_Ea_Expressive_SubstringExpression" xml:space="preserve">
+    <value>Substring</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_SubstringExpression" xml:space="preserve">
+    <value>**Substring**(*text*, *start*, *length*)
+
+Extracts a substring of the specified length from the specified position in the text.
+- Returns: *Text* the extracted substring
+- text *Text* the original text
+- start *Integer* the start position (0-based)
+- length *Integer* the length to extract</value>
+  </data>
+  <data name="Type_Ea_Expressive_ToInt32Expression" xml:space="preserve">
+    <value>To 32-bit integer</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_ToInt32Expression" xml:space="preserve">
+    <value>**ToInt32**(*arg*)
+
+Converts the value into a 32-bit integer.
+- Returns: *Integer* the converted 32-bit integer
+- arg *Any value* the value to convert</value>
+  </data>
+  <data name="Type_Ea_Expressive_ToInt64Expression" xml:space="preserve">
+    <value>To 64-bit integer</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_ToInt64Expression" xml:space="preserve">
+    <value>**ToInt64**(*arg*)
+
+Converts the value into a 64-bit integer.
+- Returns: *64-bit integer* the converted 64-bit integer
+- arg *Any value* the value to convert</value>
+  </data>
+  <data name="Type_Ea_Expressive_UnformatBytesExpression" xml:space="preserve">
+    <value>Unformat byte array</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_UnformatBytesExpression" xml:space="preserve">
+    <value>**UnformatBytes**(*text*, *format*)
+
+Parses text in the specified format into a byte array (the reverse of FormatBytes).
+- Returns: *Byte array* the parsed byte array
+- text *Text* the text to parse
+- format *Text* the format type (ZBase32, Hex, HexUpper, Base64, Base64UrlSafe, Base32, Base32Zero); defaults to Hex when empty</value>
+  </data>
+  <data name="Type_Ea_Expressive_UnzipBrotliExpression" xml:space="preserve">
+    <value>Brotli decompress</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_UnzipBrotliExpression" xml:space="preserve">
+    <value>**UnzipBrotli**(*input*)
+
+Decompresses data with Brotli.
+- Returns: *Byte array* the decompressed byte array
+- input *Byte array* the data to decompress</value>
+  </data>
+  <data name="Type_Ea_Expressive_ZipBrotliExpression" xml:space="preserve">
+    <value>Brotli compress</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_ZipBrotliExpression" xml:space="preserve">
+    <value>**ZipBrotli**(*input*)
+
+Compresses data with Brotli.
+- Returns: *Byte array* the compressed byte array
+- input *Byte array* the data to compress</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_GetPinyinFirstExpression" xml:space="preserve">
+    <value>**GetPinyinFirst**(*text*)
+
+Gets the pinyin initial of each Chinese character in the text.
+- Returns: *Text* the pinyin initials string
+- text *Text* the text to convert</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_IsChineseIdExpression" xml:space="preserve">
+    <value>**IsChineseId**(*idNo*)
+
+Checks whether the specified text is a valid Chinese ID number.
+- Returns: *Boolean* true when it is a valid ID number, otherwise false
+- idNo *Text* the ID number to check</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_ToCnNumberExpression" xml:space="preserve">
+    <value>**ToCnNumber**(*value*)
+
+Converts a numeric value into Chinese numerals.
+- Returns: *Text* the Chinese numerals
+- value *Any value* the numeric value to convert</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_ToRmbExpression" xml:space="preserve">
+    <value>**ToRmb**(*value*)
+
+Converts an amount into the uppercase RMB (Chinese capital) form.
+- Returns: *Text* the uppercase RMB amount
+- value *Any value* the amount to convert</value>
+  </data>
+  <data name="Type_Ea_Json_JsonContainsExpression" xml:space="preserve">
+    <value>JSON contains</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonContainsExpression" xml:space="preserve">
+    <value>**JsonContains**(*jsonObject*, *path*)
+
+Checks whether the specified path (JSONPath) exists in the JSON object.
+- Returns: *Boolean* true when the path exists, otherwise false
+- jsonObject *Text* the JSON object
+- path *Text* the JSONPath</value>
+  </data>
+  <data name="Type_Ea_Json_JsonPeekExpression" xml:space="preserve">
+    <value>JSON get value</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonPeekExpression" xml:space="preserve">
+    <value>**JsonPeek**(*jsonObject*, *path*)
+
+Gets the value at the specified path (JSONPath) from the JSON object as text.
+- Returns: *Text* the value at the path (as text)
+- jsonObject *Text* the JSON object
+- path *Text* the JSONPath</value>
+  </data>
+  <data name="Type_Ea_Json_JsonSelectExpression" xml:space="preserve">
+    <value>JSON select</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonSelectExpression" xml:space="preserve">
+    <value>**JsonSelect**(*jsonObject*, *path*)
+
+Selects the node at the specified path (JSONPath) from the JSON object.
+- Returns: *JSON node* the selected JSON node
+- jsonObject *Text* the JSON object
+- path *Text* the JSONPath</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToDecimalArrayExpression" xml:space="preserve">
+    <value>JSON to decimal array</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToDecimalArrayExpression" xml:space="preserve">
+    <value>**JsonToDecimalArray**(*arg*)
+
+Converts a JSON array into a decimal array.
+- Returns: *Decimal array* the converted array
+- arg *Any value* the JSON array</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToDecimalExpression" xml:space="preserve">
+    <value>JSON to decimal</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToDecimalExpression" xml:space="preserve">
+    <value>**JsonToDecimal**(*arg*)
+
+Converts a JSON number into a decimal.
+- Returns: *Decimal* the converted number
+- arg *Any value* the JSON number</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt32ArrayExpression" xml:space="preserve">
+    <value>JSON to int32 array</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt32ArrayExpression" xml:space="preserve">
+    <value>**JsonToInt32Array**(*arg*)
+
+Converts a JSON array into a 32-bit integer array.
+- Returns: *Integer array* the converted array
+- arg *Any value* the JSON array</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt32Expression" xml:space="preserve">
+    <value>JSON to int32</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt32Expression" xml:space="preserve">
+    <value>**JsonToInt32**(*arg*)
+
+Converts a JSON number into a 32-bit integer.
+- Returns: *Integer* the converted number
+- arg *Any value* the JSON number</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt64ArrayExpression" xml:space="preserve">
+    <value>JSON to int64 array</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt64ArrayExpression" xml:space="preserve">
+    <value>**JsonToInt64Array**(*arg*)
+
+Converts a JSON array into a 64-bit integer array.
+- Returns: *64-bit integer array* the converted array
+- arg *Any value* the JSON array</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt64Expression" xml:space="preserve">
+    <value>JSON to int64</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt64Expression" xml:space="preserve">
+    <value>**JsonToInt64**(*arg*)
+
+Converts a JSON number into a 64-bit integer.
+- Returns: *64-bit integer* the converted number
+- arg *Any value* the JSON number</value>
+  </data>
+  <data name="Type_Ea_Json_ToJsonExpression" xml:space="preserve">
+    <value>Parse JSON</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_ToJsonExpression" xml:space="preserve">
+    <value>**ToJson**(*jsonString*)
+
+Parses JSON text into a JSON node.
+- Returns: *JSON node* the parsed JSON node
+- jsonString *Text* the JSON text</value>
+  </data>
+  <data name="Type_Ea_Net_GetIpPlaceExpression" xml:space="preserve">
+    <value>Get IP location</value>
+  </data>
+  <data name="TypeDetail_Ea_Net_GetIpPlaceExpression" xml:space="preserve">
+    <value>**GetIpPlace**(*ip*)
+
+Gets the geographic location of the specified IP address.
+- Returns: *Text* the location description of the IP
+- ip *Text* the IP address</value>
+  </data>
+  <data name="Type_Ea_Security_RsaSignExpression" xml:space="preserve">
+    <value>RSA sign</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_RsaSignExpression" xml:space="preserve">
+    <value>**RsaSign**(*hashAlgorithmName*, *padding*, *privateKey*, *data*)
+
+Signs data with an RSA private key.
+- Returns: *Byte array* the signature
+- hashAlgorithmName *Text* the hash algorithm name (e.g. SHA256)
+- padding *Text* the padding mode
+- privateKey *Text* the RSA private key
+- data *Byte array* the data to sign</value>
+  </data>
+  <data name="Type_Ea_Security_RsaVerifySignExpression" xml:space="preserve">
+    <value>RSA verify sign</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_RsaVerifySignExpression" xml:space="preserve">
+    <value>**RsaVerifySign**(*hashAlgorithmName*, *padding*, *publicKey*, *data*, *signature*)
+
+Verifies the signature of data with an RSA public key.
+- Returns: *Boolean* true when the signature is valid, otherwise false
+- hashAlgorithmName *Text* the hash algorithm name (e.g. SHA256)
+- padding *Text* the padding mode
+- publicKey *Text* the RSA public key
+- data *Byte array* the signed data
+- signature *Byte array* the signature to verify</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2Asn1ToRawExpression" xml:space="preserve">
+    <value>SM2 signature ASN.1 to raw</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2Asn1ToRawExpression" xml:space="preserve">
+    <value>**Sm2Asn1ToRaw**(*asn1*)
+
+Converts an SM2 ASN.1 format signature into the raw (r,s) format.
+- Returns: *Byte array* the raw format signature
+- asn1 *Byte array* the ASN.1 format signature</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2CreateKeyPairExpression" xml:space="preserve">
+    <value>SM2 generate key pair</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2CreateKeyPairExpression" xml:space="preserve">
+    <value>**Sm2CreateKeyPair**()
+
+Generates an SM2 key pair.
+- Returns: *Any value* the SM2 key pair</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2DecryptExpression" xml:space="preserve">
+    <value>**Sm2Decrypt**(*mode*, *privateKey*, *data*)
+
+Decrypts data with an SM2 private key.
+- Returns: *Byte array* the decrypted data
+- mode *Text* the decrypt mode
+- privateKey *Text* the SM2 private key
+- data *Byte array* the data to decrypt</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2RawToAsn1Expression" xml:space="preserve">
+    <value>SM2 signature raw to ASN.1</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2RawToAsn1Expression" xml:space="preserve">
+    <value>**Sm2RawToAsn1**(*raw*)
+
+Converts an SM2 raw (r,s) format signature into the ASN.1 format.
+- Returns: *Byte array* the ASN.1 format signature
+- raw *Byte array* the raw format signature</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2SignExpression" xml:space="preserve">
+    <value>SM2 sign</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2SignExpression" xml:space="preserve">
+    <value>**Sm2Sign**(*privateKey*, *id*, *data*)
+
+Signs data with an SM2 private key.
+- Returns: *Byte array* the signature
+- privateKey *Text* the SM2 private key
+- id *Text* the user ID
+- data *Byte array* the data to sign</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2VerifySignExpression" xml:space="preserve">
+    <value>SM2 verify sign</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2VerifySignExpression" xml:space="preserve">
+    <value>**Sm2VerifySign**(*publicKey*, *id*, *data*, *signature*)
+
+Verifies the signature of data with an SM2 public key.
+- Returns: *Boolean* true when the signature is valid, otherwise false
+- publicKey *Text* the SM2 public key
+- id *Text* the user ID
+- data *Byte array* the signed data
+- signature *Byte array* the signature to verify</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm4DecryptExpression" xml:space="preserve">
+    <value>**Sm4Decrypt**(*algorithm*, *key*, *data*)
+
+Decrypts data with an SM4 symmetric key.
+- Returns: *Byte array* the decrypted data
+- algorithm *Text* the algorithm string (e.g. SM4/ECB/NoPadding)
+- key *Byte array* the SM4 key
+- data *Byte array* the data to decrypt</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm4EncryptExpression" xml:space="preserve">
+    <value>**Sm4Encrypt**(*algorithm*, *key*, *data*)
+
+Encrypts data with an SM4 symmetric key.
+- Returns: *Byte array* the encrypted data
+- algorithm *Text* the algorithm string (e.g. SM4/ECB/NoPadding)
+- key *Byte array* the SM4 key
+- data *Byte array* the data to encrypt</value>
+  </data>
+  <data name="Type_Ea_Web_Html2MarkdownExpression" xml:space="preserve">
+    <value>HTML to Markdown</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Html2MarkdownExpression" xml:space="preserve">
+    <value>**Html2Markdown**(*html*)
+
+Converts HTML text into Markdown format.
+- Returns: *Text* the Markdown text
+- html *Text* the HTML to convert</value>
+  </data>
+  <data name="Type_Ea_Web_HtmlDigestExpression" xml:space="preserve">
+    <value>HTML digest</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_HtmlDigestExpression" xml:space="preserve">
+    <value>**HtmlDigest**(*html*, *length*)
+
+Extracts the plain text digest of HTML (removes tags, comments etc.) and truncates it to the specified length.
+- Returns: *Text* the digest text
+- html *Text* the HTML to extract from
+- length *Integer* the maximum length of the digest</value>
+  </data>
+  <data name="Type_Ea_Json_XmlPeekExpression" xml:space="preserve">
+    <value>XML get value</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_XmlPeekExpression" xml:space="preserve">
+    <value>**XmlPeek**(*xmlNode*, *xpath*)
+
+Gets the value at the specified XPath from an XML node as text.
+- Returns: *Text* the value at the path (as text)
+- xmlNode *Text* the XML node (text)
+- xpath *Text* the XPath</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeAssignableFromExpression" xml:space="preserve">
+    <value>Type assignable from</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeAssignableFromExpression" xml:space="preserve">
+    <value>**TypeAssignableFrom**(*baseType*)
+
+Checks whether the specified type is assignable from the given base type.
+- Returns: *Boolean* true when assignable, otherwise false
+- type *Type* the type to check (subject)
+- baseType *Type* the base type</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeAttributeExpression" xml:space="preserve">
+    <value>Type has attribute</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeAttributeExpression" xml:space="preserve">
+    <value>**TypeAttribute**(*attributeType*, *inherit*)
+
+Checks whether the specified type declares an attribute of the given type.
+- Returns: *Boolean* true when the attribute is declared, otherwise false
+- type *Type* the type to check (subject)
+- attributeType *Type* the attribute type
+- inherit *Boolean* whether to search up the inheritance chain</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeConstructorExpression" xml:space="preserve">
+    <value>Type constructor check</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeConstructorExpression" xml:space="preserve">
+    <value>**TypeConstructor**(*parameterType1*, *parameterType2*, ...)
+
+Checks whether the specified type has a constructor with the given parameter types.
+- Returns: *Boolean* true when such a constructor exists, otherwise false
+- type *Type* the type to check (subject)
+- parameterType1 *Type* the parameter type of the constructor</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsAbstractExpression" xml:space="preserve">
+    <value>Type is abstract</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsAbstractExpression" xml:space="preserve">
+    <value>**TypeIsAbstract**
+
+Checks whether the specified type is abstract.
+- Returns: *Boolean* true when abstract, otherwise false
+- type *Type* the type to check (subject)</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsClassExpression" xml:space="preserve">
+    <value>Type is class</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsClassExpression" xml:space="preserve">
+    <value>**TypeIsClass**
+
+Checks whether the specified type is a class.
+- Returns: *Boolean* true when it is a class, otherwise false
+- type *Type* the type to check (subject)</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsEnumExpression" xml:space="preserve">
+    <value>Type is enum</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsEnumExpression" xml:space="preserve">
+    <value>**TypeIsEnum**
+
+Checks whether the specified type is an enum type.
+- Returns: *Boolean* true when it is an enum type, otherwise false
+- type *Type* the type to check (subject)</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsInterfaceExpression" xml:space="preserve">
+    <value>Type is interface</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsInterfaceExpression" xml:space="preserve">
+    <value>**TypeIsInterface**
+
+Checks whether the specified type is an interface.
+- Returns: *Boolean* true when it is an interface, otherwise false
+- type *Type* the type to check (subject)</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsNestedExpression" xml:space="preserve">
+    <value>Type is nested</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsNestedExpression" xml:space="preserve">
+    <value>**TypeIsNested**
+
+Checks whether the specified type is a nested type.
+- Returns: *Boolean* true when it is a nested type, otherwise false
+- type *Type* the type to check (subject)</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsPublicExpression" xml:space="preserve">
+    <value>Type is public</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsPublicExpression" xml:space="preserve">
+    <value>**TypeIsPublic**
+
+Checks whether the specified type is public.
+- Returns: *Boolean* true when it is public, otherwise false
+- type *Type* the type to check (subject)</value>
+  </data>
+  <data name="Enum_Ea_Expressive_FunctionCategory_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="Enum_Ea_Data_AggregateMethod_Fetch" xml:space="preserve">
+    <value>Fetch</value>
+  </data>
+  <data name="Enum_Ea_Expressive_FunctionCategory_Design" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="Enum_Ea_Text_TextFormatting_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Processing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_FailedRetrying" xml:space="preserve">
+    <value>Failed Retrying</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Dead" xml:space="preserve">
+    <value>Dead</value>
+  </data>
+  <data name="Ex_Ea_Acting_AsyncAction_CannotExecuteSync" xml:space="preserve">
+    <value>Asynchronous actions cannot be executed synchronously.</value>
+  </data>
+  <data name="Ex_Ea_Acting_AsyncAction_MustOverrideExecuteAsyncImpl" xml:space="preserve">
+    <value>Override the ExecuteAsyncImpl method in the derived class.</value>
+  </data>
+  <data name="Ex_Ea_Data_DataContext_MissingParentDataContext" xml:space="preserve">
+    <value>Control {0}({1}) is missing the required parent data context.</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Print" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="Enum_Ea_UsualTextTemplate_Recommended0HyphenEnd" xml:space="preserve">
+    <value>{0} - Recommended</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Or" xml:space="preserve">
+    <value>OR</value>
+  </data>
+  <data name="Type_Ea_MetaModelText" xml:space="preserve">
+    <value>Meta Model Text</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Normal" xml:space="preserve">
+    <value>Normal</value>
   </data>
 </root>

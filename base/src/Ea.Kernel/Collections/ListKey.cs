@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ using Ea.Properties;
 namespace Ea.Collections
 {
     /// <summary>
-    /// ×Öµä¼üÁĞ±í£¬¼üÖµÍ¬Ê±´æ·ÅÔÚÁĞ±íºÍ×ÖµäÖĞ£¬·½±ã²éÑ¯
+    /// å­—å…¸é”®åˆ—è¡¨ï¼Œé”®å€¼åŒæ—¶å­˜æ”¾åœ¨åˆ—è¡¨å’Œå­—å…¸ä¸­ï¼Œæ–¹ä¾¿æŸ¥è¯¢
     /// </summary>
     public class ListKey<TKey, TValue> : IEnumerable<TKey>
     {
@@ -259,7 +259,7 @@ namespace Ea.Collections
         }
 
         /// <summary>
-        /// »ñÈ¡¼üÖµÁĞ±í£¨°´¼üË³ĞòÅÅÁĞ£©
+        /// è·å–é”®å€¼åˆ—è¡¨ï¼ˆæŒ‰é”®é¡ºåºæ’åˆ—ï¼‰
         /// </summary>
         /// <returns></returns>
         public IList<KeyValuePair<TKey, TValue>> GetKeyValues()

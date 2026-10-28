@@ -139,6 +139,17 @@ Ea.Data.DynamicTableIntCiteBfieldColumn = $.cls(Ea.Data.DynamicTableBfieldColumn
     },
 
     /**
+    指定单元格是否可激活（下拉框存在且非禁用）
+    @method isActivable
+    @param dataId {String} 数据Id
+    @return {Boolean} 是否可激活
+    */
+    isActivable: function (dataId) {
+        var select = this.find(dataId, 'select');
+        return select.length > 0 && !select.prop('disabled');
+    },
+
+    /**
     处理回车键
     @method processEnterKey
     @param event {jQuery.Event} 事件对象

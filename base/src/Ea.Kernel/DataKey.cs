@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,14 +18,19 @@ using ProtoBuf;
 namespace Ea
 {
     /// <summary>
-    /// Êı¾İ¼ü
+    /// æ•°æ®é”®
     /// </summary>
     [ProtoContract]
     [TypeAbbreviation(nameof(DataKey))]
     public readonly struct DataKey
     {
         /// <summary>
-        /// ¿ÕÖµ
+        /// 
+        /// </summary>
+        public const int ByteArrayLength = 20;
+
+        /// <summary>
+        /// ç©ºå€¼
         /// </summary>
         public static readonly DataKey Empty = new DataKey();
 
@@ -35,9 +40,9 @@ namespace Ea
         private readonly Comb id;
 
         /// <summary>
-        /// ³õÊ¼»¯
+        /// åˆå§‹åŒ–
         /// </summary>
-        /// <param name="entitySn">ÊµÌå±í±àºÅ</param>
+        /// <param name="entitySn">å®ä½“è¡¨ç¼–å·</param>
         /// <param name="id">id</param>
         public DataKey(int entitySn, Comb id)
         {
@@ -54,7 +59,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊµÌå±í±àºÅ
+        /// å®ä½“è¡¨ç¼–å·
         /// </summary>
         public int EntitySn
         {
@@ -62,7 +67,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ±êÊ¶
+        /// æ ‡è¯†
         /// </summary>
         public readonly Comb Id
         {
@@ -70,7 +75,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñÎª¿ÕÖµ£¨EntitySn»òIdÈÎÒ»Îª¿Õ£©
+        /// æ˜¯å¦ä¸ºç©ºå€¼ï¼ˆEntitySnæˆ–Idä»»ä¸€ä¸ºç©ºï¼‰
         /// </summary>
         public readonly bool IsEmpty
         {
@@ -78,7 +83,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñEntitySnÎª¿Õ
+        /// æ˜¯å¦EntitySnä¸ºç©º
         /// </summary>
         public readonly bool IsEntityEmpty
         {
@@ -86,7 +91,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊÇ·ñIdÏîÎª¿Õ
+        /// æ˜¯å¦Idé¡¹ä¸ºç©º
         /// </summary>
         public readonly bool IsIdEmpty
         {
@@ -94,7 +99,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÊµÏÖ IEquatable<T> ±ÜÃâ×°Ïä
+        /// å®ç° IEquatable<T> é¿å…è£…ç®±
         /// </summary>
         public readonly bool Equals(DataKey other)
         {
@@ -102,7 +107,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÖØÔØEquals()
+        /// é‡è½½Equals()
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
@@ -112,7 +117,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÖØÔØ
+        /// é‡è½½
         /// </summary>
         /// <returns></returns>
         public override readonly int GetHashCode()
@@ -121,7 +126,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÖØÔØ²Ù×÷·û==
+        /// é‡è½½æ“ä½œç¬¦==
         /// </summary>
         /// <param name="op1"></param>
         /// <param name="op2"></param>
@@ -132,7 +137,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÖØÔØ²Ù×÷·û!=
+        /// é‡è½½æ“ä½œç¬¦!=
         /// </summary>
         /// <param name="op1"></param>
         /// <param name="op2"></param>
@@ -143,7 +148,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¸ñÊ½£ºEntitySn.Id
+        /// æ ¼å¼ï¼šEntitySn.Id
         /// </summary>
         /// <returns></returns>
         public override string ToString()
@@ -163,7 +168,21 @@ namespace Ea
             return bytes;
         }
 
-        #region ¼òµ¥ĞòÁĞ»¯
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="bytes"></param>
+        /// <param name="startIndex"></param>
+        /// <returns></returns>
+        public static DataKey FromByteArray(byte[] bytes, int startIndex = 0)
+        {
+            ArgumentValidation.CheckNull(nameof(bytes), bytes);
+            int entitySn = BitConverter.ToInt32(bytes, startIndex);
+            Comb id = Comb.FromByteArray(bytes, startIndex + 4);
+            return new DataKey(entitySn, id);
+        }
+
+        #region ç®€å•åºåˆ—åŒ–
 
         /// <summary>
         /// 

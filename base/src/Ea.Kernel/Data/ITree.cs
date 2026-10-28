@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -14,23 +14,23 @@ using System.Collections;
 namespace Ea.Data
 {
     /// <summary>
-    /// Ê÷ĞÍÊı¾İÓ¦ÊµÏÖµÄ½Ó¿Ú
+    /// æ ‘å‹æ•°æ®åº”å®ç°çš„æ¥å£
     /// </summary>
     public interface ITree
     {
         /// <summary>
-        /// ¸¸½Úµã
+        /// çˆ¶èŠ‚ç‚¹
         /// </summary>
         ITree Parent { get; }
 
         /// <summary>
-        /// ½ÚµãÔÚĞÖµÜ½Úµã¼¯ºÏÖĞµÄË³ĞòÊı£¨´Ó0¿ªÊ¼£¬Èç¹û²»´æÔÚ¾ÍÎª-1£©
+        /// èŠ‚ç‚¹åœ¨å…„å¼ŸèŠ‚ç‚¹é›†åˆä¸­çš„é¡ºåºæ•°ï¼ˆä»0å¼€å§‹ï¼Œå¦‚æœä¸å­˜åœ¨å°±ä¸º-1ï¼‰
         /// </summary>
         /// <returns></returns>
         int GetIndex();
 
         /// <summary>
-        /// ×Ó½Úµã¼¯ºÏ
+        /// å­èŠ‚ç‚¹é›†åˆ
         /// </summary>
         ITreeCollection Children { get; }
     }

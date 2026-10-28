@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,12 +16,12 @@ using System.Text;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ¼òµ¥¹ÀÖµ½Ó¿Ú£¬ÓÃÓÚ²»ÒÀÀµÓÚÔËĞĞÉÏÏÂÎÄµÄÇé¿ö£¬±ÈÈç°´Ìõ¼ş²éÕÒ²å¼ş
+    /// ç®€å•ä¼°å€¼æ¥å£ï¼Œç”¨äºä¸ä¾èµ–äºè¿è¡Œä¸Šä¸‹æ–‡çš„æƒ…å†µï¼Œæ¯”å¦‚æŒ‰æ¡ä»¶æŸ¥æ‰¾æ’ä»¶
     /// </summary>
     public interface ISimpleEvaluatable
     {
         /// <summary>
-        /// Ö´ĞĞ¹ÀÖµ
+        /// æ‰§è¡Œä¼°å€¼
         /// </summary>
         /// <param name="expressionContext"></param>
         /// <param name="resultType"></param>

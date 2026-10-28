@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -30,6 +30,10 @@ namespace Ea.Expressive
     [Service(typeof(ICustomFunService))]
     internal sealed class CustomFunService : AbstractPrimaryMetaModelService, ICustomFunService
     {
+        /// <summary>
+        /// 编译产物缓存目录名(相对 Addin 目录)
+        /// </summary>
+        private const string COMPILE_CACHE_DIRECTORY = "CustomFuns";
         private Dictionary<Comb, CustomFun> idMap;
         private Dictionary<string, CustomFun> aliasMap;
 
@@ -118,9 +122,11 @@ namespace Ea.Expressive
             }
             CodedFun.AppendAfterFuns(codeBuilder);
 
-            //kernel.Addin.EnsureCacheDirectory
+            // 复用 Addin 缓存目录中上次的编译产物;函数内容与引用程序集未变化时跳过 Roslyn 编译,加速启动
+            kernel.Addin.EnsureCacheDirectory(COMPILE_CACHE_DIRECTORY);
+            string compileCacheDirectory = kernel.Addin.GetCacheDirectory(COMPILE_CACHE_DIRECTORY);
 
-            Assembly assembly = Assembly.Load(CodedFun.CompileCode(codeBuilder.ToString()));
+            Assembly assembly = Assembly.Load(CodedFun.CompileCodeWithCache(compileCacheDirectory, codeBuilder.ToString()));
             if (assembly == null)
             {
                 return "编译代码发生错误";

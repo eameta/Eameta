@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +18,7 @@ namespace Ea.Web.Css
     /// <summary>
     /// 
     /// </summary>
-    [Service(typeof(ICssService), typeof(IMetaCssItemService), typeof(IEnumCssItemService), typeof(INecessaryCssService))]
+    [Service(typeof(ICssService), typeof(IMetaCssItemService), typeof(IEnumCssItemService), typeof(INecessaryCssService), typeof(IMdiCssService))]
     sealed class CssService : AbstractService, ICssService
     {
         private EnumCssNameManager enumCssNames;
@@ -48,7 +48,11 @@ namespace Ea.Web.Css
         protected override void OnStart(IRunningContext runningContext)
         {
             enumCssNames = new EnumCssNameManager(runningContext);
-            globalCss = new GlobalCss(runningContext, CssResourceManager.GetInstance(runningContext), MetaUtil.GetSingleton<NecessaryCss>(runningContext), enumCssNames);
+            globalCss = new GlobalCss(runningContext,
+                CssResourceManager.GetInstance(runningContext),
+                MetaUtil.GetSingleton<NecessaryCss>(runningContext),
+                enumCssNames,
+                MetaUtil.GetSingleton<MdiCss>(runningContext));
         }
     }
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,7 +19,7 @@ using Ea.Xml;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// ¶¯×÷¼¯¿Ø¼ş£¬¿É¼ûÊ±Ö´ĞĞ¶¯×÷¼¯
+    /// åŠ¨ä½œé›†æ§ä»¶ï¼Œå¯è§æ—¶æ‰§è¡ŒåŠ¨ä½œé›†
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("cf1f8903-9f48-4298-b279-ce68da0db0ab")] //03891fcf489f9842b279ce68da0db0ab
@@ -29,7 +29,7 @@ namespace Ea.Web.UI
         ActionSet actionSet;
 
         /// <summary>
-        /// ¶¯×÷¼¯
+        /// åŠ¨ä½œé›†
         /// </summary>
         public ActionSet ActionSet
         {
@@ -49,7 +49,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÆôÓÃÊÂÎñ
+        /// å¯ç”¨äº‹åŠ¡
         /// </summary>
         [XmlIgnoreValue(true)]
         public bool TransactionEnable
@@ -66,12 +66,12 @@ namespace Ea.Web.UI
             base.PreRender();
 
             ExpressionContext expressionContext = CreateExpressionContext();
-            // È·±£´´½¨Êı¾İµº
+            // ç¡®ä¿åˆ›å»ºæ•°æ®å²›
             RunningContext.EnsureDataIsland();
             if (TransactionEnable)
             {
-                // ÊÂÎñ·½Ê½
-                Transact($"Ö´ĞĞ{GetString(GetType())}£º{GetDesigningDisplayName(RunningContext)}¡£", trc => ActionSet.Execute(trc, expressionContext));
+                // äº‹åŠ¡æ–¹å¼
+                Transact($"æ‰§è¡Œ{GetString(GetType())}ï¼š{GetDesigningDisplayName(RunningContext)}ã€‚", trc => ActionSet.Execute(trc, expressionContext));
             }
             else
             {

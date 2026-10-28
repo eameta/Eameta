@@ -1,4 +1,4 @@
-﻿/**
+/**
 日期时间字段编辑
 @class $.DateTimeBfieldInput
 */
@@ -18,9 +18,8 @@
             bfield = $this.attr('data-bfield'),
             field = $this.attr('data-field'),
             isReadOnly = $this.attr('readonly') != null,
-            formatString = options.je.format,
             callback = function (edata) {
-                $this.val(new moment(edata.get(field)).format(formatString));
+                $this.val(edata.get(field));
             },
             dynamicEditingCallback = function (dataId, editable) {
                 if (editable) {
@@ -32,13 +31,8 @@
 
         // 编辑控件
         if (!isReadOnly) {
-            let jeOptions = $.extend({
-                donefun: function () {
-                    // 触发
-                    $this.change();
-                }
-            }, options.je);
-            jeDate($this.get(0), jeOptions);
+            let flatpickrOptions = options.flatpickr;
+            flatpickr_ea($this.get(0), flatpickrOptions);
         }
 
         return this.each(function () {

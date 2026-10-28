@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using System.Net;
 using System.Runtime.InteropServices;
 using Ea.Authentication;
 using Ea.Authentication.Configuration;
@@ -70,13 +71,17 @@ namespace Ea.Web.Authentication.Configuration
             body.Controls.Add(cellPanel);
 
             cellPanel.CreateFormTitle("当前访问IP");
-            cellPanel.CreateFormContent(new HtmlText(Request.Client.Ip.ToString()));
+            cellPanel.CreateFormContent(new HtmlText(Request.Ip.ToString()));
 
             cellPanel.CreateFormTitle(GetPropertyString<DesignAccessItem>(nameof(DesignAccessItem.BeginIp)));
             cellPanel.CreateFormContent(new PropertyIpAddressInput<DesignAccessItem>(nameof(DesignAccessItem.BeginIp)));
 
             cellPanel.CreateFormTitle(GetPropertyString<DesignAccessItem>(nameof(DesignAccessItem.EndIp)));
-            cellPanel.CreateFormContent(new PropertyIpAddressInput<DesignAccessItem>(nameof(DesignAccessItem.EndIp)));
+            cellPanel.CreateFormContent(new PropertyIpAddressInput<DesignAccessItem>(nameof(DesignAccessItem.EndIp))
+            {
+                EmptyInputEnable = true,
+                EmptyInputValue = IPAddress.None
+            });
 
             cellPanel.CreateFormTitle(GetPropertyString<DesignAccessItem>(nameof(DesignAccessItem.Comment)));
             cellPanel.CreateFormContent(new PropertyStringInput<DesignAccessItem>(nameof(DesignAccessItem.Comment)));
@@ -97,6 +102,10 @@ namespace Ea.Web.Authentication.Configuration
         {
             Collect();
             DesignAccessItem item = DataContext.Get<DesignAccessItem>();
+            if (item.EndIp == IPAddress.None)
+            {
+                item.EndIp = item.BeginIp;
+            }
             AuthenticationConfiguration ac = DataContext.Get<AuthenticationConfiguration>();
             ac.DesignAccess.Items.Add(item);
             Transact($"设置配置：为“{GetString<AuthenticationConfiguration>()}”添加“{GetString<DesignAccessItem>()}({item.BeginIp})”。", ac.Save);

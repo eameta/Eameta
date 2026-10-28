@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,36 +16,36 @@ using System.Text;
 namespace Ea
 {
     /// <summary>
-    /// ¶ş½øÖÆ¸ñÊ½»¯¸ñÊ½
+    /// äºŒè¿›åˆ¶æ ¼å¼åŒ–æ ¼å¼
     /// </summary>
     public enum BinaryFormatType
     {
         /// <summary>
-        /// Ñ¹ËõBase32£¨Ğ¡Ğ´£©
+        /// å‹ç¼©Base32ï¼ˆå°å†™ï¼‰
         /// </summary>
         ZBase32,
         /// <summary>
-        /// 16½øÖÆÊı£¨Ğ¡Ğ´£©
+        /// 16è¿›åˆ¶æ•°ï¼ˆå°å†™ï¼‰
         /// </summary>
         Hex,
         /// <summary>
-        /// 16½øÖÆÊı£¨´óĞ´£©
+        /// 16è¿›åˆ¶æ•°ï¼ˆå¤§å†™ï¼‰
         /// </summary>
         HexUpper,
         /// <summary>
-        /// Base64¸ñÊ½
+        /// Base64æ ¼å¼
         /// </summary>
         Base64,
         /// <summary>
-        /// Url°²È«µÄBase64¸ñÊ½
+        /// Urlå®‰å…¨çš„Base64æ ¼å¼
         /// </summary>
         Base64UrlSafe,
         /// <summary>
-        /// Base32±àÂë£¨Ğ¡Ğ´£©
+        /// Base32ç¼–ç ï¼ˆå°å†™ï¼‰
         /// </summary>
         Base32,
         /// <summary>
-        /// Base32±àÂëÇÒÒÔ0ÎªÌî³ä×Ö·û£¨Ğ¡Ğ´£©£¨ÀàÌÔ±¦£©
+        /// Base32ç¼–ç ä¸”ä»¥0ä¸ºå¡«å……å­—ç¬¦ï¼ˆå°å†™ï¼‰ï¼ˆç±»æ·˜å®ï¼‰
         /// </summary>
         Base32Zero
     }

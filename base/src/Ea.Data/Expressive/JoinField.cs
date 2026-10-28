@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -31,8 +31,8 @@ namespace Ea.Data.Expressive
         /// <param name="field"></param>
         public JoinField(JoinSequence joinSequence, EntityField field)
         {
-            ArgumentValidation.CheckNull("joinSequence", joinSequence);
-            ArgumentValidation.CheckNull("field", field);
+            ArgumentValidation.CheckNull(nameof(joinSequence), joinSequence);
+            ArgumentValidation.CheckNull(nameof(field), field);
             this.joinSequence = joinSequence;
             this.field = field;
         }
@@ -87,8 +87,8 @@ namespace Ea.Data.Expressive
         /// <returns></returns>
         public static List<JoinField> FindFields(EntityConfigurator entityConfigurator, string startSourcePrefix, string startEntityName, Expression expression, bool unique)
         {
-            ArgumentValidation.CheckNull("entityConfigurator", entityConfigurator);
-            ArgumentValidation.CheckEmpty("startEntityName", startEntityName);
+            ArgumentValidation.CheckNull(nameof(entityConfigurator), entityConfigurator);
+            ArgumentValidation.CheckEmpty(nameof(startEntityName), startEntityName);
 
             List<JoinField> results = new List<JoinField>();
             if (Expression.IsNullOrEmpty(expression))

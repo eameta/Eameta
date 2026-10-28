@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -79,6 +79,7 @@ public sealed class DesktopCache : AbstractPageControl
 
         HtmlDiv body = new HtmlDiv()
             .AddCss(TableCssName.TableResponsive, SpacingCssName.MB1, FlexCssName.FlexGrow1)
+            .SetIsShowClientId(true)
             .AppendTo<HtmlDiv>(Controls);
 
         Table table = Table.CreateFirst().AppendTo<Table>(body.Controls);

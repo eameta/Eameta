@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -117,9 +117,9 @@ namespace Ea.Logging
         /// <param name="stack"></param>
         /// <param name="zero"></param>
         /// <param name="jsonStack"></param>
-        internal void WriteTo(Stack<TimeconsumingItem> stack, Stack<JsonDictionary> jsonStack, long zero, int levelOffset)
+        internal void WriteTo(Stack<TimeconsumingItem> stack, Stack<JsonObject> jsonStack, long zero, int levelOffset)
         {
-            JsonDictionary line = new JsonDictionary();
+            JsonObject line = new JsonObject();
 
             JsonArray data = new JsonArray()
                 .Add(Id)
@@ -133,7 +133,7 @@ namespace Ea.Logging
                 // 层级
                 .Add(Level + levelOffset);
 
-            line.Add("text", CUtil.Join(Tags, Formatter.COMMA)).Add("data", data);
+            line.AddValue("text", CUtil.Join(Tags, Formatter.COMMA)).Add("data", data);
 
             if (stack.Count == 0)
             {
@@ -151,10 +151,10 @@ namespace Ea.Logging
             {
                 // 当前层级大于上一层级
                 // 直接加入即可
-                JsonDictionary parent = jsonStack.Peek();
+                JsonObject parent = jsonStack.Peek();
                 AddChildren(parent, line);
                 stack.Push(this);
-                line.Add("id", parent.Get<JsonArray>("id").Clone().As<JsonArray>().Add(0L));
+                line.Add("id", parent.Get<JsonArray>("id").Clone().AsArray().Add(0L));
                 jsonStack.Push(line);
                 return;
             }
@@ -173,11 +173,11 @@ namespace Ea.Logging
 
             // 平级：去掉，找上级，加自己
             stack.Pop();
-            JsonDictionary brother = jsonStack.Pop();
+            JsonObject brother = jsonStack.Pop();
             AddChildren(jsonStack.Peek(), line);
             stack.Push(this);
-            JsonArray brotherId = brother.Get<JsonArray>("id").Clone().As<JsonArray>();
-            brotherId[^1] = new JsonValue((long)brotherId[^1].As<JsonValue>().Value + 1);
+            JsonArray brotherId = brother.Get<JsonArray>("id").Clone().AsArray();
+            brotherId[^1] = new JsonValue((long)brotherId[^1].AsValue().Value + 1);
             line.Add("id", brotherId);
             jsonStack.Push(line);
         }
@@ -187,7 +187,7 @@ namespace Ea.Logging
         /// </summary>
         /// <param name="parent"></param>
         /// <param name="current"></param>
-        private static void AddChildren(JsonDictionary parent, JsonDictionary current)
+        private static void AddChildren(JsonObject parent, JsonObject current)
         {
             JsonArray children;
             if (!parent.TryGet("nodes", out children))

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -43,7 +43,13 @@ namespace Ea.Data
             Register(BinaryType.Default);
             Register(BooleanType.Default);
             Register(ByteType.Default);
-            Register(DateTimeType.Default);
+            
+            Register(DateTimeType.Default, DbType.DateTime);
+            Register(DateTimeOffsetType.Low);
+            //Register(DateTimeOffset2Type.Default);
+            Register(DateType.Default);
+            Register(TimeType.Default);
+
             Register(DoubleType.Default);
             Register(DecimalType.Default);
             Register(CombType.Default);
@@ -51,6 +57,7 @@ namespace Ea.Data
             Register(Int32Type.Default);
             Register(Int64Type.Default);
             Register(SingleType.Default);
+
             Register(StringType.Default, DbType.AnsiString);
             Register(ObjectType.Default);
         }
@@ -93,18 +100,18 @@ namespace Ea.Data
 
             DataType dataType;
 
-            // ¹Ì¶¨´óĞ¡µÄÊı¾İÀàĞÍ£¬¿ÉÒÔÖ±½Ó´ÓÃû×Ö×ÖµäÖĞ»ñÈ¡
+            // å›ºå®šå¤§å°çš„æ•°æ®ç±»å‹ï¼Œå¯ä»¥ç›´æ¥ä»åå­—å­—å…¸ä¸­è·å–
             if (nameTypes.TryGetValue(typeName, out dataType))
             {
                 return dataType;
             }
 
-            // ´Ó·Ç¹Ì¶¨´óĞ¡µÄÊı¾İÀàĞÍ»º´æÖĞ»ñÈ¡
+            // ä»éå›ºå®šå¤§å°çš„æ•°æ®ç±»å‹ç¼“å­˜ä¸­è·å–
             return unfixedSizeTypes.GetOrAdd(typeName, delegate { return Create(typeName); });
         }
 
         /// <summary>
-        /// ¸ù¾İÊı¾İ¿âÊı¾İÀàĞÍ¼°²ÎÊı»ñÈ¡¶ÔÓ¦µÄÊı¾İÀàĞÍ
+        /// æ ¹æ®æ•°æ®åº“æ•°æ®ç±»å‹åŠå‚æ•°è·å–å¯¹åº”çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="dbType"></param>
         /// <param name="length"></param>
@@ -160,7 +167,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¸ù¾İÊµ¼ÊÖµµÃ³öÆ¥ÅäµÄÊı¾İÀàĞÍ
+        /// æ ¹æ®å®é™…å€¼å¾—å‡ºåŒ¹é…çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -182,6 +189,15 @@ namespace Ea.Data
                 if (netType == typeof(string))
                 {
                     return lengthBased.Create(((string)value).Length);
+                }
+                else if (netType == typeof(DateTime))
+                {
+                    return DateTimeType.Default;
+                }
+                else if (netType == typeof(DateTimeOffset))
+                {
+                    // é»˜è®¤ç”¨æœ€é«˜ç²¾åº¦
+                    return DateTimeOffsetType.High;
                 }
                 else
                 {

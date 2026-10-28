@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,6 +16,7 @@ using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Expressive;
 using Ea.Json;
+using Ea.Web.Data.Appearance.Bentitial;
 using Ea.Web.UI;
 using Ea.Xml;
 
@@ -109,26 +110,26 @@ namespace Ea.Web.Data.Field
         /// 
         /// </summary>
         /// <returns></returns>
-        protected override JsonDictionary GetCreateInitials()
+        protected override JsonObject GetCreateInitials()
         {
             Edata primary = DataContext.Get<Edata>(DataName);
-            return new JsonDictionary().Add(Bfield.EntityChild.ChildSicite.LocalIdField.Name, primary.Id);
+            return new JsonObject().AddValue(Bfield.EntityChild.ChildSicite.LocalIdField.Name, primary.Id);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="dynamicGridOptions"></param>
-        protected override void BuildDynamicTableOptions(JsonDictionary dynamicGridOptions)
+        protected override void BuildDynamicTableOptions(JsonObject dynamicGridOptions)
         {
             base.BuildDynamicTableOptions(dynamicGridOptions);
 
-            AbstractFieldBfield priorityBfield = Bfield.NullSafeGetPriorityBfield(RunningContext);
-            if (priorityBfield != null)
+            EntityField ordinalField = Bfield.EntityChild.OrdinalField;
+            if (ordinalField != null)
             {
-                dynamicGridOptions.Add("priority", new JsonDictionary()
-                    .Add("field", priorityBfield.EntityFieldName)
-                    .Add("type", priorityBfield.EntityField.DataType.NetType.Name));
+                dynamicGridOptions.Add("ordinal", new JsonObject()
+                    .AddValue("field", ordinalField.Name)
+                    .AddValue("type", ordinalField.DataType.NetType.Name));
             }
         }
 
@@ -143,6 +144,27 @@ namespace Ea.Web.Data.Field
             {
                 DataIsland.Set(postBackData.DataKey, postBackData.ToKeyValuePairs());
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
+        {
+            base.Initialize4NewDesigningImpl(runningContext);
+
+            Initialize(runningContext);
+
+            if (!runningContext.Service<IBentityAppearanceService>().TryGet(Bfield.ChildBentity.EntityName, out BentityAppearance bentityAppearance))
+            {
+                return;
+            }
+
+            AbstractChildBfield childBfield = Bfield;
+            bentityAppearance.DefaultTable.LoadDynamicTableColumns(runningContext, true, this, listColumn =>
+                listColumn is BentityAppearanceTableBfieldColumn bfieldColumn
+                    && ChildBfieldColumnFilter.IsIgnored(runningContext, childBfield, bfieldColumn.Bfield));
         }
     }
 }

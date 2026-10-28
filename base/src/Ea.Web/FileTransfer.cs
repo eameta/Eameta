@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,7 +20,7 @@ using System.Threading.Tasks;
 namespace Ea.Web
 {
     /// <summary>
-    /// ÎÄ¼ş´«ÊäÆ÷
+    /// æ–‡ä»¶ä¼ è¾“å™¨
     /// </summary>
     public sealed class FileTransfer
     {
@@ -30,7 +30,7 @@ namespace Ea.Web
         private bool? isWebVideo;
 
         /// <summary>
-        /// »º³åÇø´óĞ¡
+        /// ç¼“å†²åŒºå¤§å°
         /// </summary>
         public int BufferSize
         {
@@ -39,7 +39,7 @@ namespace Ea.Web
         } = 4096;
 
         /// <summary>
-        /// Ç¿ÖÆÈÃä¯ÀÀÆ÷ÏÂÔØ£¨Í¨¹ıÉèÖÃHTTP MIMEÀàĞÍÀ´ÊµÏÖ£©
+        /// å¼ºåˆ¶è®©æµè§ˆå™¨ä¸‹è½½ï¼ˆé€šè¿‡è®¾ç½®HTTP MIMEç±»å‹æ¥å®ç°ï¼‰
         /// </summary>
         public bool ForceDownload
         {
@@ -102,10 +102,10 @@ namespace Ea.Web
         {
         }
 
-        #region Òì²½´«Êä
+        #region å¼‚æ­¥ä¼ è¾“
 
         /// <summary>
-        /// ´«ÊäÖ¸¶¨µÄÎÄ±¾ÄÚÈİ
+        /// ä¼ è¾“æŒ‡å®šçš„æ–‡æœ¬å†…å®¹
         /// </summary>
         /// <param name="httpContext"></param>
         /// <param name="text"></param>
@@ -117,7 +117,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ´«ÊäÖ¸¶¨µÄÎÄ±¾ÄÚÈİ£¨Òì²½£©
+        /// ä¼ è¾“æŒ‡å®šçš„æ–‡æœ¬å†…å®¹ï¼ˆå¼‚æ­¥ï¼‰
         /// </summary>
         /// <param name="httpContext"></param>
         /// <param name="bytes"></param>
@@ -129,7 +129,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// Ê¹ÓÃÖ¸¶¨µÄ¶¯×÷Òì²½´«ÊäÄÚÈİ
+        /// ä½¿ç”¨æŒ‡å®šçš„åŠ¨ä½œå¼‚æ­¥ä¼ è¾“å†…å®¹
         /// </summary>
         /// <param name="httpContext"></param>
         /// <param name="handler"></param>
@@ -141,7 +141,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// Òì²½´«ÊäÎÄ¼şÂ·¾¶Ö¸¶¨µÄÄÚÈİ
+        /// å¼‚æ­¥ä¼ è¾“æ–‡ä»¶è·¯å¾„æŒ‡å®šçš„å†…å®¹
         /// </summary>
         public async Task TransferAsync(HttpContext httpContext)
         {
@@ -152,7 +152,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// Òì²½´«ÊäÖ¸¶¨Á÷ÖĞµÄËùÓĞµÄÊı¾İ
+        /// å¼‚æ­¥ä¼ è¾“æŒ‡å®šæµä¸­çš„æ‰€æœ‰çš„æ•°æ®
         /// </summary>
         /// <param name="httpContext"></param>
         /// <param name="stream"></param>
@@ -167,7 +167,7 @@ namespace Ea.Web
             long[] range = new long[2];
             if (GetRange(range, request.Headers["Range"], totalLength))
             {
-                // Ö§³Ö¶ÏµãĞø´«
+                // æ”¯æŒæ–­ç‚¹ç»­ä¼ 
                 response.StatusCode = 206;
             }
 
@@ -187,14 +187,14 @@ namespace Ea.Web
             Logger.Start(String.Format("Transfer file(size={0})", totalLength));
             try
             {
-                // Òª´«ÊäµÄ×Ü×Ö½ÚÊı
+                // è¦ä¼ è¾“çš„æ€»å­—èŠ‚æ•°
                 long remaining = range[1] - range[0] + 1;
                 while (remaining > 0)
                 {
                     int bytesToRead = (int)Math.Min(bufferSize, remaining);
                     int read = await stream.ReadAsync(buffer, 0, bytesToRead);
 
-                    // Á÷ÌáÇ°½áÊø
+                    // æµæå‰ç»“æŸ
                     if (read == 0) break;
 
                     await response.AsyncBody.WriteAsync(buffer, 0, read);
@@ -210,7 +210,7 @@ namespace Ea.Web
         #endregion
 
         /// <summary>
-        /// ÉèÖÃÏìÓ¦Í·µÈĞÅÏ¢
+        /// è®¾ç½®å“åº”å¤´ç­‰ä¿¡æ¯
         /// </summary>
         /// <param name="request"></param>
         /// <param name="response"></param>
@@ -231,7 +231,7 @@ namespace Ea.Web
                     response.ContentType = MimeType + "; charset=utf8";
                 }
 
-                // ±ÜÃâä¯ÀÀÆ÷Ö±½Ó´ò¿ª£¬ÌØ±ğÊÇIE£¬³£³£×Ô¶¯Ê¶±ğºó´ò¿ª£¬¶ø²»ÊÇÔ¤ÏÈÉè¶¨µÄÏÂÔØ¶¯×÷
+                // é¿å…æµè§ˆå™¨ç›´æ¥æ‰“å¼€ï¼Œç‰¹åˆ«æ˜¯IEï¼Œå¸¸å¸¸è‡ªåŠ¨è¯†åˆ«åæ‰“å¼€ï¼Œè€Œä¸æ˜¯é¢„å…ˆè®¾å®šçš„ä¸‹è½½åŠ¨ä½œ
                 response.AppendHeader("X-Download-Options", "noopen");
             }
             else
@@ -246,19 +246,26 @@ namespace Ea.Web
             }
             else
             {
-                // Ê¹ÓÃ RFC 5987 ±ê×¼¸ñÊ½
-                // ¸ñÊ½£ºContent-Disposition: inline; filename="fallback_name"; filename*=UTF-8''"ÕæÊµÎÄ¼şÃû"
-                string asciiFileName = Uri.EscapeDataString(FileName);
+                // ä½¿ç”¨ RFC 5987 æ ‡å‡†æ ¼å¼
+                // æ ¼å¼ï¼šContent-Disposition: inline; filename="fallback_name"; filename*=UTF-8''<percent-encoded>
+                // æ³¨æ„ï¼šfilename* çš„å€¼å¿…é¡»æ˜¯ percent-encoded çš„ UTF-8 æ–‡æœ¬ï¼ˆext-valueï¼‰ï¼Œä¸”ä¸èƒ½å¸¦å¼•å·ï¼›
+                //       ä¸èƒ½ç›´æ¥æ”¾åŸå§‹æ–‡ä»¶åï¼Œåªè¦å…¶ä¸­å«é ASCII å­—ç¬¦ï¼ŒKestrel å°±ä¼šæ‹’ç»è¯¥å“åº”å¤´
+                //       ï¼ˆInvalid non-ASCII or control character in headerï¼‰ï¼Œå¯¼è‡´æ•´ä¸ªå“åº”å¤±è´¥ã€å†…å®¹ä¸ºç©º
+                // Uri.EscapeDataString ä¼šä¿ç•™ !'()* ä¸­çš„ '()*ï¼Œè€Œå®ƒä»¬ä¸å±äº RFC 5987 çš„ attr-charï¼Œè¿™é‡Œå†æ”¶ç´§ä¸€æ¬¡
+                string encodedFileName = Uri.EscapeDataString(FileName)
+                    .Replace("'", "%27")
+                    .Replace("(", "%28")
+                    .Replace(")", "%29")
+                    .Replace("*", "%2A");
 
-                // ÕæÊµÎÄ¼şÃû£ºUTF-8 ±àÂë£¬²»ĞèÒª¶ş´Î×ªÒå£¬Ö±½Ó·Å½øÈ¥
-                // ×¢Òâ£ºÊ¹ÓÃ filename* Óï·¨£¬ä¯ÀÀÆ÷»á×Ô¶¯Ê¶±ğ UTF-8
-                string dispositionHeader = $"{contentDispositionPrefix}; filename=\"{asciiFileName}\"; filename*=UTF-8''\"{FileName}\"";
+                // æµè§ˆå™¨ä¼˜å…ˆä½¿ç”¨ filename*ï¼ŒæŒ‰ UTF-8 è§£ç å‡ºçœŸå®æ–‡ä»¶å
+                string dispositionHeader = $"{contentDispositionPrefix}; filename=\"{encodedFileName}\"; filename*=UTF-8''{encodedFileName}";
                 response.AppendHeader("Content-Disposition", dispositionHeader);
             }
         }
 
         /// <summary>
-        /// »ñÈ¡¶ÏµãĞø´«µÄ·¶Î§ĞÅÏ¢
+        /// è·å–æ–­ç‚¹ç»­ä¼ çš„èŒƒå›´ä¿¡æ¯
         /// </summary>
         /// <param name="range"></param>
         /// <param name="text"></param>
@@ -266,7 +273,7 @@ namespace Ea.Web
         /// <returns></returns>
         private bool GetRange(long[] range, string text, long totalLength)
         {
-            // 0³¤¶ÈÎÄ¼ş²»ĞèÒª¼ÆËã·¶Î§
+            // 0é•¿åº¦æ–‡ä»¶ä¸éœ€è¦è®¡ç®—èŒƒå›´
             if (totalLength == 0L)
             {
                 return false;
@@ -290,21 +297,21 @@ namespace Ea.Web
                     {
                         if (IsWebVideo)
                         {
-                            // ÊÓÆµÊ×²¿·ÖÖ»´«Êä1M£¬È·±£Ãë¿ª
+                            // è§†é¢‘é¦–éƒ¨åˆ†åªä¼ è¾“1Mï¼Œç¡®ä¿ç§’å¼€
                             if (range[0] == 0L)
                             {
-                                // µÚÒ»²¿·Ö1M
+                                // ç¬¬ä¸€éƒ¨åˆ†1M
                                 range[1] = Math.Min(1024 * 1024, endIndex);
                             }
                             else
                             {
-                                // ºóĞøÃ¿´Î2-4M
+                                // åç»­æ¯æ¬¡2-4M
                                 range[1] = Math.Min(range[0] + 4 * 1024 * 1024, endIndex);
                             }
                         }
                         else
                         {
-                            // ÆäËüÎÄ¼şÃ¿´Î5-10M
+                            // å…¶å®ƒæ–‡ä»¶æ¯æ¬¡5-10M
                             range[1] = Math.Min(range[0] + 5 * 1024 * 1024, endIndex); ;
                         }
                     }
@@ -312,7 +319,7 @@ namespace Ea.Web
                 }
             }
 
-            // ²»Ö§³Ö¶ÏµãĞø´«
+            // ä¸æ”¯æŒæ–­ç‚¹ç»­ä¼ 
             range[0] = 0;
             range[1] = endIndex;
             return false;

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -27,6 +27,7 @@ namespace Ea.Web.Css
         CssResourceManager cssResourceManager;
         NecessaryCss necessaryCss;
         EnumCssNameManager enumCssNames;
+        MdiCss mdiCss;
         private readonly string hash;
         private readonly ConcurrentDictionary<string, string> resolveds;
 
@@ -37,21 +38,19 @@ namespace Ea.Web.Css
         /// <param name="cssResourceManager"></param>
         /// <param name="necessaryCss"></param>
         /// <param name="enumCssNames"></param>
-        internal GlobalCss(IRunningContext runningContext, CssResourceManager cssResourceManager, NecessaryCss necessaryCss, EnumCssNameManager enumCssNames)
+        internal GlobalCss(IRunningContext runningContext, CssResourceManager cssResourceManager, NecessaryCss necessaryCss, EnumCssNameManager enumCssNames, MdiCss mdiCss)
         {
             Kernel kernel = runningContext.Kernel;
             this.cssResourceManager = cssResourceManager;
             this.necessaryCss = necessaryCss;
             this.enumCssNames = enumCssNames;
+            this.mdiCss = mdiCss;
 
             StringBuilder builder = new StringBuilder();
             // 内嵌资源样式
             cssResourceManager.WritePublicHash(runningContext, builder);
 
-            if (!string.IsNullOrEmpty(necessaryCss.Content))
-            {
-                builder.AppendLine(necessaryCss.Content);
-            }
+            builder.AppendLine(necessaryCss.Hash);
 
             builder.AppendLine(enumCssNames.Hash);
 
@@ -64,6 +63,8 @@ namespace Ea.Web.Css
                     builder.AppendLine(metaCssItem.MetaHash);
                 }
             }
+
+            builder.AppendLine(mdiCss.Hash);
 
             hash = HashUtil.Compute(HashType.Sha1, BinaryFormatType.ZBase32, builder.ToString());
             resolveds = new ConcurrentDictionary<string, string>();
@@ -139,6 +140,13 @@ namespace Ea.Web.Css
             // 自定义的样式
             builder.AppendLine("/*** 控件自定义样式 ***/");
             builder.AppendLine(CssMin.Minify(GetMetaCss(runningContext, httpRequest)));
+
+            string mdiCssContent = mdiCss.GetContent();
+            if (!string.IsNullOrEmpty(mdiCssContent))
+            {
+                builder.AppendLine("/*** 标准页样式 ***/");
+                builder.AppendLine(CssMin.Minify(mdiCssContent));
+            }
 
             return builder.ToString();
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -30,6 +30,7 @@ namespace Ea.Data
         private BfieldFormula formula;
         volatile JoinEntityFieldBits redundantDependentFields;
         volatile JoinEntityFieldBits redundantSourceDependentFields;
+        private BfieldChildAggregation childAggregation;
         private Expression editingDynamicCondition;
 
         /// <summary>
@@ -240,6 +241,26 @@ namespace Ea.Data
 
         #endregion
 
+        #region 子表规约
+
+        /// <summary>
+        /// 子表规约
+        /// </summary>
+        public BfieldChildAggregation ChildAggregation
+        {
+            get { return childAggregation; }
+            set
+            {
+                if (value != null)
+                {
+                    value.Parent = this;
+                }
+                childAggregation = value;
+            }
+        }
+
+        #endregion
+
         #region 无损复制
 
         /// <summary>
@@ -320,8 +341,10 @@ namespace Ea.Data
             private set;
         }
 
+        #region 设置值
+
         /// <summary>
-        /// 
+        /// 设置值
         /// </summary>
         /// <param name="data"></param>
         /// <param name="value"></param>
@@ -332,11 +355,35 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 
+        /// 设置值
         /// </summary>
         /// <param name="data"></param>
         /// <param name="value"></param>
         protected abstract void SetValueImpl(Edata data, object value);
+
+        #endregion
+
+        #region 获取值
+
+        /// <summary>
+        /// 获取值
+        /// </summary>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        public object GetValue(Edata data)
+        {
+            ArgumentValidation.CheckNull(nameof(data), data);
+            return GetValueImpl(data);
+        }
+
+        /// <summary>
+        /// 获取值
+        /// </summary>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        protected abstract object GetValueImpl(Edata data);
+
+        #endregion
 
         #region 冗余字段
 
@@ -505,6 +552,11 @@ namespace Ea.Data
             {
                 segments.Add(String.Format("公式: {0}", Formula.GetDesignPrompt(runningContext)));
             }
+
+            if (ChildAggregation != null)
+            {
+                segments.Add(String.Format("子表聚合: {0}", ChildAggregation.GetDesignPrompt(runningContext)));
+            }
         }
 
         #endregion
@@ -667,6 +719,11 @@ namespace Ea.Data
             base.PostInitialize(runningContext, configurator);
 
             // 检查公式是否正确
+
+            if (ChildAggregation != null && !ChildAggregation.IsEmpty)
+            {
+                ChildAggregation.InternalInitialize(runningContext, configurator);
+            }
 
             editingDynamicCondition = Expression.And(EditingDynamicCondition, Expression.Not(SameAsParentPrecondition));
 

@@ -1,4 +1,4 @@
-﻿/**
+/**
 MDI页面标签管理器
 @namespace Ea.Mdi
 @class Ea.Mdi.Tabs
@@ -17,11 +17,25 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
     // 标签容器
     var tabsContainer = rootContainer.find('.tabs');
     // 标签可滚动容器，位于标签容器之下，长度很长，确保所有标签在一个水平线上
-    var tabsScrollableContainer = tabsContainer.find('.tabs-scrollable').css({ position: 'relative', left: 0 });
+    var tabsScrollableContainer = tabsContainer.find('.tabs-scrollable').css({ transform: 'translateX(0)' });
+    // 当前滚动位置（内容相对可视区左移的像素数）；CSS transition 无队列，仅保留最后一次滚动回调
+    let currentScrollX = 0;
+    let pendingScrollCallback = null;
+
+    // 滚动动画结束（transitionend）后触发完成回调与状态检查
+    tabsScrollableContainer.on('transitionend', function (e) {
+        if (e.target !== this || e.originalEvent.propertyName !== 'transform') return;
+        const cb = pendingScrollCallback;
+        pendingScrollCallback = null;
+        if (cb) cb();
+        check();
+    });
     // 存放标签的Ul
     var tabsUl = tabsContainer.find('ul');
     // 最近激活的三个标签帧名称
     var activeFrameName1, activeFrameName2, activeFrameName3;
+    // 卡片悬停时联动标签的样式名（平铺模式下鼠标位于卡片上时使用）
+    var cssCardHover = 'ea-mditabs-card-hover';
 
     // 桌面图标容器
     var homeContainer = rootContainer.find('.home');
@@ -201,6 +215,21 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
     };
 
     /**
+    设置指定帧对应标签的悬停状态（平铺模式下鼠标位于该帧卡片上时调用，通过样式名联动标签外观）
+    @method setFrameHover
+    @param frameName {String} 帧名称
+    @param hover {Boolean} 是否处于悬停状态
+    **/
+    this.setFrameHover = function (frameName, hover) {
+        var tab = tabs[frameName];
+        if (!tab) return;
+
+        tab.li.children('a').toggleClass(cssCardHover, !!hover);
+        // 标签可能处于滚动区之外而被遮挡，悬停联动时确保其可见
+        if (hover) ensureVisible(frameName);
+    };
+
+    /**
     找出当前标签的下一个标签的帧名（用于关闭时接替高亮），
     如果最近打开的标签是上一个或下一个标签，则优先采用；否则采用下一个标签；如果没有下标签，则采用上一个标签。
     @method getSubstitute
@@ -253,7 +282,7 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
         } else {
             lastLiWidth = lastLi.outerWidth();
             scrollWidth = lastLi.position().left + lastLiWidth;
-            scrollX = -Ea.toInt(tabsScrollableContainer.css('left'));
+            scrollX = currentScrollX;
         }
 
         var firstLi = tabsUl.children('li:first-child');
@@ -267,7 +296,7 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
                 // 修正目标位置
                 // 末端位置，滚动不能超过本位置
                 var endX = scrollWidth - visibleWidth;
-                //Ea.log(endX, (targetX + visibleWidth) > scrollWidth, lastLiWidth);
+                //log.debug(endX, (targetX + visibleWidth) > scrollWidth, lastLiWidth);
                 // 避免滚动位置超出末端位置
                 if ((targetX + visibleWidth) > scrollWidth) targetX = endX;
                 // 避免滚动位置超出起始位置
@@ -288,26 +317,26 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
 
                 var liStart = target.position().left,
                     liEnd = liStart + target.outerWidth();
-                //Ea.log(liStart, liEnd, scrollX, (scrollX + visibleWidth));
+                //log.debug(liStart, liEnd, scrollX, (scrollX + visibleWidth));
                 return liStart >= scrollX && liEnd <= (scrollX + visibleWidth);
             }
         };
     }
 
     // 向前或向后滚动指定像素
-    function scroll(offset, callback) { scrollTo(-Ea.toInt(tabsScrollableContainer.css('left')) + offset, callback); }
+    function scroll(offset, callback) { scrollTo(currentScrollX + offset, callback); }
     // 滚动到指定位置
     function scrollTo(targetX, callback) {
-        //Ea.log(targetX);
+        //log.debug(targetX);
         var scrollInfo = getScrollInfo();
-        //Ea.log(scrollInfo);
+        //log.debug(scrollInfo);
         targetX = scrollInfo.fixTarget(targetX);
-        //Ea.log('scroll to: ' + targetX);
-        if (targetX === scrollInfo.scrollX) return;
-        tabsScrollableContainer.stop(true, true).animate({ left: -targetX }, 500, 'easeInOutExpo', function () {
-            if (callback) callback();
-            check();
-        });
+        //log.debug('scroll to: ' + targetX);
+        if (targetX === currentScrollX) return;
+        // 记录目标与回调；连续滚动时 CSS transition 自动从中断位置续接，仅最后一次完成触发回调
+        currentScrollX = targetX;
+        pendingScrollCallback = callback;
+        tabsScrollableContainer.css('transform', 'translateX(' + (-targetX) + 'px)');
     }
 
     /**
@@ -322,7 +351,7 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
         var li = tab.li,
             scrollInfo = getScrollInfo();
         if (!scrollInfo.isVisible(li)) {
-            //Ea.log(frameName, scrollInfo, li.position().left);
+            //log.debug(frameName, scrollInfo, li.position().left);
             var left = li.position().left,
                 offset = left - scrollInfo.scrollX - (scrollInfo.visibleWidth - li.outerWidth()) / 2;
             scroll(offset);
@@ -332,7 +361,7 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
     // 在标签发生任何变化后调用，如：标签增删、标签长度变化等
     function afterChange(callback) {
         var scrollInfo = getScrollInfo();
-        //Ea.log(scrollInfo);
+        //log.debug(scrollInfo);
 
         // 当前滚动位置不为零，可能存在需要自动调整滚动位置的情况
         if (scrollInfo.scrollX !== 0) {

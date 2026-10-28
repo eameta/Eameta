@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,8 +39,8 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="dbType">Êı¾İÀàĞÍ</param>
-        /// <param name="length">Êı¾İ³¤¶È</param>
+        /// <param name="dbType">æ•°æ®ç±»å‹</param>
+        /// <param name="length">æ•°æ®é•¿åº¦</param>
         protected DataType(DbType dbType, int length)
         {
             this.dbType = dbType;
@@ -51,9 +51,9 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="dbType">Êı¾İÀàĞÍ</param>
-        /// <param name="precision">Êı¾İ¾«¶È</param>
-        /// <param name="scale">Ğ¡ÊıÎ»Êı</param>
+        /// <param name="dbType">æ•°æ®ç±»å‹</param>
+        /// <param name="precision">æ•°æ®ç²¾åº¦</param>
+        /// <param name="scale">å°æ•°ä½æ•°</param>
         protected DataType(DbType dbType, byte precision, byte scale)
         {
             this.dbType = dbType;
@@ -63,12 +63,12 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Êı¾İÀàĞÍÃû³Æ
+        /// æ•°æ®ç±»å‹åç§°
         /// </summary>
         public abstract string Name { get; }
 
         /// <summary>
-        /// Êı¾İÀàĞÍ
+        /// æ•°æ®ç±»å‹
         /// </summary>
         public DbType DbType
         {
@@ -76,7 +76,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Êı¾İ³¤¶È
+        /// æ•°æ®é•¿åº¦
         /// </summary>
         public int Length
         {
@@ -84,7 +84,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¾«¶È
+        /// ç²¾åº¦
         /// </summary>
         public byte Precision
         {
@@ -92,7 +92,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ğ¡ÊıÎ»Êı
+        /// å°æ•°ä½æ•°
         /// </summary>
         public byte Scale
         {
@@ -114,7 +114,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ùÓÚ¾«¶ÈµÄÊı¾İÀàĞÍ
+        /// åŸºäºç²¾åº¦çš„æ•°æ®ç±»å‹
         /// </summary>
         public virtual bool PrecisionBased
         {
@@ -122,7 +122,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ùÓÚ³¤¶ÈµÄÊı¾İÀàĞÍ
+        /// åŸºäºé•¿åº¦çš„æ•°æ®ç±»å‹
         /// </summary>
         public virtual bool LengthBased
         {
@@ -130,12 +130,12 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// .NETÊı¾İÀàĞÍ
+        /// .NETæ•°æ®ç±»å‹
         /// </summary>
         public abstract Type NetType { get; }
 
         /// <summary>
-        /// ÊÇ·ñÊÇ¹Ì¶¨´óĞ¡µÄÊı¾İÀàĞÍ
+        /// æ˜¯å¦æ˜¯å›ºå®šå¤§å°çš„æ•°æ®ç±»å‹
         /// </summary>
         public virtual bool IsFixedSize
         {
@@ -143,7 +143,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// »ñÈ¡Êı¾İÀàĞÍµÄ¹Ì¶¨´óĞ¡£¬²»¹Ì¶¨´óĞ¡Ê±·µ»ØÁã
+        /// è·å–æ•°æ®ç±»å‹çš„å›ºå®šå¤§å°ï¼Œä¸å›ºå®šå¤§å°æ—¶è¿”å›é›¶
         /// </summary>
         /// <returns></returns>
         public virtual int GetFixedSize()
@@ -152,7 +152,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Êı¾İÀàĞÍµÄÄ¬ÈÏÖµ
+        /// æ•°æ®ç±»å‹çš„é»˜è®¤å€¼
         /// </summary>
         public abstract object DefaultValue { get; }
 
@@ -179,8 +179,10 @@ namespace Ea.Data
             }
         }
 
+        #region è§„èŒƒå¤„ç†æ•°æ®
+
         /// <summary>
-        /// 
+        /// è§„èŒƒå¤„ç†æ•°æ®
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -194,7 +196,7 @@ namespace Ea.Data
             Type valueType = value.GetType();
             if (valueType != NetType)
             {
-                // ÌØÊâ´¦ÀíÃ¶¾ÙÀàĞÍ
+                // ç‰¹æ®Šå¤„ç†æšä¸¾ç±»å‹
                 if (valueType.IsEnum)
                 {
                     switch (Type.GetTypeCode(NetType))
@@ -208,6 +210,16 @@ namespace Ea.Data
                 }
                 else
                 {
+                    // DateTime / DateTimeOffset ä¹‹é—´ä¸æ”¯æŒ Convert.ChangeTypeï¼Œå•ç‹¬å¤„ç†ï¼ˆç±»å‹è¿ç§»è¿‡æ¸¡æœŸï¼‰
+                    if (value is DateTime dateTime && NetType == typeof(DateTimeOffset))
+                    {
+                        return RegularImpl(DateTimeUtil.ToDateTimeOffset(dateTime));
+                    }
+                    if (value is DateTimeOffset dateTimeOffset && NetType == typeof(DateTime))
+                    {
+                        return RegularImpl(dateTimeOffset.LocalDateTime);
+                    }
+
                     try
                     {
                         return Convert.ChangeType(value, NetType);
@@ -224,7 +236,18 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 
+        /// æŒ‰æŒ‡å®šçš„å°æ•°èˆå…¥æ–¹å¼è§„èŒƒå¤„ç†æ•°æ®ï¼ˆåªæœ‰å°æ•°ç±»å‹ä½¿ç”¨è¯¥å‚æ•°ï¼Œå…¶å®ƒç±»å‹å¿½ç•¥ï¼‰
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="rounding">å°æ•°èˆå…¥æ–¹å¼</param>
+        /// <returns></returns>
+        public virtual object Regular(object value, DecimalRounding rounding)
+        {
+            return Regular(value);
+        }
+
+        /// <summary>
+        /// è§„èŒƒå¤„ç†æ•°æ®
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -233,8 +256,34 @@ namespace Ea.Data
             return value;
         }
 
+        #endregion
+
+        #region æ˜¯å¦å®é™…å€¼ï¼ˆå³éè¾¹ç¼˜å€¼ï¼‰
+
         /// <summary>
-        /// ´Ó×Ö·û´®×ªÒÆÎª¶ÔÏó
+        /// æ˜¯å¦å®é™…å€¼ï¼ˆå³éè¾¹ç¼˜å€¼ï¼‰
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool IsActual(object value)
+        {
+            return value != null && IsActualImpl(value);
+        }
+
+        /// <summary>
+        /// æ˜¯å¦å®é™…å€¼ï¼ˆå³éè¾¹ç¼˜å€¼ï¼‰
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        protected virtual bool IsActualImpl(object value)
+        {
+            return !object.Equals(EmptyValue, value);
+        }
+
+        #endregion
+
+        /// <summary>
+        /// ä»å­—ç¬¦ä¸²è½¬ç§»ä¸ºå¯¹è±¡
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="text"></param>
@@ -245,7 +294,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñÆ¥Åä
+        /// æ˜¯å¦åŒ¹é…
         /// </summary>
         /// <param name="dataType"></param>
         /// <returns></returns>

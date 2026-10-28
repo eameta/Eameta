@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ���ɶ���˫�������޹�˾��
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -49,7 +49,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ������Ϣ
+        /// 错误信息
         /// </summary>
         public string Error
         {
@@ -58,7 +58,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ������Դ�ļ���û��������
+        /// 侦听资源文件，没有则不侦听
         /// </summary>
         internal void ListenResources()
         {
@@ -117,7 +117,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ������Դ�ļ���������ʽ�ļ����ű��ļ���
+        /// 调试资源文件（包括样式文件、脚本文件）
         /// </summary>
         public bool DebugResource
         {
@@ -126,8 +126,22 @@ namespace Ea.Web
         }
 
         /// <summary>
+        /// 把页面引入的合并样式、脚本写入 wwwroot 下的静态文件（文件名含内容 Hash，同时写出预压缩文件），
+        /// 之后页面直接引用静态文件，避免每个请求都重新合并内容。
+        /// <para>
+        /// 仅在非调试模式（<see cref="DebugResource"/> 为 false）下生效；默认开启，写盘失败时自动回退到动态请求。
+        /// </para>
+        /// </summary>
+        public bool StaticResource
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
         /// 
         /// </summary>
+        [Obsolete]
         public WebResourcePropertyCollection Resources
         {
             get { return resources; }

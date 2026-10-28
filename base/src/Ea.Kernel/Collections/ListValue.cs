@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ using Ea.Properties;
 namespace Ea.Collections
 {
     /// <summary>
-    /// ×Öµä¼üÁĞ±í£¬ÖµÍ¬Ê±´æ·ÅÔÚÁĞ±íºÍ×ÖµäÖĞ£¬ÓÃ¼ü·½±ã²éÑ¯
+    /// å­—å…¸é”®åˆ—è¡¨ï¼Œå€¼åŒæ—¶å­˜æ”¾åœ¨åˆ—è¡¨å’Œå­—å…¸ä¸­ï¼Œç”¨é”®æ–¹ä¾¿æŸ¥è¯¢
     /// </summary>
     public class ListValue<TKey, TValue> : IEnumerable<TValue>
     {
@@ -253,7 +253,7 @@ namespace Ea.Collections
         }
 
         /// <summary>
-        /// ÅÅĞòÖµ×Öµä
+        /// æ’åºå€¼å­—å…¸
         /// </summary>
         /// <param name="comparison"></param>
         public void Sort(Comparison<TValue> comparison)

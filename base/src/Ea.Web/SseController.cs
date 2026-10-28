@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -38,7 +38,7 @@ public class SseController: ControllerBase
     /// <summary>
     /// 
     /// </summary>
-    private async Task PreprocessHttpContextAndAuthenticate()
+    private async Task<Principal> PreprocessHttpContextAndAuthenticate()
     {
         KernelStatus kernelStatus = KernelStatus.Normal;
         RequestConfiguration requestConfiguration;
@@ -69,6 +69,8 @@ public class SseController: ControllerBase
         {
             Principal principal = new RequestAuthenticator(httpContext).Authenticate(runningContext);
             httpContext.User = principal;
+
+            return principal;
         }
     }
 
@@ -89,34 +91,81 @@ public class SseController: ControllerBase
 
         Comb id = Comb.Parse(idString);
 
-        PreprocessHttpContextAndAuthenticate();
+        // 必须等待认证完成，否则后面的取值可能在未认证（或认证失败）的情况下进行
+        Principal principal;
+        try
+        {
+            principal = await PreprocessHttpContextAndAuthenticate();
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn($"订阅标量{id}时认证失败", ex);
+            Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
 
+        // lastUpdated 目前只是预留：要等变更侦听与标量缓存实现后，才有"上次更新时间"可比对
         var writer = new StreamWriter(Response.Body, EncodingWithoutBom.Utf8, leaveOpen: true);
-        object valueCache = null;
+        string valueCache = null;
 
-        // 解析 lastUpdated
-        DateTime lastUpdateTime = string.IsNullOrEmpty(lastUpdated)
-            ? DateTime.MinValue
-            : DateTime.Parse(lastUpdated, null, System.Globalization.DateTimeStyles.RoundtripKind);
+        // 兜底：一直等不到变化通知时，最多隔这么久也重算一次，兼作连接保活
+        TimeSpan timeout = TimeSpan.FromSeconds(30);
 
         while (!cancellationToken.IsCancellationRequested)
         {
             try
             {
+                // 认证是在另一个异步方法里做的，当前用户（AsyncLocal）不会自动带到这里，每轮显式设一次
+                Principal.SetCurrent(principal);
+
+                long knownVersion;
+
                 // 查询标量，有变化则返回值，无变化返回空
                 using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(GetScalar)))
                 {
                     BentityScalar bentityScalar = runningContext.Service<IBentityScalarService>().Get(id);
-                    object value = runningContext.Plain.Serialize(bentityScalar.Inquire(runningContext));
+                    knownVersion = BentityScalarCacheService.Instance.GetVersion(id);
+
+                    // 用户型按登录人分别缓存；没登录的不缓存，每次重算
+                    DataKey? userKey = null;
+                    bool cacheable = true;
+                    if (bentityScalar.IsUser)
+                    {
+                        if (principal.Identity.IsAuthenticated)
+                        {
+                            userKey = principal.Identity.UserKey;
+                        }
+                        else
+                        {
+                            cacheable = false;
+                        }
+                    }
+
+                    // 注意：valueCache 必须是 string 类型，否则 != 走引用比较，"值没变就不推送"会失效
+                    string value;
+                    if (!cacheable || !BentityScalarCacheService.Instance.TryGet(id, userKey, out value))
+                    {
+                        value = runningContext.Plain.Serialize(bentityScalar.Inquire(runningContext));
+                        if (cacheable)
+                        {
+                            BentityScalarCacheService.Instance.Set(id, userKey, value);
+                        }
+                    }
+
                     if (value != valueCache)
                     {
-                        await writer.WriteAsync($"data: {runningContext.Plain.Serialize(valueCache = value)}\n\n");
+                        await writer.WriteAsync($"data: {value}\n\n");
                         await writer.FlushAsync();
+                        valueCache = value;
                     }
                 }
 
-                // 每 3 秒轮询一次（也可用信号量/Channel 实现推送）
-                await Task.Delay(3000, cancellationToken);
+                // 等数据变化的通知；超时也重算一次，同时给连接保活
+                if (!await BentityScalarCacheService.Instance.WaitForChangeAsync(id, knownVersion, timeout, cancellationToken))
+                {
+                    await writer.WriteAsync(": keep-alive\n\n");
+                    await writer.FlushAsync();
+                }
             }
             catch (OperationCanceledException)
             {

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -43,7 +43,7 @@ namespace Ea.Net
         {
             get;
             set;
-        } = WebRequestMethod.Get;
+        } = WebRequestMethod.GET;
 
         /// <summary>
         /// 特殊指定方法
@@ -79,10 +79,10 @@ namespace Ea.Net
 
             switch (method)
             {
-                case WebRequestMethod.Get:
+                case WebRequestMethod.GET:
                     return "GET";
 
-                case WebRequestMethod.Post:
+                case WebRequestMethod.POST:
                     return "POST";
             }
 
@@ -134,19 +134,19 @@ namespace Ea.Net
 
             switch (method)
             {
-                case WebRequestMethod.Get:
+                case WebRequestMethod.GET:
                     return HttpMethod.Get;
 
-                case WebRequestMethod.Post:
+                case WebRequestMethod.POST:
                     return HttpMethod.Post;
 
-                    case WebRequestMethod.Put:
+                    case WebRequestMethod.PUT:
                     return HttpMethod.Put;
 
-                case WebRequestMethod.Head:
+                case WebRequestMethod.HEAD:
                     return HttpMethod.Head;
 
-                case WebRequestMethod.Delete:
+                case WebRequestMethod.DELETE:
                     return HttpMethod.Delete;
             }
 
@@ -190,6 +190,9 @@ namespace Ea.Net
 
                 case WebRequestContentType.Json:
                     return new MediaTypeHeaderValue("application/json") { CharSet = BuildEncoding(encoding) };
+
+                case WebRequestContentType.JsonWithoutEncoding:
+                    return new MediaTypeHeaderValue("application/json");
 
                 case WebRequestContentType.Xml:
                     return new MediaTypeHeaderValue("text/xml") { CharSet = BuildEncoding(encoding) };

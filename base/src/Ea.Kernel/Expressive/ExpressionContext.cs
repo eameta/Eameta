@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ё╗Ёи╤╪ндк╚хМ╪Чспоч╧╚к╬ё╘
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. О╪┬Ф┬░И┐╫Ф√┤Е▐▄Х╫╞Д╩╤Ф°┴И≥░Е┘╛Е▐╦О╪┴
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using Ea.Properties;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ╠М╢Ой╫иообнд
+    /// Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤
     /// </summary>
     /// <remarks>
     /// 
@@ -28,7 +28,7 @@ namespace Ea.Expressive
         private ParameterAccessObject parameters;
 
         /// <summary>
-        /// ╠М╢Ой╫иообнд
+        /// Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤
         /// </summary>
         /// <param name="resource"></param>
         internal ExpressionContext(ExpressionResource resource)
@@ -38,9 +38,9 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ╠М╢Ой╫иообнд
+        /// Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤
         /// </summary>
-        /// <param name="parent">ио╪╤╠М╢Ой╫иообндё╗хГн╙©утР╫╗рИ╦дсц<see cref="ExpressionContext.Create(IRunningContext, ExpressionResource)"/>ё╘</param>
+        /// <param name="parent">Д╦┼Г╨╖Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤О╪┬Е╕┌Д╦╨Г╘╨Е┬≥Е╩╨Х╝╝Ф■╧Г■╗<see cref="ExpressionContext.Create(IRunningContext, ExpressionResource)"/>О╪┴</param>
         /// <param name="resource"></param>
         public ExpressionContext(ExpressionContext parent, ExpressionResource resource)
         {
@@ -50,7 +50,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// йЩ╬щвйт╢сЁиД╨С╣д╠М╢Ой╫иообнд
+        /// Ф∙╟Ф█╝Х╣└Ф╨░Ф≤═Е╟└Е░▌Г └Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤
         /// </summary>
         /// <param name="original"></param>
         /// <param name="mapping"></param>
@@ -79,7 +79,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// сЁиДг╟╣д╠М╢Ой╫иообнд
+        /// Ф≤═Е╟└Е┴█Г └Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤
         /// </summary>
         public ExpressionContext Original
         {
@@ -87,7 +87,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ╠М╢Ой╫иообндлА╧╘фВ
+        /// Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤Ф▐░Д╬⌡Е≥╗
         /// </summary>
         public ExpressionContextProviderCollection Providers
         {
@@ -111,7 +111,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ╢╢╫╗╦Ы╠М╢Ой╫иообндё╗ря╪схК╩Ы╠╬лА╧╘фВё╘
+        /// Е┬⌡Е╩╨Ф═╧Х║╗Х╬╬Е╪▐Д╦┼Д╦▀Ф√┤О╪┬Е╥╡Е┼═Е┘╔Е÷╨Ф°╛Ф▐░Д╬⌡Е≥╗О╪┴
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="resource"></param>

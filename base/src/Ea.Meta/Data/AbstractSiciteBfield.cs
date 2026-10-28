@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,7 +11,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Xml.Linq;
 using Ea.Authorization;
 using Ea.Data.Expressive;
@@ -502,6 +504,42 @@ namespace Ea.Data
 
             fields = new EntityField[] { idField };
             items = new EntityItem[] { sicite };
+        }
+
+        #endregion
+
+        #region AI分析类方法
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected override void ExportTurtleHeader(IRunningContext runningContext, TextWriter writer)
+        {
+            writer.WriteLine($"meta:{GetFullName()} a meta:ReferenceField ;");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected override void ExportTurtleMore(IRunningContext runningContext, TextWriter writer)
+        {
+            base.ExportTurtleMore(runningContext, writer);
+            writer.WriteLine($"meta:references meta:{TargetBentity.EntityName} ;");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected override void ExportAiJsonMore(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            base.ExportAiJsonMore(runningContext, writer);
+            writer.WriteString(nameof(TargetBentity), TargetBentity.EntityName);
         }
 
         #endregion

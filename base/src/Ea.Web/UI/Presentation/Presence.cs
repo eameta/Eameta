@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,18 +9,25 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Meta;
+using Ea.Operational;
+using Ea.Web.Data.Field;
+using Ea.Web.Operational;
+using Ea.Web.Responsive;
+using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Xml;
-using Ea.Web.Responsive;
-using Ea.Xml;
 
 namespace Ea.Web.UI.Presentation
 {
     /// <summary>
     /// 布局
     /// </summary>
+    [GuidAttribute("5122a303-1e72-4777-9aaf-8bf409d8f761")] //03a32251721e77479aaf8bf409d8f761
+    [MetaModelRequires(typeof(Bentity), typeof(Entity), typeof(Operation), typeof(Module))]
     public abstract class Presence: PrimaryMetaModel
     {
         /// <summary>
@@ -91,6 +98,123 @@ namespace Ea.Web.UI.Presentation
         }
 
         /// <summary>
+        /// 分析布局对其它元模型的依赖情况
+        /// <para>
+        /// 布局对模块的依赖一律为可断开；布局中的控件对表、字段、操作的引用为强依赖，
+        /// 依赖由实际引用该元模型的控件持有。
+        /// </para>
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            // 所属模块（布局对模块的依赖都属于可断开）
+            if (MetaUtil.IsSameKey(targetModel, Module))
+            {
+                return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), this);
+            }
+
+            Control root = Content.Root;
+            if (root == null)
+            {
+                return (level, model);
+            }
+
+            // 表
+            string targetEntityName = null;
+            if (targetModel is Bentity targetBentity)
+            {
+                targetEntityName = targetBentity.EntityName;
+            }
+            else if (targetModel is Entity targetEntity)
+            {
+                targetEntityName = targetEntity.Name;
+            }
+            if (!string.IsNullOrEmpty(targetEntityName))
+            {
+                Control owner = FindReferencingControl(root, control => control is IEntityControl entityControl && entityControl.EntityName == targetEntityName);
+                if (owner != null)
+                {
+                    // 依赖由引用了该表的控件持有
+                    return (MetaModelDependentLevel.Strong, owner);
+                }
+            }
+
+            // 字段（字段型控件同时也是表控件，所以对表的依赖已在上一步处理）
+            if (targetModel is Bfield targetBfield)
+            {
+                string entityName = targetBfield.Parent?.EntityName;
+                string bfieldName = targetBfield.Name;
+                if (!string.IsNullOrEmpty(entityName) && !string.IsNullOrEmpty(bfieldName))
+                {
+                    Control owner = FindReferencingControl(root, control => control is IBfieldControl bfieldControl && bfieldControl.EntityName == entityName && bfieldControl.BfieldName == bfieldName);
+                    if (owner != null)
+                    {
+                        // 依赖由引用了该字段的控件持有
+                        return (MetaModelDependentLevel.Strong, owner);
+                    }
+                }
+            }
+
+            // 操作
+            if (targetModel is Operation targetOperation)
+            {
+                Comb operationId = targetOperation.Id;
+                if (!operationId.IsEmpty)
+                {
+                    Control owner = FindReferencingControl(root, control => control is IOperationControl operationControl && operationControl.OperationId == operationId);
+                    if (owner != null)
+                    {
+                        // 依赖由引用了该操作的控件持有
+                        return (MetaModelDependentLevel.Strong, owner);
+                    }
+                }
+            }
+
+            return (level, model);
+        }
+
+        /// <summary>
+        /// 在布局的控件树中查找第一个引用指定元模型的控件
+        /// <para>
+        /// 引用片段布局的控件不再向下遍历，其下级的依赖由片段布局自己持有。
+        /// </para>
+        /// </summary>
+        /// <param name="control"></param>
+        /// <param name="matcher"></param>
+        /// <returns></returns>
+        private static Control FindReferencingControl(Control control, Predicate<Control> matcher)
+        {
+            if (matcher(control))
+            {
+                return control;
+            }
+
+            if (control.ReferencingPresenceKey != null)
+            {
+                return null;
+            }
+
+            foreach (Control child in control.Controls)
+            {
+                Control owner = FindReferencingControl(child, matcher);
+                if (owner != null)
+                {
+                    return owner;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -157,6 +281,9 @@ namespace Ea.Web.UI.Presentation
         /// <param name="isDesigningControl"></param>
         public DesigningInformation DesigningLoad(IRunningContext runningContext, Control root, bool isDesignable = true, bool isDesigningControl = true)
         {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(root), root);
+
             root.IsDesignable = isDesignable;
             root.IsDesigningControl = isDesigningControl;
             root.DeclearingPresence = this;

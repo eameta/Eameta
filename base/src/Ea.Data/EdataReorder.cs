@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,7 +9,6 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using Ea.Data.Primitive;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,255 +18,168 @@ using System.Threading.Tasks;
 namespace Ea.Data
 {
     /// <summary>
-    /// 顺序调整器，调整顺序数符合当前顺序要求
+    /// 顺序调整器，调整顺序数符合当前顺序要求。
+    /// 规则：顺序数从小到大（升序）排序；初始为 1、2、3…（步长 1）。
+    /// 若列表已严格升序则不改动；否则按列表顺序（升序，最小顺序数在前）整体重排为 1..N。
+    /// 局部插入/移动（如取相邻均值 2.5）请优先由上层完成，本类用于顺序的规整与兜底。
     /// </summary>
     public sealed class EdataReorder
     {
         readonly EntityField ordinalField;
-        // current, previous, next -> cpn
-        readonly List<(Edata, Edata, Edata)> cpns;
+        readonly List<Edata> datas;
 
         /// <summary>
         /// 顺序调整器
         /// </summary>
-        /// <param name="ordinalField">顺序字段（逆序）</param>
-        /// <param name="datas"></param>
+        /// <param name="ordinalField">顺序字段</param>
+        /// <param name="datas">数据列表（按目标展示顺序，最小顺序数在前）</param>
         public EdataReorder(EntityField ordinalField, List<Edata> datas)
         {
             this.ordinalField = ordinalField;
-            cpns = new(datas.Count);
-            for(int i = 0; i < datas.Count; i++)
-            {
-                var cpn = (datas[i], i == 0 ? null: datas[i-1], i < datas.Count - 1 ? datas[i + 1]: null);
-                cpns.Add(cpn);
-            }
+            this.datas = datas ?? new List<Edata>();
 
-            Do();
+            ReorderIfNeed();
         }
 
         /// <summary>
-        /// 
+        /// 已严格升序则不改动，否则整体重排为 1..N
         /// </summary>
-        private void Do()
+        private void ReorderIfNeed()
         {
-            // 先尝试最小改动
-            int alterCounter = 0;
-            foreach(var cpn in cpns)
+            for (int i = 0; i + 1 < datas.Count; i++)
             {
-                Edata current = cpn.Item1,
-                    previous = cpn.Item2,
-                    next = cpn.Item3;
-
-                if (previous == null)
+                object previous = datas[i][ordinalField];
+                object current = datas[i + 1][ordinalField];
+                if (previous == null || current == null || BaseTypeUtil.Compare(previous, current) >= 0)
                 {
-                    // 首条
-                    if (!IsOK(current, next))
-                    {
-                        // 
-                        current[ordinalField] = PreviousOrdinal(current[ordinalField]);
-                        alterCounter++;
-                    }
-                }
-                else if (next == null)
-                {
-                    // 末条
-                    if (!IsOK(previous, current))
-                    {
-                        // 
-                        current[ordinalField] = NextOrdinal(current[ordinalField]);
-                        alterCounter++;
-                    }
-                }
-                else
-                {
-                    // 中间
-                    if (!IsOK(previous, current) || !IsOK(current, next))
-                    {
-                        object middle;
-                        if (MiddleOrdinal(previous[ordinalField], next[ordinalField], out middle))
-                        {
-                            current[ordinalField] = NextOrdinal(current[ordinalField]);
-                        }
-                        else
-                        {
-                            // 无法获取中间值，提前中断
-                            alterCounter = int.MaxValue;
-                            break;
-                        }
-                        alterCounter++;
-                    }
+                    ReorderAll();
+                    return;
                 }
             }
-
-            if (alterCounter <= 1)
-            {
-                return;
-            }
-
-            ReorderAll();
         }
 
         /// <summary>
-        /// 当前数据是否在目标数据之前
-        /// </summary>
-        /// <param name="current"></param>
-        /// <param name="target"></param>
-        /// <returns></returns>
-        private bool IsOK(Edata current, Edata target)
-        {
-            int result = BaseTypeUtil.Compare(current[ordinalField], target[ordinalField]);
-            if (result > 0)
-            {
-                return true;
-            }
-            else if (result == 0)
-            {
-                return Comparer<Comb>.Default.Compare(current.Id, target.Id) < 0;
-            }
-            return false;
-        }
-
-        /// <summary>
-        /// 
+        /// 按列表顺序重排为 1、2、3…（步长 1）
         /// </summary>
         private void ReorderAll()
         {
-            object ordinal = GetFirstOrdinal(ordinalField);
-            foreach (var cpn in cpns)
+            for (int i = 0; i < datas.Count; i++)
             {
-                Edata current = cpn.Item1;
-                ordinal = NextOrdinal(ordinal);
-                current[ordinalField] = ordinal;
+                datas[i][ordinalField] = Convert.ChangeType(i + 1, ordinalField.DataType.NetType);
             }
         }
 
         /// <summary>
-        /// 
+        /// 顺序数是否为空（未装填）：null、空字符串或数值 0 均视为未装填（顺序数从 1 开始，
+        /// 0 由空输入/未填写产生；前端插入到首行之前取 0 与首值的中间值如 0.5，不产生 0）
         /// </summary>
-        /// <param name="field"></param>
+        /// <param name="value"></param>
         /// <returns></returns>
-        private object GetFirstOrdinal(EntityField field)
+        public static bool IsEmptyOrdinal(object value)
         {
-            if (field.DataType is Int32Type)
+            if (value == null)
             {
-                return 10 * cpns.Count;
+                return true;
             }
-            else
+
+            if (value is string stringValue)
             {
-                return Convert.ChangeType(cpns.Count, field.DataType.NetType);
+                if (stringValue.Length == 0)
+                {
+                    return true;
+                }
+            }
+
+            try
+            {
+                return Convert.ToDecimal(value, System.Globalization.CultureInfo.InvariantCulture) == 0m;
+            }
+            catch
+            {
+                // 非数值一律视为已装填
+                return false;
             }
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="ordinal"></param>
-        /// <returns></returns>
-        private static object NextOrdinal(object ordinal)
-        {
-            if (ordinal is int intOrdinal)
-            {
-                return intOrdinal - 10;
-            }
-            else if (ordinal is decimal decimalOrdinal)
-            {
-                return decimalOrdinal - 1;
-            }
-            else if (ordinal is double doubleOrdinal)
-            {
-                return doubleOrdinal - 1;
-            }
-            else if (ordinal is Single singleOrdinal)
-            {
-                return singleOrdinal - 1;
-            }
-            else if (ordinal is long longOrdinal)
-            {
-                return longOrdinal - 1;
-            }
-            else
-            {
-                throw new NotSupportedException(ordinal.GetType().FullName);
-            }
-        }
-
-        /// <summary>
-        /// 
+        /// 顺序数的下一个值（+1，保持原类型）。用于追加到末尾。
         /// </summary>
         /// <param name="ordinal"></param>
         /// <returns></returns>
-        private static object PreviousOrdinal(object ordinal)
+        public static object NextOrdinal(object ordinal)
         {
-            if (ordinal is int intOrdinal)
+            if (ordinal == null)
             {
-                return intOrdinal + 10;
+                throw new ArgumentNullException(nameof(ordinal));
             }
-            else if (ordinal is decimal decimalOrdinal)
-            {
-                return decimalOrdinal + 1;
-            }
-            else if (ordinal is double doubleOrdinal)
-            {
-                return doubleOrdinal +1;
-            }
-            else if (ordinal is Single singleOrdinal)
-            {
-                return singleOrdinal + 1;
-            }
-            else if (ordinal is long longOrdinal)
-            {
-                return longOrdinal + 1;
-            }
-            else
-            {
-                throw new NotSupportedException(ordinal.GetType().FullName);
-            }
+
+            return Convert.ChangeType(Convert.ToDecimal(ordinal, System.Globalization.CultureInfo.InvariantCulture) + 1m, ordinal.GetType());
         }
 
         /// <summary>
-        /// 
+        /// 取两个顺序数之间的均值（高精度小数）。无法取得有效中间值时返回 false。
+        /// 例如 2、3 之间的均值是 2.5；1、2 之间的均值是 1.5。
         /// </summary>
         /// <param name="start"></param>
         /// <param name="end"></param>
         /// <param name="result"></param>
         /// <returns></returns>
-        private static bool MiddleOrdinal(object start, object end, out object result)
+        public static bool MiddleOrdinal(object start, object end, out object result)
         {
-            if (BaseTypeUtil.Compare(start, end) == 0)
+            result = null;
+            if (start == null || end == null)
             {
-                result = null;
                 return false;
             }
 
-            if (start is int startIntOrdinal)
+            if (BaseTypeUtil.Compare(start, end) == 0)
             {
-                result = (startIntOrdinal + (int)end) / 2;
-                return startIntOrdinal != (int)result;
+                return false;
             }
-            else if (start is decimal startDecimalOrdinal)
+
+            decimal startDecimal = Convert.ToDecimal(start, System.Globalization.CultureInfo.InvariantCulture);
+            decimal endDecimal = Convert.ToDecimal(end, System.Globalization.CultureInfo.InvariantCulture);
+            decimal middle = (startDecimal + endDecimal) / 2m;
+            // 精度不足时均值会等于端点，视为无法细分
+            if (middle == startDecimal || middle == endDecimal)
             {
-                result = (startDecimalOrdinal + (decimal)end) / 2;
-                return startDecimalOrdinal != (decimal)result;
+                return false;
             }
-            else if (start is double startDoubleOrdinal)
+
+            // 整型字段无法表示小数均值（如 Int32 无法表示 1.5），视为无法细分
+            Type ordinalType = start.GetType();
+            if (IsIntegralType(ordinalType))
             {
-                result = (startDoubleOrdinal + (double)end) / 2;
-                return startDoubleOrdinal != (double)result;
+                return false;
             }
-            else if (start is Single startSingleOrdinal)
+
+            try
             {
-                result = (startSingleOrdinal + (Single)end) / 2;
-                return startSingleOrdinal != (Single)result;
+                result = Convert.ChangeType(middle, ordinalType);
             }
-            else if (start is long startLongOrdinal)
+            catch (Exception)
             {
-                result = (startLongOrdinal + (long)end) / 2;
-                return startLongOrdinal != (long)result;
+                // 目标类型无法表示均值，视为无法细分
+                return false;
             }
-            else
+            return true;
+        }
+
+        /// <summary>
+        /// 是否为整型顺序数字段类型（整型无法存储插入/移动产生的小数均值）
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        private static bool IsIntegralType(Type type)
+        {
+            if (type == typeof(byte) || type == typeof(sbyte)
+                || type == typeof(short) || type == typeof(ushort)
+                || type == typeof(int) || type == typeof(uint)
+                || type == typeof(long) || type == typeof(ulong))
             {
-                throw new NotSupportedException(start.GetType().FullName);
+                return true;
             }
+            return false;
         }
     }
 }

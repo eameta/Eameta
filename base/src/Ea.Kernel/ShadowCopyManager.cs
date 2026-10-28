@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -60,19 +60,19 @@ namespace Ea
             {
                 foreach (AddinSourceProperty source in this.properties.ConfigurationSection.AddinSources)
                 {
-                    if (!Directory.Exists(source.Directory))
+                    if (!Directory.Exists(source.GetDirectoryFullPath()))
                     {
                         continue;
                     }
 
-                    FileSystemWatcher watcher = new FileSystemWatcher(source.Directory);
+                    FileSystemWatcher watcher = new FileSystemWatcher(source.GetDirectoryFullPath());
                     watcher.NotifyFilter = NotifyFilters.CreationTime | NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.DirectoryName;
                     watcher.Changed += OnAddinChanged;
                     watcher.Created += OnAddinChanged;
                     watcher.Deleted += OnAddinChanged;
                     watchers.Add(watcher);
                     watcher.EnableRaisingEvents = true;
-                    Logger.DebugFormat("ShadowCopyManager FileSystemWatcher \"{0}\".", source.Directory);
+                    Logger.DebugFormat("ShadowCopyManager FileSystemWatcher \"{0}\".", source.GetDirectoryFullPath());
                 }
             }
         }

@@ -96,7 +96,7 @@ Licensed under the MIT License.
         };
 
         JSONFormatter.prototype.objectToHTML = function (object, level) {
-            var collapsible, hasContents, key, numProps, output, prop, value;
+            var collapsible, hasContents, key, numProps, output, prop, value, isComment;
             if (level == null) {
                 level = 0;
             }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -29,6 +29,8 @@ namespace Ea.Web.UI
     {
         private string activePageIndex;
         private string actualRequestName;
+        private DesigningTabPageIndividuality designingIndividuality;
+        private bool designingIndividualityInitialized;
 
         /// <summary>
         /// 请求式标签面板
@@ -71,13 +73,35 @@ namespace Ea.Web.UI
 
         /// <summary>
         /// 设计时高亮标签
+        /// <para>仅作为个人设计信息：值来自个人习惯，且不写入元数据，切换标签不会导致元数据发生变化</para>
         /// </summary>
-        [XmlIgnoreValue("")]
-        [PropertyDesigner(DataType2 = typeof(TabPage), InstantSaving = true)]
+        [IndividualityProperty]
+        [XmlIgnoreDynamic(typeof(IndividualityPropertyIgnorePredict))]
+        [PropertyDesigner(DataType2 = typeof(TabPage))]
         public string DesigningActiveIndex
         {
-            get;
-            set;
+            get { return DesigningIndividuality?.ActivePageIndex ?? string.Empty; }
+            set
+            {
+                // 本方法会被元数据反序列化和属性提交调用，此处一概不落地：
+                // 个人设计信息只经 DesigningTabPageActiveIndexSet 接口保存，以保证元数据不发生变化
+            }
+        }
+
+        /// <summary>
+        /// 个人设计信息（设计时高亮标签）
+        /// </summary>
+        private DesigningTabPageIndividuality DesigningIndividuality
+        {
+            get
+            {
+                if (!designingIndividualityInitialized && IsDesigningControl && DesignIdIsAssigned && HasRunningContext() && ParentModel != null)
+                {
+                    designingIndividualityInitialized = true;
+                    DesigningTabPageIndividuality.TryGet(RunningContext, this, out designingIndividuality);
+                }
+                return designingIndividuality;
+            }
         }
 
         #region 获取当前活动标签页索引（根据回发值或设计时指定）
@@ -115,7 +139,7 @@ namespace Ea.Web.UI
         {
             if (IsDesigningControl)
             {
-                return DesigningActiveIndex ?? "0";
+                return string.IsNullOrEmpty(DesigningActiveIndex) ? "0" : DesigningActiveIndex;
             }
 
             string pageIndex;
@@ -218,6 +242,15 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
+        /// <returns></returns>
+        protected override string ExecuteCssName()
+        {
+            return CssUtil.JoinName(TabControl.BASE_CSS_NAME, base.ExecuteCssName());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="writer"></param>
         protected override void RenderChildren(HtmlWriter writer)
         {
@@ -231,8 +264,12 @@ namespace Ea.Web.UI
 
             writer.AddAttribute(HtmlAttribute.Class, "nav nav-tabs");
             writer.RenderBeginTag(HtmlTag.Ul);
-            SimpleUrlBuilder urlBuilderTemplate = new SimpleUrlBuilder(Request.UnrewritedUrl);
-            urlBuilderTemplate = UrlBuilder.ClearHistories(urlBuilderTemplate);
+            SimpleUrlBuilder urlBuilderTemplate = null;
+            if (!IsDesigningControl)
+            {
+                urlBuilderTemplate = new SimpleUrlBuilder(Request.UnrewritedUrl);
+                urlBuilderTemplate = UrlBuilder.ClearHistories(urlBuilderTemplate);
+            }
             foreach (TabPage tabPage in Controls)
             {
                 if (!IsDesigningControl && !tabPage.Visible)
@@ -266,9 +303,16 @@ namespace Ea.Web.UI
                 else
                 {
                     // 链接方式
-                    SimpleUrlBuilder urlBuilder = urlBuilderTemplate.Clone();
-                    urlBuilder.Add(ActualRequestName, tabPage.PageIndex, true);
-                    writer.AddAttribute(HtmlAttribute.Href, IsDesigningControl ? JsUtil.HREF_JS_VOID0 : urlBuilder.ToUrl(RunningContext));
+                    if (IsDesigningControl || urlBuilderTemplate == null)
+                    {
+                        writer.AddAttribute(HtmlAttribute.Href, JsUtil.HREF_JS_VOID0);
+                    }
+                    else
+                    {
+                        SimpleUrlBuilder urlBuilder = urlBuilderTemplate.Clone();
+                        urlBuilder.Add(ActualRequestName, tabPage.PageIndex, true);
+                        writer.AddAttribute(HtmlAttribute.Href, urlBuilder.ToUrl(RunningContext));
+                    }
                 }
 
                 writer.RenderBeginTag(HtmlTag.A);

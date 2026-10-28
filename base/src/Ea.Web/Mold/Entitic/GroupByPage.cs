@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,7 +25,7 @@ using Ea.Data.Expressive;
 namespace Ea.Web.Mold.Entitic
 {
     /// <summary>
-    /// ·Ö×é±¨±í²é¿´Ò³
+    /// åˆ†ç»„æŠ¥è¡¨æŸ¥çœ‹é¡µ
     /// </summary>
     [Presence]
     [XmlSerializable]
@@ -35,7 +35,7 @@ namespace Ea.Web.Mold.Entitic
     public sealed class GroupByPage : AbstractDesignablePageControl<GroupByResponderExtension>
     {
         /// <summary>
-        /// É¸Ñ¡Ìõ¼ş
+        /// ç­›é€‰æ¡ä»¶
         /// </summary>
         [PropertyDesigner(DataType2 = typeof(LogicalExpression), Data1 = typeof(QueryExpressionResourceCreator))]
         public Expression FilterCondition
@@ -56,13 +56,13 @@ namespace Ea.Web.Mold.Entitic
             GroupByOperation operation = GetResponderExtension().GroupByOperation;
             GroupBy groupBy = operation.GroupBy;
 
-            // ²éÑ¯Ìõ¼ş
+            // æŸ¥è¯¢æ¡ä»¶
             QueryConditions queryConditions = new QueryConditions(groupBy.Bentity.EntityName);
             current.Set(queryConditions);
-            // ÅÅĞòÌõ¼ş
+            // æ’åºæ¡ä»¶
             QueryOrders queryOrders = new QueryOrders() { EntityName = groupBy.Bentity.EntityName };
             current.Set(queryOrders);
-            // ·ÖÒ³ĞÅÏ¢
+            // åˆ†é¡µä¿¡æ¯
             current.Set(new PagingInfo(20).ToWritable());
 
             ProdromalCollect(current);
@@ -152,7 +152,7 @@ namespace Ea.Web.Mold.Entitic
             return CreateQueryExpressionResourceByMulti<Edata>(runningContext, String.Empty, String.Empty);
         }
 
-        #region ²éÑ¯±í´ïÊ½ÉÏÏÂÎÄ×ÊÔ´´´½¨Æ÷
+        #region æŸ¥è¯¢è¡¨è¾¾å¼ä¸Šä¸‹æ–‡èµ„æºåˆ›å»ºå™¨
 
         /// <summary>
         /// 

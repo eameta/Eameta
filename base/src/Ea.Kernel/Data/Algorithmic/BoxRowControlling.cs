@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,22 +12,22 @@
 namespace Ea.Data.Algorithmic
 {
    /// <summary>
-   /// ºĞ×Ó·ÖÅäĞĞ¿ØÖÆ·½Ê½
+   /// ç›’å­åˆ†é…è¡Œæ§åˆ¶æ–¹å¼
    /// </summary>
    public enum BoxRowControlling
    {
       /// <summary>
-      /// ²»¿ØÖÆ
+      /// ä¸æ§åˆ¶
       /// </summary>
       Default,
 
       /// <summary>
-      /// ´Ëºó¶ÏĞĞ
+      /// æ­¤åæ–­è¡Œ
       /// </summary>
       BreakRow,
 
       /// <summary>
-      /// ÓëÏÂÒ»¸öÍ¬ĞĞ
+      /// ä¸ä¸‹ä¸€ä¸ªåŒè¡Œ
       /// </summary>
       JoinNext
    }

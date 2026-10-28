@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,8 +9,10 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data.Properties;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace Ea.Data
@@ -22,6 +24,7 @@ namespace Ea.Data
     {
         private readonly Dictionary<string, IEntityTag> tags = new Dictionary<string, IEntityTag>();
         private readonly Dictionary<string, IList<string>> tagEntityNames = new Dictionary<string, IList<string>>();
+        private readonly Dictionary<string, IEntityTag> shortKeys = new Dictionary<string, IEntityTag>();
 
         /// <summary>
         /// 
@@ -43,13 +46,13 @@ namespace Ea.Data
             // 代码内嵌的实体标签
             foreach(IEntityTag tag in runningContext.Kernel.Extension.CreateInstances<AbstractEntityTag>())
             {
-                tags.Add(tag.Name, tag);
+                Add(tag);
             }
 
             // 定义的实体标签
             foreach (IEntityTag tag in runningContext.Service<IEntityTagService>().GetModels(runningContext))
             {
-                tags.Add(tag.Name, tag);
+                Add(tag);
             }
 
             Dictionary<string, List<string>> tagEntityNameList = new Dictionary<string, List<string>>();
@@ -85,6 +88,19 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="tag"></param>
+        private void Add(IEntityTag tag)
+        {
+            tags.Add(tag.Name, tag);
+            if (!string.IsNullOrEmpty(tag.ShortKey))
+            {
+                shortKeys.Add(tag.ShortKey, tag);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public ICollection<IEntityTag> Tags
         {
             get { return tags.Values; }
@@ -97,8 +113,15 @@ namespace Ea.Data
         /// <returns></returns>
         public IEntityTag Get(string name)
         {
-            ArgumentValidation.CheckNull(nameof(name), name);
-            return tags[name];
+            ArgumentNullException.ThrowIfNull(name);
+            try
+            {
+                return tags[name];
+            }
+            catch (KeyNotFoundException ex)
+            {
+                throw new EntityException(Formatter.String(Resources.Ex_Ea_Data_EntityTagManager_NotFoundByName, name), ex);
+            }
         }
 
         /// <summary>
@@ -109,8 +132,38 @@ namespace Ea.Data
         /// <returns></returns>
         public bool TryGet(string name, out IEntityTag tag)
         {
-            ArgumentValidation.CheckNull(nameof(name), name);
+            ArgumentNullException.ThrowIfNull(name);
             return tags.TryGetValue(name, out tag);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortKey"></param>
+        /// <returns></returns>
+        public IEntityTag GetByShortKey(string shortKey)
+        {
+            ArgumentNullException.ThrowIfNull(shortKey);
+            try
+            {
+                return shortKeys[shortKey];
+            }
+            catch(KeyNotFoundException ex)
+            {
+                throw new EntityException(Formatter.String(Resources.Ex_Ea_Data_EntityTagManager_NotFoundByName, shortKey), ex);
+                                                                    
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortKey"></param>
+        /// <returns></returns>
+        public bool ContainsShortKey(string shortKey)
+        {
+            ArgumentNullException.ThrowIfNull(shortKey);
+            return shortKeys.ContainsKey(shortKey);
         }
 
         /// <summary>
@@ -146,8 +199,8 @@ namespace Ea.Data
         /// <returns></returns>
         public bool Contains(string tagName, string entityName)
         {
-            ArgumentValidation.CheckEmpty("tagName", tagName);
-            ArgumentValidation.CheckEmpty("entityName", entityName);
+            ArgumentValidation.CheckEmpty(nameof(tagName), tagName);
+            ArgumentValidation.CheckEmpty(nameof(entityName), entityName);
             IList<string> entityNames;
             if (tagEntityNames.TryGetValue(tagName, out entityNames))
             {

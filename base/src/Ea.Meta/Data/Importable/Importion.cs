@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,18 +12,21 @@
 using Ea.Data.Command;
 using Ea.Data.Importable.Source;
 using Ea.Expressive;
+using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
-using System.Xml.Serialization;
 
 namespace Ea.Data.Importable
 {
     /// <summary>
     /// 数据导入器，用于记录一次数据导入的来源数据、中间数据、结果数据以及过程数据，并提供异步处理调度
     /// </summary>
+    [XmlSerializable]
+    [GuidAttribute("3c4d5e6f-7081-4293-a4b5-c6d7e8f90112")] //0381706f5e4d9342a4b5c6d7e8f90112
     public sealed class Importion
     {
         public const string XML = "xml.xml";
@@ -34,7 +37,9 @@ namespace Ea.Data.Importable
         private int pieceSize = 10;
         private DataKey appendixDataKey;
 
-        private Dictionary<string, object> parameterValues = new Dictionary<string, object>();
+        private string rawFileName;
+        private string[] sheetNames;
+        private Dictionary<string, object>[] parameterValuesArray;
 
         private string directoryPath;
         private ImportPlan plan;
@@ -95,12 +100,49 @@ namespace Ea.Data.Importable
         }
 
         /// <summary>
-        /// 参数值集合
+        /// 原始数据文件名（上传时的文件名）
+        /// </summary>
+        public string RawFileName
+        {
+            get { return rawFileName; }
+            set { rawFileName = value; }
+        }
+
+        /// <summary>
+        /// 工作簿名称集（多工作簿导入时使用）
+        /// </summary>
+        public string[] SheetNames
+        {
+            get { return sheetNames; }
+            set
+            {
+                sheetNames = value;
+                parameterValuesArray = null;
+            }
+        }
+
+        /// <summary>
+        /// 参数值集合（按工作簿序号分组）
         /// </summary>
         [XmlIgnore]
-        public Dictionary<string, object> ParameterValues
+        public Dictionary<string, object>[] ParameterValuesArray
         {
-            get { return parameterValues; }
+            get { return parameterValuesArray ??= CreateParameterValuesArray(); }
+        }
+
+        /// <summary>
+        /// 创建参数值集合
+        /// </summary>
+        /// <returns></returns>
+        private Dictionary<string, object>[] CreateParameterValuesArray()
+        {
+            int count = Plan != null && Plan.MultipleSheet && SheetNames != null && SheetNames.Length > 0 ? SheetNames.Length : 1;
+            Dictionary<string, object>[] array = new Dictionary<string, object>[count];
+            for (int i = 0; i < array.Length; i++)
+            {
+                array[i] = new Dictionary<string, object>();
+            }
+            return array;
         }
 
         /// <summary>
@@ -110,42 +152,6 @@ namespace Ea.Data.Importable
         {
             get;
             set;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public bool SupportAdd
-        {
-            get;
-            set;
-        } = true;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public bool SupportModify
-        {
-            get;
-            set;
-        } = true;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public bool GetSupportAdd()
-        {
-            return SupportAdd && Plan.SupportAdd;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public bool GetSupportModify()
-        {
-            return SupportModify && Plan.SupportModify;
         }
 
         /// <summary>
@@ -268,7 +274,8 @@ namespace Ea.Data.Importable
                     importionSourceItem.Index = title2Index[planSourceItem.Name];
                     importionSourceItem.Colspan = 1;
                 }
-                sourceItems.Add(importionSourceItem.Name, importionSourceItem);
+                // 存在重复列名时，以最后出现的为准
+                sourceItems[importionSourceItem.Name] = importionSourceItem;
             }
         }
 
@@ -290,14 +297,15 @@ namespace Ea.Data.Importable
         public void Initialize(IRunningContext runningContext)
         {
             Kernel kernel = runningContext.Kernel;
-            directoryPath = runningContext.Kernel.TempDir.GetDirectoryPath(Id);
+            directoryPath = runningContext.Kernel.TempDir.NewDirectoryPath(Id);
             plan = runningContext.Service<ImportPlanService>().Get(PlanId);
             handler = ImportPlanSourceHandlerFactory.GetInstance(kernel).GetHandler(Path.GetExtension(OriginalFileName));
 
             string parameterValuesPath = Path.Combine(directoryPath, PARAMETER_VALUES);
             if (File.Exists(parameterValuesPath))
             {
-                parameterValues = (Dictionary<string, object>)XmlUtil.Deserialize<Dictionary<string, object>>(kernel, File.ReadAllText(parameterValuesPath));
+                parameterValuesArray = kernel.Plain.Deserialize<Dictionary<string, object>[]>(File.ReadAllText(parameterValuesPath));
+                NormalizeParameterValues(kernel);
             }
 
             ImportPlanSourceAccessObject ipsao = GetAccessObject(runningContext);
@@ -448,10 +456,8 @@ namespace Ea.Data.Importable
                 {
                     expressionContext.VariableSources.Set(ImportPlan.PARAM_APPENDIX1, appendixData);
                 }
-                foreach (KeyValuePair<string, object> parameterNameValue in parameterValues)
-                {
-                    expressionContext.Parameters.Set(parameterNameValue.Key, parameterNameValue.Value);
-                }
+                Plan.SetParameterValues(expressionContext.Parameters, GetParameterValues(intermediateData));
+                Plan.Source.SetParameters(expressionContext.Parameters, intermediateData);
 
                 if (Plan.SkipCondition.Evaluate<bool>(runningContext, expressionContext))
                 {
@@ -465,61 +471,28 @@ namespace Ea.Data.Importable
 
             FillTarget(runningContext, intermediateData, target);
 
-            // 判断是否已有重复数据
+            // 导入只支持新增：与目标表已有数据重复时一律跳过
             Edata existed = TryFindExistedData(runningContext, intermediateData, target);
             if (existed != null)
             {
-                if (GetSupportModify())
-                {
-                    // 修改已有数据
-                    target = existed;
-                    FillTarget(runningContext, intermediateData, existed);
-                    if (saving != null)
-                    {
-                        saving.Modify(runningContext, existed);
-                    }
-                    else
-                    {
-                        EdataModifyCommand.Execute(runningContext, existed);
-                    }
-                    intermediateData[ImportPlanSource.FIELD_TARGET_ID] = target.DataKey.Id;
-                    intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_SUCCESS;
-                    DoAfterFilling(runningContext, intermediateData, saving, ref target);
-                    return true;
-                }
-
-                // 不支持修改，则跳过
                 intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_SKIP;
                 intermediateData[ImportPlanSource.FIELD_EXCEPTION] = "数据重复";
                 intermediateData[ImportPlanSource.FIELD_EXCEPTION_DETAIL] = "待导入的数据与目标表的已有数据重复，无法执行新增导入";
                 return false;
             }
 
-            // 无重复数据的情况
-            // 支持新增，则进行新增
-            if (GetSupportAdd())
+            if (saving != null)
             {
-                if (saving != null)
-                {
-                    saving.Add(runningContext, target);
-                }
-                else
-                {
-                    EdataAddCommand.Execute(runningContext, target);
-                }
-                intermediateData[ImportPlanSource.FIELD_TARGET_ID] = target.DataKey.Id;
-                intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_SUCCESS;
-                DoAfterFilling(runningContext, intermediateData, saving, ref target);
-                return true;
+                saving.Add(runningContext, target);
             }
             else
             {
-                // 不支持新增，则跳过
-                intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_SKIP;
-                intermediateData[ImportPlanSource.FIELD_EXCEPTION] = "找不到修改目标";
-                intermediateData[ImportPlanSource.FIELD_EXCEPTION_DETAIL] = "在目标表中找不到待修改的数据，无法执行修改";
-                return false;
+                EdataAddCommand.Execute(runningContext, target);
             }
+            intermediateData[ImportPlanSource.FIELD_TARGET_ID] = target.DataKey.Id;
+            intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_SUCCESS;
+            DoAfterFilling(runningContext, intermediateData, saving, ref target);
+            return true;
         }
 
         /// <summary>
@@ -541,14 +514,8 @@ namespace Ea.Data.Importable
             AfterFillTarget(runningContext, intermediateData, target);
             if (target.IsUpdated())
             {
-                if (saving != null)
-                {
-                    saving.Modify(runningContext, target);
-                }
-                else
-                {
-                    EdataModifyCommand.Execute(runningContext, target);
-                }
+                // 导入后装填更新的是刚刚新增的数据，直接落库
+                EdataModifyCommand.Execute(runningContext, target);
             }
         }
 
@@ -603,7 +570,7 @@ namespace Ea.Data.Importable
         /// <param name="target"></param>
         private void FillTarget(IRunningContext runningContext, Edata intermediateData, Edata target)
         {
-            if (plan.Filling == null || plan.Filling.IsEmpty)
+            if (plan.Filling.IsEmpty)
             {
                 return;
             }
@@ -614,10 +581,8 @@ namespace Ea.Data.Importable
             {
                 expressionContext.VariableSources.Set(ImportPlan.PARAM_APPENDIX1, appendixData);
             }
-            foreach (KeyValuePair<string, object> parameterNameValue in parameterValues)
-            {
-                expressionContext.Parameters.Set(parameterNameValue.Key, parameterNameValue.Value);
-            }
+            Plan.SetParameterValues(expressionContext.Parameters, GetParameterValues(intermediateData));
+            Plan.Source.SetParameters(expressionContext.Parameters, intermediateData);
             plan.Filling.Fill(runningContext, expressionContext);
         }
 
@@ -629,7 +594,7 @@ namespace Ea.Data.Importable
         /// <param name="target"></param>
         private void AfterFillTarget(IRunningContext runningContext, Edata intermediateData, Edata target)
         {
-            if (plan.AfterFilling == null || plan.AfterFilling.IsEmpty)
+            if (plan.AfterFilling.IsEmpty)
             {
                 return;
             }
@@ -640,15 +605,57 @@ namespace Ea.Data.Importable
             {
                 expressionContext.VariableSources.Set(ImportPlan.PARAM_APPENDIX1, appendixData);
             }
-            foreach (KeyValuePair<string, object> parameterNameValue in parameterValues)
-            {
-                expressionContext.Parameters.Set(parameterNameValue.Key, parameterNameValue.Value);
-            }
+            Plan.SetParameterValues(expressionContext.Parameters, GetParameterValues(intermediateData));
+            Plan.Source.SetParameters(expressionContext.Parameters, intermediateData);
 
             plan.AfterFilling.Fill(runningContext, expressionContext);
         }
 
         #region 处理重复数据
+
+        /// <summary>
+        /// 获取指定中间数据所属工作簿的参数值集合
+        /// </summary>
+        /// <param name="intermediateData"></param>
+        /// <returns></returns>
+        private Dictionary<string, object> GetParameterValues(Edata intermediateData)
+        {
+            Dictionary<string, object>[] array = ParameterValuesArray;
+            if (array.Length == 0)
+            {
+                return null;
+            }
+
+            int sheetIndex = intermediateData.GetInt32(ImportPlanSource.FIELD_SHEET);
+            if (sheetIndex < 0 || sheetIndex >= array.Length)
+            {
+                sheetIndex = 0;
+            }
+            return array[sheetIndex];
+        }
+
+        /// <summary>
+        /// 规整参数值（从文件读取的值可能丢失原类型，此处按参数项的数据类型还原）
+        /// </summary>
+        /// <param name="kernel"></param>
+        private void NormalizeParameterValues(Kernel kernel)
+        {
+            foreach (Dictionary<string, object> values in parameterValuesArray)
+            {
+                List<KeyValuePair<string, object>> normalized = new List<KeyValuePair<string, object>>();
+                foreach (ImportPlanParameterItem parameterItem in Plan.Parameters)
+                {
+                    if (values.TryGetValue(parameterItem.ParameterName, out object value))
+                    {
+                        normalized.Add(new KeyValuePair<string, object>(parameterItem.ParameterName, parameterItem.ProcessValue(kernel, value)));
+                    }
+                }
+                foreach (KeyValuePair<string, object> pair in normalized)
+                {
+                    values[pair.Key] = pair.Value;
+                }
+            }
+        }
 
         /// <summary>
         /// 查找与将导入数据重复的数据
@@ -673,14 +680,8 @@ namespace Ea.Data.Importable
                 {
                     criteria.ExpressionContext.VariableSources.Set(ImportPlan.PARAM_APPENDIX1, appendixData);
                 }
-                foreach (KeyValuePair<string, object> parameterNameValue in parameterValues)
-                {
-                    criteria.ExpressionContext.Parameters.Set(parameterNameValue.Key, parameterNameValue.Value);
-                }
-                foreach (ImportPlanSourceItem sourceItem in plan.Source.Items)
-                {
-                    criteria.ExpressionContext.Parameters.Set(sourceItem.IdentityName, intermediateData[sourceItem.IdentityName]);
-                }
+                plan.SetParameterValues(criteria.ExpressionContext.Parameters, GetParameterValues(intermediateData));
+                plan.Source.SetParameters(criteria.ExpressionContext.Parameters, intermediateData);
 
                 List<Edata> existeds = criteria.List();
                 if (existeds.Count == 1)
@@ -706,14 +707,8 @@ namespace Ea.Data.Importable
                         {
                             criteria.ExpressionContext.VariableSources.Set(ImportPlan.PARAM_APPENDIX1, appendixData);
                         }
-                        foreach (KeyValuePair<string, object> parameterNameValue in parameterValues)
-                        {
-                            criteria.ExpressionContext.Parameters.Set(parameterNameValue.Key, parameterNameValue.Value);
-                        }
-                        foreach (ImportPlanSourceItem sourceItem in plan.Source.Items)
-                        {
-                            criteria.ExpressionContext.Parameters.Set(sourceItem.IdentityName, intermediateData[sourceItem.IdentityName]);
-                        }
+                        plan.SetParameterValues(criteria.ExpressionContext.Parameters, GetParameterValues(intermediateData));
+                        plan.Source.SetParameters(criteria.ExpressionContext.Parameters, intermediateData);
 
                         return criteria.First();
                     }
@@ -806,13 +801,53 @@ namespace Ea.Data.Importable
         }
 
         /// <summary>
+        /// 保存原始数据文件
+        /// </summary>
+        /// <param name="stream">上传的数据文件流</param>
+        public void SaveOriginalFile(Stream stream)
+        {
+            ArgumentValidation.CheckNull(nameof(stream), stream);
+            EnsureDirectory();
+            using (FileStream fileStream = File.Create(GetOriginalFilePath()))
+            {
+                stream.CopyTo(fileStream);
+            }
+        }
+
+        /// <summary>
+        /// 保存原始数据文件
+        /// </summary>
+        /// <param name="sourceFilePath">已存在的源文件路径</param>
+        public void SaveOriginalFile(string sourceFilePath)
+        {
+            ArgumentValidation.CheckEmpty(nameof(sourceFilePath), sourceFilePath);
+            EnsureDirectory();
+            File.Copy(sourceFilePath, GetOriginalFilePath(), true);
+        }
+
+        /// <summary>
         /// 保存导入信息到文件
         /// </summary>
         /// <param name="kernel"></param>
         public void SaveToFile(Kernel kernel)
         {
+            EnsureDirectory();
             File.WriteAllText(Path.Combine(directoryPath, XML), XmlUtil.Serialize(kernel, this));
-            File.WriteAllBytes(Path.Combine(directoryPath, PARAMETER_VALUES), Util.Serialize(parameterValues));
+            if (parameterValuesArray != null)
+            {
+                File.WriteAllText(Path.Combine(directoryPath, PARAMETER_VALUES), kernel.Plain.Serialize(parameterValuesArray));
+            }
+        }
+
+        /// <summary>
+        /// 确保导入临时目录存在
+        /// </summary>
+        private void EnsureDirectory()
+        {
+            if (!Directory.Exists(directoryPath))
+            {
+                Directory.CreateDirectory(directoryPath);
+            }
         }
     }
 }

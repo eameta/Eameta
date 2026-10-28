@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -29,7 +29,7 @@ namespace Ea.Web.Css
         /// </summary>
         public const string META_PATH = WebUtil.META_PATH_ROOT_CSS + MetaUtil.PATH_SEPARATOR + "Mdi";
 
-        private const string DEFAULT_CONTENT = @"body{
+        private const string DEFAULT_CONTENT = @".${
     padding-bottom: 0.5rem;
 }";
 
@@ -44,6 +44,19 @@ namespace Ea.Web.Css
             get;
             set;
         } = DEFAULT_CONTENT;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public string GetContent()
+        {
+            if (string.IsNullOrEmpty(Content))
+            {
+                return Content;
+            }
+            return Content.Replace(".$", $".page-Mdi");
+        }
 
         /// <summary>
         /// 

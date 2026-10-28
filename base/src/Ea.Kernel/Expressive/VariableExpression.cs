@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -42,7 +42,7 @@ namespace Ea.Expressive
         public const char SUFFIX_CHAR = '}';
 
         /// <summary>
-        /// Êı¾İÔ´Ç°×º·Ö¸ô·ûºÅ
+        /// æ•°æ®æºå‰ç¼€åˆ†éš”ç¬¦å·
         /// </summary>
         public const char SOURCE_PREFIX_DIVIDER_CHAR = ':';
         /// <summary>
@@ -51,7 +51,7 @@ namespace Ea.Expressive
         public const string SOURCE_PREFIX_DIVIDER = ":";
 
         /// <summary>
-        /// ¹ØÁªÇ°×ºÆğÊ¼·ûºÅ
+        /// å…³è”å‰ç¼€èµ·å§‹ç¬¦å·
         /// </summary>
         public const char JOIN_PREFIX_BEGIN_CHAR = '[';
         /// <summary>
@@ -60,7 +60,7 @@ namespace Ea.Expressive
         public const string JOIN_PREFIX_BEGIN = "[";
 
         /// <summary>
-        /// ¹ØÁªÇ°×º½áÊø·ûºÅ
+        /// å…³è”å‰ç¼€ç»“æŸç¬¦å·
         /// </summary>
         public const char JOIN_PREFIX_END_CHAR = ']';
         /// <summary>
@@ -158,10 +158,10 @@ namespace Ea.Expressive
             return expressionContext.VariableSources.Get<IVariableSource>(runningContext, VariableName.SourcePrefix).GetItem(runningContext, VariableName);
         }
 
-        #region ¾²Ì¬¹¤¾ß·½·¨
+        #region é™æ€å·¥å…·æ–¹æ³•
 
         /// <summary>
-        /// È·±£±í´ïÊ½¾¡Á¿Ê¹ÓÃ±ğÃû
+        /// ç¡®ä¿è¡¨è¾¾å¼å°½é‡ä½¿ç”¨åˆ«å
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="expressionResource"></param>
@@ -176,7 +176,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// È·±£±í´ïÊ½¾¡Á¿Ê¹ÓÃÈ«Ãû
+        /// ç¡®ä¿è¡¨è¾¾å¼å°½é‡ä½¿ç”¨å…¨å
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="expressionResource"></param>
@@ -187,7 +187,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// È·±£±í´ïÊ½¾¡Á¿Ê¹ÓÃ±ğÃû
+        /// ç¡®ä¿è¡¨è¾¾å¼å°½é‡ä½¿ç”¨åˆ«å
         /// </summary>
         /// <param name="orders"></param>
         /// <param name="expressionResource"></param>
@@ -216,10 +216,10 @@ namespace Ea.Expressive
             return results;
         }
 
-        #region ÕÒ³ö¸ø¶¨±í´ïÊ½ÖĞµÄËùÓĞ <see cref="VariableExpression"/> ±í´ïÊ½
+        #region æ‰¾å‡ºç»™å®šè¡¨è¾¾å¼ä¸­çš„æ‰€æœ‰ <see cref="VariableExpression"/> è¡¨è¾¾å¼
 
         /// <summary>
-        /// ÂÖÑ¯¸ø¶¨±í´ïÊ½ÖĞµÄËùÓĞ <see cref="VariableExpression"/> ±í´ïÊ½£¬·µ»Ø¼ÙÔòÌáÇ°½áÊøÑ­»·
+        /// è½®è¯¢ç»™å®šè¡¨è¾¾å¼ä¸­çš„æ‰€æœ‰ <see cref="VariableExpression"/> è¡¨è¾¾å¼ï¼Œè¿”å›å‡åˆ™æå‰ç»“æŸå¾ªç¯
         /// </summary>
         /// <param name="expression"></param>
         /// <param name="predicate"></param>
@@ -239,7 +239,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÕÒ³ö¸ø¶¨±í´ïÊ½ÖĞµÄËùÓĞ <see cref="VariableExpression"/> ±í´ïÊ½
+        /// æ‰¾å‡ºç»™å®šè¡¨è¾¾å¼ä¸­çš„æ‰€æœ‰ <see cref="VariableExpression"/> è¡¨è¾¾å¼
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -262,10 +262,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ÊÇ·ñÊÇ±äÁ¿»ò²éÑ¯Á¿
+        #region æ˜¯å¦æ˜¯å˜é‡æˆ–æŸ¥è¯¢é‡
 
         /// <summary>
-        /// ÊÇ·ñÊÇ±äÁ¿»ò²éÑ¯Á¿
+        /// æ˜¯å¦æ˜¯å˜é‡æˆ–æŸ¥è¯¢é‡
         /// </summary>
         /// <param name="expression"></param>
         /// <returns></returns>
@@ -276,10 +276,10 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region È·±£×ó±ß±í´ïÊ½Îª±äÁ¿±í´ïÊ½£¬Èç¹û×ó±ß²»ÊÇ£¬Ôò×óÓÒ½»»»£¬È·±£×ó±ßÎª±äÁ¿¡£·ñÔò·µ»Ø¼Ù¡£
+        #region ç¡®ä¿å·¦è¾¹è¡¨è¾¾å¼ä¸ºå˜é‡è¡¨è¾¾å¼ï¼Œå¦‚æœå·¦è¾¹ä¸æ˜¯ï¼Œåˆ™å·¦å³äº¤æ¢ï¼Œç¡®ä¿å·¦è¾¹ä¸ºå˜é‡ã€‚å¦åˆ™è¿”å›å‡ã€‚
 
         /// <summary>
-        /// È·±£×ó±ß±í´ïÊ½Îª±äÁ¿±í´ïÊ½£¬Èç¹û×ó±ß²»ÊÇ£¬Ôò×óÓÒ½»»»£¬È·±£×ó±ßÎª±äÁ¿¡£·ñÔò·µ»Ø¼Ù¡£
+        /// ç¡®ä¿å·¦è¾¹è¡¨è¾¾å¼ä¸ºå˜é‡è¡¨è¾¾å¼ï¼Œå¦‚æœå·¦è¾¹ä¸æ˜¯ï¼Œåˆ™å·¦å³äº¤æ¢ï¼Œç¡®ä¿å·¦è¾¹ä¸ºå˜é‡ã€‚å¦åˆ™è¿”å›å‡ã€‚
         /// </summary>
         /// <param name="left"></param>
         /// <param name="right"></param>
@@ -304,12 +304,12 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ¿ìËÙ´´½¨
+        #region å¿«é€Ÿåˆ›å»º
 
-        #region µÈÓÚ
+        #region ç­‰äº
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -322,7 +322,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -335,7 +335,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -348,7 +348,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -360,7 +360,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -372,7 +372,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -384,7 +384,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -396,7 +396,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -408,7 +408,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// µÈÓÚ
+        /// ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -457,7 +457,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ´óÓÚ
+        /// å¤§äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -513,7 +513,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ²»µÈÓÚ
+        /// ä¸ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>
@@ -526,7 +526,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ²»µÈÓÚ
+        /// ä¸ç­‰äº
         /// </summary>
         /// <param name="variableName"></param>
         /// <param name="value"></param>

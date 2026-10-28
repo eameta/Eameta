@@ -1,4 +1,4 @@
-﻿/*
+/*
  * 表单条件新增标签面板
  * 表单、关联、字段
  */
@@ -48,7 +48,7 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
         }))
         .appendTo(formPanel);
     function refreshJoins(joins) {
-        //Ea.log('refreshJoins');
+        //log.debug('refreshJoins');
         joinPrefixSelect.empty();
         Ea.Select.add(joinPrefixSelect, '', '');
         if (joins)
@@ -69,7 +69,7 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
         }))
         .appendTo(formPanel);
     function refreshBfields(bfields) {
-        //Ea.log('refreshBfields');
+        //log.debug('refreshBfields');
         bfieldSelect.empty();
         bfieldMap = {};
         var defaultBfieldName = null;
@@ -92,7 +92,7 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
         .appendTo(formPanel);
     // 刷新模式
     function refreshPatterns(bfieldName) {
-        //Ea.log('refreshPatterns');
+        //log.debug('refreshPatterns');
         patternSelect.empty();
         var patterns = bfieldMap[bfieldName].patterns;
         if (!patterns) return;

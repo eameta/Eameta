@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -23,7 +23,7 @@ namespace Ea.Diagnostics
     /// </summary>
     /// <remarks>
     /// http://www.cnblogs.com/jeffreyzhao/archive/2009/03/10/codetimer.html
-    /// ÒÔ¼°
+    /// ä»¥åŠ
     /// http://www.cnblogs.com/eaglet/archive/2009/03/10/1407791.html
     /// </remarks>
     public static class CodeTimer
@@ -47,11 +47,11 @@ namespace Ea.Diagnostics
         }
 
         /// <summary>
-        /// Ô¤ÈÈ
+        /// é¢„çƒ­
         /// </summary>
         /// <remarks>
-        /// Ó¦¸ÃÔÚ²âÊÔ¿ªÊ¼Ç°µ÷ÓÃ¡£Ê×ÏÈËü»á°Ñµ±Ç°½ø³Ì¼°µ±Ç°Ïß³ÌµÄÓÅÏÈ¼¶ÉèÎª×î¸ß£¬ÕâÑù±ã¿ÉÒÔÏà¶Ô¼õÉÙ²Ù×÷ÏµÍ³ÔÚµ÷¶ÈÉÏÔì³ÉµÄ¸ÉÈÅ¡£
-        /// È»ºóµ÷ÓÃÒ»´ÎTime·½·¨½øĞĞ¡°Ô¤ÈÈ¡±£¬ÈÃJIT½«IL±àÒë³É±¾µØ´úÂë£¬ÈÃTime·½·¨¾¡¿ì¡°½øÈë×´Ì¬¡±¡£
+        /// åº”è¯¥åœ¨æµ‹è¯•å¼€å§‹å‰è°ƒç”¨ã€‚é¦–å…ˆå®ƒä¼šæŠŠå½“å‰è¿›ç¨‹åŠå½“å‰çº¿ç¨‹çš„ä¼˜å…ˆçº§è®¾ä¸ºæœ€é«˜ï¼Œè¿™æ ·ä¾¿å¯ä»¥ç›¸å¯¹å‡å°‘æ“ä½œç³»ç»Ÿåœ¨è°ƒåº¦ä¸Šé€ æˆçš„å¹²æ‰°ã€‚
+        /// ç„¶åè°ƒç”¨ä¸€æ¬¡Timeæ–¹æ³•è¿›è¡Œâ€œé¢„çƒ­â€ï¼Œè®©JITå°†ILç¼–è¯‘æˆæœ¬åœ°ä»£ç ï¼Œè®©Timeæ–¹æ³•å°½å¿«â€œè¿›å…¥çŠ¶æ€â€ã€‚
         /// </remarks>
         public static void Initialize()
         {

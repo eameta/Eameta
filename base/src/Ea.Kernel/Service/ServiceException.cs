@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,21 +19,21 @@ using Ea.Properties;
 namespace Ea.Service
 {
     /// <summary>
-    /// 服务异常
+    /// 鏈嶅姟寮傚父
     /// </summary>
     [Serializable]
     [GuidAttribute("91d77403-03c2-4876-8b9a-5f1dafb5c499")] //0374d791c20376488b9a5f1dafb5c499
     public class ServiceException: EaException
     {
         /// <summary>
-        /// 服务异常
+        /// 鏈嶅姟寮傚父
         /// </summary>
         public ServiceException()
         {
         }
 
         /// <summary>
-        /// 服务异常
+        /// 鏈嶅姟寮傚父
         /// </summary>
         /// <param name="innerException"></param>
         public ServiceException(Exception innerException)
@@ -42,7 +42,7 @@ namespace Ea.Service
         }
 
         /// <summary>
-        /// 服务异常
+        /// 鏈嶅姟寮傚父
         /// </summary>
         /// <param name="message"></param>
         public ServiceException(string message) : base(message)
@@ -50,7 +50,7 @@ namespace Ea.Service
         }
 
         /// <summary>
-        /// 服务异常
+        /// 鏈嶅姟寮傚父
         /// </summary>
         /// <param name="message"></param>
         /// <param name="innerException"></param>
@@ -60,7 +60,7 @@ namespace Ea.Service
         }
 
         /// <summary>
-        /// 服务异常
+        /// 鏈嶅姟寮傚父
         /// </summary>
         /// <param name="info"></param>
         /// <param name="context"></param>

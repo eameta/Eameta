@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,7 +19,7 @@ using System.Text;
 namespace Ea.Emit
 {
     /// <summary>
-    /// ·½·¨µ÷ÓÃ´úÀí
+    /// æ–¹æ³•è°ƒç”¨ä»£ç†
     /// </summary>
     /// <param name="target"></param>
     /// <param name="args"></param>
@@ -27,20 +27,20 @@ namespace Ea.Emit
     public delegate object MethodHandler( object target, object[] args );
 
     /// <summary>
-    /// Ä¬ÈÏ¹¹Ôìº¯Êıµ÷ÓÃ´úÀí
+    /// é»˜è®¤æ„é€ å‡½æ•°è°ƒç”¨ä»£ç†
     /// </summary>
     /// <returns></returns>
     public delegate object InstantiateConstructorHandler();
 
     /// <summary>
-    /// ÊôĞÔGet·½·¨µ÷ÓÃ´úÀí
+    /// å±æ€§Getæ–¹æ³•è°ƒç”¨ä»£ç†
     /// </summary>
     /// <param name="source"></param>
     /// <returns></returns>
     public delegate object PropertyGetHandler( object source );
 
     /// <summary>
-    /// ÊôĞÔSet·½·¨µ÷ÓÃ´úÀí
+    /// å±æ€§Setæ–¹æ³•è°ƒç”¨ä»£ç†
     /// </summary>
     /// <param name="source"></param>
     /// <param name="value"></param>
@@ -51,10 +51,10 @@ namespace Ea.Emit
     /// </summary>
     public static class DynamicMethodHelper
     {
-        #region Ä¬ÈÏ¹¹Ôìº¯Êıµ÷ÓÃ
+        #region é»˜è®¤æ„é€ å‡½æ•°è°ƒç”¨
 
         /// <summary>
-        /// Ä¬ÈÏ¹¹Ôìº¯Êıµ÷ÓÃ
+        /// é»˜è®¤æ„é€ å‡½æ•°è°ƒç”¨
         /// </summary>
         /// <param name="type"></param>
         /// <param name="ignoreOnError"></param>
@@ -71,7 +71,7 @@ namespace Ea.Emit
                 }
                 else
                 {
-                    throw new EaException( string.Format( "ÀàĞÍ{0}Ã»ÓĞÉùÃ÷Ä¬ÈÏ¹¹Ôì·½·¨£¨¹¹Ôì·½·¨¿ÉÒÔÎªprivate¡¢internal¡¢protected¡¢protected internalºÍpublic£©¡£", type ) );
+                    throw new EaException( string.Format( "ç±»å‹{0}æ²¡æœ‰å£°æ˜é»˜è®¤æ„é€ æ–¹æ³•ï¼ˆæ„é€ æ–¹æ³•å¯ä»¥ä¸ºprivateã€internalã€protectedã€protected internalå’Œpublicï¼‰ã€‚", type ) );
                 }
             }
 
@@ -91,7 +91,7 @@ namespace Ea.Emit
 
         #endregion
 
-        #region ÊôĞÔµ÷ÓÃ
+        #region å±æ€§è°ƒç”¨
 
         /// <summary>
         /// 
@@ -165,14 +165,14 @@ namespace Ea.Emit
 
         #endregion
 
-        #region ÆÕÍ¨·½·¨µ÷ÓÃ
+        #region æ™®é€šæ–¹æ³•è°ƒç”¨
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="methodInfo"></param>
         /// <returns></returns>
-        /// <remarks>²»Ö§³ÖrefºÍout²ÎÊı</remarks>
+        /// <remarks>ä¸æ”¯æŒrefå’Œoutå‚æ•°</remarks>
         public static MethodHandler CreateMethodHandler( MethodInfo methodInfo )
         {
             ArgumentValidation.CheckNull("methodInfo", methodInfo);
@@ -213,7 +213,7 @@ namespace Ea.Emit
             {
                 il.Emit( OpCodes.Ldarg_0 );
 
-                // ÖµÀàĞÍµÄ×°Ïä¶¯×÷
+                // å€¼ç±»å‹çš„è£…ç®±åŠ¨ä½œ
                 if (declaringType.IsValueType)
                 {
                     il.DeclareLocal(declaringType);
@@ -255,7 +255,7 @@ namespace Ea.Emit
                 il.Emit( OpCodes.Stelem_Ref );
             }
 
-            // ÖµÀàĞÍ·µ»ØÖµµÄ×°Ïä¶¯×÷
+            // å€¼ç±»å‹è¿”å›å€¼çš„è£…ç®±åŠ¨ä½œ
             if (returnType.IsValueType)
             {
                 il.Emit(OpCodes.Box, returnType);
@@ -267,10 +267,10 @@ namespace Ea.Emit
 
         #endregion
 
-        #region Ë½ÓĞ°ïÖú·½·¨
+        #region ç§æœ‰å¸®åŠ©æ–¹æ³•
 
         /// <summary>
-        /// ³¢ÊÔ×ª»»ÎªÒıÓÃ
+        /// å°è¯•è½¬æ¢ä¸ºå¼•ç”¨
         /// </summary>
         /// <param name="il"></param>
         /// <param name="type"></param>
@@ -287,7 +287,7 @@ namespace Ea.Emit
         }
 
         /// <summary>
-        /// Èç¹ûÊÇÖµÀàĞÍ£¬¼ÓÉÏ×°Ïä²Ù×÷
+        /// å¦‚æœæ˜¯å€¼ç±»å‹ï¼ŒåŠ ä¸Šè£…ç®±æ“ä½œ
         /// </summary>
         /// <param name="il"></param>
         /// <param name="type"></param>
@@ -300,7 +300,7 @@ namespace Ea.Emit
         }
 
         /// <summary>
-        /// Èç¹ûÊÇÖµÀàĞÍ£¬¼ÓÉÏ²ğÏä²Ù×÷
+        /// å¦‚æœæ˜¯å€¼ç±»å‹ï¼ŒåŠ ä¸Šæ‹†ç®±æ“ä½œ
         /// </summary>
         /// <param name="il"></param>
         /// <param name="type"></param>
@@ -313,7 +313,7 @@ namespace Ea.Emit
         }
 
         /// <summary>
-        /// ¿ìËÙÍÆËÍÕûÊıÖµµ½¼ÆËã¶ÑÕ»ÉÏ
+        /// å¿«é€Ÿæ¨é€æ•´æ•°å€¼åˆ°è®¡ç®—å †æ ˆä¸Š
         /// </summary>
         /// <param name="il"></param>
         /// <param name="value"></param>

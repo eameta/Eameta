@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -108,15 +108,7 @@ namespace Ea.Web.Nav
         /// <param name="writer"></param>
         private void RenderMenuItem(MenuItemInstance menuItemInstance, int level, IMenuRender menuRender, HtmlWriter writer)
         {
-            if (menuItemInstance.HasChild)
-            {
-                writer.AddAttribute(HtmlAttribute.Class, "dir");
-            }
             writer.RenderBeginTag(HtmlTag.Li);
-            if (menuItemInstance.HasChild)
-            {
-                writer.AddAttribute(HtmlAttribute.Class, "dir");
-            }
 
             // <a />
             if (IsDesigningControl)
@@ -172,7 +164,6 @@ namespace Ea.Web.Nav
             if (menuItemInstance.HasChild)
             {
                 writer.AddAttribute(HtmlAttribute.Class, String.Concat("level", level));
-                writer.AddStyleAttribute(HtmlStyle.Display, HtmlStyleValue.NONE);
                 writer.RenderBeginTag(HtmlTag.Ul);
 
                 foreach (MenuItemInstance child in menuItemInstance.Children)

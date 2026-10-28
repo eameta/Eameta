@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -124,13 +124,13 @@ namespace Ea.Web.UI
                 displayInput.InitialValue = GetDisplay(value);
             }
 
-            JsonDictionary options = new JsonDictionary()
-                .Add("valueInput", valueInput.ClientId)
-                .Add("displayInput", displayInput.ClientId)
-                .Add("clearButton", clearButton.ClientId)
-                .Add("popupButton", popupButton.ClientId)
-                .Add("popupUrl", GetPopupUrl(value))
-                .AddIf("postBackOnChange", PostBackOnChange, PostBackOnChange);
+            JsonObject options = new JsonObject()
+                .AddValue("valueInput", valueInput.ClientId)
+                .AddValue("displayInput", displayInput.ClientId)
+                .AddValue("clearButton", clearButton.ClientId)
+                .AddValue("popupButton", popupButton.ClientId)
+                .AddValue("popupUrl", GetPopupUrl(value))
+                .AddValueIf("postBackOnChange", PostBackOnChange, PostBackOnChange);
 
             Script.RegisterAfterJs(new JavascriptBuilder().VarEq(ClientId).Append("new Ea.UI.ValueDisplayPopup.Input(").Append(options).Append(");"));
         }

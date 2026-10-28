@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -137,7 +137,7 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
         /// <param name="value"></param>
-        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonObject json, object value)
+        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonNode json, object value)
         {
             if (Parent == null || Parent.Bentity == null)
             {
@@ -149,7 +149,7 @@ namespace Ea.Web.Data.Appearance.Bentitial
             {
                 jsonArray.Add(bfield.Name);
             }
-            json.As<JsonDictionary>().Add("array", jsonArray);
+            json.AsObject().Add("array", jsonArray);
         }
 
         /// <summary>
@@ -159,10 +159,10 @@ namespace Ea.Web.Data.Appearance.Bentitial
         /// <param name="deserializer"></param>
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
-        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonObject json)
+        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonNode json)
         {
             JsonArray jsonArray;
-            if (!json.As<JsonDictionary>().TryGet("array", out jsonArray))
+            if (!json.AsObject().TryGet("array", out jsonArray))
             {
                 return;
             }

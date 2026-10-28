@@ -5,8 +5,9 @@
 @constructor
 */
 Ea.Data.IslandBatcher = function (island) {
+    const logger = log.getLogger('IslandBatcher');
     // 执行延迟时间
-    var delay = 100,
+    let delay = 100,
         // 同步处理页面地址
         syncUrl = Ea.$['islandSyncUrl'] + '?' + Ea.$['islandParamName'] + '=' + island.id,
         // 待同步的任务，共分为三种：
@@ -18,7 +19,10 @@ Ea.Data.IslandBatcher = function (island) {
         // 已加入同步指令
         syncAdded = false,
         // 正在同步
-        syncing = false;
+        syncing = false,
+        // 当前交互周期的完成登记（用于页面提交前等待交互完成）
+        pendingSync = null,
+        doneSync = null;
 
     /**
     （供客户端调用的）通知指定Edata的指定字段发生改变
@@ -30,9 +34,7 @@ Ea.Data.IslandBatcher = function (island) {
     this.changeByClient = function (entitySn, dataId, fieldName) {
         var dataKey = entitySn + '.' + dataId,
             modifyInstruction = modifyInstructions[dataKey];
-        //#if DEBUG
-        Ea.log('[IslandBatcher] changeByClient edata(' + dataKey + ') in field ' + fieldName + '.');
-        //#endif
+        logger.debug(`changeByClient edata(${dataKey}) in field ${fieldName}.`);
         var edata = island.edataPool.get(entitySn, dataId);
         if (modifyInstruction) {
             modifyInstruction.Values[fieldName] = edata.get(fieldName);
@@ -104,12 +106,33 @@ Ea.Data.IslandBatcher = function (island) {
         addSync();
     };
 
+    // 登记一次交互周期，供页面提交前等待数据岛与服务端的交互完成
+    function beginPendingSync() {
+        if (pendingSync) return;
+
+        pendingSync = new Promise(function (resolve) { doneSync = resolve; });
+        Ea.Data.IslandBatcher.pendingSyncs.push(pendingSync);
+    }
+
+    // 注销交互周期登记
+    function endPendingSync() {
+        if (!pendingSync) return;
+
+        var index = Ea.Data.IslandBatcher.pendingSyncs.indexOf(pendingSync);
+        if (index >= 0) Ea.Data.IslandBatcher.pendingSyncs.splice(index, 1);
+        doneSync();
+        pendingSync = null;
+        doneSync = null;
+    }
+
     // 加入同步指令，为了避免过于频繁同步，采取延时执行的方式。
     // 在延时期间内的所有同步请求，均合并为一次处理。
     function addSync() {
         if (syncAdded) return;
 
         syncAdded = true;
+        // 有未同步指令即视为正在交互，登记到提交前的等待
+        beginPendingSync();
         setTimeout(doSync, delay);
     }
 
@@ -164,15 +187,11 @@ Ea.Data.IslandBatcher = function (island) {
 
     // 执行同步
     function doSync() {
-        //#if DEBUG
-        Ea.log('[IslandBatcher] Do sync.');
-        //#endif
+        logger.debug('[IslandBatcher] Do sync.');
 
         // 当前正在“同步中”时，将本次同步推迟到下一个周期执行
         if (syncing) {
-            //#if DEBUG
-            Ea.log('[IslandBatcher] Delay ' + delay + 'ms.');
-            //#endif
+            logger.debug(`[IslandBatcher] Delay ${delay} ms.`);
             setTimeout(doSync, delay);
             return;
         }
@@ -182,11 +201,9 @@ Ea.Data.IslandBatcher = function (island) {
         // 设置“已加入同步指令”为假，允许继续加入同步指令
         syncAdded = false;
         var postContent = Ea.stringify(buildInstruction());
-        //#if DEBUG
-        Ea.log('[IslandBatcher] Ajax post ' + syncUrl + '.');
-        Ea.log('[IslandBatcher] Ajax content : ' + postContent + '.');
-        //Ea.log(Ea.stringify(syncRange));
-        //#endif
+        logger.debug('[IslandBatcher] Ajax post ' + syncUrl + '.');
+        logger.debug('[IslandBatcher] Ajax content : ' + postContent + '.');
+        //logger.debug(syncRange);
         Ea.api({
             type: 'POST',
             url: syncUrl,
@@ -196,7 +213,7 @@ Ea.Data.IslandBatcher = function (island) {
                 try {
                     island.updateByServer(syncResult);
                 } catch (ex) {
-                    Ea.log('[IslandBatcher] Ajax error onsuccess : ' + ex);
+                    logger.debug('[IslandBatcher] Ajax error onsuccess : ' + ex);
                     syncing = false;
                     //#if DEBUG
                     throw ex;
@@ -206,9 +223,32 @@ Ea.Data.IslandBatcher = function (island) {
             complete: function () {
                 // 设置“同步中”为假，允许发起同步请求
                 syncing = false;
+                // 没有新的待同步指令时，结束本次交互周期登记
+                if (!syncAdded) endPendingSync();
             }
         });
     }
+};
+
+/**
+正在进行的数据岛同步（用于页面提交前等待与服务端的交互完成）
+*/
+Ea.Data.IslandBatcher.pendingSyncs = [];
+
+/**
+是否有数据岛正在与服务端交互
+@return {Boolean} 是否正在交互
+*/
+Ea.Data.IslandBatcher.isSyncing = function () {
+    return Ea.Data.IslandBatcher.pendingSyncs.length > 0;
+};
+
+/**
+等待所有进行中的数据岛同步完成（无同步时立即完成）
+@return {Promise} 全部同步完成后解决
+*/
+Ea.Data.IslandBatcher.waitSyncs = function () {
+    return Promise.all(Ea.Data.IslandBatcher.pendingSyncs.slice());
 };
 
 /*
@@ -217,7 +257,7 @@ $(function () {
        max = 108,
        counter = 0;
    var intervalId = setInterval(function () {
-      Ea.log('Sync ' + new Date());
+      log.debug('Sync ' + new Date());
       dataIslandBatcher.sync(counter % 5, '123', counter % 19);
       if (++counter > max) clearInterval(intervalId);
    }, 10);

@@ -106,6 +106,17 @@ Ea.Data.DynamicTableFieldBfieldInputColumn = $.cls(Ea.Data.DynamicTableBfieldCol
     },
 
     /**
+    指定单元格是否可激活（输入框存在且非只读）
+    @method isActivable
+    @param dataId {String} 数据Id
+    @return {Boolean} 是否可激活
+    */
+    isActivable: function (dataId) {
+        var input = this.find(dataId, 'input');
+        return input.length > 0 && !input.prop('readonly');
+    },
+
+    /**
     设置指定格子的当前值
     */
     setValues: function (dataId, data) {

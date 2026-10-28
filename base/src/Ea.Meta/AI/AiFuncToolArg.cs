@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -99,30 +99,34 @@ public sealed class AiFuncToolArg: SecondaryMetaModelWithCombIdentified
     /// </summary>
     /// <param name="runningContext"></param>
     /// <returns></returns>
-    internal JsonDictionary GetJsonSchema(IRunningContext runningContext)
+    internal JsonObject GetJsonSchema(IRunningContext runningContext)
     {
-        JsonDictionary json = new JsonDictionary();
+        JsonObject json = new JsonObject();
         switch (Type)
         {
             case AiFuncToolArgType.String:
-                json.Add("type", "string");
+            case AiFuncToolArgType.Int64:
+            case AiFuncToolArgType.Decimal:
+                json.AddValue("type", "string");
                 break;
 
-            case AiFuncToolArgType.Integer:
-                json.Add("type", "integer");
+            case AiFuncToolArgType.Int32:
+                json.AddValue("type", "integer");
                 break;
 
             case AiFuncToolArgType.ArrayString:
-                json.Add("type", "array");
-                json.Add("items", new JsonDictionary().Add("type", "string"));
+            case AiFuncToolArgType.ArrayInt64:
+            case AiFuncToolArgType.ArrayDecimal:
+                json.AddValue("type", "array");
+                json.Add("items", new JsonObject().AddValue("type", "string"));
                 break;
 
-            case AiFuncToolArgType.ArrayInteger:
-                json.Add("type", "array");
-                json.Add("items", new JsonDictionary().Add("type", "integer"));
+            case AiFuncToolArgType.ArrayInt32:
+                json.AddValue("type", "array");
+                json.Add("items", new JsonObject().AddValue("type", "integer"));
                 break;
         }
-        json.Add("description", Description);
+        json.AddValue("description", Description);
         return json;
     }
 
@@ -132,10 +136,10 @@ public sealed class AiFuncToolArg: SecondaryMetaModelWithCombIdentified
     /// <param name="runningContext"></param>
     /// <param name="expressionContext"></param>
     /// <param name="parameters"></param>
-    internal void SetExpressionContent(IRunningContext runningContext, ExpressionContext expressionContext, JsonDictionary parameters)
+    internal void SetExpressionContent(IRunningContext runningContext, ExpressionContext expressionContext, JsonObject parameters)
     {
-        JsonObject argJson;
-        if (!parameters.TryGet<JsonObject>(Name, out argJson))
+        JsonNode argJson;
+        if (!parameters.TryGet<JsonNode>(Name, out argJson))
         {
             if (Required)
             {
@@ -147,19 +151,35 @@ public sealed class AiFuncToolArg: SecondaryMetaModelWithCombIdentified
         switch (Type)
         {
             case AiFuncToolArgType.String:
-                expressionContext.Parameters.Set(DataItemResource.GlobalName, (string)argJson.As<JsonValue>().Value);
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, (string)argJson.AsValue().Value);
                 break;
 
-            case AiFuncToolArgType.Integer:
-                expressionContext.Parameters.Set(DataItemResource.GlobalName, Convert.ToInt64(argJson.As<JsonValue>().Value));
+            case AiFuncToolArgType.Int32:
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, Convert.ToInt32(argJson.AsValue().Value));
+                break;
+
+            case AiFuncToolArgType.Int64:
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, Convert.ToInt64(argJson.AsValue().Value));
+                break;
+
+            case AiFuncToolArgType.Decimal:
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, Convert.ToDecimal(argJson.AsValue().Value));
                 break;
 
             case AiFuncToolArgType.ArrayString:
-                expressionContext.Parameters.Set(DataItemResource.GlobalName, argJson.As<JsonArray>().GetValues<string>());
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, argJson.AsArray().GetValues<string>());
                 break;
 
-            case AiFuncToolArgType.ArrayInteger:
-                expressionContext.Parameters.Set(DataItemResource.GlobalName, argJson.As<JsonArray>().GetValues<long>());
+            case AiFuncToolArgType.ArrayInt32:
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, argJson.AsArray().GetValues<int>());
+                break;
+
+            case AiFuncToolArgType.ArrayInt64:
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, argJson.AsArray().GetValues<long>());
+                break;
+
+            case AiFuncToolArgType.ArrayDecimal:
+                expressionContext.Parameters.Set(DataItemResource.GlobalName, argJson.AsArray().GetValues<decimal>());
                 break;
 
             default:
@@ -181,16 +201,32 @@ public sealed class AiFuncToolArg: SecondaryMetaModelWithCombIdentified
                 DataItemResource = DataItemResource.Create<string>(false, Parent.Id, Name);
                 break;
 
-            case AiFuncToolArgType.Integer:
+            case AiFuncToolArgType.Int32:
+                DataItemResource = DataItemResource.Create<int>(false, Parent.Id, Name);
+                break;
+
+            case AiFuncToolArgType.Int64:
                 DataItemResource = DataItemResource.Create<long>(false, Parent.Id, Name);
+                break;
+
+            case AiFuncToolArgType.Decimal:
+                DataItemResource = DataItemResource.Create<decimal>(false, Parent.Id, Name);
                 break;
 
             case AiFuncToolArgType.ArrayString:
                 DataItemResource = DataItemResource.Create<string[]>(false, Parent.Id, Name);
                 break;
 
-            case AiFuncToolArgType.ArrayInteger:
+            case AiFuncToolArgType.ArrayInt32:
+                DataItemResource = DataItemResource.Create<int[]>(false, Parent.Id, Name);
+                break;
+
+            case AiFuncToolArgType.ArrayInt64:
                 DataItemResource = DataItemResource.Create<long[]>(false, Parent.Id, Name);
+                break;
+
+            case AiFuncToolArgType.ArrayDecimal:
+                DataItemResource = DataItemResource.Create<decimal[]>(false, Parent.Id, Name);
                 break;
 
             default:

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -120,13 +120,13 @@ namespace Ea.Extensive
             AddAddinFiles(addinFileNames, Directory.GetFiles(baseDirectory, "*.exe", SearchOption.TopDirectoryOnly), true);
             foreach (AddinSourceProperty directoryProperty in addinDirectoryProperties)
             {
-                if (!Directory.Exists(directoryProperty.Directory))
+                if (!Directory.Exists(directoryProperty.GetDirectoryFullPath()))
                 {
                     continue;
                 }
 
-                AddAddinFiles(addinFileNames, Directory.GetFiles(directoryProperty.Directory, "*.dll", SearchOption.TopDirectoryOnly), false);
-                AddAddinFiles(addinFileNames, Directory.GetFiles(directoryProperty.Directory, "*.exe", SearchOption.TopDirectoryOnly), false);
+                AddAddinFiles(addinFileNames, Directory.GetFiles(directoryProperty.GetDirectoryFullPath(), "*.dll", SearchOption.TopDirectoryOnly), false);
+                AddAddinFiles(addinFileNames, Directory.GetFiles(directoryProperty.GetDirectoryFullPath(), "*.exe", SearchOption.TopDirectoryOnly), false);
             }
 
             Dictionary<Comb, Addin> addins = new Dictionary<Comb, Addin>();
@@ -163,7 +163,15 @@ namespace Ea.Extensive
                 catch (Exception ex)
                 {
                     // 记录其它加载错误
-                    Logger.Error($"Detect addin \"{addinFile.Key}\" error.", ex);
+                    if (addinFile.Key.StartsWith("Ea.", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        Logger.Error($"Detect addin \"{addinFile.Key}\" error.", ex);
+                    }
+                    else
+                    {
+                        // 忽略对于非Ea.程序集的加载错误
+                        Logger.Info($"Ignore addin \"{addinFile.Key}\".", ex);
+                    }
                 }
             }
 
@@ -223,7 +231,7 @@ namespace Ea.Extensive
             AddinSourceProperty[] addinSourceProperties = (AddinSourceProperty[]) AppDomain.CurrentDomain.GetData(KEY_OF_DIRECTORY_PROPERTIES);
             foreach (AddinSourceProperty addinSourceProperty in addinSourceProperties)
             {
-                string addinPath = Path.Combine(addinSourceProperty.Directory, name.Name + ".dll");
+                string addinPath = Path.Combine(addinSourceProperty.GetDirectoryFullPath(), name.Name + ".dll");
                 if (File.Exists(addinPath))
                 {
                     // 其次从插件目录中加载

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Text;
 namespace Ea.Text
 {
     /// <summary>
-    /// Url友好的BASE64编码，部分符号替换为适合Url的符号
+    /// Url友好的BASE64编码，部分符号替换为适合Url的符号（Base64含有+/=，Base64UrlSafe含有-_没有填充符=）
     /// </summary>
     public static class Base64UrlSafe
     {

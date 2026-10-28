@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,13 +24,13 @@ using System.Reflection;
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// ¿Ø¼ş»ùÀà
+    /// æ§ä»¶åŸºç±»
     /// </summary>
     public class Control : SecondaryMetaModel, IDesignIdControl
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        #region ³£Á¿¶¨Òå
+        #region å¸¸é‡å®šä¹‰
 
         /// <summary>
         /// 
@@ -44,6 +44,20 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         public const char CLIENT_ID_SPLITTER = '_';
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string CLIENT_ID_SPLITTER_STR = "_";
+
+        /// <summary>
+        /// æ§ä»¶æ ‘æœ€å¤§å±‚çº§ï¼ˆè¶…è¿‡åˆ™è®¤ä¸ºæ§ä»¶æ ‘å·²å¼‚å¸¸ï¼Œå¯èƒ½æ˜¯å¾ªç¯å¼•ç”¨ï¼‰
+        /// </summary>
+        internal const int MAX_CONTROL_HIERARCHY_DEPTH = 256;
+
+        /// <summary>
+        /// å¸ƒå±€ç‰‡æ®µå¼•ç”¨é“¾æœ€å¤§å±‚çº§ï¼ˆè¶…è¿‡åˆ™è®¤ä¸ºå¼•ç”¨é“¾å·²å¼‚å¸¸ï¼Œå¯èƒ½æ˜¯å¾ªç¯å¼•ç”¨ï¼‰
+        /// </summary>
+        internal const int MAX_PRESENCE_REFERENCING_DEPTH = 32;
 
         #endregion
 
@@ -67,40 +81,40 @@ namespace Ea.Web.UI
         private Expression visibleCondition;
 
         private readonly DataResourceCreatingType dataResourceCreatingType = DataResourceCreatingType.None;
-        // Ç°ÖÃÊı¾İÔ´
+        // å‰ç½®æ•°æ®æº
         private ControlDataSources preDataSources;
-        // ºóÖÃÊı¾İÔ´
+        // åç½®æ•°æ®æº
         private ControlDataSources dataSources;
         private DataResource dataResource;
         private DataContext dataContext;
         private bool dataContextIsInitializing;
         private DataContext initializingDataContext;
-        private Exception dataContextInitializingException; // ³õÊ¼»¯ÆÚ¼ä·¢ÉúµÄÒì³£
+        private Exception dataContextInitializingException; // åˆå§‹åŒ–æœŸé—´å‘ç”Ÿçš„å¼‚å¸¸
         private Comb dataContextLocalTimestamp;
-        // ·ÀÖ¹ËÀÑ­»·
+        // é˜²æ­¢æ­»å¾ªç¯
         private bool dataContextIsCreating;
-        // Ëø¶¨Êı¾İÉÏÏÂÎÄ£¬·ÀÖ¹ÔÚ´íÎóµÄ½×¶ÎÊ¹ÓÃ¡£
-        // Éè¼ÆÊ±È«³ÌËø¶¨Êı¾İÉÏÏÂÎÄ£¬ÔÚÔËĞĞÊ±µÄÇ°ÆÚ½×¶ÎÒ²Ëø¶¨Êı¾İÉÏÏÂÎÄ£¬²»ÔÊĞíÊ¹ÓÃ¡£
+        // é”å®šæ•°æ®ä¸Šä¸‹æ–‡ï¼Œé˜²æ­¢åœ¨é”™è¯¯çš„é˜¶æ®µä½¿ç”¨ã€‚
+        // è®¾è®¡æ—¶å…¨ç¨‹é”å®šæ•°æ®ä¸Šä¸‹æ–‡ï¼Œåœ¨è¿è¡Œæ—¶çš„å‰æœŸé˜¶æ®µä¹Ÿé”å®šæ•°æ®ä¸Šä¸‹æ–‡ï¼Œä¸å…è®¸ä½¿ç”¨ã€‚
         private bool dataContextLocked = true;
-        // ÊÇ·ñÒÑ´¥·¢Êı¾İÉÏÏÂÎÄµÄÊ×´ÎÊ¹ÓÃÊÂ¼ş
+        // æ˜¯å¦å·²è§¦å‘æ•°æ®ä¸Šä¸‹æ–‡çš„é¦–æ¬¡ä½¿ç”¨äº‹ä»¶
         private bool dataContextFirstUsingInvoked;
 
         private ControlScriptManager script;
-        // ¿Ø¼şÉèÖÃĞÅÏ¢£¬¾ßÓĞÉÏÏÂ¼¶¼Ì³Ğ¹ØÏµ
+        // æ§ä»¶è®¾ç½®ä¿¡æ¯ï¼Œå…·æœ‰ä¸Šä¸‹çº§ç»§æ‰¿å…³ç³»
         private ControlOptionsCollection controlOptionsCollection;
-        // Éè¼ÆÀà
+        // è®¾è®¡ç±»
         private Comb designId;
         private string designTitle;
         private bool isDesigningControl;
         private bool isDesignable;
         private Presence declearingPresence;
-        // Éè¼ÆÊ±±ÜÃâ²éÕÒPage¶øÌØ±ğÉè¶¨µÄÔËĞĞÉÏÏÂÎÄ£¬»òÕßÔÚÒ³Ãæ´´½¨µ«Î´ÔËĞĞÊ±Ê¹ÓÃ
+        // è®¾è®¡æ—¶é¿å…æŸ¥æ‰¾Pageè€Œç‰¹åˆ«è®¾å®šçš„è¿è¡Œä¸Šä¸‹æ–‡ï¼Œæˆ–è€…åœ¨é¡µé¢åˆ›å»ºä½†æœªè¿è¡Œæ—¶ä½¿ç”¨
         protected IRunningContext designingRunningContext;
         protected int designingRunningContextCounter;
 
         private string nameInLog;
 
-        #region ¾²Ì¬¹¹Ôìº¯Êı
+        #region é™æ€æ„é€ å‡½æ•°
 
         /// <summary>
         /// 
@@ -160,17 +174,24 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¸¸¿Ø¼ş
+        /// çˆ¶æ§ä»¶
         /// </summary>
         [XmlIgnore]
         public Control Parent
         {
             get { return parentControl; }
-            internal set { parentControl = value; }
+            internal set
+            {
+                if (value != null)
+                {
+                    EnsureNoCircularInsert(value, this);
+                }
+                parentControl = value;
+            }
         }
 
         /// <summary>
-        /// ËùÊôÒ³Ãæ
+        /// æ‰€å±é¡µé¢
         /// </summary>
         [XmlIgnore]
         internal Page Page
@@ -194,7 +215,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃµ±Ç°¿Ø¼şµÄËùÊôPage¸øÄ¿±ê¿Ø¼ş£¬ÓÃÓÚ¿Ø¼şÉè¼ÆÊ±²»¼ÓÈë¿Ø¼şÊ÷£¬µ«ÓµÓĞËùÊôÒ³ÃæµÄÇé¿ö
+        /// è®¾ç½®å½“å‰æ§ä»¶çš„æ‰€å±Pageç»™ç›®æ ‡æ§ä»¶ï¼Œç”¨äºæ§ä»¶è®¾è®¡æ—¶ä¸åŠ å…¥æ§ä»¶æ ‘ï¼Œä½†æ‹¥æœ‰æ‰€å±é¡µé¢çš„æƒ…å†µ
         /// </summary>
         /// <param name="target"></param>
         public void SetPageTo(Control target)
@@ -204,7 +225,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// È·±£»ñÈ¡ËùÊôÒ³Ãæ£¬Îª¿ÕÊ±Å×³öÒì³£
+        /// ç¡®ä¿è·å–æ‰€å±é¡µé¢ï¼Œä¸ºç©ºæ—¶æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <returns></returns>
         private Page EnsurePage()
@@ -212,14 +233,14 @@ namespace Ea.Web.UI
             Page p = Page;
             if (p == null)
             {
-                // ±¾Òì³£Ó¦¸Ã´Ó´úÂë½Ç¶È±ÜÃâ
+                // æœ¬å¼‚å¸¸åº”è¯¥ä»ä»£ç è§’åº¦é¿å…
                 throw new CodeException(Formatter.String(Resources.Ex_Ea_Web_UI_Control_PageIsNull, GetType().Name));
             }
             return p;
         }
 
         /// <summary>
-        /// ÈÕÖ¾ÖĞÊ¹ÓÃµÄ¿Ø¼şÃû×Ö
+        /// æ—¥å¿—ä¸­ä½¿ç”¨çš„æ§ä»¶åå­—
         /// </summary>
         private string NameInLog
         {
@@ -236,7 +257,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÑéÖ¤Òì³£¹ÜÀíÆ÷
+        /// éªŒè¯å¼‚å¸¸ç®¡ç†å™¨
         /// </summary>
         [XmlIgnore]
         public ControlValidatingExceptionManager ValidatingExceptionManager
@@ -245,7 +266,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ò³ÃæÊÇ·ñÎª»Ø·¢×´Ì¬
+        /// é¡µé¢æ˜¯å¦ä¸ºå›å‘çŠ¶æ€
         /// </summary>
         protected virtual bool IsPostBack
         {
@@ -253,7 +274,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ä£Ì¬´°¿Ú±êÖ¾
+        /// æ¨¡æ€çª—å£æ ‡å¿—
         /// </summary>
         protected bool ModalFlag
         {
@@ -261,7 +282,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ò³Ãæ±êÌâ
+        /// é¡µé¢æ ‡é¢˜
         /// </summary>
         protected string PageTitle
         {
@@ -270,7 +291,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ò³Ãæ¸±±êÌâ
+        /// é¡µé¢å‰¯æ ‡é¢˜
         /// </summary>
         protected string PageSubtitle
         {
@@ -279,7 +300,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼şµ±Ç°Ëù´¦µÄÉúÃüÆÚ½×¶Î
+        /// æ§ä»¶å½“å‰æ‰€å¤„çš„ç”Ÿå‘½æœŸé˜¶æ®µ
         /// </summary>
         [XmlIgnore]
         public ControlLifePeriod LifePeriod
@@ -339,7 +360,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃÉè¼ÆÊ±ÔËĞĞÉÏÏÂÎÄ£¬½öÉè¼ÆÊ±Ê¹ÓÃ£¬Ò»°ã¶Ô¸ù¿Ø¼şµ÷ÓÃ±¾·½·¨£¨ÒòÎª¿Ø¼şµÄºÜ¶à·½·¨¶¼ÊÇµİ¹éÏòÉÏµÄ£©
+        /// è®¾ç½®è®¾è®¡æ—¶è¿è¡Œä¸Šä¸‹æ–‡ï¼Œä»…è®¾è®¡æ—¶ä½¿ç”¨ï¼Œä¸€èˆ¬å¯¹æ ¹æ§ä»¶è°ƒç”¨æœ¬æ–¹æ³•ï¼ˆå› ä¸ºæ§ä»¶çš„å¾ˆå¤šæ–¹æ³•éƒ½æ˜¯é€’å½’å‘ä¸Šçš„ï¼‰
         /// </summary>
         /// <param name="value"></param>
         public void SetDesiningRunningContext(IRunningContext value)
@@ -350,7 +371,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// È¡Ïû¿Ø¼şµÄÉè¼ÆÊ±ÔËĞĞÉÏÏÂÎÄÉèÖÃ
+        /// å–æ¶ˆæ§ä»¶çš„è®¾è®¡æ—¶è¿è¡Œä¸Šä¸‹æ–‡è®¾ç½®
         /// </summary>
         /// <param name="invoker"></param>
         public void UnsetDesiningRunningContext(string invoker)
@@ -363,7 +384,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃÉè¼ÆÊ±ÔËĞĞÉÏÏÂÎÄ£¬Ö´ĞĞ¶¯×÷£¬È»ºóÈ¡ÏûÉè¼ÆÊ±ÉÏÏÂÎÄÉèÖÃ
+        /// è®¾ç½®è®¾è®¡æ—¶è¿è¡Œä¸Šä¸‹æ–‡ï¼Œæ‰§è¡ŒåŠ¨ä½œï¼Œç„¶åå–æ¶ˆè®¾è®¡æ—¶ä¸Šä¸‹æ–‡è®¾ç½®
         /// </summary>
         /// <param name="rc"></param>
         /// <param name="action"></param>
@@ -382,7 +403,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Êı¾İµº
+        /// æ•°æ®å²›
         /// </summary>
         public IDataIsland DataIsland
         {
@@ -509,7 +530,7 @@ namespace Ea.Web.UI
             return Service<IEntityService>().Configurator.Get(entitySn);
         }
 
-        #region ×ÊÔ´°ïÖú·½·¨
+        #region èµ„æºå¸®åŠ©æ–¹æ³•
 
         /// <summary>
         /// 
@@ -639,10 +660,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ±êÊ¶Ïà¹ØÊôĞÔºÍ·½·¨
+        #region æ ‡è¯†ç›¸å…³å±æ€§å’Œæ–¹æ³•
 
         /// <summary>
-        /// µ±Ç°¿Ø¼şÎªÃüÃûÈİÆ÷
+        /// å½“å‰æ§ä»¶ä¸ºå‘½åå®¹å™¨
         /// </summary>
         [XmlIgnore]
         public bool IsNamingContainer
@@ -651,7 +672,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÃüÃûÈİÆ÷£¨¼´Îªµ±Ç°¿Ø¼şÃüÃûµÄÈİÆ÷¿Ø¼ş£©
+        /// å‘½åå®¹å™¨ï¼ˆå³ä¸ºå½“å‰æ§ä»¶å‘½åçš„å®¹å™¨æ§ä»¶ï¼‰
         /// </summary>
         private Control NamingContainer
         {
@@ -675,7 +696,7 @@ namespace Ea.Web.UI
             string name = nameIndex < UsualNames.Length ? UsualNames[nameIndex] : nameIndex.ToString(CultureInfo.InvariantCulture);
             nameIndex++;
 
-            // Ã»ÓĞÃüÃûÈİÆ÷Ê±£¬¿Ø¼şÎª¶¥¼¶¿Ø¼ş£¬Ó¦Ôö¼Ó×ÖÄ¸Ç°×º£¬ÒÔ·ûºÏjavascriptÓï·¨¹æÔò
+            // æ²¡æœ‰å‘½åå®¹å™¨æ—¶ï¼Œæ§ä»¶ä¸ºé¡¶çº§æ§ä»¶ï¼Œåº”å¢åŠ å­—æ¯å‰ç¼€ï¼Œä»¥ç¬¦åˆjavascriptè¯­æ³•è§„åˆ™
             name = (NamingContainer == null) ? "c" + name : name;
 
             RegisterAllocatedNamingControl(name, control);
@@ -694,7 +715,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼ş±¾µØ±êÊ¶£¨¼´ÓÉÃüÃûÈİÆ÷·ÖÅäµÄ±êÊ¶£©
+        /// æ§ä»¶æœ¬åœ°æ ‡è¯†ï¼ˆå³ç”±å‘½åå®¹å™¨åˆ†é…çš„æ ‡è¯†ï¼‰
         /// </summary>
         private string Id
         {
@@ -706,7 +727,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// È·±£¿Ø¼şÒÑ·ÖÅä±¾µØ±êÊ¶£¨µ±¿Ø¼ş¼ÓÈë£©
+        /// ç¡®ä¿æ§ä»¶å·²åˆ†é…æœ¬åœ°æ ‡è¯†ï¼ˆå½“æ§ä»¶åŠ å…¥ï¼‰
         /// </summary>
         private void EnsureId()
         {
@@ -809,7 +830,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÇ·ñÏÔÊ¾¿Í»§¶Ë±êÊ¶
+        /// æ˜¯å¦æ˜¾ç¤ºå®¢æˆ·ç«¯æ ‡è¯†
         /// </summary>
         [XmlIgnoreValue(false)]
         public virtual bool IsShowClientId
@@ -839,7 +860,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// µİ¹éÇå³ıÈ«¾ÖÎ¨Ò»±êÊ¶»º´æ£¨°üÀ¨·şÎñÆ÷¶Ë±êÊ¶£¬¿Í»§¶Ë±êÊ¶ÒÔ¼°·şÎñÆ÷¶Ë±êÊ¶Ç°×º£©
+        /// é€’å½’æ¸…é™¤å…¨å±€å”¯ä¸€æ ‡è¯†ç¼“å­˜ï¼ˆåŒ…æ‹¬æœåŠ¡å™¨ç«¯æ ‡è¯†ï¼Œå®¢æˆ·ç«¯æ ‡è¯†ä»¥åŠæœåŠ¡å™¨ç«¯æ ‡è¯†å‰ç¼€ï¼‰
         /// </summary>
         internal void ClearCachedUniqueIdRecursive()
         {
@@ -856,7 +877,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Çå³ı±¾µØ±êÊ¶£¨Çå³ıÃüÃûÈİÆ÷¡¢»º´æµÄ±¾µØ±êÊ¶¡¢ËùÊôÒ³Ãæ£©£¬ÔÚ¿Ø¼şÉ¾³ıÊ±µ÷ÓÃ
+        /// æ¸…é™¤æœ¬åœ°æ ‡è¯†ï¼ˆæ¸…é™¤å‘½åå®¹å™¨ã€ç¼“å­˜çš„æœ¬åœ°æ ‡è¯†ã€æ‰€å±é¡µé¢ï¼‰ï¼Œåœ¨æ§ä»¶åˆ é™¤æ—¶è°ƒç”¨
         /// </summary>
         private void ClearIdRecursive()
         {
@@ -870,7 +891,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Çå³ı²¢ÖØĞÂ»ñµÃ·ÖÅä±¾µØ±êÊ¶£¨Çå³ıÃüÃûÈİÆ÷¡¢»º´æµÄ±¾µØ±êÊ¶¡¢ËùÊôÒ³Ãæ£©£¬ÔÚ¿Ø¼ş¼ÓÈëÊ±µ÷ÓÃ
+        /// æ¸…é™¤å¹¶é‡æ–°è·å¾—åˆ†é…æœ¬åœ°æ ‡è¯†ï¼ˆæ¸…é™¤å‘½åå®¹å™¨ã€ç¼“å­˜çš„æœ¬åœ°æ ‡è¯†ã€æ‰€å±é¡µé¢ï¼‰ï¼Œåœ¨æ§ä»¶åŠ å…¥æ—¶è°ƒç”¨
         /// </summary>
         /// <param name="newPage"></param>
         private void ClearAndEnsureIdRecursive(Page newPage)
@@ -886,7 +907,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Çå³ıÃüÃûÈİÆ÷
+        /// æ¸…é™¤å‘½åå®¹å™¨
         /// </summary>
         internal void ClearNamingContainer()
         {
@@ -908,7 +929,7 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region Êı¾İ×ÊÔ´
+        #region æ•°æ®èµ„æº
 
         /// <summary>
         /// 
@@ -941,7 +962,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »ñÈ¡»ò´´½¨Êı¾İÉÏÏÂÎÄ×ÊÔ´
+        /// è·å–æˆ–åˆ›å»ºæ•°æ®ä¸Šä¸‹æ–‡èµ„æº
         /// </summary>
         /// <returns></returns>
         private DataResource GetOrCreateDataResource()
@@ -953,8 +974,8 @@ namespace Ea.Web.UI
                 parentDataResource = null;
                 if (DeclearingSnippetPresenceKey != null)
                 {
-                    // ×Ô¶¨Òå¿Ø¼ş²¼¾Ö¸ù
-                    // ÕâÀïÈ¥µô£¬ÒÑÔÚDataResourceInitialize·½·¨ÖĞ´¦Àí
+                    // è‡ªå®šä¹‰æ§ä»¶å¸ƒå±€æ ¹
+                    // è¿™é‡Œå»æ‰ï¼Œå·²åœ¨DataResourceInitializeæ–¹æ³•ä¸­å¤„ç†
                     /*
                     SnippetPresence snippet = (SnippetPresence)DeclearingSnippetPresenceKey.Get(RunningContext);
                     DataResource snippetDataResource = new DataResource(DesignId, null, DataResourceCreatingType.Inherit);
@@ -965,7 +986,7 @@ namespace Ea.Web.UI
                 }
                 else if (Responder != null)
                 {
-                    // Ò³Ãæ²¼¾Ö¸ù
+                    // é¡µé¢å¸ƒå±€æ ¹
                     parentDataResource = ResponderExtension.DataResource;
                     current = new DataResource(DesignId, parentDataResource, DataResourceCreatingType.Inherit);
                 }
@@ -976,24 +997,24 @@ namespace Ea.Web.UI
             }
             else
             {
-                // ÓĞÉÏ¼¶¿Ø¼şÊ±£¬¸ù¾İÉÏ¼¶¿Ø¼şÊı¾İ×ÊÔ´À´Éú³É±¾¼¶Êı¾İ×ÊÔ´
+                // æœ‰ä¸Šçº§æ§ä»¶æ—¶ï¼Œæ ¹æ®ä¸Šçº§æ§ä»¶æ•°æ®èµ„æºæ¥ç”Ÿæˆæœ¬çº§æ•°æ®èµ„æº
                 parentDataResource = Parent.DataResource;
                 if (DataResourceCreatingType == DataResourceCreatingType.None)
                 {
                     if (ReferencingPresenceKey != null)
                     {
-                        // µ±ÒıÓÃÆ¬¶Î²¼¾ÖÊ±£¬¿ÉÄÜĞèÒªÊı¾İ×ÊÔ´Ó³Éä£¬ËùÒÔĞÂ½¨ĞÂµÄÊı¾İ×ÊÔ´
-                        // µ÷ÕûÎª¼Ì³Ğ·½Ê½£¬·ñÔòÊı¾İÉÏÏÂÎÄ¸ù±¾²»»áĞÂ½¨£¨¶øÊÇÖ±½Ó·µ»ØÉÏ¼¶Êı¾İÉÏÏÂÎÄ£¬ÕâÊÇ²»¶ÔµÄ£©
+                        // å½“å¼•ç”¨ç‰‡æ®µå¸ƒå±€æ—¶ï¼Œå¯èƒ½éœ€è¦æ•°æ®èµ„æºæ˜ å°„ï¼Œæ‰€ä»¥æ–°å»ºæ–°çš„æ•°æ®èµ„æº
+                        // è°ƒæ•´ä¸ºç»§æ‰¿æ–¹å¼ï¼Œå¦åˆ™æ•°æ®ä¸Šä¸‹æ–‡æ ¹æœ¬ä¸ä¼šæ–°å»ºï¼ˆè€Œæ˜¯ç›´æ¥è¿”å›ä¸Šçº§æ•°æ®ä¸Šä¸‹æ–‡ï¼Œè¿™æ˜¯ä¸å¯¹çš„ï¼‰
                         current = new DataResource(DesignId, null, DataResourceCreatingType.Inherit, DataResourceMapping);
                     }
                     else if (DeclearingSnippetPresenceKey != null)
                     {
-                        // ²¼¾ÖÆ¬¶Î×ÔÉí
+                        // å¸ƒå±€ç‰‡æ®µè‡ªèº«
                         current = new DataResource(DesignId, null, DataResourceCreatingType.Inherit);
                     }
                     else if (PreDataSourcesEnable || DataSourcesEnable)
                     {
-                        // ÓĞÇ°ÖÃÊı¾İÔ´»òºóÖÃÊı¾İÔ´Ê±
+                        // æœ‰å‰ç½®æ•°æ®æºæˆ–åç½®æ•°æ®æºæ—¶
                         current = new DataResource(DesignId, null, DataResourceCreatingType.Inherit);
                     }
                     else
@@ -1029,13 +1050,13 @@ namespace Ea.Web.UI
         {
             if (ReferencingPresenceKey != null)
             {
-                // ÒıÓÃ²¼¾ÖÆ¬¶Î
+                // å¼•ç”¨å¸ƒå±€ç‰‡æ®µ
                 SnippetPresence snippetPresence = (SnippetPresence)ReferencingPresenceKey.Get(RunningContext);
                 snippetPresence.DataResourceDeclaration.AddToResource(RunningContext, current);
             }
             else if (DeclearingSnippetPresenceKey != null)
             {
-                // ²¼¾ÖÆ¬¶Î×ÔÉíµÄÊı¾İ×ÊÔ´
+                // å¸ƒå±€ç‰‡æ®µè‡ªèº«çš„æ•°æ®èµ„æº
                 SnippetPresence snippetPresence = (SnippetPresence)DeclearingSnippetPresenceKey.Get(RunningContext);
                 snippetPresence.DataResourceDeclaration.AddToResource(RunningContext, current);
             }
@@ -1050,7 +1071,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÇ·ñÓµÓĞÖ¸¶¨Êı¾İ×ÊÔ´
+        /// æ˜¯å¦æ‹¥æœ‰æŒ‡å®šæ•°æ®èµ„æº
         /// </summary>
         /// <param name="resourceId"></param>
         protected bool IsOwnDataResource(Comb resourceId)
@@ -1059,7 +1080,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÆôÓÃ¿Ø¼şÇ°ÖÃÊı¾İÔ´£¨Íâ²¿Êı¾İÔ´£©
+        /// å¯ç”¨æ§ä»¶å‰ç½®æ•°æ®æºï¼ˆå¤–éƒ¨æ•°æ®æºï¼‰
         /// </summary>
         [AdvancedProperty]
         [PropertyDesigner(InstantSaving = true)]
@@ -1071,7 +1092,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ç°ÖÃÊı¾İÔ´
+        /// å‰ç½®æ•°æ®æº
         /// </summary>
         [AdvancedProperty]
         public ControlDataSources PreDataSources
@@ -1093,7 +1114,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÆôÓÃ¿Ø¼şºóÖÃÊı¾İÔ´£¨Íâ²¿Êı¾İÔ´£©
+        /// å¯ç”¨æ§ä»¶åç½®æ•°æ®æºï¼ˆå¤–éƒ¨æ•°æ®æºï¼‰
         /// </summary>
         [AdvancedProperty]
         [PropertyDesigner(InstantSaving = true)]
@@ -1127,10 +1148,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region Êı¾İÉÏÏÂÎÄ
+        #region æ•°æ®ä¸Šä¸‹æ–‡
 
         /// <summary>
-        /// Êı¾İÉÏÏÂÎÄÊÇ·ñËø¶¨
+        /// æ•°æ®ä¸Šä¸‹æ–‡æ˜¯å¦é”å®š
         /// </summary>
         /// <returns></returns>
         private bool IsDataContextLocked()
@@ -1139,17 +1160,17 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Êı¾İÉÏÏÂÎÄ
+        /// æ•°æ®ä¸Šä¸‹æ–‡
         /// </summary>
         [XmlIgnore]
         public DataContext DataContext
         {
             get
             {
-                // Êı¾İÉÏÏÂÎÄËø¶¨£¬²»ÔÊĞíµ÷ÓÃ
+                // æ•°æ®ä¸Šä¸‹æ–‡é”å®šï¼Œä¸å…è®¸è°ƒç”¨
                 if (IsDataContextLocked())
                 {
-                    // Êı¾İÉÏÏÂÎÄ´¦ÓÚËø¶¨×´Ì¬£¬Çë¼ì²é²¢ÒÆ³ı´úÂëÖĞµÄ´íÎóµ÷ÓÃ£¡
+                    // æ•°æ®ä¸Šä¸‹æ–‡å¤„äºé”å®šçŠ¶æ€ï¼Œè¯·æ£€æŸ¥å¹¶ç§»é™¤ä»£ç ä¸­çš„é”™è¯¯è°ƒç”¨ï¼
                     throw new CodeException(String.Format("DataContext is locked, please check code error(Type = {0}).", GetType()));
                 }
                 return EnsureGetDataContext();
@@ -1157,14 +1178,14 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// È·±£Êı¾İÉÏÏÂÎÄ
+        /// ç¡®ä¿æ•°æ®ä¸Šä¸‹æ–‡
         /// </summary>
         private DataContext EnsureGetDataContext()
         {
-            // Éè¼ÆÊ±²»ÔÊĞíÊ¹ÓÃÊı¾İÉÏÏÂÎÄ
+            // è®¾è®¡æ—¶ä¸å…è®¸ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡
             if (IsDesigningControl)
             {
-                // Éè¼ÆÊ±²»ÔÊĞíÊ¹ÓÃÊı¾İÉÏÏÂÎÄ£¬Çë¼ì²é²¢ÒÆ³ı´úÂëÖĞµÄ´íÎóµ÷ÓÃ£¡
+                // è®¾è®¡æ—¶ä¸å…è®¸ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡ï¼Œè¯·æ£€æŸ¥å¹¶ç§»é™¤ä»£ç ä¸­çš„é”™è¯¯è°ƒç”¨ï¼
                 throw new CodeException(String.Format("Can't use DataContext on designing(Type = {0}).", GetType()));
             }
 
@@ -1197,7 +1218,7 @@ namespace Ea.Web.UI
             }
         }
 
-        #region Êı¾İÉÏÏÂÎÄÊ§Ğ§
+        #region æ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆ
 
         /// <summary>
         /// 
@@ -1210,7 +1231,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃµ±Ç°Êı¾İÉÏÏÂÎÄÊ§Ğ§
+        /// è®©å½“å‰æ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆ
         /// </summary>
         protected void DirtyDataContext()
         {
@@ -1224,7 +1245,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃÖ¸¶¨Êı¾İÏîËùÔÚµÄÊı¾İÉÏÏÂÎÄÊ§Ğ§
+        /// è®©æŒ‡å®šæ•°æ®é¡¹æ‰€åœ¨çš„æ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆ
         /// </summary>
         protected void DirtyDataContext<T>()
         {
@@ -1233,7 +1254,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃÖ¸¶¨Êı¾İÏîËùÔÚµÄÊı¾İÉÏÏÂÎÄÊ§Ğ§
+        /// è®©æŒ‡å®šæ•°æ®é¡¹æ‰€åœ¨çš„æ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆ
         /// </summary>
         /// <param name="dataType"></param>
         protected void DirtyDataContext(Type dataType)
@@ -1244,7 +1265,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃÖ¸¶¨Êı¾İÏîËùÔÚµÄÊı¾İÉÏÏÂÎÄÊ§Ğ§
+        /// è®©æŒ‡å®šæ•°æ®é¡¹æ‰€åœ¨çš„æ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆ
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="itemKey"></param>
@@ -1258,7 +1279,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃÖ¸¶¨Êı¾İÏîËùÔÚµÄÊı¾İÉÏÏÂÎÄÊ§Ğ§
+        /// è®©æŒ‡å®šæ•°æ®é¡¹æ‰€åœ¨çš„æ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆ
         /// </summary>
         /// <param name="dataType"></param>
         /// <param name="itemKey"></param>
@@ -1270,7 +1291,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ×·ËİÊı¾İËùÊôµÄÊı¾İ×ÊÔ´±êÊ¶
+        /// è¿½æº¯æ•°æ®æ‰€å±çš„æ•°æ®èµ„æºæ ‡è¯†
         /// </summary>
         /// <param name="dataType"></param>
         /// <param name="itemKey"></param>
@@ -1278,14 +1299,14 @@ namespace Ea.Web.UI
         public Comb TraceBackDataResourceId(Type dataType, string itemKey)
         {
             Comb resourceOwnerId = DataResource.Items.GetOwnerId(dataType, itemKey);
-            // ÏòÉÏÕÒµ½×ÊÔ´ËùÔÚµÄ¿Ø¼ş
+            // å‘ä¸Šæ‰¾åˆ°èµ„æºæ‰€åœ¨çš„æ§ä»¶
             Control control = this;
             while(control.DataResource.OwnerId != resourceOwnerId)
             {
                 control = control.Parent;
                 if (control == null)
                 {
-                    // ²»Ì«¿ÉÄÜÕÒ²»µ½£¬Ò»¶¨ÊÇ´úÂë´íÎó
+                    // ä¸å¤ªå¯èƒ½æ‰¾ä¸åˆ°ï¼Œä¸€å®šæ˜¯ä»£ç é”™è¯¯
                     throw new NotSupportedException();
                 }
             }
@@ -1293,7 +1314,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃÖ¸¶¨Êı¾İÏîËùÔÚµÄÊı¾İÉÏÏÂÎÄÊ§Ğ§£¬ÕÒ²»µ½Ê±ºöÂÔ
+        /// è®©æŒ‡å®šæ•°æ®é¡¹æ‰€åœ¨çš„æ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆï¼Œæ‰¾ä¸åˆ°æ—¶å¿½ç•¥
         /// </summary>
         /// <param name="dataType"></param>
         /// <param name="itemKey"></param>
@@ -1311,7 +1332,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ×·ËİÊı¾İËùÊôµÄÊı¾İ×ÊÔ´±êÊ¶£¬ÕÒ²»µ½Ê±·µ»Ø¿Õ
+        /// è¿½æº¯æ•°æ®æ‰€å±çš„æ•°æ®èµ„æºæ ‡è¯†ï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›ç©º
         /// </summary>
         /// <param name="dataType"></param>
         /// <param name="itemKey"></param>
@@ -1324,14 +1345,14 @@ namespace Ea.Web.UI
                 return Comb.Empty;
             }
 
-            // ÏòÉÏÕÒµ½×ÊÔ´ËùÔÚµÄ¿Ø¼ş
+            // å‘ä¸Šæ‰¾åˆ°èµ„æºæ‰€åœ¨çš„æ§ä»¶
             Control control = this;
             while (control.DataResource.OwnerId != resourceOwnerId)
             {
                 control = control.Parent;
                 if (control == null)
                 {
-                    // ²»Ì«¿ÉÄÜÕÒ²»µ½£¬Ò»¶¨ÊÇ´úÂë´íÎó
+                    // ä¸å¤ªå¯èƒ½æ‰¾ä¸åˆ°ï¼Œä¸€å®šæ˜¯ä»£ç é”™è¯¯
                     throw new NotSupportedException();
                 }
             }
@@ -1339,7 +1360,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ±¾·½·¨ÓÃÓÚÅÉÉúÀàÖØÔØ£¬¶ÔÊı¾İ¼Ó¹¤µ¼ÖÂ±ä»¯µÄÊı¾İ½øĞĞÓĞĞ§×·Ëİ
+        /// æœ¬æ–¹æ³•ç”¨äºæ´¾ç”Ÿç±»é‡è½½ï¼Œå¯¹æ•°æ®åŠ å·¥å¯¼è‡´å˜åŒ–çš„æ•°æ®è¿›è¡Œæœ‰æ•ˆè¿½æº¯
         /// </summary>
         /// <param name="dataType"></param>
         /// <param name="itemKey"></param>
@@ -1350,7 +1371,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃÖ¸¶¨Êı¾İÉÏÏÂÎÄÊ§Ğ§
+        /// è®©æŒ‡å®šæ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆ
         /// </summary>
         /// <param name="resourceId"></param>
         public void DirtyDataContext(Comb resourceId)
@@ -1358,17 +1379,17 @@ namespace Ea.Web.UI
             if (IsOwnDataResource(resourceId))
             {
                 DataContext dirting = DataContext;
-                // µİ¹éÖØÖÃ±¾Éí¼°ÏÂ¼¶¿Ø¼şµÄÊı¾İÉÏÏÂÎÄÊ±¼ä´Á¼Ç
+                // é€’å½’é‡ç½®æœ¬èº«åŠä¸‹çº§æ§ä»¶çš„æ•°æ®ä¸Šä¸‹æ–‡æ—¶é—´æˆ³è®°
                 Recursive(delegate(Control control)
                                  {
-                                     // ÖØĞÂÉèÖÃ¿Ø¼şµÄÊı¾İÉÏÏÂÎÄÊ±¼ä´Á¼Ç
+                                     // é‡æ–°è®¾ç½®æ§ä»¶çš„æ•°æ®ä¸Šä¸‹æ–‡æ—¶é—´æˆ³è®°
                                      control.dataContextLocalTimestamp = Comb.NewComb();
                                  });
                 OnDirtyDataContext(dirting);
                 return;
             }
 
-            // ÏòÉÏ²éÕÒ£¬Ö±µ½ÕÒµ½Óë×ÊÔ´±êÊ¶Æ¥ÅäµÄ¿Ø¼ş
+            // å‘ä¸ŠæŸ¥æ‰¾ï¼Œç›´åˆ°æ‰¾åˆ°ä¸èµ„æºæ ‡è¯†åŒ¹é…çš„æ§ä»¶
             if (Parent != null)
             {
                 Parent.DirtyDataContext(resourceId);
@@ -1376,7 +1397,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÈÃÖ¸¶¨Êı¾İÉÏÏÂÎÄÊ§Ğ§Ê±µ÷ÓÃ
+        /// è®©æŒ‡å®šæ•°æ®ä¸Šä¸‹æ–‡å¤±æ•ˆæ—¶è°ƒç”¨
         /// </summary>
         /// <param name="dirtyDataContext"></param>
         protected virtual void OnDirtyDataContext(DataContext dirtyDataContext)
@@ -1386,7 +1407,7 @@ namespace Ea.Web.UI
         #endregion
 
         /// <summary>
-        /// ÕıÔÚ³õÊ¼»¯Êı¾İÉÏÏÂÎÄ
+        /// æ­£åœ¨åˆå§‹åŒ–æ•°æ®ä¸Šä¸‹æ–‡
         /// </summary>
         protected bool DataContextIsInitializing
         {
@@ -1401,7 +1422,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »ñÈ¡»ò´´½¨Êı¾İÉÏÏÂÎÄ
+        /// è·å–æˆ–åˆ›å»ºæ•°æ®ä¸Šä¸‹æ–‡
         /// </summary>
         /// <returns></returns>
         private DataContext GetOrCreateDataContext()
@@ -1416,7 +1437,7 @@ namespace Ea.Web.UI
             {
                 DataContext parentDataContext;
 
-                // ¸ù¿Ø¼şµÄÉÏ¼¶Êı¾İÉÏÏÂÎÄÎª¿Õ£¬ËùÒÔÕâÊ±ºò²»ÄÜÖ±½Ó·µ»ØÉÏ¼¶Êı¾İÉÏÏÂÎÄ£¬Ó¦´´½¨ĞÂµÄÊı¾İÉÏÏÂÎÄ¡£
+                // æ ¹æ§ä»¶çš„ä¸Šçº§æ•°æ®ä¸Šä¸‹æ–‡ä¸ºç©ºï¼Œæ‰€ä»¥è¿™æ—¶å€™ä¸èƒ½ç›´æ¥è¿”å›ä¸Šçº§æ•°æ®ä¸Šä¸‹æ–‡ï¼Œåº”åˆ›å»ºæ–°çš„æ•°æ®ä¸Šä¸‹æ–‡ã€‚
                 if (DataResourceCreatingType == DataResourceCreatingType.None)
                 {
                     if (Parent != null)
@@ -1446,21 +1467,21 @@ namespace Ea.Web.UI
                     parentDataContext = Parent?.EnsureGetDataContext();
                 }
 
-                // ËÀÑ­»·¼ì²â
+                // æ­»å¾ªç¯æ£€æµ‹
                 if (dataContextIsCreating)
                 {
                     if (dataContextIsInitializing && initializingDataContext != null)
                     {
                         return initializingDataContext;
                     }
-                    // ·¢ÉúËÀÑ­»·
+                    // å‘ç”Ÿæ­»å¾ªç¯
                     throw new CodeException(String.Format("Endless loop(Type = {0}).", GetType()));
                 }
 
                 dataContextIsCreating = true;
                 try
                 {
-                    // Õ¹Æ½Ê±£¬ĞèÒª»ñÈ¡ÔÚ¸¸¼¶Êı¾İÉÏÏÂÎÄÖĞµÄË÷ÒıÊı
+                    // å±•å¹³æ—¶ï¼Œéœ€è¦è·å–åœ¨çˆ¶çº§æ•°æ®ä¸Šä¸‹æ–‡ä¸­çš„ç´¢å¼•æ•°
                     DataContext current = DataResourceCreatingType == DataResourceCreatingType.InheritFlatten
                                                      ? new DataContext(DataResource, parentDataContext, dataContextLocalTimestamp, ((IDataContextFlattenControl)this).GetIndex())
                                                      : new DataContext(DataResource, parentDataContext, dataContextLocalTimestamp, 0);
@@ -1468,13 +1489,13 @@ namespace Ea.Web.UI
                     initializingDataContext = current;
                     try
                     {
-                        // ÏÈÇ°ÖÃ²¹³äÊı¾İÔ´
+                        // å…ˆå‰ç½®è¡¥å……æ•°æ®æº
                         if (PreDataSourcesEnable)
                         {
                             PreDataSources?.Prepare(RunningContext, current, CreateExpressionContext());
                         }
                         DataContextInitialize(parentDataContext, current);
-                        // ÔÙ×¼±¸ºóÖÃ²¹³äÊı¾İÔ´
+                        // å†å‡†å¤‡åç½®è¡¥å……æ•°æ®æº
                         if (DataSourcesEnable)
                         {
                             DataSources?.Prepare(RunningContext, current, CreateExpressionContext());
@@ -1514,7 +1535,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// È·±£µ÷ÓÃÉÏÏÂÎÄ³õ´ÎÊ¹ÓÃÊÂ¼ş
+        /// ç¡®ä¿è°ƒç”¨ä¸Šä¸‹æ–‡åˆæ¬¡ä½¿ç”¨äº‹ä»¶
         /// </summary>
         /// <param name="_dataContext"></param>
         /// <returns></returns>
@@ -1530,12 +1551,12 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼şÊ×´ÎÊ¹ÓÃÊı¾İÉÏÏÂÎÄÊ½µ÷ÓÃ
+        /// æ§ä»¶é¦–æ¬¡ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡å¼è°ƒç”¨
         /// </summary>
         public event Action<DataContext, Control> DataContextFirstUsing;
 
         /// <summary>
-        /// ¿Ø¼şÊ×´ÎÊ¹ÓÃÊı¾İÉÏÏÂÎÄÊ½µ÷ÓÃ
+        /// æ§ä»¶é¦–æ¬¡ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡å¼è°ƒç”¨
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="action"></param>
@@ -1551,23 +1572,23 @@ namespace Ea.Web.UI
             return this;
         }
 
-        #region Êı¾İÉÏÏÂÎÄÊÕ¼¯
+        #region æ•°æ®ä¸Šä¸‹æ–‡æ”¶é›†
 
         /// <summary>
-        /// Ô¤ÊÕ¼¯Êı¾İ£¬±¾¶¯×÷½öÔÊĞí·¢ÉúÓÚÊı¾İÉÏÏÂÎÄ³õÊ¼»¯ÆÚ¼ä¡£
-        /// Èç£ºÊÕ¼¯ÁĞ±íÒ³ÃæµÄ²éÑ¯Ìõ¼ş¡¢·ÖÒ³Ìõ¼şµÈ¡£
+        /// é¢„æ”¶é›†æ•°æ®ï¼Œæœ¬åŠ¨ä½œä»…å…è®¸å‘ç”Ÿäºæ•°æ®ä¸Šä¸‹æ–‡åˆå§‹åŒ–æœŸé—´ã€‚
+        /// å¦‚ï¼šæ”¶é›†åˆ—è¡¨é¡µé¢çš„æŸ¥è¯¢æ¡ä»¶ã€åˆ†é¡µæ¡ä»¶ç­‰ã€‚
         /// </summary>
         /// <param name="current"></param>
         protected void ProdromalCollect(DataContext current)
         {
             if (!dataContextIsInitializing)
             {
-                throw new NotSupportedException("Ô¤ÊÕ¼¯Êı¾İĞĞÎª½öÔÊĞíÔÚÊı¾İÉÏÏÂÎÄ³õÊ¼»¯ÆÚ¼ä·¢Éú¡£");
+                throw new NotSupportedException("é¢„æ”¶é›†æ•°æ®è¡Œä¸ºä»…å…è®¸åœ¨æ•°æ®ä¸Šä¸‹æ–‡åˆå§‹åŒ–æœŸé—´å‘ç”Ÿã€‚");
             }
 
             if (IsOwnDataResource(current.Resource.OwnerId))
             {
-                // ÊÕ¼¯±¾¼¶
+                // æ”¶é›†æœ¬çº§
                 initializingDataContext = current;
                 try
                 {
@@ -1580,13 +1601,13 @@ namespace Ea.Web.UI
             }
             else
             {
-                // ÊÕ¼¯ÉÏ¼¶»òÆäËü
+                // æ”¶é›†ä¸Šçº§æˆ–å…¶å®ƒ
                 Collect(current.Resource.OwnerId, true);
             }
         }
 
         /// <summary>
-        /// ¶Ôµ±Ç°¿Ø¼şËùÔÚµÄÊı¾İÉÏÏÂÎÄ½øĞĞÊÕ¼¯
+        /// å¯¹å½“å‰æ§ä»¶æ‰€åœ¨çš„æ•°æ®ä¸Šä¸‹æ–‡è¿›è¡Œæ”¶é›†
         /// </summary>
         public void Collect()
         {
@@ -1594,9 +1615,9 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¶Ôµ±Ç°¿Ø¼şËùÔÚµÄÊı¾İÉÏÏÂÎÄ½øĞĞÊÕ¼¯
+        /// å¯¹å½“å‰æ§ä»¶æ‰€åœ¨çš„æ•°æ®ä¸Šä¸‹æ–‡è¿›è¡Œæ”¶é›†
         /// </summary>
-        /// <param name="prodromal">Ô¤ÊÕ¼¯</param>
+        /// <param name="prodromal">é¢„æ”¶é›†</param>
         public void Collect(bool prodromal)
         {
             if (IsOwnDataResource(DataResource.OwnerId))
@@ -1605,7 +1626,7 @@ namespace Ea.Web.UI
                 return;
             }
 
-            // µİ¹éÏòÉÏÕÒµ½µ±Ç°Êı¾İÉÏÏÂÎÄµÄÌá¹©¿Ø¼ş
+            // é€’å½’å‘ä¸Šæ‰¾åˆ°å½“å‰æ•°æ®ä¸Šä¸‹æ–‡çš„æä¾›æ§ä»¶
             if (Parent != null)
             {
                 Parent.Collect(prodromal);
@@ -1613,10 +1634,10 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¶ÔÖ¸¶¨Êı¾İÉÏÏÂÎÄ½øĞĞÊÕ¼¯
+        /// å¯¹æŒ‡å®šæ•°æ®ä¸Šä¸‹æ–‡è¿›è¡Œæ”¶é›†
         /// </summary>
         /// <param name="dataResourceOwnerId"></param>
-        /// <param name="prodromal">Ô¤ÊÕ¼¯</param>
+        /// <param name="prodromal">é¢„æ”¶é›†</param>
         private void Collect(Comb dataResourceOwnerId, bool prodromal)
         {
             if (IsOwnDataResource(dataResourceOwnerId))
@@ -1625,7 +1646,7 @@ namespace Ea.Web.UI
                 return;
             }
 
-            // µİ¹éÏòÉÏÕÒµ½µ±Ç°Êı¾İÉÏÏÂÎÄµÄÌá¹©¿Ø¼ş
+            // é€’å½’å‘ä¸Šæ‰¾åˆ°å½“å‰æ•°æ®ä¸Šä¸‹æ–‡çš„æä¾›æ§ä»¶
             if (Parent != null)
             {
                 Parent.Collect(dataResourceOwnerId, prodromal);
@@ -1633,28 +1654,28 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÕ¼¯¿Ø¼şÉÏÏÂÎÄÖ®ºóµ÷ÓÃ
+        /// æ”¶é›†æ§ä»¶ä¸Šä¸‹æ–‡ä¹‹åè°ƒç”¨
         /// </summary>
         public event Action<DataContext, Control, bool> Collected;
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="prodromal">Ô¤ÊÕ¼¯</param>
+        /// <param name="prodromal">é¢„æ”¶é›†</param>
         private void CollectControlPrivate(bool prodromal)
         {
-            // ÊÕ¼¯Êı¾İ»ù±¾ÉÏ¶¼»áÓÃµ½×Ó¿Ø¼ş£¬ËùÒÔÔÚÊÕ¼¯Ç°È·±£×Ó¿Ø¼şÒÑ´´½¨
+            // æ”¶é›†æ•°æ®åŸºæœ¬ä¸Šéƒ½ä¼šç”¨åˆ°å­æ§ä»¶ï¼Œæ‰€ä»¥åœ¨æ”¶é›†å‰ç¡®ä¿å­æ§ä»¶å·²åˆ›å»º
             EnsureChildControls();
 
-            // ¼Ç×¡µ±Ç°µÄÊı¾İÉÏÏÂÎÄµÄËø¶¨×´Ì¬
+            // è®°ä½å½“å‰çš„æ•°æ®ä¸Šä¸‹æ–‡çš„é”å®šçŠ¶æ€
             bool currentDataContextLocked = dataContextLocked;
             dataContextLocked = false;
             try
             {
                 if (prodromal)
                 {
-                    // Ô¤ÊÕ¼¯Çé¿öÏÂ£¬
-                    // Èç¹û¶àÊı¾İÔ´ÉĞÎ´×¼±¸ºÃ£¬¶àÊı¾İÔ´Õ¹Æ½µÄ¿Ø¼ş¾Í²»½øĞĞÊÕ¼¯¡£
+                    // é¢„æ”¶é›†æƒ…å†µä¸‹ï¼Œ
+                    // å¦‚æœå¤šæ•°æ®æºå°šæœªå‡†å¤‡å¥½ï¼Œå¤šæ•°æ®æºå±•å¹³çš„æ§ä»¶å°±ä¸è¿›è¡Œæ”¶é›†ã€‚
                     if (DataResourceCreatingType == DataResourceCreatingType.InheritFlatten && DataResource.Parent != null)
                     {
                         DataContext parentDataContext = DataContext.Parent;
@@ -1684,18 +1705,18 @@ namespace Ea.Web.UI
             }
             finally
             {
-                // »Ö¸´Ô­À´µÄÊı¾İÉÏÏÂÎÄËø¶¨×´Ì¬
+                // æ¢å¤åŸæ¥çš„æ•°æ®ä¸Šä¸‹æ–‡é”å®šçŠ¶æ€
                 dataContextLocked = currentDataContextLocked;
             }
         }
 
         /// <summary>
-        /// ¿Ø¼şÊı¾İÉÏÏÂÎÄÊÕ¼¯£¨ÅÉÉúÀàÖØÔØÊ±£¬²»ĞèÒªµ÷ÓÃ»ùÀà£©
+        /// æ§ä»¶æ•°æ®ä¸Šä¸‹æ–‡æ”¶é›†ï¼ˆæ´¾ç”Ÿç±»é‡è½½æ—¶ï¼Œä¸éœ€è¦è°ƒç”¨åŸºç±»ï¼‰
         /// </summary>
-        /// <param name="prodromal">Ô¤ÊÕ¼¯</param>
+        /// <param name="prodromal">é¢„æ”¶é›†</param>
         protected virtual void CollectControl(bool prodromal)
         {
-            // ºöÂÔ²»¿É¼û¿Ø¼ş
+            // å¿½ç•¥ä¸å¯è§æ§ä»¶
             if (Visible)
             {
                 CollectChildren(prodromal);
@@ -1703,13 +1724,13 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÕ¼¯×Ó¿Ø¼şµÄÊı¾İÉÏÏÂÎÄ
+        /// æ”¶é›†å­æ§ä»¶çš„æ•°æ®ä¸Šä¸‹æ–‡
         /// </summary>
-        /// <param name="prodromal">Ô¤ÊÕ¼¯</param>
+        /// <param name="prodromal">é¢„æ”¶é›†</param>
         protected void CollectChildren(bool prodromal)
         {
-            // »Ø·¢Ê±Èç¹û×Ó¿Ø¼şÓĞÖµ£¬»á×Ô¶¯µ÷ÓÃEnsureChildControls()£¬
-            // Òò´ËÕâÀï²»ĞèÒªµ÷ÓÃEnsureChildControls()¡£
+            // å›å‘æ—¶å¦‚æœå­æ§ä»¶æœ‰å€¼ï¼Œä¼šè‡ªåŠ¨è°ƒç”¨EnsureChildControls()ï¼Œ
+            // å› æ­¤è¿™é‡Œä¸éœ€è¦è°ƒç”¨EnsureChildControls()ã€‚
             foreach (Control child in Controls)
             {
                 child.CollectControlPrivate(prodromal);
@@ -1719,7 +1740,7 @@ namespace Ea.Web.UI
         #endregion
 
         /// <summary>
-        /// ´´½¨±í´ïÊ½ÉÏÏÂÎÄ
+        /// åˆ›å»ºè¡¨è¾¾å¼ä¸Šä¸‹æ–‡
         /// </summary>
         /// <returns></returns>
         public ExpressionContext CreateExpressionContext()
@@ -1730,7 +1751,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ´´½¨±í´ïÊ½ÉÏÏÂÎÄ
+        /// åˆ›å»ºè¡¨è¾¾å¼ä¸Šä¸‹æ–‡
         /// </summary>
         /// <param name="current"></param>
         /// <returns></returns>
@@ -1744,7 +1765,7 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ¿Ø¼şÉèÖÃĞÅÏ¢£¨Ä¬ÈÏ¾ßÓĞÉÏÏÂ¼¶¼Ì³Ğ¹ØÏµ£©
+        #region æ§ä»¶è®¾ç½®ä¿¡æ¯ï¼ˆé»˜è®¤å…·æœ‰ä¸Šä¸‹çº§ç»§æ‰¿å…³ç³»ï¼‰
 
         /// <summary>
         /// 
@@ -1777,19 +1798,32 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ²¼¾Ö
+        #region å¸ƒå±€
+
+        private SnippetPresenceKey referencingPresenceKey;
 
         /// <summary>
-        /// Æ¬¶Î²¼¾Ö±êÊ¶£¨ÈÎºÎ¿ÉÅäÖÃ¿Ø¼ş¶¼¿ÉÒÔ²ÉÓÃÆ¬¶Î²¼¾ÖµÄ·½Ê½£©
+        /// ç‰‡æ®µå¸ƒå±€æ ‡è¯†ï¼ˆä»»ä½•å¯é…ç½®æ§ä»¶éƒ½å¯ä»¥é‡‡ç”¨ç‰‡æ®µå¸ƒå±€çš„æ–¹å¼ï¼‰
         /// </summary>
         public SnippetPresenceKey ReferencingPresenceKey
         {
-            set;
-            get;
+            get
+            {
+                return referencingPresenceKey;
+            }
+            set
+            {
+                if (value != null)
+                {
+                    // ç‰‡æ®µå¸ƒå±€ä¼šé€’å½’å±•å¼€æˆå­æ§ä»¶ï¼Œå¼•ç”¨çš„ç‰‡æ®µä¸­è‹¥åˆå¼•ç”¨äº†å½“å‰æ§ä»¶æ‰€åœ¨çš„ç‰‡æ®µï¼Œå±•å¼€æ—¶å°±ä¼šæ— é™é€’å½’
+                    EnsurePresenceReferenceNotCircular(this, value);
+                }
+                referencingPresenceKey = value;
+            }
         }
 
         /// <summary>
-        /// ÉèÖÃÆ¬¶Î²¼¾Ö
+        /// è®¾ç½®ç‰‡æ®µå¸ƒå±€
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -1802,7 +1836,7 @@ namespace Ea.Web.UI
         private DataResourceMapping dataResourceMapping;
 
         /// <summary>
-        /// Êı¾İ×ÊÔ´Ó³Éä£¬½«µ±Ç°Êı¾İÉÏÏÂÎÄ×ª»»ÎªÓÃÓÚÆ¬¶Î²¼¾ÖµÄÉÏÏÂÎÄ
+        /// æ•°æ®èµ„æºæ˜ å°„ï¼Œå°†å½“å‰æ•°æ®ä¸Šä¸‹æ–‡è½¬æ¢ä¸ºç”¨äºç‰‡æ®µå¸ƒå±€çš„ä¸Šä¸‹æ–‡
         /// </summary>
         public DataResourceMapping DataResourceMapping
         {
@@ -1836,7 +1870,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÇ·ñÆ¬¶Î²¼¾Ö¸ù¿Ø¼ş
+        /// æ˜¯å¦ç‰‡æ®µå¸ƒå±€æ ¹æ§ä»¶
         /// </summary>
         [XmlIgnore]
         public bool SnippetHost
@@ -1846,7 +1880,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉùÃ÷Æ¬¶Î²¼¾ÖµÄ²¼¾Ö±êÊ¶£¨ÈÎºÎ¿ÉÅäÖÃ¿Ø¼ş¶¼¿ÉÒÔ×÷Îª²¼¾ÖÆ¬µÄ¸ù¿Ø¼ş²¼¾Ö£¬µ±×÷Îª²¼¾ÖÆ¬Ê±£¬±¾ÊôĞÔÓĞĞ§£©
+        /// å£°æ˜ç‰‡æ®µå¸ƒå±€çš„å¸ƒå±€æ ‡è¯†ï¼ˆä»»ä½•å¯é…ç½®æ§ä»¶éƒ½å¯ä»¥ä½œä¸ºå¸ƒå±€ç‰‡çš„æ ¹æ§ä»¶å¸ƒå±€ï¼Œå½“ä½œä¸ºå¸ƒå±€ç‰‡æ—¶ï¼Œæœ¬å±æ€§æœ‰æ•ˆï¼‰
         /// </summary>
         [XmlIgnore]
         public SnippetPresenceKey DeclearingSnippetPresenceKey
@@ -1856,7 +1890,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉùÃ÷µ±Ç°¿Ø¼şµÄ²¼¾ÖµÄ±êÊ¶
+        /// å£°æ˜å½“å‰æ§ä»¶çš„å¸ƒå±€çš„æ ‡è¯†
         /// </summary>
         [XmlIgnore]
         protected virtual PresenceKey DeclearingPresenceKey
@@ -1865,12 +1899,12 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// µ±Ç°¿Ø¼şÔËĞĞÊ¹ÓÃµÄ²¼¾Ö±êÊ¶£¨Çø±ğÓëÉùÃ÷²¼¾Ö±êÊ¶£©
+        /// å½“å‰æ§ä»¶è¿è¡Œä½¿ç”¨çš„å¸ƒå±€æ ‡è¯†ï¼ˆåŒºåˆ«ä¸å£°æ˜å¸ƒå±€æ ‡è¯†ï¼‰
         /// </summary>
         /// <remarks>
-        /// 1. ¿Ø¼şÎªÄ£°æ¸ùÊ±£¬È¡Ä£°æ²¼¾Ö±êÊ¶¡£
-        /// 2. ¿Ø¼şÒıÓÃÁËÄ£°æÊ±£¬È¡ÒıÓÃ²¼¾ÖÄ£°æ±êÊ¶¡£
-        /// 3. ÉÏ¼¶²»Îª¿ÕÊ±£¬²ÉÓÃÉÏ¼¶µÄÔËĞĞ²¼¾ÖÄ£°æ±êÊ¶¡£
+        /// 1. æ§ä»¶ä¸ºæ¨¡ç‰ˆæ ¹æ—¶ï¼Œå–æ¨¡ç‰ˆå¸ƒå±€æ ‡è¯†ã€‚
+        /// 2. æ§ä»¶å¼•ç”¨äº†æ¨¡ç‰ˆæ—¶ï¼Œå–å¼•ç”¨å¸ƒå±€æ¨¡ç‰ˆæ ‡è¯†ã€‚
+        /// 3. ä¸Šçº§ä¸ä¸ºç©ºæ—¶ï¼Œé‡‡ç”¨ä¸Šçº§çš„è¿è¡Œå¸ƒå±€æ¨¡ç‰ˆæ ‡è¯†ã€‚
         /// </remarks>
         [XmlIgnore]
         protected virtual PresenceKey RunningPresenceKey
@@ -1879,17 +1913,17 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉùÃ÷µ±Ç°¿Ø¼şµÄ²¼¾Ö
+        /// å£°æ˜å½“å‰æ§ä»¶çš„å¸ƒå±€
         /// </summary>
         internal Presence DeclearingPresence
         {
             set { declearingPresence = value; }
         }
 
-        #region ¶¯Ì¬²¼¾Ö
+        #region åŠ¨æ€å¸ƒå±€
 
         /// <summary>
-        /// ¶¯Ì¬²¼¾Ö£¨²¿Î»ĞÅÏ¢£©£¬Îª¿Õ±íÊ¾²»²ÉÓÃ¶¯Ì¬²¼¾Ö
+        /// åŠ¨æ€å¸ƒå±€ï¼ˆéƒ¨ä½ä¿¡æ¯ï¼‰ï¼Œä¸ºç©ºè¡¨ç¤ºä¸é‡‡ç”¨åŠ¨æ€å¸ƒå±€
         /// </summary>
         [AdvancedProperty]
         [PropertyDesigner(DeclaringType = typeof (Control))]
@@ -1900,7 +1934,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇ¶¯Ì¬²¼¾Ö
+        /// æ˜¯å¦æ˜¯åŠ¨æ€å¸ƒå±€
         /// </summary>
         [XmlIgnore]
         public bool HasDynamicPresence
@@ -1909,7 +1943,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃ¶¯Ì¬²¼¾Ö
+        /// è®¾ç½®åŠ¨æ€å¸ƒå±€
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -1923,7 +1957,7 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ¿ì½İ·½·¨
+        #region å¿«æ·æ–¹æ³•
 
         /// <summary>
         /// 
@@ -1999,8 +2033,91 @@ namespace Ea.Web.UI
             get { return script ??= new ControlScriptManager(this); }
         }
 
+        #region å¾ªç¯å¼•ç”¨æ£€æµ‹
+
         /// <summary>
-        /// ×Ó¿Ø¼ş¼ÓÈë¸¸¿Ø¼ş¼¯ºÏºóµ÷ÓÃ
+        /// ç¡®è®¤å¯ä»¥æŠŠå­æ§ä»¶æ’å…¥åˆ°çˆ¶æ§ä»¶ä¸‹ã€‚
+        /// æ§ä»¶ä¸èƒ½æ’å…¥è‡ªèº«ï¼Œä¹Ÿä¸èƒ½æ’å…¥åˆ°è‡ªå·±çš„ä¸‹çº§ä¸­ï¼Œå¦åˆ™çˆ¶å­é“¾ä¼šå½¢æˆå¾ªç¯ï¼Œåç»­çš„æ ‡è¯†/æ¸²æŸ“/åºåˆ—åŒ–é€’å½’å°†ç›´æ¥æ ˆæº¢å‡ºï¼ˆæ ˆæº¢å‡ºæ— æ³•æ•è·ï¼Œä¼šæ‹–å®è¿›ç¨‹ï¼‰ã€‚
+        /// åˆ¤å®šæŒ‰ W3C DOM çš„è¯­ä¹‰æ²¿çˆ¶é“¾ä¸Šæº¯ï¼ˆå‚è€ƒ System.Xml çš„ XmlNode/XContainer åœ¨åŒå±‚æ’å…¥æ—¶çš„ç¥–å…ˆæ£€æŸ¥ï¼‰ï¼Œåªåš O(å±‚çº§) çš„å¼•ç”¨æ¯”è¾ƒã€‚
+        /// </summary>
+        /// <param name="parent">çˆ¶æ§ä»¶</param>
+        /// <param name="child">å­æ§ä»¶</param>
+        internal static void EnsureNoCircularInsert(Control parent, Control child)
+        {
+            ArgumentValidation.CheckNull(nameof(parent), parent);
+            ArgumentValidation.CheckNull(nameof(child), child);
+
+            if (ReferenceEquals(parent, child))
+            {
+                throw new EaException(Formatter.String(Resources.Ex_Ea_Web_UI_Control_InvalidInsert, child.GetType().Name, parent.GetType().Name));
+            }
+
+            // æ—¢æ— çˆ¶æ§ä»¶åˆæ— å­æ§ä»¶çš„æ§ä»¶ï¼Œä¸å¯èƒ½æ˜¯ä»»ä½•æ§ä»¶çš„ç¥–å…ˆï¼Œæ— éœ€å›æº¯ã€‚
+            // æ–°å¢æ§ä»¶ï¼ˆç»å¤§å¤šæ•°æ’å…¥éƒ½æ˜¯è¿™ç§ï¼‰èµ°æ­¤å¿«æ·è·¯å¾„ï¼Œä¸äº§ç”Ÿä»»ä½•é¢å¤–å¼€é”€ã€‚
+            if (child.Parent == null && child.Controls.Count == 0)
+            {
+                return;
+            }
+
+            int depth = 0;
+            for (Control current = parent.Parent; current != null; current = current.Parent)
+            {
+                if (ReferenceEquals(current, child))
+                {
+                    throw new EaException(Formatter.String(Resources.Ex_Ea_Web_UI_Control_InvalidInsert, child.GetType().Name, parent.GetType().Name));
+                }
+
+                if (++depth > MAX_CONTROL_HIERARCHY_DEPTH)
+                {
+                    throw new EaException(Formatter.String(Resources.Ex_Ea_Web_UI_Control_HierarchyBroken, depth));
+                }
+            }
+        }
+
+        /// <summary>
+        /// ç¡®è®¤æ§ä»¶å¼•ç”¨æŒ‡å®šå¸ƒå±€ç‰‡æ®µæ—¶ä¸ä¼šå½¢æˆå¾ªç¯å¼•ç”¨ã€‚
+        /// ç‰‡æ®µå¸ƒå±€çš„å¼•ç”¨ä¼šé€’å½’å±•å¼€æˆå­æ§ä»¶ï¼ˆè®¾è®¡æ—¶å’Œè¿è¡Œæ—¶éƒ½ä¼šï¼‰ï¼Œä¸€æ—¦ç‰‡æ®µä¹‹é—´äº’ç›¸å¼•ç”¨ï¼ˆAâ†’Bâ†’Aï¼‰æˆ–ç‰‡æ®µå¼•ç”¨è‡ªèº«ï¼Œå±•å¼€å°†æ— é™é€’å½’ã€‚
+        /// </summary>
+        /// <param name="host">å¼•ç”¨å¸ƒå±€ç‰‡æ®µçš„æ§ä»¶</param>
+        /// <param name="target">è¢«å¼•ç”¨çš„å¸ƒå±€ç‰‡æ®µæ ‡è¯†</param>
+        internal static void EnsurePresenceReferenceNotCircular(Control host, PresenceKey target)
+        {
+            ArgumentValidation.CheckNull(nameof(host), host);
+            if (target == null)
+            {
+                return;
+            }
+
+            // è‡ªèº«åŠç¥–å…ˆæ‰€å½’å±çš„å¸ƒå±€ç‰‡æ®µ
+            bool isSelf = true;
+            int depth = 0;
+            for (Control current = host; current != null; current = current.Parent)
+            {
+                // è‡ªå·±æœ¬èº«å°±åœ¨è¯¥ç‰‡æ®µå†…éƒ¨ï¼Œå†å¼•ç”¨è¯¥ç‰‡æ®µå³ä¸ºè‡ªå¼•ç”¨
+                if (current.DeclearingSnippetPresenceKey != null && current.DeclearingSnippetPresenceKey.Equals(target))
+                {
+                    throw new PresenceException(Formatter.String(Resources.Ex_Ea_Web_UI_Presentation_Presence_CircularReference, target, depth));
+                }
+
+                // ç¥–å…ˆé“¾ä¸Šå·²ç»å¼•ç”¨è¿‡è¯¥ç‰‡æ®µï¼ˆè‡ªèº«é™¤å¤–ï¼šè‡ªèº«çš„å¼•ç”¨é”®æ­£æ˜¯æœ¬æ¬¡è¦è®¾ç½®çš„å¼•ç”¨ï¼‰
+                if (!isSelf && current.ReferencingPresenceKey != null && current.ReferencingPresenceKey.Equals(target))
+                {
+                    throw new PresenceException(Formatter.String(Resources.Ex_Ea_Web_UI_Presentation_Presence_CircularReference, target, depth));
+                }
+
+                if (++depth > MAX_PRESENCE_REFERENCING_DEPTH)
+                {
+                    throw new PresenceException(Formatter.String(Resources.Ex_Ea_Web_UI_Presentation_Presence_CircularReference, target, depth));
+                }
+
+                isSelf = false;
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// å­æ§ä»¶åŠ å…¥çˆ¶æ§ä»¶é›†åˆåè°ƒç”¨
         /// </summary>
         /// <param name="child"></param>
         internal void AddedControl(Control child)
@@ -2008,6 +2125,8 @@ namespace Ea.Web.UI
 #if DEBUG
             Debug.AssertIsNotNull(child);
 #endif
+
+            EnsureNoCircularInsert(this, child);
 
             if (child.Parent != null)
             {
@@ -2019,7 +2138,7 @@ namespace Ea.Web.UI
             child.ClearCachedUniqueIdRecursive();
             child.controlOptionsCollection = null;
 
-            // È·±£ĞÂ¼ÓÈëµÄ×Ó¿Ø¼şÓë¸¸¿Ø¼şÉúÃüÆÚÒ»ÖÂ
+            // ç¡®ä¿æ–°åŠ å…¥çš„å­æ§ä»¶ä¸çˆ¶æ§ä»¶ç”Ÿå‘½æœŸä¸€è‡´
             child.EnsureToTargetLifePeriod(LifePeriod);
         }
 
@@ -2047,10 +2166,10 @@ namespace Ea.Web.UI
             get { return controls; }
         }
 
-        #region ¿É¼ûĞÔ
+        #region å¯è§æ€§
 
         /// <summary>
-        /// ¿É¼ûĞÔ
+        /// å¯è§æ€§
         /// </summary>
         [XmlIgnoreValue(true)]
         public bool Visible
@@ -2060,7 +2179,7 @@ namespace Ea.Web.UI
         } = true;
 
         /// <summary>
-        /// ÉèÖÃ¿É¼ûĞÔ
+        /// è®¾ç½®å¯è§æ€§
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -2071,7 +2190,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ìõ¼ş¿É¼ûĞÔ
+        /// æ¡ä»¶å¯è§æ€§
         /// </summary>
         [PropertyDesigner(DataType2 = typeof (LogicalExpression))]
         public Expression VisibleCondition
@@ -2081,7 +2200,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »ñÈ¡ÒÑ¹ÀÖµ¼ÆËãºóµÄ¿É¼ûĞÔ
+        /// è·å–å·²ä¼°å€¼è®¡ç®—åçš„å¯è§æ€§
         /// </summary>
         /// <returns></returns>
         private bool EnsureEvaluateVisible()
@@ -2112,7 +2231,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÇ·ñÕıÔÚ´¦ÀíÇëÇó£¨Çø±ğÓë¸Õ´´½¨IHttpHandler»ò»¹Î´¼ÓÈë¿Ø¼şÊ÷µÄ¿Ø¼ş£©
+        /// æ˜¯å¦æ­£åœ¨å¤„ç†è¯·æ±‚ï¼ˆåŒºåˆ«ä¸åˆšåˆ›å»ºIHttpHandleræˆ–è¿˜æœªåŠ å…¥æ§ä»¶æ ‘çš„æ§ä»¶ï¼‰
         /// </summary>
         public bool IsProcessingRequest
         {
@@ -2120,7 +2239,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »ñÈ¡Ç°ÏÈÈ·±£RequestÊÇ·ñÎª¿Õ
+        /// è·å–å‰å…ˆç¡®ä¿Requestæ˜¯å¦ä¸ºç©º
         /// </summary>
         [XmlIgnore]
         public RequestNameValueAccessObject QueryString
@@ -2163,13 +2282,13 @@ namespace Ea.Web.UI
             get { return EnsurePage().HttpContext.Response; }
         }
 
-        #region ²éÕÒ¿Ø¼ş
+        #region æŸ¥æ‰¾æ§ä»¶
 
         /// <summary>
-        /// »ñÈ¡¿ÉÉè¼ÆµÄ¸¸¼¶¿Ø¼ş
+        /// è·å–å¯è®¾è®¡çš„çˆ¶çº§æ§ä»¶
         /// </summary>
         /// <param name="kernel"></param>
-        /// <param name="containerName">ÈİÆ÷Ãû</param>
+        /// <param name="containerName">å®¹å™¨å</param>
         /// <returns></returns>
         public Control GetDesignableParent(Kernel kernel, out string containerName)
         {
@@ -2185,7 +2304,7 @@ namespace Ea.Web.UI
             ControlAnatomy controlAnatomy;
             if (ControlAnatomy.GetPool(kernel).TryGet(parent.GetType(), out controlAnatomy))
             {
-                // ÉÏ¼¶Îªµ¥ÈİÆ÷¿Ø¼ş
+                // ä¸Šçº§ä¸ºå•å®¹å™¨æ§ä»¶
                 containerName = null;
                 return parent.IsDesignable ? parent : null;
             }
@@ -2193,14 +2312,14 @@ namespace Ea.Web.UI
             parent = parent.Parent;
             if (parent == null || !parent.IsDesignable)
             {
-                // ÕâÀï¿ÉÒÔÌáÇ°ÅĞ¶Ï¿ÉÉè¼ÆĞÔ£¬Ìá¸ßĞ§ÂÊ
+                // è¿™é‡Œå¯ä»¥æå‰åˆ¤æ–­å¯è®¾è®¡æ€§ï¼Œæé«˜æ•ˆç‡
                 containerName = null;
                 return null;
             }
 
             if (ControlAnatomy.GetPool(kernel).TryGet(parent.GetType(), out controlAnatomy))
             {
-                // ÉÏ¼¶Îª¶àÈİÆ÷¿Ø¼ş
+                // ä¸Šçº§ä¸ºå¤šå®¹å™¨æ§ä»¶
                 foreach (ControlChildrenPropertyAnatomy ccpa in controlAnatomy.ChildrenProperties)
                 {
                     ControlCollection children = (ControlCollection)ccpa.Property.GetValue(parent);
@@ -2211,7 +2330,7 @@ namespace Ea.Web.UI
                     }
                 }
 
-                // ½á¹¹Òì³£
+                // ç»“æ„å¼‚å¸¸
                 throw new CodeException($"Control {parent.GetType()} cannot find child: {GetType()}.");
             }
 
@@ -2220,7 +2339,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ²éÕÒ¿Ø¼ş£¨»áµ¼ÖÂ¿Ø¼şµ÷ÓÃEnsureChildControls£©
+        /// æŸ¥æ‰¾æ§ä»¶ï¼ˆä¼šå¯¼è‡´æ§ä»¶è°ƒç”¨EnsureChildControlsï¼‰
         /// </summary>
         /// <param name="uniqueId"></param>
         /// <returns></returns>
@@ -2233,7 +2352,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ²éÕÒ¿Ø¼ş£¨»áµ¼ÖÂ¿Ø¼şµ÷ÓÃEnsureChildControls£©
+        /// æŸ¥æ‰¾æ§ä»¶ï¼ˆä¼šå¯¼è‡´æ§ä»¶è°ƒç”¨EnsureChildControlsï¼‰
         /// </summary>
         /// <param name="names"></param>
         /// <param name="nameOffset"></param>
@@ -2242,8 +2361,8 @@ namespace Ea.Web.UI
         {
             EnsureChildControls();
 
-            // ²éÕÒ¿Ø¼ş£¬¶¼ÊÇÍ¨¹ıÃüÃûÈİÆ÷À´²éÕÒµÄ¡£
-            // ÒòÎª¿Ø¼şµÄÃû×Ö£¬¶¼ÔÚËùÊôÃüÃûÈİÆ÷ÖĞ½øĞĞÁËµÇ¼Ç¡£
+            // æŸ¥æ‰¾æ§ä»¶ï¼Œéƒ½æ˜¯é€šè¿‡å‘½åå®¹å™¨æ¥æŸ¥æ‰¾çš„ã€‚
+            // å› ä¸ºæ§ä»¶çš„åå­—ï¼Œéƒ½åœ¨æ‰€å±å‘½åå®¹å™¨ä¸­è¿›è¡Œäº†ç™»è®°ã€‚
             if (!IsNamingContainer)
             {
                 Control _namingContainer = NamingContainer;
@@ -2254,14 +2373,14 @@ namespace Ea.Web.UI
                 return null;
             }
 
-            // ÉĞÎ´ÊµÀı»¯ÃüÃû×¢²á¶ÔÏó£¬ËµÃ÷Ã»ÓĞÈÎºÎÏÂ¼¶¿Ø¼ş¿É¹©²éÕÒ£¬Ö±½Ó·µ»Ø¿ÕÖµ¡£
+            // å°šæœªå®ä¾‹åŒ–å‘½åæ³¨å†Œå¯¹è±¡ï¼Œè¯´æ˜æ²¡æœ‰ä»»ä½•ä¸‹çº§æ§ä»¶å¯ä¾›æŸ¥æ‰¾ï¼Œç›´æ¥è¿”å›ç©ºå€¼ã€‚
             if (allocatedNamingControls == null)
             {
                 return null;
             }
 
-            // È·±£ÓĞ¶¯Ì¬²¼¾Ö»òÒıÓÃ²¼¾ÖµÄÏÂ¼¶¿Ø¼ş¾ùÒÑ¼ÓÔØ×Ó¿Ø¼ş
-            // ×¢ÒâÏÂ¼¶×Ó¿Ø¼şµÄ¼ÓÔØ¶¯×÷¿ÉÄÜ»áµ¼ÖÂallocatedNamingControls³ÉÔ±Ôö¼Ó£¬¶øĞÂÔöµÄÏÂ¼¶³ÉÔ±Ò²ÒªÈ·±£ÒÑ¼ÓÔØ×Ó¿Ø¼ş
+            // ç¡®ä¿æœ‰åŠ¨æ€å¸ƒå±€æˆ–å¼•ç”¨å¸ƒå±€çš„ä¸‹çº§æ§ä»¶å‡å·²åŠ è½½å­æ§ä»¶
+            // æ³¨æ„ä¸‹çº§å­æ§ä»¶çš„åŠ è½½åŠ¨ä½œå¯èƒ½ä¼šå¯¼è‡´allocatedNamingControlsæˆå‘˜å¢åŠ ï¼Œè€Œæ–°å¢çš„ä¸‹çº§æˆå‘˜ä¹Ÿè¦ç¡®ä¿å·²åŠ è½½å­æ§ä»¶
             int index = 0;
             while (index < allocatedNamingControls.Count)
             {
@@ -2273,7 +2392,7 @@ namespace Ea.Web.UI
                 index++;
             }
 
-            // ²éÕÒÖ¸¶¨Ãû×ÖµÄÏÂ¼¶¿Ø¼ş£¬ÕÒ²»µ½·µ»Ø¿Õ
+            // æŸ¥æ‰¾æŒ‡å®šåå­—çš„ä¸‹çº§æ§ä»¶ï¼Œæ‰¾ä¸åˆ°è¿”å›ç©º
             Control current;
             if (!allocatedNamingControls.TryGet(names[nameOffset], out current))
             {
@@ -2281,14 +2400,14 @@ namespace Ea.Web.UI
             }
 
             int nextOffset = nameOffset + 1;
-            // ÒÑµ½×îºóÒ»¶ÎÔò·µ»Ø½á¹û£»·ñÔò¼ÌĞø²éÕÒÏÂÒ»²ã
+            // å·²åˆ°æœ€åä¸€æ®µåˆ™è¿”å›ç»“æœï¼›å¦åˆ™ç»§ç»­æŸ¥æ‰¾ä¸‹ä¸€å±‚
             return nextOffset == names.Length ? current : current.FindControl(names, nextOffset);
         }
 
         /// <summary>
-        /// ²éÕÒÖ¸¶¨ÀàĞÍµÄ¿Ø¼ş£¨½ö²éÕÒÒÑÓĞµÄ¿Ø¼ş£©
+        /// æŸ¥æ‰¾æŒ‡å®šç±»å‹çš„æ§ä»¶ï¼ˆä»…æŸ¥æ‰¾å·²æœ‰çš„æ§ä»¶ï¼‰
         /// </summary>
-        /// <returns>·ûºÏµÄ¿Ø¼ş£¬ÕÒ²»µ½·µ»Ønull</returns>
+        /// <returns>ç¬¦åˆçš„æ§ä»¶ï¼Œæ‰¾ä¸åˆ°è¿”å›null</returns>
         public T FindControl<T>() where T: Control
         {
             if (this is T result)
@@ -2296,7 +2415,7 @@ namespace Ea.Web.UI
                 return result;
             }
 
-            // ²éÕÒÏÂ¼¶
+            // æŸ¥æ‰¾ä¸‹çº§
             foreach(Control child in Controls)
             {
                 T childResult = child.FindControl<T>();
@@ -2310,7 +2429,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ²éÕÒÖ¸¶¨ÀàĞÍµÄ¿Ø¼ş£¨½ö²éÕÒÒÑÓĞµÄ¿Ø¼ş£©
+        /// æŸ¥æ‰¾æŒ‡å®šç±»å‹çš„æ§ä»¶ï¼ˆä»…æŸ¥æ‰¾å·²æœ‰çš„æ§ä»¶ï¼‰
         /// </summary>
         /// <param name="designId"></param>
         /// <returns></returns>
@@ -2321,7 +2440,7 @@ namespace Ea.Web.UI
                 return result;
             }
 
-            // ²éÕÒÏÂ¼¶
+            // æŸ¥æ‰¾ä¸‹çº§
             foreach (Control child in Controls)
             {
                 T childResult = child.FindControl<T>(designId);
@@ -2335,13 +2454,13 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ²éÕÒ±¾¼¶¡¢Ö±½ÓºÍ¼ä½ÓÉÏ¼¶ÖĞµÚÒ»¸ö·ûºÏÀàĞÍµÄ¿Ø¼ş
+        /// æŸ¥æ‰¾æœ¬çº§ã€ç›´æ¥å’Œé—´æ¥ä¸Šçº§ä¸­ç¬¬ä¸€ä¸ªç¬¦åˆç±»å‹çš„æ§ä»¶
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
         public T Closest<T>() where T: Control
         {
-            // ²éÕÒ±¾¼¶ºÍÉÏ¼¶
+            // æŸ¥æ‰¾æœ¬çº§å’Œä¸Šçº§
             Control current = this;
             while(current != null)
             {
@@ -2355,14 +2474,14 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ²éÕÒ±¾¼¶¡¢Ö±½ÓºÍ¼ä½ÓÉÏ¼¶ÖĞµÚÒ»¸ö·ûºÏÀàĞÍµÄ¿Ø¼ş
+        /// æŸ¥æ‰¾æœ¬çº§ã€ç›´æ¥å’Œé—´æ¥ä¸Šçº§ä¸­ç¬¬ä¸€ä¸ªç¬¦åˆç±»å‹çš„æ§ä»¶
         /// </summary>
         /// <param name="filter"></param>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
         public T Closest<T>(Predicate<T> filter) where T : Control
         {
-            // ²éÕÒ±¾¼¶ºÍÉÏ¼¶
+            // æŸ¥æ‰¾æœ¬çº§å’Œä¸Šçº§
             Control current = this;
             while (current != null)
             {
@@ -2377,10 +2496,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ¿Ø¼şÉúÃüÆÚ
+        #region æ§ä»¶ç”Ÿå‘½æœŸ
 
         /// <summary>
-        /// µÇ¼Ç¿Ø¼şÉÏ·¢ÉúµÄÒì³££¬ÒÔ±ãÓÚÍ³Ò»´¦Àí
+        /// ç™»è®°æ§ä»¶ä¸Šå‘ç”Ÿçš„å¼‚å¸¸ï¼Œä»¥ä¾¿äºç»Ÿä¸€å¤„ç†
         /// </summary>
         /// <param name="ex"></param>
         internal void Register(Exception ex)
@@ -2393,7 +2512,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// µÇ¼Ç¿Ø¼şÉÏ·¢ÉúµÄÒì³££¬ÒÔ±ãÓÚÍ³Ò»´¦Àí£¨Í¬Ê±Ğ´ÈëÒ»¸ö±ê¼Ç´íÎóµÄ»Õ±ê£©
+        /// ç™»è®°æ§ä»¶ä¸Šå‘ç”Ÿçš„å¼‚å¸¸ï¼Œä»¥ä¾¿äºç»Ÿä¸€å¤„ç†ï¼ˆåŒæ—¶å†™å…¥ä¸€ä¸ªæ ‡è®°é”™è¯¯çš„å¾½æ ‡ï¼‰
         /// </summary>
         /// <param name="writer"></param>
         /// <param name="ex"></param>
@@ -2403,7 +2522,7 @@ namespace Ea.Web.UI
             Debug.AssertIsNotNull(ex);
 #endif
             writer.AddAttribute(HtmlAttribute.Class, "badge rounded-pill text-bg-danger");
-            writer.AddAttribute(HtmlAttribute.Title, $"·¢ÉúÒì³££º{EaException.Brief(ex)}");
+            writer.AddAttribute(HtmlAttribute.Title, $"å‘ç”Ÿå¼‚å¸¸ï¼š{EaException.Brief(ex)}");
             writer.RenderBeginTag(HtmlTag.Span);
             writer.Write("!");
             writer.RenderEndTag();
@@ -2413,12 +2532,12 @@ namespace Ea.Web.UI
 
 
         /// <summary>
-        /// È·±£µ±Ç°¿Ø¼şµÄÉúÃüÆÚ½×¶ÎÒÑ´ïÄ¿±êÉúÃüÆÚ½×¶Î
+        /// ç¡®ä¿å½“å‰æ§ä»¶çš„ç”Ÿå‘½æœŸé˜¶æ®µå·²è¾¾ç›®æ ‡ç”Ÿå‘½æœŸé˜¶æ®µ
         /// </summary>
         /// <param name="targetLifePeriod"></param>
         private void EnsureToTargetLifePeriod(ControlLifePeriod targetLifePeriod)
         {
-            // µ±Ç°ÒÑ´ïÄ¿±ê½×¶Î£¬ÎŞĞè´¦Àí
+            // å½“å‰å·²è¾¾ç›®æ ‡é˜¶æ®µï¼Œæ— éœ€å¤„ç†
             if (LifePeriod >= targetLifePeriod)
             {
                 return;
@@ -2435,10 +2554,10 @@ namespace Ea.Web.UI
             }
         }
 
-        #region ´´½¨×Ó¿Ø¼ş£¨ÊÊÓÃÓÚÔËĞĞÌ¬ºÍÉè¼ÆÌ¬£©
+        #region åˆ›å»ºå­æ§ä»¶ï¼ˆé€‚ç”¨äºè¿è¡Œæ€å’Œè®¾è®¡æ€ï¼‰
 
         /// <summary>
-        /// ÊÇ·ñÅ×³öÒì³££¨ÔËĞĞÊ±ÇÒ£¨µ±Ç°ÎªÒ³Ãæ»òÕß²¼¾Ö²»¿ÉÅäÖÃ£©£©
+        /// æ˜¯å¦æŠ›å‡ºå¼‚å¸¸ï¼ˆè¿è¡Œæ—¶ä¸”ï¼ˆå½“å‰ä¸ºé¡µé¢æˆ–è€…å¸ƒå±€ä¸å¯é…ç½®ï¼‰ï¼‰
         /// </summary>
         /// <returns></returns>
         private bool IsThrowException()
@@ -2447,8 +2566,8 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃ×Ó¿Ø¼şÎªÒÑ´´½¨×´Ì¬£¬±ÜÃâÖØ¸´µ÷ÓÃ´´½¨¡£
-        /// Ò»°ãÓÃÓÚÔÚÊı¾İ°ó¶¨Ê½´´½¨Ö®ºó£¬±ÜÃâÖØ¸´µ÷ÓÃ´´½¨×Ó¿Ø¼ş¡£
+        /// è®¾ç½®å­æ§ä»¶ä¸ºå·²åˆ›å»ºçŠ¶æ€ï¼Œé¿å…é‡å¤è°ƒç”¨åˆ›å»ºã€‚
+        /// ä¸€èˆ¬ç”¨äºåœ¨æ•°æ®ç»‘å®šå¼åˆ›å»ºä¹‹åï¼Œé¿å…é‡å¤è°ƒç”¨åˆ›å»ºå­æ§ä»¶ã€‚
         /// </summary>
         protected void SetChildControlsCreated()
         {
@@ -2456,7 +2575,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// È·±£´´½¨×Ó¿Ø¼ş£¨²»ÔÊĞíÊ¹ÓÃÊı¾İÉÏÏÂÎÄ£©
+        /// ç¡®ä¿åˆ›å»ºå­æ§ä»¶ï¼ˆä¸å…è®¸ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡ï¼‰
         /// </summary>
         internal protected void EnsureChildControls()
         {
@@ -2465,14 +2584,14 @@ namespace Ea.Web.UI
                 return;
             }
 
-            // ¼Ç×¡µ±Ç°Êı¾İÉÏÏÂÎÄËø¶¨×´Ì¬£¬²¢Ëø×¡µ±Ç°Êı¾İÉÏÏÂÎÄ
+            // è®°ä½å½“å‰æ•°æ®ä¸Šä¸‹æ–‡é”å®šçŠ¶æ€ï¼Œå¹¶é”ä½å½“å‰æ•°æ®ä¸Šä¸‹æ–‡
             bool currentDataContextLocked = dataContextLocked;
             dataContextLocked = true;
             Logger.Start($"{nameof(CreateChildControls)} {NameInLog}", nameof(CreateChildControls));
             try
             {
                 CreateChildControls();
-                // FindControlÖ®ºó»ñÈ¡»Ø·¢ÖµÊ±£¬ĞèÒªÉèÖÃÒ»Ğ©±ØÒªµÄÊôĞÔÖµ£¬¿ÉÒÔÔÚReady½×¶Î´¦Àí
+                // FindControlä¹‹åè·å–å›å‘å€¼æ—¶ï¼Œéœ€è¦è®¾ç½®ä¸€äº›å¿…è¦çš„å±æ€§å€¼ï¼Œå¯ä»¥åœ¨Readyé˜¶æ®µå¤„ç†
                 EnsureToTargetLifePeriod(ControlLifePeriod.Ready);
             }
             catch (Exception ex)
@@ -2483,13 +2602,13 @@ namespace Ea.Web.UI
             {
                 Logger.Stop();
                 childControlsCreated = true;
-                // »Ö¸´Êı¾İÉÏÏÂÎÄµÄËø¶¨×´Ì¬
+                // æ¢å¤æ•°æ®ä¸Šä¸‹æ–‡çš„é”å®šçŠ¶æ€
                 dataContextLocked = currentDataContextLocked;
             }
         }
 
         /// <summary>
-        /// ´´½¨×Ó¿Ø¼ş£¬±¾·½·¨ÖĞ²»ÄÜµ÷ÓÃÊı¾İÉÏÏÂÎÄ£¬ÊôÓÚ¾²Ì¬´´½¨¶¯×÷
+        /// åˆ›å»ºå­æ§ä»¶ï¼Œæœ¬æ–¹æ³•ä¸­ä¸èƒ½è°ƒç”¨æ•°æ®ä¸Šä¸‹æ–‡ï¼Œå±äºé™æ€åˆ›å»ºåŠ¨ä½œ
         /// </summary>
         protected internal virtual void CreateChildControls()
         {
@@ -2498,7 +2617,7 @@ namespace Ea.Web.UI
                 return;
             }
 
-            // ¶¯Ì¬²¼¾Ö½ö×÷ÎªÉú³ÉÄ£°æ£¬²¢²»Êµ¼Ê¼ÓÔØ
+            // åŠ¨æ€å¸ƒå±€ä»…ä½œä¸ºç”Ÿæˆæ¨¡ç‰ˆï¼Œå¹¶ä¸å®é™…åŠ è½½
             /*
             if (HasDynamicPresence)
             {
@@ -2516,6 +2635,9 @@ namespace Ea.Web.UI
 
             if (ReferencingPresenceKey != null)
             {
+                // å±•å¼€å‰åˆ¤å®šï¼šå¼•ç”¨çš„ç‰‡æ®µå¸ƒå±€å†…å®¹é‡Œè‹¥åˆå¼•ç”¨äº†å®ƒè‡ªå·±ï¼ˆæˆ–ç¥–å…ˆé“¾ä¸Šå·²ç»å¼•ç”¨è¿‡å®ƒï¼‰ï¼Œå±•å¼€ä¼šæ— é™é€’å½’
+                EnsurePresenceReferenceNotCircular(this, ReferencingPresenceKey);
+
                 Presence snippetPresence;
                 if (ReferencingPresenceKey.TryGet(RunningContext, out snippetPresence))
                 {
@@ -2527,14 +2649,14 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region Ô¤±¸´¦Àí£¨ÊÊÓÃÓÚÔËĞĞÌ¬ºÍÉè¼ÆÌ¬£¬²»ÔÊĞíÊ¹ÓÃÊı¾İÉÏÏÂÎÄ£©
+        #region é¢„å¤‡å¤„ç†ï¼ˆé€‚ç”¨äºè¿è¡Œæ€å’Œè®¾è®¡æ€ï¼Œä¸å…è®¸ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡ï¼‰
 
         /// <summary>
-        /// Ô¤±¸´¦Àí£¨ÊÊÓÃÓÚÔËĞĞÌ¬£¬²»ÔÊĞíÊ¹ÓÃÊı¾İÉÏÏÂÎÄ£©
+        /// é¢„å¤‡å¤„ç†ï¼ˆé€‚ç”¨äºè¿è¡Œæ€ï¼Œä¸å…è®¸ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡ï¼‰
         /// </summary>
         internal void ReadyRecursiveInternal()
         {
-            // Ëø×¡Êı¾İÉÏÏÂÎÄ£¬²»ÔÊĞíÊ¹ÓÃ
+            // é”ä½æ•°æ®ä¸Šä¸‹æ–‡ï¼Œä¸å…è®¸ä½¿ç”¨
             dataContextLocked = true;
             Logger.Start($"{nameof(Ready)} {NameInLog}", nameof(Ready));
             try
@@ -2573,23 +2695,23 @@ namespace Ea.Web.UI
             {
                 Logger.Stop();
                 LifePeriod = ControlLifePeriod.Ready;
-                // ×Ô´Ë½â³ıÊı¾İÉÏÏÂÎÄµÄËø¶¨
+                // è‡ªæ­¤è§£é™¤æ•°æ®ä¸Šä¸‹æ–‡çš„é”å®š
                 dataContextLocked = false;
             }
         }
 
         /// <summary>
-        /// Ô¤±¸·½·¨£¨ÊÊÓÃÓÚÔËĞĞÌ¬£¬²»ÔÊĞíÊ¹ÓÃÊı¾İÉÏÏÂÎÄ£©
+        /// é¢„å¤‡æ–¹æ³•ï¼ˆé€‚ç”¨äºè¿è¡Œæ€ï¼Œä¸å…è®¸ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡ï¼‰
         /// </summary>
-        /// <remarks>¿ÉÒÔÔÚ´ËÉè¶¨¿Ø¼ş¿É¼ûĞÔ£¬±ÜÃâÊı¾İ°ó¶¨¡£</remarks>
+        /// <remarks>å¯ä»¥åœ¨æ­¤è®¾å®šæ§ä»¶å¯è§æ€§ï¼Œé¿å…æ•°æ®ç»‘å®šã€‚</remarks>
         protected internal virtual void Ready()
         {
         }
 
         /// <summary>
-        /// Ô¤±¸·½·¨£¨ÊÊÓÃÓÚÉè¼ÆÌ¬£¬²»ÔÊĞíÊ¹ÓÃÊı¾İÉÏÏÂÎÄ£©
+        /// é¢„å¤‡æ–¹æ³•ï¼ˆé€‚ç”¨äºè®¾è®¡æ€ï¼Œä¸å…è®¸ä½¿ç”¨æ•°æ®ä¸Šä¸‹æ–‡ï¼‰
         /// </summary>
-        /// <remarks>¿ÉÒÔÔÚ´ËÉè¶¨¿Ø¼ş¿É¼ûĞÔ£¬±ÜÃâÊı¾İ°ó¶¨¡£</remarks>
+        /// <remarks>å¯ä»¥åœ¨æ­¤è®¾å®šæ§ä»¶å¯è§æ€§ï¼Œé¿å…æ•°æ®ç»‘å®šã€‚</remarks>
         protected internal virtual void ReadyOnDesigning()
         {
             Ready();
@@ -2597,10 +2719,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ³ÊÏÖÇ°´¦Àí£¨ÊÊÓÃÓÚÔËĞĞÌ¬£©
+        #region å‘ˆç°å‰å¤„ç†ï¼ˆé€‚ç”¨äºè¿è¡Œæ€ï¼‰
 
         /// <summary>
-        /// µİ¹é½øĞĞ³ÊÏÖÇ°´¦Àí£¨ÊÊÓÃÓÚÔËĞĞÌ¬£©
+        /// é€’å½’è¿›è¡Œå‘ˆç°å‰å¤„ç†ï¼ˆé€‚ç”¨äºè¿è¡Œæ€ï¼‰
         /// </summary>
         internal void PreRenderRecursiveInternal()
         {
@@ -2609,7 +2731,7 @@ namespace Ea.Web.UI
             Logger.Start($"{nameof(PreRender)} {NameInLog}", nameof(PreRender));
             try
             {
-                // Éè¼Æ×´Ì¬ÏÂ¼òµ¥´¦Àí
+                // è®¾è®¡çŠ¶æ€ä¸‹ç®€å•å¤„ç†
                 if (IsDesigningControl)
                 {
                     PreRenderOnDesigning();
@@ -2630,14 +2752,14 @@ namespace Ea.Web.UI
                         return;
                     }
 
-                    // Ö´ĞĞÊı¾İ°ó¶¨ÊÂ¼ş
+                    // æ‰§è¡Œæ•°æ®ç»‘å®šäº‹ä»¶
                     if (DataBinding != null)
                     {
                         DataBinding(DataContext, this);
                     }
                     dataBinded = true;
 
-                    // ´¦ÀíÊı¾İµº
+                    // å¤„ç†æ•°æ®å²›
                     if (IsOwnDataResource(DataResource.OwnerId))
                     {
                         foreach (DataItemResource itemResource in DataResource.Items)
@@ -2691,21 +2813,21 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ³ÊÏÖÇ°µ÷ÓÃ·½·¨
+        /// å‘ˆç°å‰è°ƒç”¨æ–¹æ³•
         /// </summary>
-        /// <remarks>ÒÀÀµÓÚÊı¾İ°ó¶¨£¨¸³Öµ£©Ö®ºóµÄ´¦Àí£¬ÇëÔÚ±¾·½·¨ÖĞÊµÏÖ£¬Èç£º½Å±¾×¢²áµÈ¡£</remarks>
+        /// <remarks>ä¾èµ–äºæ•°æ®ç»‘å®šï¼ˆèµ‹å€¼ï¼‰ä¹‹åçš„å¤„ç†ï¼Œè¯·åœ¨æœ¬æ–¹æ³•ä¸­å®ç°ï¼Œå¦‚ï¼šè„šæœ¬æ³¨å†Œç­‰ã€‚</remarks>
         protected internal virtual void PreRender()
         {
         }
 
         /// <summary>
-        /// Êı¾İÉÏÏÂÎÄ°ó¶¨ÊÂ¼ş
+        /// æ•°æ®ä¸Šä¸‹æ–‡ç»‘å®šäº‹ä»¶
         /// </summary>
         private event Action<DataContext, Control> DataBinding;
         private bool dataBinded;
 
         /// <summary>
-        /// Ìí¼ÓÊı¾İÉÏÏÂÎÄ°ó¶¨ÊÂ¼ş
+        /// æ·»åŠ æ•°æ®ä¸Šä¸‹æ–‡ç»‘å®šäº‹ä»¶
         /// </summary>
         /// <param name="action"></param>
         /// <returns></returns>
@@ -2714,7 +2836,7 @@ namespace Ea.Web.UI
             ArgumentValidation.CheckNull(nameof(action), action);
             if (LifePeriod >= ControlLifePeriod.PreRender)
             {
-                // ÒÑ¾­Ö´ĞĞ°ó¶¨Ê±£¬²ÉÓÃ²¹³äÖ´ĞĞ°ó¶¨µÄ·½Ê½£¬È¥µôÔ­À´Å×Òì³£µÄ·½Ê½
+                // å·²ç»æ‰§è¡Œç»‘å®šæ—¶ï¼Œé‡‡ç”¨è¡¥å……æ‰§è¡Œç»‘å®šçš„æ–¹å¼ï¼Œå»æ‰åŸæ¥æŠ›å¼‚å¸¸çš„æ–¹å¼
                 if (dataBinded)
                 {
                     try
@@ -2723,7 +2845,7 @@ namespace Ea.Web.UI
                     }
                     catch(Exception ex)
                     {
-                        // ÔöÇ¿Èİ´íĞÔ
+                        // å¢å¼ºå®¹é”™æ€§
                         Logger.Error($"Fail to execute control's data binding ({UniqueId}).", ex);
                         Register(ex);
                     }
@@ -2734,7 +2856,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ìí¼ÓÊı¾İÉÏÏÂÎÄ°ó¶¨ÊÂ¼ş
+        /// æ·»åŠ æ•°æ®ä¸Šä¸‹æ–‡ç»‘å®šäº‹ä»¶
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="action"></param>
@@ -2753,10 +2875,29 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ³ÊÏÖ£¨ÊÊÓÃÓÚÔËĞĞÌ¬ºÍÉè¼ÆÌ¬£©
+        #region å‘ˆç°ï¼ˆé€‚ç”¨äºè¿è¡Œæ€å’Œè®¾è®¡æ€ï¼‰
 
         /// <summary>
-        /// µ±Ç°¿Ø¼şÊÇ·ñÔÚPageMainÖ®ÏÂ
+        /// å½“å‰æ§ä»¶æ˜¯å¦åœ¨PageRootä¹‹ä¸‹
+        /// </summary>
+        /// <returns></returns>
+        private bool IsUnderRoot()
+        {
+            if (this is PageRoot)
+            {
+                return true;
+            }
+
+            if (Parent == null)
+            {
+                return false;
+            }
+
+            return Parent.IsUnderRoot();
+        }
+
+        /// <summary>
+        /// å½“å‰æ§ä»¶æ˜¯å¦åœ¨PageMainä¹‹ä¸‹
         /// </summary>
         /// <returns></returns>
         private bool IsUnderMain()
@@ -2775,25 +2916,31 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÊÇ·ñÕı³£³ÊÏÖ
+        /// æ˜¯å¦æ­£å¸¸å‘ˆç°
         /// </summary>
         /// <param name="writer"></param>
         /// <returns></returns>
         private bool IsRenderNormally(HtmlWriter writer)
         {
-            // Î´Ö¸¶¨ÈÎºÎÄ¿±ê
+            // æœªæŒ‡å®šä»»ä½•ç›®æ ‡
             if (string.IsNullOrEmpty(writer.TargetClientId))
             {
                 return true;
             }
 
-            // Ö¸¶¨Ä¿±êÎªPageMain£¬ÇÒµ±Ç°¿Ø¼şÔÚPageMain·¶Î§ÄÚ
+            // æŒ‡å®šç›®æ ‡ä¸ºPageMainï¼Œä¸”å½“å‰æ§ä»¶åœ¨PageMainèŒƒå›´å†…
             if (writer.TargetClientId == "main")
             {
                 return IsUnderMain();
             }
 
-            // Ö¸¶¨ÆäËüÄ¿±ê¿Ø¼ş£¬ÇÒµ±Ç°¿Ø¼şÔÚÄ¿±ê¿Ø¼ş·¶Î§ÄÚ
+            if (writer.TargetClientId == CLIENT_ID_SPLITTER_STR)
+            {
+                // å¿«é€Ÿåˆ¤æ–­æ˜¯å¦åœ¨æ¨¡æ¿æˆ–Mainä¸‹
+                return IsUnderRoot();
+            }
+
+            // æŒ‡å®šå…¶å®ƒç›®æ ‡æ§ä»¶ï¼Œä¸”å½“å‰æ§ä»¶åœ¨ç›®æ ‡æ§ä»¶èŒƒå›´å†…
             return ClientId.StartsWith(writer.TargetClientId);
         }
 
@@ -2810,7 +2957,7 @@ namespace Ea.Web.UI
                 return;
             }
 
-            // ×¢Òâ£ºÉè¼ÆÊ±¿Ø¼ş³ıÍâ
+            // æ³¨æ„ï¼šè®¾è®¡æ—¶æ§ä»¶é™¤å¤–
             if (!Visible && !IsDesigningControl)
             {
                 return;
@@ -2829,7 +2976,7 @@ namespace Ea.Web.UI
                 {
                     if (IsRenderNormally(writer))
                     {
-                        // Õı³£³ÊÏÖ
+                        // æ­£å¸¸å‘ˆç°
                         Script.RenderResources(writer);
                         Script.RenderBeforeCssJs(writer);
                         try
@@ -2845,7 +2992,7 @@ namespace Ea.Web.UI
                     }
                     else
                     {
-                        // ²»³ÊÏÖ±¾¼¶£¬Ö±½Óµ÷ÓÃÏÂ¼¶µÄ³ÊÏÖ
+                        // ä¸å‘ˆç°æœ¬çº§ï¼Œç›´æ¥è°ƒç”¨ä¸‹çº§çš„å‘ˆç°
                         foreach(Control child in Controls)
                         {
                             child.RenderControl(writer);
@@ -2901,7 +3048,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ³ÊÏÖ¼ÇÂ¼ÅúÁ¿Ñ¡ÔñÄÚÈİµÄÒş²ØÊäÈë¿ò
+        /// å‘ˆç°è®°å½•æ‰¹é‡é€‰æ‹©å†…å®¹çš„éšè—è¾“å…¥æ¡†
         /// </summary>
         /// <param name="writer"></param>
         protected void RenderBatchChoiceInput(HtmlWriter writer)
@@ -2937,10 +3084,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ¸´ÖÆÊôĞÔ
+        #region å¤åˆ¶å±æ€§
 
         /// <summary>
-        /// ¸´ÖÆÊôĞÔµ½Ä¿±ê¿Ø¼ş
+        /// å¤åˆ¶å±æ€§åˆ°ç›®æ ‡æ§ä»¶
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="target"></param>
@@ -2953,7 +3100,7 @@ namespace Ea.Web.UI
             if (!ControlAnatomy.GetPool(kernel).TryGet(GetType(), out currentAnatomy)
                 || !ControlAnatomy.GetPool(kernel).TryGet(target.GetType(), out targetAnatomy))
             {
-                // ½ö¸´ÖÆControl¿Ø¼ş°üº¬µÄÊôĞÔ
+                // ä»…å¤åˆ¶Controlæ§ä»¶åŒ…å«çš„å±æ€§
                 CopyBasePropertiesTo(kernel, target);
                 return;
             }
@@ -2962,18 +3109,18 @@ namespace Ea.Web.UI
             {
                 if (cacvpa.XmlProperty.PropertyInfo.GetMethod == null)
                 {
-                    // ÎŞ»ñÈ¡·½·¨
+                    // æ— è·å–æ–¹æ³•
                     continue;
                 }
 
                 ControlValuePropertyAnatomy tacvpa;
                 if (!targetAnatomy.TryGetValueProperty(cacvpa.XmlProperty.Name, out tacvpa)
-                    // ÀàĞÍ²»Ò»ÖÂ
+                    // ç±»å‹ä¸ä¸€è‡´
                     || cacvpa.XmlProperty.DataType != tacvpa.XmlProperty.DataType
-                    // ÎŞÉèÖÃ·½·¨
+                    // æ— è®¾ç½®æ–¹æ³•
                     || tacvpa.XmlProperty.PropertyInfo.SetMethod == null)
                 {
-                    // ÊôĞÔ²»Æ¥Åä»òÎŞ·¨¸´ÖÆÊôĞÔ
+                    // å±æ€§ä¸åŒ¹é…æˆ–æ— æ³•å¤åˆ¶å±æ€§
                     continue;
                 }
 
@@ -3024,10 +3171,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region Éè¼ÆÀà·½·¨ºÍÊôĞÔ
+        #region è®¾è®¡ç±»æ–¹æ³•å’Œå±æ€§
 
         /// <summary>
-        /// Éè¼Æ±êÊ¶
+        /// è®¾è®¡æ ‡è¯†
         /// </summary>
         [AdvancedProperty]
         public Comb DesignId
@@ -3038,7 +3185,7 @@ namespace Ea.Web.UI
                 if (designId != value && !value.IsEmpty)
                 {
                     designId = value;
-                    // Éè¼Æ±êÊ¶±ä»¯»áµ¼ÖÂÊı¾İ×ÊÔ´µÄÈ«¾ÖÃû·¢Éú±ä»¯
+                    // è®¾è®¡æ ‡è¯†å˜åŒ–ä¼šå¯¼è‡´æ•°æ®èµ„æºçš„å…¨å±€åå‘ç”Ÿå˜åŒ–
                     ChangeDataResourceId(designId);
                     DesignIdIsAssigned = true;
                 }
@@ -3046,7 +3193,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Éè¼Æ±êÊ¶Îª¸³ÖµÉú³É£¨¶Ô±È·Ç×Ô¶¨ÒåµÄ¿Ø¼ş»ò¶¯Ì¬²¼¾ÖÉú³ÉµÄ¿Ø¼şµÄDesignIdÎª×Ô¶¯Éú³É£©
+        /// è®¾è®¡æ ‡è¯†ä¸ºèµ‹å€¼ç”Ÿæˆï¼ˆå¯¹æ¯”éè‡ªå®šä¹‰çš„æ§ä»¶æˆ–åŠ¨æ€å¸ƒå±€ç”Ÿæˆçš„æ§ä»¶çš„DesignIdä¸ºè‡ªåŠ¨ç”Ÿæˆï¼‰
         /// </summary>
         [XmlIgnore]
         public bool DesignIdIsAssigned
@@ -3056,7 +3203,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Éè¼ÆÒıÓÃ±ê×¢£¨¼´¿ÉÒÔÔÚÆäËü¿Ø¼şÖĞÒıÓÃµ½£©
+        /// è®¾è®¡å¼•ç”¨æ ‡æ³¨ï¼ˆå³å¯ä»¥åœ¨å…¶å®ƒæ§ä»¶ä¸­å¼•ç”¨åˆ°ï¼‰
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool DesignSpecial
@@ -3099,7 +3246,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Éè¼Æ±êÌâ
+        /// è®¾è®¡æ ‡é¢˜
         /// </summary>
         [XmlIgnoreValue("")]
         public string DesignTitle
@@ -3109,7 +3256,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃÉè¼Æ±êÌâ
+        /// è®¾ç½®è®¾è®¡æ ‡é¢˜
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -3120,7 +3267,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼şÊÇ·ñ´¦ÓÚÉè¼ÆÌ¬£¨Çø±ğÓÚ¿ÉÉè¼ÆÊôĞÔ£¬´¦ÓÚÉè¼ÆÌ¬²¢²»Ò»¶¨¿ÉÉè¼Æ£¬¿ÉÄÜÖ»ÊÇ¿ÉÉè¼Æ¿Ø¼şÖ®ÏÂµÄ·ÇÉè¼Æ¿Ø¼ş£©
+        /// æ§ä»¶æ˜¯å¦å¤„äºè®¾è®¡æ€ï¼ˆåŒºåˆ«äºå¯è®¾è®¡å±æ€§ï¼Œå¤„äºè®¾è®¡æ€å¹¶ä¸ä¸€å®šå¯è®¾è®¡ï¼Œå¯èƒ½åªæ˜¯å¯è®¾è®¡æ§ä»¶ä¹‹ä¸‹çš„éè®¾è®¡æ§ä»¶ï¼‰
         /// </summary>
         [XmlIgnore]
         public bool IsDesigningControl
@@ -3130,7 +3277,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼şÊÇ·ñ´¦ÓÚÔËĞĞÌ¬
+        /// æ§ä»¶æ˜¯å¦å¤„äºè¿è¡Œæ€
         /// </summary>
         public bool IsRunningControl
         {
@@ -3138,7 +3285,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>aModel
-        /// ÊÇ·ñ¿ÉÉè¼Æ
+        /// æ˜¯å¦å¯è®¾è®¡
         /// </summary>
         [XmlIgnore]
         public bool IsDesignable
@@ -3155,7 +3302,7 @@ namespace Ea.Web.UI
         public override string ModelComment { get => base.ModelComment; set => base.ModelComment = value; }
 
         /// <summary>
-        /// ÑéÖ¤¿Ø¼şÊÇ·ñÕı³£
+        /// éªŒè¯æ§ä»¶æ˜¯å¦æ­£å¸¸
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="throwOnError"></param>
@@ -3180,7 +3327,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ³õÊ¼»¯¿Ø¼ş£¬ÓÃÓÚÉè¼ÆÊ±
+        /// åˆå§‹åŒ–æ§ä»¶ï¼Œç”¨äºè®¾è®¡æ—¶
         /// </summary>
         /// <param name="runningContext"></param>
         internal void InternalInitialize(IRunningContext runningContext)
@@ -3196,11 +3343,9 @@ namespace Ea.Web.UI
             }
             catch(Exception ex)
             {
+                // è¿™é‡Œå¿½ç•¥é”™è¯¯ï¼Œå› ä¸ºæ§ä»¶é”™è¯¯ä¸æ˜¯å¤§é”™è¯¯ï¼Œç›´æ¥æŠ¥é”™ä¼šå¯¼è‡´ä¿®å¤å›°éš¾
+                Register(ex);
                 Logger.Error(String.Format("Control {0} initialize error.", GetType()), ex);
-                if (!runningContext.Kernel.SkipMetaError)
-                {
-                    throw;
-                }
             }
             finally
             {
@@ -3209,7 +3354,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ³õÊ¼»¯¿Ø¼ş£¬ÓÃÓÚÉè¼ÆÊ±
+        /// åˆå§‹åŒ–æ§ä»¶ï¼Œç”¨äºè®¾è®¡æ—¶
         /// </summary>
         /// <param name="runningContext"></param>
         protected virtual void Initialize(IRunningContext runningContext)
@@ -3226,10 +3371,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region Éè¼ÆÊ±¼ÓÈëĞÂ¿Ø¼şºó³õÊ¼»¯
+        #region è®¾è®¡æ—¶åŠ å…¥æ–°æ§ä»¶ååˆå§‹åŒ–
 
         /// <summary>
-        /// Éè¼ÆÊ±¼ÓÈëĞÂ¿Ø¼şºó³õÊ¼»¯£¬¼ÓÈë·ûºÏµ±Ç°Éè¼Æ»·¾³µÄÊôĞÔ
+        /// è®¾è®¡æ—¶åŠ å…¥æ–°æ§ä»¶ååˆå§‹åŒ–ï¼ŒåŠ å…¥ç¬¦åˆå½“å‰è®¾è®¡ç¯å¢ƒçš„å±æ€§
         /// </summary>
         /// <param name="runningContext"></param>
         internal void Initialize4NewDesigning(IRunningContext runningContext)
@@ -3238,7 +3383,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Éè¼ÆÊ±¼ÓÈëĞÂ¿Ø¼şºó³õÊ¼»¯
+        /// è®¾è®¡æ—¶åŠ å…¥æ–°æ§ä»¶ååˆå§‹åŒ–
         /// </summary>
         /// <param name="runningContext"></param>
         protected virtual void Initialize4NewDesigningImpl(IRunningContext runningContext)
@@ -3247,7 +3392,7 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ÖĞĞò±éÀú¿Ø¼şÊ÷
+        #region ä¸­åºéå†æ§ä»¶æ ‘
 
         /// <summary>
         /// 
@@ -3276,7 +3421,7 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="handler">·µ»ØÕæ¼ÌĞø£¬·µ»Ø¼ÙÁ¢¼´ÖÕÖ¹</param>
+        /// <param name="handler">è¿”å›çœŸç»§ç»­ï¼Œè¿”å›å‡ç«‹å³ç»ˆæ­¢</param>
         public void Recursive(Predicate<Control> handler)
         {
             ArgumentValidation.CheckNull(nameof(handler), handler);
@@ -3306,7 +3451,7 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ´´½¨·½·¨
+        #region åˆ›å»ºæ–¹æ³•
 
         /// <summary>
         /// 
@@ -3327,7 +3472,7 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="after">´´½¨ºó¶¯×÷</param>
+        /// <param name="after">åˆ›å»ºååŠ¨ä½œ</param>
         /// <typeparam name="T"></typeparam>
         /// <param name="children"></param>
         /// <returns></returns>
@@ -3347,10 +3492,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ÔªÄ£ĞÍ·ÖÎö
+        #region å…ƒæ¨¡å‹åˆ†æ
 
         /// <summary>
-        /// ·ÖÎö¿Ø¼şÊ÷°üº¬µÄËùÓĞÔªÄ£ĞÍ£¬ÓÃÓÚÔÚÒ³ÃæÉÏÌá¹©¿ì½İÉè¼ÆÈë¿Ú
+        /// åˆ†ææ§ä»¶æ ‘åŒ…å«çš„æ‰€æœ‰å…ƒæ¨¡å‹ï¼Œç”¨äºåœ¨é¡µé¢ä¸Šæä¾›å¿«æ·è®¾è®¡å…¥å£
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
@@ -3387,10 +3532,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ÄÚÇ¶Àà - ControlsÊôĞÔµÄXmlÌõ¼şºöÂÔÅĞ¶ÏÆ÷
+        #region å†…åµŒç±» - Controlså±æ€§çš„Xmlæ¡ä»¶å¿½ç•¥åˆ¤æ–­å™¨
 
         /// <summary>
-        /// ControlsÊôĞÔµÄXmlÌõ¼şºöÂÔÅĞ¶ÏÆ÷
+        /// Controlså±æ€§çš„Xmlæ¡ä»¶å¿½ç•¥åˆ¤æ–­å™¨
         /// </summary>
         private sealed class ControlsXmlIgnorePredict : IXmlIgnoreStaticPredict
         {
@@ -3411,7 +3556,7 @@ namespace Ea.Web.UI
                     return true;
                 }
 
-                // ´æÔÚÆäËûÀàĞÍÎªControlCollectionµÄÊôĞÔÊ±£¬ºöÂÔ¿Ø¼şµÄControlsÊôĞÔ
+                // å­˜åœ¨å…¶ä»–ç±»å‹ä¸ºControlCollectionçš„å±æ€§æ—¶ï¼Œå¿½ç•¥æ§ä»¶çš„Controlså±æ€§
                 foreach (XmlProperty property in properties)
                 {
                     if (property != currentProperty && property.PropertyInfo.PropertyType == ControlCollectionType)
@@ -3426,10 +3571,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ÄÚÇ¶Àà - ¿Ø¼ş±í´ïÊ½×ÊÔ´Ìá¹©Æ÷
+        #region å†…åµŒç±» - æ§ä»¶è¡¨è¾¾å¼èµ„æºæä¾›å™¨
 
         /// <summary>
-        /// ¿Ø¼ş±í´ïÊ½×ÊÔ´Ìá¹©Æ÷
+        /// æ§ä»¶è¡¨è¾¾å¼èµ„æºæä¾›å™¨
         /// </summary>
         internal sealed class ExpressionResourceProvider : DataResourceToExpressionResourceProvider
         {
@@ -3445,14 +3590,14 @@ namespace Ea.Web.UI
             }
 
             /// <summary>
-            /// ¿Ø¼ş±í´ïÊ½×ÊÔ´Ìá¹©Æ÷
+            /// æ§ä»¶è¡¨è¾¾å¼èµ„æºæä¾›å™¨
             /// </summary>
             /// <param name="dataResource"></param>
             /// <param name="presenceKey"></param>
             /// <param name="designId"></param>
             public ExpressionResourceProvider(DataResource dataResource, PresenceKey presenceKey, Comb designId)
             {
-                // presenceKey¿ÉÄÜÎª¿Õ£¬±ÈÈçÍ¨¹ı³ÌĞò´´½¨¼ÓÈëµÄ¿Ø¼ş¾ÍÎŞpresenceKey£¨ÈçÏµÍ³Ò³Ãæ¡¢¶¯Ì¬²¼¾ÖµÈ£©
+                // presenceKeyå¯èƒ½ä¸ºç©ºï¼Œæ¯”å¦‚é€šè¿‡ç¨‹åºåˆ›å»ºåŠ å…¥çš„æ§ä»¶å°±æ— presenceKeyï¼ˆå¦‚ç³»ç»Ÿé¡µé¢ã€åŠ¨æ€å¸ƒå±€ç­‰ï¼‰
                 this.dataResource = dataResource;
                 this.presenceKey = presenceKey;
                 this.designId = designId;
@@ -3524,7 +3669,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¸ù¾İÖ¸¶¨µ¥ÏîÊı¾İ£¬´´½¨²éÑ¯±í´ïÊ½×ÊÔ´Ìá¹©Æ÷
+        /// æ ¹æ®æŒ‡å®šå•é¡¹æ•°æ®ï¼Œåˆ›å»ºæŸ¥è¯¢è¡¨è¾¾å¼èµ„æºæä¾›å™¨
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="itemKey"></param>
@@ -3540,7 +3685,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¸ù¾İÖ¸¶¨¶àÏîÊı¾İ£¬´´½¨²éÑ¯±í´ïÊ½×ÊÔ´Ìá¹©Æ÷
+        /// æ ¹æ®æŒ‡å®šå¤šé¡¹æ•°æ®ï¼Œåˆ›å»ºæŸ¥è¯¢è¡¨è¾¾å¼èµ„æºæä¾›å™¨
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="itemKey"></param>
@@ -3556,7 +3701,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼ş±í´ïÊ½×ÊÔ´²éÑ¯Á¿²¹³äÌá¹©Æ÷
+        /// æ§ä»¶è¡¨è¾¾å¼èµ„æºæŸ¥è¯¢é‡è¡¥å……æä¾›å™¨
         /// </summary>
         internal sealed class QueryExpressionResourceProvider : DataMultiItemsToExpressionResourceProvider
         {
@@ -3573,7 +3718,7 @@ namespace Ea.Web.UI
             }
 
             /// <summary>
-            /// ¿Ø¼ş±í´ïÊ½×ÊÔ´Ìá¹©Æ÷
+            /// æ§ä»¶è¡¨è¾¾å¼èµ„æºæä¾›å™¨
             /// </summary>
             /// <param name="dataResource"></param>
             /// <param name="presenceKey"></param>
@@ -3607,7 +3752,7 @@ namespace Ea.Web.UI
                 DesigningInformation designingInformation = precence.DesigningLoad(runningContext, root);
                 root.InternalInitialize(runningContext);
 
-                // ÏÈÉèÖÃRunningContext£¬ÔÙ»ñÈ¡Êı¾İ×ÊÔ´
+                // å…ˆè®¾ç½®RunningContextï¼Œå†è·å–æ•°æ®èµ„æº
                 root.SetDesiningRunningContext(runningContext);
                 try
                 {
@@ -3666,10 +3811,10 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ¹¤¾ßÀà - Éú³ÉClientIdºÍUniqueId
+        #region å·¥å…·ç±» - ç”ŸæˆClientIdå’ŒUniqueId
 
         /// <summary>
-        /// Éú³ÉClientId
+        /// ç”ŸæˆClientId
         /// </summary>
         /// <param name="parentId"></param>
         /// <param name="id"></param>
@@ -3680,7 +3825,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Éú³ÉUniqueId
+        /// ç”ŸæˆUniqueId
         /// </summary>
         /// <param name="parentId"></param>
         /// <param name="id"></param>
@@ -3692,10 +3837,12 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ¹¤¾ßÀà
+        #region å·¥å…·ç±»
+
+        #region è®¾ç½®å¯è§æ€§
 
         /// <summary>
-        /// ÉèÖÃ¿É¼ûĞÔ
+        /// è®¾ç½®å¯è§æ€§
         /// </summary>
         /// <param name="value"></param>
         /// <param name="enumerable"></param>
@@ -3709,7 +3856,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃ¿É¼ûĞÔ
+        /// è®¾ç½®å¯è§æ€§
         /// </summary>
         /// <param name="value"></param>
         /// <param name="enumerables"></param>
@@ -3724,8 +3871,38 @@ namespace Ea.Web.UI
             }
         }
 
+        #endregion
+
+        #region ç»„è£…æ¶ˆæ¯
+
         /// <summary>
-        /// »ñÈ¡µ±Ç°¿Ø¼şµÄ¸ù¿Ø¼ş
+        /// ç»„è£…è·å–è¡¨å•å€¼å¤±è´¥çš„å¼‚å¸¸æ¶ˆæ¯æ–‡æœ¬
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="valueString"></param>
+        /// <returns></returns>
+        protected string BuildMsgFailGetPostBackValue<T>(string valueString)
+        {
+            return $"è·å–ç±»å‹{typeof(T)}çš„è¡¨å•å€¼å‡ºé”™ï¼Œåç§°ï¼š{UniqueId}ï¼Œå€¼ï¼š{valueString}";
+        }
+
+        /// <summary>
+        /// ç»„è£…è·å–è¡¨å•å€¼å¤±è´¥çš„å¼‚å¸¸æ¶ˆæ¯æ–‡æœ¬
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        protected string BuildMsgFailGetPostBackValue<T>()
+        {
+            string valueString = Form.NullableGetString(UniqueId);
+            return $"è·å–ç±»å‹{typeof(T)}çš„è¡¨å•å€¼å‡ºé”™ï¼Œåç§°ï¼š{UniqueId}ï¼Œå€¼ï¼š{valueString}";
+        }
+
+        #endregion
+
+        #region è·å–å½“å‰æ§ä»¶çš„æ ¹æ§ä»¶
+
+        /// <summary>
+        /// è·å–å½“å‰æ§ä»¶çš„æ ¹æ§ä»¶
         /// </summary>
         /// <param name="current"></param>
         /// <returns></returns>
@@ -3745,7 +3922,9 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region ÔªÄ£ĞÍ·½·¨
+        #endregion
+
+        #region å…ƒæ¨¡å‹æ–¹æ³•
 
         /// <summary>
         /// 

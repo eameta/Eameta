@@ -1,19 +1,19 @@
-﻿
+
 $.extend(Ea, {
 
     /**
     创建自关闭提示框
     **/
     toast: function (message, fn) {
-        var container = $('.ea-toast');
+        let container = $('.ea-toast');
         if (container.length === 0) {
-            container = $('<div class="toast-container top-50 start-50 translate-middle ea-toast"/>').appendTo(document.body);
+            container = $('<div class="toast-container bottom-0 start-50 translate-middle ea-toast"/>').appendTo(document.body);
         }
 
-        var el = $('<div class="toast text-bg-warning border-0"/>').appendTo(container);
+        let el = $('<div class="toast text-bg-warning border-0"/>').appendTo(container);
 
         // body
-        var body = $('<div class="toast-body"/>');
+        let body = $('<div class="toast-body"/>');
         if ($.type(message) === 'string') {
             body.text(message);
         } else {

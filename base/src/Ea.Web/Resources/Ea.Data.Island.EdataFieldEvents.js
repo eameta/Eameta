@@ -30,7 +30,7 @@ Ea.Data.EdataFieldEvents = function () {
     @param edata {Ea.Data.Edata} 触发源数据
     */
     this.invoke = function (edata) {
-        //Ea.log(listeners);
+        //log.debug(listeners);
         $.each(listeners, function (i, listener) {
             listener(edata);
         });

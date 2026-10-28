@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,6 +15,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Security.Policy;
 using System.Text;
+using System.Text.Json;
 using Ea.Authentication;
 using Ea.Authorization;
 using Ea.Authorization.Data;
@@ -90,7 +91,7 @@ namespace Ea.Data.Operational
         [XmlIgnore]
         public override MultilingualText FullDisplayName
         {
-            get { return fullDisplayName ??= MultilingualText.JoinSlash(Bentity.DisplayName, DisplayName); }
+            get { return fullDisplayName ??= MultilingualText.JoinDot(Bentity.DisplayName, DisplayName); }
         }
 
         /// <summary>
@@ -238,23 +239,39 @@ namespace Ea.Data.Operational
         /// <param name="runningContext"></param>
         /// <param name="targetModel"></param>
         /// <returns></returns>
-        protected override MetaModelDependentLevel ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
         {
-            MetaModelDependentLevel level = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
             if (level == MetaModelDependentLevel.Strong)
             {
-                return level;
+                return (level, model);
             }
 
             if (MetaUtil.IsSameKey(targetModel, Bentity))
             {
-                return MetaModelDependentLevel.Strong;
+                return (MetaModelDependentLevel.Strong, this);
             }
+
             if (MetaUtil.IsSameKey(targetModel, Module))
             {
-                return MaxDependentLevel(level, MetaModelDependentLevel.Breakable);
+                if (level == MetaModelDependentLevel.None)
+                {
+                    (level, model) = (MetaModelDependentLevel.Breakable, this);
+                }
             }
-            return MetaModelDependentLevel.None;
+
+            if (targetModel is Bfield targetBfield)
+            {
+                if (Readables.IsDependsOn(targetBfield))
+                {
+                    if (level == MetaModelDependentLevel.None)
+                    {
+                        (level, model) = (MetaModelDependentLevel.Breakable, this);
+                    }
+                }
+            }
+
+            return (level, model);
         }
 
         #endregion
@@ -631,6 +648,18 @@ namespace Ea.Data.Operational
             }
 
             return builder.ToString();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        protected override void ExportAiJsonMore(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            base.ExportAiJsonMore(runningContext, writer);
+            writer.WriteString(nameof(Bentity), EntityName);
+            writer.WriteBoolean(nameof(IsDefault), IsDefault(runningContext));
         }
 
         #region 工具方法 - 获取默认操作

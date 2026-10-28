@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -112,7 +112,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÅĞ¶ÏÔªÊı¾İÊÇ·ñÎª¿Õ£¨Ö»ÒªÅĞ¶Ï»ù´¡¼¶ÔªÊı¾İÊÇ·ñÎª¿Õ¼´¿É£©
+        /// åˆ¤æ–­å…ƒæ•°æ®æ˜¯å¦ä¸ºç©ºï¼ˆåªè¦åˆ¤æ–­åŸºç¡€çº§å…ƒæ•°æ®æ˜¯å¦ä¸ºç©ºå³å¯ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
@@ -122,7 +122,7 @@ namespace Ea
             return GetStorage(runningContext.Kernel, MetaStoreType.Basic).GetTotal(runningContext) == 0;
         }
 
-        #region »ñÈ¡µ¥¸öÔªÊı¾İÏî
+        #region è·å–å•ä¸ªå…ƒæ•°æ®é¡¹
 
         /// <summary>
         /// 
@@ -246,10 +246,10 @@ namespace Ea
 
         #endregion
 
-        #region °´´ÎĞò»ñÈ¡µ¥¸öÔªÊı¾İµÄ¶à¼¶ÔªÊı¾İ
+        #region æŒ‰æ¬¡åºè·å–å•ä¸ªå…ƒæ•°æ®çš„å¤šçº§å…ƒæ•°æ®
 
         /// <summary>
-        /// °´´ÎĞò»ñÈ¡µ¥¸öÔªÊı¾İµÄ¶à¼¶ÔªÊı¾İ£¬ÕÒ²»µ½Ê±·µ»Ø¿ÕÖµ
+        /// æŒ‰æ¬¡åºè·å–å•ä¸ªå…ƒæ•°æ®çš„å¤šçº§å…ƒæ•°æ®ï¼Œæ‰¾ä¸åˆ°æ—¶è¿”å›ç©ºå€¼
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="localPath"></param>
@@ -264,14 +264,14 @@ namespace Ea
             MetaStorageManager manager = MetaStorageManager.GetManager(runningContext.Kernel);
             metaItem = null;
 
-            // ÊµÊ©¼¶
+            // å®æ–½çº§
             MetaItem implement;
             if (manager.Get(MetaStoreType.Implement).TryGet(runningContext, localPath, lazyLoad, out implement))
             {
                 metaItem = implement;
             }
 
-            // ĞĞÒµ¼¶
+            // è¡Œä¸šçº§
             MetaItem special;
             if (manager.Get(MetaStoreType.Special).TryGet(runningContext, localPath, lazyLoad, out special))
             {
@@ -285,7 +285,7 @@ namespace Ea
                 }
             }
 
-            // »ù´¡¼¶
+            // åŸºç¡€çº§
             MetaItem basic;
             if (manager.Get(MetaStoreType.Basic).TryGet(runningContext, localPath, lazyLoad, out basic))
             {
@@ -304,7 +304,7 @@ namespace Ea
 
         #endregion
 
-        #region ÅúÁ¿»ñÈ¡ÔªÊı¾İÏî
+        #region æ‰¹é‡è·å–å…ƒæ•°æ®é¡¹
 
         /// <summary>
         /// 
@@ -470,7 +470,7 @@ namespace Ea
             return results;
         }
 
-        #region °´»ñÈ¡ÔªÊı¾İ×ÊÔ´µÄ¶à¼¶ÔªÊı¾İ×ÊÔ´
+        #region æŒ‰è·å–å…ƒæ•°æ®èµ„æºçš„å¤šçº§å…ƒæ•°æ®èµ„æº
 
         /// <summary>
         /// 
@@ -488,11 +488,11 @@ namespace Ea
 
             MetaStorageManager manager = MetaStorageManager.GetManager(runningContext.Kernel);
 
-            // ÊµÊ©¼¶
+            // å®æ–½çº§
             List<MetaItem> implements = manager.Get(MetaStoreType.Implement).GetResources(runningContext, metaPath, excludeSelf, searchDepth, lcid);
-            // ĞĞÒµ¼¶
+            // è¡Œä¸šçº§
             List<MetaItem> specials = manager.Get(MetaStoreType.Special).GetResources(runningContext, metaPath, excludeSelf, searchDepth, lcid);
-            // »ù´¡¼¶
+            // åŸºç¡€çº§
             List<MetaItem> basics = manager.Get(MetaStoreType.Basic).GetResources(runningContext, metaPath, excludeSelf, searchDepth, lcid);
 
             ICollection<MetaItem> results = MergeEvery(MergeEvery(implements, specials), basics);
@@ -524,10 +524,10 @@ namespace Ea
             return results;
         }
 
-        #region ÄÚ²¿¹¤¾ß·½·¨ - ºÏ²¢¶à¼¶ÔªÊı¾İ
+        #region å†…éƒ¨å·¥å…·æ–¹æ³• - åˆå¹¶å¤šçº§å…ƒæ•°æ®
 
         /// <summary>
-        /// ºÏ²¢¶à¼¶ÔªÊı¾İ
+        /// åˆå¹¶å¤šçº§å…ƒæ•°æ®
         /// </summary>
         /// <param name="list1"></param>
         /// <param name="list2"></param>
@@ -602,10 +602,10 @@ namespace Ea
 
         #endregion
 
-        #region ´´½¨ÔªÊı¾İ³Ö¾Ã»¯ÃüÁî
+        #region åˆ›å»ºå…ƒæ•°æ®æŒä¹…åŒ–å‘½ä»¤
 
         /// <summary>
-        /// ´´½¨ÔªÊı¾İĞÂÔö»ò±£´æÃüÁî
+        /// åˆ›å»ºå…ƒæ•°æ®æ–°å¢æˆ–ä¿å­˜å‘½ä»¤
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaItem"></param>
@@ -618,7 +618,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ÔªÊı¾İÉ¾³ıÃüÁî
+        /// åˆ›å»ºå…ƒæ•°æ®åˆ é™¤å‘½ä»¤
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaItem"></param>
@@ -632,10 +632,10 @@ namespace Ea
 
         #endregion
 
-        #region ´´½¨ËÑË÷¹æÔòÎÄ±¾
+        #region åˆ›å»ºæœç´¢è§„åˆ™æ–‡æœ¬
 
         /// <summary>
-        /// ´´½¨ËÑË÷¹æÔòÎÄ±¾
+        /// åˆ›å»ºæœç´¢è§„åˆ™æ–‡æœ¬
         /// </summary>
         /// <param name="primaryMetaModelProvider"></param>
         /// <returns></returns>
@@ -645,7 +645,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ËÑË÷¹æÔòÎÄ±¾
+        /// åˆ›å»ºæœç´¢è§„åˆ™æ–‡æœ¬
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="excludeSelf"></param>
@@ -670,10 +670,10 @@ namespace Ea
 
         #endregion
 
-        #region Â·¾¶´¦Àí
+        #region è·¯å¾„å¤„ç†
 
         /// <summary>
-        /// Éè¼ÆÖĞ±êÖ¾£¬ÖÃÓÚÂ·¾¶¿ªÊ¼£¬ÓÃÓÚ±íÊ¾¸ÃÔªÄ£ĞÍÕı´¦ÓÚÉè¼ÆÖĞ
+        /// è®¾è®¡ä¸­æ ‡å¿—ï¼Œç½®äºè·¯å¾„å¼€å§‹ï¼Œç”¨äºè¡¨ç¤ºè¯¥å…ƒæ¨¡å‹æ­£å¤„äºè®¾è®¡ä¸­
         /// </summary>
         public const string PATH_DESIGNING_SYMBOL = "!";
 
@@ -746,7 +746,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÉÏ¼¶Â·¾¶
+        /// è·å–ä¸Šçº§è·¯å¾„
         /// </summary>
         /// <param name="path"></param>
         /// <returns></returns>
@@ -767,7 +767,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Á¬½ÓÆ¬¶Î
+        /// è¿æ¥ç‰‡æ®µ
         /// </summary>
         /// <param name="path1"></param>
         /// <param name="path2"></param>
@@ -780,7 +780,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Á¬½ÓÆ¬¶Î
+        /// è¿æ¥ç‰‡æ®µ
         /// </summary>
         /// <param name="path1"></param>
         /// <param name="path2"></param>
@@ -793,7 +793,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Á¬½ÓÆ¬¶Î
+        /// è¿æ¥ç‰‡æ®µ
         /// </summary>
         /// <param name="path1"></param>
         /// <param name="path2"></param>
@@ -808,7 +808,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Á¬½ÓÆ¬¶Î
+        /// è¿æ¥ç‰‡æ®µ
         /// </summary>
         /// <param name="path1"></param>
         /// <param name="path2"></param>
@@ -825,7 +825,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÇĞ·ÖÂ·¾¶ÎªÂ·¾¶Æ¬¶Î¼¯ºÏ
+        /// åˆ‡åˆ†è·¯å¾„ä¸ºè·¯å¾„ç‰‡æ®µé›†åˆ
         /// </summary>
         /// <param name="path"></param>
         /// <returns></returns>
@@ -836,7 +836,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ÇĞ·ÖÂ·¾¶ÎªÂ·¾¶Æ¬¶Î¼¯ºÏ£¬²¢·µ»ØÖ¸¶¨ÊıÁ¿µÄÄ©Î²Æ¬¶Î¼¯ºÏ
+        /// åˆ‡åˆ†è·¯å¾„ä¸ºè·¯å¾„ç‰‡æ®µé›†åˆï¼Œå¹¶è¿”å›æŒ‡å®šæ•°é‡çš„æœ«å°¾ç‰‡æ®µé›†åˆ
         /// </summary>
         /// <param name="path"></param>
         /// <param name="count"></param>
@@ -855,7 +855,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ·µ»Ø×îºóÒ»¸öÆ¬¶Î
+        /// è¿”å›æœ€åä¸€ä¸ªç‰‡æ®µ
         /// </summary>
         /// <param name="path"></param>
         /// <returns></returns>
@@ -867,7 +867,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Á¬½ÓÏÔÊ¾Ãû£¨ÓÃ·Ö¸ô·û¸ô¿ª£©
+        /// è¿æ¥æ˜¾ç¤ºåï¼ˆç”¨åˆ†éš”ç¬¦éš”å¼€ï¼‰
         /// </summary>
         /// <param name="displayNames"></param>
         /// <returns></returns>
@@ -878,10 +878,10 @@ namespace Ea
 
         #endregion
 
-        #region °æ±¾
+        #region ç‰ˆæœ¬
 
         /// <summary>
-        /// »ñÈ¡ÓÑºÃµÄ°æ±¾ºÅ£¨´øÈÕÆÚÊ±¼ä£¬·½±ãÀí½â£©
+        /// è·å–å‹å¥½çš„ç‰ˆæœ¬å·ï¼ˆå¸¦æ—¥æœŸæ—¶é—´ï¼Œæ–¹ä¾¿ç†è§£ï¼‰
         /// </summary>
         /// <param name="version"></param>
         /// <param name="ignoreZero"></param>
@@ -899,7 +899,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡ÓÑºÃµÄÁªºÏ°æ±¾ºÅ
+        /// è·å–å‹å¥½çš„è”åˆç‰ˆæœ¬å·
         /// </summary>
         /// <param name="basicVersion"></param>
         /// <param name="speicalVersion"></param>
@@ -917,9 +917,9 @@ namespace Ea
 
         #endregion
 
-        #region ÔªÄ£ĞÍ¹¤¾ß·½·¨
+        #region å…ƒæ¨¡å‹å·¥å…·æ–¹æ³•
 
-        #region ¶ş¼¶ÔªÄ£ĞÍËÑË÷Â·¾¶×é×°·½·¨
+        #region äºŒçº§å…ƒæ¨¡å‹æœç´¢è·¯å¾„ç»„è£…æ–¹æ³•
 
         /// <summary>
         /// 
@@ -987,7 +987,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×é×°¶ş¼¶ÔªÄ£ĞÍËÑË÷Â·¾¶
+        /// ç»„è£…äºŒçº§å…ƒæ¨¡å‹æœç´¢è·¯å¾„
         /// </summary>
         /// <param name="previous"></param>
         /// <param name="property"></param>
@@ -1000,7 +1000,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ×é×°¶ş¼¶ÔªÄ£ĞÍËÑË÷Â·¾¶
+        /// ç»„è£…äºŒçº§å…ƒæ¨¡å‹æœç´¢è·¯å¾„
         /// </summary>
         /// <param name="previous"></param>
         /// <param name="indexProperty"></param>
@@ -1084,7 +1084,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡´ÓÊôÔªÄ£ĞÍµÄ±êÊ¶£¨²»°üº¬Ö÷Ä£ĞÍ±êÊ¶£©
+        /// è·å–ä»å±å…ƒæ¨¡å‹çš„æ ‡è¯†ï¼ˆä¸åŒ…å«ä¸»æ¨¡å‹æ ‡è¯†ï¼‰
         /// </summary>
         /// <param name="secondaryMetaModel"></param>
         /// <returns></returns>
@@ -1123,7 +1123,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Ä£ĞÍµÄÔªÄ£ĞÍ±êÊ¶£¬°üÀ¨Éè¼ÆÖĞµÄ±ê¼Ç
+        /// è·å–æŒ‡å®šæ¨¡å‹çš„å…ƒæ¨¡å‹æ ‡è¯†ï¼ŒåŒ…æ‹¬è®¾è®¡ä¸­çš„æ ‡è®°
         /// </summary>
         /// <param name="metaModel"></param>
         /// <returns></returns>
@@ -1173,7 +1173,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// Ö¸¶¨Ä£ĞÍÊÇ·ñÓĞÍ¬ÑùµÄÔªÄ£ĞÍ±êÊ¶£¨ºöÂÔÊÇ·ñÉè¼ÆÖĞ±ê¼Ç£©
+        /// æŒ‡å®šæ¨¡å‹æ˜¯å¦æœ‰åŒæ ·çš„å…ƒæ¨¡å‹æ ‡è¯†ï¼ˆå¿½ç•¥æ˜¯å¦è®¾è®¡ä¸­æ ‡è®°ï¼‰
         /// </summary>
         /// <param name="metaModel1"></param>
         /// <param name="metaModel2"></param>
@@ -1191,7 +1191,7 @@ namespace Ea
 
             if (metaModel1.GetType() != metaModel2.GetType())
             {
-                // ÀàĞÍ²»Æ¥Åä£¬ÔªÄ£ĞÍ±êÊ¶±ØÈ»²»ÏàµÈ
+                // ç±»å‹ä¸åŒ¹é…ï¼Œå…ƒæ¨¡å‹æ ‡è¯†å¿…ç„¶ä¸ç›¸ç­‰
                 return false;
             }
 
@@ -1201,10 +1201,10 @@ namespace Ea
 
         #endregion
 
-        #region »ñÈ¡ÔªÄ£ĞÍµÄÓÑºÃÃû³Æ£¨¿ÉÓÃÓÚ×¢ÊÍ£¬Èç¸üĞÂËµÃ÷£©
+        #region è·å–å…ƒæ¨¡å‹çš„å‹å¥½åç§°ï¼ˆå¯ç”¨äºæ³¨é‡Šï¼Œå¦‚æ›´æ–°è¯´æ˜ï¼‰
 
         /// <summary>
-        /// »ñÈ¡ÔªÄ£ĞÍµÄÓÑºÃÃû³Æ£¨¿ÉÓÃÓÚ×¢ÊÍ£¬Èç¸üĞÂËµÃ÷£©
+        /// è·å–å…ƒæ¨¡å‹çš„å‹å¥½åç§°ï¼ˆå¯ç”¨äºæ³¨é‡Šï¼Œå¦‚æ›´æ–°è¯´æ˜ï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="metaModel"></param>
@@ -1294,7 +1294,7 @@ namespace Ea
 
         #endregion
 
-        #region ÔªÄ£ĞÍ
+        #region å…ƒæ¨¡å‹
 
         /// <summary>
         /// 
@@ -1361,7 +1361,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ¿ËÂ¡ÔªÄ£ĞÍ
+        /// å…‹éš†å…ƒæ¨¡å‹
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="runningContext"></param>
@@ -1394,7 +1394,7 @@ namespace Ea
 
         #endregion
 
-        #region ÊÂÎñ±¸×¢
+        #region äº‹åŠ¡å¤‡æ³¨
 
         /// <summary>
         /// 
@@ -1406,11 +1406,11 @@ namespace Ea
         {
             if (model is PrimaryMetaModel)
             {
-                return $"ĞÂÔö¡°{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}¡±";
+                return $"æ–°å¢â€œ{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}â€";
             }
             else
             {
-                return $"ĞÂÔö¡°{runningContext.GetString(model.GetType())}¡±µ½¡°{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}¡±";
+                return $"æ–°å¢â€œ{runningContext.GetString(model.GetType())}â€åˆ°â€œ{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}â€";
             }
         }
 
@@ -1429,7 +1429,7 @@ namespace Ea
             }
             else
             {
-                return $"{CommentNew(runningContext, model)}£¬{appendix}";
+                return $"{CommentNew(runningContext, model)}ï¼Œ{appendix}";
             }
         }
 
@@ -1444,11 +1444,11 @@ namespace Ea
         {
             if (string.IsNullOrEmpty(appendix))
             {
-                return $"ĞŞ¸Ä¡°{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}¡±";
+                return $"ä¿®æ”¹â€œ{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}â€";
             }
             else
             {
-                return $"ĞŞ¸Ä¡°{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}¡±,{appendix}";
+                return $"ä¿®æ”¹â€œ{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}â€,{appendix}";
             }
         }
 
@@ -1460,7 +1460,7 @@ namespace Ea
         /// <returns></returns>
         public static string CommentDelete(IRunningContext runningContext, IMetaModel model)
         {
-            return $"É¾³ı¡°{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}¡±";
+            return $"åˆ é™¤â€œ{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}â€";
         }
 
         /// <summary>
@@ -1472,15 +1472,15 @@ namespace Ea
         /// <returns></returns>
         public static string CommentAny(IRunningContext runningContext, IMetaModel model, string action)
         {
-            return $"{action}¡°{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}¡±";
+            return $"{action}â€œ{MetaUtil.GetFriendlyName(runningContext, model.PrimaryModel)}â€";
         }
 
         #endregion
 
-        #region ÔªÄ£ĞÍ³Ö¾Ã»¯ÃüÁî
+        #region å…ƒæ¨¡å‹æŒä¹…åŒ–å‘½ä»¤
 
         /// <summary>
-        /// ´´½¨ÔªÄ£ĞÍµÄÉèÖÃ£¨ĞÂÔö»òĞŞ¸Ä£©ÃüÁî
+        /// åˆ›å»ºå…ƒæ¨¡å‹çš„è®¾ç½®ï¼ˆæ–°å¢æˆ–ä¿®æ”¹ï¼‰å‘½ä»¤
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -1491,7 +1491,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ÔªÄ£ĞÍµÄÉ¾³ıÃüÁî
+        /// åˆ›å»ºå…ƒæ¨¡å‹çš„åˆ é™¤å‘½ä»¤
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -1502,7 +1502,7 @@ namespace Ea
         }
 
         /// <summary>
-        /// ´´½¨ÔªÄ£ĞÍµÄÉ¾³ıÃüÁî
+        /// åˆ›å»ºå…ƒæ¨¡å‹çš„åˆ é™¤å‘½ä»¤
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
@@ -1515,7 +1515,7 @@ namespace Ea
         #endregion
 
         /// <summary>
-        /// ¸ñÊ½»¯°æ±¾Îª´øÈÕÆÚÊ±¼äµÄÓÑºÃ¸ñÊ½
+        /// æ ¼å¼åŒ–ç‰ˆæœ¬ä¸ºå¸¦æ—¥æœŸæ—¶é—´çš„å‹å¥½æ ¼å¼
         /// </summary>
         /// <param name="version"></param>
         /// <returns></returns>

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
 using System.Reflection;
 using Ea.Collections;
 using Ea.Data;
@@ -676,6 +677,34 @@ namespace Ea
         protected static MetaModelDependentLevel MaxDependentLevel(MetaModelDependentLevel level1, MetaModelDependentLevel level2)
         {
             return level1 < level2 ? level2 : level1;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        protected static (MetaModelDependentLevel, IMetaModel) Max( params (MetaModelDependentLevel Level, IMetaModel MetaModel)[] values)
+        {
+            if (values.Length == 0)
+            {
+                return (MetaModelDependentLevel.None, null);
+            }
+
+            (MetaModelDependentLevel Level, IMetaModel MetaModel) breakable = (MetaModelDependentLevel.None, null);
+            foreach(var value in values)
+            {
+                if (value.Level == MetaModelDependentLevel.Strong)
+                {
+                    return value;
+                }
+                else if (breakable.Level == MetaModelDependentLevel.None && value.Level == MetaModelDependentLevel.Breakable)
+                {
+                    breakable = value;
+                }
+            }
+
+            return breakable;
         }
 
         #region 设计显示名称比较

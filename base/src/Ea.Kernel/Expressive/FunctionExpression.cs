@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Text;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// º¯Êı»ùÀà
+    /// å‡½æ•°åŸºç±»
     /// </summary>
     public abstract class FunctionExpression : Expression
     {
@@ -89,18 +89,18 @@ namespace Ea.Expressive
 
             if (Info == null)
             {
-                // Ö±½ÓĞÂÔöµÄº¯ÊıÃ»ÓĞInfo£¬ËùÒÔÌø¹ıÑéÖ¤¡£
-                // ÕâÖÖÇé¿öÒ²²»ĞèÒªÑéÖ¤²ÎÊı£¬ÒòÎª¶¼ÊÇÖ±½Óµ÷ÓÃ·½·¨£¬²»»áÓĞ²ÎÊıÊıÁ¿²»¶ÔµÄÎÊÌâ
+                // ç›´æ¥æ–°å¢çš„å‡½æ•°æ²¡æœ‰Infoï¼Œæ‰€ä»¥è·³è¿‡éªŒè¯ã€‚
+                // è¿™ç§æƒ…å†µä¹Ÿä¸éœ€è¦éªŒè¯å‚æ•°ï¼Œå› ä¸ºéƒ½æ˜¯ç›´æ¥è°ƒç”¨æ–¹æ³•ï¼Œä¸ä¼šæœ‰å‚æ•°æ•°é‡ä¸å¯¹çš„é—®é¢˜
                 return;
             }
 
-            // ÎŞÏŞ²ÎÊı
+            // æ— é™å‚æ•°
             bool unlimited = false;
-            // ¹Ì¶¨²ÎÊıÊıÁ¿
+            // å›ºå®šå‚æ•°æ•°é‡
             int fixedArgCount = 0;
             if (Info.ArgCount < 0)
             {
-                // ¸ºÖµ±íÊ¾ÎŞÏŞ²ÎÊı£¬¸ºÖµ¾ßÌå´óĞ¡±íÊ¾ÆäÖĞ¹Ì¶¨²ÎÊıÊıÁ¿
+                // è´Ÿå€¼è¡¨ç¤ºæ— é™å‚æ•°ï¼Œè´Ÿå€¼å…·ä½“å¤§å°è¡¨ç¤ºå…¶ä¸­å›ºå®šå‚æ•°æ•°é‡
                 fixedArgCount = Math.Abs(Info.ArgCount + 1);
                 unlimited = true;
             }
@@ -109,33 +109,33 @@ namespace Ea.Expressive
                 fixedArgCount = Info.ArgCount;
             }
 
-            // Êµ¼Ê²ÎÊı
+            // å®é™…å‚æ•°
             int actualCount = _children == null ? 0 : _children.Count;
 
             if (unlimited)
             {
-                // ÎŞÏŞ²ÎÊı
+                // æ— é™å‚æ•°
                 if (actualCount < fixedArgCount)
                 {
-                    throw new ExpressiveParseException($"½âÎö{Token}º¯ÊıÊ±·¢Éú´íÎó£¬ÆÚ´ı×Ó±í´ïÊ½ÊıÎª{fixedArgCount}£¬Êµ¼Ê×Ó±í´ïÊ½ÊıÎª{actualCount}¡£");
+                    throw new ExpressiveParseException($"è§£æ{Token}å‡½æ•°æ—¶å‘ç”Ÿé”™è¯¯ï¼ŒæœŸå¾…å­è¡¨è¾¾å¼æ•°ä¸º{fixedArgCount}ï¼Œå®é™…å­è¡¨è¾¾å¼æ•°ä¸º{actualCount}ã€‚");
                 }
             }
             else
             {
                 if (Info.ArgOptional <= 0)
                 {
-                    // ¹Ì¶¨²ÎÊıÊıÁ¿
+                    // å›ºå®šå‚æ•°æ•°é‡
                     if (fixedArgCount != actualCount)
                     {
-                        throw new ExpressiveParseException($"½âÎö{Token}º¯ÊıÊ±·¢Éú´íÎó£¬ÆÚ´ı×Ó±í´ïÊ½ÊıÎª{fixedArgCount}£¬Êµ¼Ê×Ó±í´ïÊ½ÊıÎª{actualCount}¡£");
+                        throw new ExpressiveParseException($"è§£æ{Token}å‡½æ•°æ—¶å‘ç”Ÿé”™è¯¯ï¼ŒæœŸå¾…å­è¡¨è¾¾å¼æ•°ä¸º{fixedArgCount}ï¼Œå®é™…å­è¡¨è¾¾å¼æ•°ä¸º{actualCount}ã€‚");
                     }
                 }
                 else
                 {
-                    // ¹Ì¶¨²ÎÊı + ¿ÉÑ¡²ÎÊı
-                    if (fixedArgCount != actualCount || (fixedArgCount + Info.ArgOptional) != actualCount)
+                    // å›ºå®šå‚æ•° + å¯é€‰å‚æ•°
+                    if (fixedArgCount != actualCount && (fixedArgCount + Info.ArgOptional) != actualCount)
                     {
-                        throw new ExpressiveParseException($"½âÎö{Token}º¯ÊıÊ±·¢Éú´íÎó£¬ÆÚ´ı×Ó±í´ïÊ½ÊıÎª{fixedArgCount}»ò{fixedArgCount + Info.ArgOptional}£¬Êµ¼Ê×Ó±í´ïÊ½ÊıÎª{actualCount}¡£");
+                        throw new ExpressiveParseException($"è§£æ{Token}å‡½æ•°æ—¶å‘ç”Ÿé”™è¯¯ï¼ŒæœŸå¾…å­è¡¨è¾¾å¼æ•°ä¸º{fixedArgCount}æˆ–{fixedArgCount + Info.ArgOptional}ï¼Œå®é™…å­è¡¨è¾¾å¼æ•°ä¸º{actualCount}ã€‚");
                     }
                 }
 
@@ -143,25 +143,25 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ³õÊ¼»¯Ê±¼ì²éÉÏ¼¶ºÍ×Ó¼¶
+        /// åˆå§‹åŒ–æ—¶æ£€æŸ¥ä¸Šçº§å’Œå­çº§
         /// </summary>
         /// <param name="_parent"></param>
         /// <param name="_children"></param>
-        /// <param name="expectChildCount">ÆÚÍûµÄ×Ó±í´ïÊ½ÊıÁ¿</param>
+        /// <param name="expectChildCount">æœŸæœ›çš„å­è¡¨è¾¾å¼æ•°é‡</param>
         protected void InitializeCheckParentAndChildren(Expression _parent, IList<Expression> _children, int expectChildCount)
         {
             if (expectChildCount <= 0)
             {
                 if (_children != null && _children.Count > 0)
                 {
-                    throw new ExpressiveParseException($"½âÎö{Token}º¯ÊıÊ±·¢Éú´íÎó£¬ÆÚ´ıµÄ×Ó±í´ïÊ½ÊıÎª{expectChildCount}£¬Êµ¼ÊµÄÊıÁ¿Îª{(_children.Count)}¡£");
+                    throw new ExpressiveParseException($"è§£æ{Token}å‡½æ•°æ—¶å‘ç”Ÿé”™è¯¯ï¼ŒæœŸå¾…çš„å­è¡¨è¾¾å¼æ•°ä¸º{expectChildCount}ï¼Œå®é™…çš„æ•°é‡ä¸º{(_children.Count)}ã€‚");
                 }
             }
             else
             {
                 if (_children == null || _children.Count != expectChildCount)
                 {
-                    throw new ExpressiveParseException($"½âÎö{Token}º¯ÊıÊ±·¢Éú´íÎó£¬ÆÚ´ıµÄ×Ó±í´ïÊ½ÊıÎª{expectChildCount}£¬Êµ¼ÊµÄÊıÁ¿Îª{(_children.Count)}¡£");
+                    throw new ExpressiveParseException($"è§£æ{Token}å‡½æ•°æ—¶å‘ç”Ÿé”™è¯¯ï¼ŒæœŸå¾…çš„å­è¡¨è¾¾å¼æ•°ä¸º{expectChildCount}ï¼Œå®é™…çš„æ•°é‡ä¸º{(_children.Count)}ã€‚");
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Authentication.Configuration;
+using Ea.Authorization;
 using Ea.Data;
 using Ea.Scheduling;
 using System;
@@ -25,6 +26,7 @@ namespace Ea.Data
 {
     /// <summary>
     /// 实体数据库任务轮询，比如唯一约束及索引等
+    /// TODO：考虑设计成异步执行，不轮询，启动时一次性运行
     /// </summary>
     [PollingJobDescription(Seconds = 1)]
     [GuidAttribute("904f8a03-c296-43d3-ac78-9ea3d108fe72")] //038a4f9096c2d343ac789ea3d108fe72
@@ -58,6 +60,16 @@ namespace Ea.Data
                     EntityIndex.EnsureClear(runningContext, entityName);
                 }
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public Task OnEnd()
+        {
+            Principal.Clear();
+            return Task.CompletedTask;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,9 +9,12 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data.Properties;
+using Ea.Meta;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using Ea.Meta;
+using System.Xml.Linq;
 
 namespace Ea.Data
 {
@@ -22,6 +25,7 @@ namespace Ea.Data
     sealed class EntityService : AbstractPrimaryMetaModelService, IEntityService
     {
         private EntityConfigurator configurator;
+        private Dictionary<string, Entity> shortKeys;
 
         /// <summary>
         /// 
@@ -65,6 +69,36 @@ namespace Ea.Data
         }
 
         /// <summary>
+        /// 按短键获取实体表
+        /// </summary>
+        /// <param name="shortKey"></param>
+        /// <returns></returns>
+        public Entity GetByShortKey(string shortKey)
+        {
+            ArgumentNullException.ThrowIfNull(shortKey);
+
+            try
+            {
+                return shortKeys[shortKey];
+            }
+            catch(KeyNotFoundException ex)
+            {
+                throw new EntityException(Formatter.String(Resources.Ex_Ea_Data_EntityConfigurator_NotFoundByName, shortKey), ex);
+            }
+        }
+
+        /// <summary>
+        /// 是否有短键
+        /// </summary>
+        /// <param name="shortKey"></param>
+        /// <returns></returns>
+        public bool ContainsShortKey(string shortKey)
+        {
+            ArgumentNullException.ThrowIfNull(shortKey);
+            return shortKeys.ContainsKey(shortKey);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -80,10 +114,16 @@ namespace Ea.Data
         /// <param name="runningContext"></param>
         protected override void OnStart(IRunningContext runningContext)
         {
+            shortKeys = new Dictionary<string, Entity>();
+
             List<Entity> entities = new List<Entity>();
             foreach (Entity entity in MetaUtil.GetAllEvery<Entity>(runningContext, Entity.META_PATH_ROOT, MetaSearchDepth.Children, true))
             {
                 entities.Add(entity);
+                if (!string.IsNullOrEmpty(entity.ShortKey))
+                {
+                    shortKeys.Add(entity.ShortKey, entity);
+                }
             }
 
             configurator = new EntityConfigurator(runningContext, DataConfigurationSection.GetCurrent(), entities, true, true);

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -96,8 +96,8 @@ namespace Ea.Web.Data
                     continue;
                 }
 
-                // 跳过所属主表字段
-                if (childBentity.ParentBfield == appearanceListBfield.Bfield)
+                // 跳过主键字段、所属主表字段、顺序字段、与主表同步的字段
+                if (ChildBfieldColumnFilter.IsIgnored(runningContext, childBfield, appearanceListBfield.Bfield))
                 {
                     continue;
                 }

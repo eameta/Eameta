@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -78,6 +78,7 @@ namespace Ea.Web.Mold.Entitic
             }
 
             Bentity bentity = GetBentity(entityName);
+            AddOperation addOperation = GetResponderExtension().AddOperation;
 
             Edata data;
             if (! new DataIslandInquiry(RunningContext).TryGetForNew(RunningContext, new DataKey(bentity.Entity.Sn, dataId), out data))
@@ -87,6 +88,14 @@ namespace Ea.Web.Mold.Entitic
                 // 先在数据岛中创建，避免装填导致数据状态不清
                 DataIsland.Create(data.DataKey);
                 DataIsland.Set(data.DataKey, data.Diff());
+
+                // 编辑前装填
+                if (addOperation.Prefilling != null && !addOperation.Prefilling.IsEmpty)
+                {
+                    ExpressionContext ec = ExpressionContext.Create(RunningContext, addOperation.Prefilling.ExpressionResource);
+                    ec.VariableSources.Set(addOperation.Prefilling.TargetSourcePrefix, data);
+                    addOperation.Prefilling.Fill(RunningContext, ec);
+                }
 
                 // 预装填
                 Prefill(data);
@@ -112,7 +121,6 @@ namespace Ea.Web.Mold.Entitic
             // 数据不再改变后，加入数据上下文中
             current.Set(data);
 
-            AddOperation addOperation = GetResponderExtension().AddOperation;
             current.Set(addOperation.GetRuntimeWriteAccess(RunningContext));
         }
 

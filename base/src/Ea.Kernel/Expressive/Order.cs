@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -282,7 +282,9 @@ namespace Ea.Expressive
         /// <returns>是否成功</returns>
         private static bool TryParseOrderAndAddInto( Kernel kernel, OrderCollection orders, List<char> buffer )
         {
-            string expressionString = new string( buffer.ToArray() );
+            // 逗号分段后各段可能残留分隔符周边的空白（尤其逗号后的空格）；需去除后再解析，
+            // 否则表达式 RawText 会保留该空白，与 OrderCollection.ToString() 的 ", " 分隔拼接后产生重复空格
+            string expressionString = new string( buffer.ToArray() ).Trim();
 
             try
             {

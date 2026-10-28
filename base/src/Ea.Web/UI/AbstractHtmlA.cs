@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -260,7 +260,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// 链接预设目标
+        /// 链接预设目标（默认值None）
         /// </summary>
         [PropertyDesigner(InstantSaving = true)]
         [XmlIgnoreValue(AnchorTarget.None)]
@@ -543,6 +543,11 @@ namespace Ea.Web.UI
                     Attributes.Add("ea-external-ppci", Page.MasterPagePlaceHolder.ClientId);
                 }
             }
+            else if (UsualTarget == AnchorTarget.PartialBody)
+            {
+                // 文档根
+                Attributes.Add("ea-external-ppci", CLIENT_ID_SPLITTER_STR);
+            }
             else if (!ExternalPartialId.IsEmpty)
             {
                 // 外局部刷新
@@ -619,7 +624,7 @@ namespace Ea.Web.UI
             switch(UsualModalSize)
             {
                 case ModalSize.Customized:
-                    jsBuilder.Comma(new JsonDictionary().Add("width", CustomizedModalSize.Width).Add("height", CustomizedModalSize.Height));
+                    jsBuilder.Comma(new JsonObject().AddValue("width", CustomizedModalSize.Width).AddValue("height", CustomizedModalSize.Height));
                     break;
 
                 default:
@@ -632,11 +637,11 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         /// <returns></returns>
-        private JsonDictionary BuildModalOptions()
+        private JsonObject BuildModalOptions()
         {
-            return new JsonDictionary()
-                .Add("invoker", ClientId)
-                .Add("onReturn", ModalReturnAction.ToString());
+            return new JsonObject()
+                .AddValue("invoker", ClientId)
+                .AddValue("onReturn", ModalReturnAction.ToString());
         }
 
         /// <summary>
@@ -664,11 +669,15 @@ namespace Ea.Web.UI
                 }
                 else if (UsualTarget == AnchorTarget.MasterPagePlaceHolder)
                 {
-                    MasterPagePlaceHolder masterPagePlaceHolder = Page.FindControl<MasterPagePlaceHolder>();
-                    if (masterPagePlaceHolder != null)
+                    if (Page.MasterPagePlaceHolder != null)
                     {
-                        urlBuilder.Add(WebUtil.QUERY_PARAM_PPCI, masterPagePlaceHolder.ClientId);
+                        urlBuilder.Add(WebUtil.QUERY_PARAM_PPCI, Page.MasterPagePlaceHolder.ClientId);
                     }
+                }
+                else if (UsualTarget == AnchorTarget.PartialBody)
+                {
+                    // 文档根
+                    urlBuilder.Add(WebUtil.QUERY_PARAM_PPCI, CLIENT_ID_SPLITTER);
                 }
                 else
                 {

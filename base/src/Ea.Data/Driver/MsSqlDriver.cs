@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -48,9 +48,11 @@ namespace Ea.Data.Driver
             DbTypeRegistry.RegisterPrecisionBased(DbType.Decimal, new DriverDbType("decimal", 38, 6), 38);
             DbTypeRegistry.Register(DbType.Currency, new DriverDbType("money"));
 
+            DbTypeRegistry.Register(DbType.Date, new DriverDbType("date"));
             DbTypeRegistry.Register(DbType.DateTime, new DriverDbType("datetime"));
-            DbTypeRegistry.Register(DbType.Date, new DriverDbType("datetime"));
-            DbTypeRegistry.Register(DbType.Time, new DriverDbType("datetime"));
+            DbTypeRegistry.Register(DbType.DateTime2, new DriverDbType("datetime2"));
+            DbTypeRegistry.Register(DbType.DateTimeOffset, new DriverDbType("datetimeoffset"));
+            DbTypeRegistry.Register(DbType.Time, new DriverDbType("time"));
 
             //DbTypeRegistry.RegisterLengthBased(DbType.AnsiString, new DriverDbType("varchar", 8000), 8000);
             //DbTypeRegistry.RegisterLengthBased(DbType.AnsiString, new DriverDbType("char", 8000), 8000);
@@ -66,7 +68,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// Êı¾İ¿âÀàĞÍ
+        /// æ•°æ®åº“ç±»å‹
         /// </summary>
         public override DatabaseType DatabaseType
         {
@@ -74,7 +76,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// »ñÈ¡Ò»¸ö <see cref="IDbConnection"/> ¶ÔÏó¡£
+        /// è·å–ä¸€ä¸ª <see cref="IDbConnection"/> å¯¹è±¡ã€‚
         /// </summary>
         /// <returns></returns>
         public override IDbConnection CreateConnection()
@@ -83,7 +85,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö<see cref="IDbCommand"/>¶ÔÏó¡£
+        /// å»ºç«‹ä¸€ä¸ª<see cref="IDbCommand"/>å¯¹è±¡ã€‚
         /// </summary>
         /// <returns></returns>
         public override IDbCommand CreateCommand()
@@ -128,10 +130,10 @@ namespace Ea.Data.Driver
         /// </summary>
         public override string StringConcatOperator => "+";
 
-        #region ÊÇ·ñ¿ÉÒÔÎŞËğ×ª»»
+        #region æ˜¯å¦å¯ä»¥æ— æŸè½¬æ¢
 
         /// <summary>
-        /// ÊÇ·ñ¿ÉÒÔÎŞËğ×ª»»
+        /// æ˜¯å¦å¯ä»¥æ— æŸè½¬æ¢
         /// </summary>
         /// <param name="from"></param>
         /// <param name="to"></param>
@@ -146,7 +148,7 @@ namespace Ea.Data.Driver
                 }
                 if (to.Name == "decimal")
                 {
-                    // ×î´óÖµ255£¬¹²3Î»
+                    // æœ€å¤§å€¼255ï¼Œå…±3ä½
                     return to.Precision - to.Scale >= 3;
                 }
             }
@@ -158,7 +160,7 @@ namespace Ea.Data.Driver
                 }
                 if (to.Name == "decimal")
                 {
-                    // ×î´óÖµ65536£¬¹²5Î»
+                    // æœ€å¤§å€¼65536ï¼Œå…±5ä½
                     return to.Precision - to.Scale >= 5;
                 }
             }
@@ -170,7 +172,7 @@ namespace Ea.Data.Driver
                 }
                 if (to.Name == "decimal")
                 {
-                    // ×î´óÖµ4294967296£¬¹²10Î»
+                    // æœ€å¤§å€¼4294967296ï¼Œå…±10ä½
                     return to.Precision - to.Scale >= 10;
                 }
             }
@@ -182,7 +184,7 @@ namespace Ea.Data.Driver
                 }
                 if (to.Name == "decimal")
                 {
-                    // ×î´óÖµ18446744073709551616£¬¹²20Î»
+                    // æœ€å¤§å€¼18446744073709551616ï¼Œå…±20ä½
                     return to.Precision - to.Scale >= 20;
                 }
             }
@@ -212,7 +214,7 @@ namespace Ea.Data.Driver
                 }
                 if (@from.Scale == 0)
                 {
-                    // ´¦ÀíÍË»¯ÎªÕûÊıµÄÌØÊâÇé¿ö
+                    // å¤„ç†é€€åŒ–ä¸ºæ•´æ•°çš„ç‰¹æ®Šæƒ…å†µ
                     switch (to.Name)
                     {
                         case "tinyint":
@@ -234,8 +236,26 @@ namespace Ea.Data.Driver
                 }
                 if (to.Name == "decimal")
                 {
-                    // ÖµµÄ·¶Î§ÊÇ -922,337,203,685,477.5808 ÖÁ +922,337,203,685,477.5807
+                    // å€¼çš„èŒƒå›´æ˜¯ -922,337,203,685,477.5808 è‡³ +922,337,203,685,477.5807
                     return to.Scale >= 4 && (to.Precision - to.Scale) >= 15;
+                }
+            }
+            else if (from.Name == "datetime")
+            {
+                // datetime çš„å–å€¼èŒƒå›´ï¼ˆ1753-9999ï¼‰ä¸ç²¾åº¦å‡è¢« datetime2ï¼ˆ0001-9999ï¼Œ100nsï¼‰å®Œå…¨è¦†ç›–ï¼Œ
+                // å±äºæ— æŸæå‡ï¼Œå¯ç›´æ¥ ALTER COLUMN è€Œæ— éœ€åˆ é™¤åé‡å»ºã€‚
+                // datetimeoffset åŒæ ·è¦†ç›– datetimeï¼ˆä¸”é¢å¤–å¸¦æ—¶åŒºåç§»ï¼Œç¼ºçœä¸º +00:00ï¼‰ï¼Œä¹Ÿæ˜¯æ— æŸæå‡ã€‚
+                if (to.Name == "datetime" || to.Name == "datetime2" || to.Name == "datetimeoffset")
+                {
+                    return true;
+                }
+            }
+            else if (from.Name == "datetime2")
+            {
+                // datetime2 æå‡ä¸º datetimeoffsetï¼ˆå¢åŠ æ—¶åŒºåç§»ï¼Œé»˜è®¤ +00:00ï¼‰ï¼Œå€¼ä¸å—å½±å“ï¼Œå±æ— æŸè½¬æ¢ã€‚
+                if (to.Name == "datetime2" || to.Name == "datetimeoffset")
+                {
+                    return true;
                 }
             }
             else if (from.Name == "char")
@@ -328,7 +348,7 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region CombÌØÊâ´¦Àí£¨Ö÷ÒªÊÇ×÷ÎªÖ÷¼üµÄÅÅĞòÎÊÌâ£©
+        #region Combç‰¹æ®Šå¤„ç†ï¼ˆä¸»è¦æ˜¯ä½œä¸ºä¸»é”®çš„æ’åºé—®é¢˜ï¼‰
 
         /// <summary>
         /// 
@@ -341,7 +361,13 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ×ª»»ÎªÊı¾İ¿â´æ´¢ÓÃµÄGuidÖµ
+        /// è½¬æ¢ä¸ºæ•°æ®åº“å­˜å‚¨ç”¨çš„Guidå€¼ã€‚
+        ///
+        /// SQL Server æ¯”è¾ƒ uniqueidentifier æ—¶å¹¶ä¸æŒ‰ä½æ¨¡å¼ï¼ˆä¸æ˜¯ Guid.ToString() çš„å­—å…¸åºï¼‰ï¼Œ
+        /// å…¶å­—èŠ‚ä¼˜å…ˆçº§ä¸º 10,11,12,13,14,15, 8,9, 6,7, 4,5, 0,1,2,3
+        /// ï¼ˆè§ .NET SqlGuid.Compare çš„ rgiGuidOrderï¼Œä¸ SQL Server è¯­ä¹‰ä¸€è‡´ï¼‰ï¼Œ
+        /// å› æ­¤æŠŠæ—¶é—´æˆ³é«˜ 6 å­—èŠ‚æ”¾åˆ° 10..15ã€ä½ 2 å­—èŠ‚æ”¾åˆ° 8..9ã€éšæœºéƒ¨åˆ†æ”¾åˆ° 0..7ï¼Œ
+        /// å³å¯è®©åº“å†… ORDER BY è¯¥åˆ—æŒ‰ Comb çš„æ—¶é—´åºé€’å¢ã€‚
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -356,7 +382,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ½«Êı¾İ¿âÖĞ»ñÈ¡µÄGuidÖµ×ª»»ÎªComb
+        /// å°†æ•°æ®åº“ä¸­è·å–çš„Guidå€¼è½¬æ¢ä¸ºComb
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -371,7 +397,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ×ª»»ÎªÊı¾İ¿â´æ´¢ÓÃÖµ
+        /// è½¬æ¢ä¸ºæ•°æ®åº“å­˜å‚¨ç”¨å€¼
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -392,10 +418,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region »ñÈ¡Ëæ»úÅÅĞòÓï¾ä
+        #region è·å–éšæœºæ’åºè¯­å¥
 
         /// <summary>
-        /// »ñÈ¡Ëæ»úÅÅĞòÓï¾ä
+        /// è·å–éšæœºæ’åºè¯­å¥
         /// </summary>
         /// <returns></returns>
         public override SqlString GetRandomOrderSqlString()
@@ -406,7 +432,7 @@ namespace Ea.Data.Driver
         #endregion
 
         /// <summary>
-        /// ÉúÒ»¸öÊı¾İ¿â²ÎÊı¶ÔÏó¡£
+        /// ç”Ÿä¸€ä¸ªæ•°æ®åº“å‚æ•°å¯¹è±¡ã€‚
         /// </summary>
         /// <param name="command"></param>
         /// <param name="name"></param>
@@ -423,10 +449,32 @@ namespace Ea.Data.Driver
                         ((System.Data.SqlClient.SqlParameter) dbParam).SqlDbType = SqlDbType.NText;
                         dbParam.Size = MaxStringClobSize;
                     }
-                    else
+                    else if (sqlParameter.DataType.Length > 0)
                     {
                         dbParam.Size = sqlParameter.DataType.Length;
                     }
+                    else
+                    {
+                        // é•¿åº¦æœªçŸ¥æ—¶å…œåº•ä¸º MaxStringSizeï¼šSqlCommand.Prepare è¦æ±‚å˜é•¿å‚æ•°å…·æœ‰éé›¶ Sizeï¼Œå¦åˆ™æŠ¥é”™
+                        dbParam.Size = MaxStringSize;
+                    }
+                    break;
+
+                case DbType.Binary:
+                    if (dbParam.Size <= 0)
+                    {
+                        // Size=-1 è¡¨ç¤º varbinary(max)ï¼šé¿å… Size=0 å¯¼è‡´ SqlCommand.Prepare æŠ¥é”™
+                        dbParam.Size = -1;
+                    }
+                    break;
+
+                case DbType.DateTime2:
+                    // SqlClient åœ¨ Prepare æ—¶è¦æ±‚ DateTime2 å‚æ•°å…·æœ‰éé›¶ Sizeï¼ˆå¦åˆ™æŠ¥ â€œrequires all variable length parameters to have an explicitly set non-zero Sizeâ€ï¼‰
+                    dbParam.Size = 8;
+                    break;
+
+                case DbType.DateTimeOffset:
+                    dbParam.Size = 10;
                     break;
 
                 case DbType.Decimal:
@@ -438,7 +486,7 @@ namespace Ea.Data.Driver
             return dbParam;
         }
 
-        #region ÅúÁ¿²åÈë
+        #region æ‰¹é‡æ’å…¥
 
         /// <summary>
         /// 
@@ -463,8 +511,8 @@ namespace Ea.Data.Driver
             DaoImpl daoImpl = (DaoImpl) dao;
             EntityPersister entityPersister = dao.EntityConfigurator.DaoFactoryImpl.GetPersister(dt.EntityName);
 
-            // ´´½¨DataTableÊı¾İ±í£¬²¢×°ÌîÊı¾İ
-            // ´´½¨Êı¾İ±í
+            // åˆ›å»ºDataTableæ•°æ®è¡¨ï¼Œå¹¶è£…å¡«æ•°æ®
+            // åˆ›å»ºæ•°æ®è¡¨
             DataTable dataTable = new DataTable();
             foreach (EntityField field in entityPersister.Fields)
             {
@@ -476,7 +524,7 @@ namespace Ea.Data.Driver
             {
                 dataTable.PrimaryKey = new DataColumn[] {dataTable.Columns[entityPersister.IdColumnName]};
             }
-            // ×°ÌîÊı¾İ
+            // è£…å¡«æ•°æ®
             foreach (Edata data in dt)
             {
                 DataRow row = dataTable.NewRow();
@@ -508,10 +556,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region ´ÖÂÔ»ñÈ¡±í¼ÇÂ¼Êı
+        #region ç²—ç•¥è·å–è¡¨è®°å½•æ•°
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö´ÖÂÔ»ñÈ¡±í¼ÇÂ¼Êı
+        /// æ˜¯å¦æ”¯æŒç²—ç•¥è·å–è¡¨è®°å½•æ•°
         /// </summary>
         public override bool IsSupportCursoryTableCount
         {
@@ -519,7 +567,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´ÖÂÔ»ñÈ¡±í¼ÇÂ¼Êı
+        /// ç²—ç•¥è·å–è¡¨è®°å½•æ•°
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="entityName"></param>
@@ -549,12 +597,12 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region ·ÖÒ³ - LimitÓï¾ä
+        #region åˆ†é¡µ - Limitè¯­å¥
 
         private static readonly Version Version2012 = new Version(11, 0);
 
         /// <summary>
-        /// 2012°æ±¾¿ªÊ¼Ö§³ÖOffset Fetch×Ó¾ä£¬¶ø2008 r2Ö®Ç°µÄ°æ±¾¶¼²»Ö§³Ö
+        /// 2012ç‰ˆæœ¬å¼€å§‹æ”¯æŒOffset Fetchå­å¥ï¼Œè€Œ2008 r2ä¹‹å‰çš„ç‰ˆæœ¬éƒ½ä¸æ”¯æŒ
         /// </summary>
         public override bool GetIsSupportLimit(IDao dao)
         {
@@ -590,7 +638,7 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region Ëø¶¨´¦Àí
+        #region é”å®šå¤„ç†
 
         /// <summary>
         /// 
@@ -606,7 +654,7 @@ namespace Ea.Data.Driver
         {
             if (lockOptions == null || lockOptions.Type == LockType.None)
             {
-                // ²»¼ÓËø
+                // ä¸åŠ é”
                 return null;
             }
 
@@ -669,7 +717,7 @@ namespace Ea.Data.Driver
             };
         }
 
-        #region Êı¾İ¿â¼Ü¹¹ÀàÓï¾ä
+        #region æ•°æ®åº“æ¶æ„ç±»è¯­å¥
 
         /// <summary>
         /// 
@@ -707,10 +755,10 @@ namespace Ea.Data.Driver
             get { return "NULL"; }
         }
 
-        #region ¸ü¸Ä±íÃû
+        #region æ›´æ”¹è¡¨å
 
         /// <summary>
-        /// »ñÈ¡¸ü¸Ä±íÃû³ÆµÄÓï¾ä
+        /// è·å–æ›´æ”¹è¡¨åç§°çš„è¯­å¥
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="newTableName"></param>
@@ -722,10 +770,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region »ñÈ¡Êı¾İ¿â°æ±¾
+        #region è·å–æ•°æ®åº“ç‰ˆæœ¬
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ¿â°æ±¾
+        /// è·å–æ•°æ®åº“ç‰ˆæœ¬
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>
@@ -768,7 +816,7 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region »ñÈ¡Êı¾İ¿â¼Ü¹¹
+        #region è·å–æ•°æ®åº“æ¶æ„
 
         /// <summary>
         /// 
@@ -781,7 +829,7 @@ namespace Ea.Data.Driver
 
             Batcher batcher = ((DaoImpl) dao).Batcher;
 
-            const string template = "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, NUMERIC_PRECISION, NUMERIC_SCALE, IS_NULLABLE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_CATALOG = '{0}' ORDER BY TABLE_NAME, ORDINAL_POSITION";
+            const string template = "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, NUMERIC_PRECISION, NUMERIC_SCALE, IS_NULLABLE, COLUMN_DEFAULT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_CATALOG = '{0}' ORDER BY TABLE_NAME, ORDINAL_POSITION";
 
             IDbCommand command = batcher.PrepareCommand(String.Format(template, dao.Connection.Database));
             IDataReader reader = batcher.ExecuteReader(command);
@@ -815,7 +863,7 @@ namespace Ea.Data.Driver
 
                     bool nullable = string.Equals(reader.GetString(reader.GetOrdinal("IS_NULLABLE")), "YES", StringComparison.InvariantCultureIgnoreCase);
 
-                    // ´¦Àíbigint¡¢int¡¢smallint¡¢tinyint£¬È¥µô²»±ØÒªµÄ¾«¶ÈÃèÊö
+                    // å¤„ç†bigintã€intã€smallintã€tinyintï¼Œå»æ‰ä¸å¿…è¦çš„ç²¾åº¦æè¿°
                     if (dataType.EndsWith("int")
                          || dataType == "real"
                          || dataType == "float"
@@ -829,6 +877,14 @@ namespace Ea.Data.Driver
                     SchemaColumn column = new SchemaColumn(this, columnName, new DriverDbType(dataType, DbTypeRegistry.IsBlob(dataType), length, precision, scale));
 
                     column.IsNullable = nullable;
+
+                    // åˆ—é»˜è®¤å€¼å®šä¹‰ï¼ˆç”¨äºåŒæ­¥æ—¶ä¿®æ­£é»˜è®¤å€¼å·®å¼‚ï¼‰
+                    int defaultOrdinal = reader.GetOrdinal("COLUMN_DEFAULT");
+                    if (!reader.IsDBNull(defaultOrdinal))
+                    {
+                        column.DatabaseDefaultValue = reader.GetString(defaultOrdinal);
+                    }
+
                     table.Columns.Add(column);
                 }
             }
@@ -843,7 +899,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´ÓÊı¾İ¿âÖĞ»ñÈ¡Ö÷¼ü»òÎ¨Ò»Ô¼Êø£¬²¢ÉèÖÃµ½±í¶¨ÒåÖĞ
+        /// ä»æ•°æ®åº“ä¸­è·å–ä¸»é”®æˆ–å”¯ä¸€çº¦æŸï¼Œå¹¶è®¾ç½®åˆ°è¡¨å®šä¹‰ä¸­
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="dictionary"></param>
@@ -886,7 +942,7 @@ namespace Ea.Data.Driver
                             }
                             else
                             {
-                                throw new QueryException(String.Format("ÔÚÊı¾İ±í¡°{0}¡±ÉÏÉèÖÃÁË¶àÁĞÖ÷¼ü£¨{1}¡¢{2}£©¡£", tableName, table.KeyColumnName, columnName));
+                                throw new QueryException(String.Format("åœ¨æ•°æ®è¡¨â€œ{0}â€ä¸Šè®¾ç½®äº†å¤šåˆ—ä¸»é”®ï¼ˆ{1}ã€{2}ï¼‰ã€‚", tableName, table.KeyColumnName, columnName));
                             }
                             break;
 
@@ -905,7 +961,7 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region Î¨Ò»Ô¼Êø
+        #region å”¯ä¸€çº¦æŸ
 
         /// <summary>
         /// 
@@ -960,10 +1016,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region Ë÷Òı
+        #region ç´¢å¼•
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨±íµÄË÷Òı
+        /// è·å–æŒ‡å®šè¡¨çš„ç´¢å¼•
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="entityName"></param>
@@ -1005,7 +1061,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´´½¨Ë÷Òı
+        /// åˆ›å»ºç´¢å¼•
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="entityIndex"></param>
@@ -1059,10 +1115,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region É¾³ıÄ¬ÈÏÖµ
+        #region åˆ é™¤é»˜è®¤å€¼
 
         /// <summary>
-        /// É¾³ıÄ¬ÈÏÖµ
+        /// åˆ é™¤é»˜è®¤å€¼
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="column"></param>
@@ -1072,11 +1128,11 @@ namespace Ea.Data.Driver
         {
             string constraintVariableName = "v" + Comb.NewComb();
             return new SqlStringBuilder()
-            // »ñÈ¡Ä¬ÈÏÖµÔ¼ÊøÃû³Æ
+            // è·å–é»˜è®¤å€¼çº¦æŸåç§°
                 .Add(String.Format(@"DECLARE @{0} varchar(100)
 SELECT @{0} = b.[name] FROM [sysobjects] b JOIN [syscolumns] a ON b.[id] = a.[cdefault]
 WHERE a.[id] = object_id({1}) AND a.[name] = {2}", constraintVariableName, GetStringSql(tableName), GetStringSql(column.Name)))
-                // ÅĞ¶ÏÓĞÄ¬ÈÏÖµÊ±Ö´ĞĞÉ¾³ı
+                // åˆ¤æ–­æœ‰é»˜è®¤å€¼æ—¶æ‰§è¡Œåˆ é™¤
                 .Add(Environment.NewLine)
                 .Add(String.Format("IF @{0} IS NOT NULL", constraintVariableName))
                 .Add(Environment.NewLine)
@@ -1084,9 +1140,70 @@ WHERE a.[id] = object_id({1}) AND a.[name] = {2}", constraintVariableName, GetSt
                 .ToSqlString();
         }
 
+        /// <summary>
+        /// æ˜¯å¦æ”¯æŒä¿®æ”¹å·²æœ‰åˆ—çš„é»˜è®¤å€¼
+        /// </summary>
+        public override bool IsSupportAlterDefault
+        {
+            get { return true; }
+        }
+
+        /// <summary>
+        /// ç”Ÿæˆç»™å·²æœ‰åˆ—æ·»åŠ é»˜è®¤å€¼çš„è„šæœ¬
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <param name="columnName"></param>
+        /// <param name="defaultValue">é»˜è®¤å€¼ SQL</param>
+        /// <param name="defaultSchema"></param>
+        /// <returns></returns>
+        public override SqlString BuildAddDefaultSqlString(string tableName, string columnName, string defaultValue, string defaultSchema)
+        {
+            string constraint = GetDefaultConstraintName(tableName, columnName);
+
+            return new SqlStringBuilder()
+                .Add("ALTER TABLE ").Add(BuildTableNameSqlString(defaultSchema, tableName))
+                .Add(" ADD CONSTRAINT ").Add(QuoteName(constraint))
+                .Add(" DEFAULT ").Add(defaultValue)
+                .Add(" FOR ").Add(new DbObjectName(this, columnName))
+                .ToSqlString();
+        }
+
         #endregion
 
-        #region É¾³ıÁĞ
+        #region åˆ é™¤åˆ—
+
+        /// <summary>
+        /// ç”Ÿæˆåˆ é™¤åˆ—è¯­å¥ã€‚
+        /// SQL Server åœ¨åˆ—ä¸Šå­˜åœ¨ä¾èµ–å¯¹è±¡ï¼ˆç´¢å¼•ã€é»˜è®¤å€¼çº¦æŸç­‰ï¼‰æ—¶ä¸å…è®¸ç›´æ¥ ALTER COLUMN/DROP COLUMNï¼ˆé”™è¯¯ 5074ï¼‰ï¼Œ
+        /// å› æ­¤å¿…é¡»å…ˆåˆ é™¤ç›¸å…³ç´¢å¼•ã€å†åˆ é™¤é»˜è®¤å€¼çº¦æŸï¼Œæœ€ååˆ é™¤åˆ—ã€‚
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <param name="column"></param>
+        /// <param name="defaultSchema"></param>
+        /// <returns></returns>
+        public override SqlString BuildDropColumnSqlString(string tableName, SchemaColumn column, string defaultSchema)
+        {
+            SqlStringBuilder builder = new SqlStringBuilder();
+
+            // åˆ é™¤ç›¸å…³ç´¢å¼•
+            builder.Add(BuildDropAllIndexWithColumnSqlString(tableName, column, defaultSchema));
+
+            // åˆ é™¤é»˜è®¤å€¼
+            SqlString dropDefault = BuildDropDefaultSqlString(tableName, column, defaultSchema);
+            if (dropDefault != null && !dropDefault.IsEmpty)
+            {
+                builder.Add(dropDefault).Add(SqlString.Semicolon).Add(Environment.NewLine);
+            }
+
+            // åˆ é™¤åˆ—
+            builder.Add(@$"IF EXISTS(SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('{tableName}') AND name = '{column.Name}')
+BEGIN
+   ALTER TABLE {BuildTableNameSqlString(defaultSchema, tableName)} DROP COLUMN {new DbObjectName(this, column.Name)}
+END
+");
+
+            return builder.ToSqlString();
+        }
 
         /// <summary>
         /// 
@@ -1104,7 +1221,7 @@ WHERE a.[id] = object_id({1}) AND a.[name] = {2}", constraintVariableName, GetSt
 
 DECLARE @sql NVARCHAR(MAX) = N'';
 
--- 1. É¾³ıÆÕÍ¨Ë÷Òı£¨·ÇÖ÷¼ü¡¢·ÇÎ¨Ò»Ô¼Êø£©
+-- 1. åˆ é™¤æ™®é€šç´¢å¼•ï¼ˆéä¸»é”®ã€éå”¯ä¸€çº¦æŸï¼‰
 SELECT @sql += N'DROP INDEX ' + QUOTENAME(i.name) + 
                N' ON ' + QUOTENAME(@SchemaName) + '.' + QUOTENAME(@TableName) + ';'
 FROM sys.indexes i
@@ -1119,7 +1236,7 @@ WHERE
     AND i.is_primary_key = 0
     AND i.is_unique_constraint = 0;
 
--- 2. É¾³ıÖ÷¼üºÍÎ¨Ò»Ô¼Êø
+-- 2. åˆ é™¤ä¸»é”®å’Œå”¯ä¸€çº¦æŸ
 SELECT @sql += N'ALTER TABLE ' + QUOTENAME(@SchemaName) + '.' + QUOTENAME(@TableName) +
                N' DROP CONSTRAINT ' + QUOTENAME(kc.name) + ';'
 FROM sys.key_constraints kc
@@ -1133,7 +1250,7 @@ WHERE
     AND c.name = @ColumnName
     AND kc.type IN ('PK', 'UQ');
 
--- Ö±½ÓÖ´ĞĞ£¨Èç¹û´æÔÚÒªÉ¾³ıµÄ¶ÔÏó£©
+-- ç›´æ¥æ‰§è¡Œï¼ˆå¦‚æœå­˜åœ¨è¦åˆ é™¤çš„å¯¹è±¡ï¼‰
 IF LEN(@sql) > 0
     EXEC sp_executesql @sql;";
 
@@ -1142,40 +1259,115 @@ IF LEN(@sql) > 0
 
         #endregion
 
-        #region ¸ü¸ÄÁĞÀàĞÍ
+        #region æ›´æ”¹åˆ—ç±»å‹
 
         /// <summary>
-        /// ¸ü¸ÄÁĞÀàĞÍ
+        /// æ›´æ”¹åˆ—ç±»å‹
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="columnName"></param>
         /// <param name="columnType"></param>
         /// <returns></returns>
-        public override SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType)
+        public override SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType, SchemaColumn actualColumn = null)
         {
-            // ALTER TABLE ±íÃû
-            // ALTER COLUMN ÁĞÃû Êı¾İÀàĞÍ
-            return new SqlStringBuilder()
-                .Add("ALTER TABLE ").Add(BuildTableNameSqlString(null, tableName)).Add(SqlString.WHITESPACE)
-                .Add("ALTER COLUMN ").Add(new DbObjectName(this, columnName)).Add(SqlString.WHITESPACE)
-                .Add(columnType.ToString())
-                .ToSqlString();
+            // SQL Server åœ¨åˆ—ä¸Šå­˜åœ¨ä¾èµ–å¯¹è±¡ï¼ˆé»˜è®¤å€¼çº¦æŸã€ç´¢å¼•ã€å”¯ä¸€çº¦æŸç­‰ï¼‰æ—¶ä¸å…è®¸ç›´æ¥ ALTER COLUMNï¼ˆé”™è¯¯ 5074ï¼‰ã€‚
+            // è¿™é‡Œå…ˆåˆ é™¤è¯¥åˆ—ä¸Šçš„ä¾èµ–ï¼šç´¢å¼•/å”¯ä¸€çº¦æŸä»…åˆ é™¤ä¸é‡å»ºï¼ˆå¹³å°è¿è¡Œæ—¶ä¼šæ£€æŸ¥å¹¶è‡ªåŠ¨é‡å»ºï¼‰ï¼Œé»˜è®¤å€¼çº¦æŸåˆ é™¤åæŒ‰åŸå®šä¹‰é‡å»ºï¼›
+            // è‹¥ ALTER COLUMN å¤±è´¥ï¼Œåˆ™åœ¨ CATCH ä¸­æ¢å¤é»˜è®¤å€¼çº¦æŸï¼›ä¸»é”®ä¸å¤„ç†ï¼ˆå¹³å°ä¸ä¼šè‡ªåŠ¨é‡å»ºä¸»é”®ï¼‰ã€‚
+            // å¦ï¼šALTER COLUMN åªå˜æ›´ç±»å‹ã€è‡ªåŠ¨ä¿ç•™ NOT NULL ä¸é»˜è®¤å€¼çº¦æŸï¼Œæ•…æ— éœ€ä½¿ç”¨ actualColumnã€‚
+            string tableSql = BuildTableNameSqlString(null, tableName).ToString();
+            string columnSql = new DbObjectName(this, columnName).ToString();
+            string tableLiteral = GetStringSql(tableName);
+            string columnLiteral = "N" + GetStringSql(columnName);
+
+            string sql = $@"SET NOCOUNT ON;
+
+DECLARE @object sysname = N'{tableSql}';
+DECLARE @oid int = OBJECT_ID({tableLiteral});
+DECLARE @column sysname = {columnLiteral};
+DECLARE @rebuild nvarchar(max) = N'';
+DECLARE @sql nvarchar(max) = N'';
+DECLARE @name sysname, @def nvarchar(max), @isUq bit;
+DECLARE @errorMessage nvarchar(2047);
+
+IF @oid IS NOT NULL
+BEGIN
+    -- 1) æ”¶é›†é»˜è®¤å€¼çº¦æŸçš„é‡å»ºè„šæœ¬
+    DECLARE curDefault CURSOR LOCAL FAST_FORWARD FOR
+        SELECT dc.name, dc.definition
+        FROM sys.default_constraints dc
+        JOIN sys.columns c ON dc.parent_object_id = c.object_id AND dc.parent_column_id = c.column_id
+        WHERE dc.parent_object_id = @oid AND c.name = @column;
+    OPEN curDefault;
+    FETCH NEXT FROM curDefault INTO @name, @def;
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        SET @rebuild += N'ALTER TABLE ' + @object + N' ADD CONSTRAINT ' + QUOTENAME(@name) + N' DEFAULT ' + @def + N' FOR {columnSql};' + CHAR(13) + CHAR(10);
+        SET @sql     += N'ALTER TABLE ' + @object + N' DROP CONSTRAINT ' + QUOTENAME(@name) + N';' + CHAR(13) + CHAR(10);
+        FETCH NEXT FROM curDefault INTO @name, @def;
+    END
+    CLOSE curDefault;
+    DEALLOCATE curDefault;
+
+    -- 2) ç´¢å¼•/å”¯ä¸€çº¦æŸï¼šä»…åˆ é™¤ï¼Œä¸é‡å»ºï¼ˆå¹³å°è¿è¡Œæ—¶ä¼šæ£€æŸ¥ç´¢å¼•å¹¶è‡ªåŠ¨é‡å»ºï¼›å”¯ä¸€çº¦æŸç”±æ¶æ„åŒæ­¥çš„è½®è¯¢ä»»åŠ¡é‡å»ºï¼‰
+    --    ä¸»é”®ä¸åœ¨æ­¤åˆ é™¤ï¼ˆå¹³å°ä¸ä¼šè‡ªåŠ¨é‡å»ºä¸»é”®ï¼‰
+    DECLARE curIndex CURSOR LOCAL FAST_FORWARD FOR
+        SELECT i.name, CASE WHEN i.is_unique_constraint = 1 THEN 1 ELSE 0 END
+        FROM sys.indexes i
+        JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id
+        JOIN sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id
+        WHERE i.object_id = @oid AND c.name = @column
+          AND i.is_primary_key = 0 AND i.type IN (1, 2) AND i.is_hypothetical = 0
+        GROUP BY i.name, i.is_unique_constraint;
+    OPEN curIndex;
+    FETCH NEXT FROM curIndex INTO @name, @isUq;
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        SET @sql += CASE WHEN @isUq = 1
+                         THEN N'ALTER TABLE ' + @object + N' DROP CONSTRAINT ' + QUOTENAME(@name) + N';'
+                         ELSE N'DROP INDEX ' + QUOTENAME(@name) + N' ON ' + @object + N';' END + CHAR(13) + CHAR(10);
+        FETCH NEXT FROM curIndex INTO @name, @isUq;
+    END
+    CLOSE curIndex;
+    DEALLOCATE curIndex;
+END
+
+-- 3) åˆ é™¤ä¾èµ–å¯¹è±¡
+IF LEN(@sql) > 0
+    EXEC sp_executesql @sql;
+
+-- 4) ä¿®æ”¹åˆ—ç±»å‹ï¼ˆå¤±è´¥æ—¶æ¢å¤ä¾èµ–å¯¹è±¡ï¼‰
+BEGIN TRY
+    ALTER TABLE {tableSql} ALTER COLUMN {columnSql} {columnType};
+END TRY
+BEGIN CATCH
+    -- æ¢å¤é»˜è®¤å€¼çº¦æŸï¼ˆç”¨å…¼å®¹æ€§æ›´å¥½çš„ RAISERROR é‡æŠ›ï¼Œå…¼å®¹ SQL Server 2012 ä»¥ä¸‹çš„ç‰ˆæœ¬ï¼‰
+    IF LEN(@rebuild) > 0
+        EXEC sp_executesql @rebuild;
+    SET @errorMessage = ERROR_MESSAGE();
+    RAISERROR(N'%s', 16, 1, @errorMessage);
+END CATCH
+
+-- 5) é‡å»ºé»˜è®¤å€¼çº¦æŸ
+IF LEN(@rebuild) > 0
+    EXEC sp_executesql @rebuild;";
+
+            return new SqlStringBuilder().Add(sql).ToSqlString();
         }
 
         #endregion
 
         #endregion
 
-        #region »ñÈ¡SQL²éÑ¯Ê¹ÓÃµÄ±íÃû
+        #region è·å–SQLæŸ¥è¯¢ä½¿ç”¨çš„è¡¨å
 
         /// <summary>
-        /// »ñÈ¡SQL²éÑ¯Ê¹ÓÃµÄ±íÃû
+        /// è·å–SQLæŸ¥è¯¢ä½¿ç”¨çš„è¡¨å
         /// </summary>
         /// <param name="table"></param>
         /// <returns></returns>
         public override string GetTableNameSql(SchemaTable table)
         {
-            // SQL SERVERµÄÁÙÊ±±íÒÔ#Ç°×º
+            // SQL SERVERçš„ä¸´æ—¶è¡¨ä»¥#å‰ç¼€
             if (table.IsTemporary)
             {
                 return "##" + table.Name;
@@ -1185,10 +1377,10 @@ IF LEN(@sql) > 0
 
         #endregion
 
-        #region Êı¾İ¿âÎ¬»¤
+        #region æ•°æ®åº“ç»´æŠ¤
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ¿âÃû³Æ
+        /// è·å–æ•°æ®åº“åç§°
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>
@@ -1213,7 +1405,7 @@ IF LEN(@sql) > 0
         }
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ¿â´óĞ¡
+        /// è·å–æ•°æ®åº“å¤§å°
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>

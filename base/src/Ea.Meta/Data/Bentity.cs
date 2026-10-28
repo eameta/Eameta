@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -23,6 +23,8 @@ using Ea.Expressive;
 using Ea.Authentication;
 using Ea.Data.Operational;
 using System.Reflection;
+using System.IO;
+using System.Text.Json;
 
 namespace Ea.Data
 {
@@ -168,7 +170,7 @@ namespace Ea.Data
         /// <summary>
         /// 标记删除字段
         /// </summary>
-        public BooleanBfield DeleteFlagBfield
+        public AbstractBooleanBfield DeleteFlagBfield
         {
             get;
             private set;
@@ -258,22 +260,21 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 
+        /// 获取该子表在父表上对应的子表字段（AbstractChildBfield），非子表时返回 null
         /// </summary>
-        /// <param name="runningContext"></param>
         /// <returns></returns>
-        public AbstractFieldBfield GetChildOrdinalBfield(IRunningContext runningContext)
+        public AbstractChildBfield GetChildBfield()
         {
             if (!IsChild)
             {
-                throw new NotSupportedException("Current bentity is not child table.");
+                return null;
             }
 
-            foreach(AbstractChildBfield childBfield in ParentBfield.TargetBentity.GetFields<AbstractChildBfield>())
+            foreach (AbstractChildBfield childBfield in ParentBfield.TargetBentity.GetFields<AbstractChildBfield>())
             {
                 if (childBfield.ChildBentity == this)
                 {
-                    return childBfield.NullSafeGetPriorityBfield(runningContext);
+                    return childBfield;
                 }
             }
             return null;
@@ -544,7 +545,7 @@ namespace Ea.Data
 
             if (!string.IsNullOrEmpty(DeleteFlagBfieldName))
             {
-                if (Fields.TryGet(DeleteFlagBfieldName, out BooleanBfield deleteFlagBfield))
+                if (Fields.TryGet(DeleteFlagBfieldName, out AbstractBooleanBfield deleteFlagBfield))
                 {
                     DeleteFlagBfield = deleteFlagBfield;
                 }
@@ -688,19 +689,19 @@ namespace Ea.Data
         /// </summary>
         /// <param name="kernel"></param>
         /// <returns></returns>
-        public JsonDictionary CreateClientOptions(Kernel kernel)
+        public JsonObject CreateClientOptions(Kernel kernel)
         {
-            JsonDictionary json = JsonUtil.Serialize(kernel, true, this);
-            json.Add(nameof(Entity.Sn), Entity.Sn);
+            JsonObject json = JsonUtil.Serialize(kernel, true, this);
+            json.AddValue(nameof(Entity.Sn), Entity.Sn);
 
             if (Fields.Count > 0)
             {
                 JsonArray fieldJsons = json.Get<JsonArray>(nameof(Fields));
                 json.Remove(nameof(Fields));
 
-                JsonDictionary fieldJsonMap = new JsonDictionary();
+                JsonObject fieldJsonMap = new JsonObject();
                 json.Add(nameof(Fields), fieldJsonMap);
-                foreach (JsonDictionary fieldJson in fieldJsons)
+                foreach (JsonObject fieldJson in fieldJsons)
                 {
                     Bfield bfield = Fields.Get(fieldJson.GetValue<string>(nameof(Bfield.Name)));
                     bfield.ProcessClientOptionsImpl(fieldJson);
@@ -944,20 +945,64 @@ namespace Ea.Data
         /// <param name="runningContext"></param>
         /// <param name="targetModel"></param>
         /// <returns></returns>
-        protected override MetaModelDependentLevel ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParsePrimaryDependantLevel(IRunningContext runningContext, IMetaModel targetModel)
         {
-            MetaModelDependentLevel level = base.ParsePrimaryDependantLevel(runningContext, targetModel);
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParsePrimaryDependantLevel(runningContext, targetModel);
             if (level == MetaModelDependentLevel.Strong)
             {
-                return level;
+                return (level, model);
+            }
+
+            // 分析表之间的关联关系
+            string targetEntityName = null;
+            if (targetModel is Bentity targetBentity)
+            {
+                targetEntityName = targetBentity.EntityName;
+            }
+            else if (targetModel is Entity targetEntity)
+            {
+                targetEntityName = targetEntity.Name;
+            }
+            if (targetEntityName != null)
+            {
+                foreach (AbstractCiteBfield citeBfield in GetFields<AbstractCiteBfield>())
+                {
+                    if (citeBfield is AbstractSiciteBfield siciteBfield)
+                    {
+                        if (siciteBfield.EntitySicite.TargetEntityName == targetEntityName)
+                        {
+                            // 依赖由该引用字段持有
+                            return (MetaModelDependentLevel.Strong, citeBfield);
+                        }
+                    }
+                    else if (citeBfield is IntCiteBfield intCiteBfield)
+                    {
+                        if (intCiteBfield.EntityIntCite.TargetEntityName == targetEntityName)
+                        {
+                            // 依赖由该引用字段持有
+                            return (MetaModelDependentLevel.Strong, citeBfield);
+                        }
+                    }
+                    else
+                    {
+                        EntityBicite entityBicite = ((AbstractBiciteBfield)citeBfield).EntityBicite;
+                        if (entityBicite.Items.TryGet(targetEntityName, out EntityBiciteItem entityBiciteItem) && !entityBiciteItem.FromTag)
+                        {
+                            // 直接指定的关联表为可断开关系，因为可以删除
+                            // 如果是通过标签关联的，就不算是依赖关系
+                            // 依赖由该引用字段持有
+                            return (MetaModelDependentLevel.Breakable, citeBfield);
+                        }
+                    }
+                }
             }
 
             if (MetaUtil.IsSameKey(targetModel, Module))
             {
-                return MaxDependentLevel(level, MetaModelDependentLevel.Breakable);
+                return (MaxDependentLevel(level, MetaModelDependentLevel.Breakable), this);
             }
 
-            return MetaModelDependentLevel.None;
+            return (MetaModelDependentLevel.None, this);
         }
 
         /// <summary>
@@ -996,10 +1041,10 @@ namespace Ea.Data
 
         #endregion
 
-        #region 设计辅助 - 实体字段友好显示
+        #region 设计辅助
 
         /// <summary>
-        /// 
+        /// 实体字段友好显示
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="entityIndex"></param>
@@ -1030,7 +1075,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 
+        /// 索引字段友好显示
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="entityIndex"></param>
@@ -1071,6 +1116,8 @@ namespace Ea.Data
 
         #endregion
 
+        #region 转换为数据资源项规格数组
+
         /// <summary>
         /// 转换为数据资源项规格数组
         /// </summary>
@@ -1079,6 +1126,8 @@ namespace Ea.Data
         {
             return new object[] { this, Entity };
         }
+
+        #endregion
 
         /// <summary>
         /// 探查
@@ -1090,6 +1139,221 @@ namespace Ea.Data
         {
             return DisplayName.Get(runningContext);
         }
+
+        #region AI分析方法
+
+        /// <summary>
+        /// 导出Turtle定义（便于AI读取分析）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public void ExportTurtle(IRunningContext runningContext, TextWriter writer)
+        {
+            writer.WriteLine($"meta:{EntityName} a meta:Bentity ;");
+            writer.WriteLine($"    rdfs:label \"{DisplayName.Get(runningContext)?.EscapeTtl()}\" ;");
+            writer.WriteLine($"    meta:entityName \"{EntityName}\" ;");
+            writer.WriteLine($"    meta:type \"{Type}\" ;");
+            writer.WriteLine($"    meta:comment \"{ModelComment?.EscapeTtl()}\" ;");
+
+            if (Fields.Count > 0)
+            {
+                writer.Write("    meta:hasField ");
+                bool first = true;
+                foreach (Bfield bfield in Fields)
+                {
+                    if (first)
+                    {
+                        first = false;
+                    }
+                    else
+                    {
+                        writer.Write(", ");
+                    }
+                    writer.Write($"meta:{bfield.GetFullName()}");
+                }
+                writer.WriteLine(" .");
+            }
+            else
+            {
+                writer.WriteLine("    meta:hasField meta:EmptyFieldList .");
+            }
+
+            writer.WriteLine();
+
+            // 字段定义
+            foreach(Bfield bfield in Fields)
+            {
+                bfield.ExportTurtle(runningContext, writer);
+            }
+        }
+
+        /// <summary>
+        /// 写入可查询表架构
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public void WriteQueryableJson(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            writer.WritePropertyName(EntityName);
+            writer.WriteStartObject();
+            writer.WriteString(nameof(DisplayName), DisplayName.Get(runningContext));
+
+            if (!string.IsNullOrEmpty(ModelComment))
+            {
+                writer.WriteString(nameof(UsualText.Comment), ModelComment);
+            }
+
+            writer.WriteEndObject();
+        }
+
+        /// <summary>
+        /// 写入可查询表详情架构
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public void WriteQueryableDetailJson(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            writer.WritePropertyName(EntityName);
+            writer.WriteStartObject();
+            writer.WriteString(nameof(DisplayName), DisplayName.Get(runningContext));
+
+            if (TokenBfield != null && TokenBfield is AbstractFieldBfield tokenFieldBfield)
+            {
+                writer.WriteString("DisplayField", tokenFieldBfield.EntityFieldName);
+            }
+
+            if (!string.IsNullOrEmpty(ModelComment))
+            {
+                writer.WriteString(nameof(UsualText.Comment), ModelComment);
+            }
+
+            // 字段
+            writer.WritePropertyName(nameof(Fields));
+            writer.WriteStartObject();
+            foreach (EntityField field in Entity.Fields)
+            {
+                if (!Fields.TryGetByEntityItem(field.Name, out Bfield bfield) || bfield is not AbstractNativeBfield nativeBfield)
+                {
+                    continue;
+                }
+
+                if (nativeBfield.EntityFields.Count > 1)
+                {
+                    // 暂时忽略引用多表
+                    continue;
+                }
+
+                writer.WritePropertyName(field.Name);
+                writer.WriteStartObject();
+                writer.WriteString(nameof(DisplayName), bfield.DisplayName.Get(runningContext));
+                writer.WriteString(nameof(EntityField.DataType), field.DataType.ToString());
+                if (nativeBfield is EnumBfield enumBfield)
+                {
+                    // 枚举
+                    writer.WritePropertyName("Options");
+                    writer.WriteStartObject();
+                    foreach(object enumValue in EnumUtil.GetSingles(enumBfield.EnumType))
+                    {
+                        writer.WriteString(((int)enumValue).ToString(), runningContext.GetString(enumValue));
+                    }
+                    writer.WriteEndObject();
+                }
+                else if (nativeBfield is AbstractSiciteBfield siciteBfield)
+                {
+                    // 引用单表
+                    writer.WritePropertyName("Foreign");
+                    writer.WriteStartObject();
+                    writer.WriteString("Target", siciteBfield.TargetBentity.EntityName);
+                    writer.WriteEndObject();
+                }
+
+                if (!string.IsNullOrEmpty(bfield.ModelComment))
+                {
+                    writer.WriteString(nameof(UsualText.Comment), bfield.ModelComment);
+                }
+                writer.WriteEndObject();
+
+            }
+            writer.WriteEndObject();
+
+            writer.WriteEndObject();
+        }
+
+        /// <summary>
+        /// 导入AI摘要
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public void ExportAiBriefJson(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            writer.WritePropertyName(EntityName);
+            writer.WriteStartObject();
+            writer.WriteString(nameof(DisplayName), DisplayName.Get(runningContext));
+            writer.WriteString(nameof(Type), Type.ToString());
+
+            //writer.WritePropertyName(nameof(Module));
+            //Module.WriteTypeLocalId(runningContext, writer);
+
+            if (!string.IsNullOrEmpty(ModelComment))
+            {
+                writer.WriteString(nameof(ModelComment), ModelComment);
+            }
+
+            // 字段
+            writer.WritePropertyName(nameof(Fields));
+            writer.WriteStartArray();
+            foreach (Bfield bfield in Fields)
+            {
+                writer.WriteStringValue(bfield.DisplayName.Get(runningContext));
+            }
+            writer.WriteEndArray();
+
+            writer.WriteEndObject();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="writer"></param>
+        public void ExportAiJson(IRunningContext runningContext, Utf8JsonWriter writer)
+        {
+            writer.WritePropertyName(EntityName);
+            writer.WriteStartObject();
+            writer.WriteString(nameof(DisplayName), DisplayName.Get(runningContext));
+            writer.WriteString(nameof(Type), Type.ToString());
+
+            //writer.WritePropertyName(nameof(Module));
+            //Module.WriteTypeLocalId(runningContext, writer);
+
+            if (IdBfield != null)
+            {
+                writer.WriteString(nameof(IdBfield), IdBfield.Name);
+            }
+            if (TokenBfield != null)
+            {
+                writer.WriteString(nameof(TokenBfield), TokenBfield.Name);
+            }
+            if (!string.IsNullOrEmpty(ModelComment))
+            {
+                writer.WriteString(nameof(ModelComment), ModelComment);
+            }
+
+            // 字段
+            writer.WritePropertyName(nameof(Fields));
+            writer.WriteStartObject();
+            foreach(Bfield bfield in Fields)
+            {
+                bfield.ExportAiJson(runningContext, writer);
+            }
+            writer.WriteEndObject();
+
+            writer.WriteEndObject();
+        }
+
+        #endregion
+
+        #region 指定操作类型是否匹配表
 
         /// <summary>
         /// 指定操作类型是否匹配表
@@ -1110,6 +1374,10 @@ namespace Ea.Data
 
             return true;
         }
+
+        #endregion
+
+        #region 比较
 
         /// <summary>
         /// 
@@ -1134,5 +1402,7 @@ namespace Ea.Data
 
             return string.Compare(bentity1.EntityName, bentity2.EntityName, true);
         }
+
+        #endregion
     }
 }

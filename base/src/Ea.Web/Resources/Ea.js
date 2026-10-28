@@ -16,11 +16,6 @@ var Ea = {
     */
     $m: window.$Eam || {},
     /**
-    全局数据型常量别名
-    @property $d {String}
-    */
-    $d: window.$Ead || {},
-    /**
     全局多语言常量别名
     @property $$ {String}
     */
@@ -30,46 +25,9 @@ var Ea = {
     @property $$m {String}
     */
     $$m: window.$$Eam || {},
-    /**
-    全局数据型多语言常量别名
-    @property $$d {String}
-    */
-    $$d: window.$$Ead || {},
 
     /**
-    写入日志信息
-    @method log
-    @param arguments {any} 可以传入一个或多个参数，多个参数处理为数组
-    */
-    log: function () {
-        var console = window.console,
-            length = arguments.length,
-            content = length === 0 ? null : (length === 1 ? arguments[0] : arguments),
-            now = new Date();
-        //debugger;
-        if (console && console.log) {
-            if (typeof content === 'string') {
-                var nowString = (now.toLocaleTimeString() + '-' + now.getMilliseconds());
-                console.log(nowString + ' > ' + content);
-            } else {
-                console.log(content);
-            }
-        }
-    },
-
-    /**
-    获取数据型常量
-    @method md
-    @param names {Array} 常量全名
-    @param hash {String} 常量Hash值，用于判断常量内容是否发生改变
-    @param callback {Function} 回调函数，以常量值作为参数
-    */
-    dc: function (names, hash, callback) {
-
-    },
-
-    /**
-     * 获取指定标识的页面Url
+     * 获取指定标识的页面Url（用JavacriptKeyPageAttribute标记的页面）
      * @param {any} id
      */
     page: function (id) {
@@ -86,30 +44,21 @@ var Ea = {
     buildUniqueId: function (parentUniqueId, name) { return parentUniqueId + Ea.$.uniqueIdSplitter + name; },
 
     /**
-    组装控件名称
-    @method buildClientId
-    @param parentClientId {string} 父级名称
-    @param name {string} 本级名称
-    @return {string} 组装完成的控件名称
+    HTML转义
+    @method escapeHtml
+    @param text {string} 待转义文本
     */
-    buildClientId: function (parentClientId, name) { return parentClientId + Ea.$.clientIdSplitter + name; },
-
-    /**
-    HTML编码
-    @method encodeHTML
-    @param text {string} 待编码文本
-    */
-    encodeHTML: function (text) {
-        return text ? text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : text;
-    },
-
-    /**
-    HTML解码
-    @method decodeHTML
-    @param text {string} 待解码文本
-    */
-    decodeHTML: function (text) {
-        return text ? text.stripTags().replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') : text;
+    escapeHtml: function (text) {
+        if (text == null) return '';
+        return String(text).replace(/[&<>"']/g, function (ch) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch];
+        });
     },
 
     /**
@@ -120,27 +69,8 @@ var Ea = {
     */
     typeset: function (text) {
         if (!text) return text;
-        return Ea.encodeHTML(text).replace(/(\r\n)|\n|\r|(\u0085)|(\u2028)|(\u2029)/g, "<br>")
+        return Ea.escapeHtml(text).replace(/(\r\n)|\n|\r|(\u0085)|(\u2028)|(\u2029)/g, "<br>")
             .replace(/ /g, '&nbsp;');
-    },
-
-    /**
-    HTMLElement的属性值文本编码
-    @method escapeAttr
-    @param text {string} 待编码文本
-    */
-    escapeAttr: function (text) {
-        return text ? text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : text;
-    },
-
-    // Credit: XRegExp 0.6.1 (c) 2007-2008 Steven Levithan &lt;http://stevenlevithan.com/regex/xregexp/ &gt; MIT License
-    /**
-    正则文本编码
-    @method escapeRegExp
-    @param string {string} 待编码文本
-    */
-    escapeRegExp: function (string) {
-        return string.replace(/([.*+?^=!:${}()|[\]\/\\])/g, '\\$1');
     },
 
     /**
@@ -153,10 +83,10 @@ var Ea = {
     format: function (text) {
         if (arguments.length === 1) return text;
 
-        var result = text;
-        for (var i = 1, length = arguments.length; i < length; i++) {
-            var argument = arguments[i];
-            //Ea.log(argument);
+        let result = text;
+        for (let i = 1, length = arguments.length; i < length; i++) {
+            let argument = arguments[i];
+            //log.debug(argument);
             result = result.replace(new RegExp('\\{' + (i - 1) + '\\}'), argument);
         }
         return result;
@@ -171,8 +101,8 @@ var Ea = {
     count: function (object) {
         if ($.isArray(object)) return object.length;
         if ($.isPlainObject(object)) {
-            var counter = 0;
-            for (var key in object) counter++;
+            let counter = 0;
+            for (let key in object) counter++;
             return counter;
         }
         return 0;
@@ -209,7 +139,7 @@ var Ea = {
     bind: (function () {
         var slice = Array.prototype.slice;
         return function (fn, that) {
-            //Ea.log(arguments);
+            //log.debug(arguments);
             // arguments是一个类数组，它可以用arguments[index]的方式来取元素，但是又不支持array的slice方法，
             // 所以才用Array.prototype.slice.call的方法来实现slice的操作。
             // 可见slice里面用的是this[index]这种形式来遍历元素的，而这种形式正好也是arguments所支持的。
@@ -246,7 +176,7 @@ var Ea = {
     */
     pass: function (fn, args, bind) {
         if (args != null) args = $.makeArray(args);
-        //Ea.log(fn);
+        //log.debug(fn);
         return function () {
             return fn.apply(bind, args || arguments);
         };
@@ -274,85 +204,6 @@ var Ea = {
         // 默认采用浏览器内置支持
         return JSON.stringify;
     })(),
-
-    /**
-    判断对象是否是可枚举对象
-    @method isEnumerable
-    @param item
-    */
-    isEnumerable: (function () {
-        var toString = Object.prototype.toString;
-        return function (item) {
-            return (item != null && typeof item.length == 'number' && toString.call(item) != '[object Function]');
-        };
-    })(),
-
-    /**
-    格式化文件大小
-    @method formatFileSize
-    @param bytesLength {Number} 字节长度
-    @return {String} 格式化后的友好显示文本
-    */
-    formatFileSize: function (bytesLength) {
-        return (bytesLength / 1000) + 'k';
-    },
-
-    /**
-    从数组中移除指定项，item可以是数据，也可以是一个判断函数
-    @method removeArray
-    @param array {Array} 数组
-    @param item 待移除的成员或判断成员是否移除的函数
-    @return {Array} 移除后的数组
-    */
-    removeArray: function (array, item) {
-        var i = array.length;
-        if (typeof item === 'function') {
-            for (; i--;) {
-                if (item(array[i])) array.splice(i, 1);
-            }
-        } else {
-            for (; i--;) {
-                if (array[i] === item) array.splice(i, 1);
-            }
-        }
-        return array;
-    },
-
-    /**
-    在当前页面中查找指定名称的内嵌帧，找不到时返回null。
-    @method findFrame
-    @param name {String} 帧名称
-    @return {HTMLElement} 找到的内嵌帧，找不到时返回null
-    */
-    findFrame: function (name) {
-
-        // 递归查找指定名称的内嵌帧
-
-        function recursiveFind(frames) {
-            if (!frames) return null;
-
-            var frame = frames[name];
-            if (frame) return frame;
-
-            var length = frames.length;
-            for (var i = 0; i < length; i++) {
-                frame = recursiveFind(frames[i].frames);
-                if (frame) return frame;
-            }
-
-            return null;
-        }
-
-        return (top.name === name ? top : recursiveFind(top.frames, name));
-    },
-
-    /**
-    转换字符串为整数，默认为10进制
-    @method toInt
-    */
-    toInt: function (string, base) {
-        return parseInt(string, base || 10);
-    },
 
     /**
      * 截短字符串的中间部分，前后各保留指定字符数
@@ -399,49 +250,69 @@ var Ea = {
         }
 
         return isArray ? array : array.join('');
-    }
-};
+    },
 
+    /**
+     * 参数为布尔值时，在body上设置beforeunload的标记属性；无参数时，返回布尔值，判断body上的属性值是否为1，否则为假
+     */
+    beforeUnload: function (on) {
+        // 无参数时，作为 Getter，返回布尔值
+        if (on === undefined) {
+            return $(document.body).attr('ea-beforeunload') === '1';
+        }
 
-/**
- * 调用系统API接口
- * @param {any} options {type,url,data,apiSuccess,apiError}
- */
-Ea.api = function (options) {
-    var ajaxOptions = {
-        dataType: 'json',
+        // 有参数时，作为 Setter，根据布尔值设置属性
+        if (on) {
+            $(document.body).attr('ea-beforeunload', '1');
+        } else {
+            $(document.body).removeAttr('ea-beforeunload');
+        }
+    },
 
-        // 
-        success: function (data, textStatus, xhr) {
-            if (options.success) {
-                options.success(data, textStatus, xhr);
-                return;
-            }
+    /**
+     * 注册待清理对象
+     * @param {any} inst
+     */
+    addDestroy: function (inst) {
+        if (!window.ea_destories) {
+            window.ea_destories = new Set();
+        }
+        if (!inst || (typeof inst.destroy !== 'function')) {
+            console.warn('[addDestroy] 对象未实现destroy方法，注册无效');
+            return;
+        }
+        window.ea_destories.add(inst);
+    },
 
-            if (data.HasErr) {
-                if (options.apiError) options.apiError(data, textStatus, xhr);
-                else {
-                    if (!options.silent) {
-                        Ea.alert({ html: '<code class="pre-wrapable">' + data.ErrMsg + '</code><p>' + (data.ErrId || '') + '</p>'});
-                    }
+    /**
+     * 从注册表中移除单个对象（供实例自身调用）
+     * @param {any} inst
+     */
+    removeDestroy: function (inst) {
+        if (window.ea_destories) {
+            window.ea_destories.delete(inst);
+        }
+    },
+
+    /**
+     * 调用页面的清理动作，清理已注册的需要清理的对象
+     */
+    destroy: function () {
+        if (!window.ea_destories) return;
+
+        // 使用 Array.from 复制一份，防止遍历时删除影响迭代
+        const items = Array.from(window.ea_destories);
+        for (const item of items) {
+            try {
+                if (item && typeof item.destroy === 'function') {
+                    item.destroy();
                 }
-                return;
-            }
-
-            if (options.apiSuccess) options.apiSuccess(data.Data);
-        },
-
-        error: function (xhr, textStatus, errorThrown) {
-            if (options.error) {
-                options.error(xhr, textStatus, errorThrown);
-                return;
-            }
-
-            if (!options.silent) {
-                Ea.alert({ html: '<code class="pre-wrapable">' + errorThrown + '</code>' });
+                // 如果对象已清理，建议从集合中移除（但 destroy/stop 内部可能自己调用 removeDestroy）
+            } catch (e) {
+                console.warn('[cleanup ea_destories] 清理实例失败:', e);
             }
         }
-    };
-    ajaxOptions = $.extend({}, options, ajaxOptions);
-    return $.ajax(ajaxOptions);
-}
+        // 清空集合
+        window.ea_destories.clear();
+    }
+};

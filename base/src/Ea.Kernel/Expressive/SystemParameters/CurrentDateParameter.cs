@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,22 +16,26 @@ using System.Text;
 using Ea.Data;
 using Ea.Data.Primitive;
 
-namespace Ea.Expressive.SystemParameters
+namespace Ea.Expressive.SystemParameters;
+
+/// <summary>
+/// 当前日期
+/// </summary>
+public sealed class CurrentDateParameter : AbstractDateTimeParameter
 {
     /// <summary>
-    /// 当前日期
+    /// 
     /// </summary>
-    public sealed class CurrentDateParameter : AbstractDateTimeParameter
+    public const string EXPRESSION = $"{SYS_PREFIX}CurrentDate";
+
+    /// <summary>
+    /// 获取参数值
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="expressionContext"></param>
+    /// <returns></returns>
+    public override object GetValue(IRunningContext runningContext, ExpressionContext expressionContext)
     {
-        /// <summary>
-        /// 获取参数值
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="expressionContext"></param>
-        /// <returns></returns>
-        public override object GetValue(IRunningContext runningContext, ExpressionContext expressionContext)
-        {
-            return runningContext.StartingTime.Date;
-        }
+        return runningContext.StartingTime.Date;
     }
 }

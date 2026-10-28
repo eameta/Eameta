@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -61,13 +61,13 @@ namespace Ea.Data
         } = UsualTime.None;
 
         /// <summary>
-        /// 是否为协调世界时（用于显示和编辑时自动换算）
+        /// 同步存储字段
         /// </summary>
-        [XmlIgnoreValue(false)]
-        public virtual bool IsUtc
+        [XmlIgnore]
+        public AbstractDateTimeOffsetLowBfield LinkedBfield
         {
             get;
-            set;
+            private set;
         }
 
         /// <summary>
@@ -108,14 +108,30 @@ namespace Ea.Data
             {
                 if (parameterExpression.Name == MinDateTimeParameter.NAME)
                 {
-                    EntityField.InitialValue = Plain.Serialize(DateTimeUtil.MinValue);
+                    EntityField.InitialValue = Plain.Serialize(DateTimeType.Default.MinValue);
                     return;
                 }
                 else if (parameterExpression.Name == MaxDateTimeParameter.NAME)
                 {
-                    EntityField.InitialValue = Plain.Serialize(DateTimeUtil.MaxValue);
+                    EntityField.InitialValue = Plain.Serialize(DateTimeType.Default.MaxValue);
                     return;
                 }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="configurator"></param>
+        public override void PostInitialize(IRunningContext runningContext, BentityConfigurator configurator)
+        {
+            base.PostInitialize(runningContext, configurator);
+
+            EntityField linkedField = EntityField?.LinkedField;
+            if (linkedField != null && Parent.Fields.TryGetByEntityItem(linkedField.Name, out Bfield linkedBfield))
+            {
+                LinkedBfield = linkedBfield as AbstractDateTimeOffsetLowBfield;
             }
         }
 
@@ -216,17 +232,17 @@ namespace Ea.Data
         /// <returns></returns>
         protected override string InnerFormat(IRunningContext runningContext, object value, string formatString)
         {
-            DateTime dateTime = (DateTime)value;
-            if (!DateTimeUtil.IsActual(dateTime))
+            if (!EntityField.DataType.IsActual(value))
             {
                 return String.Empty;
             }
+
+            DateTime dateTime = (DateTime)value;
             if (!string.IsNullOrEmpty(formatString))
             {
                 return dateTime.ToString(formatString);
             }
-            string result = Formatter.DateTime(DateTimeUtil.ChangeTime(dateTime, FixedTime), EditingPrecise);
-            return IsUtc ? $"{result}Z" : result;
+            return Formatter.DateTime(DateTimeUtil.ChangeTime(dateTime, FixedTime), EditingPrecise);
         }
 
         /// <summary>
@@ -247,9 +263,9 @@ namespace Ea.Data
         /// <returns></returns>
         public Expression CreateRangeCondition(DateTime start, DateTime end)
         {
-            if (start > DateTimeUtil.MinValue)
+            if (start > DateTimeType.Default.MinValue)
             {
-                if (end < DateTimeUtil.MaxValue)
+                if (end < DateTimeType.Default.MaxValue)
                 {
                     return new AndExpression(VariableExpression.Ge(EntityFieldName, start), VariableExpression.Le(EntityFieldName, end));
                 }
@@ -260,7 +276,7 @@ namespace Ea.Data
             }
             else
             {
-                if (end < DateTimeUtil.MaxValue)
+                if (end < DateTimeType.Default.MaxValue)
                 {
                     return VariableExpression.Le(EntityFieldName, end);
                 }

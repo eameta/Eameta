@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -38,19 +38,19 @@ namespace Ea.Web
         /// <param name="runningContext"></param>
         /// <param name="culture"></param>
         /// <returns></returns>
-        public JsonDictionary Create(IRunningContext runningContext, CultureInfo culture)
+        public JsonObject Create(IRunningContext runningContext, CultureInfo culture)
         {
             Kernel kernel = runningContext.Kernel;
-            JsonDictionary root = new JsonDictionary();
-            root.Add("ADD", kernel.Resource.GetString(UsualText.Add))
-                .Add("CANCEL", kernel.Resource.GetString(UsualText.Cancel))
-                .Add("CONFIRM_PLEASE", kernel.Resource.GetString(UsualText.ConfirmPlease))
-                .Add("DELETE", kernel.Resource.GetString(UsualText.Delete))
-                .Add("MESSAGE", kernel.Resource.GetString(UsualText.Message))
-                .Add("N_ITEMS", kernel.Resource.GetString(UsualTextTemplate.Items))
-                .Add("OK", kernel.Resource.GetString(UsualText.Ok))
-                .Add("REORDER", kernel.Resource.GetString(UsualText.Reorder))
-                .Add("SELECT_IT", kernel.Resource.GetString(UsualText.SelectIt));
+            JsonObject root = new JsonObject();
+            root.AddValue("ADD", kernel.Resource.GetString(UsualText.Add))
+                .AddValue("CANCEL", kernel.Resource.GetString(UsualText.Cancel))
+                .AddValue("CONFIRM_PLEASE", kernel.Resource.GetString(UsualText.ConfirmPlease))
+                .AddValue("DELETE", kernel.Resource.GetString(UsualText.Delete))
+                .AddValue("MESSAGE", kernel.Resource.GetString(UsualText.Message))
+                .AddValue("N_ITEMS", kernel.Resource.GetString(UsualTextTemplate.Items))
+                .AddValue("OK", kernel.Resource.GetString(UsualText.Ok))
+                .AddValue("REORDER", kernel.Resource.GetString(UsualText.Reorder))
+                .AddValue("SELECT_IT", kernel.Resource.GetString(UsualText.SelectIt));
             return root;
         }
     }

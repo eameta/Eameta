@@ -21,7 +21,7 @@ Ea.Data.ExpressionEvents = function () {
     @param value {Object} 表达式估值后值（布尔和文本）
     */
     this.invoke = function (value) {
-        //Ea.log(listeners);
+        //log.debug(listeners);
         $.each(listeners, function (i, listener) {
             listener(value);
         });

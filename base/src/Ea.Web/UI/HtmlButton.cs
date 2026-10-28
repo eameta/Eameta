@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,13 +9,14 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Globalization;
+using Ea.Web.Authentication;
+using Ea.Web.Responsive;
+using Ea.Xml;
 using System;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Ea.Globalization;
-using Ea.Web.Responsive;
-using Ea.Xml;
 
 namespace Ea.Web.UI
 {
@@ -49,8 +50,9 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »Ø·¢ºó¶¯×÷
+        /// å›å‘ååŠ¨ä½œ
         /// </summary>
+        [PropertyDesigner(InstantSaving = true)]
         [XmlIgnoreValue(ButtonFollowupAction.Inherit)]
         public virtual ButtonFollowupAction FollowupAction
         {
@@ -59,7 +61,7 @@ namespace Ea.Web.UI
         } = ButtonFollowupAction.Inherit;
 
         /// <summary>
-        /// ÉèÖÃ»Ø·¢ºó¶¯×÷£¨¿ì½İ·½·¨£©
+        /// è®¾ç½®å›å‘ååŠ¨ä½œï¼ˆå¿«æ·æ–¹æ³•ï¼‰
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -70,7 +72,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// »Ø·¢Ê±´«µİµÄ²ÎÊı
+        /// å›å‘æ—¶ä¼ é€’çš„å‚æ•°
         /// </summary>
         [XmlIgnore]
         public virtual string Argument
@@ -80,7 +82,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// È·ÈÏÌáÊ¾ĞÅÏ¢
+        /// ç¡®è®¤æç¤ºä¿¡æ¯
         /// </summary>
         public virtual AbstractText ConfirmMessage
         {
@@ -89,7 +91,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÉèÖÃÈ·ÈÏÌáÊ¾ĞÅÏ¢
+        /// è®¾ç½®ç¡®è®¤æç¤ºä¿¡æ¯
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -100,8 +102,9 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¿Ø¼şÌø×ª
+        /// æ§ä»¶è·³è½¬
         /// </summary>
+        [PropertyDesigner(IgnoreDynamicPredict = typeof(IgnoreDynamicJumps))]
         public ResponderJumps Jumps
         {
             get { return jumps ??= new ResponderJumps() { Parent = this, PropertyName = nameof(Jumps) }; }
@@ -116,7 +119,18 @@ namespace Ea.Web.UI
             }
         }
 
-        #region IPostBackEventHandler ³ÉÔ±
+        /// <summary>
+        /// è·³è½¬å‰ä¿å­˜å†å²
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        [PropertyDesigner(IgnoreDynamicPredict = typeof(IgnoreDynamicJumps))]
+        public bool JumpingHistory
+        {
+            get;
+            set;
+        }
+        
+        #region IPostBackEventHandler æˆå‘˜
 
         async Task IPostBackEventHandler.RaisePostBackEvent(string eventArgument)
         {
@@ -130,7 +144,7 @@ namespace Ea.Web.UI
         #endregion
 
         /// <summary>
-        /// Ìá½»ÊÂ¼ş£¨·şÎñÆ÷¶Ë£©£¨Ö»¸ø´¿Í¬²½Âß¼­ÓÃ£©
+        /// æäº¤äº‹ä»¶ï¼ˆæœåŠ¡å™¨ç«¯ï¼‰ï¼ˆåªç»™çº¯åŒæ­¥é€»è¾‘ç”¨ï¼‰
         /// </summary>
         public event Action<object, ButtonEventArgs> Submit
         {
@@ -141,7 +155,7 @@ namespace Ea.Web.UI
         private event Action<object, ButtonEventArgs> submitSync;
 
         /// <summary>
-        /// Ìá½»ÊÂ¼ş£¨·şÎñÆ÷¶Ë£©£¨ÓĞawait±ØĞëÓÃÕâ¸ö£©
+        /// æäº¤äº‹ä»¶ï¼ˆæœåŠ¡å™¨ç«¯ï¼‰ï¼ˆæœ‰awaitå¿…é¡»ç”¨è¿™ä¸ªï¼‰
         /// </summary>
         public event Func<object, ButtonEventArgs, Task> SubmitAsync;
 
@@ -158,7 +172,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// Ôö¼ÓÒì²½Ìá½»ÊÂ¼ş
+        /// å¢åŠ å¼‚æ­¥æäº¤äº‹ä»¶
         /// </summary>
         public HtmlButton AddSubmitAsync(Func<object, ButtonEventArgs, Task> handler)
         {
@@ -196,8 +210,8 @@ namespace Ea.Web.UI
         {
             try
             {
-                // È·±£Êı¾İÉÏÏÂÎÄÒÑ¾­Æô¶¯£¬±ÜÃâÔÚÖ´ĞĞ»Ø·¢ÊÂ¼ş¶¯×÷Ê±²ÅÆô¶¯Êı¾İÉÏÏÂÎÄ³õÊ¼»¯¶¯×÷£¬µ¼ÖÂ³åÍ»
-                // Èç£ºÊı¾İÉÏÏÂÎÄÖĞµÄDataIslandBatcherºÍ»Ø·¢ÊÂ¼şÖĞµÄDataIslandBatcherÇ¶Ì×³åÍ»¡£
+                // ç¡®ä¿æ•°æ®ä¸Šä¸‹æ–‡å·²ç»å¯åŠ¨ï¼Œé¿å…åœ¨æ‰§è¡Œå›å‘äº‹ä»¶åŠ¨ä½œæ—¶æ‰å¯åŠ¨æ•°æ®ä¸Šä¸‹æ–‡åˆå§‹åŒ–åŠ¨ä½œï¼Œå¯¼è‡´å†²çª
+                // å¦‚ï¼šæ•°æ®ä¸Šä¸‹æ–‡ä¸­çš„DataIslandBatcherå’Œå›å‘äº‹ä»¶ä¸­çš„DataIslandBatcheråµŒå¥—å†²çªã€‚
                 _ = DataContext;
                 submitSync?.Invoke(this, new ButtonEventArgs(eventArgument));
                 if (SubmitAsync != null)
@@ -211,30 +225,30 @@ namespace Ea.Web.UI
                 ValidatingException validatingException;
                 if (ValidatingException.TryFind(ex, out validatingException))
                 {
-                    // ×¢²áÑéÖ¤Òì³£
+                    // æ³¨å†ŒéªŒè¯å¼‚å¸¸
                     ValidatingExceptionManager.Register(validatingException);
                     if (Kernel.Properties.ConfigurationSection.Debug)
                     {
-                        Logger.Debug("Êı¾İÑéÖ¤Ê§°Ü", ex);
-                        ShowToast("Êı¾İÑéÖ¤Ê§°Ü£º" + EaException.Brief(validatingException));
+                        Logger.Debug("æ•°æ®éªŒè¯å¤±è´¥", ex);
+                        ShowToast("æ•°æ®éªŒè¯å¤±è´¥ï¼š" + EaException.Brief(validatingException));
                     }
                     else
                     {
-                        ShowToast("Êı¾İÑéÖ¤Ê§°Ü£º" + validatingException.Message);
+                        ShowToast("æ•°æ®éªŒè¯å¤±è´¥ï¼š" + validatingException.Message);
                     }
                     return;
                 }
                 else
                 {
-                    Logger.Error("Ö´ĞĞ·¢Éú´íÎó", ex);
-                    ShowAlertHtml(WebUtil.WrapCode(EaException.MessageAndStack(ex)), "Ö´ĞĞ·¢Éú´íÎó");
-                    // ·¢ÉúÒì³£ºó£¬ÁôÔÚÔ­Ò³Ãæ£¬ÏÔÊ¾Òì³£ĞÅÏ¢
+                    Logger.Error("æ‰§è¡Œå‘ç”Ÿé”™è¯¯", ex);
+                    ShowAlertHtml(WebUtil.WrapCode(EaException.MessageAndStack(ex)), "æ‰§è¡Œå‘ç”Ÿé”™è¯¯");
+                    // å‘ç”Ÿå¼‚å¸¸åï¼Œç•™åœ¨åŸé¡µé¢ï¼Œæ˜¾ç¤ºå¼‚å¸¸ä¿¡æ¯
                     return;
                 }
             }
 
             ButtonFollowupAction actualFollowupAction = GetAfterAction();
-            // ÓĞÄ£Ì¬´°¿Ú±êÖ¾Ê±£¬ÓÅÏÈÊ¹ÓÃÄ£Ì¬´°¿Ú´«ÈëµÄ°´Å¥ºóĞø¶¯×÷¡£
+            // æœ‰æ¨¡æ€çª—å£æ ‡å¿—æ—¶ï¼Œä¼˜å…ˆä½¿ç”¨æ¨¡æ€çª—å£ä¼ å…¥çš„æŒ‰é’®åç»­åŠ¨ä½œã€‚
             if (ModalFlag)
             {
                 ModalOptions.InternalProcess(this, actualFollowupAction);
@@ -258,11 +272,11 @@ namespace Ea.Web.UI
                 case ButtonFollowupAction.None:
                     return;
 
-                case ButtonFollowupAction.Jump: // Ìø×ªµ½ÆäËüÒ³Ãæ
+                case ButtonFollowupAction.Jump: // è·³è½¬åˆ°å…¶å®ƒé¡µé¢
                     UrlBuilder jumpUrl = Jumps.Evaluate(RunningContext, CreateExpressionContext());
                     if (jumpUrl != null)
                     {
-                        HttpContext.WriteJson4Redirect(jumpUrl.ToAbsoluteUrl(RunningContext, Request));
+                        HttpContext.WriteJson4Redirect(jumpUrl.ToAbsoluteUrl(RunningContext, Request), history: JumpingHistory);
                     }
                     return;
 
@@ -306,7 +320,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÔÚ¶¥´°¿ÚÏÔÊ¾ÌáÊ¾¿ò
+        /// åœ¨é¡¶çª—å£æ˜¾ç¤ºæç¤ºæ¡†
         /// </summary>
         [XmlIgnore]
         public virtual bool ShowAlertOnTop
@@ -316,7 +330,7 @@ namespace Ea.Web.UI
         } = false;
 
         /// <summary>
-        /// »Ø·¢ÊÂ¼ş´¦Àíºóµ÷ÓÃ
+        /// å›å‘äº‹ä»¶å¤„ç†åè°ƒç”¨
         /// </summary>
         /// <param name="eventArgument"></param>
         protected virtual void OnPostBackEventRaised(string eventArgument)
@@ -331,13 +345,13 @@ namespace Ea.Web.UI
         {
             if (FollowupAction == ButtonFollowupAction.Inherit)
             {
-                // ÕâÀïÓ¦»ñÈ¡ÉÏ¼¶µÄ°´Å¥¶¯×÷
+                // è¿™é‡Œåº”è·å–ä¸Šçº§çš„æŒ‰é’®åŠ¨ä½œ
                 return ButtonFollowupAction.Return;
             }
             return FollowupAction;
         }
 
-        #region °ïÖú·½·¨
+        #region å¸®åŠ©æ–¹æ³•
 
         /// <summary>
         /// 
@@ -380,5 +394,26 @@ namespace Ea.Web.UI
         }
 
         #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private sealed class IgnoreDynamicJumps : IControlPropertyIgnoreDynamicPredict
+        {
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="runningContext"></param>
+            /// <param name="controlAnatomy"></param>
+            /// <param name="propertyAnatomy"></param>
+            /// <param name="instance"></param>
+            /// <param name="propertyValue"></param>
+            /// <returns></returns>
+            bool IControlPropertyIgnoreDynamicPredict.Predict(IRunningContext runningContext, ControlAnatomy controlAnatomy, ControlValuePropertyAnatomy propertyAnatomy, Control instance, object propertyValue)
+            {
+                HtmlButton button = (HtmlButton)instance;
+                return button.FollowupAction != ButtonFollowupAction.Jump;
+            }
+        }
     }
 }

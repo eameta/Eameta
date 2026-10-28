@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -224,8 +224,8 @@ namespace Ea.Logging.Log4Net
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, GetProperty(properties, CommonPersistence.FIELD_PROCESS_ID, 0));
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, GetProperty(properties, CommonPersistence.FIELD_KERNEL_ID, 0L));
                         AbstractSqliteLogPersistence.SetValue(command, LogPersistence.FIELD_THREAD_RUN_ID, GetProperty(properties, LogPersistence.FIELD_THREAD_RUN_ID, 0L));
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, GetProperty(properties, CommonPersistence.FIELD_TRACE_ID, Comb.Empty));
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, GetProperty(properties, CommonPersistence.FIELD_SPAN_ID, 0L));
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, GetProperty(properties, CommonPersistence.PROPERTY_TRACE_ID, Comb.Empty));
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, GetProperty(properties, CommonPersistence.PROPERTY_SPAN_ID, 0L));
                         AbstractSqliteLogPersistence.SetValue(command, LogPersistence.FIELD_IP_ADDRESS, GetProperty(properties, LogPersistence.FIELD_IP_ADDRESS, String.Empty));
                         AbstractSqliteLogPersistence.SetValue(command, LogPersistence.FIELD_HTTP_STATUS_CODE, GetProperty(properties, LogPersistence.FIELD_HTTP_STATUS_CODE, 0));
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, GetProperty(properties, CommonPersistence.FIELD_IDENTITY_ID, Comb.Empty));
@@ -331,7 +331,14 @@ namespace Ea.Logging.Log4Net
         {
             if (properties.Contains(name))
             {
-                return (T)properties[name];
+                try
+                {
+                    return (T)properties[name];
+                }
+                catch
+                {
+                    return @default;
+                }
             }
             else
             {
@@ -407,8 +414,8 @@ namespace Ea.Logging.Log4Net
 
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, properties[CommonPersistence.FIELD_PROCESS_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, properties[CommonPersistence.FIELD_KERNEL_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.FIELD_TRACE_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.FIELD_SPAN_ID], 0L);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.PROPERTY_TRACE_ID], Comb.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.PROPERTY_SPAN_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, RequestPersistence.FIELD_IP_ADDRESS, properties[RequestPersistence.FIELD_IP_ADDRESS], String.Empty);
                         AbstractSqliteLogPersistence.SetValue(command, RequestPersistence.FIELD_HTTP_STATUS_CODE, properties[RequestPersistence.FIELD_HTTP_STATUS_CODE], 0);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, properties[CommonPersistence.FIELD_IDENTITY_ID], Comb.Empty);
@@ -526,8 +533,8 @@ namespace Ea.Logging.Log4Net
 
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, properties[CommonPersistence.FIELD_PROCESS_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, properties[CommonPersistence.FIELD_KERNEL_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.FIELD_TRACE_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.FIELD_SPAN_ID], 0L);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.PROPERTY_TRACE_ID], Comb.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.PROPERTY_SPAN_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, properties[CommonPersistence.FIELD_IDENTITY_ID], Comb.Empty);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_USER_KEY, properties[CommonPersistence.FIELD_USER_KEY], String.Empty);
 
@@ -628,8 +635,8 @@ namespace Ea.Logging.Log4Net
 
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, properties[CommonPersistence.FIELD_PROCESS_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, properties[CommonPersistence.FIELD_KERNEL_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.FIELD_TRACE_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.FIELD_SPAN_ID], 0L);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.PROPERTY_TRACE_ID], Comb.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.PROPERTY_SPAN_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, properties[CommonPersistence.FIELD_IDENTITY_ID], Comb.Empty);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_USER_KEY, properties[CommonPersistence.FIELD_USER_KEY], String.Empty);
 
@@ -727,8 +734,8 @@ namespace Ea.Logging.Log4Net
 
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, properties[CommonPersistence.FIELD_PROCESS_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, properties[CommonPersistence.FIELD_KERNEL_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.FIELD_TRACE_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.FIELD_SPAN_ID], 0L);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.PROPERTY_TRACE_ID], Comb.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.PROPERTY_SPAN_ID], 0L);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, properties[CommonPersistence.FIELD_IDENTITY_ID], Comb.Empty);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_USER_KEY, properties[CommonPersistence.FIELD_USER_KEY], String.Empty);
 

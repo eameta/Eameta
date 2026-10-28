@@ -33,6 +33,16 @@
     .ea-mdi-card-decks .ea-mdi-card:hover {
         box-shadow: #3366bb 0px 0px 8px 0px;
     }
+
+    /* 平铺模式下当前激活窗口的卡片 */
+    .ea-mdi-card-decks .ea-mdi-card.ea-mdi-card-active {
+        border-color: #3366bb;
+        box-shadow: #3366bb 0px 0px 8px 0px;
+    }
+
+    .ea-mdi-card-decks .ea-mdi-card.ea-mdi-card-active .ea-mdi-card-header {
+        background-color: rgba(51,102,187,.1);
+    }
 /* 卡片头 */
 .ea-mdi-card-header {
     display: none;
@@ -58,7 +68,7 @@
     position: -webkit-sticky;
     position: sticky;
     top: 0;
-    z-index: 1020;
+    z-index: 990;
     padding: 0 0 0 2rem;
     margin: 0 -2rem 0 -2rem;
 }

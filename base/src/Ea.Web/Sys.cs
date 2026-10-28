@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -134,7 +134,7 @@ public sealed class Sys: AbstractPageControl
         panel.CreateFormContent(new HtmlText(Formatter.MemorySize(Environment.WorkingSet)));
 
         panel.CreateFormTitle("执行目录");
-        panel.CreateFormContent(new HtmlText(Util.GetConfigDirectory()));
+        panel.CreateFormContent(new HtmlText(Util.GetBaseDirectory()));
 
         panel.CreateFormTitle("当前用户");
         panel.CreateFormContent(new HtmlText().AddDataBinding(delegate (DataContext dataContext, Control control)
@@ -151,7 +151,7 @@ public sealed class Sys: AbstractPageControl
         panel.CreateFormTitle("当前请求IP");
         panel.CreateFormContent(new HtmlText().AddDataBinding(delegate (DataContext dataContext, Control control)
         {
-            control.As<HtmlText>().Value = control.Request.Client.Ip.ToString();
+            control.As<HtmlText>().Value = control.Request.Ip.ToString();
         }));
 
         panel.CreateFormTitle("当前请求路径");
@@ -183,7 +183,7 @@ public sealed class Sys: AbstractPageControl
         panel.CreateFormContent(new HtmlText(Kernel.Version.ToString() + (Kernel.IsDebugBuild ? " (debug)" : String.Empty)));
 
         panel.CreateFormTitle("运行目录");
-        panel.CreateFormContent(new HtmlText(Path.GetRelativePath(Util.GetConfigDirectory(), Kernel.Properties.ConfigurationSection.GetRunDirectoryFullPath())));
+        panel.CreateFormContent(new HtmlText(Path.GetRelativePath(Util.GetBaseDirectory(), Kernel.Properties.ConfigurationSection.GetRunDirectoryFullPath())));
 
         panel.CreateFormTitleTop("插件目录");
         HtmlDiv addinDictionaries;
@@ -193,7 +193,7 @@ public sealed class Sys: AbstractPageControl
             StringBuilder builder = new StringBuilder();
             foreach (AddinSourceProperty source in Kernel.Properties.ConfigurationSection.AddinSources)
             {
-                builder.AppendFormat("<div>{0}</div>", Path.GetRelativePath(Util.GetConfigDirectory(), source.Directory)).AppendLine();
+                builder.AppendFormat("<div>{0}</div>", Path.GetRelativePath(Util.GetBaseDirectory(), source.GetDirectoryFullPath())).AppendLine();
             }
             control.As<HtmlDiv>().SetHtmlContent(builder.ToString());
         });

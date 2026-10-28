@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -125,6 +125,16 @@ namespace Ea.Data.Expressive
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="index"></param>
+        /// <returns></returns>
+        public JoinSegment this[int index]
+        {
+            get { return segments[index]; }
+        }
+
+        /// <summary>
         /// 是否负向关系(只要有一个片段为负向，此序列即为负向)
         /// </summary>
         public bool IsNegative
@@ -187,7 +197,7 @@ namespace Ea.Data.Expressive
         /// </summary>
         public JoinSegment Last
         {
-            get { return segments.Count > 0 ? segments[segments.Count - 1] : null; }
+            get { return segments.Count > 0 ? segments[^1] : null; }
         }
 
         /// <summary>

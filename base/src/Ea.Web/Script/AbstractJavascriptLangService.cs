@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -106,7 +106,7 @@ namespace Ea.Web.Script
 
             // 元数据型常量
             builder.Line().Append(Write(hasher, "var " + VariableName + " = "));
-            string json = Combine(runningContext, GetProviders(runningContext), culture, interceptLogger).ToString();
+            string json = Combine(runningContext, GetProviders(runningContext), culture, interceptLogger).ToJsonString();
             builder.Append(Write(hasher, json)).Semicolon();
 
             string content = builder.ToString();
@@ -128,9 +128,9 @@ namespace Ea.Web.Script
         /// <param name="culture"></param>
         /// <param name="logger"></param>
         /// <returns></returns>
-        protected static JsonDictionary Combine(IRunningContext runningContext, IEnumerable<IJavascriptLangProvider> providers, CultureInfo culture, ILogger logger)
+        protected static JsonObject Combine(IRunningContext runningContext, IEnumerable<IJavascriptLangProvider> providers, CultureInfo culture, ILogger logger)
         {
-            JsonDictionary root = new JsonDictionary();
+            JsonObject root = new JsonObject();
             foreach (IJavascriptLangProvider provider in providers)
             {
                 try
@@ -141,19 +141,19 @@ namespace Ea.Web.Script
                         //requires.AddRange(serviceTypes);
                     }
 
-                    JsonDictionary currentRoot = root;
+                    JsonObject currentRoot = root;
                     foreach (string name in provider.Names)
                     {
-                        JsonDictionary jsonDictionary;
+                        JsonObject jsonDictionary;
                         if (!currentRoot.TryGet(name, out jsonDictionary))
                         {
-                            jsonDictionary = new JsonDictionary();
+                            jsonDictionary = new JsonObject();
                             currentRoot.Add(name, jsonDictionary);
                         }
                         currentRoot = jsonDictionary;
                     }
 
-                    foreach (KeyValuePair<string, JsonObject> item in provider.Create(runningContext, culture))
+                    foreach (KeyValuePair<string, JsonNode> item in provider.Create(runningContext, culture))
                     {
                         currentRoot.Add(item.Key, item.Value);
                     }

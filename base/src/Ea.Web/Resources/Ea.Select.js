@@ -1,4 +1,4 @@
-﻿/**
+/**
  * select控件工具类
  */
 Ea.Select = {
@@ -76,7 +76,7 @@ Ea.Select = {
      * @param {any} items
      */
     addIdTokens: function (select, items) {
-        var fn = Ea.Select.add;
+        let fn = Ea.Select.add;
         $.each(items, function (i, item) {
             if (item.TokenHtml) {
                 fn(select, item.Token, item.Id || item.IntId, { 'data-content': item.TokenHtml });
@@ -87,11 +87,26 @@ Ea.Select = {
     },
 
     /**
+     * 获取指定值的选项，没有则返回null
+     * @param {any} select
+     * @param {any} value
+     */
+    getOption: function (select, value) {
+        let result = null;
+        $.each(select.get(0).options, function () {
+            if (this.value === value) {
+                result = this;
+            }
+        });
+        return result;
+    },
+
+    /**
      * 获取所有已选中项
      * @param {any} select
      */
     getSelected: function (select) {
-        var selectedOptions = [];
+        let selectedOptions = [];
         $.each(select.get(0).options, function (i, option) {
             if (option.selected) selectedOptions.push(option);
         });
@@ -103,7 +118,7 @@ Ea.Select = {
      * @param {any} select
      */
     getValues: function (select) {
-        var values = [];
+        let values = [];
         $.each(select.get(0).options, function () {
             values.push(this.value||'');
         });
@@ -116,13 +131,13 @@ Ea.Select = {
      * @param {any} upOrDown
      */
     move: function (select, upOrDown) {
-        var option_ordinals = [],
+        let option_ordinals = [],
             offset = upOrDown ? -1.5 : 1.5;
-        var selectOptions = select.get(0).options,
+        let selectOptions = select.get(0).options,
             max = selectOptions.length + 1;
-        var isBreak = false;
+        let isBreak = false;
         // 连续的选中项为同一组，序号相同
-        var isContinuous = false,
+        let isContinuous = false,
             ordinal = 0;
         $.each(select.get(0).options, function (i, option) {
             if (option.selected) {
@@ -130,7 +145,7 @@ Ea.Select = {
                     ordinal++;
                     isContinuous = true;
                 }
-                var newOrdinal = ordinal + offset;
+                let newOrdinal = ordinal + offset;
                 if (newOrdinal > 0 && newOrdinal < max) {
                     option_ordinals.push([option, newOrdinal]);
                 } else {

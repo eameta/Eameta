@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -28,6 +28,11 @@ namespace Ea.Web
         /// 
         /// </summary>
         public const string CONTENT_TYPE_JSON = "application/json";
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public const string CONTENT_TYPE_HTML = "text/html";
 
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
@@ -224,10 +229,10 @@ namespace Ea.Web
             return Responder.GetExtension(RunningContext).ExpressionResource;
         }
 
-        #region ¶ÁÈ¡ÊäÈë
+        #region è¯»å–è¾“å…¥
 
         /// <summary>
-        /// ¶ÁÈ¡PostÌá½»µÄJson¸ñÊ½µÄÄÚÈİ£¬²¢·´ĞòÁĞ»¯ÎªÖ¸¶¨¶ÔÏó
+        /// è¯»å–Postæäº¤çš„Jsonæ ¼å¼çš„å†…å®¹ï¼Œå¹¶ååºåˆ—åŒ–ä¸ºæŒ‡å®šå¯¹è±¡
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
@@ -235,23 +240,23 @@ namespace Ea.Web
         {
             Stream stream = Request.Body;
             stream.Seek(0, SeekOrigin.Begin);
-            return JsonUtil.Deserialize<T>(Kernel, JsonObject.Deserialize(stream).As<JsonDictionary>());
+            return JsonUtil.Deserialize<T>(Kernel, JsonNode.Deserialize(stream).AsObject());
         }
 
         /// <summary>
-        /// ¶ÁÈ¡PostÌá½»µÄJson¸ñÊ½µÄÄÚÈİ
+        /// è¯»å–Postæäº¤çš„Jsonæ ¼å¼çš„å†…å®¹
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
-        protected T ReadPostJsonInput<T>() where T : JsonObject
+        protected T ReadPostJsonInput<T>() where T : JsonNode
         {
             Stream stream = Request.Body;
             stream.Seek(0, SeekOrigin.Begin);
-            return (T) JsonObject.Deserialize(stream);
+            return (T) JsonNode.Deserialize(stream);
         }
 
         /// <summary>
-        /// ¶ÁÈ¡PostÌá½»µÄXML¸ñÊ½µÄÄÚÈİ
+        /// è¯»å–Postæäº¤çš„XMLæ ¼å¼çš„å†…å®¹
         /// </summary>
         /// <returns></returns>
         protected XmlDocument ReadPostXmlInput()
@@ -265,7 +270,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ¶ÁÈ¡PostÌá½»µÄÄÚÈİ
+        /// è¯»å–Postæäº¤çš„å†…å®¹
         /// </summary>
         /// <returns></returns>
         protected string ReadPostInput()
@@ -279,7 +284,7 @@ namespace Ea.Web
         #endregion
 
         /// <summary>
-        /// ÆôÓÃETag£¬²¢±È½Ïµ±Ç°etagºÍÇëÇóµÄetag£¬Èç¹ûÏàµÈ£¬Ôò·µ»Ø304
+        /// å¯ç”¨ETagï¼Œå¹¶æ¯”è¾ƒå½“å‰etagå’Œè¯·æ±‚çš„etagï¼Œå¦‚æœç›¸ç­‰ï¼Œåˆ™è¿”å›304
         /// </summary>
         /// <param name="etag"></param>
         /// <returns></returns>
@@ -287,7 +292,7 @@ namespace Ea.Web
         {
             HttpResponse response = Response;
 
-            // ÆôÓÃ»º´æ
+            // å¯ç”¨ç¼“å­˜
             response.EnableCache(true);
             response.SetETag(etag);
             if (Request.GetETag() == etag)
@@ -300,7 +305,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ÆôÓÃETag£¬²¢±È½Ïµ±Ç°etagºÍÇëÇóµÄetag£¬Èç¹ûÏàµÈ£¬Ôò·µ»Ø304
+        /// å¯ç”¨ETagï¼Œå¹¶æ¯”è¾ƒå½“å‰etagå’Œè¯·æ±‚çš„etagï¼Œå¦‚æœç›¸ç­‰ï¼Œåˆ™è¿”å›304
         /// </summary>
         /// <param name="httpContext"></param>
         /// <param name="etag"></param>
@@ -309,7 +314,7 @@ namespace Ea.Web
         {
             HttpResponse response = httpContext.Response;
 
-            // ÆôÓÃ»º´æ
+            // å¯ç”¨ç¼“å­˜
             response.EnableCache(true);
             response.SetETag(etag);
             if (httpContext.Request.GetETag() == etag)
@@ -322,42 +327,40 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ·µ»Ø304£¨ÄÚÈİÃ»ÓĞĞŞ¸Ä£©
+        /// è¿”å›304ï¼ˆå†…å®¹æ²¡æœ‰ä¿®æ”¹ï¼‰
         /// </summary>
         protected void Return304()
         {
             HttpResponse response = Response;
             response.StatusCode = 304;
-            response.StatusDescription = "Not Modified";
             End();
         }
 
         /// <summary>
-        /// ·µ»Ø304£¨ÄÚÈİÃ»ÓĞĞŞ¸Ä£©
+        /// è¿”å›304ï¼ˆå†…å®¹æ²¡æœ‰ä¿®æ”¹ï¼‰
         /// </summary>
         /// <param name="httpContext"></param>
         protected static void Return304(HttpContext httpContext)
         {
             HttpResponse response = httpContext.Response;
             response.StatusCode = 304;
-            response.StatusDescription = "Not Modified";
             End(httpContext);
         }
 
         /// <summary>
-        /// ·µ»Ø404´íÎó£¨ÕÒ²»µ½×ÊÔ´£©
+        /// è¿”å›404é”™è¯¯ï¼ˆæ‰¾ä¸åˆ°èµ„æºï¼‰
         /// </summary>
         /// <param name="description"></param>
         protected void Return404(string description)
         {
             HttpResponse response = Response;
             response.StatusCode = 404;
-            response.StatusDescription = description ?? String.Empty;
+            response.Write(description);
             End();
         }
 
         /// <summary>
-        /// ·µ»Ø404´íÎó£¨ÕÒ²»µ½×ÊÔ´£©
+        /// è¿”å›404é”™è¯¯ï¼ˆæ‰¾ä¸åˆ°èµ„æºï¼‰
         /// </summary>
         /// <param name="httpContext"></param>
         /// <param name="description"></param>
@@ -365,12 +368,12 @@ namespace Ea.Web
         {
             HttpResponse response = httpContext.Response;
             response.StatusCode = 404;
-            response.StatusDescription = description ?? String.Empty;
+            response.Write(description);
             End(httpContext);
         }
 
         /// <summary>
-        /// Í£Ö¹
+        /// åœæ­¢
         /// </summary>
         protected void End()
         {
@@ -386,7 +389,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// Í£Ö¹
+        /// åœæ­¢
         /// </summary>
         /// <param name="httpContext"></param>
         protected static void End(HttpContext httpContext)
@@ -403,7 +406,7 @@ namespace Ea.Web
         }
 
         /// <summary>
-        /// ×¼±¸Êä³ö´¿ÎÄ±¾ÀàĞÍµÄÊı¾İ
+        /// å‡†å¤‡è¾“å‡ºçº¯æ–‡æœ¬ç±»å‹çš„æ•°æ®
         /// </summary>
         /// <param name="contentType"></param>
         /// <returns></returns>

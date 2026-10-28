@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -54,11 +54,11 @@ namespace Ea.Web.Expressive.Patterned
 
             JavascriptBuilder builder = new JavascriptBuilder()
                 .JQuery(valueInput).Append(".datepicker(")
-                .Append(new JsonDictionary()
-                    .Add("language", "zh-CN")
-                    .Add("todayBtn", true)
-                    .Add("autoclose", true)
-                    .Add("todayHighlight", true))
+                .Append(new JsonObject()
+                    .AddValue("language", "zh-CN")
+                    .AddValue("todayBtn", true)
+                    .AddValue("autoclose", true)
+                    .AddValue("todayHighlight", true))
                 .Append(");");
             Script.RegisterAfterJs(builder);
         }

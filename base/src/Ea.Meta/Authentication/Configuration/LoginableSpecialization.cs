@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -78,14 +78,27 @@ namespace Ea.Authentication.Configuration
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="loginableId"></param>
+        /// <param name="identity"></param>
         /// <returns></returns>
-        internal SystemRoles GetSystemRoles(Comb loginableId)
+        internal SystemRoles GetSystemRoles(Identity identity)
         {
             SystemRoles roles = SystemRoles.None;
 
-            LoginableSpecializationItem item;
-            if (Items.TryGet(loginableId, out item))
+            LoginableSpecializationItem item = null;
+
+            // 先按登录账号查找
+            if (!identity.LoginableId.IsEmpty)
+            {
+                Items.TryGet(identity.LoginableId, out item);
+            }
+            
+            // 继续按用户查找
+            if (item == null && !identity.UserKey.IsEmpty)
+            {
+                Items.TryGet(identity.UserKey, out item);
+            }
+
+            if (item != null)
             {
                 if (item.IsDesigners)
                 {

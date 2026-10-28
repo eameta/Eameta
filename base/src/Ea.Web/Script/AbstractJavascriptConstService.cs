@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -52,8 +52,8 @@ namespace Ea.Web.Script
         private string BuildContent(IRunningContext runningContext, HttpRequest httpRequest)
         {
             JavascriptBuilder builder = new JavascriptBuilder().Line().Append("var " + VariableName + " = ");
-            JsonDictionary json = Combine(runningContext, GetProviders(runningContext), httpRequest);
-            builder.Append(json.ToString()).Semicolon();
+            JsonObject json = Combine(runningContext, GetProviders(runningContext), httpRequest);
+            builder.Append(json.ToJsonString()).Semicolon();
             return builder.ToString();
         }
 
@@ -114,9 +114,9 @@ namespace Ea.Web.Script
         /// <param name="providers"></param>
         /// <param name="httpRequest"></param>
         /// <returns></returns>
-        protected static JsonDictionary Combine(IRunningContext runningContext, IEnumerable<IJavascriptConstantProvider> providers, HttpRequest httpRequest)
+        protected static JsonObject Combine(IRunningContext runningContext, IEnumerable<IJavascriptConstantProvider> providers, HttpRequest httpRequest)
         {
-            JsonDictionary root = new JsonDictionary();
+            JsonObject root = new JsonObject();
             foreach (IJavascriptConstantProvider provider in providers)
             {
                 try
@@ -127,19 +127,19 @@ namespace Ea.Web.Script
                         //requires.AddRange(serviceTypes);
                     }
 
-                    JsonDictionary currentRoot = root;
+                    JsonObject currentRoot = root;
                     foreach (string name in provider.Names)
                     {
-                        JsonDictionary jsonDictionary;
+                        JsonObject jsonDictionary;
                         if (!currentRoot.TryGet(name, out jsonDictionary))
                         {
-                            jsonDictionary = new JsonDictionary();
+                            jsonDictionary = new JsonObject();
                             currentRoot.Add(name, jsonDictionary);
                         }
                         currentRoot = jsonDictionary;
                     }
 
-                    foreach (KeyValuePair<string, JsonObject> item in provider.Create(runningContext, httpRequest))
+                    foreach (KeyValuePair<string, JsonNode> item in provider.Create(runningContext, httpRequest))
                     {
                         currentRoot.Add(item.Key, item.Value);
                     }

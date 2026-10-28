@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,7 @@
 using System;
 using System.Data;
 using System.Text;
+using System.Text.Json.Nodes;
 using System.Xml;
 using Ea.Data.Driver;
 using Ea.Data.Engine;
@@ -54,17 +55,17 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="xmlNode"></param>
-        public DatabaseConnectionString(XmlNode xmlNode)
+        /// <param name="jsonRoot"></param>
+        public DatabaseConnectionString(JsonObject jsonRoot)
         {
-            IsPlain = bool.Parse(XmlUtil.ReadAttr(xmlNode, nameof(IsPlain), bool.FalseString));
-            Plain = XmlUtil.ReadElementInnerText(xmlNode, nameof(Plain), null);
-            Protected = XmlUtil.ReadElementInnerText(xmlNode, nameof(Protected), null);
-            Iv = XmlUtil.ReadElementInnerText(xmlNode, nameof(Iv), null);
+            IsPlain = jsonRoot.ContainsKey(nameof(IsPlain)) ? jsonRoot[nameof(IsPlain)].GetValue<bool>() : true;
+            Plain = jsonRoot.ContainsKey(nameof(Plain)) ? jsonRoot[nameof(Plain)].GetValue<string>() : null;
+            Protected = jsonRoot.ContainsKey(nameof(Protected)) ? jsonRoot[nameof(Protected)].GetValue<string>() : null;
+            Iv = jsonRoot.ContainsKey(nameof(Iv)) ? jsonRoot[nameof(Iv)].GetValue<string>() : null;
         }
 
         /// <summary>
-        /// ´´½¨ÓÃÓÚµ÷ÊÔµÄÁ¬½Ó×Ö·û´®£¨¼´²»º¬ÃÜÂëÃô¸ĞĞÅÏ¢£©
+        /// åˆ›å»ºç”¨äºè°ƒè¯•çš„è¿æ¥å­—ç¬¦ä¸²ï¼ˆå³ä¸å«å¯†ç æ•æ„Ÿä¿¡æ¯ï¼‰
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -91,7 +92,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊÇ·ñ²ÉÓÃÖ±°×µÄÁ¬½Ó×Ö·û´®
+        /// æ˜¯å¦é‡‡ç”¨ç›´ç™½çš„è¿æ¥å­—ç¬¦ä¸²
         /// </summary>
         public bool IsPlain
         {
@@ -100,7 +101,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ö±°×µÄÁ¬½Ó×Ö·û´®
+        /// ç›´ç™½çš„è¿æ¥å­—ç¬¦ä¸²
         /// </summary>
         public string Plain
         {
@@ -109,7 +110,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¼ÓÃÜÁ¬½Ó×Ö·û´®
+        /// åŠ å¯†è¿æ¥å­—ç¬¦ä¸²
         /// </summary>
         public string Protected
         {
@@ -118,7 +119,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ¼ÓÃÜÏòÁ¿
+        /// åŠ å¯†å‘é‡
         /// </summary>
         public string Iv
         {
@@ -127,7 +128,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// µ±Ç°Ê¹ÓÃµÄÁ¬½Ó×Ö·û´®£¨ÊÊÓÃÓÚ·Ç¼ÓÃÜºÍ¼ÓÃÜÇé¿ö£©
+        /// å½“å‰ä½¿ç”¨çš„è¿æ¥å­—ç¬¦ä¸²ï¼ˆé€‚ç”¨äºéåŠ å¯†å’ŒåŠ å¯†æƒ…å†µï¼‰
         /// </summary>
         public string GetValue()
         {
@@ -147,7 +148,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// µ÷ÊÔĞÅÏ¢£¨¼´È¥µôÁËÃÜÂë²¿·ÖµÄÁ¬½Ó×Ö·û´®£©
+        /// è°ƒè¯•ä¿¡æ¯ï¼ˆå³å»æ‰äº†å¯†ç éƒ¨åˆ†çš„è¿æ¥å­—ç¬¦ä¸²ï¼‰
         /// </summary>
         public string GetDebug()
         {

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +18,8 @@ using Ea.Globalization;
 using Ea.Web.UI;
 using Ea.Xml;
 using Ea.Web.Nav;
+using Ea.Web.Responsive;
+using Ea.Authorization;
 
 namespace Ea.Web.Mold
 {
@@ -67,16 +69,25 @@ namespace Ea.Web.Mold
 
             IsShowClientId = true;
             AddAttribute(HtmlAttribute.Href, JsUtil.HREF_JS_VOID0);
+
             if (ResponderKey.IsEmpty)
             {
+                SetVisible(false);
+                return;
+            }
+
+            Responder responder = Responder.Get(RunningContext, ResponderKey);
+            if (!responder.CheckInternal(RunningContext, Principal.Current, true))
+            {
+                SetVisible(false);
                 return;
             }
 
             MdiControllerOptions mdiControllerOptions = DataContext.Get<MdiControllerOptions>();
 
-            JsonDictionary options = new JsonDictionary()
-                .Add("region", Comb.Empty.ToString())
-                .Add("method", MdiOpenMethod.ToString());
+            JsonObject options = new JsonObject()
+                .AddValue("region", Comb.Empty.ToString())
+                .AddValue("method", MdiOpenMethod.ToString());
 
             Attributes.Add(HtmlAttribute.Onclick, new JavascriptBuilder()
                 .Append(mdiControllerOptions.Center).Append(".open(")

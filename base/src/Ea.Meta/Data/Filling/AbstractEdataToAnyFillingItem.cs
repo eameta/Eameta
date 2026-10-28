@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,13 +9,14 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Ea.Data.Expressive;
 using Ea.Expressive;
 using Ea.Globalization;
+using Ea.Meta;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace Ea.Data.Filling
 {
@@ -372,5 +373,52 @@ namespace Ea.Data.Filling
                 BentityFilling.CollectValues(runningContext, expressionContext, SourceSourcePrefix, results);
             }
         }
+
+        #region 分析模型的依赖情况
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            // 与来源表强依赖（装填项未初始化时无法判定）
+            if (SourceBentity != null && (MetaUtil.IsSameKey(targetModel, SourceBentity) || MetaUtil.IsSameKey(targetModel, SourceBentity.Entity)))
+            {
+                return (MetaModelDependentLevel.Strong, this);
+            }
+
+            // 来源筛选条件、来源数量上限、来源排序中的字段引用属可断开依赖
+            var (level3, model3) = Max(
+                GetExpressionDependant(runningContext, targetModel, SourceQueryExpressionResource, SourceCondition),
+                GetExpressionDependant(runningContext, targetModel, SourceQueryExpressionResource, SourceUpperLimit));
+
+            if (SourceOrders != null)
+            {
+                foreach (Order order in SourceOrders)
+                {
+                    if (level3 == MetaModelDependentLevel.Breakable)
+                    {
+                        // 已判定为可断开依赖，无需继续分析
+                        break;
+                    }
+
+                    (level3, model3) = Max((level3, model3),
+                        GetExpressionDependant(runningContext, targetModel, SourceQueryExpressionResource, order.Expression));
+                }
+            }
+
+            return Max((level, model), (level3, model3));
+        }
+
+        #endregion
     }
 }

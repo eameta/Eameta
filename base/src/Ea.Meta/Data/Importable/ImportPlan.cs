@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -44,9 +44,13 @@ namespace Ea.Data.Importable
 
         private ImportPlanParameterItemCollection parameters;
         private ImportPlanSource source;
+        private ImportPlanFilling filling;
+        private ImportPlanAfterFilling afterFilling;
 
         private DataItemResource appendixDataItemResource;
         private DataItemResource targetDataItemResource;
+        private DataItemResource sheetNameDataItemResource;
+        private DataItemResource fileNameDataItemResource;
         private ExpressionResource expressionResource;
 
         /// <summary>
@@ -95,27 +99,27 @@ namespace Ea.Data.Importable
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        public bool SupportAdd
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public bool SupportModify
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
         /// 启用导入后装填
         /// </summary>
         public bool EnableAfterFilling
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 多工作簿（一个数据文件含多个工作簿，逐工作簿导入）
+        /// </summary>
+        public bool MultipleSheet
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 默认选中的工作簿名
+        /// </summary>
+        public string SelectedSheetName
         {
             get;
             set;
@@ -170,21 +174,35 @@ namespace Ea.Data.Importable
         }
 
         /// <summary>
-        /// 
+        /// 数据装填
         /// </summary>
-        public BentityFilling Filling
+        public ImportPlanFilling Filling
         {
-            get;
-            set;
+            get { return filling ??= new ImportPlanFilling() { Parent = this }; }
+            set
+            {
+                if (value != null)
+                {
+                    value.Parent = this;
+                }
+                filling = value;
+            }
         }
 
         /// <summary>
-        /// 
+        /// 导入后装填
         /// </summary>
-        public BentityFilling AfterFilling
+        public ImportPlanAfterFilling AfterFilling
         {
-            get;
-            set;
+            get { return afterFilling ??= new ImportPlanAfterFilling() { Parent = this }; }
+            set
+            {
+                if (value != null)
+                {
+                    value.Parent = this;
+                }
+                afterFilling = value;
+            }
         }
 
         /// <summary>
@@ -203,7 +221,7 @@ namespace Ea.Data.Importable
         {
             get;
             set;
-        }
+        } = true;
 
         /// <summary>
         /// 标题行偏移
@@ -261,24 +279,6 @@ namespace Ea.Data.Importable
         public override ExpressionResource ExpressionResource => expressionResource ?? base.ExpressionResource;
 
         /// <summary>
-        /// 准备表达式资源，数据装填中的表达式配置需要此方法，知道可以使用哪些资源
-        /// </summary>
-        /// <param name="resource"></param>
-        /// <returns></returns>
-        internal void ProcessExpressionResource(ExpressionResource resource)
-        {
-            /*
-            foreach (ImportPlanParameterItem parameterItem in Parameters)
-            {
-                resource.SpecialParameters.Add(parameterItem.CreateParameter());
-            }
-            foreach (ImportPlanSourceItem sourceItem in Source.Items)
-            {
-                sourceItem.AddParametersTo(resource.SpecialParameters);
-            }*/
-        }
-
-        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -292,6 +292,8 @@ namespace Ea.Data.Importable
             }
 
             targetDataItemResource = DataItemResource.Create<Edata>(false, Id, PARAM_SOURCE_IMPORTING).AddSpecs(TargetBizTable.ToSpecs());
+            sheetNameDataItemResource = DataItemResource.Create(typeof(string), false, Id, PARAM_SHEET_NAME);
+            fileNameDataItemResource = DataItemResource.Create(typeof(string), false, Id, PARAM_FILE_NAME);
             if (!String.IsNullOrEmpty(AppendixEntityName))
             {
                 Bentity bentity = runningContext.Service<IBentityService>().Get(AppendixEntityName);
@@ -299,9 +301,14 @@ namespace Ea.Data.Importable
             }
 
             Parameters.Initialize(runningContext);
+            Source.Initialize(runningContext);
 
             expressionResource = new ExpressionResource(base.ExpressionResource);
-            expressionResource.Providers.Add(new ImportPlanExpressionResourceProvider());
+            expressionResource.Providers.Add(new ImportPlanExpressionResourceProvider(runningContext, this));
+
+            // 数据装填与导入后装填（装填项要在宿主初始化时初始化，才能解析出目标字段）
+            Filling.EnsureInitialized(runningContext);
+            AfterFilling.EnsureInitialized(runningContext);
         }
 
         /// <summary>
@@ -319,6 +326,16 @@ namespace Ea.Data.Importable
 
             return ImportPlanSourceHandlerFactory.GetInstance(kernel).Contains(extension.ToLower());
         }
+
+        /// <summary>
+        /// 特殊参数 - 工作簿名
+        /// </summary>
+        public const string PARAM_SHEET_NAME = "SHEET_NAME";
+
+        /// <summary>
+        /// 特殊参数 - 文件名（不含扩展名）
+        /// </summary>
+        public const string PARAM_FILE_NAME = "FILE_NAME";
 
         /// <summary>
         /// 补充数据1
@@ -342,6 +359,8 @@ namespace Ea.Data.Importable
                 map.Add(appendixDataItemResource.GlobalName, appendixDataItemResource);
             }
             map.Add(targetDataItemResource.GlobalName, targetDataItemResource);
+            map.Add(sheetNameDataItemResource.GlobalName, sheetNameDataItemResource);
+            map.Add(fileNameDataItemResource.GlobalName, fileNameDataItemResource);
             foreach(ImportPlanParameterItem parameterItem in Parameters)
             {
                 map.Add(parameterItem.DataItemResource.GlobalName, parameterItem.DataItemResource);
@@ -349,8 +368,58 @@ namespace Ea.Data.Importable
             foreach(ImportPlanSourceItem sourceItem in Source.Items)
             {
                 map.Add(sourceItem.DataItemResource.GlobalName, sourceItem.DataItemResource);
+                if (sourceItem.IsDynamic)
+                {
+                    map.Add(sourceItem.DynamicTitleDataItemResource.GlobalName, sourceItem.DynamicTitleDataItemResource);
+                }
             }
             return map;
+        }
+
+        /// <summary>
+        /// 待导入数据的数据项资源
+        /// </summary>
+        internal DataItemResource TargetDataItemResource
+        {
+            get { return targetDataItemResource; }
+        }
+
+        /// <summary>
+        /// 补充数据的数据项资源
+        /// </summary>
+        internal DataItemResource AppendixDataItemResource
+        {
+            get { return appendixDataItemResource; }
+        }
+
+        /// <summary>
+        /// 将导入参数值注入表达式参数（表达式中的参数名使用数据项资源的全局名称）
+        /// </summary>
+        /// <param name="parameters"></param>
+        /// <param name="values">以参数名称（<see cref="ImportPlanParameterItem.ParameterName"/>）或特殊参数名称为键的参数值集合</param>
+        internal void SetParameterValues(ParameterAccessObject parameters, IDictionary<string, object> values)
+        {
+            if (values == null)
+            {
+                return;
+            }
+
+            foreach (ImportPlanParameterItem parameterItem in Parameters)
+            {
+                if (values.TryGetValue(parameterItem.ParameterName, out object value))
+                {
+                    parameterItem.SetParameterValue(parameters, value);
+                }
+            }
+
+            if (sheetNameDataItemResource != null && values.TryGetValue(PARAM_SHEET_NAME, out object sheetName))
+            {
+                parameters.Set(sheetNameDataItemResource.GlobalName, sheetName);
+            }
+            if (fileNameDataItemResource != null && values.TryGetValue(PARAM_FILE_NAME, out object fileName))
+            {
+                parameters.Set(fileNameDataItemResource.GlobalName, fileName);
+            }
         }
 
         #region 静态方法

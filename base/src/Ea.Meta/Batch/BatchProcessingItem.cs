@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using Ea.Data;
 using Ea.Data.Command;
+using Ea.Data.Primitive;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -43,10 +44,10 @@ public sealed class BatchProcessingItem
     internal BatchProcessingItem(BatchProcessingItemBentitySpec bentitySpec, Edata data)
     {
         Id = data.Id;
-        TaskId = data.GetComb(bentitySpec.TaskBfield.EntityFieldName);
+        BatchProcessingId = data.GetComb(bentitySpec.BatchProcessingBfield.EntityFieldName);
         Content = data.GetString(bentitySpec.ContentBfield.EntityFieldName);
-        Start = data.GetDateTime(bentitySpec.StartBfield.EntityFieldName);
-        End = data.GetDateTime(bentitySpec.EndBfield.EntityFieldName);
+        Start = data.GetDateTimeOffset(bentitySpec.StartBfield.EntityFieldName);
+        End = data.GetDateTimeOffset(bentitySpec.EndBfield.EntityFieldName);
         Timeconsuming = data.GetInt32(bentitySpec.TimeconsumingBfield.EntityFieldName);
         IsCompleted = data.GetBoolean(bentitySpec.IsCompletedBfield.EntityFieldName);
         IsError = data.GetBoolean(bentitySpec.IsErrorBfield.EntityFieldName);
@@ -66,7 +67,7 @@ public sealed class BatchProcessingItem
     /// <summary>
     /// 
     /// </summary>
-    public Comb TaskId
+    public Comb BatchProcessingId
     {
         get;set;
     }
@@ -98,18 +99,18 @@ public sealed class BatchProcessingItem
     /// <summary>
     /// 开始时间
     /// </summary>
-    public DateTime Start
+    public DateTimeOffset Start
     {
         get; set;
-    } = DateTimeUtil.MinValue;
+    } = DateTimeOffsetType.High.MaxValue;
 
     /// <summary>
     /// 结束时间
     /// </summary>
-    public DateTime End
+    public DateTimeOffset End
     {
         get; set;
-    } = DateTimeUtil.MinValue;
+    } = DateTimeOffsetType.High.MaxValue;
 
     /// <summary>
     /// 耗时(毫秒数)
@@ -173,7 +174,7 @@ public sealed class BatchProcessingItem
     /// <param name="data"></param>
     private void Fill(BatchProcessingItemBentitySpec spec, Edata data)
     {
-        data[spec.TaskBfield.EntityFieldName] = TaskId;
+        data[spec.BatchProcessingBfield.EntityFieldName] = BatchProcessingId;
         data[spec.ContentBfield.EntityFieldName] = Content;
         data[spec.StartBfield.EntityFieldName] = Start;
         data[spec.EndBfield.EntityFieldName] = End;

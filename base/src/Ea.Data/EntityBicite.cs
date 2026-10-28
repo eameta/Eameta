@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -202,10 +202,10 @@ namespace Ea.Data
             Items.InternalInitialize(runningContext, entityConfigurator);
         }
 
-        #region ·ÖÎö±ê×¼±í´ïÊ½
+        #region åˆ†ææ ‡å‡†è¡¨è¾¾å¼
 
         /// <summary>
-        /// ·ÖÎö±ê×¼±í´ïÊ½
+        /// åˆ†ææ ‡å‡†è¡¨è¾¾å¼
         /// </summary>
         /// <param name="configurator"></param>
         /// <param name="resource"></param>
@@ -237,7 +237,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ±ê×¼µÄandÓÉÁ½¸öEq×é³É
+        /// æ ‡å‡†çš„andç”±ä¸¤ä¸ªEqç»„æˆ
         /// </summary>
         /// <param name="configurator"></param>
         /// <param name="resource"></param>
@@ -265,7 +265,7 @@ namespace Ea.Data
 
 
         /// <summary>
-        /// ±ê×¼µÄorÓÉÁ½¸öNe×é³É
+        /// æ ‡å‡†çš„orç”±ä¸¤ä¸ªNeç»„æˆ
         /// </summary>
         /// <param name="configurator"></param>
         /// <param name="resource"></param>
@@ -340,20 +340,20 @@ namespace Ea.Data
         /// <returns></returns>
         private static bool TryParseStandard(EntityConfigurator configurator, ExpressionResource resource, ref Expression leftVariable, ref Expression leftValue, ref Expression rightVariable, ref Expression rightValue)
         {
-            // ÀàĞÍ±ØĞëÏàÍ¬£¬Í¬Îª²éÑ¯Á¿»ò±äÊı
+            // ç±»å‹å¿…é¡»ç›¸åŒï¼ŒåŒä¸ºæŸ¥è¯¢é‡æˆ–å˜æ•°
             if (leftVariable.GetType() != rightVariable.GetType())
             {
                 return false;
             }
 
-            // ·ÖÎö³ö±í´ïÊ½µÄ±äÁ¿Ãû³Æ
+            // åˆ†æå‡ºè¡¨è¾¾å¼çš„å˜é‡åç§°
             VariableName leftVariableName, rightVariableName;
             if (!(VariableName.TryParse(leftVariable, out leftVariableName) && VariableName.TryParse(rightVariable, out rightVariableName)))
             {
                 return false;
             }
 
-            // Êı¾İÔ´ºÍ¹ØÏµÇ°×º±ØĞëÏàÍ¬
+            // æ•°æ®æºå’Œå…³ç³»å‰ç¼€å¿…é¡»ç›¸åŒ
             if (!(leftVariableName.SourcePrefix == rightVariableName.SourcePrefix && leftVariableName.JoinPrefix == rightVariableName.JoinPrefix))
             {
                 return false;
@@ -386,7 +386,88 @@ namespace Ea.Data
                 return false;
             }
 
-            // ÅĞ¶ÏÖµÀàĞÍ
+            // åˆ¤æ–­å€¼ç±»å‹
+            return true;
+        }
+
+        #endregion
+
+        #region åˆ†æEntitySnè¡¨è¾¾å¼
+
+        /// <summary>
+        /// åˆ†æEntitySnè¡¨è¾¾å¼
+        /// </summary>
+        /// <param name="configurator"></param>
+        /// <param name="resource"></param>
+        /// <param name="variable"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static bool ParseEntitySnStandard(EntityConfigurator configurator, ExpressionResource resource, Expression expression, out Expression variable, out Expression value)
+        {
+            if (expression is EqExpression eqExpression)
+            {
+                variable = eqExpression.Left;
+                value = eqExpression.Right;
+            }
+            else
+            {
+                variable = null;
+                value = null;
+                return false;
+            }
+
+            // 12
+            if (TryParseEntitySnStandard(configurator, resource, ref variable, ref value))
+            {
+                return true;
+            }
+
+            // 21
+            Util.Exchange(ref variable, ref value);
+            return TryParseEntitySnStandard(configurator, resource, ref variable, ref value);
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="configurator"></param>
+        /// <param name="resource"></param>
+        /// <param name="variable"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static bool TryParseEntitySnStandard(EntityConfigurator configurator, ExpressionResource resource, ref Expression variable, ref Expression value)
+        {
+            // åˆ†æå‡ºè¡¨è¾¾å¼çš„å˜é‡åç§°
+            VariableName variableName;
+            if (!VariableName.TryParse(variable, out variableName))
+            {
+                return false;
+            }
+
+            EntityField field = EntityVariable.GetField(configurator, resource, variableName);
+
+            if (field.DataType is not Int32Type)
+            {
+                return false;
+            }
+
+            EntityBicite bicite = null;
+            foreach (EntityBicite item in field.Parent.Bicites)
+            {
+                if (item.LocalTargetField == field)
+                {
+                    bicite = item;
+                    break;
+                }
+            }
+
+            if (bicite == null)
+            {
+                return false;
+            }
+
+            // åˆ¤æ–­å€¼ç±»å‹
             return true;
         }
 

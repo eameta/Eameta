@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -37,6 +37,7 @@ namespace Ea.Web.Authentication.Configuration
             HtmlDiv body = CreateBody(Controls);
 
             CreateBaseFieldset(body.Controls);
+            CreateDefaultPrincipalFieldset(body.Controls);
             CreateDesignAccessFieldset(body.Controls);
             CreateUserSpecializationFieldset(body.Controls);
         }
@@ -53,6 +54,20 @@ namespace Ea.Web.Authentication.Configuration
 
             fieldset.AddTitle(GetString(UsualText.BaseInfo));
             fieldset.Body.Add(new BaseInfoPanel());
+        }
+
+        /// <summary>
+        /// 缺省身份设置（来自指定IP的请求未登录时以免登录身份进入）
+        /// </summary>
+        /// <param name="container"></param>
+        private void CreateDefaultPrincipalFieldset(ControlCollection container)
+        {
+            HtmlFieldset fieldset = new HtmlFieldset();
+            container.Add(fieldset);
+            fieldset.AddCss(FieldsetCssName.Normal);
+
+            fieldset.AddTitle(GetPropertyString<AuthenticationConfiguration>(nameof(AuthenticationConfiguration.DefaultPrincipals)));
+            fieldset.Body.Add(new DefaultPrincipalPanel());
         }
 
         /// <summary>

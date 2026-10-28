@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,11 +25,13 @@ namespace Ea.Web.UI
         private readonly ControlAnatomy controlAnatomy;
         private readonly XmlProperty xmlProperty;
         private readonly Type designerDataType2;
+        private readonly Type designerDataType3;
         private readonly Type designerDeclaringType;
         private readonly object designerData1;
         private readonly object designerData2;
         private readonly object designerData3;
         private readonly bool instantSaving;
+        private readonly bool individualityProperty;
         readonly bool isAdvanced;
 
         /// <summary>
@@ -47,6 +49,7 @@ namespace Ea.Web.UI
             {
                 PropertyDesignerAttribute designerAttribute = (PropertyDesignerAttribute) attrs[0];
                 designerDataType2 = designerAttribute.DataType2;
+                designerDataType3 = designerAttribute.DataType3;
                 designerDeclaringType = designerAttribute.DeclaringType;
                 designerData1 = designerAttribute.Data1;
                 designerData2 = designerAttribute.Data2;
@@ -55,6 +58,7 @@ namespace Ea.Web.UI
                 DesignerIgnoreDynamicPredict = designerAttribute.IgnoreDynamicPredict;
             }
             isAdvanced = xmlProperty.PropertyInfo.GetCustomAttributes(typeof(AdvancedPropertyAttribute), false).Length > 0;
+            individualityProperty = xmlProperty.PropertyInfo.GetCustomAttributes(typeof(IndividualityPropertyAttribute), false).Length > 0;
         }
 
         /// <summary>
@@ -83,6 +87,14 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
+        public Type DesignerDeclaringType
+        {
+            get { return designerDeclaringType; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public Type DesignerDataType2
         {
             get { return designerDataType2; }
@@ -91,9 +103,9 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        public Type DesignerDeclaringType
+        public Type DesignerDataType3
         {
-            get { return designerDeclaringType; }
+            get { return designerDataType3; }
         }
 
         /// <summary>
@@ -126,6 +138,14 @@ namespace Ea.Web.UI
         public bool InstantSaving
         {
             get { return instantSaving; }
+        }
+
+        /// <summary>
+        /// 仅作为个人设计信息（值来自个人习惯，属性不进入元数据）
+        /// </summary>
+        public bool IsIndividualityProperty
+        {
+            get { return individualityProperty; }
         }
 
         /// <summary>

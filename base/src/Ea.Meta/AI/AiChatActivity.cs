@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,7 +9,10 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Acting;
+using Ea.Data;
 using Ea.Expressive;
+using Ea.FileStoring;
 using Ea.Json;
 using Ea.Text;
 using Ea.Xml;
@@ -35,6 +38,9 @@ public sealed class AiChatActivity: AiActivity
 
     private TextBuilding systemInput;
     private TextBuilding userInput;
+    private FileSet userFiles;
+    private ActionSet afterToolInvoked;
+    private ExpressionResource afterToolInvokedExpressionResource;
 
     /// <summary>
     /// 温度（取值范围0.0-2.0）低值确定性高，生成的文本更稳定；高值随机性增加，生成的文本更丰富多样，但可能不太连贯。
@@ -160,6 +166,35 @@ public sealed class AiChatActivity: AiActivity
 
     #endregion
 
+    #region 用户文件
+
+    /// <summary>
+    /// 用户文件（作为文件内容片段随用户消息一起提交）
+    /// </summary>
+    public FileSet UserFiles
+    {
+        get => userFiles ?? SetUserFiles(new FileSet());
+        set => SetUserFiles(value);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    private FileSet SetUserFiles(FileSet value)
+    {
+        userFiles = value;
+        if (value != null)
+        {
+            value.SetParentMetaModel(this);
+            value.PropertyName = nameof(UserFiles);
+        }
+        return userFiles;
+    }
+
+    #endregion
+
     /// <summary>
     /// 必须调用的工具（函数），可以为空
     /// </summary>
@@ -172,6 +207,79 @@ public sealed class AiChatActivity: AiActivity
     /// <summary>
     /// 
     /// </summary>
+    public Comb[] Tools
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 工具调用后动作集
+    /// </summary>
+    public ActionSet AfterToolInvoked
+    {
+        get { return afterToolInvoked ?? SetAfterToolInvoked(new ActionSet()); }
+        set
+        {
+            SetAfterToolInvoked(value);
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    private ActionSet SetAfterToolInvoked(ActionSet value)
+    {
+        if (value != null)
+        {
+            value.SetParentMetaModel(this);
+            value.PropertyName = nameof(AfterToolInvoked);
+            value.IsAsync = true;
+            value.ParentExpressionResourceHandler = () => AfterToolInvokedExpressionResource;
+        }
+        return afterToolInvoked = value;
+    }
+
+    /// <summary>
+    /// 工具调用信息（JSON格式）
+    /// </summary>
+    public DataItemResource ToolInvoke
+    {
+        get;
+        private set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public ExpressionResource AfterToolInvokedExpressionResource
+    {
+        get => afterToolInvokedExpressionResource;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="segments"></param>
+    protected override void AddDesigningPromptSegments(IRunningContext runningContext, List<string> segments)
+    {
+        base.AddDesigningPromptSegments(runningContext, segments);
+
+        if (!RequiredTool.IsEmpty)
+        {
+            if (runningContext.Service<IAiToolService>().TryGet(RequiredTool, out AiTool requiredTool))
+            {
+                segments.Add($"必选工具：{requiredTool.DisplayName.Get(runningContext) ?? requiredTool.Name}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="runningContext"></param>
     protected override void InitializeSelf(IRunningContext runningContext)
     {
@@ -179,6 +287,15 @@ public sealed class AiChatActivity: AiActivity
 
         SystemInput.Initialize(runningContext);
         UserInput.Initialize(runningContext);
+        UserFiles.Initialize(runningContext);
+
+        ToolInvoke = DataItemResource.Create<JsonObject>(false, Id, nameof(ToolInvoke)).AddDisplayName("工具调用");
+
+        afterToolInvokedExpressionResource = new ExpressionResource(ExpressionResource);
+        afterToolInvokedExpressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext, null, new string[] {
+            nameof(ToolInvoke)
+        }));
+        AfterToolInvoked.Initialize(runningContext);
     }
 
     #region 调用AI的API
@@ -193,18 +310,18 @@ public sealed class AiChatActivity: AiActivity
     {
         AiAccount account = Parent.AccountGroup.GetAccount(runningContext);
 
-        JsonDictionary requestObject = new JsonDictionary()
-            .Add("model", account.Model)
+        JsonObject requestObject = new JsonObject()
+            .AddValue("model", account.Model)
             .Add("temperature", new JsonValue(Temperature, true))
             .Add("top_p", new JsonValue(TopP, true));
 
         // 思考模式
-        requestObject.Add("thinking", new JsonDictionary().Add("type", ThinkingEnable ? "enabled" : "disabled"));
+        requestObject.Add("thinking", new JsonObject().AddValue("type", ThinkingEnable ? "enabled" : "disabled"));
 
         // 
         if (MaxTokens > 0)
         {
-            requestObject.Add("max_tokens", MaxTokens);
+            requestObject.AddValue("max_tokens", MaxTokens);
         }
 
         // 停止词
@@ -212,7 +329,7 @@ public sealed class AiChatActivity: AiActivity
         {
             if (Stop.Length == 1)
             {
-                requestObject.Add("stop", Stop[0]);
+                requestObject.AddValue("stop", Stop[0]);
             }
             else
             {
@@ -251,7 +368,7 @@ public sealed class AiChatActivity: AiActivity
             string systemInput = SystemInput.Build(runningContext, expressionContext);
             if (!string.IsNullOrEmpty(systemInput))
             {
-                JsonDictionary systemMessage = new JsonDictionary().Add("role", "system").Add("content", systemInput);
+                JsonObject systemMessage = new JsonObject().AddValue("role", "system").AddValue("content", systemInput);
                 messages.Add(systemMessage);
                 historyMessages.Add(systemMessage);
             }
@@ -259,9 +376,11 @@ public sealed class AiChatActivity: AiActivity
 
         // 本轮用户输入及用户消息
         string userInput = UserInput.Build(runningContext, expressionContext);
-        if (!string.IsNullOrEmpty(userInput))
+        IReadOnlyList<FileContent> userFiles = UserFiles.GetContents(runningContext, expressionContext);
+        JsonNode userContent = AiContentPart.CreateUserContent(userInput, userFiles);
+        if (userContent != null)
         {
-            JsonDictionary userMessage = new JsonDictionary().Add("role", "user").Add("content", userInput);
+            JsonObject userMessage = new JsonObject().AddValue("role", "user").Add("content", userContent);
             messages.Add(userMessage);
             historyMessages.Add(userMessage);
         }
@@ -275,32 +394,36 @@ public sealed class AiChatActivity: AiActivity
 
         request.Method = HttpMethod.Post;
         request.RequestUri = new Uri(account.Url, UriKind.RelativeOrAbsolute);
-        request.Content = new StringContent(requestObject.ToString(), Encoding.UTF8, "application/json");
+        request.Content = new StringContent(requestObject.ToJsonString(), Encoding.UTF8, "application/json");
 
-        JsonDictionary response = await Post(runningContext, request, requestObject);
+        JsonObject response = await Post(runningContext, request, requestObject);
 
         // 分析结果
         JsonArray choices = response.Get<JsonArray>("choices");
         expressionContext.Parameters.Set(Parent.AiChoices.GlobalName, choices);
         // 默认取第一个
-        JsonDictionary firstChoice = choices[0].As<JsonDictionary>();
+        JsonObject firstChoice = choices[0].AsObject();
         expressionContext.Parameters.Set(Parent.AiFirstChoice.GlobalName, firstChoice);
-        JsonDictionary aiMessage = firstChoice.Get<JsonDictionary>("message");
+        JsonObject aiMessage = firstChoice.Get<JsonObject>("message");
         expressionContext.Parameters.Set(Parent.AiOutput.GlobalName, aiMessage.GetValue<string>("content"));
 
         // 将本轮AI消息插入历史消息
         historyMessages.Add(aiMessage);
 
         // 用量信息
-        if (response.TryGet("usage", out JsonDictionary usageObject))
+        if (response.TryGet("usage", out JsonObject usageObject))
         {
             expressionContext.Parameters.SetOriginal(Parent.Usage.GlobalName, usageObject);
+            // 总消耗Token数
+            long totalTokens = (long)expressionContext.Parameters.Get(runningContext, Parent.TotalTokens.GlobalName);
+            totalTokens += usageObject.GetValue<long>("total_tokens");
+            expressionContext.Parameters.SetOriginal(Parent.TotalTokens.GlobalName, totalTokens);
         }
 
         // 工具调用
-        if (aiMessage.Contains("tool_calls"))
+        if (aiMessage.ContainsKey("tool_calls"))
         {
-            JsonArray toolCallResults = await InvokeToolCalls(runningContext, aiMessage.Get<JsonArray>("tool_calls"));
+            JsonArray toolCallResults = await InvokeToolCalls(runningContext, expressionContext, aiMessage.Get<JsonArray>("tool_calls"));
             expressionContext.Parameters.SetOriginal(Parent.AiOutputToolCalls.GlobalName, toolCallResults);
 
             // 再插入本轮工具调用结果插入历史消息
@@ -308,11 +431,6 @@ public sealed class AiChatActivity: AiActivity
             {
                 historyMessages.Add(toolCallResult);
             }
-        }
-
-        if (AfterApi != null && !AfterApi.IsEmpty)
-        {
-            await AfterApi.ExecuteAsync(runningContext, expressionContext);
         }
     }
 
@@ -323,20 +441,35 @@ public sealed class AiChatActivity: AiActivity
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="requestObject"></param>
-    private void AddTools(IRunningContext runningContext, JsonDictionary requestObject)
+    private void AddTools(IRunningContext runningContext, JsonObject requestObject)
     {
-        if (RequiredTool.IsEmpty)
+        // 优先处理必选工具
+        if (!RequiredTool.IsEmpty)
         {
+            JsonArray toolsJson = new JsonArray();
+            requestObject.Add("tools", toolsJson);
+
+            AiTool requiredTool = runningContext.Service<IAiToolService>().Get(RequiredTool);
+            toolsJson.Add(requiredTool.GetJsonSchema(runningContext));
+
+            requestObject.Add("tool_choice", requiredTool.GetJsonSchema4Choice(runningContext));
             return;
         }
 
-        JsonArray toolsJson = new JsonArray();
-        requestObject.Add("tools", toolsJson);
+        // 其次处理可选工具
+        if (Tools != null && Tools.Length > 0)
+        {
+            JsonArray toolsJson = new JsonArray();
+            requestObject.Add("tools", toolsJson);
 
-        AiTool requiredTool = runningContext.Service<IAiToolService>().Get(RequiredTool);
-        toolsJson.Add(requiredTool.GetJsonSchema(runningContext));
+            foreach (var toolId in Tools)
+            {
+                AiTool tool = runningContext.Service<IAiToolService>().Get(toolId);
+                toolsJson.Add(tool.GetJsonSchema(runningContext));
+            }
 
-        requestObject.Add("tool_choice", requiredTool.GetJsonSchema4Choice(runningContext));
+            return;
+        }
     }
 
     #endregion
@@ -350,7 +483,7 @@ public sealed class AiChatActivity: AiActivity
     /// <param name="requestMessage"></param>
     /// <param name="requestObject"></param>
     /// <returns></returns>
-    private async Task<JsonDictionary> Post(IRunningContext runningContext, HttpRequestMessage requestMessage, JsonDictionary requestObject)
+    private async Task<JsonObject> Post(IRunningContext runningContext, HttpRequestMessage requestMessage, JsonObject requestObject)
     {
         HttpClient httpClient = runningContext.Kernel.CreateHttpClient();
 
@@ -362,24 +495,10 @@ public sealed class AiChatActivity: AiActivity
 
             if (!response.IsSuccessStatusCode)
             {
-                // 请求失败，抛出异常
-                Logger.Error(@$"HTTP {requestMessage.Method} {requestMessage.RequestUri} {(int)response.StatusCode} {response.ReasonPhrase}:
-{requestObject}
-
-===
-
-{responseText}");
                 throw new EaException($"HTTP {(int)response.StatusCode} {response.ReasonPhrase}: {responseText}");
             }
 
-            Logger.Info(@$"HTTP {requestMessage.Method} {requestMessage.RequestUri} {(int)response.StatusCode} {response.ReasonPhrase}:
-{requestObject}
-
-===
-
-{responseText}");
-            //Logger.Info(responseText);
-            return JsonObject.Deserialize(responseText).As<JsonDictionary>();
+            return JsonNode.Parse(responseText).AsObject();
         }
         catch (HttpRequestException ex)
         {
@@ -395,14 +514,15 @@ public sealed class AiChatActivity: AiActivity
     /// 调用工具集
     /// </summary>
     /// <param name="runningContext"></param>
+    /// <param name="expressionContext"></param>
     /// <param name="toolCallsJson"></param>
     /// <returns></returns>
-    private async Task<JsonArray> InvokeToolCalls(IRunningContext runningContext, JsonArray toolCallsJson)
+    private async Task<JsonArray> InvokeToolCalls(IRunningContext runningContext, ExpressionContext expressionContext, JsonArray toolCallsJson)
     {
         JsonArray resultsJson = new JsonArray();
-        foreach (JsonDictionary toolCallJson in toolCallsJson)
+        foreach (JsonObject toolCallJson in toolCallsJson)
         {
-            resultsJson.Add(await InvokeToolCall(runningContext, toolCallJson));
+            resultsJson.Add(await InvokeToolCall(runningContext, expressionContext, toolCallJson));
         }
         return resultsJson;
     }
@@ -411,9 +531,10 @@ public sealed class AiChatActivity: AiActivity
     /// 
     /// </summary>
     /// <param name="runningContext"></param>
+    /// <param name="expressionContext"></param>
     /// <param name="toolCallJson"></param>
     /// <returns></returns>
-    private async Task<JsonDictionary> InvokeToolCall(IRunningContext runningContext, JsonDictionary toolCallJson)
+    private async Task<JsonObject> InvokeToolCall(IRunningContext runningContext, ExpressionContext expressionContext, JsonObject toolCallJson)
     {
         string id = toolCallJson.GetValue<string>("id");
         string type = toolCallJson.GetValue<string>("type");
@@ -421,7 +542,7 @@ public sealed class AiChatActivity: AiActivity
         switch (type)
         {
             case "function":
-                name = toolCallJson.Get<JsonDictionary>("function").GetValue<string>("name");
+                name = toolCallJson.Get<JsonObject>("function").GetValue<string>("name");
                 break;
 
             default:
@@ -430,10 +551,20 @@ public sealed class AiChatActivity: AiActivity
 
         AiTool tool = runningContext.Service<IAiToolService>().Get(name);
 
-        JsonDictionary resultJson = new JsonDictionary();
-        resultJson.Add("role", "tool")
-            .Add("tool_call_id", id);
-        resultJson.Add("content", await tool.ExecuteAsync(runningContext, toolCallJson));
+        JsonObject resultJson = new JsonObject();
+        resultJson.AddValue("role", "tool")
+            .AddValue("tool_call_id", id);
+        resultJson.AddValue("content", await tool.ExecuteAsync(runningContext, toolCallJson));
+
+        // 工具调用后动作集，用于记录工具调用细节
+        // 如：获取参考文献的工具调用后，记录本任务/问题引用的参考文献
+        if (!AfterToolInvoked.IsEmpty)
+        {
+            // {"function":{"name","arguments"}}
+            ExpressionContext atiec = new ExpressionContext(expressionContext, AfterToolInvokedExpressionResource);
+            atiec.Parameters.Set(ToolInvoke.GlobalName, toolCallJson);
+            await AfterToolInvoked.ExecuteAsync(runningContext, atiec);
+        }
 
         return resultJson;
     }

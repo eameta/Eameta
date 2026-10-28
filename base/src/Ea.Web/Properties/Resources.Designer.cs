@@ -61,26 +61,79 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
-        ///&lt;configuration&gt;
-        ///
-        ///	&lt;Ea Beta=&quot;false&quot; Debug=&quot;false&quot; SkipMetaError=&quot;false&quot; Performance=&quot;false&quot; Designable=&quot;false&quot;&gt;
-        ///		&lt;RunDirectory Value=&quot;../run&quot; /&gt;
-        ///		&lt;AddinSources&gt;
-        ///			&lt;AddinSource Directory=&quot;../addins&quot; /&gt;
-        ///		&lt;/AddinSources&gt;
-        ///		&lt;Log Factory=&quot;Ea.Logging.Log4Net.Log4NetFactory, Ea.Logging.Log4Net&quot; /&gt;
-        ///		&lt;Publisher Id=&quot;Eameta&quot; /&gt;
-        ///    &lt;Authentication DiagnosisAccessCode=&quot;&quot;&gt;
-        ///      &lt;DiagnosisAccesses&gt;
-        ///      &lt;/DiagnosisAccesses&gt;
-        ///    &lt;/Authentication&gt;
-        ///    &lt;!--
-        ///		&lt;Auth [字符串的其余部分被截断]&quot;; 的本地化字符串。
+        ///   查找类似 {
+        ///  &quot;Logging&quot;: {
+        ///    &quot;LogLevel&quot;: {
+        ///      &quot;Default&quot;: &quot;Information&quot;,
+        ///      &quot;Ea.Web.Logging.LoggingHttpHandler&quot;: &quot;Debug&quot;,
+        ///      &quot;Microsoft&quot;: &quot;Warning&quot;,
+        ///      &quot;System&quot;: &quot;Warning&quot;
+        ///    }
+        ///  },
+        ///  &quot;Ea&quot;: {
+        ///    &quot;Beta&quot;: false,
+        ///    &quot;Debug&quot;: false,
+        ///    &quot;SkipMetaError&quot;: false,
+        ///    &quot;Designable&quot;: false,
+        ///    &quot;RunDirectory&quot;: &quot;../run&quot;,
+        ///    &quot;AddinSources&quot;: [
+        ///      {
+        ///        &quot;Directory&quot;: &quot;../addins&quot;
+        ///      }
+        ///    ],
+        ///    &quot;Log&quot;: {
+        ///      &quot;Factory&quot;: &quot;Ea.Logging.Log4Net.Log4NetFactory, Ea.Logging.Log4Net&quot;
+        ///    },
+        /// [字符串的其余部分被截断]&quot;; 的本地化字符串。
         /// </summary>
-        internal static string config_template {
+        internal static string appsettings_json {
             get {
-                return ResourceManager.GetString("config_template", resourceCulture);
+                return ResourceManager.GetString("appsettings_json", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 关闭弹窗 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Authentication_LoginSuccessActionType_CloseDialog {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Authentication_LoginSuccessActionType_CloseDialog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 自定义 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Authentication_LoginSuccessActionType_Custom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Authentication_LoginSuccessActionType_Custom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Authentication_LoginSuccessActionType_None {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Authentication_LoginSuccessActionType_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 跳转 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Authentication_LoginSuccessActionType_Redirect {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Authentication_LoginSuccessActionType_Redirect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 刷新 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Authentication_LoginSuccessActionType_Refresh {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Authentication_LoginSuccessActionType_Refresh", resourceCulture);
             }
         }
         
@@ -301,6 +354,33 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 引用表部分 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_EntityPart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_EntityPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 引用数据标志部分 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_TokenPart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Data_Field_BiciteBfieldHtmlCssName_TokenPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 编辑类 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_Data_Field_DataControlTargets_Edit {
@@ -328,6 +408,168 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 编辑 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Data_Field_MultiPickerControlCssName_Edit {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Data_Field_MultiPickerControlCssName_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查看 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Data_Field_MultiPickerControlCssName_View {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Data_Field_MultiPickerControlCssName_View", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 触发点击 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Data_Operational_BentityWaitForActionType_InvokeClick {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Data_Operational_BentityWaitForActionType_InvokeClick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 刷新 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Data_Operational_BentityWaitForActionType_Refresh {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Data_Operational_BentityWaitForActionType_Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_ExpressionViewCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_ExpressionViewCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_OrderTogglerCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_OrderTogglerCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 升序 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerAsc {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerAsc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 降序 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerDesc {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无排序 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_OrderTogglerCssName_OrderTogglerNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 底部面板 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_BottomPanel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_BottomPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 与单元 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellAnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellAnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 非单元 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellNot {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellNot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 或单元 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellOr {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellOr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模式单元 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellPattern {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_CellPattern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表达式树 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_ExpressionTree {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_ExpressionTree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表达式树面板 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_ExpressionTreePanel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_ExpressionTreePanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 操作面板 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_OperationPanel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_OperationPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 运算子 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_Operator {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_Patterned_ConditionEditPageCssName_Operator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询面板 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_Expressive_QueryCssName_Query {
@@ -337,11 +579,65 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 查询项内容 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询按钮块 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryBtns {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryBtns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询更多/收起按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryButtonMore {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryButtonMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询提交按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryButtonPost {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryButtonPost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询重置按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryButtonReset {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryButtonReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询按钮区 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryButtons {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询面板(吸顶) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryCeiling {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryCeiling", resourceCulture);
             }
         }
         
@@ -364,11 +660,83 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 查询项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 更多查询项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryItemMore {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryItemMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 查询项标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Expressive_QueryCssName_QueryLabel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QueryLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 快捷查询区 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_Expressive_QueryCssName_QuerySimple {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_Expressive_QueryCssName_QuerySimple", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Mold_FullscreenButtonCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Mold_FullscreenButtonCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左侧菜单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Mold_MdiCssName_LeftMenu {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Mold_MdiCssName_LeftMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Mold_MdiRegionNavCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Mold_MdiRegionNavCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Mold_MdiRegionsCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Mold_MdiRegionsCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Mold_MdiTabsCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Mold_MdiTabsCssName_Normal", resourceCulture);
             }
         }
         
@@ -405,6 +773,15 @@ namespace Ea.Web.Properties {
         internal static string Enum_Ea_Web_Nav_MdiOpenMethod_Singleton {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_Nav_MdiOpenMethod_Singleton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Nav_UlTreeMenuCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Nav_UlTreeMenuCssName_Normal", resourceCulture);
             }
         }
         
@@ -495,6 +872,60 @@ namespace Ea.Web.Properties {
         internal static string Enum_Ea_Web_Responsive_ResponderCategory_Other {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_Responsive_ResponderCategory_Other", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标准页 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Responsive_SystemCssType_Mdi {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Responsive_SystemCssType_Mdi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 空 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Responsive_SystemCssType_None {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Responsive_SystemCssType_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 账户描述 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AccountCssName_AccountDescription {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AccountCssName_AccountDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 账户名 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AccountCssName_AccountName {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AccountCssName_AccountName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 账户摘要 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AccountCssName_AccountSummary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AccountCssName_AccountSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 账户按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AccountCssName_BtnAccount {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AccountCssName_BtnAccount", resourceCulture);
             }
         }
         
@@ -652,6 +1083,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 局部刷新全页 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AnchorTarget_PartialBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AnchorTarget_PartialBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 局部刷新面板 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_AnchorTarget_PartialPanel {
@@ -679,11 +1119,722 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 头像 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AvatarCssName_Avatar {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AvatarCssName_Avatar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 头像(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AvatarCssName_AvatarLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AvatarCssName_AvatarLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 头像(中) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AvatarCssName_AvatarMd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AvatarCssName_AvatarMd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 头像(小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AvatarCssName_AvatarSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AvatarCssName_AvatarSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 头像(超大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AvatarCssName_AvatarXl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AvatarCssName_AvatarXl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 头像(特小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AvatarCssName_AvatarXs {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AvatarCssName_AvatarXs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 头像(特大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_AvatarCssName_AvatarXxl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_AvatarCssName_AvatarXxl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 徽标 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BadgeCssName_Badge {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BadgeCssName_Badge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(黑色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgBlack {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgBlack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(正文色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(正文次要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgBodySecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgBodySecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(正文三级色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgBodyTertiary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgBodyTertiary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(危险色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgDanger {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(危险色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgDangerSubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgDangerSubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(暗色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(暗色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgDarkSubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgDarkSubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(渐变) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgGradient {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgGradient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(信息色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgInfo {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(信息色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgInfoSubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgInfoSubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(亮色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(亮色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgLightSubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgLightSubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景透明度(10%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgOpacity10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgOpacity10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景透明度(25%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgOpacity25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgOpacity25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景透明度(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgOpacity50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgOpacity50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景透明度(75%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgOpacity75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgOpacity75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(首要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgPrimary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(首要色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgPrimarySubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgPrimarySubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(次要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgSecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgSecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(次要色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgSecondarySubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgSecondarySubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(成功色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgSuccess {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(成功色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgSuccessSubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgSuccessSubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(透明) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgTransparent {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgTransparent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(警告色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgWarning {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(警告色,淡) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgWarningSubtle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgWarningSubtle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 背景(白色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_BgWhite {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_BgWhite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(危险色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgDanger {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(暗色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(信息色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgInfo {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(亮色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(首要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgPrimary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(次要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgSecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgSecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(成功色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgSuccess {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字背景(警告色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BgCssName_TextBgWarning {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BgCssName_TextBgWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_Border {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_Border", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_Border0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_Border0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderBottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无下边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderBottom0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderBottom0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(危险色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderDanger {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(暗色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无右边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderEnd0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderEnd0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(信息色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderInfo {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(亮色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框透明度(25%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderOpacity25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderOpacity25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框透明度(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderOpacity50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderOpacity50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框透明度(75%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderOpacity75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderOpacity75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(首要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderPrimary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(次要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderSecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderSecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无左边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderStart0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderStart0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(成功色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderSuccess {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无上边框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderTop0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderTop0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(警告色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderWarning {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 边框(白色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_BorderWhite {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_BorderWhite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_Rounded {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_Rounded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(0级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_Rounded0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_Rounded0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_Rounded1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_Rounded1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_Rounded2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_Rounded2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_Rounded3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_Rounded3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(下) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_RoundedBottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_RoundedBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(圆形) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_RoundedCircle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_RoundedCircle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(胶囊) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_RoundedPill {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_RoundedPill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(右) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_RoundedRight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_RoundedRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(左) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_RoundedStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_RoundedStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角(上) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BorderCssName_RoundedTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BorderCssName_RoundedTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 面包屑 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BreadcrumbCssName_Breadcrumb {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BreadcrumbCssName_Breadcrumb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 面包屑项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BreadcrumbCssName_BreadcrumbItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BreadcrumbCssName_BreadcrumbItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 按钮 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_BtnCssName_Btn {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_Btn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 返回按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnBack {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnBack", resourceCulture);
             }
         }
         
@@ -697,11 +1848,56 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 关闭按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnClose {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 关闭按钮(白色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnCloseWhite {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnCloseWhite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 配置按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnConfig {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 危险按钮 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_BtnCssName_BtnDanger {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 暗色按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单控件按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnFormControl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnFormControl", resourceCulture);
             }
         }
         
@@ -715,6 +1911,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 行内按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 按钮大 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_BtnCssName_BtnLarge {
@@ -724,11 +1929,128 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 亮色按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnLink {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 微型按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnMicro {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnMicro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 迷你按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnMini {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnMini", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边危险按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlineDanger {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlineDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边暗色按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlineDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlineDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边信息按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlineInfo {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlineInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边亮色按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlineLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlineLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边首要按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlinePrimary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlinePrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边次要按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlineSecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlineSecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边成功按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlineSuccess {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlineSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 描边警告按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnOutlineWarning {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnOutlineWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 首要按钮 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_BtnCssName_BtnPrimary {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 刷新按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_BtnCssName_BtnReload {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_BtnCssName_BtnReload", resourceCulture);
             }
         }
         
@@ -877,11 +2199,344 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 底部按钮条 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ButtonsBarCssName_Bottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ButtonsBarCssName_Bottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 顶部按钮条 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ButtonsBarCssName_Top {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ButtonsBarCssName_Top", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_Card {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_Card", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片主体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片分栏 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardColumns {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardColumns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片组(有间隔) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardDeck {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardDeck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片底部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardFooter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardFooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片组(无间隔) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardGroup {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片头部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardHeader {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片图片 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardImg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardImg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片图片(底部) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardImgBottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardImgBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片图片(覆盖层) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardImgOverlay {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardImgOverlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片图片(顶部) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardImgTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardImgTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片链接 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardLink {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片副标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardSubtitle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardText {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 卡片标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_CardTitle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_CardTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 仪表盘 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CardCssName_Dashboard {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CardCssName_Dashboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 轮播 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_Carousel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_Carousel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 轮播标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselCaption {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下一张控制 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselControlNext {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselControlNext", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下一张图标 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselControlNextIcon {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselControlNextIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上一张控制 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselControlPrev {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselControlPrev", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上一张图标 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselControlPrevIcon {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselControlPrevIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 轮播指示器 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselIndicators {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselIndicators", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 轮播内容 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselInner {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselInner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 轮播项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_CarouselItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_CarouselItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 滑动切换 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CarouselCssName_Slide {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CarouselCssName_Slide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 折叠 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CollapseCssName_Collapse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CollapseCssName_Collapse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 折叠(水平) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CollapseCssName_CollapseHorizontal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CollapseCssName_CollapseHorizontal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 展开 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_CollapseCssName_Show {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_CollapseCssName_Show", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 黑色文字(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextBlack50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextBlack50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 正文色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 正文强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextBodyEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextBodyEmphasis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 正文次要色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextBodySecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextBodySecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 正文三级色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextBodyTertiary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextBodyTertiary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 危险色 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_ColorCssName_TextDanger {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 危险强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextDangerEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextDangerEmphasis", resourceCulture);
             }
         }
         
@@ -895,11 +2550,29 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 暗色强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextDarkEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextDarkEmphasis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 信息色 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_ColorCssName_TextInfo {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 信息强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextInfoEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextInfoEmphasis", resourceCulture);
             }
         }
         
@@ -913,11 +2586,56 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 亮色强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextLightEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextLightEmphasis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字透明度(25%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextOpacity25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextOpacity25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字透明度(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextOpacity50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextOpacity50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文字透明度(75%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextOpacity75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextOpacity75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 首要色 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_ColorCssName_TextPrimary {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 首要强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextPrimaryEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextPrimaryEmphasis", resourceCulture);
             }
         }
         
@@ -931,6 +2649,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 次要强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextSecondaryEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextSecondaryEmphasis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 成功色 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_ColorCssName_TextSuccess {
@@ -940,11 +2667,47 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 成功强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextSuccessEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextSuccessEmphasis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 警告色 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_ColorCssName_TextWarning {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 警告强调色 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextWarningEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextWarningEmphasis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 白色文字 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextWhite {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextWhite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 白色文字(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ColorCssName_TextWhite50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ColorCssName_TextWhite50", resourceCulture);
             }
         }
         
@@ -1120,6 +2883,24 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 页面 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DashboardCssName_Page {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DashboardCssName_Page", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 面板 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DashboardCssName_Panel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DashboardCssName_Panel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 按钮式选框 buttons 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_DataToggle_Buttons {
@@ -1183,6 +2964,789 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 块级 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 弹性布局 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 网格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DGrid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DGrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内块 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DInlineBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DInlineBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内弹性 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DInlineFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DInlineFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 块级(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 弹性布局(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 网格(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgGrid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgGrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内块(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgInlineBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgInlineBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内弹性(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgInlineFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgInlineFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不显示(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgTable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格单元格(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgTableCell {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgTableCell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格行(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DLgTableRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DLgTableRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 块级(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 弹性布局(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 网格(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdGrid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdGrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内块(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdInlineBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdInlineBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内弹性(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdInlineFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdInlineFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不显示(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdTable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格单元格(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdTableCell {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdTableCell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格行(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DMdTableRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DMdTableRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不显示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 块级(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 弹性布局(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 网格(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmGrid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmGrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内块(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmInlineBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmInlineBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内弹性(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmInlineFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmInlineFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不显示(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmTable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格单元格(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmTableCell {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmTableCell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格行(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DSmTableRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DSmTableRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DTable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格单元格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DTableCell {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DTableCell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格行 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DTableRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DTableRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 块级(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 弹性布局(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 网格(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlGrid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlGrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内块(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlInlineBlock {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlInlineBlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行内弹性(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlInlineFlex {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlInlineFlex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不显示(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlTable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格单元格(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlTableCell {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlTableCell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表格行(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DisplayCssName_DXlTableRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DisplayCssName_DXlTableRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_Dropdown {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_Dropdown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉分隔线 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownDivider {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownDivider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownHeader {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉项文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownItemText {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownItemText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单项容器 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenu {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(暗色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(结束对齐) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(结束对齐,大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuLgEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuLgEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(起始对齐,大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuLgStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuLgStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(结束对齐,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuMdEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuMdEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(起始对齐,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuMdStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuMdStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(结束对齐,小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuSmEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuSmEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(起始对齐,小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuSmStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuSmStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(起始对齐) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(结束对齐,超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXlEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXlEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单(起始对齐,超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXlStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXlStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉开关 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownToggle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownToggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉开关(分离) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_DropdownToggleSplit {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_DropdownToggleSplit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右拉菜单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_Dropend {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_Dropend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左拉菜单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_Dropstart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_Dropstart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上拉菜单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_DropdownCssName_Dropup {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_DropdownCssName_Dropup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 嵌入比例(16:9) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive16by9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive16by9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 嵌入比例(1:1) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive1by1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive1by1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 嵌入比例(21:9) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive21by9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive21by9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 嵌入比例(4:3) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive4by3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive4by3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 嵌入内容 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_EmbedCssName_EmbedResponsiveItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_EmbedCssName_EmbedResponsiveItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FieldsetCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FieldsetCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件编辑 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileInput {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件列表编辑 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileListInput {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileListInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件列表缩略图显示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileListThumb {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileListThumb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件列表编辑(缩略图) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileListThumbInput {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileListThumbInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件列表显示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileListView {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileListView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件缩略图显示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileThumb {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileThumb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件编辑(缩略图) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileThumbInput {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileThumbInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件显示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FileControlCssName_FileView {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FileControlCssName_FileView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器子项对齐(基线) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_AlignItemsBaseline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_AlignItemsBaseline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 容器子项对齐(居中) 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_FlexCssName_AlignItemsCenter {
@@ -1201,11 +3765,29 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 容器子项对齐(拉伸,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_AlignItemsMdStretch {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_AlignItemsMdStretch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 容器子项对齐(起始) 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_FlexCssName_AlignItemsStart {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_AlignItemsStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器子项对齐(拉伸) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_AlignItemsStretch {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_AlignItemsStretch", resourceCulture);
             }
         }
         
@@ -1273,6 +3855,78 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 纵向排列(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexLgColumn {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexLgColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纵向排列(反向,大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexLgColumnReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexLgColumnReverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexLgRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexLgRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(反向,大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexLgRowReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexLgRowReverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纵向排列(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexMdColumn {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexMdColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纵向排列(反向,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexMdColumnReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexMdColumnReverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexMdRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexMdRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(反向,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexMdRowReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexMdRowReverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 横向排列 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_FlexCssName_FlexRow {
@@ -1305,6 +3959,78 @@ namespace Ea.Web.Properties {
         internal static string Enum_Ea_Web_UI_FlexCssName_FlexShrink1 {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexShrink1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纵向排列(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexSmColumn {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexSmColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纵向排列(反向,小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexSmColumnReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexSmColumnReverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexSmRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexSmRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(反向,小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexSmRowReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexSmRowReverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纵向排列(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexXlColumn {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexXlColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 纵向排列(反向,超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexXlColumnReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexXlColumnReverse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexXlRow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexXlRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 横向排列(反向,超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlexCssName_FlexXlRowReverse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlexCssName_FlexXlRowReverse", resourceCulture);
             }
         }
         
@@ -1381,20 +4107,452 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 右浮动 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左浮动(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatLgLeft {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatLgLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无浮动(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatLgNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatLgNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右浮动(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatLgRight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatLgRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左浮动(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatMdLeft {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatMdLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无浮动(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatMdNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatMdNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右浮动(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatMdRight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatMdRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无浮动 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左浮动(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatSmLeft {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatSmLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无浮动(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatSmNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatSmNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右浮动(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatSmRight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatSmRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左浮动 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左浮动(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatXlLeft {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatXlLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无浮动(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatXlNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatXlNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右浮动(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FloatCssName_FloatXlRight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FloatCssName_FloatXlRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内容格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlowCellCssName_Content {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlowCellCssName_Content", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 组标题格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlowCellCssName_Group {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlowCellCssName_Group", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlowCellCssName_Title {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlowCellCssName_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题格(顶对齐) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlowCellCssName_TitleTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlowCellCssName_TitleTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FlowCellPanelCssName_Form {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FlowCellPanelCssName_Form", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 任意标签 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_AnyLabel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_AnyLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表单标签 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_ColFormLabel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_ColFormLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 复选 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormCheck {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 复选(行内) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormCheckInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormCheckInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 复选输入 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormCheckInput {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormCheckInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 复选标签 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormCheckLabel {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormCheckLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单控件 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormControl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单控件(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormControlLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormControlLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单控件(纯文本) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormControlPlainText {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormControlPlainText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单控件(小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormControlSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormControlSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 日期范围 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormDateRange {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormDateRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 日期时间范围 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormDateTimeRange {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormDateTimeRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 浮动标签表单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormFloating {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormFloating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单组 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormGroup {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 范围输入 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormRange {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 选择框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormSelect {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 选择框(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormSelectLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormSelectLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 选择框(小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormSelectSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormSelectSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 开关 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormSwitch {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 开关(双标签) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormSwitch2Label {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormSwitch2Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单辅助文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_FormText {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_FormText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 有验证 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_HasValidation {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_HasValidation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无效反馈 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_InvalidFeedback {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_InvalidFeedback", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无效提示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_InvalidTooltip {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_InvalidTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无效状态 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_IsInvalid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_IsInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 有效状态 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_IsValid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_IsValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 需要验证 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_NeedsValidation {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_NeedsValidation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 有效反馈 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_ValidFeedback {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_ValidFeedback", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 有效提示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_FormCssName_ValidTooltip {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_FormCssName_ValidTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 自动 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_FormType_Auto {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_FormType_Auto", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 多部分 的本地化字符串。
-        /// </summary>
-        internal static string Enum_Ea_Web_UI_FormType_Multipart {
-            get {
-                return ResourceManager.GetString("Enum_Ea_Web_UI_FormType_Multipart", resourceCulture);
             }
         }
         
@@ -1453,6 +4611,2265 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 图示 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_HtmlFigureCssName_Figure {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_HtmlFigureCssName_Figure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图示标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_HtmlFigureCssName_FigureCaption {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_HtmlFigureCssName_FigureCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图示图片 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_HtmlFigureCssName_FigureImg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_HtmlFigureCssName_FigureImg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 可滚动 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_HtmlPreCssName_Scrollable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_HtmlPreCssName_Scrollable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 朴素格式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_HtmlPreCssName_Wrapable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_HtmlPreCssName_Wrapable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分割块 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_HtmlSpanCssName_Divider {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_HtmlSpanCssName_Divider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 缩略图链接 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_HyperlinkCssName_Thumbnail {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_HyperlinkCssName_Thumbnail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_Icon {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_Icon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(128像素) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_Icon128 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_Icon128", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(20像素) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_Icon20 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_Icon20", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(24像素) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_Icon24 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_Icon24", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(32像素) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_Icon32 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_Icon32", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(64像素) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_Icon64 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_Icon64", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(96像素) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_Icon96 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_Icon96", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_IconAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_IconAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_IconCssName_IconLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_IconCssName_IconLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 响应式图片 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ImageCssName_ImgFluid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ImageCssName_ImgFluid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 缩略图 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ImageCssName_ImgThumbnail {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ImageCssName_ImgThumbnail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 输入组 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_InputGroupCssName_InputGroup {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_InputGroupCssName_InputGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 输入组后置 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_InputGroupCssName_InputGroupAppend {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_InputGroupCssName_InputGroupAppend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 输入组(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_InputGroupCssName_InputGroupLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_InputGroupCssName_InputGroupLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 输入组前置 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_InputGroupCssName_InputGroupPrepend {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_InputGroupCssName_InputGroupPrepend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 输入组(小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_InputGroupCssName_InputGroupSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_InputGroupCssName_InputGroupSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 输入组文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_InputGroupCssName_InputGroupText {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_InputGroupCssName_InputGroupText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 巨幕 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_JumbotronCssName_Jumbotron {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_JumbotronCssName_Jumbotron", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 巨幕(全宽) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_JumbotronCssName_JumbotronFluid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_JumbotronCssName_JumbotronFluid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占1/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占10/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占11/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占12/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占2/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占3/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占4/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占5/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占6/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占7/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占8/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占9/12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Col9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Col9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占1/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占10/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占11/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占12/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占2/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占3/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占4/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占5/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占6/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占7/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占8/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占9/12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLg9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLg9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(自动,大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColLgAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColLgAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占1/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占10/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占11/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占12/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占2/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占3/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占4/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占5/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占6/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占7/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占8/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占9/12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMd9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMd9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(自动,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColMdAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColMdAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占1/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占10/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占11/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占12/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占2/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占3/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占4/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占5/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占6/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占7/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占8/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占9/12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSm9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSm9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(自动,小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColSmAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColSmAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占1/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占10/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占11/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占12/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占2/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占3/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占4/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占5/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占6/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占7/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占8/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 占9/12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXl9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXl9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列(自动,超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ColXlAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ColXlAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Container {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Container", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 流式容器 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ContainerFluid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ContainerFluid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器(大屏起) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ContainerLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ContainerLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器(中屏起) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ContainerMd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ContainerMd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器(小屏起) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ContainerSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ContainerSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器(超大屏起) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ContainerXl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ContainerXl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 容器(特大屏起) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_ContainerXxl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_ContainerXxl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 间隔(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_G0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_G0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 间隔(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_G1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_G1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 间隔(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_G2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_G2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 间隔(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_G3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_G3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 间隔(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_G4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_G4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 间隔(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_G5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_G5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 水平间隔(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GX0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GX0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 水平间隔(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GX1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GX1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 水平间隔(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GX2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GX2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 水平间隔(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GX3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GX3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 水平间隔(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GX4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GX4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 水平间隔(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GX5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GX5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直间隔(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GY0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GY0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直间隔(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GY1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GY1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直间隔(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GY2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GY2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直间隔(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GY3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GY3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直间隔(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GY4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GY4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直间隔(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_GY5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_GY5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无间隔 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_NoGutters {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_NoGutters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移0 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移1 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移10 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移11 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移12 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移2 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移3 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移4 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移5 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移6 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移7 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移8 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移9 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Offset9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Offset9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移0(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移1(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移10(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移11(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移12(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移2(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移3(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移4(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移5(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移6(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移7(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移8(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移9(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetLg9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetLg9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移0(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移1(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移10(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移11(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移12(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移2(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移3(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移4(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移5(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移6(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移7(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移8(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移9(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetMd9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetMd9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移0(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移1(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移10(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移11(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移12(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移2(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移3(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移4(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移5(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移6(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移7(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移8(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移9(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetSm9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetSm9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移0(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移1(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移10(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移11(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移12(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移2(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移3(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移4(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移5(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移6(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移7(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移8(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 偏移9(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OffsetXl9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OffsetXl9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(0) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(1) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(10) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(11) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order11 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(12) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order12 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order12", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(2) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(3) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(4) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(5) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(6) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(7) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order7 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(8) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order8 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(9) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Order9 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Order9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(最前) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OrderFirst {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OrderFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序(最后) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_OrderLast {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_OrderLast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_Row {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_Row", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(1) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowCols1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowCols1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(2) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowCols2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowCols2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(3) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowCols3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowCols3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(4) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowCols4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowCols4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(5) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowCols5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowCols5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(6) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowCols6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowCols6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(1,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsMd1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsMd1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(2,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsMd2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsMd2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(3,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsMd3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsMd3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(4,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsMd4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsMd4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(5,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsMd5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsMd5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(6,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsMd6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsMd6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 每行列数(自动,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LayoutCssName_RowColsMdAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LayoutCssName_RowColsMdAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图标链接 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_IconLink {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_IconLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(正文强调色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkBodyEmphasis {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkBodyEmphasis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(危险色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkDanger {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(暗色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(信息色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkInfo {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(亮色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(10%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity10 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity10", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(100%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(100%,悬停) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity100Hover {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity100Hover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(10%,悬停) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity10Hover {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity10Hover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(25%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(25%,悬停) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity25Hover {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity25Hover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(50%,悬停) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity50Hover {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity50Hover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(75%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接透明度(75%,悬停) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkOpacity75Hover {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkOpacity75Hover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(首要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkPrimary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(次要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkSecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkSecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(成功色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkSuccess {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 链接(警告色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_LinkWarning {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_LinkWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 拉伸链接 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_LinkCssName_StretchedLink {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_LinkCssName_StretchedLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroup {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组(无边框) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupFlush {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupFlush", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(可操作) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemAction {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(危险色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemDanger {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemDanger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(暗色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(信息色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemInfo {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(亮色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(首要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemPrimary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemPrimary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(次要色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemSecondary {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemSecondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(成功色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemSuccess {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表组项(警告色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemWarning {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ListGroupCssName_ListGroupItemWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 默认页头样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_MdiHeadCssName_Default {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_MdiHeadCssName_Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 页体 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_MdiPartCssName_Body {
@@ -1498,6 +6915,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 其它信息区 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_MdiPartCssName_PaginationOthers {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_MdiPartCssName_PaginationOthers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询区 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_MdiPartCssName_Query {
@@ -1512,6 +6938,105 @@ namespace Ea.Web.Properties {
         internal static string Enum_Ea_Web_UI_MdiPartCssName_Table {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_MdiPartCssName_Table", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图文框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_MediaCssName_Media {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_MediaCssName_Media", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 图文框正文 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_MediaCssName_MediaBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_MediaCssName_MediaBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模态窗(首层) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_Modal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_Modal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 提示框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalAlert {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalAlert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模态窗主体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 确认框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalConfirm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模态窗内容器 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalContent {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模态窗对话框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalDialog {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalDialog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模态窗底部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalFooter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalFooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模态窗头部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalHeader {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 模态窗标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ModalCssName_ModalTitle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ModalCssName_ModalTitle", resourceCulture);
             }
         }
         
@@ -1633,6 +7158,411 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 导航条 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_Navbar {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_Navbar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条品牌 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarBrand {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarBrand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条折叠 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarCollapse {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarCollapse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条(暗) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarDark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条(大屏展开) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarExpandLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarExpandLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条(中屏展开) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarExpandMd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarExpandMd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条(小屏展开) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarExpandSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarExpandSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条(超大屏展开) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarExpandXl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarExpandXl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条(亮) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Mdi控制器顶导航条 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarMdiController {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarMdiController", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条导航 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarNav {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarNav", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarText {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条开关 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarToggler {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarToggler", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条开关框 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerBox {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条开关框内层 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerBoxInner {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerBoxInner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航条开关图标 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerIcon {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavbarCssName_NavbarTogglerIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavCssName_Nav {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavCssName_Nav", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航(填充) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavCssName_NavFill {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavCssName_NavFill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavCssName_NavItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavCssName_NavItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航(均分) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavCssName_NavJustified {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavCssName_NavJustified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航链接 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavCssName_NavLink {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavCssName_NavLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导航(胶囊) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_NavCssName_NavPills {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_NavCssName_NavPills", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉(首层) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_Offcanvas {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_Offcanvas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉主体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉(底部) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasBottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉(右边) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉头部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasHeader {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉(左边) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasTitle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 侧拉(顶部) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内容格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OneDimCellCssName_Content {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OneDimCellCssName_Content", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 组标题格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OneDimCellCssName_Group {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OneDimCellCssName_Group", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题格 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OneDimCellCssName_Title {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OneDimCellCssName_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题格(顶对齐) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OneDimCellCssName_TitleTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OneDimCellCssName_TitleTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表单 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OneDimCellPanelCssName_Form {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OneDimCellPanelCssName_Form", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 溢出(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OverflowCssName_OverflowAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OverflowCssName_OverflowAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 溢出(隐藏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_OverflowCssName_OverflowHidden {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_OverflowCssName_OverflowHidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 加载中 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PageLoadingCssName_Loading {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PageLoadingCssName_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分页项 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PaginationCssName_PageItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PaginationCssName_PageItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分页链接 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PaginationCssName_PageLink {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PaginationCssName_PageLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 翻页器 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PaginationCssName_Pager {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PaginationCssName_Pager", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分页文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PaginationCssName_PageText {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PaginationCssName_PageText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分页 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PaginationCssName_Pagination {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PaginationCssName_Pagination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分页(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PaginationCssName_PaginationLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PaginationCssName_PaginationLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分页(小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PaginationCssName_PaginationSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PaginationCssName_PaginationSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询面板 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_PanelCssName_Query {
@@ -1656,6 +7586,672 @@ namespace Ea.Web.Properties {
         internal static string Enum_Ea_Web_UI_PanelCssName_QueryConditions {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_PanelCssName_QueryConditions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 底部(0) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Bottom0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Bottom0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 底部(100%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Bottom100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Bottom100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 底部(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Bottom50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Bottom50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束(0) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_End0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_End0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束(100%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_End100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_End100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_End50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_End50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 固定底部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_FixedBottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_FixedBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 固定顶部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_FixedTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_FixedTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 绝对定位 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_PositionAbsolute {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_PositionAbsolute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 固定定位 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_PositionFixed {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_PositionFixed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 相对定位 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_PositionRelative {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_PositionRelative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 静态定位 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_PositionStatic {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_PositionStatic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 粘性定位 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_PositionSticky {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_PositionSticky", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始(0) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Start0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Start0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始(100%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Start100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Start100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Start50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Start50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 粘性顶部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_StickyTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_StickyTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 顶部(0) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Top0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Top0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 顶部(100%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Top100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Top100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 顶部(50%) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_Top50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_Top50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 平移居中 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_TranslateMiddle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_TranslateMiddle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 水平平移居中 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_TranslateMiddleX {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_TranslateMiddleX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直平移居中 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_PositionCssName_TranslateMiddleY {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_PositionCssName_TranslateMiddleY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 进度条 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ProgressCssName_Progress {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ProgressCssName_Progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 进度条(填充) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ProgressCssName_ProgressBar {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ProgressCssName_ProgressBar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 进度条(动画) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ProgressCssName_ProgressBarAnimated {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ProgressCssName_ProgressBarAnimated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 进度条(条纹) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ProgressCssName_ProgressBarStriped {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ProgressCssName_ProgressBarStriped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 仅屏幕阅读器 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ScreenreaderCssName_SrOnly {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ScreenreaderCssName_SrOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 仅屏幕阅读器(可聚焦) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ScreenreaderCssName_SrOnlyFocusable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ScreenreaderCssName_SrOnlyFocusable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SelectTransferCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SelectTransferCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 阴影 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ShadowCssName_Shadow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ShadowCssName_Shadow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 阴影(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ShadowCssName_ShadowLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ShadowCssName_ShadowLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无阴影 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ShadowCssName_ShadowNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ShadowCssName_ShadowNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 阴影(小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ShadowCssName_ShadowSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ShadowCssName_ShadowSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 高100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_H100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_H100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 高25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_H25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_H25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 高50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_H50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_H50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 高75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_H75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_H75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 高(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_HAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_HAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大高100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mh100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mh100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大高25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mh25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mh25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大高50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mh50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mh50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大高75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mh75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mh75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大高(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MhAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MhAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口高100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVh100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVh100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口高25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVh25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVh25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口高50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVh50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVh50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口高75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVh75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVh75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口高(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVhAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVhAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口宽100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVw100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVw100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口宽25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVw25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVw25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口宽50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVw50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVw50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口宽75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVw75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVw75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小视口宽(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MinVwAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MinVwAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大宽100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mw100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mw100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大宽25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mw25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mw25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大宽50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mw50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mw50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大宽75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Mw75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Mw75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大宽(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_MwAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_MwAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口高100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vh100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vh100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口高25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vh25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vh25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口高50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vh50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vh50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口高75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vh75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vh75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口高(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_VhAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_VhAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口宽100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vw100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vw100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口宽25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vw25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vw25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口宽50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vw50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vw50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口宽75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_Vw75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_Vw75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 视口宽(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_VwAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_VwAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 宽100% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_W100 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_W100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 宽25% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_W25 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_W25", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 宽50% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_W50 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_W50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 宽75% 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_W75 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_W75", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 宽(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SizingCssName_WAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SizingCssName_WAuto", resourceCulture);
             }
         }
         
@@ -1714,6 +8310,870 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 外边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下外边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MB0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MB0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下外边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MB1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MB1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下外边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MB2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MB2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下外边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MB3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MB3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下外边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MB4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MB4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下外边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MB5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MB5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下外边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MBAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MBAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束外边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_ME0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_ME0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束外边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_ME1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_ME1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束外边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_ME2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_ME2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束外边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_ME3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_ME3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束外边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_ME4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_ME4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束外边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_ME5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_ME5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束外边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MEAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MEAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始外边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MS0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MS0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始外边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MS1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MS1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始外边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MS2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MS2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始外边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MS3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MS3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始外边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MS4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MS4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始外边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MS5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MS5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始外边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MSAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MSAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上外边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MT0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MT0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上外边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MT1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MT1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上外边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MT2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MT2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上外边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MT3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MT3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上外边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MT4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MT4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上外边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MT5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MT5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上外边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MTAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MTAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右外边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MX0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MX0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右外边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MX1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MX1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右外边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MX2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MX2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右外边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MX3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MX3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右外边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MX4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MX4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右外边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MX5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MX5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右外边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MXAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MXAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下外边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MY0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MY0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下外边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MY1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MY1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下外边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MY2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MY2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下外边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MY3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MY3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下外边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MY4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MY4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下外边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MY5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MY5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下外边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_MYAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_MYAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_P0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_P0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_P1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_P1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_P2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_P2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_P3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_P3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_P4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_P4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_P5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_P5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下内边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PB0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PB0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下内边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PB1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PB1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下内边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PB2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PB2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下内边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PB3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PB3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下内边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PB4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PB4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下内边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PB5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PB5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下内边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PBAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PBAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束内边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PE0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PE0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束内边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PE1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PE1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束内边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PE2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PE2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束内边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PE3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PE3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束内边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PE4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PE4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束内边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PE5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PE5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 结束内边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PEAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PEAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始内边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PS0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PS0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始内边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PS1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PS1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始内边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PS2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PS2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始内边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PS3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PS3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始内边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PS4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PS4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始内边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PS5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PS5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 起始内边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PSAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PSAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上内边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PT0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PT0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上内边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PT1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PT1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上内边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PT2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PT2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上内边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PT3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PT3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上内边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PT4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PT4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上内边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PT5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PT5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上内边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PTAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PTAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右内边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PX0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PX0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右内边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PX1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PX1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右内边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PX2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PX2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右内边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PX3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PX3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右内边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PX4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PX4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右内边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PX5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PX5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左右内边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PXAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PXAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下内边距(无) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PY0 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PY0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下内边距(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PY1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PY1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下内边距(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PY2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PY2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下内边距(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PY3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PY3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下内边距(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PY4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PY4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下内边距(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PY5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PY5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 上下内边距(自动) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpacingCssName_PYAuto {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpacingCssName_PYAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 加载圈(边框) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpinnerCssName_SpinnerBorder {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpinnerCssName_SpinnerBorder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 加载圈(边框,小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpinnerCssName_SpinnerBorderSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpinnerCssName_SpinnerBorderSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 加载圈(增长) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpinnerCssName_SpinnerGrow {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpinnerCssName_SpinnerGrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 加载圈(增长,小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_SpinnerCssName_SpinnerGrowSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_SpinnerCssName_SpinnerGrowSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 可编辑表 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_TableCssName_DynamicTable {
@@ -1741,6 +9201,69 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 分组表小计 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_GroupBySubtotal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_GroupBySubtotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分组表小计标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_GroupBySubtotalTitle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_GroupBySubtotalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分组表总计 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_GroupByTotal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_GroupByTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 分组表总计标题 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_GroupByTotalTitle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_GroupByTotalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行复选列 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_RowCheckbox {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_RowCheckbox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行号列 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_RowCounter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_RowCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行单选列 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_RowRadio {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_RowRadio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 二级表 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_TableCssName_Second {
@@ -1755,6 +9278,15 @@ namespace Ea.Web.Properties {
         internal static string Enum_Ea_Web_UI_TableCssName_Table {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_Table", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表(激活色) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_TableActive {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_TableActive", resourceCulture);
             }
         }
         
@@ -1831,6 +9363,51 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 表(响应式) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_TableResponsive {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_TableResponsive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表(响应式,大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_TableResponsiveLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_TableResponsiveLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表(响应式,中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_TableResponsiveMd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_TableResponsiveMd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表(响应式,小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_TableResponsiveSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_TableResponsiveSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表(响应式,超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TableCssName_TableResponsiveXl {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TableCssName_TableResponsiveXl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 表(次要色) 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_TableCssName_TableSecondary {
@@ -1885,11 +9462,488 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 属性样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_Attribute {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_Attribute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大段引用 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_Blockquote {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_Blockquote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大段引用脚部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_BlockquoteFooter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_BlockquoteFooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 斜体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontItalic {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontItalic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 等宽字体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontMonospace {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontMonospace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规字形 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontNormal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字号(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontSize1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontSize1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字号(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontSize2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontSize2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字号(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontSize3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontSize3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字号(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontSize4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontSize4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字号(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontSize5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontSize5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字号(6级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontSize6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontSize6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 粗体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontWeightBold {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontWeightBold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 更粗 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontWeightBolder {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontWeightBolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 细体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontWeightLight {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontWeightLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 更细 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontWeightLighter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontWeightLighter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_FontWeightNormal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_FontWeightNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 缩略词 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_Initialism {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_Initialism", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行高(1) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_LineHeight1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_LineHeight1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行高(基准) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_LineHeightBase {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_LineHeightBase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行高(大) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_LineHeightLg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_LineHeightLg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行高(小) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_LineHeightSm {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_LineHeightSm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标记 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_Mark {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_Mark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 小号文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_Small {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_Small", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 断词换行 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextBreak {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextBreak", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 首字母大写 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextCapitalize {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextCapitalize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 居中 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_TextCssName_TextCenter {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextCenter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 删除线 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextDecorationLineThrought {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextDecorationLineThrought", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 无文本装饰 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextDecorationNone {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextDecorationNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下划线 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextDecorationUnderline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextDecorationUnderline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 居中(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextLgCenter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextLgCenter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右对齐(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextLgEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextLgEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左对齐(大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextLgStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextLgStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 小写 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextLowercase {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextLowercase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 居中(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextMdCenter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextMdCenter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右对齐(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextMdEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextMdEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左对齐(中屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextMdStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextMdStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不换行 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextNowrap {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextNowrap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 重置文本样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextReset {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 居中(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextSmCenter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextSmCenter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右对齐(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextSmEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextSmEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左对齐(小屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextSmStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextSmStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 单行省略 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextTruncate {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextTruncate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大写 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextUppercase {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextUppercase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 自动换行 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextWrap {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextWrap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 居中(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextXlCenter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextXlCenter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 右对齐(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextXlEnd {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextXlEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 左对齐(超大屏) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TextCssName_TextXlStart {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TextCssName_TextXlStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 提示条 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ToastCssName_Toast {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ToastCssName_Toast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 提示条主体 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ToastCssName_ToastBody {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ToastCssName_ToastBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 提示条头部 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_ToastCssName_ToastHeader {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_ToastCssName_ToastHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TreeViewCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TreeViewCssName_Normal", resourceCulture);
             }
         }
         
@@ -1921,6 +9975,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 装饰 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyControlTag_Deco {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyControlTag_Deco", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 文本 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_UI_TypographyControlTag_Text {
@@ -1935,6 +9998,258 @@ namespace Ea.Web.Properties {
         internal static string Enum_Ea_Web_UI_TypographyControlTag_Usual {
             get {
                 return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyControlTag_Usual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大标题(1级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_Display1 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_Display1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大标题(2级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_Display2 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_Display2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大标题(3级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_Display3 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_Display3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大标题(4级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_Display4 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_Display4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大标题(5级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_Display5 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_Display5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 大标题(6级) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_Display6 {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_Display6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导语 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_Lead {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_Lead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 逗号分隔 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_ListEndWithComma {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_ListEndWithComma", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表(行内) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_ListInline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_ListInline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表项(行内) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_ListInlineItem {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_ListInlineItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表(可排序) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_ListSortable {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_ListSortable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 列表(无样式) 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_TypographyCssName_ListUnstyled {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_TypographyCssName_ListUnstyled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_UlTreeViewCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_UlTreeViewCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 激活 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_UsualCssName_Active {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_UsualCssName_Active", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 清除浮动 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_UsualCssName_Clearfix {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_UsualCssName_Clearfix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 关闭按钮 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_UsualCssName_Close {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_UsualCssName_Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 禁用 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_UsualCssName_Disabled {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_UsualCssName_Disabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 隐藏文本 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_UsualCssName_TextHide {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_UsualCssName_TextHide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 垂直分隔线 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_UsualCssName_Vr {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_UsualCssName_Vr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 基线对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VerticalAlignCssName_AlignBaseline {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VerticalAlignCssName_AlignBaseline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 底部对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VerticalAlignCssName_AlignBottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VerticalAlignCssName_AlignBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 居中对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VerticalAlignCssName_AlignMiddle {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VerticalAlignCssName_AlignMiddle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文本底部对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VerticalAlignCssName_AlignTextBottom {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VerticalAlignCssName_AlignTextBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文本顶部对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VerticalAlignCssName_AlignTextTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VerticalAlignCssName_AlignTextTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 顶部对齐 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VerticalAlignCssName_AlignTop {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VerticalAlignCssName_AlignTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常规样式 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VerticalTreeViewCssName_Normal {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VerticalTreeViewCssName_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不可见 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VisibilityCssName_Invisible {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VisibilityCssName_Invisible", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 可见 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_UI_VisibilityCssName_Visible {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_UI_VisibilityCssName_Visible", resourceCulture);
             }
         }
         
@@ -2110,6 +10425,24 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 控件树层级异常（疑似已存在循环引用），已中止操作（层级{0}）。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Web_UI_Control_HierarchyBroken {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Web_UI_Control_HierarchyBroken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 控件“{0}”不能插入到控件“{1}”自身或其下级中，否则会形成循环引用。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Web_UI_Control_InvalidInsert {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Web_UI_Control_InvalidInsert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 控件{0}尚未绑定到页面，请确保调用方法前已将控件加入到控件树及页面。 的本地化字符串。
         /// </summary>
         internal static string Ex_Ea_Web_UI_Control_PageIsNull {
@@ -2193,6 +10526,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 布局片段“{0}”发生循环引用（层级{1}），不能再被引用。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Web_UI_Presentation_Presence_CircularReference {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Web_UI_Presentation_Presence_CircularReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Xml反序列化类型{0}的{1}属性时发生异常。 的本地化字符串。
         /// </summary>
         internal static string Ex_Ea_Web_UI_Presentation_PresenceContent_DeserializeError {
@@ -2265,20 +10607,83 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 成功后跳转页面 的本地化字符串。
+        ///   查找类似 成功动作类型 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Web_Authentication_AjaxLoginBox_SuccessResponderKey {
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessActionType {
             get {
-                return ResourceManager.GetString("Property_Ea_Web_Authentication_AjaxLoginBox_SuccessResponderKey", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessActionType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功自定义代码 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessCustomJs {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessCustomJs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功后延迟 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessDelay {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功刷新父页 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessRefreshParent {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessRefreshParent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功跳转页 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessResponderKey {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessResponderKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功提示 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessToast {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessToast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功提示文字 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessToastText {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessToastText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 成功跳回前页 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Authentication_LoginBox_SuccessUseReferrer {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginBox_SuccessUseReferrer", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 回车键登录 的本地化字符串。
         /// </summary>
-        internal static string Property_Ea_Web_Authentication_AjaxLoginPasswordInput_LoginOnEnter {
+        internal static string Property_Ea_Web_Authentication_LoginPasswordInput_LoginOnEnter {
             get {
-                return ResourceManager.GetString("Property_Ea_Web_Authentication_AjaxLoginPasswordInput_LoginOnEnter", resourceCulture);
+                return ResourceManager.GetString("Property_Ea_Web_Authentication_LoginPasswordInput_LoginOnEnter", resourceCulture);
             }
         }
         
@@ -2655,6 +11060,42 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 冻结 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_DynamicTable_FrozenEnable {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_DynamicTable_FrozenEnable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 冻结:左列数 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_DynamicTable_FrozenLeftColCount {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_DynamicTable_FrozenLeftColCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 冻结:右列数 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_DynamicTable_FrozenRightColCount {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_DynamicTable_FrozenRightColCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大高度百分比 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_DynamicTable_MaxHeightPercent {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_DynamicTable_MaxHeightPercent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 操作列 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_Data_DynamicTable_OperationColumnEnable {
@@ -2669,6 +11110,15 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Data_DynamicTable_OperationColumnStart {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Data_DynamicTable_OperationColumnStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 行号列 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_DynamicTable_RowNumberColumnEnable {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_DynamicTable_RowNumberColumnEnable", resourceCulture);
             }
         }
         
@@ -2948,6 +11398,15 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Data_Field_DateTimeBfieldText_IsShowEdge {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Data_Field_DateTimeBfieldText_IsShowEdge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表操作 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Field_DynamicTableSiciteBfieldColumn_TargetOperationId {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Field_DynamicTableSiciteBfieldColumn_TargetOperationId", resourceCulture);
             }
         }
         
@@ -3343,11 +11802,104 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 动作 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_BentityWaitForIsExists_ActionType {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_BentityWaitForIsExists_ActionType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 动作:目标控件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_BentityWaitForIsExists_ClickTargetId {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_BentityWaitForIsExists_ClickTargetId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 立即执行 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_BentityWaitForIsExists_Immediate {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_BentityWaitForIsExists_Immediate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 动作重试间隔(秒) 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_BentityWaitForIsExists_Interval {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_BentityWaitForIsExists_Interval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 动作:目标控件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_BentityWaitForIsExists_RefrshTargetId {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_BentityWaitForIsExists_RefrshTargetId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 装填 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_Data_Operational_ModifyOperationButton_Filling {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Data_Operational_ModifyOperationButton_Filling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 操作样式名称集 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation1CssName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation1CssName" +
+                        "", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 操作2样式名称集 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation2CssName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation2CssName" +
+                        "", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 操作2 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation2Id {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation2Id", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 操作3样式名称集 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation3CssName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation3CssName" +
+                        "", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 操作3 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation3Id {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_ModifyOperationExclusiveButton_Operation3Id", resourceCulture);
             }
         }
         
@@ -3527,6 +12079,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 固定匹配模式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Expressive_Normal_QueryItemTextBfieldControl_FixedMode {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Expressive_Normal_QueryItemTextBfieldControl_FixedMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 内容 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_HeadMetaResetting_Content {
@@ -3559,6 +12120,15 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_HeadMetaResetting_NameEvaluable {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_HeadMetaResetting_NameEvaluable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 页面离开前确认 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Mold_AbstractMdiControllerResponderExtension_ConfirmBeforeUnload {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Mold_AbstractMdiControllerResponderExtension_ConfirmBeforeUnload", resourceCulture);
             }
         }
         
@@ -3649,15 +12219,6 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Mold_Entitic_List_PagingSize {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Mold_Entitic_List_PagingSize", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 采用树形 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Web_Mold_Entitic_ListResponderExtension_IsForest {
-            get {
-                return ResourceManager.GetString("Property_Ea_Web_Mold_Entitic_ListResponderExtension_IsForest", resourceCulture);
             }
         }
         
@@ -4148,6 +12709,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 请求方法 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Responsive_ResponderMold_ApiMethod {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Responsive_ResponderMold_ApiMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 内置请求参数集 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_Responsive_ResponderMold_QueryStrings {
@@ -4225,6 +12795,69 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Responsive_WebFormResponderExtension_PageStyle {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Responsive_WebFormResponderExtension_PageStyle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 系统样式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Responsive_WebFormResponderExtension_SystemCss {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Responsive_WebFormResponderExtension_SystemCss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 底色 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractDecoPanel_BackgroundColor {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractDecoPanel_BackgroundColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 底色不透明度 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractDecoPanel_BackgroundOpacity {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractDecoPanel_BackgroundOpacity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 主色 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractDecoPanel_Color {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractDecoPanel_Color", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内容区内边距 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractDecoPanel_ContentPadding {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractDecoPanel_ContentPadding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 显示光晕 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractDecoPanel_Glow {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractDecoPanel_Glow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 线宽 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractDecoPanel_LineWidth {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractDecoPanel_LineWidth", resourceCulture);
             }
         }
         
@@ -4427,11 +13060,29 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 后置JS脚本 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractHtmlElementControl_AfterJs {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractHtmlElementControl_AfterJs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 HTML属性集 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_UI_AbstractHtmlElementControl_Attributes {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_UI_AbstractHtmlElementControl_Attributes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 前置JS脚本 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractHtmlElementControl_BeforeJs {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractHtmlElementControl_BeforeJs", resourceCulture);
             }
         }
         
@@ -4742,6 +13393,42 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 忽略根节点 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractTreeControl_IgnoreRoot {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractTreeControl_IgnoreRoot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 初始展开层级 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractTreeControl_InitialOpenLevel {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractTreeControl_InitialOpenLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 可切换开合 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractTreeControl_Toggleable {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractTreeControl_Toggleable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数据类型 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_AbstractTreeControl_TreeDataType {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_AbstractTreeControl_TreeDataType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 动作集 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_UI_ActionSetButton_ActionSet {
@@ -4967,6 +13654,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 锁定坐标 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DashboardPanel_LockCoordinate {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DashboardPanel_LockCoordinate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 坐标:顶 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_UI_DashboardPanel_Top {
@@ -5107,6 +13803,105 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_UI_Data_BooleanBfieldRadioList_EntityName {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_UI_Data_BooleanBfieldRadioList_EntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 切角尺寸 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoBevelPanel_BevelSize {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoBevelPanel_BevelSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 角标臂长 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoCornerPanel_CornerSize {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoCornerPanel_CornerSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 内外层间隙 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoDoublePanel_GapSize {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoDoublePanel_GapSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角半径 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoGradientPanel_Radius {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoGradientPanel_Radius", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 圆角半径 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoScanningPanel_Radius {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoScanningPanel_Radius", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 扫描周期（秒） 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoScanningPanel_ScanDuration {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoScanningPanel_ScanDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 光段长度（占周长百分比） 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoScanningPanel_ScanLength {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoScanningPanel_ScanLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoTitlePanel_Title {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoTitlePanel_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题颜色 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoTitlePanel_TitleColor {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoTitlePanel_TitleColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题字号 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoTitlePanel_TitleFontSize {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoTitlePanel_TitleFontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题栏高度 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_DecoTitlePanel_TitleHeight {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_DecoTitlePanel_TitleHeight", resourceCulture);
             }
         }
         
@@ -5381,6 +14176,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 跳转保存历史 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_HtmlButton_JumpingHistory {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_HtmlButton_JumpingHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 跳转目标 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_UI_HtmlButton_Jumps {
@@ -5543,6 +14347,24 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 样式内容 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_InbuiltCss_Css {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_InbuiltCss_Css", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 JS脚本 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_InbuiltJs_Js {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_InbuiltJs_Js", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 左区 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_UI_JustifyfullPanel_Left {
@@ -5602,6 +14424,24 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_UI_Presentation_MasterPagePresence_DisplayName {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_UI_Presentation_MasterPagePresence_DisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 布局内容：页面控件树的序列化内容（RootXml）。 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_Presentation_Presence_Content_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_Presentation_Presence_Content_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 布局标识：定位到具体的应答点，即响应者与应答点的组合。 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_Presentation_Presence_Key_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_Presentation_Presence_Key_Schema", resourceCulture);
             }
         }
         
@@ -5939,6 +14779,24 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 排它开合 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_UlTreeView_Exclusive {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_UlTreeView_Exclusive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AI账号组选择 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_AI_AiAccountGroupBfieldSelect {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_AI_AiAccountGroupBfieldSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 自定义API 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Api_AnyApi {
@@ -5993,65 +14851,20 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 登录框 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_Authentication_AjaxLoginBox {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_Authentication_AjaxLoginBox", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 登录错误面板 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_Authentication_AjaxLoginErrorPanel {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_Authentication_AjaxLoginErrorPanel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 登录名输入 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_Authentication_AjaxLoginNameInput {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_Authentication_AjaxLoginNameInput", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 登录密码输入 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_Authentication_AjaxLoginPasswordInput {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_Authentication_AjaxLoginPasswordInput", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 登录状态面板 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_Authentication_AjaxLoginStatusPanel {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_Authentication_AjaxLoginStatusPanel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 登录提交按钮 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_Authentication_AjaxLoginSubmitButton {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_Authentication_AjaxLoginSubmitButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 身份认证配置 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Authentication_AuthenticationConfigurationConfigure {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Authentication_AuthenticationConfigurationConfigure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 新增缺省身份 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_Configuration_DefaultPrincipalItemAdd {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_Configuration_DefaultPrincipalItemAdd", resourceCulture);
             }
         }
         
@@ -6101,11 +14914,83 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 登录框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_LoginBox {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_LoginBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 登录错误面板 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_LoginErrorPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_LoginErrorPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 登录名输入 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_LoginNameInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_LoginNameInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 登录密码输入 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_LoginPasswordInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_LoginPasswordInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 登录状态面板 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_LoginStatusPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_LoginStatusPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 登录提交按钮 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_LoginSubmitButton {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_LoginSubmitButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 注销登录链接 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Authentication_LogoutHyperlink {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Authentication_LogoutHyperlink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 手机浏览器 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_MobileBrowserClient {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_MobileBrowserClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 电脑浏览器 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authentication_PcBrowserClient {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authentication_PcBrowserClient", resourceCulture);
             }
         }
         
@@ -6178,6 +15063,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Authorization_Authorize {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Authorization_Authorize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 设置角色权限链接 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Authorization_AuthorizeHyperlink {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Authorization_AuthorizeHyperlink", resourceCulture);
             }
         }
         
@@ -6353,7 +15247,7 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 样式(标准页) 的本地化字符串。
+        ///   查找类似 标准页样式表 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Css_MdiCss {
             get {
@@ -6362,7 +15256,7 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 样式项(模型) 的本地化字符串。
+        ///   查找类似 元样式项 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Css_MetaCssItem {
             get {
@@ -6371,7 +15265,7 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 样式(每页) 的本地化字符串。
+        ///   查找类似 每页样式表 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Css_NecessaryCss {
             get {
@@ -6466,6 +15360,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Data_Appearance_IBfieldAppearanceService {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Data_Appearance_IBfieldAppearanceService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表显示名查看 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_BentityDisplayNameText {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_BentityDisplayNameText", resourceCulture);
             }
         }
         
@@ -6661,9 +15564,9 @@ namespace Ea.Web.Properties {
         /// <summary>
         ///   查找类似 布尔字段徽标查看 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Web_Data_Field_BooleanBfieldBadges {
+        internal static string Type_Ea_Web_Data_Field_BooleanBfieldBadge {
             get {
-                return ResourceManager.GetString("Type_Ea_Web_Data_Field_BooleanBfieldBadges", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_BooleanBfieldBadge", resourceCulture);
             }
         }
         
@@ -6947,11 +15850,47 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 元枚举字段下拉选择 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MetaEnumBfieldSelect {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MetaEnumBfieldSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文本元枚举字段下拉选择 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MetaTextEnumBfieldSelect {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MetaTextEnumBfieldSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 金额字段编辑 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_Field_MoneyBfieldInput {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Data_Field_MoneyBfieldInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选引用多表输入 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MultiBiciteBfieldInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MultiBiciteBfieldInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选引用多表查看 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MultiBiciteBfieldView {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MultiBiciteBfieldView", resourceCulture);
             }
         }
         
@@ -6974,7 +15913,52 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 密码字段编辑 的本地化字符串。
+        ///   查找类似 多选元枚举复选框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MultiMetaEnumBfieldCheckBoxList {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MultiMetaEnumBfieldCheckBoxList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选元枚举下拉选择 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MultiMetaEnumBfieldSelect {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MultiMetaEnumBfieldSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选引用单表输入 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MultiSiciteBfieldInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MultiSiciteBfieldInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选引用单表查看 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MultiSiciteBfieldView {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MultiSiciteBfieldView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选文本输入 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_MultiTextBfieldInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_MultiTextBfieldInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 密码字段输入 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_Field_PasswordBfieldInput {
             get {
@@ -7019,7 +16003,7 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 电话字段编辑 的本地化字符串。
+        ///   查找类似 电话字段输入 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_Field_TelephoneBfieldInput {
             get {
@@ -7046,11 +16030,20 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 短文本字段编辑 的本地化字符串。
+        ///   查找类似 短文本字段输入 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_Field_TextBfieldInput {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Data_Field_TextBfieldInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文本字段JSON查看 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_TextBfieldJsonView {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_TextBfieldJsonView", resourceCulture);
             }
         }
         
@@ -7082,11 +16075,20 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 文本字段多行编辑 的本地化字符串。
+        ///   查找类似 文本字段多行输入 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_Field_TextBfieldTextArea {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Data_Field_TextBfieldTextArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 时长字段输入 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Field_TimeSpanBfieldInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Field_TimeSpanBfieldInput", resourceCulture);
             }
         }
         
@@ -7100,11 +16102,29 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 文件列表字段查看 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_File_BentityFileListView {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_File_BentityFileListView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 视频播放 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_File_BentityFileVideoView {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Data_File_BentityFileVideoView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件字段查看 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_File_BentityFileView {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_File_BentityFileView", resourceCulture);
             }
         }
         
@@ -7132,6 +16152,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Data_File_FileThumb {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Data_File_FileThumb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件查看链接 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_File_FileViewHyperlink {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_File_FileViewHyperlink", resourceCulture);
             }
         }
         
@@ -7433,6 +16462,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 数据存在重试器(操作型) 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Operational_BentityWaitForIsExists {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Operational_BentityWaitForIsExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 删除数据按钮(操作型) 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_Operational_DeleteOperationButton {
@@ -7469,6 +16507,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 修改操作互斥按钮 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_Operational_ModifyOperationExclusiveButton {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_Operational_ModifyOperationExclusiveButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 多次修改数据按钮(操作型) 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Data_Operational_ModifyOperationMultipleButton {
@@ -7483,6 +16530,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Data_Operational_ModifyOperationSelfButton {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Data_Operational_ModifyOperationSelfButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字符串参数编辑 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Data_StringInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Data_StringInput", resourceCulture);
             }
         }
         
@@ -7766,6 +16822,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 更多查询切换按钮 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_HtmlClientMoreButton {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_HtmlClientMoreButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询项控件 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Expressive_Normal_IQueryItemControl {
@@ -7820,6 +16885,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 主键字段查询 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_QueryItemCombBfieldControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_QueryItemCombBfieldControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 日期时间字段查询 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Expressive_Normal_QueryItemDateTimeBfieldControl {
@@ -7856,11 +16930,47 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 长整数字段查询 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_QueryItemInt64BfieldControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_QueryItemInt64BfieldControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 字典字段查询 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Expressive_Normal_QueryItemIntCiteBfieldControl {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_QueryItemIntCiteBfieldControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 元枚举字段查询 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_QueryItemMetaEnumBfieldControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_QueryItemMetaEnumBfieldControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 元文本枚举字段查询 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_QueryItemMetaTextEnumBfieldControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_QueryItemMetaTextEnumBfieldControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 多选文本字段查询 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_QueryItemMultiTextBfieldControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_QueryItemMultiTextBfieldControl", resourceCulture);
             }
         }
         
@@ -7883,6 +16993,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 快捷查询及按钮区块 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_SimpleQueryAndButtonPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_SimpleQueryAndButtonPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 快捷查询区块 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Expressive_Normal_SimpleQueryPanel {
@@ -7897,6 +17016,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Expressive_Normal_SimpleQueryPanelDynamicPresence {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_SimpleQueryPanelDynamicPresence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 常用查询切换 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Expressive_Normal_UsualQueryItemControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Expressive_Normal_UsualQueryItemControl", resourceCulture);
             }
         }
         
@@ -8783,20 +17911,56 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 设计 hiprint 打印模板 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_Printing_HiPrint_HiPrintTemplatePageProvider {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_Printing_HiPrint_HiPrintTemplatePageProvider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 打印 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_Printing_PrintButton {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_Printing_PrintButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 打印 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_Printing_PrintInstantButton {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_Printing_PrintInstantButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 导出 PDF 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_Printing_PrintPdfButton {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_Printing_PrintPdfButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 打印预览 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_Printing_PrintPreviewHyperlink {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_Printing_PrintPreviewHyperlink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 查询条件显示 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Mold_QueryConditionsView {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Mold_QueryConditionsView", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 单页框架主控页 的本地化字符串。
-        /// </summary>
-        internal static string Type_Ea_Web_Mold_SingleMdiController {
-            get {
-                return ResourceManager.GetString("Type_Ea_Web_Mold_SingleMdiController", resourceCulture);
             }
         }
         
@@ -8954,6 +18118,24 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 获取基础路径 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_GetPathBaseExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_GetPathBaseExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 获取请求路径 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_GetPathExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_GetPathExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 响应者缓存服务 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Responsive_IResponderCacheService {
@@ -8968,6 +18150,33 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_Responsive_IUrlRewritingService {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_Responsive_IUrlRewritingService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 路径包含 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_PathContainsExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_PathContainsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 路径结尾 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_PathEndsWithExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_PathEndsWithExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 路径开头 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Responsive_PathStartsWithExpression {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Responsive_PathStartsWithExpression", resourceCulture);
             }
         }
         
@@ -9296,6 +18505,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 装饰边框面板 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_AbstractDecoPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_AbstractDecoPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 账号 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_AccountCssName {
@@ -9503,6 +18721,60 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 斜切角装饰框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_DecoBevelPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_DecoBevelPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 四角角标装饰框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_DecoCornerPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_DecoCornerPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 双层角块装饰框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_DecoDoublePanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_DecoDoublePanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 渐变圆角装饰框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_DecoGradientPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_DecoGradientPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 动态扫描装饰框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_DecoScanningPanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_DecoScanningPanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 标题栏装饰框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_DecoTitlePanel {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_DecoTitlePanel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 显示 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_DisplayCssName {
@@ -9517,6 +18789,15 @@ namespace Ea.Web.Properties {
         internal static string Type_Ea_Web_UI_DropdownCssName {
             get {
                 return ResourceManager.GetString("Type_Ea_Web_UI_DropdownCssName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 区域列表本页筛选框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_FieldsetListClientFilterInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_FieldsetListClientFilterInput", resourceCulture);
             }
         }
         
@@ -10034,6 +19315,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 内嵌JS脚本 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_InbuiltJs {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_InbuiltJs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 输入组 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_InputGroupCssName {
@@ -10331,11 +19621,20 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 局部刷新面板 的本地化字符串。
+        ///   查找类似 局部刷新块层 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Web_UI_PartialPanel {
+        internal static string Type_Ea_Web_UI_PartialDiv {
             get {
-                return ResourceManager.GetString("Type_Ea_Web_UI_PartialPanel", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_Web_UI_PartialDiv", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 局部刷新行内层 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_PartialSpan {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_PartialSpan", resourceCulture);
             }
         }
         
@@ -10574,6 +19873,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 表格本页筛选框 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_TableClientFilterInput {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_TableClientFilterInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 表折叠触发单元格 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_TableCollapseTogglerCell {
@@ -10583,7 +19891,7 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表列 的本地化字符串。
+        ///   查找类似 表格列 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_TableColumn {
             get {
@@ -10748,6 +20056,69 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 **GetPathBase**
+        ///
+        ///获取当前HTTP请求的基础路径（PathBase）。
+        ///- 返回值：*文本* 请求的基础路径（无HTTP上下文时返回null） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Web_Responsive_GetPathBaseExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Web_Responsive_GetPathBaseExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **GetPath**
+        ///
+        ///获取当前HTTP请求的路径（未重写的原始路径）。
+        ///- 返回值：*文本* 请求路径（无HTTP上下文时返回null） 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Web_Responsive_GetPathExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Web_Responsive_GetPathExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **PathContains**(*segment*)
+        ///
+        ///判断当前HTTP请求路径是否包含指定片段（不区分大小写）。
+        ///- 返回值：*布尔* 路径包含指定片段时返回true，否则返回false
+        ///- segment *表达式* 要检查的路径片段 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Web_Responsive_PathContainsExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Web_Responsive_PathContainsExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **PathEndsWith**(*segment*)
+        ///
+        ///判断当前HTTP请求路径是否以指定片段结尾（不区分大小写）。
+        ///- 返回值：*布尔* 路径以指定片段结尾时返回true，否则返回false
+        ///- segment *表达式* 要检查的路径片段 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Web_Responsive_PathEndsWithExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Web_Responsive_PathEndsWithExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 **PathStartsWith**(*segment*)
+        ///
+        ///判断当前HTTP请求路径是否以指定片段开头（不区分大小写）。
+        ///- 返回值：*布尔* 路径以指定片段开头时返回true，否则返回false
+        ///- segment *表达式* 要检查的路径片段 的本地化字符串。
+        /// </summary>
+        internal static string TypeDetail_Ea_Web_Responsive_PathStartsWithExpression {
+            get {
+                return ResourceManager.GetString("TypeDetail_Ea_Web_Responsive_PathStartsWithExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 输入内容的格式异常，无法登录。 的本地化字符串。
         /// </summary>
         internal static string TypeRes_Ea_Web_Authentication_Login_InvalidInput {
@@ -10780,6 +20151,15 @@ namespace Ea.Web.Properties {
         internal static string TypeRes_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTable_Default {
             get {
                 return ResourceManager.GetString("TypeRes_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceTable_Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 点击本行或表头“+”新增数据 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Web_Data_DynamicTableJsLang_AddRowTip {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Web_Data_DynamicTableJsLang_AddRowTip", resourceCulture);
             }
         }
         
@@ -10907,6 +20287,16 @@ namespace Ea.Web.Properties {
         internal static string TypeRes_Ea_Web_UI_Presentation_Presence_Existed {
             get {
                 return ResourceManager.GetString("TypeRes_Ea_Web_UI_Presentation_Presence_Existed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 布局：某个应答点上呈现的界面结构，即页面的控件树。
+        ///布局归属模块，通过 Key 定位到具体的应答点。 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Web_UI_Presentation_Presence_Schema {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Web_UI_Presentation_Presence_Schema", resourceCulture);
             }
         }
         

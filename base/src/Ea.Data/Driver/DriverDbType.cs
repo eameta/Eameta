@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -14,7 +14,7 @@ using Ea.Data.SqlCommand;
 namespace Ea.Data.Driver
 {
     /// <summary>
-    /// ÓëÊı¾İ¿âÇı¶¯ÅäÌ×µÄÊı¾İÀàĞÍ
+    /// ä¸æ•°æ®åº“é©±åŠ¨é…å¥—çš„æ•°æ®ç±»å‹
     /// </summary>
     public sealed class DriverDbType
     {
@@ -27,7 +27,7 @@ namespace Ea.Data.Driver
         private string fullName;
 
         /// <summary>
-        /// ÓëÊı¾İ¿âÇı¶¯ÅäÌ×µÄÊı¾İÀàĞÍ
+        /// ä¸æ•°æ®åº“é©±åŠ¨é…å¥—çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="name"></param>
         public DriverDbType(string name)
@@ -36,7 +36,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÓëÊı¾İ¿âÇı¶¯ÅäÌ×µÄÊı¾İÀàĞÍ
+        /// ä¸æ•°æ®åº“é©±åŠ¨é…å¥—çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="name"></param>
         /// <param name="isBlob"></param>
@@ -46,7 +46,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÓëÊı¾İ¿âÇı¶¯ÅäÌ×µÄÊı¾İÀàĞÍ
+        /// ä¸æ•°æ®åº“é©±åŠ¨é…å¥—çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="name"></param>
         /// <param name="length"></param>
@@ -56,7 +56,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÓëÊı¾İ¿âÇı¶¯ÅäÌ×µÄÊı¾İÀàĞÍ
+        /// ä¸æ•°æ®åº“é©±åŠ¨é…å¥—çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="name"></param>
         /// <param name="precision"></param>
@@ -67,7 +67,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÓëÊı¾İ¿âÇı¶¯ÅäÌ×µÄÊı¾İÀàĞÍ
+        /// ä¸æ•°æ®åº“é©±åŠ¨é…å¥—çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="name"></param>
         /// <param name="isBlob"></param>
@@ -84,7 +84,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÀàĞÍÃû³Æ
+        /// ç±»å‹åç§°
         /// </summary>
         public string Name
         {
@@ -92,7 +92,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ³¤¶È
+        /// é•¿åº¦
         /// </summary>
         public int Length
         {
@@ -100,7 +100,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ¾«¶È
+        /// ç²¾åº¦
         /// </summary>
         public byte Precision
         {
@@ -108,7 +108,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// Ğ¡ÊıÎ»
+        /// å°æ•°ä½
         /// </summary>
         public byte Scale
         {
@@ -116,7 +116,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÊÇ¶ş½øÖÆ´ó¶ÔÏó
+        /// æ˜¯å¦æ˜¯äºŒè¿›åˆ¶å¤§å¯¹è±¡
         /// </summary>
         /// <returns></returns>
         internal bool IsBlob
@@ -125,7 +125,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´´½¨·¶Î§ÄÚµÄÊı¾İÀàĞÍ
+        /// åˆ›å»ºèŒƒå›´å†…çš„æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="driver"></param>
         /// <param name="dataType"></param>

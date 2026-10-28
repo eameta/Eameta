@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -34,7 +34,7 @@ namespace Ea.Web
     /// </list>
     /// </remarks>
     [DesignIgnoreAttribute]
-    [PageTypeAttribute(PageType.Mdi, FormType.Normal, PageStyle = PageStyle.None)]
+    [PageTypeAttribute(PageType.Mdi, FormType.Normal, PageStyle = PageStyle.Height100)]
     [GuidAttribute("0b999003-d279-4c38-b8f8-8c3f755c5125")] //0390990b79d2384cb8f88c3f755c5125
     internal sealed class Sos : AbstractKernelReleaseAndJump
     {
@@ -57,9 +57,9 @@ Ea.Pages.bindSubmitEvent(null, funcName);
         {
             base.PreRender();
 
-            IPAddress address = Request.Client?.Ip;
+            IPAddress address = Request.Ip;
             if (address == null || Principal.Current.IsInRole(SystemRoles.Diagnosticians)
-                || Program.ContainsInBlacklist(Request.Client.Ip) || Program.GetDiagnosisCodeTryCount() >= 10)
+                || Program.ContainsInBlacklist(Request.Ip) || Program.GetDiagnosisCodeTryCount() >= 10)
             {
                 // 无IP地址时，数据异常，跳转至首页
                 // 或者当前身份已经是诊断者，无需处理，跳转至首页
@@ -75,7 +75,7 @@ Ea.Pages.bindSubmitEvent(null, funcName);
                 // 内核处于致命状态时，直接把当前IP加入到诊断IP中
                 if (Kernel.Status == KernelStatus.Fatal)
                 {
-                    Program.AddDiagnosisAccess(Request.Client.Ip, "内核致命状态且未设置诊断码时加入当前IP");
+                    Program.AddDiagnosisAccess(Request.Ip, "内核致命状态且未设置诊断码时加入当前IP");
                     if (Kernel.ErrorType == KernelErrorType.DbConnNull)
                     {
                         // 数据库连接为空，属于新安装状态，进入应用基本配置页面
@@ -106,11 +106,11 @@ Ea.Pages.bindSubmitEvent(null, funcName);
             EnsureChildControls();
 
             // 比较输入的诊断码
-            string expectInput = HashUtil.Compute(HashType.Md5, BinaryFormatType.Hex, Kernel.Properties.ConfigurationSection.Authentication.DiagnosisAccessCode + Request.Client.Ip.ToString());
+            string expectInput = HashUtil.Compute(HashType.Md5, BinaryFormatType.Hex, Kernel.Properties.ConfigurationSection.Authentication.DiagnosisAccessCode + Request.Ip.ToString());
             if (codeInput.GetCurrentValue() == expectInput)
             {
                 // 诊断码匹配，设置当前IP为诊断IP，重启并跳转到控制面板
-                Program.AddDiagnosisAccess(Request.Client.Ip, "通过诊断码加入当前IP");
+                Program.AddDiagnosisAccess(Request.Ip, "通过诊断码加入当前IP");
                 if (Kernel.ErrorType == KernelErrorType.DbConnNull)
                 {
                     // 数据库连接为空，属于新安装状态，进入应用基本配置页面
@@ -136,7 +136,7 @@ Ea.Pages.bindSubmitEvent(null, funcName);
             {
                 // 诊断码不匹配
                 // IP加入黑名单
-                Program.AddBlacklist(Request.Client.Ip);
+                Program.AddBlacklist(Request.Ip);
                 Program.AddDiagnosisCodeTryCount();
                 HttpContext.Redirect(Kernel, UrlBuilder.Create<Default>(Kernel).ToAbsoluteUrl(RunningContext, Request));
                 return;
@@ -181,7 +181,7 @@ Ea.Pages.bindSubmitEvent(null, funcName);
             Script.RegisterAfterJs(new JavascriptBuilder(JS).Append("(")
                 .String($"{ClientId}_OnSubmit")
                 .Comma().JQuery(codeInput)
-                .CommaString(Request.Client.Ip.ToString())
+                .CommaString(Request.Ip.ToString())
                 .Comma().JQuery(button)
                 .Append(");"));
         }

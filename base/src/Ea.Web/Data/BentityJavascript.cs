@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -27,11 +27,11 @@ namespace Ea.Web.Data
         /// <param name="runningContext"></param>
         /// <param name="bentity"></param>
         /// <returns></returns>
-        public static JsonDictionary Build(IRunningContext runningContext, Bentity bentity)
+        public static JsonObject Build(IRunningContext runningContext, Bentity bentity)
         {
-            JsonDictionary root = bentity.CreateClientOptions(runningContext.Kernel);
+            JsonObject root = bentity.CreateClientOptions(runningContext.Kernel);
 
-            root.Add("items", bentity.Entity.Fields.Count);
+            root.AddValue("items", bentity.Entity.Fields.Count);
 
             JsonArray groups = BuildGroups(bentity);
             if (groups.Count > 0)

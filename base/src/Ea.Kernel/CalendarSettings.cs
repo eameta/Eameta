@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -57,6 +57,23 @@ namespace Ea
         /// <summary>
         /// 获取指定时间在一周中的索引位置
         /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
+        public int GetIndexOfWeek(DateOnly date)
+        {
+            if (SundayIsFirstDay)
+            {
+                return (int)date.DayOfWeek;
+            }
+            else
+            {
+                return (date.DayOfYear + 6) % 7;
+            }
+        }
+
+        /// <summary>
+        /// 获取指定时间在一周中的索引位置
+        /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
         public int GetIndexOfWeek(DateTime dateTime)
@@ -74,11 +91,38 @@ namespace Ea
         /// <summary>
         /// 获取指定日期所在周在一年中的周数，从1开始
         /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
+        public int GetWeekOfYear(DateOnly date)
+        {
+            return Calendar.GetWeekOfYear(date.ToDateTime(TimeOnly.MinValue), CalendarWeekRule, SundayIsFirstDay ? DayOfWeek.Sunday : DayOfWeek.Monday);
+        }
+
+        /// <summary>
+        /// 获取指定日期所在周在一年中的周数，从1开始
+        /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
         public int GetWeekOfYear(DateTime dateTime)
         {
             return Calendar.GetWeekOfYear(dateTime, CalendarWeekRule, SundayIsFirstDay ? DayOfWeek.Sunday : DayOfWeek.Monday);
+        }
+
+        /// <summary>
+        /// 获取指定日期的周初
+        /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
+        public DateOnly GetWeekStart(DateOnly date)
+        {
+            if (SundayIsFirstDay)
+            {
+                return date.AddDays(-(int)date.DayOfWeek);
+            }
+            else
+            {
+                return date.AddDays(date.DayOfWeek == DayOfWeek.Sunday ? -6 : 1 - (int)date.DayOfWeek);
+            }
         }
 
         /// <summary>

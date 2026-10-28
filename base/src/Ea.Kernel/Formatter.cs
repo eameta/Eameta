@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -348,7 +348,7 @@ namespace Ea
                             else
                             {
                                 // 参数内不允许有括号{
-                                new FormatStringException(String(Resources.Ex_Ea_Formatter_ParseFormatString_Error, formatString, i, current));
+                                throw new FormatStringException(String(Resources.Ex_Ea_Formatter_ParseFormatString_Error, formatString, i, current));
                             }
                         }
                         break;
@@ -360,7 +360,7 @@ namespace Ea
                             if (buffer.Count == 0)
                             {
                                 // 空参数，格式异常
-                                new FormatStringException(String(Resources.Ex_Ea_Formatter_ParseFormatString_Error, formatString, i, current));
+                                throw new FormatStringException(String(Resources.Ex_Ea_Formatter_ParseFormatString_Error, formatString, i, current));
                             }
                             segments.Add(new FormatStringTokenSegment(Plain.DeserializeInt32(new string(buffer.ToArray()))));
                             buffer.Clear();
@@ -754,6 +754,44 @@ namespace Ea
 
             return string.Join(string.Empty, array);
         }
+
+        #region 日期
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
+        public static string Date(DateOnly date)
+        {
+            return Date(date, DatePrecise.Day);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="date"></param>
+        /// <param name="precise"></param>
+        /// <returns></returns>
+        public static string Date(DateOnly date, DatePrecise precise)
+        {
+            switch (precise)
+            {
+                case DatePrecise.Year:
+                    return date.ToString("yyyy");
+
+                case DatePrecise.Month:
+                    return date.ToString("yyyy-MM");
+
+                case DatePrecise.Day:
+                    return date.ToString("yyyy-MM-dd");
+
+                default:
+                    throw new NotSupportedException();
+            }
+        }
+
+        #endregion
 
         #region 日期时间及时长
 

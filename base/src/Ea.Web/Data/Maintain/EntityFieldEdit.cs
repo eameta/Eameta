@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -86,8 +86,8 @@ namespace Ea.Web.Data.Maintain
                 }
                 else if (field.DataType is DateTimeType)
                 {
-                    input.DataList.Add(new ControlDataItem<string>(Plain.Serialize(DateTimeUtil.MinValue)));
-                    input.DataList.Add(new ControlDataItem<string>(Plain.Serialize(DateTimeUtil.MaxValue)));
+                    input.DataList.Add(new ControlDataItem<string>(Plain.Serialize(DateTimeType.Default.MinValue)));
+                    input.DataList.Add(new ControlDataItem<string>(Plain.Serialize(DateTimeType.Default.MaxValue)));
                 }
                 else if (field.DataType is Int32Type)
                 {

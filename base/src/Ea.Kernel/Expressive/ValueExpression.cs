@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Linq;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// Ö±½ÓÖµ±í´ïÊ½
+    /// ç›´æ¥å€¼è¡¨è¾¾å¼
     /// </summary>
     public abstract class ValueExpression : OperandExpression
     {
@@ -51,7 +51,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ²»·ÖÎö×Ó±í´ïÊ½
+        /// ä¸åˆ†æå­è¡¨è¾¾å¼
         /// </summary>
         internal override bool DisableParseChildren => true;
 
@@ -84,6 +84,10 @@ namespace Ea.Expressive
             if (valueType == BaseTypeUtil.TypeDateTime)
             {
                 return new DateTimeExpression((DateTime) value);
+            }
+            if (valueType == BaseTypeUtil.TypeDateTimeOffset)
+            {
+                return new DateTimeOffsetExpression((DateTimeOffset) value);
             }
             if (valueType == BaseTypeUtil.TypeComb)
             {
@@ -141,6 +145,36 @@ namespace Ea.Expressive
         {
             List<Expression> expressions = new();
             foreach (Comb value in values)
+            {
+                expressions.Add(Create(value));
+            }
+            return expressions.ToArray();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public static Expression[] CreateAll(params string[] values)
+        {
+            Expression[] expressions = new Expression[values.Length];
+            for (int i = 0; i < values.Length; i++)
+            {
+                expressions[i] = Create(values[i]);
+            }
+            return expressions;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public static Expression[] CreateAll(IEnumerable<string> values)
+        {
+            List<Expression> expressions = new();
+            foreach (string value in values)
             {
                 expressions.Add(Create(value));
             }

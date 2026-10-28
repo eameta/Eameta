@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -74,7 +74,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ÕÛµşÆôÓÃ
+        /// æŠ˜å å¯ç”¨
         /// </summary>
         [XmlIgnoreValue(true)]
         public bool CollapseEnable
@@ -84,7 +84,7 @@ namespace Ea.Web.UI
         } = true;
 
         /// <summary>
-        /// ÕÛµş³õÊ¼×´Ì¬
+        /// æŠ˜å åˆå§‹çŠ¶æ€
         /// </summary>
         [PropertyDesigner(DataType2 = typeof(LogicalExpression))]
         public Expression CollapseInitial
@@ -116,7 +116,7 @@ namespace Ea.Web.UI
             return collapseInitial ??= CollapseInitial.Evaluate<bool>(RunningContext, CreateExpressionContext());
         }
 
-        #region LegendÄÚµÄ±êÌâÇø
+        #region Legendå†…çš„æ ‡é¢˜åŒº
 
         /// <summary>
         /// 
@@ -168,7 +168,7 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region LegendÄÚµÄ×Ó±êÌâÇø
+        #region Legendå†…çš„å­æ ‡é¢˜åŒº
 
         /// <summary>
         /// 
@@ -220,7 +220,7 @@ namespace Ea.Web.UI
 
         #endregion
 
-        #region LegendÄÚµÄ¹¤¾ßÀ¸Çø
+        #region Legendå†…çš„å·¥å…·æ åŒº
 
         /// <summary>
         /// 
@@ -254,7 +254,7 @@ namespace Ea.Web.UI
 
             if (toolbarContainer == null)
             {
-                Legend.Add((toolbarContainer = new HtmlDiv().SetDesignTitle("¹¤¾ßÀ¸").As<HtmlDiv>()).AddCss(CSS_TOOLBAR));
+                Legend.Add((toolbarContainer = new HtmlDiv().SetDesignTitle("å·¥å…·æ ").As<HtmlDiv>()).AddCss(CSS_TOOLBAR));
             }
             return toolbarContainer.Controls;
         }

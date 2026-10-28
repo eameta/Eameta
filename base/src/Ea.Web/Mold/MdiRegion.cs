@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -57,9 +57,9 @@ namespace Ea.Web.Mold
             }
             string homeUrl = UrlBuilder.Create(RunningContext, currentHomeResponderKey).ToAbsoluteUrl(RunningContext, Request);
 
-            JsonDictionary regionOptions = new JsonDictionary()
-                .Add("id", region.ToString())
-                .Add("homeUrl", homeUrl);
+            JsonObject regionOptions = new JsonObject()
+                .AddValue("id", region.ToString())
+                .AddValue("homeUrl", homeUrl);
 
             Script.RegisterAfterJs(new JavascriptBuilder("new Ea.Mdi.Region(")
                 .Append(options.Center)

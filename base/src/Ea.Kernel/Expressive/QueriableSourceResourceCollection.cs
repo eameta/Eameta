@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,14 +18,14 @@ using Ea.Properties;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ²éÑ¯Á¿Ô´×ÊÔ´¼¯ºÏ£¬²éÑ¯Á¿½öµ±Ç°±í´ïÊ½×ÊÔ´ÓĞĞ§£¬²»ÏòÉÏ¼¶×·Ëİ
+    /// æŸ¥è¯¢é‡æºèµ„æºé›†åˆï¼ŒæŸ¥è¯¢é‡ä»…å½“å‰è¡¨è¾¾å¼èµ„æºæœ‰æ•ˆï¼Œä¸å‘ä¸Šçº§è¿½æº¯
     /// </summary>
     public sealed class QueriableSourceResourceCollection : IEnumerable<DataItemResource>
     {
         private readonly Dictionary<string, QueriableSourceResource> dictionary = new Dictionary<string, QueriableSourceResource>();
 
         /// <summary>
-        /// ²éÑ¯Á¿Ô´×ÊÔ´¼¯ºÏ
+        /// æŸ¥è¯¢é‡æºèµ„æºé›†åˆ
         /// </summary>
         /// <param name="owner"></param>
         internal QueriableSourceResourceCollection(ExpressionResource owner)
@@ -81,10 +81,10 @@ namespace Ea.Expressive
                 return true;
             }
 
-            // ÌØÊâ´¦Àí¿Õ£¬¿ÕÊÇÄ¬ÈÏµÄÎ¨Ò»²éÑ¯Á¿
+            // ç‰¹æ®Šå¤„ç†ç©ºï¼Œç©ºæ˜¯é»˜è®¤çš„å”¯ä¸€æŸ¥è¯¢é‡
             if (string.IsNullOrEmpty(sourcePrefix) && dictionary.Count == 1)
             {
-                // TODO: ÕâÀï¿¼ÂÇÈ¥µô
+                // TODO: è¿™é‡Œè€ƒè™‘å»æ‰
                 return true;
             }
 
@@ -109,7 +109,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÉèÖÃÖ¸¶¨Ç°×ºµÄ²éÑ¯Ô´
+        /// è®¾ç½®æŒ‡å®šå‰ç¼€çš„æŸ¥è¯¢æº
         /// </summary>
         /// <param name="sourcePrefix"></param>
         public void Set(string sourcePrefix)
@@ -120,7 +120,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ×¢²áĞÂ±äÁ¿Ô´£¬±ğÃûÒÔ¼°ÉèÖÃ²éÑ¯Ô´£¨½öÓÃÓÚ²éÑ¯Ê±¶¯Ì¬²úÉúµÄ±äÁ¿Ô´£©
+        /// æ³¨å†Œæ–°å˜é‡æºï¼Œåˆ«åä»¥åŠè®¾ç½®æŸ¥è¯¢æºï¼ˆä»…ç”¨äºæŸ¥è¯¢æ—¶åŠ¨æ€äº§ç”Ÿçš„å˜é‡æºï¼‰
         /// </summary>
         /// <param name="dataItemResource"></param>
         public void Set(DataItemResource dataItemResource)
@@ -131,7 +131,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// È¥µôÖ¸¶¨À´Ô´Ç°×º»ò±ğÃûµÄ²éÑ¯Á¿
+        /// å»æ‰æŒ‡å®šæ¥æºå‰ç¼€æˆ–åˆ«åçš„æŸ¥è¯¢é‡
         /// </summary>
         /// <param name="sourcePrefixOrAlias"></param>
         public void Remove(string sourcePrefixOrAlias)
@@ -143,7 +143,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Êı¾İÔ´Ç°×º»ò±ğÃûµÄ²éÑ¯Á¿
+        /// è·å–æŒ‡å®šæ•°æ®æºå‰ç¼€æˆ–åˆ«åçš„æŸ¥è¯¢é‡
         /// </summary>
         /// <param name="sourcePrefix"></param>
         /// <returns></returns>
@@ -162,7 +162,7 @@ namespace Ea.Expressive
                 return First();
             }
 
-            // °´±ğÃû²éÑ¯
+            // æŒ‰åˆ«åæŸ¥è¯¢
             DataItemResource dataItemResource;
             if (Owner.Variables.TryGet(sourcePrefix, out dataItemResource))
             {
@@ -176,7 +176,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// »ñÈ¡µÚÒ»¸ö²éÑ¯Á¿£¬Ã»ÓĞÔòÅ×³öÒì³£
+        /// è·å–ç¬¬ä¸€ä¸ªæŸ¥è¯¢é‡ï¼Œæ²¡æœ‰åˆ™æŠ›å‡ºå¼‚å¸¸
         /// </summary>
         /// <returns></returns>
         public DataItemResource First()
@@ -208,7 +208,7 @@ namespace Ea.Expressive
             }
         }
 
-        #region IEnumerable<DataItemResource> ³ÉÔ±
+        #region IEnumerable<DataItemResource> æˆå‘˜
 
         /// <summary>
         /// 
@@ -221,7 +221,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region IEnumerable ³ÉÔ±
+        #region IEnumerable æˆå‘˜
 
         IEnumerator IEnumerable.GetEnumerator()
         {
@@ -230,7 +230,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ÄÚÇ¶Àà - Ã¶¾ÙÆ÷
+        #region å†…åµŒç±» - æšä¸¾å™¨
 
         /// <summary>
         /// 

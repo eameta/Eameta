@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ namespace Ea.Expressive
     /// <summary>
     /// 
     /// </summary>
-    [FunctionExpression(TOKEN, typeof(string), Category = FunctionCategory.Binary, ArgCount = 1)]
+    [FunctionExpression(TOKEN, typeof(string), Category = FunctionCategory.Binary, ArgCount = 1, ArgOptional = 1)]
     public sealed class BytesToBase64Expression : FunctionExpression
     {
         /// <summary>
@@ -65,7 +65,7 @@ namespace Ea.Expressive
         /// </summary>
         public Expression Options
         {
-            get { return Children[1]; }
+            get { return Children.Count == 2 ? Children[1]: null; }
         }
 
         /// <summary>

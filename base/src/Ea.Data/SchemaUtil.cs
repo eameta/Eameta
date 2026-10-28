@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -156,9 +156,29 @@ namespace Ea.Data
 
             DaoImpl daoImpl = (DaoImpl)runningContext.Actuator<IDao>();
             AbstractDriver driver = daoImpl.Factory.Driver;
+
+            // 不支持删除列的数据库（如 SQLite）必须明确拒绝：
+            // 架构同步路径会改走「重建表」的方式（见 SchemaTableDifference），而删字段命令没有这条退路。
+            EnsureSupportDropColumn(driver);
+
             SchemaTable schemaTable = new SchemaTable(entityField.Parent.Name);
 
             ExecuteSqlStrings(daoImpl, new SqlString[] { schemaTable.BuildDropColumnSqlString(driver, new SchemaColumn(driver, entityField), null) });
+        }
+
+        /// <summary>
+        /// 校验数据库驱动是否支持删除列，不支持时抛出语义明确的异常
+        /// </summary>
+        /// <param name="driver"></param>
+        /// <exception cref="NotSupportedException"></exception>
+        internal static void EnsureSupportDropColumn(AbstractDriver driver)
+        {
+            ArgumentValidation.CheckNull(nameof(driver), driver);
+
+            if (!driver.IsSupportDropColumn)
+            {
+                throw new NotSupportedException(String.Format("当前的数据库（{0}）不支持删除字段。", driver.DatabaseType));
+            }
         }
 
         /// <summary>

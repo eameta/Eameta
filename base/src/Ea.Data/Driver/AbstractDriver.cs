@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -41,7 +41,7 @@ namespace Ea.Data.Driver
             dataTypes = new DataTypeSqlAdapterManager(kernel, this);
         }
 
-        #region Êı¾İ¿âÊı¾İÀàĞÍ×¢²á
+        #region æ•°æ®åº“æ•°æ®ç±»å‹æ³¨å†Œ
 
         /// <summary>
         /// 
@@ -75,12 +75,12 @@ namespace Ea.Data.Driver
         #endregion
 
         /// <summary>
-        /// Êı¾İ¿âÀàĞÍ
+        /// æ•°æ®åº“ç±»å‹
         /// </summary>
         public abstract DatabaseType DatabaseType { get; }
 
         /// <summary>
-        /// Êı¾İÀàĞÍSqlÆ¥ÅäÆ÷
+        /// æ•°æ®ç±»å‹SqlåŒ¹é…å™¨
         /// </summary>
         internal DataTypeSqlAdapterManager DataTypes
         {
@@ -88,7 +88,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// »ñÈ¡×Ö·ûÀàÊı¾İ¿âÀàĞÍµÄÊı¾İ³¤¶È£¨Èç£ºÄ³Ğ©Êı¾İ¿âµÄ×Ö·ûÀàĞÍµÄ³¤¶ÈÎª×Ö½Ú³¤¶È£¬¶øÓĞĞ©Îª×Ö·û¸öÊı£©
+        /// è·å–å­—ç¬¦ç±»æ•°æ®åº“ç±»å‹çš„æ•°æ®é•¿åº¦ï¼ˆå¦‚ï¼šæŸäº›æ•°æ®åº“çš„å­—ç¬¦ç±»å‹çš„é•¿åº¦ä¸ºå­—èŠ‚é•¿åº¦ï¼Œè€Œæœ‰äº›ä¸ºå­—ç¬¦ä¸ªæ•°ï¼‰
         /// </summary>
         /// <param name="dataType"></param>
         /// <returns></returns>
@@ -98,7 +98,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ¸ù¾İÊı¾İ¿âÀàĞÍµÄ³¤¶È£¬»ñÈ¡Êı¾İÀàĞÍµÄ³¤¶È£¨Èç£ºÄ³Ğ©Êı¾İ¿âµÄ×Ö·ûÀàĞÍµÄ³¤¶ÈÎª×Ö½Ú³¤¶È£¬¶øÊı¾İÀàĞÍµÄ×Ö·ûÀàĞÍ³¤¶ÈÎª×Ö·ûÊı£©
+        /// æ ¹æ®æ•°æ®åº“ç±»å‹çš„é•¿åº¦ï¼Œè·å–æ•°æ®ç±»å‹çš„é•¿åº¦ï¼ˆå¦‚ï¼šæŸäº›æ•°æ®åº“çš„å­—ç¬¦ç±»å‹çš„é•¿åº¦ä¸ºå­—èŠ‚é•¿åº¦ï¼Œè€Œæ•°æ®ç±»å‹çš„å­—ç¬¦ç±»å‹é•¿åº¦ä¸ºå­—ç¬¦æ•°ï¼‰
         /// </summary>
         /// <param name="dbType"></param>
         /// <param name="length"></param>
@@ -109,19 +109,19 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö <see cref="IDbConnection"/> ¶ÔÏó¡£
+        /// å»ºç«‹ä¸€ä¸ª <see cref="IDbConnection"/> å¯¹è±¡ã€‚
         /// </summary>
         /// <returns></returns>
         public abstract IDbConnection CreateConnection();
 
         /// <summary>
-        /// ½¨Á¢Ò»¸ö<see cref="IDbCommand"/>¶ÔÏó¡£
+        /// å»ºç«‹ä¸€ä¸ª<see cref="IDbCommand"/>å¯¹è±¡ã€‚
         /// </summary>
         /// <returns></returns>
         public abstract IDbCommand CreateCommand();
 
         /// <summary>
-        /// ÅĞ¶ÏÖ¸¶¨µÄ±íÊÇ·ñÊÇÏµÍ³±í
+        /// åˆ¤æ–­æŒ‡å®šçš„è¡¨æ˜¯å¦æ˜¯ç³»ç»Ÿè¡¨
         /// </summary>
         /// <param name="tableName"></param>
         /// <returns></returns>
@@ -151,7 +151,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// »ñÈ¡Ö§³ÖÊÂÎñ¸ôÀëÀàĞÍ
+        /// è·å–æ”¯æŒäº‹åŠ¡éš”ç¦»ç±»å‹
         /// </summary>
         /// <param name="isolationLevel"></param>
         /// <returns></returns>
@@ -160,10 +160,10 @@ namespace Ea.Data.Driver
             return isolationLevel;
         }
 
-        #region ×¼±¸ÃüÁî¼°Óï¾ä
+        #region å‡†å¤‡å‘½ä»¤åŠè¯­å¥
 
         /// <summary>
-        /// ×¼±¸ÃüÁî
+        /// å‡†å¤‡å‘½ä»¤
         /// </summary>
         /// <param name="sqlString"></param>
         /// <returns></returns>
@@ -174,7 +174,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ×¼±¸ÃüÁî
+        /// å‡†å¤‡å‘½ä»¤
         /// </summary>
         /// <param name="command"></param>
         /// <param name="sqlString"></param>
@@ -199,9 +199,9 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ×¼±¸ÃüÁî¼°Óï¾ä
+        /// å‡†å¤‡å‘½ä»¤åŠè¯­å¥
         /// </summary>
-        /// <param name="command">ĞèÒª×¼±¸µÄÃüÁî£¬Îª¿ÕÊ±±íÊ¾½ö×¼±¸Óï¾ä</param>
+        /// <param name="command">éœ€è¦å‡†å¤‡çš„å‘½ä»¤ï¼Œä¸ºç©ºæ—¶è¡¨ç¤ºä»…å‡†å¤‡è¯­å¥</param>
         /// <param name="sqlString"></param>
         /// <param name="sqlStatement"></param>
         private void PrepareCommandImpl(IDbCommand command, SqlString sqlString, out string sqlStatement)
@@ -252,7 +252,7 @@ namespace Ea.Data.Driver
         #endregion
 
         /// <summary>
-        /// Éú³ÉÃüÁî¶ÔÏó
+        /// ç”Ÿæˆå‘½ä»¤å¯¹è±¡
         /// </summary>
         /// <param name="sql"></param>
         /// <returns></returns>
@@ -264,7 +264,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´´½¨Êı¾İ¿â²ÎÊı¶ÔÏó
+        /// åˆ›å»ºæ•°æ®åº“å‚æ•°å¯¹è±¡
         /// </summary>
         /// <param name="command"></param>
         /// <param name="name"></param>
@@ -299,7 +299,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÒıÓÃ±êÊ¶¿ªÊ¼·ûºÅ
+        /// å¼•ç”¨æ ‡è¯†å¼€å§‹ç¬¦å·
         /// </summary>
         public virtual char OpenQuote
         {
@@ -307,7 +307,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÒıÓÃ±êÊ¶½áÊø·ûºÅ
+        /// å¼•ç”¨æ ‡è¯†ç»“æŸç¬¦å·
         /// </summary>
         public virtual char CloseQuote
         {
@@ -315,7 +315,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ×Ö·û´®Á¬½ÓÔËËã·û
+        /// å­—ç¬¦ä¸²è¿æ¥è¿ç®—ç¬¦
         /// </summary>
         public virtual string StringConcatOperator
         {
@@ -386,7 +386,7 @@ namespace Ea.Data.Driver
             return value ? "1" : "0";
         }
         /// <summary>
-        /// ¸ñÊ½»¯Ê±¼äÎªSql×Ö·û´®
+        /// æ ¼å¼åŒ–æ—¶é—´ä¸ºSqlå­—ç¬¦ä¸²
         /// </summary>
         /// <param name="dateTime"></param>
         /// <returns></returns>
@@ -396,10 +396,10 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ¸ñÊ½»¯Êı¾İÎªSqlÎÄ±¾¸ñÊ½
+        /// æ ¼å¼åŒ–æ•°æ®ä¸ºSqlæ–‡æœ¬æ ¼å¼
         /// </summary>
-        /// <param name="dataType">Êı¾İÀàĞÍ</param>
-        /// <param name="value">ÊıÖµ</param>
+        /// <param name="dataType">æ•°æ®ç±»å‹</param>
+        /// <param name="value">æ•°å€¼</param>
         /// <returns></returns>
         public virtual String GetValueSql(DataType dataType, object value)
         {
@@ -444,10 +444,10 @@ namespace Ea.Data.Driver
 
             if (value == null) return "null";
 
-            // Ã¶¾Ù
+            // æšä¸¾
             if (type.IsEnum) type = typeof(int);
 
-            // ×ªÎªÄ¿±êÀàĞÍ£¬±ÈÈçÃ¶¾Ù×ªÎªÊı×Ö
+            // è½¬ä¸ºç›®æ ‡ç±»å‹ï¼Œæ¯”å¦‚æšä¸¾è½¬ä¸ºæ•°å­—
             value = Convert.ChangeType(value, type);
             if (value == null) return "null";
 
@@ -455,7 +455,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÅĞ¶ÏÖ¸¶¨µÄÊı¾İÀàĞÍÊÇ·ñ±ØĞëÖ¸¶¨Îª¿Õ
+        /// åˆ¤æ–­æŒ‡å®šçš„æ•°æ®ç±»å‹æ˜¯å¦å¿…é¡»æŒ‡å®šä¸ºç©º
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
@@ -465,7 +465,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖÔÚÊı¾İÔ´ÉÏ´´½¨ÃüÁîµÄÔ¤×¼±¸£¨»òÒÑ±àÒë£©°æ±¾¡£
+        /// æ˜¯å¦æ”¯æŒåœ¨æ•°æ®æºä¸Šåˆ›å»ºå‘½ä»¤çš„é¢„å‡†å¤‡ï¼ˆæˆ–å·²ç¼–è¯‘ï¼‰ç‰ˆæœ¬ã€‚
         /// </summary>
         public virtual bool IsSupportPreparingCommand
         {
@@ -473,17 +473,17 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖUPDATE...FROM...Óï·¨
+        /// æ˜¯å¦æ”¯æŒUPDATE...FROM...è¯­æ³•
         /// </summary>
         public virtual bool IsSupportUpdateFrom
         {
             get { return true; }
         }
 
-        #region DELETEÓï·¨Ïà¹Ø
+        #region DELETEè¯­æ³•ç›¸å…³
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö¶ÔDELETE...FROM...Óï·¨
+        /// æ˜¯å¦æ”¯æŒå¯¹DELETE...FROM...è¯­æ³•
         /// </summary>
         public virtual bool DeleteFromIsSupport
         {
@@ -491,7 +491,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖDELETE alias FROMÕâÖÖÓï·¨£¬¼´DELETEºóÃæÓĞ±í±ğÃûalias
+        /// æ˜¯å¦æ”¯æŒDELETE alias FROMè¿™ç§è¯­æ³•ï¼Œå³DELETEåé¢æœ‰è¡¨åˆ«åalias
         /// </summary>
         public virtual bool DeleteAliasIsSupport
         {
@@ -510,10 +510,10 @@ namespace Ea.Data.Driver
             return pattern;
         }
 
-        #region ´ÖÂÔ»ñÈ¡±í¼ÇÂ¼Êı
+        #region ç²—ç•¥è·å–è¡¨è®°å½•æ•°
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö´ÖÂÔ»ñÈ¡±í¼ÇÂ¼Êı
+        /// æ˜¯å¦æ”¯æŒç²—ç•¥è·å–è¡¨è®°å½•æ•°
         /// </summary>
         public virtual bool IsSupportCursoryTableCount
         {
@@ -521,7 +521,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´ÖÂÔ»ñÈ¡±í¼ÇÂ¼Êı
+        /// ç²—ç•¥è·å–è¡¨è®°å½•æ•°
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="entityName"></param>
@@ -533,10 +533,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region ·ÖÒ³ - LimitÓï¾ä
+        #region åˆ†é¡µ - Limitè¯­å¥
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖLIMITÓï·¨
+        /// æ˜¯å¦æ”¯æŒLIMITè¯­æ³•
         /// </summary>
         /// <param name="dao"></param>
         public virtual bool GetIsSupportLimit(IDao dao)
@@ -545,7 +545,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö²éÑ¯Æ«ÒÆÁ¿
+        /// æ˜¯å¦æ”¯æŒæŸ¥è¯¢åç§»é‡
         /// </summary>
         /// <param name="dao"></param>
         public virtual bool GetIsSupportLimitOffset(IDao dao)
@@ -554,7 +554,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖÊ¡ÂÔÆ«ÒÆÁ¿£¨±ÈÈçÆ«ÒÆÁ¿Îª0£©
+        /// æ˜¯å¦æ”¯æŒçœç•¥åç§»é‡ï¼ˆæ¯”å¦‚åç§»é‡ä¸º0ï¼‰
         /// </summary>
         public virtual bool IsSupportLimitOffsetIgnore
         {
@@ -562,7 +562,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖLIMITÓï¾äÊ¹ÓÃ²ÎÊı
+        /// æ˜¯å¦æ”¯æŒLIMITè¯­å¥ä½¿ç”¨å‚æ•°
         /// </summary>
         /// <param name="dao"></param>
         public virtual bool GetIsSupportParameterLimit(IDao dao)
@@ -571,7 +571,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// LIMITÓï¾äÊÇ·ñ²ÉÓÃ×î´óÖµ·½Ê½£¨·ñÔò²ÉÓÃÆğÊ¼ºÍ½áÊøË÷ÒıµÄ·½Ê½£©
+        /// LIMITè¯­å¥æ˜¯å¦é‡‡ç”¨æœ€å¤§å€¼æ–¹å¼ï¼ˆå¦åˆ™é‡‡ç”¨èµ·å§‹å’Œç»“æŸç´¢å¼•çš„æ–¹å¼ï¼‰
         /// </summary>
         public virtual bool IsLimitByMax
         {
@@ -579,7 +579,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ÊÇ·ñÒÔÏà·´µÄË³Ğò°ó¶¨LIMIT²ÎÊı£¨Õı³£Ë³ĞòÊÇÆğÊ¼Ë÷ÒıÊıÔÚÇ°£¬×î´óÌõÊı»ò½áÊøË÷ÒıÊıÔÚºó£©
+        /// æ˜¯å¦ä»¥ç›¸åçš„é¡ºåºç»‘å®šLIMITå‚æ•°ï¼ˆæ­£å¸¸é¡ºåºæ˜¯èµ·å§‹ç´¢å¼•æ•°åœ¨å‰ï¼Œæœ€å¤§æ¡æ•°æˆ–ç»“æŸç´¢å¼•æ•°åœ¨åï¼‰
         /// </summary>
         public virtual bool BindLimitParametersInReverseOrder
         {
@@ -587,18 +587,18 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// »ñÈ¡LimitÓï¾ä
+        /// è·å–Limitè¯­å¥
         /// </summary>
         /// <param name="sqlString"></param>
         /// <param name="hasOffset"></param>
         /// <returns></returns>
         public virtual SqlString GetLimitSqlString(SqlString sqlString, bool hasOffset)
         {
-            throw new NotSupportedException(String.Format("{0}Êı¾İ¿â²»Ö§³ÖLimitÓï¾ä¡£", DatabaseType));
+            throw new NotSupportedException(String.Format("{0}æ•°æ®åº“ä¸æ”¯æŒLimitè¯­å¥ã€‚", DatabaseType));
         }
 
         /// <summary>
-        /// »ñÈ¡LimitÓï¾ä
+        /// è·å–Limitè¯­å¥
         /// </summary>
         /// <param name="sqlString"></param>
         /// <param name="offset"></param>
@@ -611,10 +611,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region Çå¿Õ±í
+        #region æ¸…ç©ºè¡¨
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö¿ìËÙÇå¿Õ±íµÄËùÓĞÊı¾İ
+        /// æ˜¯å¦æ”¯æŒå¿«é€Ÿæ¸…ç©ºè¡¨çš„æ‰€æœ‰æ•°æ®
         /// </summary>
         public virtual bool IsSupportSpecialClearUp
         {
@@ -622,7 +622,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ×é×°³ö¿ìËÙÇå¿Õ±íµÄSQLÓï¾ä
+        /// ç»„è£…å‡ºå¿«é€Ÿæ¸…ç©ºè¡¨çš„SQLè¯­å¥
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="tableName"></param>
@@ -636,10 +636,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region ´óÅúÁ¿²åÈë
+        #region å¤§æ‰¹é‡æ’å…¥
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö´óÅúÁ¿²åÈë
+        /// æ˜¯å¦æ”¯æŒå¤§æ‰¹é‡æ’å…¥
         /// </summary>
         public virtual bool IsSupportBulkCopy
         {
@@ -647,7 +647,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´óÅúÁ¿²åÈë
+        /// å¤§æ‰¹é‡æ’å…¥
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="dt"></param>
@@ -657,10 +657,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region CombÌØÊâ´¦Àí£¨Ö÷ÒªÊÇ×÷ÎªÖ÷¼üµÄÅÅĞòÎÊÌâ£©
+        #region Combç‰¹æ®Šå¤„ç†ï¼ˆä¸»è¦æ˜¯ä½œä¸ºä¸»é”®çš„æ’åºé—®é¢˜ï¼‰
 
         /// <summary>
-        /// ×ª»»ÔËĞĞÖµÎªÊı¾İ¿â´æ´¢ÓÃÖµ
+        /// è½¬æ¢è¿è¡Œå€¼ä¸ºæ•°æ®åº“å­˜å‚¨ç”¨å€¼
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -670,7 +670,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ×ª»»Êı¾İ¿â´æ´¢ÓÃÖµÎªÔËĞĞÖµ
+        /// è½¬æ¢æ•°æ®åº“å­˜å‚¨ç”¨å€¼ä¸ºè¿è¡Œå€¼
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
@@ -681,10 +681,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region »ñÈ¡Ëæ»úÅÅĞòÓï¾ä
+        #region è·å–éšæœºæ’åºè¯­å¥
 
         /// <summary>
-        /// »ñÈ¡Ëæ»úÅÅĞòÓï¾ä
+        /// è·å–éšæœºæ’åºè¯­å¥
         /// </summary>
         /// <returns></returns>
         public virtual SqlString GetRandomOrderSqlString()
@@ -695,7 +695,7 @@ namespace Ea.Data.Driver
         #endregion
 
         /// <summary>
-        /// ÊÇ·ñÊÇÎ¥·´Î¨Ò»Ô¼ÊøÒì³£
+        /// æ˜¯å¦æ˜¯è¿åå”¯ä¸€çº¦æŸå¼‚å¸¸
         /// </summary>
         /// <param name="ex"></param>
         /// <returns></returns>
@@ -705,7 +705,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ½¨Á¢Íâ¼üÁ¬½ÓÉú³ÉÆ÷¶ÔÏó
+        /// å»ºç«‹å¤–é”®è¿æ¥ç”Ÿæˆå™¨å¯¹è±¡
         /// </summary>
         /// <returns></returns>
         public virtual JoinFragment CreateOuterJoinFragment()
@@ -714,7 +714,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// »ñÈ¡SQL²éÑ¯Ê¹ÓÃµÄ±íÃû£¨±ÈÈçÄ³Ğ©Êı¾İ¿âµÄÁÙÊ±±íĞèÒªÌØÊâ´¦Àí£©
+        /// è·å–SQLæŸ¥è¯¢ä½¿ç”¨çš„è¡¨åï¼ˆæ¯”å¦‚æŸäº›æ•°æ®åº“çš„ä¸´æ—¶è¡¨éœ€è¦ç‰¹æ®Šå¤„ç†ï¼‰
         /// </summary>
         /// <param name="table"></param>
         /// <returns></returns>
@@ -724,7 +724,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ¸üĞÂ·µ»ØÓï¾äµÄÖ§³ÖÀàĞÍ
+        /// æ›´æ–°è¿”å›è¯­å¥çš„æ”¯æŒç±»å‹
         /// </summary>
         public virtual ReturningType ReturningType
         {
@@ -732,7 +732,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// Ëø¶¨Óï¾äÊÇ·ñÊÇFROM±íºóµÄWITH£¬·ñÔòÓÃ×îºóµÄFORÓï¾ä
+        /// é”å®šè¯­å¥æ˜¯å¦æ˜¯FROMè¡¨åçš„WITHï¼Œå¦åˆ™ç”¨æœ€åçš„FORè¯­å¥
         /// </summary>
         public virtual bool LockIsWith
         {
@@ -748,7 +748,7 @@ namespace Ea.Data.Driver
         {
             if (lockOptions == null || lockOptions.Type == LockType.None)
             {
-                // ²»¼ÓËø
+                // ä¸åŠ é”
                 return null;
             }
 
@@ -779,12 +779,12 @@ namespace Ea.Data.Driver
             return builder.ToSqlString();
         }
 
-        #region Êı¾İ¿â¼Ü¹¹ÀàÓï¾ä
+        #region æ•°æ®åº“æ¶æ„ç±»è¯­å¥
 
-        #region »ñÈ¡ÅĞ¶Ï±íÊÇ·ñ´æÔÚµÄÓï¾ä
+        #region è·å–åˆ¤æ–­è¡¨æ˜¯å¦å­˜åœ¨çš„è¯­å¥
 
         /// <summary>
-        /// »ñÈ¡ÅĞ¶Ï±íÊÇ·ñ´æÔÚµÄÓï¾ä
+        /// è·å–åˆ¤æ–­è¡¨æ˜¯å¦å­˜åœ¨çš„è¯­å¥
         /// </summary>
         /// <param name="tableName"></param>
         /// <returns></returns>
@@ -795,10 +795,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region »ñÈ¡ÅĞ¶Ï×Ö¶ÎÊÇ·ñ´æÔÚµÄÓï¾ä
+        #region è·å–åˆ¤æ–­å­—æ®µæ˜¯å¦å­˜åœ¨çš„è¯­å¥
 
         /// <summary>
-        /// »ñÈ¡ÅĞ¶Ï×Ö¶ÎÊÇ·ñ´æÔÚµÄÓï¾ä
+        /// è·å–åˆ¤æ–­å­—æ®µæ˜¯å¦å­˜åœ¨çš„è¯­å¥
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="columnName"></param>
@@ -826,10 +826,10 @@ namespace Ea.Data.Driver
             return builder.ToSqlString();
         }
 
-        #region ´´½¨±í
+        #region åˆ›å»ºè¡¨
 
         /// <summary>
-        /// ´´½¨±í
+        /// åˆ›å»ºè¡¨
         /// </summary>
         /// <param name="table"></param>
         /// <param name="defaultSchema"></param>
@@ -865,7 +865,8 @@ namespace Ea.Data.Driver
                     builder.Add(" NOT NULL");
                     if (includeDefaultConstraint)
                     {
-                        builder.Add(BuildCreateDefaultSqlString(table.Name, column.Name, DataTypes.ObjectToSql(column.DataType, column.DataType.EmptyValue)));
+                        // åˆ—é»˜è®¤å€¼ä¼˜å…ˆä½¿ç”¨å­—æ®µè®¾å®šçš„åˆå§‹å€¼ï¼ˆEntityField.InitialValueï¼‰ï¼Œæœªè®¾å®šæ—¶ä½¿ç”¨æ•°æ®ç±»å‹çš„ç©ºå€¼
+                        builder.Add(BuildCreateDefaultSqlString(table.Name, column.Name, DataTypes.ObjectToSql(column.DataType, column.DefaultValue)));
                     }
                 }
 
@@ -898,7 +899,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// ´´½¨Î¨Ò»Ô¼Êø
+        /// åˆ›å»ºå”¯ä¸€çº¦æŸ
         /// </summary>
         /// <param name="keyName"></param>
         /// <param name="columns"></param>
@@ -948,10 +949,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region Î¨Ò»Ô¼Êø
+        #region å”¯ä¸€çº¦æŸ
 
         /// <summary>
-        /// É¾³ıÎ¨Ò»Ô¼Êø
+        /// åˆ é™¤å”¯ä¸€çº¦æŸ
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="uniqueName"></param>
@@ -963,7 +964,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// Ôö¼ÓÎ¨Ò»Ô¼Êø
+        /// å¢åŠ å”¯ä¸€çº¦æŸ
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="uniqueName"></param>
@@ -977,10 +978,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region ĞÂÔö¡¢É¾³ıÖ÷¼ü
+        #region æ–°å¢ã€åˆ é™¤ä¸»é”®
 
         /// <summary>
-        /// Éú³ÉÉ¾³ıÖ÷¼üµÄSqlÓï¾ä
+        /// ç”Ÿæˆåˆ é™¤ä¸»é”®çš„Sqlè¯­å¥
         /// </summary>
         /// <param name="tableName"></param>
         /// <returns></returns>
@@ -993,7 +994,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// Éú³ÉĞÂÔöÖ÷¼üµÄSqlÓï¾ä
+        /// ç”Ÿæˆæ–°å¢ä¸»é”®çš„Sqlè¯­å¥
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="columnName"></param>
@@ -1020,10 +1021,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region ĞÂÔö¡¢É¾³ıÄ¬ÈÏÖµ
+        #region æ–°å¢ã€åˆ é™¤é»˜è®¤å€¼
 
         /// <summary>
-        /// Éú³É´´½¨ÁĞÄ¬ÈÏÖµµÄ½Å±¾
+        /// ç”Ÿæˆåˆ›å»ºåˆ—é»˜è®¤å€¼çš„è„šæœ¬
         /// </summary>
         /// <returns></returns>
         public virtual SqlString BuildCreateDefaultSqlString(string tableName, string columnName, string defaultValue)
@@ -1044,7 +1045,7 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
-        /// Éú³ÉÉ¾³ıÄ¬ÈÏÖµ½Å±¾
+        /// ç”Ÿæˆåˆ é™¤é»˜è®¤å€¼è„šæœ¬
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="column"></param>
@@ -1055,22 +1056,43 @@ namespace Ea.Data.Driver
             throw new NotSupportedException();
         }
 
+        /// <summary>
+        /// æ˜¯å¦æ”¯æŒä¿®æ”¹å·²æœ‰åˆ—çš„é»˜è®¤å€¼ï¼ˆæ”¯æŒæ—¶æ‰ä¼šåœ¨æ¶æ„åŒæ­¥ä¸­ä¿®æ­£é»˜è®¤å€¼å·®å¼‚ï¼‰
+        /// </summary>
+        public virtual bool IsSupportAlterDefault
+        {
+            get { return false; }
+        }
+
+        /// <summary>
+        /// ç”Ÿæˆç»™å·²æœ‰åˆ—æ·»åŠ é»˜è®¤å€¼çš„è„šæœ¬ï¼ˆè¿”å› null è¡¨ç¤ºä¸æ”¯æŒï¼‰
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <param name="columnName"></param>
+        /// <param name="defaultValue">é»˜è®¤å€¼ SQL</param>
+        /// <param name="defaultSchema"></param>
+        /// <returns></returns>
+        public virtual SqlString BuildAddDefaultSqlString(string tableName, string columnName, string defaultValue, string defaultSchema)
+        {
+            return null;
+        }
+
         #endregion
 
         /// <summary>
-        /// Î´Ö¸¶¨ÈÎºÎÁĞÊ±µÄ²åÈëÓï·¨
+        /// æœªæŒ‡å®šä»»ä½•åˆ—æ—¶çš„æ’å…¥è¯­æ³•
         /// </summary>
         public virtual string SqlStringOfInsertNoColumns
         {
             get { return "values ( )"; }
         }
 
-        #region »ñÈ¡É¾³ı±íµÄÓï¾ä
+        #region è·å–åˆ é™¤è¡¨çš„è¯­å¥
 
         /// <summary>
-        /// »ñÈ¡É¾³ı±íµÄÓï¾ä
+        /// è·å–åˆ é™¤è¡¨çš„è¯­å¥
         /// </summary>
-        /// <param name="tableName">±íÃû³Æ</param>
+        /// <param name="tableName">è¡¨åç§°</param>
         /// <param name="defaultSchema"></param>
         /// <returns></returns>
         public virtual SqlString BuildDropTableSqlString(string tableName, string defaultSchema)
@@ -1094,13 +1116,13 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region »ñÈ¡¸ü¸Ä±íÃû³ÆµÄÓï¾ä
+        #region è·å–æ›´æ”¹è¡¨åç§°çš„è¯­å¥
 
         /// <summary>
-        /// »ñÈ¡¸ü¸Ä±íÃû³ÆµÄÓï¾ä
+        /// è·å–æ›´æ”¹è¡¨åç§°çš„è¯­å¥
         /// </summary>
-        /// <param name="tableName">Ãû³Æ</param>
-        /// <param name="newTableName">ĞÂµÄÃû³Æ</param>
+        /// <param name="tableName">åç§°</param>
+        /// <param name="newTableName">æ–°çš„åç§°</param>
         /// <returns></returns>
         public virtual SqlString BuildRenameTableSqlString(string tableName, string newTableName)
         {
@@ -1109,14 +1131,14 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region »ñÈ¡¸ü¸Ä×Ö¶ÎÃû³ÆµÄÓï¾ä
+        #region è·å–æ›´æ”¹å­—æ®µåç§°çš„è¯­å¥
 
         /// <summary>
-        /// »ñÈ¡¸ü¸Ä×Ö¶ÎÃû³ÆµÄÓï¾ä
+        /// è·å–æ›´æ”¹å­—æ®µåç§°çš„è¯­å¥
         /// </summary>
-        /// <param name="tableName">±íÃû³Æ</param>
-        /// <param name="columnName">×Ö¶ÎÃû</param>
-        /// <param name="destName">Ä¿±ê×Ö¶ÎÃû</param>
+        /// <param name="tableName">è¡¨åç§°</param>
+        /// <param name="columnName">å­—æ®µå</param>
+        /// <param name="destName">ç›®æ ‡å­—æ®µå</param>
         /// <param name="dataType"></param>
         /// <returns></returns>
         public virtual string BuildRenameColumnSqlString(string tableName, string columnName, string destName, string dataType)
@@ -1126,22 +1148,26 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region ±ä¸üÁĞÊı¾İÀàĞÍ
+        #region å˜æ›´åˆ—æ•°æ®ç±»å‹
 
         /// <summary>
-        /// ±ä¸üÁĞÊı¾İÀàĞÍÓï¾ä
+        /// å˜æ›´åˆ—æ•°æ®ç±»å‹è¯­å¥
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="columnName"></param>
         /// <param name="columnType"></param>
+        /// <param name="actualColumn">
+        /// æ•°æ®åº“ä¸­è¯¥åˆ—çš„å®é™…å®šä¹‰ã€‚å¤šæ•°æ•°æ®åº“ï¼ˆSQL Serverã€PostgreSQLï¼‰çš„å˜æ›´åˆ—ç±»å‹è¯­å¥åªæŒ‡å®šæ–°ç±»å‹ã€è‡ªåŠ¨ä¿ç•™å…¶å®ƒå±æ€§ï¼Œ
+        /// å› æ­¤å¯ä»¥å¿½ç•¥ï¼›ä½† MySQL çš„ MODIFY COLUMN æ˜¯ã€Œæ•´åˆ—é‡å®šä¹‰ã€ï¼Œå¿…é¡»æ®æ­¤é‡è¿° NOT NULL ä¸é»˜è®¤å€¼ã€‚
+        /// </param>
         /// <returns></returns>
-        public virtual SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType)
+        public virtual SqlString BuildAlterColumnTypeSqlString(string tableName, string columnName, DriverDbType columnType, SchemaColumn actualColumn = null)
         {
             throw new NotSupportedException();
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö±ä¸üÁĞÊı¾İÀàĞÍ
+        /// æ˜¯å¦æ”¯æŒå˜æ›´åˆ—æ•°æ®ç±»å‹
         /// </summary>
         public virtual bool IsSupportAlterColumnType
         {
@@ -1150,10 +1176,10 @@ namespace Ea.Data.Driver
 
         #endregion
 
-        #region É¾³ıÁĞ
+        #region åˆ é™¤åˆ—
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖÉ¾³ıÁĞ
+        /// æ˜¯å¦æ”¯æŒåˆ é™¤åˆ—
         /// </summary>
         public virtual bool IsSupportDropColumn
         {
@@ -1170,41 +1196,20 @@ namespace Ea.Data.Driver
         protected abstract SqlString BuildDropAllIndexWithColumnSqlString(string table, SchemaColumn column, string defaultSchema);
 
         /// <summary>
-        /// 
+        /// ç”Ÿæˆåˆ é™¤åˆ—è¯­å¥ã€‚
+        /// å„æ•°æ®åº“å·®å¼‚å¾ˆå¤§ï¼šSQL Server å¿…é¡»å…ˆåˆ é™¤ç´¢å¼•ä¸é»˜è®¤çº¦æŸæ‰èƒ½åˆ åˆ—ï¼›PostgreSQL/MySQL ä¼šè‡ªè¡Œå¤„ç†ç´¢å¼•ï¼›
+        /// SQLite ä¸æ”¯æŒåˆ åˆ—ï¼Œåªèƒ½æ•´è¡¨é‡å»ºï¼›å› æ­¤ç”±å„é©±åŠ¨è‡ªè¡Œå®ç°ï¼ŒåŸºç±»ä¸å†æä¾›é»˜è®¤å®ç°ã€‚
         /// </summary>
         /// <param name="tableName"></param>
         /// <param name="column"></param>
         /// <param name="defaultSchema"></param>
         /// <returns></returns>
-        public virtual SqlString BuildDropColumnSqlString(string tableName, SchemaColumn column, string defaultSchema)
-        {
-            SqlStringBuilder builder = new SqlStringBuilder();
-
-            // É¾³ıÏà¹ØË÷Òı
-            builder.Add(BuildDropAllIndexWithColumnSqlString(tableName, column, defaultSchema));
-
-            // É¾³ıÄ¬ÈÏÖµ
-            // ÓĞĞ©Êı¾İ¿â²»Ö§³ÖÉ¾³ıÄ¬ÈÏÖµ£¬ÈçSQLite
-            SqlString dropDefault = BuildDropDefaultSqlString(tableName, column, defaultSchema);
-            if (dropDefault != null && !dropDefault.IsEmpty)
-            {
-                builder.Add(dropDefault).Add(SqlString.Semicolon).Add(Environment.NewLine);
-            }
-
-            // É¾³ıÁĞ
-            builder.Add(@$"IF EXISTS(SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('{tableName}') AND name = '{column.Name}')
-BEGIN
-   ALTER TABLE {BuildTableNameSqlString(defaultSchema, tableName)} DROP COLUMN {new DbObjectName(this, column.Name)}
-END
-");
-
-            return builder.ToSqlString();
-        }
+        public abstract SqlString BuildDropColumnSqlString(string tableName, SchemaColumn column, string defaultSchema);
 
         #endregion
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖÓï·¨ 'drop table if exists NAME'
+        /// æ˜¯å¦æ”¯æŒè¯­æ³• 'drop table if exists NAME'
         /// </summary>
         protected virtual bool SupportsIfExistsBeforeTableName
         {
@@ -1212,7 +1217,7 @@ END
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖÓï·¨ 'drop table NAME if exists'
+        /// æ˜¯å¦æ”¯æŒè¯­æ³• 'drop table NAME if exists'
         /// </summary>
         protected virtual bool SupportsIfExistsAfterTableName
         {
@@ -1220,7 +1225,7 @@ END
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³Ö <c>UNIQUE</c> Óï·¨
+        /// æ˜¯å¦æ”¯æŒ <c>UNIQUE</c> è¯­æ³•
         /// </summary>
         public virtual bool SupportsUnique
         {
@@ -1228,14 +1233,14 @@ END
         }
 
         /// <summary>
-        /// ÁĞÔÊĞíÎª¿ÕÊ±µÄ±êÊ¶
+        /// åˆ—å…è®¸ä¸ºç©ºæ—¶çš„æ ‡è¯†
         /// </summary>
         public virtual string SqlStringOfNullColumn
         {
             get { return String.Empty; }
         }
 
-        #region ±ä¸ü±í£¨Ôö¼ÓÁĞ£©
+        #region å˜æ›´è¡¨ï¼ˆå¢åŠ åˆ—ï¼‰
 
         /// <summary>
         /// 
@@ -1255,9 +1260,9 @@ END
         public virtual SqlString[] BuildAddColumnSqlStrings(string tableName, SchemaColumn column, string defaultSchema)
         {
             SqlStringBuilder builder = new SqlStringBuilder()
-                // ALTER TABLE ±íÃû
+                // ALTER TABLE è¡¨å
                 .Add("ALTER TABLE ").Add(BuildTableNameSqlString(defaultSchema, tableName)).Add(SqlString.WHITESPACE)
-                // ADD COLUMN ÁĞÃû Êı¾İÀàĞÍ
+                // ADD COLUMN åˆ—å æ•°æ®ç±»å‹
                 .Add(SqlStringOfAddColumn).Add(SqlString.WHITESPACE)
                 .Add(new DbObjectName(this, column.Name)).Add(SqlString.WHITESPACE).Add(column.DriverDbType.ToString());
 
@@ -1269,8 +1274,8 @@ END
             }
             else
             {
-                // ·Ö²¼Ê½Çé¿öÏÂ£¬±ØĞëÎª×Ö¶Î¼ÓÄ¬ÈÏÖµ£¬ÒòÎª¸÷·Ö²¼ÏµÍ³µÄ±í¶¨Òå²¢²»Ò»¶¨Ò»ÖÂ£¬²»¼ÓÈëÄ¬ÈÏÖµ£¬¾Í¿ÉÄÜµ¼ÖÂ²åÈëÊ§°Ü
-                builder.Add(BuildCreateDefaultSqlString(tableName, column.Name, DataTypes.ObjectToSql(column.DataType, column.DataType.EmptyValue)))
+                // åˆ†å¸ƒå¼æƒ…å†µä¸‹ï¼Œå¿…é¡»ä¸ºå­—æ®µåŠ é»˜è®¤å€¼ï¼Œå› ä¸ºå„åˆ†å¸ƒç³»ç»Ÿçš„è¡¨å®šä¹‰å¹¶ä¸ä¸€å®šä¸€è‡´ï¼Œä¸åŠ å…¥é»˜è®¤å€¼ï¼Œå°±å¯èƒ½å¯¼è‡´æ’å…¥å¤±è´¥
+                builder.Add(BuildCreateDefaultSqlString(tableName, column.Name, DataTypes.ObjectToSql(column.DataType, column.DefaultValue)))
                     .Add(" NOT NULL");
             }
 
@@ -1278,7 +1283,7 @@ END
         }
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖĞÂÔöÁĞ
+        /// æ˜¯å¦æ”¯æŒæ–°å¢åˆ—
         /// </summary>
         public virtual bool IsSupportAddColumn
         {
@@ -1287,10 +1292,10 @@ END
 
         #endregion
 
-        #region Ë÷Òı
+        #region ç´¢å¼•
 
         /// <summary>
-        /// ÊÇ·ñÖ§³ÖË÷Òı
+        /// æ˜¯å¦æ”¯æŒç´¢å¼•
         /// </summary>
         public virtual bool IsSupportIndex
         {
@@ -1298,7 +1303,7 @@ END
         }
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨±íµÄË÷Òı
+        /// è·å–æŒ‡å®šè¡¨çš„ç´¢å¼•
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="entityName"></param>
@@ -1309,7 +1314,7 @@ END
         }
 
         /// <summary>
-        /// °´±íÇåÀí¾ÉË÷Òı
+        /// æŒ‰è¡¨æ¸…ç†æ—§ç´¢å¼•
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="entityName"></param>
@@ -1327,17 +1332,17 @@ END
 
             foreach (string physicalIndexName in GetIndexes(dao, entityName))
             {
-                // ±Ü¿ªÊÖ¶¯´´½¨µÄË÷Òı
+                // é¿å¼€æ‰‹åŠ¨åˆ›å»ºçš„ç´¢å¼•
                 if (physicalIndexName.StartsWith(prefix) && !indexInApp.Contains(physicalIndexName))
                 {
-                    // ¾ÉË÷ÒıĞèÒªÉ¾³ı
+                    // æ—§ç´¢å¼•éœ€è¦åˆ é™¤
                     sqls.Add(String.Format("DROP INDEX {0} ON {1}", QuoteName(physicalIndexName), QuoteName(entityName)));
                 }
             }
 
             if (sqls.Count == 0)
             {
-                // Ã»ÓĞ·¢Éú±ä»¯
+                // æ²¡æœ‰å‘ç”Ÿå˜åŒ–
                 return;
             }
 
@@ -1366,11 +1371,11 @@ END
         }
 
         /// <summary>
-        /// È·±£Ë÷Òı´´½¨£¨É¾³ı¾ÉË÷Òı£¬´´½¨ĞÂË÷Òı£©
+        /// ç¡®ä¿ç´¢å¼•åˆ›å»ºï¼ˆåˆ é™¤æ—§ç´¢å¼•ï¼Œåˆ›å»ºæ–°ç´¢å¼•ï¼‰
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="entityIndex"></param>
-        /// <returns>Ö´ĞĞ´´½¨</returns>
+        /// <returns>æ‰§è¡Œåˆ›å»º</returns>
         public virtual bool EnsureBuildIndex(IDao dao, EntityIndex entityIndex)
         {
             IList<string> physicalIndexNames = GetIndexes(dao, entityIndex.EntityName);
@@ -1382,20 +1387,20 @@ END
             {
                 if (string.Equals(physicalIndexName, entityIndex.PhysicalName, StringComparison.OrdinalIgnoreCase))
                 {
-                    // Ë÷ÒıÒÑ½¨Á¢
+                    // ç´¢å¼•å·²å»ºç«‹
                     existed = true;
                 }
             }
 
             if (!existed)
             {
-                // Ë÷Òı²»´æÔÚ£¬Ôò½¨Á¢
+                // ç´¢å¼•ä¸å­˜åœ¨ï¼Œåˆ™å»ºç«‹
                 sqls.Add(BuildCreateIndexSqlString(dao, entityIndex));
             }
 
             if (sqls.Count == 0)
             {
-                // Ã»ÓĞ·¢Éú±ä»¯
+                // æ²¡æœ‰å‘ç”Ÿå˜åŒ–
                 return false;
             }
 
@@ -1438,13 +1443,13 @@ END
 
         #endregion
 
-        #region Êı¾İ¿â°æ±¾»ñÈ¡£¨ÓĞ»º´æ£©
+        #region æ•°æ®åº“ç‰ˆæœ¬è·å–ï¼ˆæœ‰ç¼“å­˜ï¼‰
 
         private string dbVersionString = null;
         private Version dbVersion = null;
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ¿â°æ±¾µÄÎÄ±¾ĞÎÊ½
+        /// è·å–æ•°æ®åº“ç‰ˆæœ¬çš„æ–‡æœ¬å½¢å¼
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>
@@ -1465,7 +1470,7 @@ END
         protected abstract string QueryDbVersionStringImpl(IDao dao);
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ¿â°æ±¾
+        /// è·å–æ•°æ®åº“ç‰ˆæœ¬
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>
@@ -1479,7 +1484,7 @@ END
         }
 
         /// <summary>
-        /// ·ÖÎöÊı¾İ¿â°æ±¾
+        /// åˆ†ææ•°æ®åº“ç‰ˆæœ¬
         /// </summary>
         /// <param name="versionString"></param>
         /// <returns></returns>
@@ -1487,7 +1492,7 @@ END
 
         #endregion
 
-        #region Êı¾İ¼Ü¹¹»ñÈ¡
+        #region æ•°æ®æ¶æ„è·å–
 
         /// <summary>
         /// 
@@ -1512,24 +1517,24 @@ END
 
         #endregion
 
-        #region Êı¾İ¿âÎ¬»¤
+        #region æ•°æ®åº“ç»´æŠ¤
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ¿âÃû³Æ
+        /// è·å–æ•°æ®åº“åç§°
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>
         public abstract string GetDbName(IDao dao);
 
         /// <summary>
-        /// »ñÈ¡Êı¾İ¿â´óĞ¡
+        /// è·å–æ•°æ®åº“å¤§å°
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>
         public abstract long GetDbSize(IDao dao);
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨±íĞÅÏ¢
+        /// è·å–æŒ‡å®šè¡¨ä¿¡æ¯
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="tableName"></param>
@@ -1541,10 +1546,10 @@ END
 
         #endregion
 
-        #region È«¾ÖÊı¾İ¿âÎ¬»¤£¨´´½¨¿â¡¢ÓÃ»§¡¢¸³È¨µÈ£©
+        #region å…¨å±€æ•°æ®åº“ç»´æŠ¤ï¼ˆåˆ›å»ºåº“ã€ç”¨æˆ·ã€èµ‹æƒç­‰ï¼‰
 
         /// <summary>
-        /// ¼ì²éµ±Ç°ÓÃ»§ÊÇ·ñÊÇ³¬¼¶ÓÃ»§
+        /// æ£€æŸ¥å½“å‰ç”¨æˆ·æ˜¯å¦æ˜¯è¶…çº§ç”¨æˆ·
         /// </summary>
         /// <param name="dao"></param>
         /// <returns></returns>
@@ -1554,7 +1559,7 @@ END
         }
 
         /// <summary>
-        /// ´´½¨Êı¾İ¿â
+        /// åˆ›å»ºæ•°æ®åº“
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="database"></param>
@@ -1563,7 +1568,7 @@ END
         }
 
         /// <summary>
-        /// ´´½¨Ö¸¶¨Êı¾İ¿âµÄ³¬¼¶ÓÃ»§
+        /// åˆ›å»ºæŒ‡å®šæ•°æ®åº“çš„è¶…çº§ç”¨æˆ·
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="database"></param>
@@ -1574,7 +1579,7 @@ END
         }
 
         /// <summary>
-        /// ´´½¨Ö¸¶¨Êı¾İ¿âµÄÆÕÍ¨ÓÃ»§
+        /// åˆ›å»ºæŒ‡å®šæ•°æ®åº“çš„æ™®é€šç”¨æˆ·
         /// </summary>
         /// <param name="dao"></param>
         /// <param name="database"></param>
@@ -1597,7 +1602,7 @@ END
 
         #endregion
 
-        #region ¾²Ì¬¹¤¾ß·½·¨
+        #region é™æ€å·¥å…·æ–¹æ³•
 
         /// <summary>
         /// 
@@ -1665,7 +1670,7 @@ END
         }
 
         /// <summary>
-        /// »ñÈ¡µ±Ç°Êı¾İ¿âÁ¬½Ó
+        /// è·å–å½“å‰æ•°æ®åº“è¿æ¥
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>

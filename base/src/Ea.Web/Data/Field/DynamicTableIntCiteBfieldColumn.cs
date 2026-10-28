@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -49,13 +49,13 @@ namespace Ea.Web.Data.Field
         /// </summary>
         /// <param name="columnOptions"></param>
         /// <param name="bentityRuntimeAccess"></param>
-        protected override void BuildColumnOptions(JsonDictionary columnOptions, BentityRuntimeAccess bentityRuntimeAccess)
+        protected override void BuildColumnOptions(JsonObject columnOptions, BentityRuntimeAccess bentityRuntimeAccess)
         {
             base.BuildColumnOptions(columnOptions, bentityRuntimeAccess);
 
-            columnOptions.Add("targetEntitySn", Bfield.EntityIntCite.TargetEntity.Sn)
-                .Add("hostEntitySn", Bfield.Parent.Entity.Sn)
-                .Add("hostBfield", Bfield.Name);
+            columnOptions.AddValue("targetEntitySn", Bfield.EntityIntCite.TargetEntity.Sn)
+                .AddValue("hostEntitySn", Bfield.Parent.Entity.Sn)
+                .AddValue("hostBfield", Bfield.Name);
 
             if (IntCiteBfieldIntercomputation.TryGet(RunningContext, Bfield, out IntCiteBfieldIntercomputation intercomputation))
             {
@@ -63,7 +63,7 @@ namespace Ea.Web.Data.Field
                 // 除本字段之外，还有依赖字段时，需要动态获取选项
                 if (dependentFieldNames.Count > 1)
                 {
-                    columnOptions.Add("getSources", UrlBuilder.Create<IntCiteBfieldSelect.GetIntIdTokens>(Kernel)
+                    columnOptions.AddValue("getSources", UrlBuilder.Create<IntCiteBfieldSelect.GetIntIdTokens>(Kernel)
                         .Add(IntCiteBfieldSelect.GetIntIdTokens.PARAM_BFILED, Bfield.Name)
                         .Add(WebConfiguration.GetCurrent(Kernel).DataIslandParamName, RunningContext.GetDataIsland().Id)
                         .ToAbsoluteUrl(RunningContext, Request));
@@ -87,7 +87,7 @@ namespace Ea.Web.Data.Field
                     {
                         int value = target.GetInt32(Entity.DEFAULT_FIELD_INT_ID);
                         string token = targetBentity.Entity.HasTokenField ? target.GetString(targetBentity.Entity.TokenFieldName) : Plain.Serialize(value);
-                        initials.Add(new JsonDictionary().Add("text", token).Add("value", value));
+                        initials.Add(new JsonObject().AddValue("text", token).AddValue("value", value));
                     }
                 }
             }

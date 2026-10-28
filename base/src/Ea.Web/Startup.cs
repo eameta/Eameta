@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,7 @@
 using Ea.Authentication.Sso;
 using Ea.Authorization;
 using Ea.Diagnostics;
+using Ea.Extensive;
 using Ea.Logging;
 using Ea.Net;
 using Ea.Scheduling;
@@ -21,10 +22,13 @@ using Ea.Web.Configuration;
 using Ea.Web.Logging;
 using Ea.Web.Mold;
 using Ea.Web.Responsive;
+using Ea.Web.Static;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.StaticFiles;
@@ -78,7 +82,7 @@ public class Startup
     /// <param name="services"></param>
     public void ConfigureServices(IServiceCollection services)
     {
-        // Ñ¹ËõÑ¡Ïî
+        // å‹ç¼©é€‰é¡¹
         services.Configure<BrotliCompressionProviderOptions>(options =>
             {
                 options.Level = CompressionLevel.Optimal;
@@ -133,10 +137,10 @@ public class Startup
 
         services.AddControllers();
 
-        // PostgreSqlµÄ¼æÈİĞÔÉèÖÃ
+        // PostgreSqlçš„å…¼å®¹æ€§è®¾ç½®
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
         AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
-        // OpenGaussµÄ¼æÈİĞÔÉèÖÃ
+        // OpenGaussçš„å…¼å®¹æ€§è®¾ç½®
         AppContext.SetSwitch("OpenGauss.NET.EnableLegacyTimestampBehavior", true);
         AppContext.SetSwitch("OpenGauss.NET.DisableDateTimeInfinityConversions", true);
     }
@@ -151,17 +155,19 @@ public class Startup
         env.ContentRootPath = Util.GetKernelAssemblyDirectory();
 
         app
-            // ÆôÓÃÇëÇó»º³å
+            // å¯ç”¨è¯·æ±‚ç¼“å†²
             .Use((ctx, next) =>
             {
                 ctx.Request.EnableBuffering();
                 return next();
             })
-            // ¿ªÊ¼µ½½áÊø£¨´¦Àí³õÊ¼»¯ºÍÇåÀí£©
+            // å¼€å§‹åˆ°ç»“æŸï¼ˆå¤„ç†åˆå§‹åŒ–å’Œæ¸…ç†ï¼‰
             .UseMiddleware<BeginEndMiddleware>()
-            // ÑéÖ¤Host
+            // éªŒè¯Host
             .UseMiddleware<HostValidationMiddleware>()
-            // ¼ÇÂ¼ÇëÇóĞÅÏ¢
+            // 
+            .UseMiddleware<CspMiddleware>()
+            // è®°å½•è¯·æ±‚ä¿¡æ¯
             .UseMiddleware<RequestMiddleware>();
 
         if (env.IsDevelopment())
@@ -170,7 +176,7 @@ public class Startup
         }
         else
         {
-            // ºöÂÔ¿Í»§¶Ë¶Ï¿ªÁ¬½ÓÒì³££¬±ÜÃâÈÕÖ¾Ë¢ÆÁ
+            // å¿½ç•¥å®¢æˆ·ç«¯æ–­å¼€è¿æ¥å¼‚å¸¸ï¼Œé¿å…æ—¥å¿—åˆ·å±
             app.UseExceptionHandler(appBuilder =>
             {
                 appBuilder.Run(async context =>
@@ -182,7 +188,7 @@ public class Startup
                         return;
                     }
 
-                    // ÆäËûÒì³££ºÊ²Ã´¶¼²»×ö£¬ÈÃÏµÍ³×Ô¼º´¦Àí£¬²»Ìø×ªµ½²»´æÔÚµÄÒ³Ãæ
+                    // å…¶ä»–å¼‚å¸¸ï¼šä»€ä¹ˆéƒ½ä¸åšï¼Œè®©ç³»ç»Ÿè‡ªå·±å¤„ç†ï¼Œä¸è·³è½¬åˆ°ä¸å­˜åœ¨çš„é¡µé¢
                     context.Response.StatusCode = 500;
                     await Task.CompletedTask;
                 });
@@ -190,22 +196,32 @@ public class Startup
         }
 
         var contentTypeProvider = new FileExtensionContentTypeProvider();
-        // pdf.jsµÄÎÄ¼şÀàĞÍ
+        // pdf.jsçš„æ–‡ä»¶ç±»å‹
         contentTypeProvider.Mappings[".mjs"] = "application/javascript";
         contentTypeProvider.Mappings[".ftl"] = "application/javascript";
         contentTypeProvider.Mappings[".json"] = "application/json";
 
+        string webRootDirectory = Path.Combine(env.ContentRootPath, "wwwroot");
+
+        // å¹³å°ç”Ÿæˆå‹é™æ€èµ„æºï¼ˆåˆå¹¶æ ·å¼ã€è„šæœ¬ï¼‰å†™åˆ° wwwroot/ea ä¸‹ï¼Œç›®å½•ä¸ä¸‹é¢çš„ FileProvider ä¿æŒåŒæº
+        StaticResourcePublisher.RootDirectory = webRootDirectory;
+
+        // å¹³å°ç”Ÿæˆçš„é™æ€èµ„æºç”±å¼•æ“è¿”å›ï¼Œæ‰èƒ½æŒ‰ Accept-Encoding ä¸‹å‘é¢„å‹ç¼©æ–‡ä»¶ï¼ˆ.br/.gzï¼‰ã€‚
+        // æ³¨æ„ï¼šIIS ä¸Šéœ€è¦è®© /ea è·¯å¾„èµ° aspNetCore å¤„ç†ç¨‹åºï¼ˆè§ç«™ç‚¹ web.configï¼‰ï¼Œå¦åˆ™ IIS ä¼šå…ˆè¿”å›æœªå‹ç¼©çš„åŸæ–‡ä»¶ã€‚
+        app.UseMiddleware<StaticResourceMiddleware>(webRootDirectory, contentTypeProvider);
+
         app.UseStaticFiles(new StaticFileOptions
         {
-            FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, "wwwroot")),
+            FileProvider = new PhysicalFileProvider(webRootDirectory),
             RequestPath = "",
-            ContentTypeProvider = contentTypeProvider
+            ContentTypeProvider = contentTypeProvider,
+            OnPrepareResponse = PrepareStaticFileResponse
         });
 
-        // ÆôÓÃÑ¹Ëõ
+        // å¯ç”¨å‹ç¼©
         app.UseResponseCompression();
 
-        // Â·¾¶ÖØĞ´
+        // è·¯å¾„é‡å†™
         var rewriteOptions = new RewriteOptions();
         using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(UrlRewriting)))
         {
@@ -215,15 +231,17 @@ public class Startup
                 rewriteOptions.AddRewrite(urlRewritingItem.Regex, urlRewritingItem.Replace, true);
             }
             UrlRewritingInfo.SetRunning(urlRewriting);
-            // ¼ÇÂ¼ÒÑ¼ÓÔØ²å¼şµÄHashÖµ£¬²»Ò»ÖÂÊ±ÌáĞÑÖØÆô½ø³Ì
+            // è®°å½•å·²åŠ è½½æ’ä»¶çš„Hashå€¼ï¼Œä¸ä¸€è‡´æ—¶æé†’é‡å¯è¿›ç¨‹
             Program.AddinsHash = runningContext.Kernel.Addin.Hash;
         }
         app.UseRewriter(rewriteOptions);
 
-        // ÔÚUseRewriterÖ®ºó
+        // åœ¨UseRewriterä¹‹å
         app.UseRouting();
 
-        
+        // æ’ä»¶ï¼ˆå¦‚è®¾è®¡å™¨ï¼‰é‡Œçš„ MVC æ§åˆ¶å™¨ä¹Ÿè¦èƒ½è¢« MapControllers å‘ç°ï¼šæ’ä»¶ç¨‹åºé›†åœ¨è¿è¡Œæ—¶ä»
+        // addins ç›®å½•åŠ è½½ï¼Œä¸å±äºå…¥å£ç¨‹åºé›†çš„é™æ€å¼•ç”¨ï¼Œå¿…é¡»æ˜¾å¼ç™»è®°ä¸º ApplicationPartã€‚
+        RegisterAddinApplicationParts(app);
 
         app.UseWebSockets();
         app.UseEndpoints(endpoints =>
@@ -254,7 +272,122 @@ public class Startup
     }
 
     /// <summary>
-    /// ÇëÇó´¦ÀíÆ÷
+    /// å¹³å°è‡ªåŠ¨ç”Ÿæˆçš„é™æ€èµ„æºï¼ˆ<c>/ea/</c> å‰ç¼€ï¼Œæ–‡ä»¶åå«å†…å®¹ Hashï¼Œå†…å®¹ä¸å¯å˜ï¼‰è®¾ç½®é•¿ç¼“å­˜ï¼Œ
+    /// å…¶ä½™é™æ€æ–‡ä»¶çš„å“åº”å¤´ä¿æŒåŸæ ·ã€‚
+    /// </summary>
+    /// <param name="context"></param>
+    private static void PrepareStaticFileResponse(StaticFileResponseContext context)
+    {
+        if (context.Context.Request.Path.StartsWithSegments("/" + StaticResourcePublisher.DIRECTORY_NAME))
+        {
+            context.Context.Response.Headers["Cache-Control"] = "public,max-age=31536000,immutable";
+        }
+    }
+
+    /// <summary>
+    /// æŠŠæ’ä»¶ä¸­å¸¦æœ‰ MVC æ§åˆ¶å™¨çš„ç¨‹åºé›†ç™»è®°ä¸º MVC çš„ ApplicationPartï¼Œä½¿æ’ä»¶ç«¯ç‚¹ï¼ˆå¦‚è®¾è®¡å™¨çš„
+    /// <c>/designmcp</c>ï¼‰èƒ½è¢« <c>MapControllers</c> è·¯ç”±åˆ°ã€‚
+    /// <para>
+    /// åªç™»è®°ç¡®å®å«æœ‰ <see cref="ControllerBase"/> æ´¾ç”Ÿç±»å‹çš„ç¨‹åºé›†ï¼Œé¿å…æŠŠæ— å…³æ’ä»¶çº³å…¥ MVC æ‰«æï¼›
+    /// åå°„å¤±è´¥ï¼ˆç¨‹åºé›†æ— æ³•å®Œæ•´åŠ è½½ï¼‰æˆ–å–ä¸åˆ° <see cref="ApplicationPartManager"/> æ—¶åªè®°æ—¥å¿—ï¼Œä¸æ‰“æ–­å¯åŠ¨ã€‚
+    /// </para>
+    /// </summary>
+    /// <param name="app">åº”ç”¨æ„å»ºå™¨ã€‚</param>
+    private static void RegisterAddinApplicationParts(IApplicationBuilder app)
+    {
+        ApplicationPartManager partManager;
+        try
+        {
+            partManager = app.ApplicationServices.GetService<ApplicationPartManager>();
+        }
+        catch (Exception ex)
+        {
+            Logger.Error("Resolve ApplicationPartManager error.", ex);
+            return;
+        }
+
+        if (partManager == null)
+        {
+            return;
+        }
+
+        try
+        {
+            using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(RegisterAddinApplicationParts)))
+            {
+                foreach (Addin addin in runningContext.Kernel.Addin.Addins)
+                {
+                    Assembly assembly = addin.Assembly;
+                    if (assembly == null)
+                    {
+                        continue;
+                    }
+
+                    if (partManager.ApplicationParts.OfType<AssemblyPart>().Any(part => part.Assembly == assembly))
+                    {
+                        continue;
+                    }
+
+                    if (!ContainsController(assembly))
+                    {
+                        continue;
+                    }
+
+                    partManager.ApplicationParts.Add(new AssemblyPart(assembly));
+                    Logger.Info($"Register MVC application part from addin \"{addin.Title}\" ({assembly.GetName().Name}).");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.Error("Register addin application parts error.", ex);
+        }
+    }
+
+    /// <summary>
+    /// åˆ¤æ–­ç¨‹åºé›†é‡Œæ˜¯å¦å­˜åœ¨å¯ç”¨çš„ MVC æ§åˆ¶å™¨ç±»å‹ã€‚
+    /// </summary>
+    /// <param name="assembly">ç¨‹åºé›†ã€‚</param>
+    /// <returns>å­˜åœ¨è¿”å› trueã€‚</returns>
+    private static bool ContainsController(Assembly assembly)
+    {
+        try
+        {
+            return ContainsController(assembly.GetTypes());
+        }
+        catch (ReflectionTypeLoadException ex)
+        {
+            // éƒ¨åˆ†ç±»å‹åŠ è½½å¤±è´¥æ—¶ä»æŒ‰å·²æˆåŠŸåŠ è½½çš„ç±»å‹åˆ¤æ–­ã€‚
+            Logger.Warn($"Load types of assembly \"{assembly.GetName().Name}\" partially failed.", ex);
+            return ContainsController(ex.Types);
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn($"Inspect assembly \"{assembly.GetName().Name}\" error.", ex);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// åˆ¤æ–­ç»™å®šç±»å‹é›†åˆé‡Œæ˜¯å¦å­˜åœ¨å¯ç”¨çš„ MVC æ§åˆ¶å™¨ç±»å‹ï¼ˆè·³è¿‡ null ä¸æŠ½è±¡ç±»å‹ï¼‰ã€‚
+    /// </summary>
+    /// <param name="types">ç±»å‹é›†åˆã€‚</param>
+    /// <returns>å­˜åœ¨è¿”å› trueã€‚</returns>
+    private static bool ContainsController(IEnumerable<Type> types)
+    {
+        foreach (Type type in types)
+        {
+            if (type != null && !type.IsAbstract && typeof(ControllerBase).IsAssignableFrom(type))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// è¯·æ±‚å¤„ç†å™¨
     /// </summary>
     private sealed class RequestDoing
     {
@@ -282,7 +415,7 @@ public class Startup
         public async Task DoRequest(Microsoft.AspNetCore.Http.HttpContext rawHttpContext)
         {
             Comb traceId = TraceIdManager.Instance.Next();
-            // Ä¬ÈÏÎªch-ZN
+            // é»˜è®¤ä¸ºch-ZN
             CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = new CultureInfo(2052);
 
             HttpContextUtil.ParseIp(rawHttpContext.Request, out IPAddress ipAddress, out bool isLocal);
@@ -309,13 +442,13 @@ public class Startup
                 Logger.Start($"DoRequest {rawHttpContext.Request.Method} {rawHttpContext.Request.Path}", "Startup", "Startup DoRequest");
             }
 
-            // È·±£Æô¶¯ÈÎÎñµ÷¶ÈÆ÷·şÎñ£¨·şÎñ¿ÉÄÜ±»ÖĞÍ¾Í£Ö¹£¬ËùÒÔÃ¿´ÎÇëÇó¶¼È·±£ÈÎÎñµ÷¶ÈÆ÷·şÎñÒÑÆô¶¯£©
+            // ç¡®ä¿å¯åŠ¨ä»»åŠ¡è°ƒåº¦å™¨æœåŠ¡ï¼ˆæœåŠ¡å¯èƒ½è¢«ä¸­é€”åœæ­¢ï¼Œæ‰€ä»¥æ¯æ¬¡è¯·æ±‚éƒ½ç¡®ä¿ä»»åŠ¡è°ƒåº¦å™¨æœåŠ¡å·²å¯åŠ¨ï¼‰
             using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(ISchedulerService)))
             {
-                // ´«ÈëHttpClientFactoryµ¥Àı
+                // ä¼ å…¥HttpClientFactoryå•ä¾‹
                 runningContext.Kernel.HttpClientFactory = app.ApplicationServices.GetRequiredService<IHttpClientFactory>();
 
-                // Æ½Ì¨²»Õı³£Ê±²»ÔÚÕâÀïÆô¶¯ÈÎÎñµ÷¶ÈÆ÷·şÎñ
+                // å¹³å°ä¸æ­£å¸¸æ—¶ä¸åœ¨è¿™é‡Œå¯åŠ¨ä»»åŠ¡è°ƒåº¦å™¨æœåŠ¡
                 if (runningContext.Kernel.Status == KernelStatus.Normal)
                 {
                     try
@@ -324,8 +457,8 @@ public class Startup
                     }
                     catch (Service.ServiceException ex)
                     {
-                        Logger.Error("Æô¶¯\"Ê±¼äÈÎÎñ·şÎñ\"·¢ÉúÒì³£", ex);
-                        // ÕâÀï½ö¼ÇÂ¼ÈÕÖ¾£¬ºöÂÔÒì³££¬ÊÇÎªÁËÈ·±£Ò³ÃæÄÜÕı³£ÏìÓ¦
+                        Logger.Error("å¯åŠ¨\"æ—¶é—´ä»»åŠ¡æœåŠ¡\"å‘ç”Ÿå¼‚å¸¸", ex);
+                        // è¿™é‡Œä»…è®°å½•æ—¥å¿—ï¼Œå¿½ç•¥å¼‚å¸¸ï¼Œæ˜¯ä¸ºäº†ç¡®ä¿é¡µé¢èƒ½æ­£å¸¸å“åº”
                     }
                 }
             }
@@ -341,7 +474,7 @@ public class Startup
             {
                 if (string.IsNullOrEmpty(rawHttpContext.Request.Path))
                 {
-                    // ĞéÄâÄ¿Â¼Ê±£¬Ç¿ÖÆ²»´ø/µÄ·ÃÎÊÖØ¶¨ÏòÎª´øÉÏ/µÄ·ÃÎÊ
+                    // è™šæ‹Ÿç›®å½•æ—¶ï¼Œå¼ºåˆ¶ä¸å¸¦/çš„è®¿é—®é‡å®šå‘ä¸ºå¸¦ä¸Š/çš„è®¿é—®
                     rawHttpContext.Response.Redirect(rawHttpContext.Request.PathBase + "/");
                     await rawHttpContext.Response.CompleteAsync();
                     return;
@@ -360,7 +493,7 @@ public class Startup
                     httpContext = new HttpContext(runningContext, rawHttpContext, rawForms, traceId);
                     HttpContext.SetCurrent(httpContext);
 
-                    // ÌØÊâ´¦ÀíÊ×Ò³µÄÇé¿ö
+                    // ç‰¹æ®Šå¤„ç†é¦–é¡µçš„æƒ…å†µ
                     if (mold.IsDefault)
                     {
                         if (httpContext.Request.Support.IsMobile && ResponderMold.GetManager(kernel).TryGet(typeof(DefaultMobile), out ResponderMold defaultMobile))
@@ -376,18 +509,18 @@ public class Startup
                     kernelStatus = kernel.Status;
                     kernelErrorType = kernel.ErrorType;
 
-                    // ÄÚºË·¢ÉúÖÂÃüÒì³£Ê±£¬±ÜÃâÖ´ĞĞ¿ÉÅäÖÃÒ³Ãæ£¬×ªµ½×¨ÃÅµÄ´íÎó´¦ÀíÒ³Ãæ
+                    // å†…æ ¸å‘ç”Ÿè‡´å‘½å¼‚å¸¸æ—¶ï¼Œé¿å…æ‰§è¡Œå¯é…ç½®é¡µé¢ï¼Œè½¬åˆ°ä¸“é—¨çš„é”™è¯¯å¤„ç†é¡µé¢
                     if (kernelStatus == KernelStatus.Fatal)
                     {
                         if (mold.Configurable)
                         {
-                            // ÏÈ´¦ÀíÉí·İÈÏÖ¤£¬ÒòÎª´íÎó´¦ÀíÒ³ÃæÎªÈ·±£°²È«Ò²ĞèÒªÉí·İÈÏÖ¤
+                            // å…ˆå¤„ç†èº«ä»½è®¤è¯ï¼Œå› ä¸ºé”™è¯¯å¤„ç†é¡µé¢ä¸ºç¡®ä¿å®‰å…¨ä¹Ÿéœ€è¦èº«ä»½è®¤è¯
                             Principal principal = new RequestAuthenticator(httpContext).Authenticate(runningContext);
-                            // Ö´ĞĞÓÉÏìÓ¦ÕßÄ£°æÌá¹©µÄÈ¨ÏŞÈÏÖ¤
+                            // æ‰§è¡Œç”±å“åº”è€…æ¨¡ç‰ˆæä¾›çš„æƒé™è®¤è¯
                             mold.CheckInternal(runningContext, principal, false);
                             httpContext.User = principal;
                             isDiagnosticians = principal.IsInRole(SystemRoles.Diagnosticians);
-                            // ³ÊÏÖÖÂÃüÒì³£µÄ´¦ÀíÒ³ÃæÄÚÈİ
+                            // å‘ˆç°è‡´å‘½å¼‚å¸¸çš„å¤„ç†é¡µé¢å†…å®¹
                             StartupUtil.RenderFatalException(runningContext, httpContext, mold, kernelDebug || isDiagnosticians, kernelErrorType);
                             await httpContext.Response.CopyToResponseAsync();
                             return;
@@ -400,7 +533,7 @@ public class Startup
                     using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(RequestAuthenticator.Authenticate)))
                     {
                         Principal principal = new RequestAuthenticator(httpContext).Authenticate(runningContext);
-                        // Ö´ĞĞÓÉÏìÓ¦ÕßÄ£°æÌá¹©µÄÈ¨ÏŞÈÏÖ¤
+                        // æ‰§è¡Œç”±å“åº”è€…æ¨¡ç‰ˆæä¾›çš„æƒé™è®¤è¯
                         mold.CheckInternal(runningContext, principal, false);
                         httpContext.User = principal;
                         isDiagnosticians = principal.IsInRole(SystemRoles.Diagnosticians);
@@ -422,7 +555,7 @@ public class Startup
                             responder = CUtil.First(mold.GetResponders(runningContext));
                         }
 
-                        // µ¥µãµÇÂ¼£¨µ±Ò³Ãæ±ØĞëÉí·İÈÏÖ¤ÇÒµ±Ç°Ã»ÓĞÉí·İÈÏÖ¤Ê±£©
+                        // å•ç‚¹ç™»å½•ï¼ˆå½“é¡µé¢å¿…é¡»èº«ä»½è®¤è¯ä¸”å½“å‰æ²¡æœ‰èº«ä»½è®¤è¯æ—¶ï¼‰
                         if (httpContext.User.Identity.Id.IsEmpty && responder.GetCanInvokeSso(runningContext))
                         {
                             if (SsoConnectionSettings.TryGetCurrent(runningContext, out SsoConnectionSettings ssoConnectionSettings) && ssoConnectionSettings.Available)
@@ -437,14 +570,14 @@ public class Startup
                         Logger.Context.SetResponder(responder.Mold.Id, responder.Id);
                     }
 
-                    // »ñÈ¡Êı¾İµº±êÊ¶
+                    // è·å–æ•°æ®å²›æ ‡è¯†
                     Comb dataIslandId;
                     if (!httpContext.Request.Query.TryGet(dataIslandParmName, out dataIslandId))
                     {
                         httpContext.Request.Form.TryGet(dataIslandParmName, out dataIslandId);
                     }
 
-                    // Ìá¹©Ä¬ÈÏÖµ
+                    // æä¾›é»˜è®¤å€¼
                     rawHttpContext.Response.ContentType = "text/html; charset=utf-8";
 
                     using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(IHttpHandler)))
@@ -461,7 +594,7 @@ public class Startup
                                 runningContext.BindDataIsland(dataIslandId);
                             }
                         }
-                        IHttpHandler httpHandler = responder.CreateHandler(runningContext);
+                        IHttpHandler httpHandler = responder.CreateHandler(runningContext, httpContext.CspNonce);
                         if (httpHandler is IAsyncHttpHandler asyncHttpHandler)
                         {
                             await asyncHttpHandler.ProcessRequestAsync(runningContext, httpContext);
@@ -474,20 +607,20 @@ public class Startup
                 }
                 catch (UnauthorizedException ex)
                 {
-                    // È¨ÏŞÎÊÌâ
-                    // ¿¼ÂÇ¸ù¾İÒ³Ãæ²»Í¬·µ»Ø²»Í¬¸ñÊ½µÄ½á¹û
-                    StartupUtil.RenderUnauthorizedException(httpContext, mold, ex, kernelDebug || isDiagnosticians);
+                    // æƒé™é—®é¢˜
+                    // è€ƒè™‘æ ¹æ®é¡µé¢ä¸åŒè¿”å›ä¸åŒæ ¼å¼çš„ç»“æœ
+                    await StartupUtil.RenderUnauthorizedExceptionAsync(httpContext, mold, ex, kernelDebug || isDiagnosticians);
                 }
                 catch (Exception ex)
                 {
-                    // ºöÂÔ¿Í»§¶Ë¶Ï¿ªÁ¬½ÓÒì³££¬²»¼ÇÂ¼ÈÕÖ¾¡¢²»äÖÈ¾´íÎóÒ³
+                    // å¿½ç•¥å®¢æˆ·ç«¯æ–­å¼€è¿æ¥å¼‚å¸¸ï¼Œä¸è®°å½•æ—¥å¿—ã€ä¸æ¸²æŸ“é”™è¯¯é¡µ
                     if (ex is Microsoft.AspNetCore.Connections.ConnectionResetException)
                     {
-                        // Ö±½ÓÍË³ö£¬²»´¦Àí
+                        // ç›´æ¥é€€å‡ºï¼Œä¸å¤„ç†
                         return;
                     }
 
-                    // ÆäËü´íÎó
+                    // å…¶å®ƒé”™è¯¯
                     StartupUtil.RenderOtherException(httpContext, mold, ex, kernelDebug || isDiagnosticians, kernelStatus, kernelErrorType);
                     if (ex is EaException eaException)
                     {
@@ -512,10 +645,10 @@ public class Startup
                     }
                 }
 
-                // ·µ»ØÏìÓ¦ÄÚÈİ
+                // è¿”å›å“åº”å†…å®¹
                 if (requestConfiguration != null && requestConfiguration.EnableLog && requestConfiguration.IsLogResponseBody)
                 {
-                    // ¼ÇÂ¼Ö÷ÌåÄÚÈİ
+                    // è®°å½•ä¸»ä½“å†…å®¹
                     responseBody = httpContext.Response.GetCapturedText();
                 }
                 await httpContext.Response.CopyToResponseAsync();
@@ -530,7 +663,7 @@ public class Startup
 
                 if (requestConfiguration != null && requestConfiguration.EnableLog && LogContext.Current.IsLogRequest)
                 {
-                    // ¼ÇÂ¼Request
+                    // è®°å½•Request
                     Microsoft.AspNetCore.Http.HttpRequest rawHttpRequest = rawHttpContext.Request;
                     string pathAndQueryString = rawHttpRequest.Path;
                     if (rawHttpRequest.QueryString.HasValue)
@@ -539,7 +672,7 @@ public class Startup
                     }
                     StringBuilder requestContent = new StringBuilder()
                         .Append(rawHttpRequest.Method).Append(" ").Append(pathAndQueryString).Append(" ").Append(rawHttpRequest.Protocol).AppendLine();
-                    // ÇëÇóÍ·
+                    // è¯·æ±‚å¤´
                     if (requestConfiguration.IsLogRequestHeaders)
                     {
                         if (rawHttpContext.Features.Get<IHttpRequestFeature>() is IHttpRequestFeature httpRequestFeature)
@@ -552,16 +685,16 @@ public class Startup
                         }
                         requestContent.AppendLine();
                     }
-                    // ÇëÇóÖ÷Ìå
+                    // è¯·æ±‚ä¸»ä½“
                     if (requestConfiguration.IsLogRequestBody && rawHttpContext.Items.ContainsKey(HttpRequest.BODY_KEY))
                     {
                         string body = (string)rawHttpContext.Items[HttpRequest.BODY_KEY];
                         requestContent.AppendLine(body);
                     }
 
-                    // ¼ÇÂ¼ÏìÓ¦
+                    // è®°å½•å“åº”
                     StringBuilder responseContent = new();
-                    // ÏìÓ¦Í·
+                    // å“åº”å¤´
                     if (requestConfiguration.IsLogResponseHeaders)
                     {
                         // 
@@ -571,7 +704,7 @@ public class Startup
                         }
                         requestContent.AppendLine();
                     }
-                    // ÏìÓ¦Ö÷Ìå
+                    // å“åº”ä¸»ä½“
                     if (requestConfiguration.IsLogResponseBody && !string.IsNullOrEmpty(responseBody))
                     {
                         requestContent.AppendLine();
@@ -580,11 +713,6 @@ public class Startup
 
                     LogContext.Current.HttpStatusCode = rawHttpContext.Response.StatusCode;
                     Logger.Request(pathAndQueryString, rawHttpRequest.Method, rawHttpRequest.Headers.UserAgent, requestContent.ToString(), responseContent.ToString());
-                }
-
-                if (LogContext.IsPerformanceEnabled)
-                {
-                    Logger.Timeconsuming($"{rawHttpContext.Request.Method} {rawHttpContext.Request.Path}");
                 }
             }
         }

@@ -1,11 +1,13 @@
 ﻿/*
  * MDI控制页全局样式
  */
-html, body, main {
+html, body, div[ea-root], main {
     overflow: hidden;
     height: 100%;
     padding: 0;
-    margin: 0;}
+    margin: 0;
+}
+
 form {
     padding: 0;
     margin: 0;

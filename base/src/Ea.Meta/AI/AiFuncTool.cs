@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -60,12 +60,12 @@ public abstract class AiFuncTool: AiTool, IMetaModelEasyExpressionResource
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="root"></param>
-    protected override sealed void ProcessJsonSchema(IRunningContext runningContext, JsonDictionary root)
+    protected override sealed void ProcessJsonSchema(IRunningContext runningContext, JsonObject root)
     {
         base.ProcessJsonSchema(runningContext, root);
 
-        root.Add("type", "function");
-        JsonDictionary funcJson = new JsonDictionary();
+        root.AddValue("type", "function");
+        JsonObject funcJson = new JsonObject();
         root.Add("function", funcJson);
         ProcessFunctionJsonSchema(runningContext, funcJson);
     }
@@ -75,16 +75,16 @@ public abstract class AiFuncTool: AiTool, IMetaModelEasyExpressionResource
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="funcJson"></param>
-    protected virtual void ProcessFunctionJsonSchema(IRunningContext runningContext, JsonDictionary funcJson)
+    protected virtual void ProcessFunctionJsonSchema(IRunningContext runningContext, JsonObject funcJson)
     {
-        funcJson.Add("name", Name)
-            .Add("description", Description);
+        funcJson.AddValue("name", Name)
+            .AddValue("description", Description);
 
-        JsonDictionary parametersJson = new JsonDictionary();
+        JsonObject parametersJson = new JsonObject();
         funcJson.Add("parameters", parametersJson);
-        parametersJson.Add("type", "object");
+        parametersJson.AddValue("type", "object");
 
-        JsonDictionary propertiesJson = new JsonDictionary();
+        JsonObject propertiesJson = new JsonObject();
         parametersJson.Add("properties", propertiesJson);
         JsonArray requiredJson = new JsonArray();
 
@@ -103,14 +103,14 @@ public abstract class AiFuncTool: AiTool, IMetaModelEasyExpressionResource
     /// </summary>
     /// <param name="runningContext"></param>
     /// <param name="root"></param>
-    protected override void ProcessJsonSchema4Choice(IRunningContext runningContext, JsonDictionary root)
+    protected override void ProcessJsonSchema4Choice(IRunningContext runningContext, JsonObject root)
     {
         base.ProcessJsonSchema4Choice(runningContext, root);
 
-        root.Add("type", "function");
-        JsonDictionary funcJson = new JsonDictionary();
+        root.AddValue("type", "function");
+        JsonObject funcJson = new JsonObject();
         root.Add("function", funcJson);
-        funcJson.Add("name", Name);
+        funcJson.AddValue("name", Name);
     }
 
     #endregion
@@ -121,17 +121,24 @@ public abstract class AiFuncTool: AiTool, IMetaModelEasyExpressionResource
     /// <param name="runningContext"></param>
     /// <param name="toolCallJson"></param>
     /// <returns></returns>
-    protected override sealed async Task<string> ExecuteAsyncImpl(IRunningContext runningContext, JsonDictionary toolCallJson)
+    protected override sealed async Task<string> ExecuteAsyncImpl(IRunningContext runningContext, JsonObject toolCallJson)
     {
-        JsonDictionary functionCallJson = toolCallJson.Get<JsonDictionary>("function");
-        if (functionCallJson.Contains("arguments"))
+        try
         {
-            string arguments = functionCallJson.GetValue<string>("arguments");
-            return await ExecuteFunction(runningContext, JsonObject.Deserialize(arguments).As<JsonDictionary>());
+            JsonObject functionCallJson = toolCallJson.Get<JsonObject>("function");
+            if (functionCallJson.ContainsKey("arguments"))
+            {
+                string arguments = functionCallJson.GetValue<string>("arguments");
+                return await ExecuteFunction(runningContext, JsonNode.Parse(arguments).AsObject());
+            }
+            else
+            {
+                return await ExecuteFunction(runningContext, new JsonObject());
+            }
         }
-        else
+        catch (Exception ex)
         {
-            return await ExecuteFunction(runningContext, new JsonDictionary());
+            return await Task.FromResult(ex.Message);
         }
     }
 
@@ -141,7 +148,7 @@ public abstract class AiFuncTool: AiTool, IMetaModelEasyExpressionResource
     /// <param name="runningContext"></param>
     /// <param name="arguments"></param>
     /// <returns></returns>
-    protected abstract Task<string> ExecuteFunction(IRunningContext runningContext, JsonDictionary arguments);
+    protected abstract Task<string> ExecuteFunction(IRunningContext runningContext, JsonObject arguments);
 
     #region 初始化
 

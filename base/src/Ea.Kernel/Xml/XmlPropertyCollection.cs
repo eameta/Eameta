@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +17,7 @@ using Ea.Properties;
 namespace Ea.Xml
 {
     /// <summary>
-    /// <see cref="XmlProperty"/> ¼¯ºÏ
+    /// <see cref="XmlProperty"/> é›†åˆ
     /// </summary>
     public sealed class XmlPropertyCollection : IEnumerable<XmlProperty>
     {
@@ -40,7 +40,7 @@ namespace Ea.Xml
 
             foreach (XmlProperty property in properties)
             {
-                // ¼ÆËãÌõ¼şºöÂÔ£¬·ûºÏÌõ¼şµÄÊôĞÔ½«±»ºöÂÔ
+                // è®¡ç®—æ¡ä»¶å¿½ç•¥ï¼Œç¬¦åˆæ¡ä»¶çš„å±æ€§å°†è¢«å¿½ç•¥
                 if (property.IgnorePredictType != null)
                 {
                     IXmlIgnoreStaticPredict predict = kernel.CreateInstance<IXmlIgnoreStaticPredict>(property.IgnorePredictType);
@@ -132,7 +132,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊÇ·ñÓĞ¼òµ¥ÊôĞÔ
+        /// æ˜¯å¦æœ‰ç®€å•å±æ€§
         /// </summary>
         public bool HasPlain
         {
@@ -140,7 +140,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ¼òµ¥ÊôĞÔÃ¶¾ÙÆ÷
+        /// ç®€å•å±æ€§æšä¸¾å™¨
         /// </summary>
         /// <returns></returns>
         public IEnumerator<XmlProperty> GetPlainEnumerator()
@@ -149,7 +149,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊÇ·ñÓĞĞèÒªĞòÁĞ»¯ÎªXmlElementµÄÊôĞÔ£¨°üÀ¨¸´ÔÓÊôĞÔºÍÉùÃ÷°´XmlElementĞòÁĞ»¯µÄ¼òµ¥ÊôĞÔ£©
+        /// æ˜¯å¦æœ‰éœ€è¦åºåˆ—åŒ–ä¸ºXmlElementçš„å±æ€§ï¼ˆåŒ…æ‹¬å¤æ‚å±æ€§å’Œå£°æ˜æŒ‰XmlElementåºåˆ—åŒ–çš„ç®€å•å±æ€§ï¼‰
         /// </summary>
         public bool HasElement
         {
@@ -157,7 +157,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ĞèÒªĞòÁĞ»¯ÎªXmlElementµÄÊôĞÔµÄÃ¶¾ÙÆ÷£¨°üÀ¨¸´ÔÓÊôĞÔºÍÉùÃ÷°´XmlElementĞòÁĞ»¯µÄ¼òµ¥ÊôĞÔ£©
+        /// éœ€è¦åºåˆ—åŒ–ä¸ºXmlElementçš„å±æ€§çš„æšä¸¾å™¨ï¼ˆåŒ…æ‹¬å¤æ‚å±æ€§å’Œå£°æ˜æŒ‰XmlElementåºåˆ—åŒ–çš„ç®€å•å±æ€§ï¼‰
         /// </summary>
         /// <returns></returns>
         public IEnumerator<XmlProperty> GetElementEnumerator()
@@ -166,7 +166,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊÇ·ñÓĞ¿ÉÃ¶¾ÙµÄÊôĞÔ
+        /// æ˜¯å¦æœ‰å¯æšä¸¾çš„å±æ€§
         /// </summary>
         public bool HasEnumerable
         {
@@ -174,7 +174,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ¿ÉÃ¶¾ÙµÄÊôĞÔµÄÃ¶¾ÙÆ÷
+        /// å¯æšä¸¾çš„å±æ€§çš„æšä¸¾å™¨
         /// </summary>
         /// <returns></returns>
         public IEnumerator<XmlEnumerableProperty> GetEnumerableEnumerator()
@@ -182,7 +182,7 @@ namespace Ea.Xml
             return enumerables.GetEnumerator();
         }
 
-        #region IEnumerable<XmlProperty> ³ÉÔ±
+        #region IEnumerable<XmlProperty> æˆå‘˜
 
         IEnumerator<XmlProperty> IEnumerable<XmlProperty>.GetEnumerator()
         {
@@ -191,7 +191,7 @@ namespace Ea.Xml
 
         #endregion
 
-        #region IEnumerable ³ÉÔ±
+        #region IEnumerable æˆå‘˜
 
         IEnumerator IEnumerable.GetEnumerator()
         {

@@ -16,14 +16,11 @@ Ea.Data.FileBfield = function (options) {
     // 上传控件
     Ea.UI.Uploader({
         container: uploaderContainer,
-        uploadUrl: options.IframeUploadUrl,
+        uploadUrl: options.UploadUrl,
         accept: options.Accept,
-        // 上传中
-        uploading: function () {
-            $('<div/>', {
-                'class': 'uploading',
-                text: '上传中，请耐心等待（低版本浏览器，无法显示进度）...'
-            }).appendTo(viewerContainer);
+        // 上传失败
+        error: function (message) {
+            Ea.alert(message);
         },
         // 上传后
         uploaded: function (uploadFiles) {

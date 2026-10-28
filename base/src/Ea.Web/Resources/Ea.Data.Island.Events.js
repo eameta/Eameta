@@ -55,7 +55,7 @@ Ea.Data.EdataEventsPool = function (island) {
     this.invoke = function (entitySn, dataId, fieldName) {
         var edata = island.edataPool.get(entitySn, dataId);
         //#if DEBUG
-        Ea.log('[EdataEventsPool] invoke edata(' + Ea.Data.toDataKey(entitySn, dataId) + ')' + ' at field ' + fieldName + '.');
+        log.debug('[EdataEventsPool] invoke edata(' + Ea.Data.toDataKey(entitySn, dataId) + ')' + ' at field ' + fieldName + '.');
         //#endif
         ensureGet(entitySn, dataId).invoke(fieldName, edata);
     };
@@ -84,7 +84,7 @@ Ea.Data.EdataEventsPool = function (island) {
     this.invokeCreate = function (entitySn, dataId) {
         var edata = island.edataPool.get(entitySn, dataId);
         //#if DEBUG
-        Ea.log('[EdataEventsPool] invoke edata(' + Ea.Data.toDataKey(entitySn, dataId) + ')' + ' create.');
+        log.debug('[EdataEventsPool] invoke edata(' + Ea.Data.toDataKey(entitySn, dataId) + ')' + ' create.');
         //#endif
 
         var createEvents = createEventsPool[entitySn + ''];
@@ -115,7 +115,7 @@ Ea.Data.EdataEventsPool = function (island) {
     this.invokeDelete = function (entitySn, dataId) {
         var edata = island.edataPool.get(entitySn, dataId);
         //#if DEBUG
-        Ea.log('[EdataEventsPool] invoke edata(' + Ea.Data.toDataKey(entitySn, dataId) + ')' + ' delete.');
+        log.debug('[EdataEventsPool] invoke edata(' + Ea.Data.toDataKey(entitySn, dataId) + ')' + ' delete.');
         //#endif
         ensureGet(entitySn, dataId).invokeDelete(edata);
     };
@@ -142,7 +142,7 @@ Ea.Data.EdataEventsPool = function (island) {
     */
     this.invokeCalc = function (key, value) {
         //#if DEBUG
-        Ea.log('[EdataEventsPool] invoke calc(' + key + ')' + ' calc.');
+        log.debug('[EdataEventsPool] invoke calc(' + key + ')' + ' calc.');
         //#endif
         var events = expressionCalcPool[key];
         if (events) events.invoke(value);

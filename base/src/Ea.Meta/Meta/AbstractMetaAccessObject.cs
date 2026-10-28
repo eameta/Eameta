@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,7 @@
 using Ea.Authentication;
 using Ea.Authorization;
 using Ea.Data;
+using Ea.Data.Primitive;
 using Ea.Deployment;
 using Ea.Expressive;
 using Ea.Logging;
@@ -26,7 +27,7 @@ namespace Ea.Meta
     /// <summary>
     /// 
     /// </summary>
-    internal abstract class AbstractMetaAccessObject : IDisposable
+    internal abstract partial class AbstractMetaAccessObject : IDisposable
     {
         internal const string ENTITY_XML_TEMPLATE =
             @"<?xml version=""1.0"" encoding=""utf-8"" ?>
@@ -70,13 +71,62 @@ namespace Ea.Meta
 </Entity>
 ";
 
-        // µ¥´Î¼ÓÔØÊı¾İÁ¿
+        private const string ENTITY_XML_TEMPLATE_TRANSACTION =
+    @"<?xml version=""1.0"" encoding=""utf-8"" ?>
+<Entity Name=""{0}_transaction"" IdFieldName=""Id"" Sn=""4"" TokenFieldName=""Comment"" Writable=""1"" type-id=""0374d6290e3cd34e82883fb4ffb41fe2"">
+    <Fields>
+        <Field Name=""Id"" DataType=""Comb""/>
+        <Field Name=""Comment"" DataType=""String(140)"" />
+        <Field Name=""Author"" DataType=""String(30)"" />
+        <Field Name=""DateTime"" DataType=""DateTime"" />
+        <Field Name=""Status"" DataType=""Int32"" />
+    </Fields>
+</Entity>
+";
+
+        private const string ENTITY_XML_TEMPLATE_TRANSACTION_ITEM =
+    @"<?xml version=""1.0"" encoding=""utf-8"" ?>
+<Entity Name=""{0}_transaction_item"" IdFieldName=""Id"" Sn=""5"" TokenFieldName=""Path"" Writable=""1"" type-id=""0374d6290e3cd34e82883fb4ffb41fe2"">
+    <Fields>
+        <Field Name=""Id"" DataType=""Comb""/>
+        <Field Name=""TransactionId"" DataType=""Comb""/>
+        <Field Name=""MetaId"" DataType=""Comb""/>
+        <Field Name=""Path"" DataType=""String(500)"" Unique=""true"" />
+        <Field Name=""DateTime"" DataType=""DateTime"" />
+    </Fields>
+</Entity>
+";
+
+        private const string ENTITY_XML_TEMPLATE_STAGING =
+    @"<?xml version=""1.0"" encoding=""utf-8"" ?>
+<Entity Name=""{0}_staging"" IdFieldName=""Id"" Sn=""6"" TokenFieldName=""Path"" Writable=""1"" type-id=""0374d6290e3cd34e82883fb4ffb41fe2"">
+    <Fields>
+        <Field Name=""Id"" DataType=""Comb""/>
+        <Field Name=""TransactionId"" DataType=""Comb""/>
+        <Field Name=""MetaId"" DataType=""Comb""/>
+        <Field Name=""Path"" DataType=""String(500)"" />
+        <Field Name=""LCID"" DataType=""Int32""/>
+        <Field Name=""Content"" DataType=""String(2147483647)"" Nullable=""true"" />
+        <Field Name=""Length"" DataType=""Int32"" />
+        <Field Name=""Hash"" DataType=""String(32)"" />
+        <Field Name=""Version"" DataType=""Int64"" />
+        <Field Name=""BaseVersion"" DataType=""Int64"" />
+        <Field Name=""Operation"" DataType=""Int32"" />
+        <Field Name=""ContentType"" DataType=""Int32"" />
+    </Fields>
+</Entity>
+";
+
+        // å•æ¬¡åŠ è½½æ•°æ®é‡
         private const int ONE_LOAD_MAX = 100;
 
         private readonly MetaStoreType storeType;
         private readonly string entityName;
         private readonly string historyEntityName;
         private readonly string versionEntityName;
+        private readonly string transactionEntityName;
+        private readonly string transactionItemEntityName;
+        private readonly string stagingEntityName;
 
         private readonly EntityConfigurator entityConfigurator;
         private readonly Entity entity;
@@ -88,7 +138,7 @@ namespace Ea.Meta
         private readonly bool permitWrite;
         private readonly MetaItemContentCache contentCache;
 
-        // Ò»´ÎÊÂÎñÄÚµÄ¶¯×÷ÎªÒ»¸ö°æ±¾
+        // ä¸€æ¬¡äº‹åŠ¡å†…çš„åŠ¨ä½œä¸ºä¸€ä¸ªç‰ˆæœ¬
         private readonly long transactionVersion;
 
         /// <summary>
@@ -104,6 +154,9 @@ namespace Ea.Meta
             this.entityName = entityName;
             historyEntityName = entityName + "_history";
             versionEntityName = entityName + "_version";
+            transactionEntityName = entityName + "_transaction";
+            transactionItemEntityName = entityName + "_transaction_item";
+            stagingEntityName = entityName + "_staging";
 
             cacheKey = String.Concat("MetaCache ", storeType);
             emptyCache = new MetaCache(null, storeType, null);
@@ -116,7 +169,7 @@ namespace Ea.Meta
             permitRead = true;
             permitWrite = true;
 
-            // »º´æÆ÷
+            // ç¼“å­˜å™¨
             string cacheObjectKey = $"Meta-{storeType}.ldb";
             contentCache = (MetaItemContentCache)runningContext.Kernel.ObjectPool.EnsureGet(cacheObjectKey, () =>
             {
@@ -145,22 +198,45 @@ namespace Ea.Meta
             Entity entity = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE, entityName, 1));
             Entity entityAll = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE_HISTORY, entityName));
             Entity entityVersion = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE_VERSION, entityName));
-            // ±ê¼ÇÎªÔªÊı¾İ´æ´¢±í£¬±ÜÃâËÀÑ­»·
+            Entity entityTransaction = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE_TRANSACTION, entityName));
+            Entity entityTransactionItem = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE_TRANSACTION_ITEM, entityName));
+            Entity entityStaging = XmlUtil.Deserialize<Entity>(runningContext.Kernel, String.Format(ENTITY_XML_TEMPLATE_STAGING, entityName));
+            // æ ‡è®°ä¸ºå…ƒæ•°æ®å­˜å‚¨è¡¨ï¼Œé¿å…æ­»å¾ªç¯
             entity.IsMetaStorage = entityAll.IsMetaStorage = entityVersion.IsMetaStorage = true;
-            EntityConfigurator entityConfigurator = new EntityConfigurator(runningContext, configurationSection, new Entity[] { entity, entityAll, entityVersion }, false, false);
+            entityTransaction.IsMetaStorage = entityTransactionItem.IsMetaStorage = entityStaging.IsMetaStorage = true;
+
+            // æš‚å­˜è¡¨å»º (TransactionId, Path, Version) è”åˆå”¯ä¸€çº¦æŸï¼ˆå³å”¯ä¸€ç´¢å¼•ï¼‰ï¼š
+            // æ—¢æå‡"æŒ‰äº‹åŠ¡å–æš‚å­˜æœ€æ–°ç‰ˆæœ¬"çš„æŸ¥è¯¢æ€§èƒ½ï¼Œä¹Ÿé˜²æ­¢åŒä¸€äº‹åŠ¡åŒä¸€è·¯å¾„å†™å…¥é‡å¤ç‰ˆæœ¬ã€‚
+            EntityField stagingTransactionId = entityStaging.Fields[FIELD_STAGING_TRANSACTIONID];
+            stagingTransactionId.Unique = true;
+            stagingTransactionId.UniquePartners = new string[] { FIELD_STAGING_PATH, FIELD_STAGING_VERSION };
+
+            EntityConfigurator entityConfigurator = new EntityConfigurator(runningContext, configurationSection, new Entity[] { entity, entityAll, entityVersion, entityTransaction, entityTransactionItem, entityStaging }, false, false);
             return entityConfigurator;
         }
 
         /// <summary>
-        /// Í¬²½Êı¾İ¼Ü¹¹
+        /// åŒæ­¥æ•°æ®æ¶æ„
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="configurationSection"></param>
         /// <param name="entityName"></param>
         protected static void SynchronizeSchema(IRunningContext runningContext, DataConfigurationSection configurationSection, string entityName)
         {
-            EntityConfigurator entityConfigurator = CreateConfigurator(runningContext, configurationSection, entityName);
-            entityConfigurator.SynchronizeSchema(runningContext, null, false);
+            // å…ƒæ•°æ®å­˜å‚¨è¡¨çš„å”¯ä¸€çº¦æŸéå¸¸é‡è¦ï¼ˆä¾‹å¦‚å ç”¨è¡¨çš„ Pathï¼‰ï¼Œä¸èƒ½ä¾èµ–åå°è½®è¯¢ä»»åŠ¡
+            // ï¼ˆEntityPollingJobExecutor æ¯æ¬¡åªå»ºä¸€æ¡ï¼Œä¸”ä¸ä¿è¯è¢«è°ƒåº¦ï¼‰ï¼Œè¿™é‡Œåœ¨æ¶æ„åŒæ­¥åç«‹å³å»ºå®Œã€‚
+            //
+            // æ³¨æ„ï¼šå”¯ä¸€çº¦æŸçš„æ·»åŠ ä»»åŠ¡æ¥è‡ª"å»ºè¡¨å‰çš„åº“å¿«ç…§"ä¸ç›®æ ‡çš„å·®å¼‚å¯¹æ¯”ï¼Œé¦–æ¬¡å»ºè¡¨æ—¶è¯¥å¯¹æ¯”
+            // ä¸ä¼šä¸ºæ–°å»ºçš„è¡¨äº§ç”Ÿçº¦æŸä»»åŠ¡ï¼›å› æ­¤è·‘ä¸¤è½®â€”â€”ç¬¬ä¸€è½®å»ºè¡¨/æ”¹åˆ—ï¼Œç¬¬äºŒè½®ï¼ˆè¡¨å·²å­˜åœ¨ï¼‰è¡¥é½çº¦æŸã€‚
+            for (int round = 0; round < 2; round++)
+            {
+                EntityConfigurator entityConfigurator = CreateConfigurator(runningContext, configurationSection, entityName);
+                entityConfigurator.SynchronizeSchema(runningContext, null, false);
+
+                while (entityConfigurator.ExecuteOneSchemaUniqueAddition(runningContext, null))
+                {
+                }
+            }
         }
 
         /// <summary>
@@ -180,7 +256,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ¿ªÊ¼ÊÂÎñ
+        /// å¼€å§‹äº‹åŠ¡
         /// </summary>
         /// <param name="isolationLevel"></param>
         /// <returns></returns>
@@ -189,10 +265,10 @@ namespace Ea.Meta
             return new MetaAccessObjectTransaction(dao.BeginTransaction(dao.EntityConfigurator.DaoFactory.Driver.GetSupportableIsolationLevel(isolationLevel)), this);
         }
 
-        #region ²éÑ¯
+        #region æŸ¥è¯¢
 
         /// <summary>
-        /// ²éÑ¯·ûºÏÌõ¼şµÄÔªÊı¾İ
+        /// æŸ¥è¯¢ç¬¦åˆæ¡ä»¶çš„å…ƒæ•°æ®
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="searchDepth"></param>
@@ -209,7 +285,7 @@ namespace Ea.Meta
             }
             catch (MetaDirtyException)
             {
-                // ºöÂÔÔªÊı¾İ²¢·¢¶ÁÈ¡µÄÒì³££¬Í¨¹ıÖØĞÂ²éÑ¯À´ĞŞÕı´íÎó
+                // å¿½ç•¥å…ƒæ•°æ®å¹¶å‘è¯»å–çš„å¼‚å¸¸ï¼Œé€šè¿‡é‡æ–°æŸ¥è¯¢æ¥ä¿®æ­£é”™è¯¯
                 ReleaseCache();
                 return InnerSelect(localPath, excludeSelf, searchDepth, ref pagingInfo, lazyLoad);
             }
@@ -219,7 +295,7 @@ namespace Ea.Meta
             }
         }
 
-        #region »ñÈ¡ÈÕÖ¾
+        #region è·å–æ—¥å¿—
 
         /// <summary>
         /// 
@@ -230,16 +306,16 @@ namespace Ea.Meta
         {
             ICriteria criteria = dao.CreateCriteria(versionEntityName, false)
                 .AddOrder(Order.Desc(FIELD_VERSION_VERSION));
-            // ÈÕÆÚÊ±¼ä
-            if (dateTimeMin > DateTimeUtil.MinValue)
+            // æ—¥æœŸæ—¶é—´
+            if (dateTimeMin > DateTimeType.Default.MinValue)
             {
                 criteria.Add(VariableExpression.Ge(FIELD_VERSION_DATETIME, dateTimeMin));
             }
-            if (dateTimeMax < DateTimeUtil.MaxValue)
+            if (dateTimeMax < DateTimeType.Default.MaxValue)
             {
                 criteria.Add(VariableExpression.Le(FIELD_VERSION_DATETIME, dateTimeMax));
             }
-            // °æ±¾
+            // ç‰ˆæœ¬
             if (versionMin != long.MinValue)
             {
                 criteria.Add(VariableExpression.Ge(FIELD_VERSION_VERSION, versionMin));
@@ -289,7 +365,7 @@ namespace Ea.Meta
         /// <returns></returns>
         public ICollection<MetaItem> GetAllItemsByVersion(long version)
         {
-            // ÔÚÀúÊ·°æ±¾ÖĞÕÒ
+            // åœ¨å†å²ç‰ˆæœ¬ä¸­æ‰¾
             ICriteria historyCriteria = dao.CreateCriteria(historyEntityName, false)
                 .Add(VariableExpression.Eq(FIELD_VERSION, version))
                 .AddOrder(Order.Asc(FIELD_PATH));
@@ -306,7 +382,7 @@ namespace Ea.Meta
         /// <returns></returns>
         public ICollection<MetaItem> GetAllItemsByMetaId(Comb metaId)
         {
-            // ÔÚÀúÊ·°æ±¾ÖĞÕÒ
+            // åœ¨å†å²ç‰ˆæœ¬ä¸­æ‰¾
             ICriteria historyCriteria = dao.CreateCriteria(historyEntityName, false)
                 .Add(VariableExpression.Eq(FIELD_HISTORY_METAID, metaId))
                 .AddOrder(Order.Desc(FIELD_VERSION));
@@ -355,10 +431,10 @@ namespace Ea.Meta
 
         #endregion
 
-        #region Ë½ÓĞ·½·¨
+        #region ç§æœ‰æ–¹æ³•
 
         /// <summary>
-        /// ²éÑ¯·ûºÏÌõ¼şµÄÔªÊı¾İ
+        /// æŸ¥è¯¢ç¬¦åˆæ¡ä»¶çš„å…ƒæ•°æ®
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="excludeSelf"></param>
@@ -373,10 +449,10 @@ namespace Ea.Meta
 
         #endregion
 
-        #region Ë½ÓĞ·½·¨ - ÅúÁ¿¼ÓÔØÔªÊı¾İ
+        #region ç§æœ‰æ–¹æ³• - æ‰¹é‡åŠ è½½å…ƒæ•°æ®
 
         /// <summary>
-        /// ÅúÁ¿ÔØÈëÔªÊı¾İ
+        /// æ‰¹é‡è½½å…¥å…ƒæ•°æ®
         /// </summary>
         /// <param name="metaItems"></param>
         private void BatchLoad(IEnumerable<MetaItem> metaItems)
@@ -387,11 +463,11 @@ namespace Ea.Meta
             {
                 if (!metaItem.IsLazyLoading)
                 {
-                    // ÎŞĞè¼ÓÔØ
+                    // æ— éœ€åŠ è½½
                     continue;
                 }
 
-                // ÓÅÏÈÊ¹ÓÃ±êÊ¶·½Ê½¼ÓÔØ£¬±êÊ¶Îª¿ÕÊ±Ê¹ÓÃÂ·¾¶·½Ê½¼ÓÔØ
+                // ä¼˜å…ˆä½¿ç”¨æ ‡è¯†æ–¹å¼åŠ è½½ï¼Œæ ‡è¯†ä¸ºç©ºæ—¶ä½¿ç”¨è·¯å¾„æ–¹å¼åŠ è½½
                 if (metaItem.Id == Comb.Empty)
                 {
                     pathMap.Add(metaItem.Path, metaItem);
@@ -401,14 +477,14 @@ namespace Ea.Meta
                     idMap.Add(metaItem.Id, metaItem);
                 }
 
-                // Ã¿Ò»°ÙÌõÆôÓÃÒ»´Î²éÑ¯£¬±ÜÃâÔì³ÉÄÚ´æÒç³öµÄÎÊÌâ
+                // æ¯ä¸€ç™¾æ¡å¯ç”¨ä¸€æ¬¡æŸ¥è¯¢ï¼Œé¿å…é€ æˆå†…å­˜æº¢å‡ºçš„é—®é¢˜
                 if (pathMap.Count >= ONE_LOAD_MAX)
                 {
                     LoadAll(pathMap);
                     pathMap = new Dictionary<string, MetaItem>();
                 }
 
-                // Ã¿Ò»°ÙÌõÆôÓÃÒ»´Î²éÑ¯£¬±ÜÃâÔì³ÉÄÚ´æÒç³öµÄÎÊÌâ
+                // æ¯ä¸€ç™¾æ¡å¯ç”¨ä¸€æ¬¡æŸ¥è¯¢ï¼Œé¿å…é€ æˆå†…å­˜æº¢å‡ºçš„é—®é¢˜
                 if (idMap.Count >= ONE_LOAD_MAX)
                 {
                     LoadAll(idMap);
@@ -427,7 +503,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÅúÁ¿ÔØÈëÔªÊı¾İ
+        /// æ‰¹é‡è½½å…¥å…ƒæ•°æ®
         /// </summary>
         /// <param name="metaItems"></param>
         private void LoadAll(IDictionary<string, MetaItem> metaItems)
@@ -449,7 +525,7 @@ namespace Ea.Meta
             List<Edata> list = criteria.List();
             if (list.Count != metaItems.Count)
             {
-                // ±ÜÃâ´ı¼ÓÔØµÄÊı¾İĞü¿Õ
+                // é¿å…å¾…åŠ è½½çš„æ•°æ®æ‚¬ç©º
                 throw new MetaDirtyException();
             }
 
@@ -463,7 +539,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÅúÁ¿ÔØÈëÔªÊı¾İ
+        /// æ‰¹é‡è½½å…¥å…ƒæ•°æ®
         /// </summary>
         /// <param name="metaItems"></param>
         private void LoadAll(IDictionary<Comb, MetaItem> metaItems)
@@ -485,7 +561,7 @@ namespace Ea.Meta
             List<Edata> list = criteria.List();
             if (list.Count != metaItems.Count)
             {
-                // ±ÜÃâ´ı¼ÓÔØµÄÊı¾İĞü¿Õ
+                // é¿å…å¾…åŠ è½½çš„æ•°æ®æ‚¬ç©º
                 throw new MetaDirtyException();
             }
 
@@ -500,7 +576,7 @@ namespace Ea.Meta
         #endregion
 
         /// <summary>
-        /// »ñÈ¡¾ßÓĞÖ¸¶¨Â·¾¶µÄÔªÊı¾İÏî£¨ÕÒ²»µ½Ê±Å×³öÒì³££©
+        /// è·å–å…·æœ‰æŒ‡å®šè·¯å¾„çš„å…ƒæ•°æ®é¡¹ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="lazyLoad"></param>
@@ -516,7 +592,7 @@ namespace Ea.Meta
             }
             catch (MetaDirtyException)
             {
-                // ºöÂÔÔªÊı¾İ²¢·¢Ê¹ÓÃµÄÒì³££¬Í¨¹ıÖØĞÂ²éÑ¯À´ĞŞÕı´íÎó
+                // å¿½ç•¥å…ƒæ•°æ®å¹¶å‘ä½¿ç”¨çš„å¼‚å¸¸ï¼Œé€šè¿‡é‡æ–°æŸ¥è¯¢æ¥ä¿®æ­£é”™è¯¯
                 ReleaseCache();
                 return GetByCache(localPath, lazyLoad);
             }
@@ -527,7 +603,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Í¨¹ı»º´æÔØÈëÔªÊı¾İÏî£¨ÕÒ²»µ½Ê±Å×³öÒì³££©
+        /// é€šè¿‡ç¼“å­˜è½½å…¥å…ƒæ•°æ®é¡¹ï¼ˆæ‰¾ä¸åˆ°æ—¶æŠ›å‡ºå¼‚å¸¸ï¼‰
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="lazyLoad"></param>
@@ -609,7 +685,7 @@ namespace Ea.Meta
         #endregion
 
         /// <summary>
-        /// ÂÖÑ¯Êı¾İºÍ×ÊÔ´£¨ÓÃÓÚÔªÊı¾İµ¼³ö£©
+        /// è½®è¯¢æ•°æ®å’Œèµ„æºï¼ˆç”¨äºå…ƒæ•°æ®å¯¼å‡ºï¼‰
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="pagingInfo"></param>
@@ -627,7 +703,7 @@ namespace Ea.Meta
                 string path = data.GetString(FIELD_PATH);
                 if (path == ApplicationPackage.DIC_META_PATH)
                 {
-                    // ²»µ¼³öÊı×ÖÖ¤Êé
+                    // ä¸å¯¼å‡ºæ•°å­—è¯ä¹¦
                     continue;
                 }
 
@@ -642,10 +718,10 @@ namespace Ea.Meta
             return metaItems;
         }
 
-        #region ¸ü¸Ä
+        #region æ›´æ”¹
 
         /// <summary>
-        /// ÉèÖÃÔªÊı¾İÏî£¨ĞŞ¸Ä»òĞÂÔö£©
+        /// è®¾ç½®å…ƒæ•°æ®é¡¹ï¼ˆä¿®æ”¹æˆ–æ–°å¢ï¼‰
         /// </summary>
         /// <param name="metaItem"></param>
         public void Set(MetaItem metaItem)
@@ -656,7 +732,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ĞŞ¸ÄÔªÊı¾İÏîµÄÂ·¾¶
+        /// ä¿®æ”¹å…ƒæ•°æ®é¡¹çš„è·¯å¾„
         /// </summary>
         /// <param name="oldPath"></param>
         /// <param name="newPath"></param>
@@ -664,6 +740,10 @@ namespace Ea.Meta
         {
             ArgumentValidation.CheckEmpty(nameof(oldPath), oldPath);
             ArgumentValidation.CheckEmpty(nameof(newPath), newPath);
+
+            // å†™å‰å¿…é”ï¼šæ”¹è·¯å¾„åŒæ ·å±äºç›´æ¥ä¿®æ”¹å…ƒæ•°æ®ï¼ŒåŸè·¯å¾„ä¸æ–°è·¯å¾„è¢«æ´»è·ƒäº‹åŠ¡é”å®šæ—¶æ‹’ç»
+            EnsureNotOccupied(oldPath);
+            EnsureNotOccupied(newPath);
 
             List<Edata> all = dao.CreateCriteria(EntityName)
                 .Add(VariableExpression.Eq(FIELD_PATH, oldPath))
@@ -690,7 +770,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÉèÖÃÔªÊı¾İÏî£¨ĞŞ¸Ä»òĞÂÔö£©£¬½öÓÃÓÚÖ±½ÓÎ¬»¤ÔªÊı¾İÏîÊ±Ê¹ÓÃ
+        /// è®¾ç½®å…ƒæ•°æ®é¡¹ï¼ˆä¿®æ”¹æˆ–æ–°å¢ï¼‰ï¼Œä»…ç”¨äºç›´æ¥ç»´æŠ¤å…ƒæ•°æ®é¡¹æ—¶ä½¿ç”¨
         /// </summary>
         /// <param name="metaItem"></param>
         /// <param name="ignoreReadOnly"></param>
@@ -702,7 +782,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÉèÖÃÔªÊı¾İÏî£¨ĞŞ¸Ä»òĞÂÔö£©
+        /// è®¾ç½®å…ƒæ•°æ®é¡¹ï¼ˆä¿®æ”¹æˆ–æ–°å¢ï¼‰
         /// </summary>
         /// <param name="enumerable"></param>
         public void BatchAdd(IEnumerable<MetaItem> enumerable)
@@ -712,10 +792,10 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÉèÖÃÔªÊı¾İ£¨ĞŞ¸Ä»òĞÂÔö£©
+        /// è®¾ç½®å…ƒæ•°æ®ï¼ˆä¿®æ”¹æˆ–æ–°å¢ï¼‰
         /// </summary>
         /// <param name="enumerable"></param>
-        /// <param name="ignoreReadonly">ÊÇ·ñºöÂÔÖ»¶Á</param>
+        /// <param name="ignoreReadonly">æ˜¯å¦å¿½ç•¥åªè¯»</param>
         public void BatchAdd(IEnumerable<MetaItem> enumerable, bool ignoreReadonly)
         {
             ArgumentValidation.CheckNull(nameof(enumerable), enumerable);
@@ -723,7 +803,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨Â·¾¶ÏÂµÄ·ûºÏÒªÇóµÄËùÓĞÔªÊı¾İ
+        /// åˆ é™¤æŒ‡å®šè·¯å¾„ä¸‹çš„ç¬¦åˆè¦æ±‚çš„æ‰€æœ‰å…ƒæ•°æ®
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="lcid"></param>
@@ -734,7 +814,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨Â·¾¶ÏÂµÄ·ûºÏÒªÇóµÄËùÓĞÔªÊı¾İ£¬½öÓÃÓÚÖ±½ÓÎ¬»¤ÔªÊı¾İÊ±Ê¹ÓÃ
+        /// åˆ é™¤æŒ‡å®šè·¯å¾„ä¸‹çš„ç¬¦åˆè¦æ±‚çš„æ‰€æœ‰å…ƒæ•°æ®ï¼Œä»…ç”¨äºç›´æ¥ç»´æŠ¤å…ƒæ•°æ®æ—¶ä½¿ç”¨
         /// </summary>
         /// <param name="localPath"></param>
         /// <param name="lcid"></param>
@@ -746,7 +826,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Çå¿ÕÈ«²¿ÔªÊı¾İ
+        /// æ¸…ç©ºå…¨éƒ¨å…ƒæ•°æ®
         /// </summary>
         public void ClearAll()
         {
@@ -756,10 +836,10 @@ namespace Ea.Meta
 
         #endregion
 
-        #region »º´æ
+        #region ç¼“å­˜
 
         /// <summary>
-        /// »ñÈ¡ÏÂÒ»¼¶Â·¾¶£¬½öÔÚÖ§³Ö»º´æÊ±¿ÉÒÔµ÷ÓÃ
+        /// è·å–ä¸‹ä¸€çº§è·¯å¾„ï¼Œä»…åœ¨æ”¯æŒç¼“å­˜æ—¶å¯ä»¥è°ƒç”¨
         /// </summary>
         /// <param name="current"></param>
         /// <returns></returns>
@@ -786,7 +866,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// »º´æÊÇ·ñÒÑ´æÔÚ£¨Ê¹ÓÃ±¾·½·¨¿ÉÒÔ±ÜÃâÔÚÆµ·±¸üĞÂÊı¾İÊ±·´¸´Ë¢ĞÂ»º´æ£¬Ó°Ïì¸üĞÂËÙ¶È£©
+        /// ç¼“å­˜æ˜¯å¦å·²å­˜åœ¨ï¼ˆä½¿ç”¨æœ¬æ–¹æ³•å¯ä»¥é¿å…åœ¨é¢‘ç¹æ›´æ–°æ•°æ®æ—¶åå¤åˆ·æ–°ç¼“å­˜ï¼Œå½±å“æ›´æ–°é€Ÿåº¦ï¼‰
         /// </summary>
         /// <returns></returns>
         protected bool CacheExists()
@@ -795,7 +875,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÔªÊı¾İÏî»º´æ
+        /// å…ƒæ•°æ®é¡¹ç¼“å­˜
         /// </summary>
         protected MetaCache Cache
         {
@@ -805,7 +885,14 @@ namespace Ea.Meta
                 {
                     return emptyCache;
                 }
+
                 Kernel kernel = dao.RunningContext.Kernel;
+                if (DisableCacheForStaging())
+                {
+                    // å­˜åœ¨æ´»è·ƒå˜æ›´äº‹åŠ¡ï¼ˆæš‚å­˜å†…å®¹å¯è§ï¼‰æ—¶ç¦ç”¨å…ƒæ•°æ®ç¼“å­˜ï¼š
+                    // æ¯æ¬¡è¯»å–éƒ½ä»æ•°æ®åº“é‡å»ºï¼ˆå«æš‚å­˜å†…å®¹ï¼‰ï¼Œé¿å…ç¼“å­˜ä¸æš‚å­˜å†…å®¹ä¸ä¸€è‡´
+                    ReleaseCache();
+                }
                 return (MetaCache)kernel.ObjectPool.EnsureGet(cacheKey, () => CreateCache(kernel));
             }
         }
@@ -826,12 +913,15 @@ namespace Ea.Meta
                 items.Add(new MetaItem(storeType, data.GetString(FIELD_PATH), data.Id, data.GetInt32(FIELD_LCID), null, data.GetString(FIELD_HASH), data.GetInt32(FIELD_LENGTH), data.GetInt64(FIELD_VERSION)));
             }
 
-            return new MetaCache(kernel, StoreType, contentCache).Initialize(items);
+            MetaCache cache = new MetaCache(kernel, StoreType, contentCache).Initialize(items);
+            // å åŠ æ´»è·ƒäº‹åŠ¡çš„æš‚å­˜ï¼ˆä¿®è®¢ä¸­ï¼‰å†…å®¹ï¼Œä½¿è¯»å–ä¼˜å…ˆè¿”å›æš‚å­˜ç‰ˆæœ¬
+            AddStagedItems(cache);
+            return cache;
         }
 
         #endregion
 
-        #region ×ÊÔ´Àà·½·¨
+        #region èµ„æºç±»æ–¹æ³•
 
         /// <summary>
         /// 
@@ -899,7 +989,7 @@ namespace Ea.Meta
 
         #endregion
 
-        #region °ïÖú·½·¨
+        #region å¸®åŠ©æ–¹æ³•
 
         /// <summary>
         /// 
@@ -918,7 +1008,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÊÇ·ñÔÊĞí¶ÁÈ¡£¨±ÈÈç½øĞĞ»ù´¡¼¶Éè¼ÆÊ±½öÔÊĞí¶ÁÈ¡»ù´¡¼¶ÔªÊı¾İ£©
+        /// æ˜¯å¦å…è®¸è¯»å–ï¼ˆæ¯”å¦‚è¿›è¡ŒåŸºç¡€çº§è®¾è®¡æ—¶ä»…å…è®¸è¯»å–åŸºç¡€çº§å…ƒæ•°æ®ï¼‰
         /// </summary>
         protected bool PermitRead
         {
@@ -926,7 +1016,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÊÇ·ñÔÊĞíĞ´Èë£¨½öÔÊĞíÔöÉ¾¸Äµ±Ç°µÄÔªÊı¾İÏî£©
+        /// æ˜¯å¦å…è®¸å†™å…¥ï¼ˆä»…å…è®¸å¢åˆ æ”¹å½“å‰çš„å…ƒæ•°æ®é¡¹ï¼‰
         /// </summary>
         protected bool PermitWrite
         {
@@ -959,7 +1049,7 @@ namespace Ea.Meta
             foreach (MetaItem metaItem in enumerable)
             {
                 Edata data = ToEdata(metaItem);
-                // ÅúÁ¿µ¼ÈëÊ±£¬°æ±¾²»±ä
+                // æ‰¹é‡å¯¼å…¥æ—¶ï¼Œç‰ˆæœ¬ä¸å˜
                 data[FIELD_VERSION] = metaItem.Version;
                 data.Status = DataStatus.New;
                 dt.Add(data);
@@ -970,7 +1060,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ÄÚ²¿Ê¹ÓÃµÄĞÂÔö»òĞ´ÈëÔªÊı¾İ
+        /// å†…éƒ¨ä½¿ç”¨çš„æ–°å¢æˆ–å†™å…¥å…ƒæ•°æ®
         /// </summary>
         /// <param name="item"></param>
         /// <param name="forceWrite"></param>
@@ -981,9 +1071,15 @@ namespace Ea.Meta
                 return;
             }
 
-            // ÏÈ³¢ÊÔÊ¹ÓÃĞŞ¸Ä£¬²»³É¹¦Ê±ÔÙÊ¹ÓÃĞÂÔö
+            if (!forceWrite)
+            {
+                // å†™å‰å¿…é”ï¼šç›®æ ‡å…ƒæ•°æ®è¢«æ´»è·ƒäº‹åŠ¡é”å®šæ—¶ï¼Œæ‹’ç»ç›´æ¥ä¿®æ”¹
+                EnsureNotOccupied(item.Path);
+            }
 
-            // ÏÈ³¢ÊÔÊ¹ÓÃÂ·¾¶À´¸üĞÂ
+            // å…ˆå°è¯•ä½¿ç”¨ä¿®æ”¹ï¼Œä¸æˆåŠŸæ—¶å†ä½¿ç”¨æ–°å¢
+
+            // å…ˆå°è¯•ä½¿ç”¨è·¯å¾„æ¥æ›´æ–°
             ICriteria updateCriteria = dao.CreateCriteria(EntityName, true)
                 .Add(VariableExpression.Eq(FIELD_PATH, item.Path))
                 .Add(VariableExpression.Eq(FIELD_LCID, item.Lcid));
@@ -995,7 +1091,7 @@ namespace Ea.Meta
             if (result == 1)
             {
                 InnerSaveToHistory(item);
-                // ĞŞ¸ÄµÄÇé¿öÏÂÖ»ĞèÒªË¢ĞÂ»º´æµÄHashºÍ°æ±¾£¬ÒòÎª±êÊ¶ºÍÂ·¾¶¶¼Ã»ÓĞ·¢Éú±ä»¯
+                // ä¿®æ”¹çš„æƒ…å†µä¸‹åªéœ€è¦åˆ·æ–°ç¼“å­˜çš„Hashå’Œç‰ˆæœ¬ï¼Œå› ä¸ºæ ‡è¯†å’Œè·¯å¾„éƒ½æ²¡æœ‰å‘ç”Ÿå˜åŒ–
                 Cache.Refresh(item, transactionVersion);
                 return;
             }
@@ -1005,7 +1101,7 @@ namespace Ea.Meta
                 throw new MetaException(String.Format(Resources.Ex_Ea_Meta_AbstractMetaAccessObject_UpdateUnexpected, item.Path, storeType, result));
             }
 
-            // Ó°Ïì¼ÇÂ¼ÊıÎªÁã£¬Ôò´¦ÀíÎªĞÂÔö
+            // å½±å“è®°å½•æ•°ä¸ºé›¶ï¼Œåˆ™å¤„ç†ä¸ºæ–°å¢
             Edata data = ToEdata(item);
             data.Status = DataStatus.New;
             dao.Save(data);
@@ -1016,13 +1112,13 @@ namespace Ea.Meta
             }
             else
             {
-                // ĞÂÔö×ÊÔ´ÎÄ±¾£¬Ö»ĞèË¢ĞÂÒÑÓĞ»º´æ¼´¿É
+                // æ–°å¢èµ„æºæ–‡æœ¬ï¼Œåªéœ€åˆ·æ–°å·²æœ‰ç¼“å­˜å³å¯
                 Cache.Refresh(item, transactionVersion);
             }
         }
 
         /// <summary>
-        /// É¾³ıÖ¸¶¨Â·¾¶ÏÂµÄ·ûºÏÒªÇóµÄËùÓĞÔªÊı¾İ£¨°üÀ¨¸½Êô×ÊÔ´£©
+        /// åˆ é™¤æŒ‡å®šè·¯å¾„ä¸‹çš„ç¬¦åˆè¦æ±‚çš„æ‰€æœ‰å…ƒæ•°æ®ï¼ˆåŒ…æ‹¬é™„å±èµ„æºï¼‰
         /// </summary>
         /// <param name="path"></param>
         /// <param name="lcid"></param>
@@ -1034,10 +1130,16 @@ namespace Ea.Meta
                 return;
             }
 
+            if (!forceWrite)
+            {
+                // å†™å‰å¿…é”ï¼šç›®æ ‡å…ƒæ•°æ®è¢«æ´»è·ƒäº‹åŠ¡é”å®šæ—¶ï¼Œæ‹’ç»ç›´æ¥åˆ é™¤
+                EnsureNotOccupied(path);
+            }
+
             ICriteria criteria = dao.CreateCriteria(EntityName).Add(VariableExpression.Eq(FIELD_PATH, path));
             if (lcid != 0)
             {
-                // ½öÉ¾³ıÖ¸¶¨µÄÎÄ»¯ÇøÓò×ÊÔ´
+                // ä»…åˆ é™¤æŒ‡å®šçš„æ–‡åŒ–åŒºåŸŸèµ„æº
                 criteria.Add(VariableExpression.Eq(FIELD_LCID, lcid));
             }
 
@@ -1051,10 +1153,10 @@ namespace Ea.Meta
             ReleaseCache();
         }
 
-        #region ÀúÊ·¿â
+        #region å†å²åº“
 
         /// <summary>
-        /// ±£´æĞÂÔö»òĞŞ¸Äµ½ÀúÊ·°æ±¾¿âÖĞ
+        /// ä¿å­˜æ–°å¢æˆ–ä¿®æ”¹åˆ°å†å²ç‰ˆæœ¬åº“ä¸­
         /// </summary>
         /// <param name="metaItem"></param>
         private void InnerSaveToHistory(MetaItem metaItem)
@@ -1063,7 +1165,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ±£´æĞÂÔö»òĞŞ¸Äµ½ÀúÊ·°æ±¾¿âÖĞ
+        /// ä¿å­˜æ–°å¢æˆ–ä¿®æ”¹åˆ°å†å²ç‰ˆæœ¬åº“ä¸­
         /// </summary>
         /// <param name="data"></param>
         private void InnerSaveToHistory(Edata data)
@@ -1079,7 +1181,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ±£´æÉ¾³ıµ½ÀúÊ·°æ±¾¿âÖĞ
+        /// ä¿å­˜åˆ é™¤åˆ°å†å²ç‰ˆæœ¬åº“ä¸­
         /// </summary>
         /// <param name="data"></param>
         private void InnerDeleteToHistory(Edata data)
@@ -1088,7 +1190,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// ±£´æĞÂÔö»òĞŞ¸Äµ½ÀúÊ·°æ±¾¿âÖĞ
+        /// ä¿å­˜æ–°å¢æˆ–ä¿®æ”¹åˆ°å†å²ç‰ˆæœ¬åº“ä¸­
         /// </summary>
         /// <param name="dataId"></param>
         /// <param name="path"></param>
@@ -1098,7 +1200,7 @@ namespace Ea.Meta
         /// <param name="hash"></param>
         private void InnerSaveToHistory(Comb dataId, string path, int lcid, string content, int length, string hash)
         {
-            // ¸üĞÂÄÚÈİÊÇ¸ù¾İPath£¬Òò´ËId¿ÉÄÜÎª¿Õ£¬Òò´ËÕâÀï´Ó»º³åÖĞÈ·±£»ñÈ¡ÕæÕıµÄMetaId
+            // æ›´æ–°å†…å®¹æ˜¯æ ¹æ®Pathï¼Œå› æ­¤Idå¯èƒ½ä¸ºç©ºï¼Œå› æ­¤è¿™é‡Œä»ç¼“å†²ä¸­ç¡®ä¿è·å–çœŸæ­£çš„MetaId
             if (dataId.IsEmpty)
             {
                 dataId = Get(path, true).Id;
@@ -1112,7 +1214,7 @@ namespace Ea.Meta
             Edata history;
             if (existedHistory == null)
             {
-                // ²»´æÔÚ
+                // ä¸å­˜åœ¨
                 history = new Edata(entityConfigurator.Get(historyEntityName));
                 history.SetId(Comb.NewComb());
                 history[FIELD_HISTORY_METAID] = dataId;
@@ -1125,7 +1227,7 @@ namespace Ea.Meta
             }
             else
             {
-                // ÒÑ´æÔÚ
+                // å·²å­˜åœ¨
                 history = existedHistory;
                 history[FIELD_PATH] = path;
                 history[FIELD_LCID] = lcid;
@@ -1140,12 +1242,12 @@ namespace Ea.Meta
 
         #endregion
 
-        #region ¼ÇÂ¼°æ±¾
+        #region è®°å½•ç‰ˆæœ¬
 
         private bool versionHasRecordered;
 
         /// <summary>
-        /// È·±£¼ÇÂ¼°æ±¾
+        /// ç¡®ä¿è®°å½•ç‰ˆæœ¬
         /// </summary>
         private void EnsureRecorderVersion()
         {
@@ -1164,14 +1266,14 @@ namespace Ea.Meta
                 data[FIELD_VERSION_COMMENT] = dao.RunningContext.Comment;
             }
             data[FIELD_VERSION_AUTHOR] = Principal.Current?.Identity?.LoginName;
-            data[FIELD_VERSION_DATETIME] = DateTimeUtil.Round(new DateTime(transactionVersion));
+            data[FIELD_VERSION_DATETIME] = new DateTime(transactionVersion);
             dao.Save(data);
         }
 
         #endregion
 
         /// <summary>
-        /// ×ª»» <see cref="MetaItem"/> Îª <see cref="Edata"/>
+        /// è½¬æ¢ <see cref="MetaItem"/> ä¸º <see cref="Edata"/>
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
@@ -1190,7 +1292,7 @@ namespace Ea.Meta
 
         #endregion
 
-        #region ÊÍ·Å·ÇÍĞ¹Ü×ÊÔ´
+        #region é‡Šæ”¾éæ‰˜ç®¡èµ„æº
 
         /// <summary>
         /// 
@@ -1201,7 +1303,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// Ö´ĞĞÓëÊÍ·Å»òÖØÖÃ·ÇÍĞ¹Ü×ÊÔ´Ïà¹ØµÄÓ¦ÓÃ³ÌĞò¶¨ÒåµÄÈÎÎñ¡£
+        /// æ‰§è¡Œä¸é‡Šæ”¾æˆ–é‡ç½®éæ‰˜ç®¡èµ„æºç›¸å…³çš„åº”ç”¨ç¨‹åºå®šä¹‰çš„ä»»åŠ¡ã€‚
         /// </summary>
         public void Dispose()
         {
@@ -1244,5 +1346,27 @@ namespace Ea.Meta
         public const string FIELD_VERSION_COMMENT = "Comment";
         public const string FIELD_VERSION_AUTHOR = "Author";
         public const string FIELD_VERSION_DATETIME = "DateTime";
+
+        public const string FIELD_TRANSACTION_COMMENT = "Comment";
+        public const string FIELD_TRANSACTION_AUTHOR = "Author";
+        public const string FIELD_TRANSACTION_DATETIME = "DateTime";
+        public const string FIELD_TRANSACTION_STATUS = "Status";
+
+        public const string FIELD_ITEM_TRANSACTIONID = "TransactionId";
+        public const string FIELD_ITEM_METAID = "MetaId";
+        public const string FIELD_ITEM_PATH = "Path";
+        public const string FIELD_ITEM_DATETIME = "DateTime";
+
+        public const string FIELD_STAGING_TRANSACTIONID = "TransactionId";
+        public const string FIELD_STAGING_METAID = "MetaId";
+        public const string FIELD_STAGING_PATH = "Path";
+        public const string FIELD_STAGING_LCID = "LCID";
+        public const string FIELD_STAGING_CONTENT = "Content";
+        public const string FIELD_STAGING_LENGTH = "Length";
+        public const string FIELD_STAGING_HASH = "Hash";
+        public const string FIELD_STAGING_VERSION = "Version";
+        public const string FIELD_STAGING_OPERATION = "Operation";
+        public const string FIELD_STAGING_CONTENTTYPE = "ContentType";
+        public const string FIELD_STAGING_BASEVERSION = "BaseVersion";
     }
 }

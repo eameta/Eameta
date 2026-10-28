@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,41 +15,41 @@ using Ea.Data.Driver;
 namespace Ea.Data
 {
     /// <summary>
-    /// Êı¾İ·ÃÎÊÆ÷´´½¨¹¤³§
+    /// æ•°æ®è®¿é—®å™¨åˆ›å»ºå·¥å‚
     /// </summary>
     public interface IDaoFactory
     {
         /// <summary>
-        /// »ñÈ¡µ±Ç°Êı¾İ¿âÇı¶¯
+        /// è·å–å½“å‰æ•°æ®åº“é©±åŠ¨
         /// </summary>
         AbstractDriver Driver { get; }
 
         /// <summary>
-        /// ÅäÖÃ¹ÜÀíÆ÷
+        /// é…ç½®ç®¡ç†å™¨
         /// </summary>
         EntityConfigurator EntityConfigurator { get; }
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÄ¬ÈÏµÄÊı¾İ·ÃÎÊÆ÷
+        /// æ‰“å¼€ä¸€ä¸ªé»˜è®¤çš„æ•°æ®è®¿é—®å™¨
         /// </summary>
-        /// <remarks>´ò¿ªµÄÊı¾İ·ÃÎÊÆ÷×Ô¼º¹ÜÀíÊı¾İÁ¬½ÓµÄÉúÃüÆÚ¡£</remarks>
+        /// <remarks>æ‰“å¼€çš„æ•°æ®è®¿é—®å™¨è‡ªå·±ç®¡ç†æ•°æ®è¿æ¥çš„ç”Ÿå‘½æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <returns></returns>
         IDao OpenDao(IRunningContext runningContext);
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÄ¬ÈÏµÄÊı¾İ·ÃÎÊÆ÷
+        /// æ‰“å¼€ä¸€ä¸ªé»˜è®¤çš„æ•°æ®è®¿é—®å™¨
         /// </summary>
-        /// <remarks>´ò¿ªµÄÊı¾İ·ÃÎÊÆ÷×Ô¼º¹ÜÀíÊı¾İÁ¬½ÓµÄÉúÃüÆÚ¡£</remarks>
+        /// <remarks>æ‰“å¼€çš„æ•°æ®è®¿é—®å™¨è‡ªå·±ç®¡ç†æ•°æ®è¿æ¥çš„ç”Ÿå‘½æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <param name="interceptor"></param>
         /// <returns></returns>
         IDao OpenDao(IRunningContext runningContext, IInterceptor interceptor);
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÄ¬ÈÏµÄÊı¾İ·ÃÎÊÆ÷
+        /// æ‰“å¼€ä¸€ä¸ªé»˜è®¤çš„æ•°æ®è®¿é—®å™¨
         /// </summary>
-        /// <remarks>´ò¿ªµÄÊı¾İ·ÃÎÊÆ÷×Ô¼º¹ÜÀíÊı¾İÁ¬½ÓµÄÉúÃüÆÚ¡£</remarks>
+        /// <remarks>æ‰“å¼€çš„æ•°æ®è®¿é—®å™¨è‡ªå·±ç®¡ç†æ•°æ®è¿æ¥çš„ç”Ÿå‘½æœŸã€‚</remarks>
         /// <param name="runningContext"></param>
         /// <param name="interceptor"></param>
         /// <param name="options"></param>
@@ -57,15 +57,15 @@ namespace Ea.Data
         IDao OpenDao(IRunningContext runningContext, IInterceptor interceptor, DaoOptions options);
 
         /// <summary>
-        /// ´ò¿ªÒ»¸öÊı¾İ¿âÁ¬½Ó
+        /// æ‰“å¼€ä¸€ä¸ªæ•°æ®åº“è¿æ¥
         /// </summary>
         /// <returns></returns>
         IDbConnection OpenConnection();
 
         /// <summary>
-        /// ¹Ø±ÕÒ»¸öÊı¾İ¿âÁ¬½Ó
+        /// å…³é—­ä¸€ä¸ªæ•°æ®åº“è¿æ¥
         /// </summary>
-        /// <param name="connection">½øĞĞÇåÀíµÄ <see cref="IDbConnection"/>¶ÔÏó¡£</param>
+        /// <param name="connection">è¿›è¡Œæ¸…ç†çš„ <see cref="IDbConnection"/>å¯¹è±¡ã€‚</param>
         void CloseConnection(IDbConnection connection);
     }
 }

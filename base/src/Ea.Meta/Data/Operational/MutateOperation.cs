@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,7 @@
 using Ea.Data.Expressive;
 using Ea.Data.FileStoring;
 using Ea.Data.Island;
+using Ea.Expressive;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -26,6 +27,8 @@ namespace Ea.Data.Operational
     /// </summary>
     public abstract class MutateOperation: BentityOperation
     {
+        ExpressionResource expressionResource;
+
         /// <summary>
         /// 
         /// </summary>
@@ -39,6 +42,22 @@ namespace Ea.Data.Operational
         /// <param name="bentity"></param>
         protected MutateOperation(Bentity bentity) : base(bentity)
         {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public override ExpressionResource ExpressionResource => expressionResource ?? base.ExpressionResource;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void Initialize(IRunningContext runningContext)
+        {
+            base.Initialize(runningContext);
+
+            expressionResource = Bentity.GetDynamicExpressionResource(runningContext);
         }
     }
 }

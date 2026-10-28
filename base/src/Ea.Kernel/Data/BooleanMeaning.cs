@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -73,6 +73,10 @@ namespace Ea.Data
         /// 极大值/极小值
         /// </summary>
         MaxMin,
+        /// <summary>
+        /// 离线/在线
+        /// </summary>
+        OfflineOnline,
         /// <summary>
         /// 开启/关闭
         /// </summary>

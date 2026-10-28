@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -32,16 +32,16 @@ public sealed class BatchProcessingItemBentitySpec : BentitySpec
     /// <summary>
     /// 所属任务字段
     /// </summary>
-    public string TaskBfieldName
+    public string BatchProcessingBfieldName
     {
         get;
         set;
     }
 
     /// <summary>
-    /// 所属任务字段
+    /// 所属批处理字段
     /// </summary>
-    public CombBfield TaskBfield
+    public CombBfield BatchProcessingBfield
     {
         get;
         private set;
@@ -78,8 +78,8 @@ public sealed class BatchProcessingItemBentitySpec : BentitySpec
     /// <summary>
     /// 开始时间字段
     /// </summary>
-    [DateTimeBfieldDescription(DateTimePrecise.Second)]
-    public DateTimeBfield StartBfield
+    [DateTimeOffsetHighBfieldDescription(InitialUsualValue = FieldUsualValue.Max)]
+    public DateTimeOffsetHighBfield StartBfield
     {
         get;
         private set;
@@ -97,8 +97,8 @@ public sealed class BatchProcessingItemBentitySpec : BentitySpec
     /// <summary>
     /// 结束时间字段
     /// </summary>
-    [DateTimeBfieldDescription(DateTimePrecise.Second)]
-    public DateTimeBfield EndBfield
+    [DateTimeOffsetHighBfieldDescription(InitialUsualValue = FieldUsualValue.Max)]
+    public DateTimeOffsetHighBfield EndBfield
     {
         get;
         private set;

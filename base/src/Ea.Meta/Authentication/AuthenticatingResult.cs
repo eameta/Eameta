@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -38,13 +38,15 @@ namespace Ea.Authentication
         /// <param name="loginableId"></param>
         /// <param name="loginName"></param>
         /// <param name="userKey"></param>
+        /// <param name="clientKey"></param>
         /// <param name="reason"></param>
-        private AuthenticatingResult(bool success, Comb loginableId, string loginName, DataKey userKey, string reason)
+        private AuthenticatingResult(bool success, Comb loginableId, string loginName, DataKey userKey, string clientKey, string reason)
         {
             Success = success;
             LoginableId = loginableId;
             LoginName = loginName;
             UserKey = userKey;
+            ClientKey = clientKey;
             Reason = reason;
         }
 
@@ -104,6 +106,15 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
+        public string ClientKey
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public string Reason
         {
             get;
@@ -125,12 +136,13 @@ namespace Ea.Authentication
         /// <param name="loginableId"></param>
         /// <param name="loginName"></param>
         /// <param name="userKey"></param>
+        /// <param name="clientKey"></param>
         /// <returns></returns>
-        public static AuthenticatingResult CreateSuccess(Comb loginableId, string loginName, DataKey userKey)
+        public static AuthenticatingResult CreateSuccess(Comb loginableId, string loginName, DataKey userKey, string clientKey)
         {
             ArgumentValidation.CheckEmpty(nameof(loginableId), loginableId);
             ArgumentValidation.CheckEmpty(nameof(loginName), loginName);
-            return new AuthenticatingResult(true, loginableId, loginName, userKey, null);
+            return new AuthenticatingResult(true, loginableId, loginName, userKey, clientKey, null);
         }
 
         /// <summary>
@@ -140,7 +152,7 @@ namespace Ea.Authentication
         /// <returns></returns>
         public static AuthenticatingResult CreateFailure(string reason)
         {
-            return new AuthenticatingResult(false, Comb.Empty, null, DataKey.Empty, reason);
+            return new AuthenticatingResult(false, Comb.Empty, null, DataKey.Empty, null, reason);
         }
     }
 }

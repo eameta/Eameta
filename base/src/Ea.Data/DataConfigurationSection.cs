@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ���ɶ���˫�������޹�˾��
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -13,6 +13,7 @@ using Ea.Data.Properties;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Serialization;
 
@@ -49,26 +50,30 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="xmlNode"></param>
-        public DataConfigurationSection(XmlNode xmlNode)
+        /// <param name="jsonRoot"></param>
+        public DataConfigurationSection(JsonNode jsonRoot)
         {
-            ArgumentValidation.CheckNull(nameof(xmlNode), xmlNode);
+            ArgumentValidation.CheckNull(nameof(jsonRoot), jsonRoot);
 
-            string typeString = XmlUtil.ReadAttr(xmlNode, nameof(Type));
+            string typeString = jsonRoot[nameof(Type)].GetValue<string>();
             if (!string.IsNullOrEmpty(typeString))
             {
                 Type = (DatabaseType)Enum.Parse(typeof(DatabaseType), typeString);
             }
 
-            XmlNode connectionStringNode = xmlNode.SelectSingleNode(nameof(ConnectionString));
+            JsonObject connectionStringNode = jsonRoot[nameof(ConnectionString)].AsObject();
             ConnectionString = new DatabaseConnectionString(connectionStringNode);
 
-            // ������������������ݿ�
+            JsonObject jsonObjectRoot = jsonRoot.AsObject();
+            SkipSchemaSynchronization = jsonObjectRoot.ContainsKey(nameof(SkipSchemaSynchronization))
+                && jsonObjectRoot[nameof(SkipSchemaSynchronization)].GetValue<bool>();
+
+            // 从配置载入的是主数据库
             IsMain = true;
         }
 
         /// <summary>
-        /// �Ƿ��������ݿ�
+        /// 是否是主数据库
         /// </summary>
         public bool IsMain
         {
@@ -86,9 +91,19 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// �����ַ���
+        /// 连接字符串
         /// </summary>
         public DatabaseConnectionString ConnectionString
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 跳过数据架构同步。为真时启动期的数据架构同步（业务实体表与定制表）不再执行，
+        /// 便于在数据库相关元数据有错误时进入平台修复元数据。默认为假。
+        /// </summary>
+        public bool SkipSchemaSynchronization
         {
             get;
             set;

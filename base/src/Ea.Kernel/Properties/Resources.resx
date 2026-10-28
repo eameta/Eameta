@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -561,9 +561,6 @@
   </data>
   <data name="Enum_Ea_UsualText_NextStep" xml:space="preserve">
     <value>下一步</value>
-  </data>
-  <data name="Type_Ea_Deployment_ApplicationSpecification" xml:space="preserve">
-    <value>应用包配置</value>
   </data>
   <data name="Enum_Ea_Deployment_DeploymentImportStage_DataConstant" xml:space="preserve">
     <value>常量数据</value>
@@ -1499,7 +1496,7 @@
     <value>刷新</value>
   </data>
   <data name="Type_Ea_CalendarSettings" xml:space="preserve">
-    <value>日历模型</value>
+    <value>日历设置</value>
   </data>
   <data name="Property_Ea_CalendarSettings_SundayIsFirstDay" xml:space="preserve">
     <value>将周日作为第一天</value>
@@ -1513,9 +1510,6 @@
   <data name="Type_Ea_Data_IDataIslandService" xml:space="preserve">
     <value>数据岛服务</value>
   </data>
-  <data name="Type_Ea_Deployment_IApplicationSpecificationService" xml:space="preserve">
-    <value>应用设计规格服务</value>
-  </data>
   <data name="Type_Ea_ICalendarSettingsService" xml:space="preserve">
     <value>日历设置服务</value>
   </data>
@@ -1527,6 +1521,9 @@
   </data>
   <data name="Enum_Ea_UsualText_FilterCondition" xml:space="preserve">
     <value>筛选条件</value>
+  </data>
+  <data name="Enum_Ea_UsualText_FollowGlobalBrackets" xml:space="preserve">
+    <value>&lt;跟随全局&gt;</value>
   </data>
   <data name="Property_Ea_Acting_ActionSet_Actions" xml:space="preserve">
     <value>动作集合</value>
@@ -1937,7 +1934,7 @@
     <value>权限</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Report" xml:space="preserve">
-    <value>高级报表</value>
+    <value>报表</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Security" xml:space="preserve">
     <value>安全</value>
@@ -2022,7 +2019,7 @@ AES加密
     <value>计算哈希值</value>
   </data>
   <data name="Type_Ea_Security_HmacExpression" xml:space="preserve">
-    <value>计算哈希值(密钥)</value>
+    <value>计算带密钥哈希值</value>
   </data>
   <data name="Type_Ea_Expressive_EncodingGetBytesExpression" xml:space="preserve">
     <value>按字符集编码转文本为字节数组</value>
@@ -2502,19 +2499,19 @@ AES加密
     <value>是否为中国身份证号</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_GetBirthdayFromChineseIdExpression" xml:space="preserve">
-    <value>获取出生日期（从中国身份证号）</value>
+    <value>中国身份证号读取出生日期</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_IsMaleFromChineseIdExpression" xml:space="preserve">
-    <value>是否男性（从中国身份证号）</value>
+    <value>中国身份证号是否男性</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_GetPinyinFirstExpression" xml:space="preserve">
     <value>获取拼音首字母</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_ToCnNumberExpression" xml:space="preserve">
-    <value>转换为中文数字</value>
+    <value>转为中文数字</value>
   </data>
   <data name="Type_Ea_Globalization_Chinese_ToRmbExpression" xml:space="preserve">
-    <value>转换为人民币大小</value>
+    <value>转为人民币大写</value>
   </data>
   <data name="Enum_Ea_Logging_LogField_SpanId" xml:space="preserve">
     <value>跨度标识</value>
@@ -2600,14 +2597,14 @@ AES加密
   <data name="Enum_Ea_UsualText_ParameterSet" xml:space="preserve">
     <value>参数设置</value>
   </data>
-  <data name="Enum_Ea_UsualText_" xml:space="preserve">
+  <data name="Enum_Ea_UsualText_Main" xml:space="preserve">
     <value>主要</value>
   </data>
   <data name="Enum_Ea_UsualText_IntCiteSet" xml:space="preserve">
     <value>字典设置</value>
   </data>
   <data name="Type_Ea_Global" xml:space="preserve">
-    <value>全局模型</value>
+    <value>全局设置</value>
   </data>
   <data name="Type_Ea_IGlobalService" xml:space="preserve">
     <value>全局模型服务</value>
@@ -2629,10 +2626,10 @@ AES加密
 - text（文本）要转换的文本</value>
   </data>
   <data name="Type_Ea_Expressive_UrlEncodeLowerExpression" xml:space="preserve">
-    <value>表单数据编码，且%后的十六进制数为小写</value>
+    <value>表单数据小写编码</value>
   </data>
   <data name="Type_Ea_Expressive_UrlEncodeUpperExpression" xml:space="preserve">
-    <value>表单数据编码，且%后的十六进制数为大写</value>
+    <value>表单数据大写编码</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_UrlEncodeUpperExpression" xml:space="preserve">
     <value>**UrlEncodeUpper**(*text*)
@@ -2699,7 +2696,7 @@ AES加密
     <value>日期时间加和</value>
   </data>
   <data name="Type_Ea_Expressive_DateDiffExpression" xml:space="preserve">
-    <value>获取两个日期时间的差额</value>
+    <value>日期时间差额</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_DateDiffExpression" xml:space="preserve">
     <value>**DateDiff**(*part*, *start*, *end*)
@@ -2727,10 +2724,10 @@ AES加密
 - dateTime *日期时间* 待计算的日期时间</value>
   </data>
   <data name="Type_Ea_Expressive_DatePartExpression" xml:space="preserve">
-    <value>获取日期时间的指定部分值，结果为整数</value>
+    <value>获取日期时间部分值</value>
   </data>
   <data name="Type_Ea_Expressive_FromUnixTimestampExpression" xml:space="preserve">
-    <value>从Unix时间戳（单位秒）转为日期时间</value>
+    <value>转Unix秒时间戳为日期时间</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_FromUnixTimestampExpression" xml:space="preserve">
     <value>**FromUnixTimestamp**(*timestamp*)
@@ -2747,13 +2744,13 @@ AES加密
 - dateTime *日期时间* 待计算的日期时间</value>
   </data>
   <data name="Type_Ea_Expressive_DateDiff2TimeSpanExpression" xml:space="preserve">
-    <value>获取两个日期时间的差额，并转换为指定单位</value>
+    <value>日期时间差额并转单位</value>
   </data>
   <data name="Type_Ea_Expressive_GetDateExpression" xml:space="preserve">
-    <value>获取日期时间的日期部分（类型为DateTime类型）</value>
+    <value>获取日期时间的日期</value>
   </data>
   <data name="Type_Ea_Expressive_GetDateTimeFromCombExpression" xml:space="preserve">
-    <value>提取Comb中的日期时间</value>
+    <value>提取数据键的日期时间</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_GetDateTimeFromCombExpression" xml:space="preserve">
     <value>**GetDateTimeFromComb**(*comb*)
@@ -2784,10 +2781,10 @@ AES加密
 - dataKey *DataKey* 待计算的DataKey值</value>
   </data>
   <data name="Type_Ea_Expressive_GetEntitySnFromDataKeyExpression" xml:space="preserve">
-    <value>获取数据全键中的表序部分（类型为Int32类型）</value>
+    <value>取数据全键的表序</value>
   </data>
   <data name="Type_Ea_Expressive_GetIdFromDataKeyExpression" xml:space="preserve">
-    <value>获取数据全键中的数据键部分（类型为Comb类型）</value>
+    <value>取数据全键的数据键</value>
   </data>
   <data name="Type_Ea_Expressive_GetDayEndExpression" xml:space="preserve">
     <value>获取指定日期时间的当日末</value>
@@ -2799,16 +2796,16 @@ AES加密
     <value>获取指定日期时间的当月初</value>
   </data>
   <data name="Type_Ea_Expressive_GetWeekStartExpression" xml:space="preserve">
-    <value>获取指定日期时间的当周初</value>
+    <value>周初</value>
   </data>
   <data name="Type_Ea_Expressive_GetYearEndExpression" xml:space="preserve">
-    <value>获取指定日期时间的当年末</value>
+    <value>年末</value>
   </data>
   <data name="Type_Ea_Expressive_GetYearStartExpression" xml:space="preserve">
-    <value>获取指定日期时间的当年初</value>
+    <value>年初</value>
   </data>
   <data name="Type_Ea_Expressive_GetUnixTimestampExpression" xml:space="preserve">
-    <value>获取Unix时间戳（单位秒）</value>
+    <value>Unix秒时间戳</value>
   </data>
   <data name="Type_Ea_Expressive_NextSecondExpression" xml:space="preserve">
     <value>获取指定日期时间的下一秒的日期时间</value>
@@ -2831,16 +2828,16 @@ AES加密
 - datetime2 *日期时间* 日期时间2</value>
   </data>
   <data name="Type_Ea_Expressive_AbsExpression" xml:space="preserve">
-    <value>获取给的数值的绝对值（支持整数、高精度、双精度等）</value>
+    <value>绝对值</value>
   </data>
   <data name="Type_Ea_Expressive_CeilingExpression" xml:space="preserve">
-    <value>返回不小于输入参数的最小整数</value>
+    <value>天花板整数</value>
   </data>
   <data name="Type_Ea_Expressive_FloorExpression" xml:space="preserve">
-    <value>返回小于或等于给定数值的最大整数值</value>
+    <value>获取地板整数</value>
   </data>
   <data name="Type_Ea_Expressive_Div0Expression" xml:space="preserve">
-    <value>安全除法，除数为零时结果按零处理</value>
+    <value>安全除法</value>
   </data>
   <data name="TypeDetail_Ea_Expressive_Div0Expression" xml:space="preserve">
     <value>**Div0**(*dividend*, *divisor*)
@@ -2919,13 +2916,13 @@ AES加密
     <value>自定义函数服务</value>
   </data>
   <data name="Type_Ea_Security_AesGcmDecryptExpression" xml:space="preserve">
-    <value>AES解密（采用GCM）</value>
+    <value>AES采用GCM解密</value>
   </data>
   <data name="Type_Ea_Security_AesGcmEncryptExpression" xml:space="preserve">
-    <value>AES加密（采用GCM）</value>
+    <value>AES采用GCM加密</value>
   </data>
   <data name="Type_Ea_Security_AesJavaSecureRandomKeyExpression" xml:space="preserve">
-    <value>Java方式生成随机密钥</value>
+    <value>Java方式随机密钥</value>
   </data>
   <data name="Type_Ea_Expressive_CodedFun" xml:space="preserve">
     <value>代码式自定义函数</value>
@@ -3011,8 +3008,23 @@ AES加密
   <data name="Property_Ea_Global_CultureNames" xml:space="preserve">
     <value>文化区域集</value>
   </data>
+  <data name="Property_Ea_Global_DecimalRounding" xml:space="preserve">
+    <value>小数舍入方式</value>
+  </data>
   <data name="Property_Ea_Global_Cultures" xml:space="preserve">
     <value>文化区域集</value>
+  </data>
+  <data name="Enum_Ea_DecimalRounding_HalfEven" xml:space="preserve">
+    <value>银行家舍入（中点取偶）</value>
+  </data>
+  <data name="Enum_Ea_DecimalRounding_HalfAwayFromZero" xml:space="preserve">
+    <value>四舍五入</value>
+  </data>
+  <data name="Enum_Ea_DecimalRounding_Truncate" xml:space="preserve">
+    <value>截断（向零舍入）</value>
+  </data>
+  <data name="Type_Ea_DecimalRounding" xml:space="preserve">
+    <value>小数舍入方式</value>
   </data>
   <data name="Type_Ea_Expressive_EncodingGetStringExpression" xml:space="preserve">
     <value>按字符集编码转字节数组为文本</value>
@@ -3026,10 +3038,10 @@ AES加密
 - encoding *文本* 转换使用的编码（不填默认为utf-8）</value>
   </data>
   <data name="Type_Ea_Security_Sm2SignGmExpression" xml:space="preserve">
-    <value>国密Sm2签名算法，符合GM/T 0003-2012），返回格式为原始(r,s)</value>
+    <value>国密Sm2签名</value>
   </data>
   <data name="Type_Ea_Security_Sm2VerifySignGmExpression" xml:space="preserve">
-    <value>国密Sm2验签算法，符合GM/T 0003-2012），支持原始(r,s)格式和ASN.1格式</value>
+    <value>国密Sm2验签</value>
   </data>
   <data name="Enum_Ea_UsualText_NotFoundBrackets" xml:space="preserve">
     <value>&lt;未找到&gt;</value>
@@ -3190,5 +3202,877 @@ AES加密
   </data>
   <data name="Enum_Ea_UsualTextTemplate_Slash0_1_2" xml:space="preserve">
     <value>{0}/{1}/{2}</value>
+  </data>
+  <data name="Type_Ea_Security_HashAnyExpression" xml:space="preserve">
+    <value>计算多数据哈希值</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_HashAnyExpression" xml:space="preserve">
+    <value>**HashAny**(*hashType*, *data1*, ...,*dataN*)
+
+计算多个不同类型参数的Hash值。
+- 返回值：*字节数组*
+- hashType *文本* 计算方式（有Md5、Sha1、Sha256、Sha3_224、Sha3_256、Sha3_384、Sha3_512、Sha384、Sha512、Sm3）
+- data1...dataN *多个参数* 要计算的内容，可以是非byte[]类型的其它基础类型，函数按照标准方式转换处理</value>
+  </data>
+  <data name="Enum_Ea_BaseType_DataKey" xml:space="preserve">
+    <value>数据全键</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Equal" xml:space="preserve">
+    <value>等于</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_FloorExpression" xml:space="preserve">
+    <value>获取小于等于给定数值的最大整数值</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_AbsExpression" xml:space="preserve">
+    <value>获取给的数值的绝对值（支持整数、高精度、双精度等）</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_CeilingExpression" xml:space="preserve">
+    <value>返回不小于输入参数的最小整数</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetWeekStartExpression" xml:space="preserve">
+    <value>获取指定日期时间的当周初</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetYearEndExpression" xml:space="preserve">
+    <value>获取指定日期时间的当年末</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetYearStartExpression" xml:space="preserve">
+    <value>获取指定日期时间的当年初</value>
+  </data>
+  <data name="Type_Ea_Expressive_GetUnixTimestampExpression1" xml:space="preserve">
+    <value>Unix秒时间戳</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2SignGmExpression" xml:space="preserve">
+    <value>国密Sm2签名算法，符合GM/T 0003-2012），返回格式为原始(r,s)</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2VerifySignGmExpression" xml:space="preserve">
+    <value>国密Sm2验签算法，符合GM/T 0003-2012），支持原始(r,s)格式和ASN.1格式</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesGcmDecryptExpression" xml:space="preserve">
+    <value>AES解密（采用GCM）</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesGcmEncryptExpression" xml:space="preserve">
+    <value>AES加密（采用GCM）</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_AesJavaSecureRandomKeyExpression" xml:space="preserve">
+    <value>Java方式生成随机密钥</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_IsMaleFromChineseIdExpression" xml:space="preserve">
+    <value>是否男性（从中国身份证号）</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_GetBirthdayFromChineseIdExpression" xml:space="preserve">
+    <value>获取出生日期（从中国身份证号）</value>
+  </data>
+  <data name="Enum_Ea_Data_BooleanMeaning_OfflineOnline" xml:space="preserve">
+    <value>离线/在线</value>
+  </data>
+  <data name="Enum_Ea_Data_BooleanMeaning_OfflineOnline_false" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="Enum_Ea_Data_BooleanMeaning_OfflineOnline_true" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="Property_Ea_ILocalIdMetaModel_LocalId" xml:space="preserve">
+    <value>短ID</value>
+  </data>
+  <data name="Type_Ea_Expressive_AndIfExpression" xml:space="preserve">
+    <value>条件与判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_AndIfExpression" xml:space="preserve">
+    <value>**AndIf**(*case1*, *case2*, ..., *caseN*)
+
+依次判断各个条件分支，所有条件都为真时才返回真，任何一个条件为假则返回假。
+- 返回值：*布尔* 全部条件为真时为true，否则为false
+- case1 *Case表达式* 条件分支（条件及结果表达式）
+- caseN *Case表达式* 条件分支（条件及结果表达式）</value>
+  </data>
+  <data name="Type_Ea_Expressive_Base64ToBytesExpression" xml:space="preserve">
+    <value>Base64解码</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_Base64ToBytesExpression" xml:space="preserve">
+    <value>**Base64ToBytes**(*text*)
+
+将Base64编码的文本解码为字节数组。
+- 返回值：*字节数组* 解码得到的字节数组
+- text *文本* 要解码的Base64文本</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_BytesResizeExpression" xml:space="preserve">
+    <value>**BytesResize**(*bytes*, *start*, *length*)
+
+截断字节数组，从起始位置截取指定长度的字节。
+- 返回值：*字节数组* 截取得到的字节数组
+- bytes *字节数组* 要截断的字节数组
+- start *整数* 起始位置（从0开始）
+- length *整数* 截取的长度</value>
+  </data>
+  <data name="Type_Ea_Expressive_BytesToBase64Expression" xml:space="preserve">
+    <value>Base64编码</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_BytesToBase64Expression" xml:space="preserve">
+    <value>**BytesToBase64**(*bytes*[, *options*])
+
+将字节数组编码为Base64文本。
+- 返回值：*文本* Base64编码后的文本
+- bytes *字节数组* 要编码的字节数组
+- options *文本* 编码选项，可选；填InsertLineBreaks时在输出中插入换行符</value>
+  </data>
+  <data name="Type_Ea_Expressive_CombNewExpression" xml:space="preserve">
+    <value>新建数据键</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_CombNewExpression" xml:space="preserve">
+    <value>**CombNew**()
+
+获取一个新的Comb值。
+- 返回值：*数据键* 新的Comb值</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_DataKeyBuildExpression" xml:space="preserve">
+    <value>**DataKeyBuild**(*entity*, *id*)
+
+组装数据全键，根据表序号和数据键生成DataKey。
+- 返回值：*数据全键* 组装得到的数据全键
+- entity *整数* 表序号（EntitySn）
+- id *数据键* 数据键值（Comb）</value>
+  </data>
+  <data name="Type_Ea_Expressive_DigitalIdentityCredentialIsValidExpression" xml:space="preserve">
+    <value>数字身份凭证校验</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_DigitalIdentityCredentialIsValidExpression" xml:space="preserve">
+    <value>**DigitalIdentityCredentialIsValid**(*credential*, *licensee*)
+
+校验数字身份凭证是否有效且被授权方与指定被授权方一致。
+- 返回值：*布尔* 凭证有效且被授权方匹配时为true，否则为false
+- credential *文本* 数字身份凭证
+- licensee *文本* 被授权方标识</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_FormatExpression" xml:space="preserve">
+    <value>**Format**(*data*, *format*)
+
+按格式字符串格式化数据（支持日期时间、数值、Guid、时间跨度等类型），格式为空时返回数据的文本序列化结果。
+- 返回值：*文本* 格式化后的文本
+- data *任何值* 要格式化的数据
+- format *文本* 格式字符串（为空时序列化为文本）</value>
+  </data>
+  <data name="Type_Ea_Expressive_GetLocalDateTimeFromCombExpression" xml:space="preserve">
+    <value>提取数据键日期时间</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetLocalDateTimeFromCombExpression" xml:space="preserve">
+    <value>**GetLocalDateTimeFromComb**(*comb*)
+
+提取Comb中嵌入的日期时间。
+- 返回值：*日期时间* Comb中携带的日期时间
+- comb *数据键* 要提取的Comb值</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetMonthEndExpression" xml:space="preserve">
+    <value>**GetMonthEnd**(*dateTime*)
+
+获取指定日期时间所在月份的最后一天。
+- 返回值：*日期时间* 指定日期时间所在月份的月末
+- dateTime *日期时间* 指定日期时间</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetMonthStartExpression" xml:space="preserve">
+    <value>**GetMonthStart**(*dateTime*)
+
+获取指定日期时间所在月份的第一天。
+- 返回值：*日期时间* 指定日期时间所在月份的月初
+- dateTime *日期时间* 指定日期时间</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetUnixTimestampExpression" xml:space="preserve">
+    <value>**GetUnixTimestamp**(*dateTime*)
+
+将指定日期时间转换为Unix秒时间戳。
+- 返回值：*64位整数* Unix秒时间戳
+- dateTime *日期时间* 指定日期时间</value>
+  </data>
+  <data name="Type_Ea_Expressive_GetUtcDateTimeFromCombExpression" xml:space="preserve">
+    <value>提取数据键UTC时间</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_GetUtcDateTimeFromCombExpression" xml:space="preserve">
+    <value>**GetUtcDateTimeFromComb**(*comb*)
+
+提取Comb中嵌入的UTC日期时间。
+- 返回值：*日期时间* Comb中携带的UTC日期时间
+- comb *数据键* 要提取的Comb值</value>
+  </data>
+  <data name="Type_Ea_Expressive_IsNullOrEmptyExpression" xml:space="preserve">
+    <value>判空或空串</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_IsNullOrEmptyExpression" xml:space="preserve">
+    <value>**IsNullOrEmpty**(*argument*)
+
+判断值是否为null或空字符串。
+- 返回值：*布尔* 值为null或空字符串时为true，否则为false
+- argument *任何值* 要判断的值</value>
+  </data>
+  <data name="Type_Ea_Expressive_NameValuesGetExpression" xml:space="preserve">
+    <value>获取名值对值</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NameValuesGetExpression" xml:space="preserve">
+    <value>**NameValuesGet**(*nameValues*, *name*)
+
+从名值对集合中获取指定名称对应的值。
+- 返回值：*文本* 指定名称对应的值
+- nameValues *文本* 名值对集合（序列化文本）
+- name *文本* 要获取的名称</value>
+  </data>
+  <data name="Type_Ea_Expressive_NameValuesParseExpression" xml:space="preserve">
+    <value>解析名值对</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NameValuesParseExpression" xml:space="preserve">
+    <value>**NameValuesParse**(*text*, *nameValueSeparator*, *groupSeparator*)
+
+将文本按指定的名称-值分隔符和组分隔符解析成名值对集合。
+- 返回值：*任何值* 解析得到的名值对集合
+- text *文本* 要解析的文本
+- nameValueSeparator *文本* 名称与值之间的分隔符
+- groupSeparator *文本* 各名称值对之间的分隔符</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NextSecondExpression" xml:space="preserve">
+    <value>**NextSecond**(*dateTime*)
+
+获取指定日期时间的下一秒。
+- 返回值：*日期时间* 指定日期时间的下一秒
+- dateTime *日期时间* 指定日期时间</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NowExpression" xml:space="preserve">
+    <value>**Now**()
+
+获取当前日期时间。
+- 返回值：*日期时间* 当前日期时间</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_NowPreciseExpression" xml:space="preserve">
+    <value>**NowPrecise**()
+
+获取高精度的当前日期时间。
+- 返回值：*日期时间* 高精度的当前日期时间</value>
+  </data>
+  <data name="Type_Ea_Expressive_RandomBytesExpression" xml:space="preserve">
+    <value>随机字节数组</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_RandomBytesExpression" xml:space="preserve">
+    <value>**RandomBytes**(*length*)
+
+生成指定长度的随机字节数组。
+- 返回值：*字节数组* 随机生成的字节数组
+- length *整数* 字节数组的长度</value>
+  </data>
+  <data name="Type_Ea_Expressive_RegexMatchExpression" xml:space="preserve">
+    <value>正则匹配</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_RegexMatchExpression" xml:space="preserve">
+    <value>**RegexMatch**(*text*, *pattern*, *index*, *group*)
+
+使用正则表达式匹配文本，返回指定索引、指定分组的匹配结果。
+- 返回值：*文本* 匹配结果
+- text *文本* 要匹配的文本
+- pattern *文本* 正则表达式
+- index *整数* 匹配结果的索引（第几个匹配）
+- group *文本* 要获取的分组名或分组号</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringConcatExpression" xml:space="preserve">
+    <value>**StringConcat**(*text1*, *text2*, ..., *textN*)
+
+将多个文本连接为一个文本。
+- 返回值：*文本* 连接后的文本
+- text1 *文本* 要连接的文本
+- textN *文本* 要连接的文本</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringContainsExpression" xml:space="preserve">
+    <value>包含判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringContainsExpression" xml:space="preserve">
+    <value>**StringContains**(*text*, *target*)
+
+判断文本是否包含指定子串。
+- 返回值：*布尔* 包含指定子串时为true，否则为false
+- text *文本* 要判断的文本
+- target *文本* 要查找的子串</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringEndsWithExpression" xml:space="preserve">
+    <value>结尾判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringEndsWithExpression" xml:space="preserve">
+    <value>**StringEndsWith**(*text*, *target*)
+
+判断文本是否以指定子串结尾。
+- 返回值：*布尔* 以指定子串结尾时为true，否则为false
+- text *文本* 要判断的文本
+- target *文本* 结尾的子串</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringIndexOfExpression" xml:space="preserve">
+    <value>查找子串位置</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringIndexOfExpression" xml:space="preserve">
+    <value>**StringIndexOf**(*text*, *target*)
+
+查找指定子串在文本中首次出现的位置。
+- 返回值：*整数* 子串首次出现的位置（从0开始），未找到时为-1
+- text *文本* 原始文本
+- target *文本* 要查找的子串</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringLastIndexOfExpression" xml:space="preserve">
+    <value>查找子串最后位置</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringLastIndexOfExpression" xml:space="preserve">
+    <value>**StringLastIndexOf**(*text*, *target*)
+
+查找指定子串在文本中最后出现的位置。
+- 返回值：*整数* 子串最后出现的位置（从0开始），未找到时为-1
+- text *文本* 原始文本
+- target *文本* 要查找的子串</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringLengthExpression" xml:space="preserve">
+    <value>文本长度</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringLengthExpression" xml:space="preserve">
+    <value>**StringLength**(*text*)
+
+获取文本的长度（字符数）。
+- 返回值：*整数* 文本长度
+- text *文本* 要计算长度的文本</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringPadLeftExpression" xml:space="preserve">
+    <value>左侧填充</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringPadLeftExpression" xml:space="preserve">
+    <value>**StringPadLeft**(*text*, *totalWidth*, *paddingChar*)
+
+在文本左侧填充指定字符至指定总宽度。
+- 返回值：*文本* 填充后的文本
+- text *文本* 原始文本
+- totalWidth *整数* 填充后的总宽度
+- paddingChar *文本* 用于填充的字符</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringPadRightExpression" xml:space="preserve">
+    <value>右侧填充</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringPadRightExpression" xml:space="preserve">
+    <value>**StringPadRight**(*text*, *totalWidth*, *paddingChar*)
+
+在文本右侧填充指定字符至指定总宽度。
+- 返回值：*文本* 填充后的文本
+- text *文本* 原始文本
+- totalWidth *整数* 填充后的总宽度
+- paddingChar *文本* 用于填充的字符</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringReplaceExpression" xml:space="preserve">
+    <value>字符串替换</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringReplaceExpression" xml:space="preserve">
+    <value>**StringReplace**(*text*, *oldValue*, *newValue*)
+
+将文本中的指定子串替换为新的内容。
+- 返回值：*文本* 替换后的文本
+- text *文本* 原始文本
+- oldValue *文本* 要被替换的子串
+- newValue *文本* 替换后的新内容</value>
+  </data>
+  <data name="Type_Ea_Expressive_StringStartsWithExpression" xml:space="preserve">
+    <value>开头判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringStartsWithExpression" xml:space="preserve">
+    <value>**StringStartsWith**(*text*, *target*)
+
+判断文本是否以指定子串开头。
+- 返回值：*布尔* 以指定子串开头时为true，否则为false
+- text *文本* 要判断的文本
+- target *文本* 开头的子串</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_StringTrimExpression" xml:space="preserve">
+    <value>**StringTrim**(*text*)
+
+去掉文本首尾的空白字符。
+- 返回值：*文本* 去除首尾空白后的文本
+- text *文本* 要处理的文本</value>
+  </data>
+  <data name="Type_Ea_Expressive_SubstringExpression" xml:space="preserve">
+    <value>截取文本</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_SubstringExpression" xml:space="preserve">
+    <value>**Substring**(*text*, *start*, *length*)
+
+从文本的指定位置开始截取指定长度的子串。
+- 返回值：*文本* 截取得到的子串
+- text *文本* 原始文本
+- start *整数* 起始位置（从0开始）
+- length *整数* 截取的长度</value>
+  </data>
+  <data name="Type_Ea_Expressive_ToInt32Expression" xml:space="preserve">
+    <value>转32位整数</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_ToInt32Expression" xml:space="preserve">
+    <value>**ToInt32**(*arg*)
+
+将值转换为32位整数。
+- 返回值：*整数* 转换后的32位整数
+- arg *任何值* 要转换的值</value>
+  </data>
+  <data name="Type_Ea_Expressive_ToInt64Expression" xml:space="preserve">
+    <value>转64位整数</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_ToInt64Expression" xml:space="preserve">
+    <value>**ToInt64**(*arg*)
+
+将值转换为64位整数。
+- 返回值：*64位整数* 转换后的64位整数
+- arg *任何值* 要转换的值</value>
+  </data>
+  <data name="Type_Ea_Expressive_UnformatBytesExpression" xml:space="preserve">
+    <value>反格式化字节数组</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_UnformatBytesExpression" xml:space="preserve">
+    <value>**UnformatBytes**(*text*, *format*)
+
+将指定格式的文本解析为字节数组（FormatBytes的反操作）。
+- 返回值：*字节数组* 解析得到的字节数组
+- text *文本* 要解析的文本
+- format *文本* 格式类型（有ZBase32、Hex、HexUpper、Base64、Base64UrlSafe、Base32、Base32Zero），为空默认取Hex</value>
+  </data>
+  <data name="Type_Ea_Expressive_UnzipBrotliExpression" xml:space="preserve">
+    <value>Brotli解压</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_UnzipBrotliExpression" xml:space="preserve">
+    <value>**UnzipBrotli**(*input*)
+
+Brotli解压缩。
+- 返回值：*字节数组* 解压缩后的字节数组
+- input *字节数组* 要解压缩的数据</value>
+  </data>
+  <data name="Type_Ea_Expressive_ZipBrotliExpression" xml:space="preserve">
+    <value>Brotli压缩</value>
+  </data>
+  <data name="TypeDetail_Ea_Expressive_ZipBrotliExpression" xml:space="preserve">
+    <value>**ZipBrotli**(*input*)
+
+Brotli压缩。
+- 返回值：*字节数组* 压缩后的字节数组
+- input *字节数组* 要压缩的数据</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_GetPinyinFirstExpression" xml:space="preserve">
+    <value>**GetPinyinFirst**(*text*)
+
+获取文本中每个汉字的拼音首字母。
+- 返回值：*文本* 拼音首字母串
+- text *文本* 要转换的文本</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_IsChineseIdExpression" xml:space="preserve">
+    <value>**IsChineseId**(*idNo*)
+
+判断指定的文本是否为有效的中国身份证号。
+- 返回值：*布尔* 是有效身份证号时为true，否则为false
+- idNo *文本* 待判断的身份证号</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_ToCnNumberExpression" xml:space="preserve">
+    <value>**ToCnNumber**(*value*)
+
+将数值转换为中文数字表示。
+- 返回值：*文本* 中文数字
+- value *任何值* 要转换的数值</value>
+  </data>
+  <data name="TypeDetail_Ea_Globalization_Chinese_ToRmbExpression" xml:space="preserve">
+    <value>**ToRmb**(*value*)
+
+将金额数值转换为人民币大写形式。
+- 返回值：*文本* 人民币大写金额
+- value *任何值* 要转换的金额</value>
+  </data>
+  <data name="Type_Ea_Json_JsonContainsExpression" xml:space="preserve">
+    <value>JSON包含判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonContainsExpression" xml:space="preserve">
+    <value>**JsonContains**(*jsonObject*, *path*)
+
+判断JSON对象中指定路径（JSONPath）是否存在。
+- 返回值：*布尔* 路径存在时为true，否则为false
+- jsonObject *文本* JSON对象
+- path *文本* JSONPath路径</value>
+  </data>
+  <data name="Type_Ea_Json_JsonPeekExpression" xml:space="preserve">
+    <value>JSON取值</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonPeekExpression" xml:space="preserve">
+    <value>**JsonPeek**(*jsonObject*, *path*)
+
+从JSON对象中按指定路径（JSONPath）取值并返回文本。
+- 返回值：*文本* 路径对应的值（文本形式）
+- jsonObject *文本* JSON对象
+- path *文本* JSONPath路径</value>
+  </data>
+  <data name="Type_Ea_Json_JsonSelectExpression" xml:space="preserve">
+    <value>JSON选择</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonSelectExpression" xml:space="preserve">
+    <value>**JsonSelect**(*jsonObject*, *path*)
+
+从JSON对象中按指定路径（JSONPath）选择节点。
+- 返回值：*JSON节点* 选中的JSON节点
+- jsonObject *文本* JSON对象
+- path *文本* JSONPath路径</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToDecimalArrayExpression" xml:space="preserve">
+    <value>JSON转高精度数组</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToDecimalArrayExpression" xml:space="preserve">
+    <value>**JsonToDecimalArray**(*arg*)
+
+将JSON数组转换为高精度（decimal）数组。
+- 返回值：*高精度数组* 转换得到的数组
+- arg *任何值* JSON数组</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToDecimalExpression" xml:space="preserve">
+    <value>JSON转高精度</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToDecimalExpression" xml:space="preserve">
+    <value>**JsonToDecimal**(*arg*)
+
+将JSON数值转换为高精度（decimal）。
+- 返回值：*高精度* 转换得到的数值
+- arg *任何值* JSON数值</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt32ArrayExpression" xml:space="preserve">
+    <value>JSON转32位整数数组</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt32ArrayExpression" xml:space="preserve">
+    <value>**JsonToInt32Array**(*arg*)
+
+将JSON数组转换为32位整数数组。
+- 返回值：*整数数组* 转换得到的数组
+- arg *任何值* JSON数组</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt32Expression" xml:space="preserve">
+    <value>JSON转32位整数</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt32Expression" xml:space="preserve">
+    <value>**JsonToInt32**(*arg*)
+
+将JSON数值转换为32位整数。
+- 返回值：*整数* 转换得到的数值
+- arg *任何值* JSON数值</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt64ArrayExpression" xml:space="preserve">
+    <value>JSON转64位整数数组</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt64ArrayExpression" xml:space="preserve">
+    <value>**JsonToInt64Array**(*arg*)
+
+将JSON数组转换为64位整数数组。
+- 返回值：*64位整数数组* 转换得到的数组
+- arg *任何值* JSON数组</value>
+  </data>
+  <data name="Type_Ea_Json_JsonToInt64Expression" xml:space="preserve">
+    <value>JSON转64位整数</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_JsonToInt64Expression" xml:space="preserve">
+    <value>**JsonToInt64**(*arg*)
+
+将JSON数值转换为64位整数。
+- 返回值：*64位整数* 转换得到的数值
+- arg *任何值* JSON数值</value>
+  </data>
+  <data name="Type_Ea_Json_ToJsonExpression" xml:space="preserve">
+    <value>解析JSON</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_ToJsonExpression" xml:space="preserve">
+    <value>**ToJson**(*jsonString*)
+
+将JSON文本解析为JSON节点。
+- 返回值：*JSON节点* 解析得到的JSON节点
+- jsonString *文本* JSON文本</value>
+  </data>
+  <data name="Type_Ea_Net_GetIpPlaceExpression" xml:space="preserve">
+    <value>获取IP地理位置</value>
+  </data>
+  <data name="TypeDetail_Ea_Net_GetIpPlaceExpression" xml:space="preserve">
+    <value>**GetIpPlace**(*ip*)
+
+获取指定IP地址的地理位置信息。
+- 返回值：*文本* IP地理位置描述
+- ip *文本* IP地址</value>
+  </data>
+  <data name="Type_Ea_Security_RsaSignExpression" xml:space="preserve">
+    <value>RSA签名</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_RsaSignExpression" xml:space="preserve">
+    <value>**RsaSign**(*hashAlgorithmName*, *padding*, *privateKey*, *data*)
+
+使用RSA私钥对数据进行签名。
+- 返回值：*字节数组* 签名结果
+- hashAlgorithmName *文本* 哈希算法名（如SHA256）
+- padding *文本* 填充方式
+- privateKey *文本* RSA私钥
+- data *字节数组* 待签名的数据</value>
+  </data>
+  <data name="Type_Ea_Security_RsaVerifySignExpression" xml:space="preserve">
+    <value>RSA验签</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_RsaVerifySignExpression" xml:space="preserve">
+    <value>**RsaVerifySign**(*hashAlgorithmName*, *padding*, *publicKey*, *data*, *signature*)
+
+使用RSA公钥验证数据的签名。
+- 返回值：*布尔* 签名有效时为true，否则为false
+- hashAlgorithmName *文本* 哈希算法名（如SHA256）
+- padding *文本* 填充方式
+- publicKey *文本* RSA公钥
+- data *字节数组* 被签名的数据
+- signature *字节数组* 待验证的签名</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2Asn1ToRawExpression" xml:space="preserve">
+    <value>SM2签名ASN.1转原始</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2Asn1ToRawExpression" xml:space="preserve">
+    <value>**Sm2Asn1ToRaw**(*asn1*)
+
+将SM2的ASN.1格式签名转换为原始（r,s）格式。
+- 返回值：*字节数组* 原始格式签名
+- asn1 *字节数组* ASN.1格式的签名</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2CreateKeyPairExpression" xml:space="preserve">
+    <value>SM2生成密钥对</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2CreateKeyPairExpression" xml:space="preserve">
+    <value>**Sm2CreateKeyPair**()
+
+生成SM2密钥对。
+- 返回值：*任何值* SM2密钥对</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2DecryptExpression" xml:space="preserve">
+    <value>**Sm2Decrypt**(*mode*, *privateKey*, *data*)
+
+使用SM2私钥解密数据。
+- 返回值：*字节数组* 解密后的数据
+- mode *文本* 解密模式
+- privateKey *文本* SM2私钥
+- data *字节数组* 待解密的数据</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2RawToAsn1Expression" xml:space="preserve">
+    <value>SM2签名原始转ASN.1</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2RawToAsn1Expression" xml:space="preserve">
+    <value>**Sm2RawToAsn1**(*raw*)
+
+将SM2的原始（r,s）格式签名转换为ASN.1格式。
+- 返回值：*字节数组* ASN.1格式签名
+- raw *字节数组* 原始格式的签名</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2SignExpression" xml:space="preserve">
+    <value>SM2签名</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2SignExpression" xml:space="preserve">
+    <value>**Sm2Sign**(*privateKey*, *id*, *data*)
+
+使用SM2私钥对数据进行签名。
+- 返回值：*字节数组* 签名结果
+- privateKey *文本* SM2私钥
+- id *文本* 用户ID
+- data *字节数组* 待签名的数据</value>
+  </data>
+  <data name="Type_Ea_Security_Sm2VerifySignExpression" xml:space="preserve">
+    <value>SM2验签</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm2VerifySignExpression" xml:space="preserve">
+    <value>**Sm2VerifySign**(*publicKey*, *id*, *data*, *signature*)
+
+使用SM2公钥验证数据的签名。
+- 返回值：*布尔* 签名有效时为true，否则为false
+- publicKey *文本* SM2公钥
+- id *文本* 用户ID
+- data *字节数组* 被签名的数据
+- signature *字节数组* 待验证的签名</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm4DecryptExpression" xml:space="preserve">
+    <value>**Sm4Decrypt**(*algorithm*, *key*, *data*)
+
+使用SM4对称密钥解密数据。
+- 返回值：*字节数组* 解密后的数据
+- algorithm *文本* 算法串（如SM4/ECB/NoPadding）
+- key *字节数组* SM4密钥
+- data *字节数组* 待解密的数据</value>
+  </data>
+  <data name="TypeDetail_Ea_Security_Sm4EncryptExpression" xml:space="preserve">
+    <value>**Sm4Encrypt**(*algorithm*, *key*, *data*)
+
+使用SM4对称密钥加密数据。
+- 返回值：*字节数组* 加密后的数据
+- algorithm *文本* 算法串（如SM4/ECB/NoPadding）
+- key *字节数组* SM4密钥
+- data *字节数组* 待加密的数据</value>
+  </data>
+  <data name="Type_Ea_Web_Html2MarkdownExpression" xml:space="preserve">
+    <value>HTML转Markdown</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_Html2MarkdownExpression" xml:space="preserve">
+    <value>**Html2Markdown**(*html*)
+
+将HTML文本转换为Markdown格式。
+- 返回值：*文本* Markdown文本
+- html *文本* 待转换的HTML</value>
+  </data>
+  <data name="Type_Ea_Web_HtmlDigestExpression" xml:space="preserve">
+    <value>HTML摘要</value>
+  </data>
+  <data name="TypeDetail_Ea_Web_HtmlDigestExpression" xml:space="preserve">
+    <value>**HtmlDigest**(*html*, *length*)
+
+提取HTML的纯文本摘要（去除标签、注释等），并截取指定长度。
+- 返回值：*文本* 摘要文本
+- html *文本* 待提取的HTML
+- length *整数* 摘要最大长度</value>
+  </data>
+  <data name="Type_Ea_Json_XmlPeekExpression" xml:space="preserve">
+    <value>XML取值</value>
+  </data>
+  <data name="TypeDetail_Ea_Json_XmlPeekExpression" xml:space="preserve">
+    <value>**XmlPeek**(*xmlNode*, *xpath*)
+
+从XML节点中按XPath路径取值并返回文本。
+- 返回值：*文本* 路径对应的值（文本形式）
+- xmlNode *文本* XML节点（文本）
+- xpath *文本* XPath路径</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeAssignableFromExpression" xml:space="preserve">
+    <value>类型可赋值判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeAssignableFromExpression" xml:space="preserve">
+    <value>**TypeAssignableFrom**(*baseType*)
+
+判断指定的类型是否可从给定基类型赋值。
+- 返回值：*布尔* 可赋值时为true，否则为false
+- type *类型* 要判断的类型（主语）
+- baseType *类型* 基类型</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeAttributeExpression" xml:space="preserve">
+    <value>类型特征判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeAttributeExpression" xml:space="preserve">
+    <value>**TypeAttribute**(*attributeType*, *inherit*)
+
+判断指定的类型是否声明了给定类型的特征（Attribute）。
+- 返回值：*布尔* 声明了该特征时为true，否则为false
+- type *类型* 要判断的类型（主语）
+- attributeType *类型* 特征类型
+- inherit *布尔* 是否沿继承链查找</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeConstructorExpression" xml:space="preserve">
+    <value>类型构造函数判断</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeConstructorExpression" xml:space="preserve">
+    <value>**TypeConstructor**(*parameterType1*, *parameterType2*, ...)
+
+判断指定的类型是否具有给定参数类型的构造函数。
+- 返回值：*布尔* 存在该构造函数时为true，否则为false
+- type *类型* 要判断的类型（主语）
+- parameterType1 *类型* 构造函数的参数类型</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsAbstractExpression" xml:space="preserve">
+    <value>类型是否抽象</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsAbstractExpression" xml:space="preserve">
+    <value>**TypeIsAbstract**
+
+判断指定的类型是否为抽象类型。
+- 返回值：*布尔* 是抽象类型时为true，否则为false
+- type *类型* 要判断的类型（主语）</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsClassExpression" xml:space="preserve">
+    <value>类型是否类</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsClassExpression" xml:space="preserve">
+    <value>**TypeIsClass**
+
+判断指定的类型是否为类（class）。
+- 返回值：*布尔* 是类时为true，否则为false
+- type *类型* 要判断的类型（主语）</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsEnumExpression" xml:space="preserve">
+    <value>类型是否枚举</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsEnumExpression" xml:space="preserve">
+    <value>**TypeIsEnum**
+
+判断指定的类型是否为枚举类型。
+- 返回值：*布尔* 是枚举类型时为true，否则为false
+- type *类型* 要判断的类型（主语）</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsInterfaceExpression" xml:space="preserve">
+    <value>类型是否接口</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsInterfaceExpression" xml:space="preserve">
+    <value>**TypeIsInterface**
+
+判断指定的类型是否为接口。
+- 返回值：*布尔* 是接口时为true，否则为false
+- type *类型* 要判断的类型（主语）</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsNestedExpression" xml:space="preserve">
+    <value>类型是否嵌套</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsNestedExpression" xml:space="preserve">
+    <value>**TypeIsNested**
+
+判断指定的类型是否为嵌套类型。
+- 返回值：*布尔* 是嵌套类型时为true，否则为false
+- type *类型* 要判断的类型（主语）</value>
+  </data>
+  <data name="Type_Ea_Extensive_TypeIsPublicExpression" xml:space="preserve">
+    <value>类型是否公开</value>
+  </data>
+  <data name="TypeDetail_Ea_Extensive_TypeIsPublicExpression" xml:space="preserve">
+    <value>**TypeIsPublic**
+
+判断指定的类型是否为公开（public）类型。
+- 返回值：*布尔* 是公开类型时为true，否则为false
+- type *类型* 要判断的类型（主语）</value>
+  </data>
+  <data name="Enum_Ea_Expressive_FunctionCategory_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="Enum_Ea_Data_AggregateMethod_Fetch" xml:space="preserve">
+    <value>取值</value>
+  </data>
+  <data name="Enum_Ea_Expressive_FunctionCategory_Design" xml:space="preserve">
+    <value>设计</value>
+  </data>
+  <data name="Enum_Ea_Text_TextFormatting_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Created" xml:space="preserve">
+    <value>已创建</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Processing" xml:space="preserve">
+    <value>执行中</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_FailedRetrying" xml:space="preserve">
+    <value>重试中</value>
+  </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Dead" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Ex_Ea_Acting_AsyncAction_CannotExecuteSync" xml:space="preserve">
+    <value>异步动作不支持同步执行</value>
+  </data>
+  <data name="Ex_Ea_Acting_AsyncAction_MustOverrideExecuteAsyncImpl" xml:space="preserve">
+    <value>请在派生类中重写ExecuteAsyncImpl方法</value>
+  </data>
+  <data name="Ex_Ea_Data_DataContext_MissingParentDataContext" xml:space="preserve">
+    <value>控件{0}({1})缺少必须的上级数据上下文。</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Restart" xml:space="preserve">
+    <value>重启</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Print" xml:space="preserve">
+    <value>打印</value>
+  </data>
+  <data name="Enum_Ea_UsualTextTemplate_Recommended0HyphenEnd" xml:space="preserve">
+    <value>{0} - 推荐</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Or" xml:space="preserve">
+    <value>或者</value>
+  </data>
+  <data name="Type_Ea_MetaModelText" xml:space="preserve">
+    <value>元模型文本</value>
+  </data>
+  <data name="Enum_Ea_UsualText_Normal" xml:space="preserve">
+    <value>普通</value>
   </data>
 </root>

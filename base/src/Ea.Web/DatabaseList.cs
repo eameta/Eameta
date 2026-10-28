@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,6 +9,10 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
+using Ea.Data;
+using Ea.Web.Authorization;
+using Ea.Web.Mold;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -16,11 +20,10 @@ using System.IO;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Xml;
-using Ea.Authorization;
-using Ea.Data;
-using Ea.Web.Authorization;
-using Ea.Web.Mold;
 
 namespace Ea.Web
 {
@@ -64,24 +67,30 @@ namespace Ea.Web
         {
             base.DataContextInitialize(parent, current);
 
-            XmlDocument xmlDoc = new XmlDocument();
-            string errorConfigPath = Path.Combine(Util.GetConfigDirectory(), Program.APP_ERROR_CONFIG_NAME);
+            var options = new JsonDocumentOptions
+            {
+                CommentHandling = JsonCommentHandling.Skip,
+                AllowTrailingCommas = true
+            };
+            JsonObject jsonRoot;
+            string errorConfigPath = Path.Combine(Util.GetBaseDirectory(), Program.APPSETTING_JSON_ERROR_NAME);
+            string configPath = Path.Combine(Util.GetBaseDirectory(), Program.APPSETTING_JSON_NAME);
             try
             {
                 if (File.Exists(errorConfigPath))
                 {
-                    xmlDoc.LoadXml(File.ReadAllText(errorConfigPath));
+                    jsonRoot = JsonNode.Parse(File.ReadAllText(errorConfigPath), documentOptions: options).AsObject();
                 }
                 else
                 {
-                    xmlDoc.LoadXml(File.ReadAllText(Path.Combine(Util.GetConfigDirectory(), Program.APP_CONFIG_NAME)));
+                    jsonRoot = JsonNode.Parse(File.ReadAllText(configPath), documentOptions: options).AsObject();
                 }
             }
             catch
             {
-                xmlDoc.LoadXml(File.ReadAllText(Path.Combine(Util.GetConfigDirectory(), Program.APP_CONFIG_NAME)));
+                jsonRoot = JsonNode.Parse(File.ReadAllText(configPath), documentOptions: options).AsObject();
             }
-            current.Set(xmlDoc);
+            current.Set(jsonRoot);
         }
 
         /// <summary>
@@ -92,7 +101,7 @@ namespace Ea.Web
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            current.Add<XmlDocument>();
+            current.Add<JsonObject>();
         }
 
         /// <summary>
@@ -182,8 +191,8 @@ namespace Ea.Web
         {
             Collect();
 
-            string configPath = Path.Combine(Util.GetConfigDirectory(), Program.APP_CONFIG_NAME);
-            string configContent = XmlUtil.Format(DataContext.Get<XmlDocument>(), 2);
+            string configPath = Path.Combine(Util.GetBaseDirectory(), Program.APPSETTING_JSON_NAME);
+            string configContent = JsonSerializer.Serialize(DataContext.Get<JsonObject>(), Program.CreateJsonSerializerOptions());
 
             // 验证配置是否正确
             try

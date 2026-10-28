@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,6 +15,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using Ea.Expressive;
+using Ea.Meta;
 using Ea.Xml;
 
 namespace Ea.Data.Filling
@@ -122,5 +123,34 @@ namespace Ea.Data.Filling
             ExpressionContext newExpressionContext = ExpressionContext.Create(expressionContext, DataResourceMapping);
             predefinedFilling.Filling.Fill(runningContext, newExpressionContext);
         }
+
+        #region 分析模型的依赖情况
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetModel"></param>
+        /// <returns></returns>
+        protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+        {
+            (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+            if (level == MetaModelDependentLevel.Strong)
+            {
+                return (level, model);
+            }
+
+            // 引用的预定义装填属强依赖：预定义装填被删除后本装填项既不能装填也不能清空，只能删除装填项
+            if (targetModel is PredefinedFilling predefinedFilling
+                && !PredefinedFillingId.IsEmpty
+                && predefinedFilling.Id == PredefinedFillingId)
+            {
+                return (MetaModelDependentLevel.Strong, this);
+            }
+
+            return (level, model);
+        }
+
+        #endregion
     }
 }

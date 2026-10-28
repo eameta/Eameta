@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -117,7 +117,7 @@ public class HtmlInputBooleanCheck: AbstractHtmlContainerElementControl, IFormCo
         }
         else
         {
-            return BooleanUtil.GetDisplayName(kernel, BooleanMeaning.TrueFalse, true) ?? TrueText;
+            return TrueText ?? BooleanUtil.GetDisplayName(kernel, BooleanMeaning.TrueFalse, true);
         }
     }
 
@@ -135,7 +135,7 @@ public class HtmlInputBooleanCheck: AbstractHtmlContainerElementControl, IFormCo
         }
         else
         {
-            return BooleanUtil.GetDisplayName(kernel, BooleanMeaning.TrueFalse, false) ?? FalseText;
+            return FalseText ?? BooleanUtil.GetDisplayName(kernel, BooleanMeaning.TrueFalse, false);
         }
     }
 

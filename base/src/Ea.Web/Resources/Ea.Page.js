@@ -3,119 +3,26 @@
 @class Ea.Page
 @static
 **/
-Ea.Page = new (function (frameName) {
+Ea.Page = new (function () {
     var accessor = null;
-    var controlScrolls = {};
 
     /**
     启动页面
     @method start
-    @param $accessor {Ea.PageAccessor} 页面存取器，比如{{#crossLink "Ea.PageAccessor.Mdi"}}{{/crossLink}} 或 {{#crossLink "Ea.PageAccessor.MdiController"}}{{/crossLink}}
-    @param skipStart {Boolean} 跳过启动动作
+    @param $accessor {Ea.PageAccessor} 页面存取器，比如{{#crossLink "Ea.PageAccessor.MdiController"}}{{/crossLink}}
     */
-    this.start = function ($accessor, skipStart) {
+    this.start = function ($accessor) {
         accessor = $accessor;
-        if (skipStart) return;
-        $accessor.start(frameName);
     };
 
     /**
     获取页面存取器
     @method getAccessor
-    @return {Object} 页面存取器，比如{{#crossLink "Ea.PageAccessor.Mdi"}}{{/crossLink}} 或 {{#crossLink "Ea.PageAccessor.MdiController"}}{{/crossLink}}
+    @return {Object} 页面存取器，比如{{#crossLink "Ea.PageAccessor.MdiController"}}{{/crossLink}}
     **/
     this.getAccessor = function () { return accessor; };
 
-    /**
-    设置当前页面信息，同时恢复页面信息（如：滚动位置）
-    @method setCurrent
-    **/
-    this.setCurrent = function () {
-        if (!accessor) return;
-
-        accessor.setCurrent(frameName, this.info);
-
-        // 恢复回退情况下的之前页面信息，比如滚动位置等（当前页面刷新的前页面）
-        var history = accessor.getCurrentHistory(frameName);
-        if (history) {
-            // 恢复页面滚动位置
-            var scroll = history.scroll;
-            if (scroll) {
-                if (scroll.left > 0) $(document).scrollLeft(scroll.left);
-                if (scroll.top > 0) $('html,body').animate({ scrollTop: scroll.top }, 50);
-                var controlScrolls = scroll.controls;
-                if (controlScrolls && !$.isEmptyObject(controlScrolls)) {
-                    $.each(controlScrolls, function (id, data) {
-                        var el = $('#' + id);
-                        //if (data.top > 0) el.scrollTop(data.top);
-                        if (data.top > 0) el.animate({ scrollTop: data.top }, 50);
-                        //if (data.left > 0) el.scrollLeft(data.left);
-                        // 这里如果不加动画，则表格锁定的右列会出现不浮动的问题，加上动画即解决
-                        if (data.left > 0) el.animate({ scrollLeft: data.left }, 50);
-                    });
-                }
-            }
-        }
-
-        var info = this.info;
-        $(window).scroll(function () {
-            info.scroll = { top: $(document).scrollTop(), left: $(document).scrollLeft() };
-        });
-    };
-
-    /**
-    设置页面运行状态数据（运行状态数据用于存放页面的一些状态，比如滚动位置、高亮行等等）
-    @method setRunStat
-    @param owner {String} 数据拥有者
-    @param key {String} 键
-    @param value {Object} 值
-    **/
-    this.setRunStat = function (owner, key, value) {
-        if (!accessor) return;
-
-        var pageInfo = this.info;
-        //debugger;
-        var set = (pageInfo.data ? pageInfo.data : (pageInfo.data = {}))[owner];
-        if (!set) pageInfo.data[owner] = set = {};
-        set[key] = value;
-        //#if DEBUG
-        //Ea.log('Ea.Page.setRunStat owner = ' + owner + ', key = ' + key + ', value = ' + Ea.stringify(value) + '.');
-        //Ea.log('Ea.Page.setRunStat pageInfo : ' + Ea.stringify(pageInfo) + '.');
-        //#endif
-    };
-
-    /**
-    获取当前页面的当前运行状态数据（运行状态数据用于存放页面的一些状态，比如滚动位置、高亮行等等）
-    @method getRunStat
-    @param owner {String} 数据拥有者
-    @param key {String} 键
-    */
-    this.getRunStat = function (owner, key) {
-        if (!accessor) return null;
-
-        var data = this.info.data;
-        if (!data) return null;
-
-        var ownerData = data[owner];
-        return ownerData ? ownerData[key] : null;
-    };
-
-    /**
-    获取当前页面的历史运行状态数据（运行状态数据用于存放页面的一些状态，比如滚动位置、高亮行等等）
-    @method getHistoryRunStat
-    @param owner {String} 数据拥有者
-    @param key {String} 键
-    */
-    this.getHistoryRunStat = function (owner, key) {
-        if (!accessor) return null;
-
-        // 使用当前页面的历史页面信息
-        var history = accessor.getCurrentHistory(frameName);
-        if (!history) return null;
-        var historySet = history.data ? history.data[owner] : null;
-        return historySet ? historySet[key] : null;
-    };
-})(window.name);
+})();
 
 /**
  * 页面信息（新）
@@ -154,9 +61,10 @@ Ea.Pages = (function () {
     let parentAccessor;
     // 无显式请求模式使用的参数名
     let requestFreeParamName;
+    // 页面body
+    let pagebody;
     // 页面主区域，主表单
     let main, mainForm;
-    let mainClientId;
     // 启用缓存
     let enableCache = false;
     // 缓存
@@ -179,7 +87,24 @@ Ea.Pages = (function () {
         if (!currentForm) {
             currentForm = {};
         }
+
+        // 单个JSON对象，批量赋值
+        if (typeof name === 'object' && name !== null) {
+            const obj = name;
+            for (const key in obj) {
+                if (obj.hasOwnProperty(key)) {
+                    currentForm[key] = obj[key];
+                }
+            }
+            return this;
+        }
+
+        // name + value单字段赋值
         currentForm[name] = value;
+        // 确保csrf（不从表单获取，因为不一定有表单）
+        if (!currentForm['CSRF__TOKEN']) {
+            currentForm['CSRF__TOKEN'] = $('main[ea-page]').attr('ea-csrf-token');
+        }
         return this;
     }
 
@@ -252,7 +177,7 @@ Ea.Pages = (function () {
      * @param {any} page
      */
     function add(page) {
-        if (!page){
+        if (!page) {
             page = new Ea.Page2();
             page.title = main.attr('ea-page-title');
             page.src = main.attr('ea-page-src');
@@ -364,7 +289,7 @@ Ea.Pages = (function () {
      * @param {String} url
      * @param {String} html
      */
-    function setCache(url, html){
+    function setCache(url, html) {
         if (!enableCache) return;
         caches[url] = html;
     }
@@ -375,40 +300,36 @@ Ea.Pages = (function () {
      * @param {String} target 目标，没有则为main
      */
     function parseUrl(url, target) {
-        // 只采用整页参数，因为局部刷新不涉及整页参数
-        let compare = requestFreeParamName + '=' + 'main';
+        const paramName = requestFreeParamName;
+        const value = target ? target : 'main';
 
-        if (url.includes(compare)) {
-            // 已有参数
-            let compare1 = '?' + compare, compare2 = '&' + compare,
-                replace = requestFreeParamName + '=' + (target ? target : 'main'),
-                replace1 = '?' + replace, replace2 = '&' + replace;
-            if (url.includes(compare1)) {
-                return {
-                    with: url.replace(compare1, replace1),
-                    without: url.replace(compare1, '')
-                };
-            }
-            else {
-                return {
-                    with: url.replace(compare2, replace2),
-                    without: url.replace(compare2, '')
-                };;
-            }
-        }
-        else {
-            // 没有参数
-            let replace = requestFreeParamName + '=' + (target ? target : 'main'),
-                urlWith;
-            if (url.includes('?'))
-                urlWith = url + '&' + replace;
-            else
-                urlWith = url + '?' + replace;
+        // 分离 hash 部分
+        const hashIndex = url.indexOf('#');
+        const hash = hashIndex !== -1 ? url.slice(hashIndex) : '';
+        const base = hashIndex !== -1 ? url.slice(0, hashIndex) : url;
 
-            return {
-                with: urlWith,
-                without: url
-            };
+        // 分离路径和查询字符串
+        const queryIndex = base.indexOf('?');
+        const path = queryIndex !== -1 ? base.slice(0, queryIndex) : base;
+        const search = queryIndex !== -1 ? base.slice(queryIndex + 1) : '';
+
+        const params = new URLSearchParams(search);
+        const hasParam = params.has(paramName);
+
+        // 生成 with 版本（设置/替换参数值）
+        params.set(paramName, value);
+        const withQuery = params.toString();
+        const withUrl = path + (withQuery ? '?' + withQuery : '') + hash;
+
+        // 生成 without 版本
+        if (hasParam) {
+            params.delete(paramName);
+            const withoutQuery = params.toString();
+            const withoutUrl = path + (withoutQuery ? '?' + withoutQuery : '') + hash;
+            return { with: withUrl, without: withoutUrl };
+        } else {
+            // 原本没有该参数，without 就是原 URL
+            return { with: withUrl, without: url };
         }
     }
 
@@ -506,7 +427,21 @@ Ea.Pages = (function () {
             }
         } else {
             // 普通html返回值
-            if (target) {
+
+            // 销毁旧对象
+            Ea.destroy();
+
+            if (target === '_') {
+                // pageRoot
+                invokeUnloadEvents(main);
+                // 更新pageRoot（用标记定位）
+                let mark = $('<div style="display:none"/>');
+                pageRoot.after(mark);
+                pageRoot.remove();
+                mark.after(html);
+                mark.remove();
+            } else if (target) {
+                // 指定目标容器控件
                 if (typeof target === 'string') target = $('#' + target);
                 // 执行退出函数
                 invokeUnloadEvents(target);
@@ -516,7 +451,9 @@ Ea.Pages = (function () {
                 target.remove();
                 mark.after(html);
                 mark.remove();
+                processA();
             } else {
+                // main
                 // 执行退出函数
                 invokeUnloadEvents(main);
                 // 更新main（用标记定位）
@@ -608,6 +545,25 @@ Ea.Pages = (function () {
         });
     }
 
+    // 等待后台动作完成后再提交的挂起动作（等待期间重复发起时复用，避免重复提交）
+    let pendingSubmitPost = null;
+    let pendingSubmitPostBack = null;
+
+    /**
+    提交前需要等待完成的后台动作（文件上传、数据岛与服务端交互）
+    @return {Array} 待等待的 Promise 集合，无则为空数组
+    */
+    function collectSubmitWaits() {
+        let waits = [];
+        if (Ea.UI && Ea.UI.Uploader && Ea.UI.Uploader.isUploading()) {
+            waits.push(Ea.UI.Uploader.waitUploads());
+        }
+        if (Ea.Data && Ea.Data.Island && Ea.Data.Island.isSyncing && Ea.Data.Island.isSyncing()) {
+            waits.push(Ea.Data.Island.waitSyncs());
+        }
+        return waits;
+    }
+
     /**
      * POST方式跳转页面
      * @param {any} url
@@ -616,6 +572,21 @@ Ea.Pages = (function () {
      * @returns ajax
      */
     function post(url, data, callback) {
+        // 有文件正在上传或数据岛正在与服务端交互时，先显示加载条，待其完成后重新执行提交动作
+        let waits = collectSubmitWaits();
+        if (waits.length > 0) {
+            if (pendingSubmitPost) return pendingSubmitPost;
+
+            showLoading();
+            pendingSubmitPost = Promise.all(waits).then(function () {
+                pendingSubmitPost = null;
+                // 关闭等待期间的加载条（紧随的提交流程会重新显示）
+                endLoading();
+                return post(url, data, callback);
+            });
+            return pendingSubmitPost;
+        }
+
         let urls = parseUrl(url);
         showLoading();
         return $.post(urls.with, data, function (res) {
@@ -626,6 +597,15 @@ Ea.Pages = (function () {
             endLoading();
             Ea.toast('服务端报错：' + (errorThrown || textStatus) + '，请稍后重试！');
         });
+    }
+
+    /**
+     * 局部更新，用get方式获取并更新
+     * @param {any} targetEl 待局部更新控件
+     */
+    function getBack(targetId) {
+        let urls = parseUrl(main.attr('ea-page-src'), targetId);
+        get(urls.without, null, targetId);
     }
 
     /**
@@ -643,6 +623,22 @@ Ea.Pages = (function () {
 
         // 找最近的局部刷新面板
         let partialEl = invokerEl.closest('*[ea-partial]');
+
+        // 有文件正在上传或数据岛正在与服务端交互时，先显示加载条，待其完成后重新执行提交动作
+        let waits = collectSubmitWaits();
+        if (waits.length > 0) {
+            if (pendingSubmitPostBack) return pendingSubmitPostBack;
+
+            showLoading(partialEl);
+            pendingSubmitPostBack = Promise.all(waits).then(function () {
+                pendingSubmitPostBack = null;
+                // 关闭等待期间的加载条（紧随的提交流程会重新显示）
+                endLoading(partialEl);
+                return postBack(invoker, uniqueId, argument);
+            });
+            return pendingSubmitPostBack;
+        }
+
         let action = main.attr('ea-page-src'), isPartial = false;
 
         // 找到局部刷新面板时用局部刷新面板
@@ -779,7 +775,7 @@ Ea.Pages = (function () {
         let submitEvents = target.attr('ea-submit-events');
         submitEvents = submitEvents ? submitEvents + ',' + fnName : fnName;
         //#if DEBUG
-        //Ea.log('submitEvents: ' + submitEvents);
+        //log.debug('submitEvents: ' + submitEvents);
         //#endif
         target.attr('ea-submit-events', submitEvents);
     }
@@ -896,7 +892,7 @@ Ea.Pages = (function () {
                             back(page)
                                 .always(function () {
                                     backBtn.removeAttr('disabled');
-                                })                                ;
+                                });
                         }
                     }).appendTo(li);
                 });
@@ -1034,7 +1030,7 @@ Ea.Pages = (function () {
                     // 改变地址栏和历史
                     history.replaceState({}, '', href);
                     // 恢复页面滚动条位置
-                    window.scrollTo({top: 0, left: 0, behavior: 'smooth'});
+                    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                 })
                 .fail(function (jqXHR, textStatus, errorThrown) {
                     // 出错时的处理
@@ -1045,6 +1041,8 @@ Ea.Pages = (function () {
                     a.removeAttr("disabled").css("pointer-events", "auto");
                 });
         });
+        // 右键菜单：可在对话框、新标签、新窗口中打开
+        if (Ea.LinkMenu) Ea.LinkMenu.bind(links);
     }
 
     /**
@@ -1098,6 +1096,7 @@ Ea.Pages = (function () {
 
     // 页面加载后调用，本方法可以重复调用，适用于mdi页面和非mdi页面
     function onPageLoaded() {
+        pageRoot = $('div[ea-root]');
         main = $('main[ea-page]');
         mainForm = main.find('form[ea-page-form]');
         mainClientId = main.attr('id');
@@ -1158,9 +1157,13 @@ Ea.Pages = (function () {
          */
         post,
         /**
-         * 回发
+         * 回发（POST方式）
          */
         postBack,
+        /**
+         * 回发（GET方式）
+         */
+        getBack,
         /**
          * 
          */

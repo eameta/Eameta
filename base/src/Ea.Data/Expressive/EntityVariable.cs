@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -10,6 +10,8 @@
 // See the Mulan PSL v2 for more details.
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Ea.Data.Properties;
 using Ea.Expressive;
 
@@ -20,10 +22,10 @@ namespace Ea.Data.Expressive
     /// </summary>
     public static class EntityVariable
     {
-        #region ¸ù¾İ×Ö¶ÎÃû¼°±í´ïÊ½×ÊÔ´»ñÈ¡×Ö¶ÎÄ£ĞÍ
+        #region æ ¹æ®å­—æ®µååŠè¡¨è¾¾å¼èµ„æºè·å–å­—æ®µæ¨¡å‹
 
         /// <summary>
-        /// ¸ù¾İ×Ö¶ÎÃû¼°±í´ïÊ½×ÊÔ´»ñÈ¡×Ö¶ÎÄ£ĞÍ
+        /// æ ¹æ®å­—æ®µååŠè¡¨è¾¾å¼èµ„æºè·å–å­—æ®µæ¨¡å‹
         /// </summary>
         /// <param name="configurator"></param>
         /// <param name="expressionResource"></param>
@@ -54,7 +56,7 @@ namespace Ea.Data.Expressive
         #endregion
 
         /// <summary>
-        /// ·ÖÎöÊµÌå×Ö¶Î±äÁ¿Ãû³Æ£¨Èç¹ûÓĞ¹ØÏµÇ°×ºµÄ»°£¬×Ô¶¯Éú³É¹ØÏµÇ°×º¶ÔÓ¦µÄJOIN×Ó¾ä£©
+        /// åˆ†æå®ä½“å­—æ®µå˜é‡åç§°ï¼ˆå¦‚æœæœ‰å…³ç³»å‰ç¼€çš„è¯ï¼Œè‡ªåŠ¨ç”Ÿæˆå…³ç³»å‰ç¼€å¯¹åº”çš„JOINå­å¥ï¼‰
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -67,7 +69,7 @@ namespace Ea.Data.Expressive
                 return;
             }
 
-            // ´´½¨¹ØÁª×Ó¾ä
+            // åˆ›å»ºå…³è”å­å¥
             if (!String.IsNullOrEmpty(variableName.JoinPrefix))
             {
                 Entity entity = factory.EntityConfigurator.Get(criteria.EntityName);
@@ -80,7 +82,7 @@ namespace Ea.Data.Expressive
         }
 
         /// <summary>
-        /// ÊÇ·ñ´æÔÚ¹ØÁª¹ØÏµ
+        /// æ˜¯å¦å­˜åœ¨å…³è”å…³ç³»
         /// </summary>
         /// <param name="criteria"></param>
         /// <param name="expression"></param>
@@ -107,10 +109,10 @@ namespace Ea.Data.Expressive
             return false;
         }
 
-        #region ÅĞ¶Ïµ±Ç°±í´ïÊ½ÊÇ·ñ´æÔÚ·¢É¢¹ØÏµ£¨¸ºÏòµÄ·ÇÒ»Ò»¶ÔÓ¦¹ØÏµ£©
+        #region åˆ¤æ–­å½“å‰è¡¨è¾¾å¼æ˜¯å¦å­˜åœ¨å‘æ•£å…³ç³»ï¼ˆè´Ÿå‘çš„éä¸€ä¸€å¯¹åº”å…³ç³»ï¼‰
 
         /// <summary>
-        /// ÅĞ¶Ïµ±Ç°±í´ïÊ½ÊÇ·ñ´æÔÚ·¢É¢¹ØÏµ£¨¸ºÏòµÄ·ÇÒ»Ò»¶ÔÓ¦¹ØÏµ£©
+        /// åˆ¤æ–­å½“å‰è¡¨è¾¾å¼æ˜¯å¦å­˜åœ¨å‘æ•£å…³ç³»ï¼ˆè´Ÿå‘çš„éä¸€ä¸€å¯¹åº”å…³ç³»ï¼‰
         /// </summary>
         /// <param name="criteria"></param>
         /// <param name="expression"></param>
@@ -124,7 +126,7 @@ namespace Ea.Data.Expressive
         }
 
         /// <summary>
-        /// ÅĞ¶Ïµ±Ç°±í´ïÊ½ÊÇ·ñ´æÔÚ·¢É¢¹ØÏµ
+        /// åˆ¤æ–­å½“å‰è¡¨è¾¾å¼æ˜¯å¦å­˜åœ¨å‘æ•£å…³ç³»
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="resource"></param>
@@ -138,7 +140,7 @@ namespace Ea.Data.Expressive
         }
 
         /// <summary>
-        /// ÅĞ¶Ïµ±Ç°±í´ïÊ½ÊÇ·ñ´æÔÚ·¢É¢¹ØÏµ
+        /// åˆ¤æ–­å½“å‰è¡¨è¾¾å¼æ˜¯å¦å­˜åœ¨å‘æ•£å…³ç³»
         /// </summary>
         /// <param name="entityConfigurator"></param>
         /// <param name="resource"></param>
@@ -162,7 +164,7 @@ namespace Ea.Data.Expressive
                 VariableName variableName = new VariableName(variableExpression.Name);
                 if (String.IsNullOrEmpty(variableName.JoinPrefix) || !resource.Queriables.Contains(variableName.SourcePrefix))
                 {
-                    // ÎŞÁ¬½Ó¹ØÏµ»ò²»ÊÇ²éÑ¯Á¿Ê±£¬Ìø¹ı·ÖÎö
+                    // æ— è¿æ¥å…³ç³»æˆ–ä¸æ˜¯æŸ¥è¯¢é‡æ—¶ï¼Œè·³è¿‡åˆ†æ
                     continue;
                 }
 
@@ -178,10 +180,10 @@ namespace Ea.Data.Expressive
 
         #endregion
 
-        #region »ñÈ¡Ö¸¶¨Êı¾İÔ´µÄ×Ö¶Î·¶Î§
+        #region è·å–æŒ‡å®šæ•°æ®æºçš„å­—æ®µèŒƒå›´
 
         /// <summary>
-        /// »ñÈ¡Ö¸¶¨Êı¾İÔ´µÄ×Ö¶Î·¶Î§
+        /// è·å–æŒ‡å®šæ•°æ®æºçš„å­—æ®µèŒƒå›´
         /// </summary>
         /// <param name="configurator"></param>
         /// <param name="expressionResource"></param>
@@ -211,7 +213,7 @@ namespace Ea.Data.Expressive
                     continue;
                 }
 
-                // ¹ØÏµ×Ö¶Î±¾Éí
+                // å…³ç³»å­—æ®µæœ¬èº«
                 if (!String.IsNullOrEmpty(variableName.JoinPrefix))
                 {
                     JoinSegment firstSegment = JoinSequence.Parse(configurator, root.Entity.Name, variableName.JoinPrefix).First;
@@ -234,10 +236,77 @@ namespace Ea.Data.Expressive
                     }
                 }
 
-                // ¹ØÏµ¹ØÁª±íÖĞµÄ×Ö¶Î
+                // å…³ç³»å…³è”è¡¨ä¸­çš„å­—æ®µ
                 JoinEntityFieldBits joinEntityFieldBits = root.EnsureJoinEntity(configurator, variableName.JoinPrefix);
                 joinEntityFieldBits.Add(variableName.FieldName);
             }
+            return root;
+        }
+
+        #endregion
+
+        #region è·å–æŒ‡å®šæ•°æ®æºçš„å­—æ®µ
+
+        /// <summary>
+        /// è·å–æŒ‡å®šæ•°æ®æºçš„å­—æ®µ
+        /// </summary>
+        /// <param name="configurator"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        /// <param name="expression"></param>
+        /// <returns></returns>
+        public static List<EntityField> GetFields(EntityConfigurator configurator, ExpressionResource expressionResource, string sourcePrefix, Expression expression)
+        {
+            ArgumentValidation.CheckNull(nameof(configurator), configurator);
+            ArgumentValidation.CheckNull(nameof(expressionResource), expressionResource);
+            ArgumentValidation.CheckNull(nameof(sourcePrefix), sourcePrefix);
+            ArgumentValidation.CheckNull(nameof(expression), expression);
+
+            DataItemResource dataItemResource = expressionResource.GetBySourcePrefix(sourcePrefix);
+
+            List<EntityField> root = new ();
+
+            foreach (Expression item in expression)
+            {
+                VariableName variableName;
+                if (!VariableName.TryParse(item, out variableName))
+                {
+                    continue;
+                }
+
+                if (variableName.SourcePrefix != sourcePrefix && variableName.SourcePrefix != dataItemResource.Alias)
+                {
+                    continue;
+                }
+
+                Entity entity = dataItemResource.GetSpec<Entity>();
+
+                // å…³ç³»å­—æ®µæœ¬èº«
+                if (!String.IsNullOrEmpty(variableName.JoinPrefix))
+                {
+                    JoinSegment firstSegment = JoinSequence.Parse(configurator, entity.Name, variableName.JoinPrefix).First;
+                    if (!firstSegment.IsNegative)
+                    {
+                        if (firstSegment.Sicite != null)
+                        {
+                            root.Add(firstSegment.Sicite.LocalIdField);
+                        }
+                        else if (firstSegment.Bicite != null)
+                        {
+                            root.Add(firstSegment.Bicite.LocalIdField);
+                            root.Add(firstSegment.Bicite.LocalTargetField);
+                        }
+                        else
+                        {
+                            root.Add(firstSegment.IntCite.LocalIdField);
+                        }
+                    }
+                }
+
+                // å…³ç³»å…³è”è¡¨ä¸­çš„å­—æ®µ
+                root.Add(entity.Fields[variableName.FieldName]);
+            }
+
             return root;
         }
 

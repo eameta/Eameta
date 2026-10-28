@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>打印</title>
+    <!-- 打印页是“裸页”：只引 hiprint 的渲染资源，不引平台的全局样式与脚本（避免样式互相干扰）。
+         依赖清单照 hiprint 官方示例（wwwroot/hiprint/custom.html）：
+         渲染条码/二维码需要 JsBarcode 与 qrcode，打印窗口由 hiwprint 提供。 -->
+    <link href="../hiprint/css/hiprint.css" rel="stylesheet" />
+    <link href="../hiprint/css/print-lock.css" rel="stylesheet" />
+    <script src="../hiprint/plugins/jq-3.31.js"></script>
+    <script src="../hiprint/polyfill.min.js"></script>
+    <script src="../hiprint/plugins/JsBarcode.all.min.js"></script>
+    <script src="../hiprint/plugins/qrcode.js"></script>
+    <!-- hiprint 的元素类型默认配置（支持项/默认值）：打印渲染要用的支持项与设计器保持同一份，
+         也是「层级（z-index）」项追加 supportOptions 的挂载点（与 design.html 一致） -->
+    <script src="../hiprint/hiprint.config.js"></script>
+    <script src="../hiprint/hiprint.bundle.js"></script>
+    <script src="../hiprint/plugins/jquery.hiwprint.js"></script>
+    <!-- 元素类型定义（与设计页共用：模板 JSON 只存 tid，字段名靠它还原） -->
+    <script src="ea-print-hiprint-fields.js"></script>
+    <script src="ea-print-api.js"></script>
+    <!-- 导出 PDF 的支持（hiprint 的 PDF 依赖按需加载，见文件说明） -->
+    <script src="ea-print-pdf.js"></script>
+    <script src="ea-print-print.js"></script>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        /* 模板选择条固定在页面顶部，不随内容滚动。
+           用 fixed 而不是 sticky：不依赖“滚动发生在哪个容器”（画布将来若改成独立滚动容器，
+           sticky 会失效，fixed 不会）。高度固定 44px，画布用 padding-top 让开它
+           （56px = 工具栏 44px + 画布原本的 12px 上内边距）—— 改高度时这两处要一起改。 */
+        #ea-print-toolbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            box-sizing: border-box;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            font-family: sans-serif;
+            background: #fafafa;
+            border-bottom: 1px solid #eee;
+        }
+        #ea-print-action,
+        #ea-print-export-pdf {
+            display: inline-block;
+            margin-bottom: 0;
+            font-weight: 400;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            -ms-touch-action: manipulation;
+            touch-action: manipulation;
+            cursor: pointer;
+            background-image: none;
+            border: 1px solid transparent;
+            padding: 6px 12px;
+            font-size: 14px;
+            line-height: 1.42857143;
+            border-radius: 4px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            color: #fff;
+            background-color: #337ab7;
+            border-color: #2e6da4;
+        }
+        #ea-print-template {
+            display: block;
+            width: 100%;
+            height: 34px;
+            padding: 6px 12px;
+            font-size: 14px;
+            line-height: 1.42857143;
+            color: #555;
+            background-color: #fff;
+            background-image: none;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+            -webkit-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+            -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+            -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+            transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+            transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+            transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+        }
+
+        /* 左端：手动打印按钮（贴最左）；右端：打印模板选择（margin-left:auto 把它推到最右） */
+        #ea-print-template-bar {
+            margin-left: auto;
+            display:inline-flex;
+        }
+            #ea-print-template-bar > label {
+                white-space: nowrap;
+            }
+
+        #ea-print-canvas {
+            padding: 56px 12px 12px;
+            background: #fff;
+        }
+
+        /* 选择栏只用于页面上操作（切换版式、手动打印），不进入打印输出：
+           即便用户用浏览器直接打印整页（Ctrl+P），也只打印渲染出来的版式。 */
+        @media print {
+            #ea-print-toolbar {
+                display: none !important;
+            }
+
+            #ea-print-canvas {
+                padding: 0;
+                background: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 模板选择条：一个打印操作可有多个模板（版式），由 ea-print-print.js 取回清单后填充。
+         本栏不参与打印输出；左端是手动打印按钮，右端是模板选择。 -->
+    <div id="ea-print-toolbar" style="display:none;">
+        <button id="ea-print-action" type="button">打印</button>
+        <button id="ea-print-export-pdf" type="button" style="margin-left:8px;">导出PDF</button>
+        <div id="ea-print-template-bar">
+            <label for="ea-print-template">打印模板：</label>
+            <select id="ea-print-template"></select>
+        </div>
+    </div>
+    <!-- 渲染容器：模板与数据都由 ea-print-print.js 从平台接口取回后交给 hiprint -->
+    <div id="ea-print-canvas"></div>
+</body>
+
+</html>

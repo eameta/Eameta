@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -141,7 +141,7 @@ namespace Ea.Xml
         /// <param name="serializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal override void Serialize(Kernel kernel, JsonSerializer serializer, JsonDictionary json, object instance)
+        internal override void Serialize(Kernel kernel, JsonSerializer serializer, JsonObject json, object instance)
         {
             if (instance == null)
             {
@@ -162,7 +162,7 @@ namespace Ea.Xml
                 }
 
                 XmlClass memberXmlClass = serializer.ClassPool.Get(member.GetType());
-                JsonDictionary memberJson = new JsonDictionary();
+                JsonObject memberJson = new JsonObject();
                 jsonArray.Add(memberJson);
                 if (listener != null && listener.IsInvokeCustomSerializing)
                 {
@@ -302,9 +302,9 @@ namespace Ea.Xml
         /// <param name="deserializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal override void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonObject json, object instance)
+        internal override void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonNode json, object instance)
         {
-            JsonArray jsonArray = json.As<JsonArray>();
+            JsonArray jsonArray = json.AsArray();
 
             if (jsonArray.Count == 0)
             {
@@ -315,7 +315,7 @@ namespace Ea.Xml
             Array propertyInstance = Array.CreateInstance(DataType.GetElementType(), jsonArray.Count);
             SetValue(instance, propertyInstance);
             int index = 0;
-            foreach(JsonObject memberJson in jsonArray)
+            foreach(JsonNode memberJson in jsonArray)
             {
                 try
                 {
@@ -337,7 +337,7 @@ namespace Ea.Xml
                 {
                     if (deserializer.SkipError)
                     {
-                        deserializer.RegisterException(new XmlException(Formatter.String(Resources.Ex_Ea_Xml_XmlEnumerableProperty_ItemDeserializeFailed, instance.GetType(), Name, memberJson.ToString()), ex));
+                        deserializer.RegisterException(new XmlException(Formatter.String(Resources.Ex_Ea_Xml_XmlEnumerableProperty_ItemDeserializeFailed, instance.GetType(), Name, memberJson.ToJsonString()), ex));
                     }
                     else
                     {
@@ -442,9 +442,9 @@ namespace Ea.Xml
         /// <param name="kernel"></param>
         /// <param name="json"></param>
         /// <returns></returns>
-        private Type GetEnumerableItemType(Kernel kernel, JsonObject json)
+        private Type GetEnumerableItemType(Kernel kernel, JsonNode json)
         {
-            return ItemType ?? ItemTypes.Get(kernel, json.As<JsonDictionary>());
+            return ItemType ?? ItemTypes.Get(kernel, json.AsObject());
         }
     }
 }

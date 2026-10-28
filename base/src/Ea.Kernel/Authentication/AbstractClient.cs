@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,17 +21,18 @@ namespace Ea.Authentication
     /// </summary>
     public abstract class AbstractClient: IClient
     {
-        private string key;
+        private readonly string key;
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="ip"></param>
-        /// <param name="isLocal"></param>
-        protected AbstractClient(IPAddress ip, bool isLocal)
+        protected AbstractClient()
         {
-            Ip = ip;
-            IsLocal = isLocal;
+            key = GetType().Name;
+            if (key.EndsWith("Client"))
+            {
+                key = key.Substring(0, key.Length - 6);
+            }
         }
 
         /// <summary>
@@ -39,7 +40,7 @@ namespace Ea.Authentication
         /// </summary>
         public string Key
         {
-            get { return key ??= GetType().Name; }
+            get { return key; }
         }
 
         /// <summary>
@@ -50,22 +51,6 @@ namespace Ea.Authentication
         public string GetDisplayName(IRunningContext runningContext)
         {
             return runningContext.Kernel.Resource.GetString(GetType()) ?? Key;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public IPAddress Ip
-        {
-            get;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public bool IsLocal
-        {
-            get;
         }
     }
 }

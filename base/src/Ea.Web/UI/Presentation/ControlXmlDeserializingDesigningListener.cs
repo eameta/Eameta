@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -12,6 +12,8 @@
 using System;
 using System.Collections.Generic;
 using System.Xml;
+using Ea.Globalization;
+using Ea.Web.Properties;
 using Ea.Xml;
 
 namespace Ea.Web.UI.Presentation
@@ -112,6 +114,14 @@ namespace Ea.Web.UI.Presentation
                     Presence snippetPresence;
                     if (presenceKey.TryGet(runningContext, out snippetPresence))
                     {
+                        // 设计期是即时展开，若正在反序列化的片段布局就是控件要引用的那个（或祖先链上已经引用过），
+                        // 展开就会无限递归，必须在这里拦下；运行期的懒展开由 Control.CreateChildControls 拦。
+                        if (presence != null && presence.Key != null && presence.Key.Equals(presenceKey))
+                        {
+                            throw new PresenceException(Formatter.String(Resources.Ex_Ea_Web_UI_Presentation_Presence_CircularReference, presenceKey, 0));
+                        }
+                        Control.EnsurePresenceReferenceNotCircular(control, presenceKey);
+
                         xmlClass.Deserialize(kernel, deserializer, reader, deserializeStack, instance, new IgnorePredict());
 
                         Comb originalDesigningId = control.DesignId;

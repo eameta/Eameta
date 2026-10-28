@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,33 +16,33 @@ using System.Text;
 namespace Ea
 {
     /// <summary>
-    /// 服务接口
+    /// 鏈嶅姟鎺ュ彛
     /// </summary>
     public interface IService
     {
         /// <summary>
-        /// 启动时间
+        /// 鍚姩鏃堕棿
         /// </summary>
         DateTime StartAt { get; }
 
         /// <summary>
-        /// 启动错误信息（服务启动过程中错误信息，有启动错误信息时，服务处于警告状态）
+        /// 鍚姩閿欒淇℃伅锛堟湇鍔″惎鍔ㄨ繃绋嬩腑閿欒淇℃伅锛屾湁鍚姩閿欒淇℃伅鏃讹紝鏈嶅姟澶勪簬璀﹀憡鐘舵�侊級
         /// </summary>
         string StartingErrMsg { get; }
 
         /// <summary>
-        /// 启动耗时
+        /// 鍚姩鑰楁椂
         /// </summary>
         TimeSpan StartingTimeConsuming { get; }
 
         /// <summary>
-        /// 启动
+        /// 鍚姩
         /// </summary>
         /// <param name="runningContext"></param>
         void Start( IRunningContext runningContext );
 
         /// <summary>
-        /// 停止
+        /// 鍋滄
         /// </summary>
         /// <param name="runningContext"></param>
         void Stop( IRunningContext runningContext );

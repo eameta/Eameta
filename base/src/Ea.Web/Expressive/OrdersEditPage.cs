@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -116,8 +116,8 @@ namespace Ea.Web.Expressive
                 string actionJsonString = actionInput.GetPostBackValue();
                 if (!string.IsNullOrEmpty(actionJsonString))
                 {
-                    JsonArray actionJson = JsonObject.Deserialize(actionJsonString).As<JsonArray>();
-                    string action = (string)actionJson[0].As<JsonValue>().Value;
+                    JsonArray actionJson = JsonNode.Parse(actionJsonString).AsArray();
+                    string action = (string)actionJson[0].AsValue().Value;
                     switch (action)
                     {
                         case "insert":
@@ -142,14 +142,14 @@ namespace Ea.Web.Expressive
         /// <returns></returns>
         private void ExecuteInsert(ExpressionResource resource, OrderCollection current, JsonArray actionJson)
         {
-            string insertExpressionString = (string)actionJson[1].As<JsonValue>().Value;
+            string insertExpressionString = (string)actionJson[1].AsValue().Value;
             if (string.IsNullOrEmpty(insertExpressionString))
             {
                 return;
             }
 
             Expression insertExpression = Kernel.Plain.Deserialize<Expression>(insertExpressionString);
-            OrderDirection direction = Plain.DeserializeEnum<OrderDirection>((string)actionJson[2].As<JsonValue>().Value);
+            OrderDirection direction = Plain.DeserializeEnum<OrderDirection>((string)actionJson[2].AsValue().Value);
             current.Add(new Order(insertExpression, direction));
         }
 
@@ -215,13 +215,13 @@ namespace Ea.Web.Expressive
         /// </summary>
         /// <param name="expressionResource"></param>
         /// <returns></returns>
-        private JsonDictionary CreateExpressionResourceJson(ExpressionResource expressionResource)
+        private JsonObject CreateExpressionResourceJson(ExpressionResource expressionResource)
         {
-            JsonDictionary root = new JsonDictionary();
+            JsonObject root = new JsonObject();
             string defaultEntityName = null, defaultSourcePrefix = null;
 
             // 序列化内容
-            root.Add("serialization", Kernel.Plain.Serialize(expressionResource));
+            root.AddValue("serialization", Kernel.Plain.Serialize(expressionResource));
 
             // 查询量
             JsonArray queriables = new JsonArray();
@@ -238,7 +238,7 @@ namespace Ea.Web.Expressive
 
             if (!String.IsNullOrEmpty(defaultEntityName))
             {
-                root.Add("default", new JsonDictionary()
+                root.Add("default", new JsonObject()
                                               .Add("joins", GetJoins(RunningContext, defaultEntityName))
                                               .Add("bfields", GetBfields(RunningContext, expressionResource, defaultSourcePrefix, defaultEntityName, null)));
             }
@@ -251,12 +251,12 @@ namespace Ea.Web.Expressive
         /// </summary>
         /// <param name="dir"></param>
         /// <returns></returns>
-        private JsonDictionary BuildVariableSource(DataItemResource dir)
+        private JsonObject BuildVariableSource(DataItemResource dir)
         {
-            return new JsonDictionary()
-                .Add("name", dir.GlobalName)
-                .Add("entity", dir.GetSpec<Entity>().Name)
-                .Add("displayName", GetBentity(dir.GetSpec<Entity>().Name).DisplayName.Get(RunningContext));
+            return new JsonObject()
+                .AddValue("name", dir.GlobalName)
+                .AddValue("entity", dir.GetSpec<Entity>().Name)
+                .AddValue("displayName", GetBentity(dir.GetSpec<Entity>().Name).DisplayName.Get(RunningContext));
         }
 
         #endregion
@@ -373,9 +373,9 @@ namespace Ea.Web.Expressive
             JsonArray joinSequencesJson = new JsonArray();
             foreach (JoinSequence joinSequence in JoinSequence.FindCandidates(runningContext, entityName, false))
             {
-                joinSequencesJson.Add(new JsonDictionary()
-                                                      .Add("joinPrefix", joinSequence.ToString())
-                                                      .Add("displayName", JoinSequenceUtil.GetDisplayName(runningContext, joinSequence)));
+                joinSequencesJson.Add(new JsonObject()
+                                                      .AddValue("joinPrefix", joinSequence.ToString())
+                                                      .AddValue("displayName", JoinSequenceUtil.GetDisplayName(runningContext, joinSequence)));
             }
             return joinSequencesJson;
         }
@@ -404,9 +404,9 @@ namespace Ea.Web.Expressive
             {
                 if (bfield is AbstractNativeBfield nativeBfield && nativeBfield.EntityFields.Count == 1)
                 {
-                    results.Add(new JsonDictionary()
-                        .Add("expression", new VariableExpression(new VariableName(sourcePrefix, joinPrefix, nativeBfield.EntityFields[0].Name)).ToString())
-                        .Add("displayName", bfield.GetDesigningDisplayName(runningContext)));
+                    results.Add(new JsonObject()
+                        .AddValue("expression", new VariableExpression(new VariableName(sourcePrefix, joinPrefix, nativeBfield.EntityFields[0].Name)).ToString())
+                        .AddValue("displayName", bfield.GetDesigningDisplayName(runningContext)));
                 }
             }
             return results;
@@ -445,7 +445,7 @@ namespace Ea.Web.Expressive
                 string entityName = QueryString.Get<string>(PARAM_ENTITY);
                 ExpressionResource expressionResource = Kernel.Plain.Deserialize<ExpressionResource>(ReadPostInput());
 
-                JsonDictionary results = new JsonDictionary();
+                JsonObject results = new JsonObject();
 
                 string joinPrefix;
                 if (QueryString.TryGet(PARAM_RELATION_PREFIX, out joinPrefix))
@@ -459,7 +459,7 @@ namespace Ea.Web.Expressive
                         .Add("bfields", GetBfields(RunningContext, expressionResource, sourcePrefix, entityName, string.Empty));
                 }
 
-                ReturnPlain(results.ToString());
+                ReturnPlain(results.ToJsonString());
             }
         }
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -98,6 +98,7 @@ public sealed class HmacCredential
 
         HmacClient hmacClient = runningContext.Service<IHmacClientService>().Get(AccessKey);
         Identity identity = hmacClient.EnsureIdentity(runningContext, IpAddress);
-        return AuthenticatingResult.CreateSuccess(identity.LoginableId, identity.LoginName, identity.UserKey);
+        HmacVisitorClient client = ClientManager.GetInstance(runningContext.Kernel).Get<HmacVisitorClient>();
+        return AuthenticatingResult.CreateSuccess(identity.LoginableId, identity.LoginName, identity.UserKey, client.Key);
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +21,7 @@ namespace Ea.Json
     /// <summary>
     /// 
     /// </summary>
-    [FunctionExpression(TOKEN, typeof(JsonObject), Category = FunctionCategory.Text, ArgCount = 1)]
+    [FunctionExpression(TOKEN, typeof(JsonNode), Category = FunctionCategory.Json, ArgCount = 1)]
     public sealed class ToJsonExpression : FunctionExpression
     {
         /// <summary>
@@ -79,7 +79,7 @@ namespace Ea.Json
         protected override object EvaluateImpl(IRunningContext runningContext, ExpressionContext expressionContext, Type resultType)
         {
             string jsonString = JsonString.EvaluateInternal<string>(runningContext, expressionContext);
-            return JsonObject.Deserialize(jsonString);
+            return JsonNode.Parse(jsonString);
         }
     }
 }

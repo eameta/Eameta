@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -16,7 +16,7 @@ using System.Data;
 namespace Ea.Data.Driver
 {
     /// <summary>
-    /// Êı¾İ¿âÊı¾İÀàĞÍ×¢²á
+    /// æ•°æ®åº“æ•°æ®ç±»å‹æ³¨å†Œ
     /// </summary>
     public sealed class DbTypeRegistry
     {
@@ -26,7 +26,7 @@ namespace Ea.Data.Driver
         private readonly Dictionary<string, DriverDbType> firstChoiceDriverDbTypes = new Dictionary<string, DriverDbType>();
 
         /// <summary>
-        /// ×¢²áÊ×Ñ¡ÀàĞÍ
+        /// æ³¨å†Œé¦–é€‰ç±»å‹
         /// </summary>
         /// <param name="dbType"></param>
         /// <param name="driverDbType"></param>

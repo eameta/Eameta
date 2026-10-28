@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -50,6 +50,41 @@ namespace Ea.Web.Expressive.Normal
         }
 
         /// <summary>
+        /// 固定匹配模式
+        /// </summary>
+        public LikeMatchMode? FixedMode
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            if (FixedMode.HasValue)
+            {
+                modeSelect.SetVisible(false);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void PreRenderOnDesigning()
+        {
+            base.PreRenderOnDesigning();
+
+            if (FixedMode.HasValue)
+            {
+                modeSelect.SetVisible(false);
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         protected internal override void CreateChildControls()
@@ -75,7 +110,17 @@ namespace Ea.Web.Expressive.Normal
                     return null;
                 }
 
-                return new LikeExpression(QueryItemBfield.Variables[0], modeSelect.GetPostBackValue(), text);
+                LikeMatchMode mode;
+                if (FixedMode.HasValue)
+                {
+                    mode = FixedMode.Value;
+                }
+                else
+                {
+                    mode = modeSelect.GetPostBackValue(LikeMatchMode.Start);
+                }
+
+                return new LikeExpression(QueryItemBfield.Variables[0], mode, text);
             }
             return null;
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -217,7 +217,7 @@ public sealed class BentityFileVideoView: AbstractHtmlElementControl, IEdataCont
         writer.RenderScript(Request.ResolveUrl(RunningContext, "~/plyr/3.7.8/plyr.js"), defer: false);
 
         // 选项
-        JsonDictionary options = new JsonDictionary().Add("autoplay", Autoplay);
+        JsonObject options = new JsonObject().AddValue("autoplay", Autoplay);
 
         // 控制按钮
         JsonArray controls = new JsonArray()
@@ -229,7 +229,7 @@ public sealed class BentityFileVideoView: AbstractHtmlElementControl, IEdataCont
             .AddIf(Volumn, "volumn")
             .AddIf(Fullscreen, "fullscreen");
         // 
-        JsonDictionary plyrOptions = new JsonDictionary().Add("controls", controls);
+        JsonObject plyrOptions = new JsonObject().Add("controls", controls);
 
         JavascriptBuilder js = new JavascriptBuilder(JS).LeftBracket()
             .String(ClientId)

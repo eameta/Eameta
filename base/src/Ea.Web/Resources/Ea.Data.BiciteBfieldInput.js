@@ -1,4 +1,4 @@
-﻿/**
+/**
 引用多表字段编辑
 @class $.BiciteBfieldInput
 */
@@ -129,7 +129,7 @@
                 },
                 // 设置当前值（由弹出页面选中数据时调用）
                 set: function (idValue, idToken, targetValue, targetToken) {
-                    //Ea.log(idValue, idToken, targetValue, targetToken);
+                    //log.debug(idValue, idToken, targetValue, targetToken);
                     idInput.val(idValue);
                     targetInput.val(targetValue);
 

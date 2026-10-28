@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +18,7 @@ using Ea.Properties;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ±äÁ¿Ô´×ÊÔ´¼¯ºÏ£¬ÏòÉÏ¼¶µİ¹é×·Ëİ
+    /// å˜é‡æºèµ„æºé›†åˆï¼Œå‘ä¸Šçº§é€’å½’è¿½æº¯
     /// </summary>
     public sealed class VariableSourceResourceCollection : IEnumerable<DataItemResource>
     {
@@ -26,7 +26,7 @@ namespace Ea.Expressive
         private readonly Dictionary<string, DataItemResource> aliasMap = new();
 
         /// <summary>
-        /// ±äÁ¿Ô´×ÊÔ´¼¯ºÏ
+        /// å˜é‡æºèµ„æºé›†åˆ
         /// </summary>
         /// <param name="owner"></param>
         internal VariableSourceResourceCollection(ExpressionResource owner)
@@ -54,7 +54,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// Ä¬ÈÏ²»Ó¦¸ÃÖ±½ÓÌí¼Ó£¬ÒòÎªĞÅÏ¢²»È«£¬±ÈÈçÉÙ¹æ¸ñ£¬Ó¦¸Ã²ÉÓÃProvider£¬ÕâÀïÓÃÓÚ¶¯Ì¬²úÉúµÄ±äÁ¿Ô´
+        /// é»˜è®¤ä¸åº”è¯¥ç›´æ¥æ·»åŠ ï¼Œå› ä¸ºä¿¡æ¯ä¸å…¨ï¼Œæ¯”å¦‚å°‘è§„æ ¼ï¼Œåº”è¯¥é‡‡ç”¨Providerï¼Œè¿™é‡Œç”¨äºåŠ¨æ€äº§ç”Ÿçš„å˜é‡æº
         /// </summary>
         /// <param name="source"></param>
         internal void Add(DataItemResource source)
@@ -82,7 +82,7 @@ namespace Ea.Expressive
                 return true;
             }
 
-            // °´±ğÃû²éÕÒ
+            // æŒ‰åˆ«åæŸ¥æ‰¾
             if (aliasMap.TryGetValue(sourcePrefix, out dataItemResource))
             {
                 return true;
@@ -96,7 +96,7 @@ namespace Ea.Expressive
                 }
             }
 
-            // µİ¹éÏòÉÏ×·Ëİ
+            // é€’å½’å‘ä¸Šè¿½æº¯
             if (Owner.Parent != null)
             {
                 return Owner.Parent.Variables.TryGet(sourcePrefix, out dataItemResource);
@@ -120,7 +120,7 @@ namespace Ea.Expressive
                 return result;
             }
 
-            // °´±ğÃû²éÕÒ
+            // æŒ‰åˆ«åæŸ¥æ‰¾
             if (aliasMap.TryGetValue(sourcePrefix, out result))
             {
                 return result;
@@ -134,7 +134,7 @@ namespace Ea.Expressive
                 }
             }
 
-            // µİ¹éÏòÉÏ×·Ëİ
+            // é€’å½’å‘ä¸Šè¿½æº¯
             if (Owner.Parent != null)
             {
                 return Owner.Parent.Variables.Get(sourcePrefix);
@@ -143,7 +143,7 @@ namespace Ea.Expressive
             throw new ExpressiveException(Formatter.String(Resources.Ex_Ea_Expressive_VariableSourceResourceCollection_NotFoundBySourcePrefix, sourcePrefix));
         }
 
-        #region IEnumerable<DataItemResource> ³ÉÔ±
+        #region IEnumerable<DataItemResource> æˆå‘˜
 
         /// <summary>
         /// 
@@ -156,7 +156,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region IEnumerable ³ÉÔ±
+        #region IEnumerable æˆå‘˜
 
         /// <summary>
         /// 
@@ -169,7 +169,7 @@ namespace Ea.Expressive
 
         #endregion
 
-        #region ÄÚÇ¶Àà - Ã¶¾ÙÆ÷
+        #region å†…åµŒç±» - æšä¸¾å™¨
 
         /// <summary>
         /// 

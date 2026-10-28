@@ -55,6 +55,26 @@ Ea.Data.DynamicTableBooleanBfieldColumn = $.cls(Ea.Data.DynamicTableColumn, {
     },
 
     /**
+    激活指定行的单元格
+    @method active
+    @param dataId {String} 数据Id
+    */
+    active: function (dataId) {
+        this.find(dataId, 'input').focus();
+    },
+
+    /**
+    指定单元格是否可激活（复选框存在且非禁用）
+    @method isActivable
+    @param dataId {String} 数据Id
+    @return {Boolean} 是否可激活
+    */
+    isActivable: function (dataId) {
+        var checkbox = this.find(dataId, 'input');
+        return checkbox.length > 0 && !checkbox.prop('disabled');
+    },
+
+    /**
      * 
      * @param {any} dataId
      * @param {any} editable

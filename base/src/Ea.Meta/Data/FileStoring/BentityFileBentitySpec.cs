@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -43,7 +43,7 @@ namespace Ea.Data.FileStoring
         /// <summary>
         /// 文件名字段（文件名不含扩展名）
         /// </summary>
-        [TextBfieldDescription(100)]
+        [TextBfieldDescription(256)]
         public TextBfield NameBfield
         {
             get;
@@ -62,7 +62,7 @@ namespace Ea.Data.FileStoring
         /// <summary>
         /// 文件类型字段
         /// </summary>
-        [TextBfieldDescription(50)]
+        [TextBfieldDescription(128)]
         public TextBfield MimeTypeBfield
         {
             get;
@@ -81,7 +81,7 @@ namespace Ea.Data.FileStoring
         /// <summary>
         /// 文件扩展名字段（扩展名包括句点）
         /// </summary>
-        [TextBfieldDescription(30)]
+        [TextBfieldDescription(64)]
         public TextBfield ExtensionBfield
         {
             get;

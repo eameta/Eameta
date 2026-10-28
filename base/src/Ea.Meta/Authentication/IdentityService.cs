@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -9,16 +9,20 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Concurrent;
-using System.Reflection;
-using System.Reflection.Metadata;
-using System.Security.AccessControl;
 using Ea.Authentication.Configuration;
 using Ea.Data;
 using Ea.Data.Command;
 using Ea.Data.Graphic;
+using Ea.Data.Primitive;
 using Ea.Expressive;
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.IO;
+using System.Net;
+using System.Reflection;
+using System.Reflection.Metadata;
+using System.Security.AccessControl;
 
 namespace Ea.Authentication
 {
@@ -30,10 +34,12 @@ namespace Ea.Authentication
     {
         private IdentityBentitySpec bentitySpec;
         private IdentityHistoryBentitySpec historyBentitySpec;
-        private ConcurrentDictionary<Comb, ClassNullable<Identity>> identityCachePool;
+        private IdentityCache cache;
+
+        #region 获取已有会话
 
         /// <summary>
-        /// 获取会话
+        /// 获取已有会话
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="id"></param>
@@ -44,92 +50,61 @@ namespace Ea.Authentication
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckEmpty(nameof(id), id);
 
-            ClassNullable<Identity> nullableSession = identityCachePool.GetOrAdd(id, delegate { return LoadIdentity(runningContext, id); });
-            identity = nullableSession.Value;
-            if (identity != null)
+            if (cache.TryGet(id, out var identityAndSavingTime))
             {
                 // 记录最近活动时间
-                identity.ActiveTime = runningContext.StartingTime;
+                identity = identityAndSavingTime.Value.Identity;
+                identity.ActiveAt = runningContext.StartingTime;
+                cache.Save(identity, true, identityAndSavingTime.Value.SavingTime);
                 return true;
             }
-            return false;
-        }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        private ClassNullable<Identity> LoadIdentity(IRunningContext runningContext, Comb id)
-        {
+            // 从数据库加载
             Edata data;
             if (Inquiry.TryGet(runningContext, new DataKey(bentitySpec.Bentity.Entity.Sn, id), out data))
             {
-                DataKey loginableKey = data.GetDataKey(bentitySpec.LoginableBfield.EntitySicite);
-                string loginName = data.GetString(bentitySpec.LoginNameBfield.EntityFieldName);
-                DataKey userKey = data.GetDataKey(bentitySpec.UserBfield.EntityBicite);
-                DateTime loginAt = data.GetDateTime(bentitySpec.LoginAtBfield.EntityFieldName);
-                DateTime validTime = data.GetDateTime(bentitySpec.ValidTimeBfield.EntityFieldName);
-                return new ClassNullable<Identity>(new Identity(data.DataKey, loginableKey, loginName, userKey)
-                {
-                    LoginAt = loginAt,
-                    SavingAt = runningContext.StartingTime,
-                    ValidTime = validTime
-                });
+                identity = bentitySpec.Create(data);
+                // 记录最近活动时间
+                identity.ActiveAt = runningContext.StartingTime;
+                cache.Save(identity, true, GetCurrentSavingTime(runningContext));
+                return true;
             }
-            return new ClassNullable<Identity>(null);
-        }
-
-        #region 登录 - 根据用户及登录账号
-
-        /// <summary>
-        /// 根据用户及登录账号建立会话（即登录）
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="client"></param>
-        /// <param name="loginableId"></param>
-        /// <param name="loginName"></param>
-        /// <param name="userKey"></param>
-        /// <returns></returns>
-        public Identity CreateByLoginable(IRunningContext runningContext, IClient client, Comb loginableId, string loginName, DataKey userKey)
-        {
-            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
-            ArgumentValidation.CheckNull(nameof(client), client);
-            ArgumentValidation.CheckEmpty(nameof(loginableId), loginableId);
-
-            ProcessExistedIdentities(runningContext, client, loginableId);
-
-            Edata identityData = CreateIdentityData(runningContext, bentitySpec, client, userKey, loginableId, loginName);
-            EdataAddCommand.Execute(runningContext, identityData);
-
-            AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
-            Identity identity = new Identity(identityData.DataKey, new DataKey(bentitySpec.LoginableBfield.EntitySicite.TargetEntity.Sn, loginableId), loginName, userKey)
+            else
             {
-                LoginAt = runningContext.StartingTime,
-                ActiveTime = runningContext.StartingTime,
-                ValidTime = runningContext.StartingTime.AddMinutes(ac.SessionTimeout)
-            };
+                // 找不到时设置空数据，避免频繁查询增加数据库压力
+                // 空数据的特征是Loginable和User皆为空
+                data = bentitySpec.Bentity.CreateNew(runningContext, id);
+                identity = bentitySpec.Create(data);
+                // 记录最近活动时间
+                identity.ActiveAt = runningContext.StartingTime;
+                cache.Save(identity, false, DateTimeOffsetType.High.MaxValue);
+            }
 
-            return identityCachePool.GetOrAdd(identityData.Id, new ClassNullable<Identity>(identity)).Value;
+            return false;
         }
 
         #endregion
 
-        #region 确保已登录 - 根据客户端接口和登录账号标识建立会话
+        #region 根据登录账号登录，如果已登录（直接返回已有会话 或 先注销旧会话再登录）
 
         /// <summary>
-        /// 根据指定用户建立会话（即登录）
+        /// 根据登录账号登录，如果已登录（直接返回已有会话 或 先注销旧会话再登录）
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="client"></param>
         /// <param name="loginableId"></param>
+        /// <param name="client"></param>
+        /// <param name="appendixKey"></param>
+        /// <param name="forceNew">强制新登录（冲突时删除旧登录）</param>
+        /// <param name="ip"></param>
+        /// <param name="isLocal"></param>
         /// <returns></returns>
-        public Identity EnsureByLoginable(IRunningContext runningContext, IClient client, Comb loginableId)
+        public Identity Login(IRunningContext runningContext, Comb loginableId, IClient client, string appendixKey, bool isAuthenticated, bool forceNew, IPAddress ip, bool isLocal)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
-            ArgumentValidation.CheckNull(nameof(client), client);
             ArgumentValidation.CheckEmpty(nameof(loginableId), loginableId);
+            ArgumentValidation.CheckNull(nameof(client), client);
+
+            appendixKey ??= string.Empty;
 
             Edata loginableData;
             LoginableBentitySpec loginableBentitySpec = BentitySpec.Get<LoginableBentitySpec>(runningContext);
@@ -139,76 +114,138 @@ namespace Ea.Authentication
             }
             DataKey userKey = loginableData.GetDataKey(loginableBentitySpec.UserBfield.EntityBicite);
 
-            Edata identityData;
-            if (!TryGetIdentity(runningContext, client, loginableData.Id, out identityData))
+            Identity identity;
+
+            if (!forceNew)
             {
-                identityData = CreateIdentityData(runningContext, bentitySpec, client, userKey, loginableData.Id, loginableData.GetString(loginableBentitySpec.LoginNameBfield.EntityFieldName));
-                EdataAddCommand.Execute(runningContext, identityData);
+                // 不强制新登录时，尝试获取已有会话
+
+                // 尝试从缓存中获取
+                if (cache.TryGet(loginableData.DataKey, userKey, client.Key, appendixKey, out var identityAndSavingTime))
+                {
+                    identity = identityAndSavingTime.Value.Item1;
+                    identity.ActiveAt = runningContext.StartingTime;
+                    cache.Save(identity, true, identityAndSavingTime.Value.SavingTime);
+                    return identity;
+                }
+
+                // 尝试从数据库获取已有会话
+                List<Edata> exists = ListAll(runningContext, loginableId, userKey, client, appendixKey);
+                if (exists.Count > 0)
+                {
+                    identity = bentitySpec.Create(exists[0]);
+                    identity.ActiveAt = runningContext.StartingTime;
+                    cache.Save(identity, true, GetCurrentSavingTime(runningContext));
+                    return identity;
+                }
+            }
+            else
+            {
+                // 强制新登录前删除已有重复会话
+                LogoutExistedIdentities(runningContext, loginableId, userKey, client, appendixKey);
             }
 
+            // 登录
+            identity = new Identity(
+                new DataKey(bentitySpec.Bentity.Entity.Sn, Comb.NewComb()),
+                new DataKey(BentitySpec.Get<LoginableBentitySpec>(runningContext).Bentity.Entity.Sn, loginableId),
+                userKey,
+                client,
+                appendixKey,
+                isAuthenticated);
+            identity.ActiveAt = runningContext.StartingTime;
             AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
-            Identity identity = new Identity(identityData.DataKey, identityData.GetDataKey(bentitySpec.LoginableBfield.EntitySicite), identityData.GetString(bentitySpec.LoginNameBfield.EntityFieldName), userKey)
-            {
-                LoginAt = runningContext.StartingTime,
-                ActiveTime = runningContext.StartingTime,
-                ValidTime = runningContext.StartingTime.AddMinutes(ac.SessionTimeout)
-            };
+            identity.ValidTime = runningContext.StartingTime.AddMinutes(ac.SessionTimeout);
 
-            return identityCachePool.GetOrAdd(identityData.Id, new ClassNullable<Identity>(identity)).Value;
+            Edata identityData = bentitySpec.Create(runningContext,
+                identity,
+                loginableData.GetString(loginableBentitySpec.LoginNameBfield.EntityFieldName),
+                ip,
+                isLocal);
+            EdataAddCommand.Execute(runningContext, identityData);
+
+            cache.Save(identity, false, GetCurrentSavingTime(runningContext));
+
+            return identity;
         }
 
         #endregion
 
-        #region 登录 - 仅根据用户
+        #region 仅根据用户登录，如果已登录直接返回已有会话（注意本方法无需用户有登录账号，仅用于后台执行时模拟身份）
 
         /// <summary>
-        /// 根据指定用户建立会话（即登录）
+        /// 仅根据用户登录，如果已登录直接返回已有会话（注意本方法无需用户有登录账号，仅用于后台执行时模拟身份）
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="client"></param>
         /// <param name="userKey"></param>
+        /// <param name="client"></param>
+        /// <param name="appendixKey"></param>
         /// <returns></returns>
-        public Identity EnsureByUser(IRunningContext runningContext, IClient client, DataKey userKey)
+        public Identity LoginByUser(IRunningContext runningContext, DataKey userKey, IClient client, string appendixKey)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(client), client);
             ArgumentValidation.CheckEmpty(nameof(userKey), userKey);
 
-            Edata loginableData;
-            LoginableBentitySpec loginableBentitySpec = BentitySpec.Get<LoginableBentitySpec>(runningContext);
-            if (!loginableBentitySpec.TryGet(runningContext, userKey, out loginableData))
+            appendixKey ??= string.Empty;
+            Identity identity;
+
+            // 尝试从缓存中获取已有会话
+            if (cache.TryGet(DataKey.Empty, userKey, client.Key, appendixKey, out var identityAndSavingTime))
             {
-                throw new EaException("用户无登录账号，无法登录！");
+                identity = identityAndSavingTime.Value.Identity;
+                identity.ActiveAt = runningContext.StartingTime;
+                cache.Save(identity, true, identityAndSavingTime.Value.SavingTime);
+                return identity;
             }
 
-            ProcessExistedIdentities(runningContext, client, loginableData.Id);
+            // 尝试从数据库获取已有会话
+            List<Edata> exists = ListAll(runningContext, Comb.Empty, userKey, client, appendixKey);
+            if (exists.Count > 0)
+            {
+                identity = bentitySpec.Create(exists[0]);
+                cache.Save(identity, true, GetCurrentSavingTime(runningContext));
+                return identity;
+            }
 
-            Edata identityData = CreateIdentityData(runningContext, bentitySpec, client, userKey, loginableData.Id, loginableData.GetString(loginableBentitySpec.LoginNameBfield.EntityFieldName));
+            identity = new Identity(
+                            new DataKey(bentitySpec.Bentity.Entity.Sn, Comb.NewComb()),
+                            DataKey.Empty,
+                            userKey,
+                            client,
+                            appendixKey,
+                            true);
+            identity.ActiveAt = runningContext.StartingTime;
+            AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
+            identity.ValidTime = runningContext.StartingTime.AddMinutes(ac.SessionTimeout);
+
+            Edata identityData = bentitySpec.Create(runningContext,
+                identity,
+                string.Empty,
+                IPAddress.None,
+                false);
             EdataAddCommand.Execute(runningContext, identityData);
 
-            AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
-            Identity identity = new Identity(identityData.DataKey, identityData.GetDataKey(bentitySpec.LoginableBfield.EntitySicite), identityData.GetString(bentitySpec.LoginNameBfield.EntityFieldName), userKey)
-            {
-                LoginAt = runningContext.StartingTime,
-                ActiveTime = runningContext.StartingTime,
-                ValidTime = runningContext.StartingTime.AddMinutes(ac.SessionTimeout)
-            };
+            cache.Save(identity, false, GetCurrentSavingTime(runningContext));
 
-            return identityCachePool.GetOrAdd(identityData.Id, new ClassNullable<Identity>(identity)).Value;
+            return identity;
+
         }
 
         #endregion
 
-        #region 确保已登录 - 根据客户端接口和API密钥查找已有
+        #region 根据客户端接口和API密钥登录
 
         /// <summary>
-        /// 根据指定用户建立会话（即登录）
+        /// 根据客户端接口和API密钥登录
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="client"></param>
         /// <param name="apiKey"></param>
+        /// <param name="ip"></param>
+        /// <param name="isLocal"></param>
         /// <returns></returns>
-        public Identity EnsureByApiKey(IRunningContext runningContext, IClient client, Comb apiKey)
+        public Identity LoginByApiKey(IRunningContext runningContext, IClient client, Comb apiKey, IPAddress ip, bool isLocal)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(client), client);
@@ -222,129 +259,131 @@ namespace Ea.Authentication
             }
             DataKey userKey = loginableData.GetDataKey(loginableBentitySpec.UserBfield.EntityBicite);
 
-            Edata identityData;
-            if (!TryGetIdentity(runningContext, client, loginableData.Id, out identityData))
+            Identity identity;
+
+            if (cache.TryGet(loginableData.DataKey, userKey, client.Key, string.Empty, out var identityAndSavingTime))
             {
-                identityData = CreateIdentityData(runningContext, bentitySpec, client, userKey, loginableData.Id, loginableData.GetString(loginableBentitySpec.LoginNameBfield.EntityFieldName));
-                EdataAddCommand.Execute(runningContext, identityData);
+                identity = identityAndSavingTime.Value.Identity;
+                identity.ActiveAt = runningContext.StartingTime;
+                cache.Save(identity, true, identityAndSavingTime.Value.SavingTime);
+                return identity;
             }
 
-            AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
-            Identity identity = new Identity(identityData.DataKey, identityData.GetDataKey(bentitySpec.LoginableBfield.EntitySicite), identityData.GetString(bentitySpec.LoginNameBfield.EntityFieldName), userKey)
+            // 从数据库加载已有会话
+            Edata identityData;
+            List<Edata> identityDataList = ListAll(runningContext, loginableData.Id, userKey, client, string.Empty);
+            if (identityDataList.Count > 0)
             {
-                LoginAt = runningContext.StartingTime,
-                ActiveTime = runningContext.StartingTime,
-                ValidTime = runningContext.StartingTime.AddMinutes(ac.SessionTimeout)
-            };
+                identityData = identityDataList[0];
+                identity = bentitySpec.Create(identityData);
+                identity.ActiveAt = runningContext.StartingTime;
+                cache.Save(identity, true, GetCurrentSavingTime(runningContext));
+                return identity;
+            }
 
-            return identityCachePool.GetOrAdd(identityData.Id, new ClassNullable<Identity>(identity)).Value;
+            // 创建新会话
+            identity = new Identity(
+                                new DataKey(bentitySpec.Bentity.Entity.Sn, Comb.NewComb()),
+                                loginableData.DataKey,
+                                userKey,
+                                client,
+                                string.Empty,
+                                true);
+            identity.ActiveAt = runningContext.StartingTime;
+            AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
+            identity.ValidTime = runningContext.StartingTime.AddMinutes(ac.SessionTimeout);
+
+            identityData = bentitySpec.Create(runningContext,
+                identity,
+                loginableData.GetString(bentitySpec.LoginNameBfield.EntityFieldName),
+                ip,
+                isLocal);
+            EdataAddCommand.Execute(runningContext, identityData);
+
+            cache.Save(identity, false, GetCurrentSavingTime(runningContext));
+            return identity;
+        }
+
+        #endregion
+
+        #region 从数据库中获取已有会话
+
+        /// <summary>
+        /// 从数据库中获取已有会话（最多只有1个）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="loginableId"></param>
+        /// <param name="userKey"></param>
+        /// <param name="client"></param>
+        /// <param name="appendixKey"></param>
+        /// <returns></returns>
+        private List<Edata> ListAll(IRunningContext runningContext, Comb loginableId, DataKey userKey, IClient client, string appendixKey)
+        {
+            return runningContext.Actuator<IDao>()
+                .CreateCriteria(bentitySpec.EntityName)
+                .Add(VariableExpression.Eq(bentitySpec.LoginableBfield.EntitySicite.LocalIdFieldName, loginableId))
+                .Add(bentitySpec.UserBfield.CreateEqCondition(null, null, userKey))
+                .Add(VariableExpression.Eq(bentitySpec.ClientKeyBfield.EntityFieldName, client.Key))
+                .Add(VariableExpression.Eq(bentitySpec.AppendixKeyBfield.EntityFieldName, appendixKey ?? string.Empty))
+                .List();
         }
 
         #endregion
 
         /// <summary>
-        /// 获取已有会话
+        /// 注销已有重复会话
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="client"></param>
         /// <param name="loginableId"></param>
-        /// <param name="identityData"></param>
-        /// <returns></returns>
-        private bool TryGetIdentity(IRunningContext runningContext, IClient client, Comb loginableId, out Edata identityData)
-        {
-            if (AuthenticationConfiguration.GetCurrent(runningContext.Kernel).LoginableSpecialization.Items.TryGet(loginableId, out LoginableSpecializationItem specializationItem))
-            {
-                if (specializationItem.SessionSharing)
-                {
-                    // 允许重复登录时，不返回已有会话（即每次都新建会话）
-                    identityData = null;
-                    return false;
-                }
-            }
-
-            // 查询已有会话
-            ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(bentitySpec.EntityName)
-                .Add(VariableExpression.Eq(bentitySpec.LoginableBfield.EntitySicite.LocalIdFieldName, loginableId))
-                .Add(VariableExpression.Eq(bentitySpec.ClientKeyBfield.EntityFieldName, client.Key));
-            identityData = criteria.First();
-            return identityData != null;
-        }
-
-        /// <summary>
-        /// 注销已有会话（允许多次登录时跳过）
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="client"></param>
-        /// <param name="loginableId"></param>
-        private void ProcessExistedIdentities(IRunningContext runningContext, IClient client, Comb loginableId)
-        {
-            if (AuthenticationConfiguration.GetCurrent(runningContext.Kernel).LoginableSpecialization.Items.TryGet(loginableId, out LoginableSpecializationItem specializationItem))
-            {
-                if (specializationItem.SessionSharing)
-                {
-                    // 允许多次登录
-                    return;
-                }
-            }
-
-            // 注销已有会话
-            ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(bentitySpec.EntityName)
-                .Add(VariableExpression.Eq(bentitySpec.LoginableBfield.EntitySicite.LocalIdFieldName, loginableId))
-                .Add(VariableExpression.Eq(bentitySpec.ClientKeyBfield.EntityFieldName, client.Key));
-            foreach(Edata identityData in criteria.List())
-            {
-                DeleteImpl(runningContext, identityData, LogoutReason.SessionConflict, identityData.GetString(bentitySpec.IpBfield.EntityFieldName));
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        /// <param name="spec"></param>
-        /// <param name="client"></param>
         /// <param name="userKey"></param>
-        /// <param name="loginableId"></param>
-        /// <param name="loginName"></param>
-        /// <returns></returns>
-        private Edata CreateIdentityData(IRunningContext runningContext, IdentityBentitySpec spec, IClient client, DataKey userKey, Comb loginableId, string loginName)
+        /// <param name="client"></param>
+        /// <param name="appendixKey"></param>
+        private void LogoutExistedIdentities(IRunningContext runningContext, Comb loginableId, DataKey userKey, IClient client, string appendixKey)
         {
-            Edata data = spec.Bentity.CreateNew(runningContext);
-            data.SetDataKey(spec.UserBfield.EntityBicite, userKey);
-            data[spec.LoginableBfield.EntitySicite.LocalIdFieldName] = loginableId;
-            data[spec.LoginNameBfield.EntityFieldName] = loginName;
-            data[spec.ClientKeyBfield.EntityFieldName] = client.Key;
-            data[spec.IpBfield.EntityFieldName] = client.Ip.ToString();
-            data[spec.LoginAtBfield.EntityFieldName] = runningContext.StartingTime;
-            data[spec.ActiveAtBfield.EntityFieldName] = runningContext.StartingTime;
-            AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
-            data[spec.ValidTimeBfield.EntityFieldName] = runningContext.StartingTime.AddMinutes(ac.SessionTimeout);
-            return data;
+            foreach(Edata identityData in ListAll(runningContext, loginableId, userKey, client, appendixKey))
+            {
+                // 注销已有会话
+                AddHistoryAndDeleteImpl(runningContext, identityData, LogoutReason.SessionConflict, identityData.GetString(bentitySpec.IpBfield.EntityFieldName));
+                cache.Delete(identityData.Id);
+            }
         }
 
         /// <summary>
         /// 保存最近活动时间
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="identity"></param>
-        internal void SaveActiveAt(IRunningContext runningContext, Identity identity)
+        /// <param name="id"></param>
+        /// <param name="activeAt"></param>
+        internal void SaveActiveAt(IRunningContext runningContext, Comb id, DateTimeOffset activeAt)
         {
-            if (identity.SavingAt >= identity.ActiveTime)
-            {
-                // 活动时间已保存
-                return;
-            }
-
             Edata data;
-            if (!Inquiry.TryGet(runningContext, bentitySpec.EntityName, identity.Id, out data))
+            if (!Inquiry.TryGet(runningContext, bentitySpec.EntityName, id, out data))
             {
                 // 会话数据不存在
                 return;
             }
 
-            data[bentitySpec.ActiveAtBfield.EntityFieldName] = identity.ActiveTime;
+            data[bentitySpec.IsOfflineBfield.EntityFieldName] = false;
+            data[bentitySpec.ActiveAtBfield.EntityFieldName] = activeAt;
             EdataModifyCommand.Execute(runningContext, data);
-            identity.SavingAt = identity.ActiveTime;
+        }
+
+        /// <summary>
+        /// 保存离线状态
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="id"></param>
+        internal void SaveInactive(IRunningContext runningContext, Comb id)
+        {
+            Edata data;
+            if (!Inquiry.TryGet(runningContext, bentitySpec.EntityName, id, out data))
+            {
+                // 会话数据不存在
+                return;
+            }
+
+            data[bentitySpec.IsOfflineBfield.EntityFieldName] = true;
+            EdataModifyCommand.Execute(runningContext, data);
         }
 
         #region 注销会话
@@ -361,11 +400,12 @@ namespace Ea.Authentication
             Edata data;
             if (Inquiry.TryGet(runningContext, new DataKey(bentitySpec.Bentity.Entity.Sn, id), out data))
             {
-                DeleteImpl(runningContext, data, reason, reasonDetail);
+                AddHistoryAndDeleteImpl(runningContext, data, reason, reasonDetail);
+                cache.Delete(data.Id);
             }
             else
             {
-                identityCachePool.TryRemove(data.Id, out _);
+                cache.Delete(id);
             }
         }
 
@@ -376,7 +416,7 @@ namespace Ea.Authentication
         /// <param name="data"></param>
         /// <param name="reason"></param>
         /// <param name="reasonDetail"></param>
-        private void DeleteImpl(IRunningContext runningContext, Edata data, LogoutReason reason, String reasonDetail)
+        internal void AddHistoryAndDeleteImpl(IRunningContext runningContext, Edata data, LogoutReason reason, String reasonDetail)
         {
             string reasonString;
             if (string.IsNullOrEmpty(reasonDetail))
@@ -390,13 +430,19 @@ namespace Ea.Authentication
 
             Edata historyData = historyBentitySpec.Bentity.CreateNew(runningContext);
             historyData.SetId(data.Id);
-            historyData[historyBentitySpec.ClientKeyBfield.EntityFieldName] = data[bentitySpec.ClientKeyBfield.EntityFieldName];
+
+            historyData[historyBentitySpec.LoginableBfield.EntitySicite.LocalIdFieldName] = data[bentitySpec.LoginableBfield.EntitySicite.LocalIdFieldName];
             historyData[historyBentitySpec.UserBfield.EntityBicite.LocalIdFieldName] = data[bentitySpec.UserBfield.EntityBicite.LocalIdFieldName];
             historyData[historyBentitySpec.UserBfield.EntityBicite.LocalTargetFieldName] = data[bentitySpec.UserBfield.EntityBicite.LocalTargetFieldName];
-            historyData[historyBentitySpec.LoginableBfield.EntitySicite.LocalIdFieldName] = data[bentitySpec.LoginableBfield.EntitySicite.LocalIdFieldName];
+            historyData[historyBentitySpec.ClientKeyBfield.EntityFieldName] = data[bentitySpec.ClientKeyBfield.EntityFieldName];
+            historyData[historyBentitySpec.AppendixKeyBfield.EntityFieldName] = data[bentitySpec.AppendixKeyBfield.EntityFieldName];
+
+            historyData[historyBentitySpec.IsAuthenticatedBfield.EntityFieldName] = data[bentitySpec.IsAuthenticatedBfield.EntityFieldName];
+
             historyData[historyBentitySpec.LoginNameBfield.EntityFieldName] = data[bentitySpec.LoginNameBfield.EntityFieldName];
             historyData[historyBentitySpec.ReasonBfield.EntityFieldName] = reasonString;
             historyData[historyBentitySpec.IpBfield.EntityFieldName] = data[bentitySpec.IpBfield.EntityFieldName];
+            historyData[historyBentitySpec.IsLocalBfield.EntityFieldName] = data[bentitySpec.IsLocalBfield.EntityFieldName];
             historyData[historyBentitySpec.LoginAtBfield.EntityFieldName] = data[bentitySpec.LoginAtBfield.EntityFieldName];
             historyData[historyBentitySpec.ActiveAtBfield.EntityFieldName] = data[bentitySpec.ActiveAtBfield.EntityFieldName];
             historyData[historyBentitySpec.ValidTimeBfield.EntityFieldName] = data[bentitySpec.ValidTimeBfield.EntityFieldName];
@@ -409,19 +455,27 @@ namespace Ea.Authentication
                 EdataAddCommand.Execute(trc, historyData);
                 EdataDeleteCommand.Execute(trc, data.DataKey);
             });
-
-            identityCachePool.TryRemove(data.Id, out _);
         }
 
         #endregion
 
         /// <summary>
-        /// 
+        /// 获取缓存
         /// </summary>
         /// <returns></returns>
-        internal ConcurrentDictionary<Comb, ClassNullable<Identity>> GetCachePool()
+        internal IdentityCache GetCache()
         {
-            return identityCachePool;
+            return cache;
+        }
+
+        /// <summary>
+        /// 获取当前保存限时
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        private static DateTime GetCurrentSavingTime(IRunningContext runningContext)
+        {
+            return runningContext.StartingTime.AddSeconds(AuthenticationConfiguration.GetCurrent(runningContext.Kernel).SessionSaveIntervalSec);
         }
 
         /// <summary>
@@ -431,9 +485,29 @@ namespace Ea.Authentication
         protected override void OnStart(IRunningContext runningContext)
         {
             base.OnStart(runningContext);
+
             bentitySpec = BentitySpec.Get<IdentityBentitySpec>(runningContext);
             historyBentitySpec = BentitySpec.Get<IdentityHistoryBentitySpec>(runningContext);
-            identityCachePool = new ConcurrentDictionary<Comb, ClassNullable<Identity>>();
+
+            Kernel kernel = runningContext.Kernel;
+            ClientManager clientManager = ClientManager.GetInstance(kernel);
+            // 设计时缓存
+            try
+            {
+                cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, "Identity.ldb"));
+            }
+            catch (IOException)
+            {
+                // 文件被锁，改用另一个文件名，避开被锁的文件
+                try
+                {
+                    cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, $"Identity_{Environment.ProcessId}.ldb"));
+                }
+                catch (IOException)
+                {
+                    cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, $"Identity_{Environment.ProcessId}_{DateTimeUtil.GetTicksFromBirthday()}.ldb"));
+                }
+            }
         }
     }
 }

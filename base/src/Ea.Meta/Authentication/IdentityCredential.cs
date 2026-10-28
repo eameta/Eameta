@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -55,6 +55,15 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
+        public string ClientKey
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
         protected override AuthenticatingResult Authenticate(IRunningContext runningContext)
@@ -62,7 +71,7 @@ namespace Ea.Authentication
             Identity identity;
             if (runningContext.Service<IIdentityService>().TryGet(runningContext, Id, out identity))
             {
-                return AuthenticatingResult.CreateSuccess(identity.LoginableId, identity.LoginName, identity.UserKey);
+                return AuthenticatingResult.CreateSuccess(identity.LoginableId, identity.LoginName, identity.UserKey, ClientKey);
             }
 
             return AuthenticatingResult.CreateFailure(Resources.TypeRes_Ea_Authentication_IdentityCredential_NotFoundIdentity);

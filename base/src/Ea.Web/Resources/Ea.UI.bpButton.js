@@ -1,4 +1,4 @@
-﻿/*
+/*
  * 批处理按钮 Batch Processing Button
  */
 Ea.UI.bpButton = function (options) {
@@ -11,7 +11,7 @@ Ea.UI.bpButton = function (options) {
         Ea.api({
             url: options.createUrl,
             apiSuccess: function (data) {
-                // Ea.log(data);
+                // log.debug(data);
                 moveNext(data);
             }
         });
@@ -52,7 +52,7 @@ Ea.UI.bpButton = function (options) {
         // 内容
         var content = progress + text;
 
-        //Ea.log(content);
+        //log.debug(content);
         //button.attr('data-bs-content', content);
         var popoverId = button.attr('aria-describedby');
         $('#' + popoverId + ' .popover-body').html(content);

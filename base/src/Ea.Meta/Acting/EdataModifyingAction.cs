@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using Ea.Data;
 using Ea.Data.Command;
 using Ea.Expressive;
@@ -76,6 +77,7 @@ namespace Ea.Acting
                     each.VariableSources.Set(TargetDataItemResource.GlobalName, target);
                     each.Parameters.Set(TargetTotalCount.GlobalName, targets.Count);
                     each.Parameters.Set(TargetIndex.GlobalName, index);
+                    runningContext.EnsureDataIsland();
                     Filling.Fill(runningContext, each);
                 }
 

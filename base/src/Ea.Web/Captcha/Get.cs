@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -33,7 +33,7 @@ namespace Ea.Web.Captcha
         /// </summary>
         protected override void ProcessRequest()
         {
-            JsonDictionary input = ReadPostJsonInput<JsonDictionary>();
+            JsonObject input = ReadPostJsonInput<JsonObject>();
 
             CaptchaVO captchaVO = new CaptchaVO();
             captchaVO.setCaptchaType(input.GetValue<string>("captchaType"));
@@ -42,7 +42,7 @@ namespace Ea.Web.Captcha
             captchaVO.setBrowserInfo(GetRemoteId());
             ICaptchaProvider captchaProvider = CaptchaManager.GetInstance(RunningContext).GetProvider();
             ResponseModel responseModel = captchaProvider.get(RunningContext, captchaVO);
-            ReturnJson(BuildJson(responseModel).ToString());
+            ReturnJson(BuildJson(responseModel).ToJsonString());
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,7 +26,7 @@ namespace Ea.Web.Data.Island
     [GuidAttribute("ffd67403-8b96-4b66-bcc2-cb4b39523994")] //0374d6ff968b664bbcc2cb4b39523994
     public sealed class IslandEdataModify
     {
-        private JsonDictionary changes;
+        private JsonObject changes;
 
         /// <summary>
         /// 
@@ -70,9 +70,9 @@ namespace Ea.Web.Data.Island
         /// <summary>
         /// 
         /// </summary>
-        public JsonDictionary Changes
+        public JsonObject Changes
         {
-            get { return changes ?? (changes = new JsonDictionary()); }
+            get { return changes ?? (changes = new JsonObject()); }
             set { changes = value; }
         }
     }

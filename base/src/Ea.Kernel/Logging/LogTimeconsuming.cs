@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -201,13 +201,13 @@ namespace Ea.Logging
             {
                 JsonArray root = new JsonArray();
                 Stack<TimeconsumingItem> stack = new Stack<TimeconsumingItem>();
-                Stack<JsonDictionary> jsonStack = new Stack<JsonDictionary>();
-                jsonStack.Push(new JsonDictionary().Add("nodes", root));
+                Stack<JsonObject> jsonStack = new Stack<JsonObject>();
+                jsonStack.Push(new JsonObject().Add("nodes", root));
                 foreach (TimeconsumingItem item in itemList)
                 {
                     item.WriteTo(stack, jsonStack, start, 0);
                 }
-                return root.ToString();
+                return root.ToJsonString();
             }
             catch(Exception ex)
             {
@@ -226,12 +226,12 @@ namespace Ea.Logging
                 JsonArray root = new JsonArray();
                 if (lastPop == null)
                 {
-                    return root.ToString();
+                    return root.ToJsonString();
                 }
 
                 Stack<TimeconsumingItem> stack = new Stack<TimeconsumingItem>();
-                Stack<JsonDictionary> jsonStack = new Stack<JsonDictionary>();
-                jsonStack.Push(new JsonDictionary().Add("nodes", root));
+                Stack<JsonObject> jsonStack = new Stack<JsonObject>();
+                jsonStack.Push(new JsonObject().Add("nodes", root));
                 bool begin = false;
                 foreach (TimeconsumingItem item in itemList)
                 {
@@ -245,7 +245,7 @@ namespace Ea.Logging
                         item.WriteTo(stack, jsonStack, start, -lastPop.Level);
                     }
                 }
-                return root.ToString();
+                return root.ToJsonString();
             }
             catch (Exception ex)
             {

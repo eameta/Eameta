@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -78,27 +78,25 @@ namespace Ea.Web.Mold
         {
             base.PreRender();
 
-            JsonDictionary options = new JsonDictionary()
-                .Add("frameNamePrefix", MDI_PREFIX);
+            JsonObject options = new JsonObject()
+                .AddValue("frameNamePrefix", MDI_PREFIX);
 
             JavascriptBuilder jsBuilder = new JavascriptBuilder("window.").Append(ClientId).Append("=new Ea.Mdi.Center(")
-                .Append("new Ea.FrameManager()").Append(".registerForm('").Append(ClientId + "_").Append("')")
+                .Append("new Ea.FrameManager()")
                 .Comma(options)
                 .Append(");");
             Script.RegisterBeforeJs(jsBuilder.ToString());
+
+            if (((AbstractMdiControllerResponderExtension)ResponderExtension).ConfirmBeforeUnload)
+            {
+                Script.RegisterBeforeJs(@"window.addEventListener('beforeunload', (event) => {
+if (Ea.beforeUnload()){
+event.preventDefault();
+event.returnValue = '';
+}
+});");
+            }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="writer"></param>
-        protected override void Render(HtmlWriter writer)
-        {
-            base.Render(writer);
-            writer.AddAttribute(HtmlAttribute.Id, ClientId + "_");
-            writer.AddAttribute("method", "post");
-            writer.RenderBeginTag(HtmlTag.Form);
-            writer.RenderEndTag();
-        }
     }
 }

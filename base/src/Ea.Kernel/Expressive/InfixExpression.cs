@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,7 +15,7 @@ using System.Text;
 namespace Ea.Expressive
 {
     /// <summary>
-    /// ÖĞ×ºº¯Êı»ùÀà
+    /// ä¸­ç¼€å‡½æ•°åŸºç±»
     /// </summary>
     public abstract class InfixExpression : FunctionExpression
     {
@@ -33,7 +33,7 @@ namespace Ea.Expressive
         protected InfixExpression(params Expression[] children)
             : base(children)
         {
-            // ÖĞ×ºº¯Êı±ØĞëÓĞ×ó±í´ïÊ½
+            // ä¸­ç¼€å‡½æ•°å¿…é¡»æœ‰å·¦è¡¨è¾¾å¼
             if (children.Length == 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(children), "Infix function must has left arg.");
@@ -92,7 +92,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// ÊÇ·ñ´øÀ¨ºÅ
+        /// æ˜¯å¦å¸¦æ‹¬å·
         /// </summary>
         protected virtual bool HasBracket
         {
@@ -158,7 +158,7 @@ namespace Ea.Expressive
             {
                 if (first)
                 {
-                    // Ìø¹ıµÚÒ»¸ö
+                    // è·³è¿‡ç¬¬ä¸€ä¸ª
                     first = false;
                     continue;
                 }

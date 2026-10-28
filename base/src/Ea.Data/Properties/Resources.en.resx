@@ -1,0 +1,900 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Enum_Ea_Data_DatabaseType_MsSql" xml:space="preserve">
+    <value>SQL SERVER</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_MySql" xml:space="preserve">
+    <value>MySQL</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_OpenGauss" xml:space="preserve">
+    <value>OpenGauss</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_PostgreSql" xml:space="preserve">
+    <value>PostgreSQL</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_Sqlite" xml:space="preserve">
+    <value>SQLite</value>
+  </data>
+  <data name="Enum_Ea_Data_DatabaseType_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Ex_Ea_Data_ConfigurationSectionHandler_ConfigurationError" xml:space="preserve">
+    <value>The configuration file format is invalid; the Ea.Data configuration section could not be read correctly.</value>
+  </data>
+  <data name="Ex_Ea_Data_ConfigurationSectionHandler_NotFoundSection" xml:space="preserve">
+    <value>The data configuration section was not found in the configuration file.</value>
+  </data>
+  <data name="Ex_Ea_Data_DataIsland_NotFound" xml:space="preserve">
+    <value>No data with ID &quot;{0}&quot; was found on the data island.</value>
+  </data>
+  <data name="Ex_Ea_Data_Edata_EntityIsNull" xml:space="preserve">
+    <value>Data {0} is not yet bound to an entity model.</value>
+  </data>
+  <data name="Ex_Ea_Data_Edata_GetFieldValueFail" xml:space="preserve">
+    <value>An error occurred while getting the value of entity field {0} of the data.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_CommitFailed" xml:space="preserve">
+    <value>Failed to commit the database transaction.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_RollbackFailed" xml:space="preserve">
+    <value>Failed to roll back the database transaction.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_TransactionHasDisposed" xml:space="preserve">
+    <value>The action cannot be performed because the transaction has been recycled.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_AdoTransaction_TransactionIsNotBegun" xml:space="preserve">
+    <value>The action cannot be performed because the transaction has not been started.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_ConnectionNullException" xml:space="preserve">
+    <value>The database connection has not been set.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_DaoNotAssigned" xml:space="preserve">
+    <value>The query interface is not connected to a database, so the current operation cannot be performed.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_GenerateSourcePrefixOverflow" xml:space="preserve">
+    <value>The maximum number of loops ({0}) was exceeded while generating the automatic ID of the Join clause.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_JoinCriteriaIsNull" xml:space="preserve">
+    <value>The join clause with ID &quot;{0}&quot; has no corresponding entity retrieval interface.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_JoinKeyIsExisted" xml:space="preserve">
+    <value>A JOIN clause with ID &quot;{0}&quot; already exists.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaImpl_NotFoundCriteriaBySourcePrefix" xml:space="preserve">
+    <value>No data source with data source prefix &quot;{0}&quot; was found.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_CriteriaLoader_NeedShortDataItem" xml:space="preserve">
+    <value>Unable to assemble the SQL statement because entity table &quot;{0}&quot; has no required short data field.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_DaoFactoryImpl_CloseFail" xml:space="preserve">
+    <value>An error occurred while closing the database connection.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_DaoFactoryImpl_OpenFail" xml:space="preserve">
+    <value>An error occurred while opening the database connection.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_DaoImpl_RegisterTemporary_TableIsNotTemporary" xml:space="preserve">
+    <value>Table &quot;{0}&quot; is not a temporary table.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_BuildSqlStringOfUpdateFromFieldCountNotEqual" xml:space="preserve">
+    <value>The number of target fields for the batch update ({0}) does not match the number of fields provided by the query ({1}).</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_DeleteFailed" xml:space="preserve">
+    <value>An error occurred while deleting data &quot;{0}&quot;.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_NotSupportDeleteFromStatement1" xml:space="preserve">
+    <value>Databases of type {0} do not support the DELETE...FROM... form of SQL syntax.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_EntityPersister_NotSupportUpdateFromStatement" xml:space="preserve">
+    <value>Databases of type {0} do not support the UPDATE...FROM... form of SQL syntax.</value>
+  </data>
+  <data name="Ex_Ea_Data_Engine_SelectList_NotFoundByAlias" xml:space="preserve">
+    <value>No query select-list expression item with alias &quot;{0}&quot; was found.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityConfigurator_NotFoundByName" xml:space="preserve">
+    <value>No entity table with name &quot;{0}&quot; was found.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityConfigurator_NotFoundBySn" xml:space="preserve">
+    <value>No entity table with number &quot;{0}&quot; was found.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityConfigurator_SnDuplicated" xml:space="preserve">
+    <value>The sequence number {1} of entity table &quot;{0}&quot; duplicates that of entity table &quot;{2}&quot;.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityField_FailToRegularValue" xml:space="preserve">
+    <value>An error occurred while performing the {2} rule action on field {1} of entity table {0}.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItemCollection_AddFailed" xml:space="preserve">
+    <value>An error occurred while adding entity item {2} to the {1} collection of entity table {0}.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItemCollection_KeyExisted" xml:space="preserve">
+    <value>An error occurred while adding entity item {2} to the {1} collection of entity table {0} because an entity item named {3} already exists and duplicates are not allowed.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItemCollection_KeyNotFound" xml:space="preserve">
+    <value>No entity item named {2} was found in the {1} collection of entity table {0}.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityItem_NameEmpty" xml:space="preserve">
+    <value>The data format of the {0} entity item is invalid; the entity item name cannot be empty.</value>
+  </data>
+  <data name="Ex_Ea_Data_Entity_FailOnInitializing" xml:space="preserve">
+    <value>An error occurred while initializing entity table &quot;{0}&quot;.</value>
+  </data>
+  <data name="Ex_Ea_Data_Entity_InvalidName" xml:space="preserve">
+    <value>The entity table name &quot;{0}&quot; does not conform to the naming convention.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_AbstractExpressionSqlAdapter_GetDataType_Error" xml:space="preserve">
+    <value>An error occurred while getting the data type of expression &quot;{0}&quot;.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_AbstractExpressionSqlAdapter_GetTypedValues_Error" xml:space="preserve">
+    <value>An error occurred while getting the parameters of the database SQL statement for expression &quot;{0}&quot;.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_AbstractExpressionSqlAdapter_ToSqlString_Error" xml:space="preserve">
+    <value>An error occurred while converting expression &quot;{0}&quot; to a database SQL statement.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_EntityVariable_SourceNotExisted" xml:space="preserve">
+    <value>Data source &quot;{0}&quot; does not exist.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_NotInitialized" xml:space="preserve">
+    <value>The relation segment has not been initialized.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_RequireOwnerEntityName" xml:space="preserve">
+    <value>A negative association must specify the owning entity of the relation.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_SyntaxException" xml:space="preserve">
+    <value>The relation segment &quot;{0}&quot; contains a syntax error.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSegment_SyntaxExceptionMessage" xml:space="preserve">
+    <value>The relation segment &quot;{0}&quot; contains a syntax error: {1}</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_JoinSequence_TrimFailed" xml:space="preserve">
+    <value>The current relation sequence is empty, so no more relation segments can be removed.</value>
+  </data>
+  <data name="Ex_Ea_Data_Expressive_VariableName_InvalidFormat" xml:space="preserve">
+    <value>The variable &quot;{0}&quot; has an invalid format.</value>
+  </data>
+  <data name="Ex_Ea_Data_Primitive_AbstractDataTypeSqlAdapter_NullSafeGetFail" xml:space="preserve">
+    <value>An error occurred while reading the value of type {0} at index {1}.</value>
+  </data>
+  <data name="Ex_Ea_Data_SchemaUtil_ExecuteSqlStrings_Error" xml:space="preserve">
+    <value>An error occurred while executing the following SQL statement:
+{0}</value>
+  </data>
+  <data name="Ex_Ea_Data_Schema_SchemaDatabaseDifference_ExecuteSqlStrings_Error" xml:space="preserve">
+    <value>An error occurred while executing the following SQL statement:
+{0}</value>
+  </data>
+  <data name="Ex_Ea_Data_SqlCommand_SqlStringBuilder_FragmetNotSupport" xml:space="preserve">
+    <value>Statement fragments of type &quot;{0}&quot; are not supported.</value>
+  </data>
+  <data name="Property_Ea_Data_DataConfiguration_EnableLog" xml:space="preserve">
+    <value>Enable SQL Log</value>
+  </data>
+  <data name="Property_Ea_Data_DataConfiguration_LogThresholdMilliseconds" xml:space="preserve">
+    <value>SQL Log Threshold (ms)</value>
+  </data>
+  <data name="Property_Ea_Data_DataConfigurationSection_SkipSchemaSynchronization" xml:space="preserve">
+    <value>Skip Data Schema Synchronization</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_CommandTimeout" xml:space="preserve">
+    <value>Command Timeout (seconds)</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_ConnectionTimeout" xml:space="preserve">
+    <value>Connection Timeout (seconds)</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_DatabaseType" xml:space="preserve">
+    <value>Database Type</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Others" xml:space="preserve">
+    <value>Additional Content</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Property_Ea_Data_Driver_AbstractConnectionString_UserId" xml:space="preserve">
+    <value>User Name</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBiciteItem_TargetEntityName" xml:space="preserve">
+    <value>Referenced Target Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_Items" xml:space="preserve">
+    <value>Referenced Target Set</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_LocalIdFieldName" xml:space="preserve">
+    <value>Referencing ID Field</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_LocalTargetFieldName" xml:space="preserve">
+    <value>Referenced Target Field</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_TargetTags" xml:space="preserve">
+    <value>Target Tags</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildEntity" xml:space="preserve">
+    <value>Child Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildEntityName" xml:space="preserve">
+    <value>Child Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildSicite" xml:space="preserve">
+    <value>Child Table Reference Field</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildSiciteName" xml:space="preserve">
+    <value>Child Table Reference Field</value>
+  </data>
+  <data name="Property_Ea_Data_EntityCite_SkipCitingCheck" xml:space="preserve">
+    <value>Skip Reference Check</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Expression" xml:space="preserve">
+    <value>Expression</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Name" xml:space="preserve">
+    <value>Field Name</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Rounding" xml:space="preserve">
+    <value>Decimal Rounding</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Unique" xml:space="preserve">
+    <value>Unique Constraint</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueCheckedAt" xml:space="preserve">
+    <value>Constraint Check Time</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueException" xml:space="preserve">
+    <value>Constraint Exception</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueIsChecked" xml:space="preserve">
+    <value>Constraint Check</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniqueIsCreated" xml:space="preserve">
+    <value>Constraint Created</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniquePartners" xml:space="preserve">
+    <value>Unique Constraint Members</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_CheckAt" xml:space="preserve">
+    <value>Check Time</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_EntityName" xml:space="preserve">
+    <value>Owning Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Fields" xml:space="preserve">
+    <value>Index Field Set</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Includes" xml:space="preserve">
+    <value>Included Field Set</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_IsChecked" xml:space="preserve">
+    <value>Checked</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Timeconsuming" xml:space="preserve">
+    <value>Time Consumed</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIntCite_TargetEntityName" xml:space="preserve">
+    <value>Referenced Target Dictionary Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntitySicite_LocalIdFieldName" xml:space="preserve">
+    <value>Referencing ID Field</value>
+  </data>
+  <data name="Property_Ea_Data_EntitySicite_TargetEntityName" xml:space="preserve">
+    <value>Referenced Target Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_MaxLevel" xml:space="preserve">
+    <value>Max Levels</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_Spread" xml:space="preserve">
+    <value>Generate Relation Spread Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_TreecodeSectionSize" xml:space="preserve">
+    <value>Bits per Level Code</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_DefaultOrders" xml:space="preserve">
+    <value>Default Order</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IdField" xml:space="preserve">
+    <value>Primary Key Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IdFieldName" xml:space="preserve">
+    <value>Primary Key Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberField" xml:space="preserve">
+    <value>Running Number Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberFieldName" xml:space="preserve">
+    <value>Running Number Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberRecycling" xml:space="preserve">
+    <value>Running Number Recycling</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberRecycling_" xml:space="preserve">
+    <value>Running number recycling frequently queries the database; it is not recommended for tables with a large amount of data.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Sn" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Tags" xml:space="preserve">
+    <value>Owning Tags</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_TokenField" xml:space="preserve">
+    <value>Token Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_TokenFieldName" xml:space="preserve">
+    <value>Token Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryCondition" xml:space="preserve">
+    <value>View Primary Table Condition</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryEntityName" xml:space="preserve">
+    <value>View Primary Table</value>
+  </data>
+  <data name="Property_Ea_Data_Expressive_EntityJoin_JoinPrefix" xml:space="preserve">
+    <value>Relation</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_IsNullExpression" xml:space="preserve">
+    <value>**IsNull**(*argument*)
+
+Determines whether *argument* is *null*; it can be used for evaluation or in SQL queries.
+Return value: *Boolean*
+- argument *expression* the value to be tested</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Entity_DataItemResource" xml:space="preserve">
+    <value>Current Table</value>
+  </data>
+  <data name="Type_Ea_Data_DataConfiguration" xml:space="preserve">
+    <value>Data Layer Configuration</value>
+  </data>
+  <data name="Type_Ea_Data_DataConfigurationSection" xml:space="preserve">
+    <value>Database Connection Configuration</value>
+  </data>
+  <data name="Type_Ea_Data_DataStatus" xml:space="preserve">
+    <value>Data Status</value>
+  </data>
+  <data name="Type_Ea_Data_Edata" xml:space="preserve">
+    <value>Table Data</value>
+  </data>
+  <data name="Type_Ea_Data_EdataTable" xml:space="preserve">
+    <value>Table Data Table</value>
+  </data>
+  <data name="Type_Ea_Data_Entity" xml:space="preserve">
+    <value>Entity</value>
+  </data>
+  <data name="Type_Ea_Data_EntityIndex" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_EntityJoin" xml:space="preserve">
+    <value>Table Join</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_EntityJoins" xml:space="preserve">
+    <value>Table Joins</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_IEntityJoinsService" xml:space="preserve">
+    <value>Table Join Service</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_IsNullExpression" xml:space="preserve">
+    <value>Is Null</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_JoinSequence" xml:space="preserve">
+    <value>Join Relation</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_LikeExpression" xml:space="preserve">
+    <value>Fuzzy Match</value>
+  </data>
+  <data name="Type_Ea_Data_IEntityIndexService" xml:space="preserve">
+    <value>Index Service</value>
+  </data>
+  <data name="Type_Ea_Data_IEntityService" xml:space="preserve">
+    <value>Entity Service</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdFieldName" xml:space="preserve">
+    <value>Integer Key Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdEmpty" xml:space="preserve">
+    <value>Integer Key Empty Value</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdLowerLimit" xml:space="preserve">
+    <value>Integer Key Lower Limit</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdUpperLimit" xml:space="preserve">
+    <value>Integer Key Upper Limit</value>
+  </data>
+  <data name="Type_Ea_Data_EntitySicite" xml:space="preserve">
+    <value>Referenced Single Table</value>
+  </data>
+  <data name="Type_Ea_Data_EntityBicite" xml:space="preserve">
+    <value>Referenced Multiple Table</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_FilterSicite" xml:space="preserve">
+    <value>Filter Item</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IsConstant" xml:space="preserve">
+    <value>Read-only Constant</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ConstantIgnoreFieldNames" xml:space="preserve">
+    <value>Read-only Exception Fields</value>
+  </data>
+  <data name="Type_Ea_Data_EntityTag" xml:space="preserve">
+    <value>Table Tag</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_LocalName" xml:space="preserve">
+    <value>Internal Name</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_Parent" xml:space="preserve">
+    <value>Parent Tag</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBiciteItem_FromTag" xml:space="preserve">
+    <value>From Tag</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_ForceMultiple" xml:space="preserve">
+    <value>Multi-line Input</value>
+  </data>
+  <data name="Type_Ea_Data_IEntityTagService" xml:space="preserve">
+    <value>Entity Tag Service</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_IsAuto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Type_Ea_Data_EntityChild" xml:space="preserve">
+    <value>Child Entity</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_PhysicalName" xml:space="preserve">
+    <value>Actual Name</value>
+  </data>
+  <data name="Type_Ea_Data_TableInfo" xml:space="preserve">
+    <value>Table Information</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_Name" xml:space="preserve">
+    <value>Table Name</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_RowCount" xml:space="preserve">
+    <value>Row Count</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_TotalSpace" xml:space="preserve">
+    <value>Total Space</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_UsedSpace" xml:space="preserve">
+    <value>Used Space</value>
+  </data>
+  <data name="Property_Ea_Data_TableInfo_UnusedSpace" xml:space="preserve">
+    <value>Unused Space</value>
+  </data>
+  <data name="Type_Ea_Data_EdataTree" xml:space="preserve">
+    <value>Table Data Tree</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_AvgExpression" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_AvgExpression" xml:space="preserve">
+    <value>**Avg**(*argument*)
+
+Computes the average of a set of data (aggregation), returning the average of the specified expression value across all records.
+- Return value: *Decimal* the average obtained by aggregation
+- argument *expression* the expression to be averaged</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_ConditionalJoinExpression" xml:space="preserve">
+    <value>Conditional Join</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_ConditionalJoinExpression" xml:space="preserve">
+    <value>**ConditionalJoin**(*joinPrefix*, *joinCondition*, *condition*)
+
+Conditional join: a join with supplementary conditions in addition to the regular join conditions, plus a Where condition for the clause. This expression does not support runtime evaluation and is used only in queries.
+- Return value: *Boolean* the join condition result (only for queries; not evaluated)
+- joinPrefix *text* join prefix
+- joinCondition *expression* supplementary join condition
+- condition *expression* Where condition</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_CountExpression" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_CountExpression" xml:space="preserve">
+    <value>**Count**
+
+Counts a set of data (aggregation), returning the total number of records.
+- Return value: *integer* the number of records obtained by aggregation</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_MaxExpression" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_MaxExpression" xml:space="preserve">
+    <value>**Max**(*argument*)
+
+Computes the maximum of a set of data (aggregation), returning the maximum of the specified expression value across all records.
+- Return value: *any value* the maximum obtained by aggregation (the same type as the argument)
+- argument *expression* the expression to be maximized</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_MinExpression" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_MinExpression" xml:space="preserve">
+    <value>**Min**(*argument*)
+
+Computes the minimum of a set of data (aggregation), returning the minimum of the specified expression value across all records.
+- Return value: *any value* the minimum obtained by aggregation (the same type as the argument)
+- argument *expression* the expression to be minimized</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_SumExpression" xml:space="preserve">
+    <value>Sum</value>
+  </data>
+  <data name="TypeDetail_Ea_Data_Expressive_SumExpression" xml:space="preserve">
+    <value>**Sum**(*argument*)
+
+Computes the sum of a set of data (aggregation), returning the sum of the specified expression value across all records.
+- Return value: *Decimal* the sum obtained by aggregation
+- argument *expression* the expression to be summed</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_DataLoad" xml:space="preserve">
+    <value>Load Data by Default</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_OrdinalFieldName" xml:space="preserve">
+    <value>Order Field</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_OrdinalField" xml:space="preserve">
+    <value>Order Field</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTagManager_NotFoundByName" xml:space="preserve">
+    <value>No table tag with name &quot;{0}&quot; was found.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_Entity_Schema" xml:space="preserve">
+    <value>Entity: the table unit of platform metadata; one entity maps to one table or view in the database.
+The fields collection defines the columns; citations (Sicites/Bicites/IntCites), children, tree settings and indexes hang off the entity.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdFieldName_Schema" xml:space="preserve">
+    <value>Name of the integer primary key field, used by tables that need a compact integer key; do not configure it together with IdFieldName.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdEmpty_Schema" xml:space="preserve">
+    <value>Empty value of the integer primary key; defaults to 0, which means no empty value is allowed.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdLowerLimit_Schema" xml:space="preserve">
+    <value>Lower bound of the integer key, that is the first value used when integer keys are allocated.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntIdUpperLimit_Schema" xml:space="preserve">
+    <value>Upper bound of the integer key; keys are no longer allocated beyond it, which keeps the range bounded.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_TokenFieldName_Schema" xml:space="preserve">
+    <value>Name of the token field (the field reflecting the data version); together with IsUpdatingWithCheckVersion it is used for concurrency checks on update.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberFieldName_Schema" xml:space="preserve">
+    <value>Name of the running number field; it carries the automatically increasing running number and the platform keeps the maximum.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_RunningNumberRecycling_Schema" xml:space="preserve">
+    <value>Omitted means false. When true the running number is released as the running context ends and queried again next time; this queries the database frequently, so it is not recommended for large tables.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IsConstant_Schema" xml:space="preserve">
+    <value>Omitted means false. When true the table is treated as read-only constant data: the data cannot be edited and is exported together with the metadata.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ConstantIgnoreFieldNames_Schema" xml:space="preserve">
+    <value>Field names excluded from the constant data: their values are empty when the constant data is exported.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_EnableLogger_Schema" xml:space="preserve">
+    <value>Whether data changes of this table are written to the change log; omitted means they are not logged.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Type_Schema" xml:space="preserve">
+    <value>Entity type, whose values come from EntityType; it decides whether the entity is a physical table or a view and whether it may own citations and children.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Tags_Schema" xml:space="preserve">
+    <value>Tags this entity belongs to, referenced by EntityTag name.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_DefaultOrders_Schema" xml:space="preserve">
+    <value>Default ordering applied when a query specifies no ordering of its own.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Fields_Schema" xml:space="preserve">
+    <value>The field collection: the column definitions this entity has in the database.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Sicites_Schema" xml:space="preserve">
+    <value>Single citations (many-to-one or one-to-one).</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Bicites_Schema" xml:space="preserve">
+    <value>Multiple citations (one-to-many).</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IntCites_Schema" xml:space="preserve">
+    <value>Integer-key citations, typically pointing at dictionary tables.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Children_Schema" xml:space="preserve">
+    <value>Child entities that belong to this entity.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Tree_Schema" xml:space="preserve">
+    <value>Tree settings used when this entity works as a tree table.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_Writable_Schema" xml:space="preserve">
+    <value>Omitted means false. When false the table is read-only and the platform never writes data into it.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryEntityName_Schema" xml:space="preserve">
+    <value>Name of the view primary entity; view data is expanded along the one-to-many relation of that entity.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ViewPrimaryCondition_Schema" xml:space="preserve">
+    <value>Condition expression on the view primary entity, used to filter the view source data.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ShortKey_Schema" xml:space="preserve">
+    <value>Short key: an alias exposed to AI that hides the real table name. A missing short key means the table was generated automatically and can be ignored; Id is too long and Sn would expose how many tables exist.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityItem_Schema" xml:space="preserve">
+    <value>Entity item: the common base of the members an entity owns; it supplies the shared name (Name) and owning entity (Parent).</value>
+  </data>
+  <data name="Property_Ea_Data_EntityItem_Name_Schema" xml:space="preserve">
+    <value>Name: must be unique inside the parent; for an entity field the name is also the database column name.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityField_Schema" xml:space="preserve">
+    <value>Entity field: DataType decides the database column type of this field and Nullable decides whether the column may be null (NOT NULL).
+The field name (Name) together with the owning entity decides the column name; names must be unique inside one entity.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_DataType_Schema" xml:space="preserve">
+    <value>Data type of the field; the platform writes the literal with DataType.ToString, for example Comb, String(50), Decimal(19,2), DateTime(High). The types available on this site are: {0}.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Nullable_Schema" xml:space="preserve">
+    <value>Omitted means false. When false the column is NOT NULL.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_InitialValue_Schema" xml:space="preserve">
+    <value>Omitted means an empty string: the column has no initial value.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Unique_Schema" xml:space="preserve">
+    <value>Omitted means false. When false the field takes part in no unique constraint; combined with UniquePartners it can form a composite unique key.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_UniquePartners_Schema" xml:space="preserve">
+    <value>Additional field names of the unique constraint; together with Unique they form a composite unique key.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_IsUpdatingWithOffset_Schema" xml:space="preserve">
+    <value>Omitted means false. When true updates accumulate by offset; only meaningful for numeric fields.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_IsUpdatingWithCheckVersion_Schema" xml:space="preserve">
+    <value>Omitted means false. When true updates check the data version: the version field when there is one, otherwise the old data.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_IsTrim_Schema" xml:space="preserve">
+    <value>Omitted means true: leading and trailing blanks are trimmed; only applies to short text.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_CharInputFilterType_Schema" xml:space="preserve">
+    <value>Type name of the character filter, which selects how invalid characters are filtered for this field; empty uses the default filter of short strings.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Rounding_Schema" xml:space="preserve">
+    <value>Decimal rounding mode; empty falls back to the global setting (Global.DecimalRounding) and finally to the platform default of banker's rounding.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_ForceMultiple_Schema" xml:space="preserve">
+    <value>Omitted means false. When true even short text supports multi-line input; long data supports it by default.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_LinkedFieldName_Schema" xml:space="preserve">
+    <value>Name of the entity field kept in sync: this field is written together with the linked field.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_ShortKey_Schema" xml:space="preserve">
+    <value>Short key: an alias exposed to AI that hides the real column name.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityField_Expression_Schema" xml:space="preserve">
+    <value>Expression: the field value is computed by an expression, as commonly seen for view fields.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityIndex_Schema" xml:space="preserve">
+    <value>Entity index: builds an index on the physical table of the entity; both the key fields and the included columns are referenced by entity field name.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_EntityName_Schema" xml:space="preserve">
+    <value>Name of the owning entity; the index is built on that entity's physical table.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Fields_Schema" xml:space="preserve">
+    <value>Index key fields, each referenced by entity field name.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIndex_Includes_Schema" xml:space="preserve">
+    <value>Included (non-key) column names, referenced by entity field name.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityTree_Schema" xml:space="preserve">
+    <value>Tree settings: uses the entity as a tree table; the tree code, the level and the child count are all stored in entity fields.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_ParentSiciteName_Schema" xml:space="preserve">
+    <value>Name of the parent single citation: the citation inside this entity that points at the parent node.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_TreecodeFieldName_Schema" xml:space="preserve">
+    <value>Name of the tree code field: the entity field carrying the hierarchical code.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_ChildCountFieldName_Schema" xml:space="preserve">
+    <value>Name of the child count field: the entity field carrying the number of direct children.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_LevelFieldName_Schema" xml:space="preserve">
+    <value>Name of the level field: the entity field carrying the level number of the node.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_MaxLevel_Schema" xml:space="preserve">
+    <value>Maximum number of levels; the tree is not extended beyond it.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_TreecodeSectionSize_Schema" xml:space="preserve">
+    <value>Number of bits per level in the tree code; the code is split by level.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_Spread_Schema" xml:space="preserve">
+    <value>Omitted means false. When true the tree data is spread into the extension entity named by SpreadEntityName.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_SpreadId_Schema" xml:space="preserve">
+    <value>Identifier of the entity that receives the spread data.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_SpreadEntityName_Schema" xml:space="preserve">
+    <value>Name of the entity that receives the spread tree data.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTree_FilterSiciteName_Schema" xml:space="preserve">
+    <value>Filter single citation: the tree only shows the nodes selected by this citation.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityTag_Schema" xml:space="preserve">
+    <value>Entity tag: a hierarchical tag used to classify entities; entities reference tags by name through their Tags property.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_LocalName_Schema" xml:space="preserve">
+    <value>Local name: the culture specific name paired with the display name.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_Parent_Schema" xml:space="preserve">
+    <value>Name of the parent tag, which forms the tag tree; empty for a root tag.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityTag_ShortKey_Schema" xml:space="preserve">
+    <value>Short key: an alias exposed to AI that hides the tag identifier.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityChild_Schema" xml:space="preserve">
+    <value>Child entity: the subordinate relation between a host entity and a child entity; child data is loaded and edited together with the host.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildEntityName_Schema" xml:space="preserve">
+    <value>Name of the child entity this relation points at.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_ChildSiciteName_Schema" xml:space="preserve">
+    <value>Name of the child citation used to join the host entity to the child entity.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_DataLoad_Schema" xml:space="preserve">
+    <value>Omitted means false. When true the child data is not loaded as a whole: the child is not edited inline and data is queried on demand, which avoids handling a large child table in memory.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityChild_OrdinalFieldName_Schema" xml:space="preserve">
+    <value>Name of the ordinal field: the child entity field carrying the ordinal, decimal(30,15) recommended. Ordinals start at 1 and ascend; inserting or moving a row may take the mean of the neighbouring ordinals, so the field has to support decimals.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityCite_Schema" xml:space="preserve">
+    <value>Entity citation: the join between a host entity and a target entity, covering single, multiple and integer-key citations.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityCite_SkipCitingCheck_Schema" xml:space="preserve">
+    <value>Omitted means false. When true the citation check is skipped: deleting target data performs no reference check for this citation.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityIdCite_Schema" xml:space="preserve">
+    <value>Id citation: a citation that joins the target entity by identifier (Id).</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIdCite_LocalIdFieldName_Schema" xml:space="preserve">
+    <value>Name of the local id field: the host entity field carrying the target identifier.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntitySicite_Schema" xml:space="preserve">
+    <value>Single citation: one host row maps to one target row, that is many-to-one or one-to-one.</value>
+  </data>
+  <data name="Property_Ea_Data_EntitySicite_TargetEntityName_Schema" xml:space="preserve">
+    <value>Name of the target entity this citation points at.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityBicite_Schema" xml:space="preserve">
+    <value>Multiple citation: one host row maps to many target rows through the citation items (Items).</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_Items_Schema" xml:space="preserve">
+    <value>Citation items: each item pairs a local target field with a field of the target entity.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_LocalTargetFieldName_Schema" xml:space="preserve">
+    <value>Name of the local target field: the host entity field that takes part in this citation.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityBicite_TargetTags_Schema" xml:space="preserve">
+    <value>Target tags: restricts the target rows of this citation by tag.</value>
+  </data>
+  <data name="TypeRes_Ea_Data_EntityIntCite_Schema" xml:space="preserve">
+    <value>Integer-key citation: joins the target entity by an integer key, typically a dictionary table.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIntCite_LocalIdFieldName_Schema" xml:space="preserve">
+    <value>Name of the local id field: the host entity field carrying the target integer key.</value>
+  </data>
+  <data name="Property_Ea_Data_EntityIntCite_TargetEntityName_Schema" xml:space="preserve">
+    <value>Name of the target entity: the dictionary entity this citation points at.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_IdFieldName_Schema" xml:space="preserve">
+    <value>Name of the primary key field, taken from this entity's fields; it may be empty for views or read-only tables, in which case the platform assigns no key automatically.</value>
+  </data>
+</root>

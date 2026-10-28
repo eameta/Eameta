@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,6 +21,7 @@ namespace Ea.Web.UI
     public abstract class AbstractPropertySelect<TData, TValue> : AbstractHtmlSelect<TValue>
     {
         private bool initialValueAssigned;
+        private bool initialValuesAssigned;
 
         /// <summary>
         /// 
@@ -102,6 +103,43 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
+        public override TValue[] InitialValues
+        {
+            get
+            {
+                EnsureInitialValues();
+                return base.InitialValues;
+            }
+            set => base.InitialValues = value;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void EnsureInitialValues()
+        {
+            if (initialValuesAssigned)
+            {
+                return;
+            }
+
+            // 初始化中时，需要的数据不一定存在
+            if (DataContextIsInitializing)
+            {
+                if (!DataContext.Contains<TData>(DataName))
+                {
+                    return;
+                }
+            }
+
+            TData target = GetData();
+            InitialValues = Eval.Do<TValue[]>(Kernel, target, PropertyName);
+            initialValuesAssigned = true;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <returns></returns>
         protected TData GetData()
         {
@@ -116,14 +154,28 @@ namespace Ea.Web.UI
         /// <param name="prodromal"></param>
         protected override void CollectControl(bool prodromal)
         {
-            TValue value;
-            if (!TryGetPostBackValue(out value))
+            if (Multiple)
             {
-                return;
-            }
+                TValue[] value;
+                if (!TryGetPostBackValue(out value))
+                {
+                    return;
+                }
 
-            TData target = DataContext.Get<TData>(DataName);
-            Eval.SetProperty(Kernel, target, PropertyName, value);
+                TData target = DataContext.Get<TData>(DataName);
+                Eval.SetProperty(Kernel, target, PropertyName, value);
+            }
+            else
+            {
+                TValue value;
+                if (!TryGetPostBackValue(out value))
+                {
+                    return;
+                }
+
+                TData target = DataContext.Get<TData>(DataName);
+                Eval.SetProperty(Kernel, target, PropertyName, value);
+            }
         }
 
         #endregion

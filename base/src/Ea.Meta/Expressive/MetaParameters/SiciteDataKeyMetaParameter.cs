@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -102,6 +102,22 @@ namespace Ea.Expressive.MetaParameters
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public override string GetDefaultValueDisplayText(IRunningContext runningContext)
+        {
+            object value = GetDefaultValue(runningContext);
+            if (value == null)
+            {
+                return null;
+            }
+
+            return GetValueDisplayText(runningContext, (DataKey)value);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
         /// <param name="expressionContext"></param>
         /// <returns></returns>
         public override string GetValueDisplayText(IRunningContext runningContext, ExpressionContext expressionContext)
@@ -111,14 +127,24 @@ namespace Ea.Expressive.MetaParameters
             {
                 return null;
             }
-            
-            DataKey typedValue = (DataKey)value;
-            if (typedValue.IsEmpty)
+
+            return GetValueDisplayText(runningContext, (DataKey)value);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private string GetValueDisplayText(IRunningContext runningContext, DataKey value)
+        {
+            if (value.IsEmpty)
             {
                 return string.Empty;
             }
 
-            return Inquiry.GetToken(runningContext, typedValue);
+            return Inquiry.GetToken(runningContext, value);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -56,7 +56,7 @@ sealed class TableIndividualityColWidthsSet : AbstractApiHandler<ApiStringReturn
 
         MetaModelKey metaModelKey = QueryString.Get<MetaModelKey>(PARAM_PATH);
         TableIndividuality tableIndividuality = TableIndividuality.GetOrCreate(RunningContext, metaModelKey);
-        JsonDictionary postJson = ReadPostJsonInput<JsonDictionary>();
+        JsonObject postJson = ReadPostJsonInput<JsonObject>();
         foreach(string designIdString in postJson.Keys)
         {
             Comb designId = Plain.DeserializeComb(designIdString);

@@ -1,4 +1,4 @@
-﻿/**
+/**
 高精度字段编辑
 @class $.DecimalBfieldInput
 */
@@ -22,9 +22,9 @@
             },
             dynamicEditingCallback = function (editable) {
                 if (editable) {
-                    $this.prop("readonly", false);
+                    control.prop("readonly", false);
                 } else {
-                    $this.prop("readonly", true);
+                    control.prop("readonly", true);
                 }
             };
 

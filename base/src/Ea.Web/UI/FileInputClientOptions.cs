@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -27,7 +27,7 @@ namespace Ea.Web.UI
     {
         private string container;
         private string uniqueId;
-        private string iframeUploadUrl;
+        private string uploadUrl;
         private string accept;
         private int countUpperLimit = Int32.MaxValue;
         private UploadFileCollection currents;
@@ -51,12 +51,12 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// iframe方式上传的处理页面
+        /// 上传的处理页面
         /// </summary>
-        public string IframeUploadUrl
+        public string UploadUrl
         {
-            get { return iframeUploadUrl; }
-            set { iframeUploadUrl = value; }
+            get { return uploadUrl; }
+            set { uploadUrl = value; }
         }
 
         /// <summary>

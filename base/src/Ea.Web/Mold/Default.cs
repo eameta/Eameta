@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,8 +39,8 @@ namespace Ea.Web.Mold
 
             if (metaIsEmpty)
             {
-                // Èç¹û»ù´¡¼¶¶¨ÒåÎª¿Õ£¬Ôò×Ô¶¯Ìø×ªµ½¿ªÊ¼Ïòµ¼Ò³Ãæ¡£
-                // Èç¹ûµ±Ç°ÓÃ»§Ã»ÓĞ½øÈë¿ªÊ¼Ïòµ¼Ò³ÃæµÄÈ¨ÏŞ£¬ÔòÌø×ªµ½½¨ÉèÖĞÒ³Ãæ¡£
+                // å¦‚æœåŸºç¡€çº§å®šä¹‰ä¸ºç©ºï¼Œåˆ™è‡ªåŠ¨è·³è½¬åˆ°å¼€å§‹å‘å¯¼é¡µé¢ã€‚
+                // å¦‚æœå½“å‰ç”¨æˆ·æ²¡æœ‰è¿›å…¥å¼€å§‹å‘å¯¼é¡µé¢çš„æƒé™ï¼Œåˆ™è·³è½¬åˆ°å»ºè®¾ä¸­é¡µé¢ã€‚
                 if (Principal.Current.IsInRole(SystemRoles.Diagnosticians))
                 {
                     HttpContext.Redirect(Kernel, UrlBuilder.Create<GetStarted>(Kernel).ToAbsoluteUrl(RunningContext, Request));
@@ -59,8 +59,8 @@ namespace Ea.Web.Mold
         {
             base.OnLoadedEmptyPresence();
 
-            // Èç¹û»ù´¡¼¶¶¨ÒåÎª¿Õ£¬Ôò×Ô¶¯Ìø×ªµ½¿ªÊ¼Ïòµ¼Ò³Ãæ¡£
-            // Èç¹ûµ±Ç°ÓÃ»§Ã»ÓĞ½øÈë¿ªÊ¼Ïòµ¼Ò³ÃæµÄÈ¨ÏŞ£¬ÔòÌø×ªµ½½¨ÉèÖĞÒ³Ãæ¡£
+            // å¦‚æœåŸºç¡€çº§å®šä¹‰ä¸ºç©ºï¼Œåˆ™è‡ªåŠ¨è·³è½¬åˆ°å¼€å§‹å‘å¯¼é¡µé¢ã€‚
+            // å¦‚æœå½“å‰ç”¨æˆ·æ²¡æœ‰è¿›å…¥å¼€å§‹å‘å¯¼é¡µé¢çš„æƒé™ï¼Œåˆ™è·³è½¬åˆ°å»ºè®¾ä¸­é¡µé¢ã€‚
             if (MetaUtil.IsEmpty(RunningContext))
             {
                 metaIsEmpty = true;

@@ -1,4 +1,4 @@
-﻿.$ {
+.$ {
 }
 
     .$ .cell-row {
@@ -26,7 +26,6 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            background-color: var(--bs-light-bg-subtle);
             border-radius: var(--bs-border-radius);
         }
 

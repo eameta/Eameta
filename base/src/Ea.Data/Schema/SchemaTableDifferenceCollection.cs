@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. 锛堟垚閮芥枃鍙岃蒋浠舵湁闄愬叕鍙革級
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -43,7 +43,7 @@ namespace Ea.Data.Schema
             entityNames.Add( tsd.EntityName, tsd );
         }
 
-        #region IEnumerable<SchemaTableDifference> 成员
+        #region IEnumerable<SchemaTableDifference> 鎴愬憳
 
         IEnumerator<SchemaTableDifference> IEnumerable<SchemaTableDifference>.GetEnumerator()
         {
@@ -52,7 +52,7 @@ namespace Ea.Data.Schema
 
         #endregion
 
-        #region IEnumerable 成员
+        #region IEnumerable 鎴愬憳
 
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
         {

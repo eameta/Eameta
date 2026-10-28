@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -15,100 +15,135 @@ using System.Text;
 using Ea.Data;
 using Ea.Web.UI;
 
-namespace Ea.Web.Data.Maintain
+namespace Ea.Web.Data.Maintain;
+
+/// <summary>
+/// 
+/// </summary>
+sealed class EntityFieldText : Control
 {
+    readonly HtmlText text;
+    readonly HtmlDiv comment;
+
     /// <summary>
     /// 
     /// </summary>
-    sealed class EntityFieldText : Control
+    public EntityFieldText()
     {
-        readonly HtmlText text;
-        readonly HtmlDiv comment;
+        Controls.Add(text = new HtmlText());
+        Controls.Add(comment = new HtmlDiv());
+        comment.AddCss(FormCssName.FormText, ColorCssName.TextBodyTertiary, TextCssName.FontItalic);
+    }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        public EntityFieldText()
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="entityName"></param>
+    /// <param name="fieldName"></param>
+    public EntityFieldText(string entityName, string fieldName): this()
+    {
+        EntityName = entityName;
+        FieldName = fieldName;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public string EntityName { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public string FieldName { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public int MaxLength { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public bool EnableComment
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public bool EnableCrLf
+    {
+        get => text.EnableCrLf;
+        set => text.EnableCrLf = value;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    private Bfield Bfield
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    protected internal override void PreRender()
+    {
+        base.PreRender();
+
+        // 
+        if (Service<IBentityService>().TryGet(EntityName, out Bentity bentity))
         {
-            Controls.Add(text = new HtmlText());
-            Controls.Add(comment = new HtmlDiv());
-            comment.AddCss(FormCssName.FormText, ColorCssName.TextBodyTertiary, TextCssName.FontItalic);
+            if (bentity.Fields.TryGetByEntityItem(FieldName, out Bfield bfield))
+            {
+                Bfield = bfield;
+            }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="entityName"></param>
-        /// <param name="fieldName"></param>
-        public EntityFieldText(string entityName, string fieldName): this()
+        Edata data = DataContext.Get<Edata>();
+        object objectValue = data[FieldName];
+        string value = Kernel.Plain.Serialize(objectValue);
+        string commentValue = null;
+
+        if (objectValue is Comb comb)
         {
-            EntityName = entityName;
-            FieldName = fieldName;
+            commentValue = $"{RunningContext.Actuator<IDao>().Driver.GetCombDbString(comb)} ({Formatter.DateTime(comb.GetLocalDateTime())})";
+        }
+        else if (objectValue is DateTime dateTime)
+        {
+            if (Bfield != null && Bfield is AbstractDateTimeBfield dateTimeBfield)
+            {
+                value = dateTimeBfield.Format(RunningContext, dateTime, null);
+                commentValue = Formatter.DateTime(dateTime.ToLocalTime(), DateTimePrecise.Second);
+            }
+        }
+        else if (objectValue is DateTimeOffset dateTimeOffset)
+        {
+            if (Bfield != null && Bfield is AbstractDateTimeOffsetHighBfield offsetBfield)
+            {
+                value = offsetBfield.Format(RunningContext, dateTimeOffset, null);
+                commentValue = Formatter.DateTime(dateTimeOffset.LocalDateTime, DateTimePrecise.Second);
+            }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        public string EntityName { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public string FieldName { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public int MaxLength { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public bool EnableComment
+        if (MaxLength > 0 && value.Length > MaxLength)
         {
-            get;
-            set;
+            commentValue = $"共{value.Length}字符";
+            value = value[..MaxLength];
         }
+        text.Value = value;
 
-        /// <summary>
-        /// 
-        /// </summary>
-        public bool EnableCrLf
+        if (!EnableComment || string.IsNullOrEmpty(commentValue))
         {
-            get => text.EnableCrLf;
-            set => text.EnableCrLf = value;
+            comment.SetVisible(false);
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        protected internal override void PreRender()
+        else
         {
-            base.PreRender();
-
-            Edata data = DataContext.Get<Edata>();
-            object objectValue = data[FieldName];
-            string value = Kernel.Plain.Serialize(objectValue);
-            string commentValue = null;
-            if (objectValue is Comb comb)
-            {
-                commentValue = $"{RunningContext.Actuator<IDao>().Driver.GetCombDbString(comb)} ({Formatter.DateTime(comb.GetLocalDateTime())})";
-            }
-            if (MaxLength > 0 && value.Length > MaxLength)
-            {
-                commentValue = $"共{value.Length}字符";
-                value = value[..MaxLength];
-            }
-            text.Value = value;
-
-            if (!EnableComment || string.IsNullOrEmpty(commentValue))
-            {
-                comment.SetVisible(false);
-            }
-            else
-            {
-                comment.SetContent(commentValue);
-            }
+            comment.SetContent(commentValue);
         }
     }
 }

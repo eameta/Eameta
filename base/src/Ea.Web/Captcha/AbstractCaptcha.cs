@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -30,16 +30,16 @@ namespace Ea.Web.Captcha
         /// </summary>
         /// <param name="responseModel"></param>
         /// <returns></returns>
-        protected JsonDictionary BuildJson(ResponseModel responseModel)
+        protected JsonObject BuildJson(ResponseModel responseModel)
         {
-            JsonDictionary json = new JsonDictionary();
+            JsonObject json = new JsonObject();
 
             if (!string.IsNullOrEmpty(responseModel.getRepCode()))
             {
-                json.Add("repCode", responseModel.getRepCode());
+                json.AddValue("repCode", responseModel.getRepCode());
             }
 
-            json.AddIfNotNullOrEmpty("repMsg", responseModel.getRepMsg());
+            json.AddValueIfNotNullOrEmpty("repMsg", responseModel.getRepMsg());
 
             object data;
             if ((data = responseModel.getRepData()) == null)
@@ -53,7 +53,7 @@ namespace Ea.Web.Captcha
                 return json;
             }
 
-            JsonDictionary dataJson = BuildJson(captchaVO);
+            JsonObject dataJson = BuildJson(captchaVO);
 
             if (dataJson.Count > 0)
             {
@@ -68,28 +68,28 @@ namespace Ea.Web.Captcha
         /// </summary>
         /// <param name="captchaVO"></param>
         /// <returns></returns>
-        protected JsonDictionary BuildJson(CaptchaVO captchaVO)
+        protected JsonObject BuildJson(CaptchaVO captchaVO)
         {
-            JsonDictionary dataJson = new JsonDictionary();
+            JsonObject dataJson = new JsonObject();
 
             if (captchaVO.getOriginalImageBase64() != null)
             {
-                dataJson.Add("originalImageBase64", captchaVO.getOriginalImageBase64());
+                dataJson.AddValue("originalImageBase64", captchaVO.getOriginalImageBase64());
             }
 
             if (captchaVO.getJigsawImageBase64() != null)
             {
-                dataJson.Add("jigsawImageBase64", captchaVO.getJigsawImageBase64());
+                dataJson.AddValue("jigsawImageBase64", captchaVO.getJigsawImageBase64());
             }
 
             if (captchaVO.getSecretKey() != null)
             {
-                dataJson.Add("secretKey", captchaVO.getSecretKey());
+                dataJson.AddValue("secretKey", captchaVO.getSecretKey());
             }
 
             if (captchaVO.getToken() != null)
             {
-                dataJson.Add("token", captchaVO.getToken());
+                dataJson.AddValue("token", captchaVO.getToken());
             }
 
             return dataJson;
@@ -110,7 +110,7 @@ namespace Ea.Web.Captcha
             {
                 return ip + ua;
             }
-            return request.Client.Ip + ua;
+            return request.Ip.ToString() + ua;
         }
 
         /// <summary>

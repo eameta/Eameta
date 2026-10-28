@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,6 +24,22 @@ namespace Ea.Xml
     {
         private readonly bool cdata;
         private readonly bool isRaw;
+
+        /// <summary>
+        /// 是否以 CDATA 段序列化（<see cref="XmlElementAttribute"/> 声明）
+        /// </summary>
+        internal bool Cdata
+        {
+            get { return cdata; }
+        }
+
+        /// <summary>
+        /// 是否作为直接的 Xml 或 Json 片段序列化（<see cref="XmlElementAttribute"/> 声明）
+        /// </summary>
+        internal bool IsRaw
+        {
+            get { return isRaw; }
+        }
 
         /// <summary>
         /// 
@@ -78,7 +94,7 @@ namespace Ea.Xml
         /// <param name="serializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal override void Serialize(Kernel kernel, JsonSerializer serializer, JsonDictionary json, object instance)
+        internal override void Serialize(Kernel kernel, JsonSerializer serializer, JsonObject json, object instance)
         {
             if (instance == null)
             {
@@ -89,11 +105,11 @@ namespace Ea.Xml
             string value = kernel.Plain.Serialize(instance);
             if (isRaw)
             {
-                json.Add(Name, JsonObject.Deserialize(value));
+                json.Add(Name, JsonNode.Parse(value));
             }
             else
             {
-                json.Add(Name, value);
+                json.AddValue(Name, value);
             }
         }
 
@@ -127,9 +143,9 @@ namespace Ea.Xml
         /// <param name="deserializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal override void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonObject json, object instance)
+        internal override void Deserialize(Kernel kernel, JsonDeserializer deserializer, JsonNode json, object instance)
         {
-            string jsonString = (string)json.As<JsonValue>().Value;
+            string jsonString = (string)json.AsValue().Value;
             if (isRaw)
             {
                 SetValue(instance, jsonString);

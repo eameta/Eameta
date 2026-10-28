@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -170,12 +170,12 @@ namespace Ea.Web.Data
             Bentity bentity = DataContext.Get<Bentity>();
             Comb parentId = DataContext.Get<Comb>();
             Expression condition = DataContext.Get<Expression>();
-            JsonArray ordinalsJson = JsonObject.Deserialize(ordinalsInput.GetPostBackValue()).As<JsonArray>();
-            int[] ordinals = CUtil.Convert<JsonObject, int>(ordinalsJson,
-                                                                            delegate(JsonObject ordinalJson)
+            JsonArray ordinalsJson = JsonNode.Parse(ordinalsInput.GetPostBackValue()).AsArray();
+            int[] ordinals = CUtil.Convert<JsonNode, int>(ordinalsJson,
+                                                                            delegate(JsonNode ordinalJson)
                                                                                 {
                                                                                     //
-                                                                                    return Convert.ToInt32(ordinalJson.As<JsonValue>().Value);
+                                                                                    return Convert.ToInt32(ordinalJson.AsValue().Value);
                                                                                 }).ToArray();
             List<Edata> children = bentity.Entity.Tree.ReorderChildren(RunningContext.Actuator<IDao>(), parentId, condition, ordinals);
             Transact($"调整树形数据的子级数据顺序：父节点“{bentity.EntityName}.{parentId}”。", delegate(ITransactionalRunningContext runningContext)

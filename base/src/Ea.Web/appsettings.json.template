@@ -1,0 +1,61 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Ea.Web.Logging.LoggingHttpHandler": "Debug",
+      "Microsoft": "Warning",
+      "System": "Warning"
+    }
+  },
+  "Ea": {
+    "Beta": false,
+    "Debug": false,
+    "SkipMetaError": false,
+    "Designable": false,
+    "RunDirectory": "../run",
+    "AddinSources": [
+      {
+        "Directory": "../addins"
+      }
+    ],
+    "Log": {
+      "Factory": "Ea.Logging.Log4Net.Log4NetFactory, Ea.Logging.Log4Net"
+    },
+    "Publisher": {
+      "Id": "Eameta"
+    },
+    "Authentication": {
+      "DiagnosisAccessCode": "",
+      "DiagnosisAccesses": []
+    }
+  },
+  "Ea.Data": {
+    "Type": "MsSql",
+    "SkipSchemaSynchronization": false,
+    "ConnectionString": {
+      "IsPlain": true,
+      "Plain": "Server=(local);User Id=sa;Password=;Database=;Connection Timeout=60;",
+      "Protected": "",
+      "Iv": "",
+      "Debug": ""
+    }
+  },
+  "Ea.FileStoring": {
+    "Directory": "../files"
+  },
+  "Ea.Web": {
+    "DebugResource": false,
+    "StaticResource": true
+  },
+  "Kestrel": {
+    "Limits": {
+      "MaxRequestBodySize": 104857600
+    }
+  },
+  "Oauth21": {
+    "Enable": true,
+    "AccessTokenLifetimeSeconds": 3600,
+    "RefreshTokenLifetimeSeconds": 2592000,
+    "AuthorizationCodeLifetimeSeconds": 60
+  }
+}

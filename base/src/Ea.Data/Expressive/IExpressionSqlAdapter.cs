@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,7 +24,7 @@ namespace Ea.Data.Expressive
     public interface IExpressionSqlAdapter
     {
         /// <summary>
-        /// Éú³ÉSQLÓï¾ä
+        /// ç”ŸæˆSQLè¯­å¥
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -34,7 +34,7 @@ namespace Ea.Data.Expressive
         SqlString ToSqlString( IDaoFactory factory, ICriteria criteria, SqlOptions options, Expression expression );
 
         /// <summary>
-        /// »ñÈ¡»ù´¡Êı¾İÀàĞÍ
+        /// è·å–åŸºç¡€æ•°æ®ç±»å‹
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>
@@ -43,7 +43,7 @@ namespace Ea.Data.Expressive
         DataType GetDataType( IDaoFactory factory, ICriteria criteria, Expression expression );
 
         /// <summary>
-        /// »ñÈ¡Ç¿ÀàĞÍµÄÖµ£¨¼´Sql²éÑ¯²ÎÊı£©
+        /// è·å–å¼ºç±»å‹çš„å€¼ï¼ˆå³SqlæŸ¥è¯¢å‚æ•°ï¼‰
         /// </summary>
         /// <param name="factory"></param>
         /// <param name="criteria"></param>

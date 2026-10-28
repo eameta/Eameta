@@ -1,4 +1,4 @@
-﻿
+
 $.extend(Ea, {
     // 创建模态窗口，仅供内部使用
     $modal: (function () {
@@ -96,30 +96,39 @@ $.extend(Ea, {
             }).appendTo('body');
 
             // header
-            let toolbar = $('<div class="modal-toolbar" />')
-                // 放大和恢复窗口
-                .append($('<button/>', {
-                    'type': 'button',
-                    'class': 'btn-resize',
-                    //html: resizeToFull,
-                    click: function () {
-                        var _this = $(this);
-                        if (_this.attr('ea-resized')) {
-                            // 恢复
-                            modalDialog.removeClass('modal-full');
-                            modalDialog.addClass('modal-dialog-resizable');
-                            setSize(size);
-                            _this.removeAttr('ea-resized');
-                        } else {
-                            // 全屏
-                            modalDialog.css({ 'position': '', 'left': '', 'top': '', 'transform': '', 'margin': '', 'width': '', 'height': '' });
-                            modalDialog.addClass('modal-full');
-                            modalDialog.removeClass('modal-dialog-resizable');
-                            _this.attr('ea-resized', '1');
-                        }
+            let iframe;
+            let toolbar = $('<div class="modal-toolbar" />');
+
+            // 在新标签、新窗口中打开（打开方式参照 Ea.LinkMenu）
+            ['mdi', 'blank'].forEach(function (kind) {
+                let button = createOpenButton(kind);
+                if (button) toolbar.append(button);
+            });
+
+            // 放大和恢复窗口
+            toolbar.append($('<button/>', {
+                'type': 'button',
+                'class': 'btn-resize',
+                //html: resizeToFull,
+                click: function () {
+                    var _this = $(this);
+                    if (_this.attr('ea-resized')) {
+                        // 恢复
+                        modalDialog.removeClass('modal-full');
+                        modalDialog.addClass('modal-dialog-resizable');
+                        setSize(size);
+                        _this.removeAttr('ea-resized');
+                    } else {
+                        // 全屏
+                        modalDialog.css({ 'position': '', 'left': '', 'top': '', 'transform': '', 'margin': '', 'width': '', 'height': '' });
+                        modalDialog.addClass('modal-full');
+                        modalDialog.removeClass('modal-dialog-resizable');
+                        _this.attr('ea-resized', '1');
                     }
-                }))
-                .append($('<button type="button" class="modal-toolbar-item btn-close" data-bs-dismiss="modal" arial-label="Close"></button>'));
+                }
+            }));
+
+            toolbar.append($('<button type="button" class="modal-toolbar-item btn-close" data-bs-dismiss="modal" arial-label="Close"></button>'));
             let titleEl;
             let header = $('<div class="modal-header"/>')
                 .append(titleEl = $('<h5/>', { 'class': "modal-title" }).append($('<span/>', { 'class': 'modal-title-text', text: options.title || '对话框' })))
@@ -127,7 +136,6 @@ $.extend(Ea, {
                 .appendTo(modalContent);
 
             // body
-            let iframe;
             let modalBody = $('<div class="modal-body"/>')
                 .append(iframe = $('<iframe/>', {
                     src: url,
@@ -153,6 +161,37 @@ $.extend(Ea, {
             iframe.on('load', function () {
                 iframeLoading.hide();
             });
+
+            // 对话框中的当前页面地址：优先取 iframe 的实际地址（同源时可读），否则用打开时传入的地址
+            function currentUrl() {
+                try {
+                    let href = iframe.get(0).contentWindow.location.href;
+                    if (href && href !== 'about:blank') return href;
+                }
+                catch (e) {
+                    // 无法读取（如跨域、尚未加载）时忽略
+                }
+                return url;
+            }
+
+            // 创建“在新标签中打开”“在新窗口中打开”按钮，打开方式见 Ea.LinkMenu
+            function createOpenButton(kind) {
+                let linkMenu = window.Ea && window.Ea.LinkMenu;
+                // 不支持的打开方式（或被全局开关关闭）时，不创建按钮
+                if (!linkMenu || !linkMenu.isEnabled(kind)) return null;
+
+                let text = linkMenu.getText(kind) || (kind === 'mdi' ? '在新标签中重新打开' : '在新窗口中重新打开');
+                return $('<button/>', {
+                    'type': 'button',
+                    'class': 'btn-open-' + kind,
+                    'title': text,
+                    'aria-label': text,
+                    click: function () {
+                        // 不关闭当前对话框，避免丢失对话框中的未保存内容
+                        linkMenu.open(kind, currentUrl());
+                    }
+                });
+            }
 
             function setSize(s) {
                 if (s === 'ExtraLarge') {
@@ -195,7 +234,7 @@ $.extend(Ea, {
                 let isDragging = false;
                 let offsetX = 0, offsetY = 0;
 
-                header.find('.btn-resize, .btn-close').on('mousedown', function (e) {
+                header.find('.modal-toolbar button').on('mousedown', function (e) {
                     e.stopPropagation(); // 阻止冒泡
                 });
 

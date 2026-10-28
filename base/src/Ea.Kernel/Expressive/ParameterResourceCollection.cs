@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -69,6 +69,38 @@ namespace Ea.Expressive
 
             throw new ExpressiveException(Formatter.String("找不到名为{0}的参数资源。", name));
         }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="name"></param>
+        /// <param name="parameter"></param>
+        /// <returns></returns>
+        public bool TryGet(IRunningContext runningContext, string name, out IParameter parameter)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(name), name);
+
+            foreach (IExpressionResourceProvider provider in owner.Providers)
+            {
+                if (provider.Parameters != null && provider.Parameters.TryGet(name, out IParameter p))
+                {
+                    parameter = p;
+                    return true;
+                }
+            }
+
+            if (Owner.Parent != null)
+            {
+                return Owner.Parent.Parameters.TryGet(runningContext, name, out parameter);
+            }
+
+            parameter = null;
+            return false;
+        }
+
 
         /// <summary>
         /// 是否指定参数发源于此

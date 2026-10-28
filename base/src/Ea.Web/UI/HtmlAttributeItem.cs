@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -82,7 +82,7 @@ namespace Ea.Web.UI
         public HtmlAttributes Parent => Container?.Owner;
 
         /// <summary>
-        /// ÏÈ¾öÌõ¼ş
+        /// å…ˆå†³æ¡ä»¶
         /// </summary>
         public Expression Precondition
         {
@@ -124,7 +124,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ¶¯Ì¬¼ÆËã
+        /// åŠ¨æ€è®¡ç®—
         /// </summary>
         [XmlIgnoreValue(false)]
         public bool Evaluable
@@ -134,7 +134,7 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// ×Ô¶¯Éú³É£¨±¾ÏîÎª×Ô¶¯Éú³É£¬²»ĞòÁĞ»¯£©
+        /// è‡ªåŠ¨ç”Ÿæˆï¼ˆæœ¬é¡¹ä¸ºè‡ªåŠ¨ç”Ÿæˆï¼Œä¸åºåˆ—åŒ–ï¼‰
         /// </summary>
         public bool Auto
         {
@@ -158,7 +158,7 @@ namespace Ea.Web.UI
                 expressionContext = control.CreateExpressionContext();
                 if (!Precondition.Evaluate<bool>(runningContext, expressionContext))
                 {
-                    // ²»·ûºÏÏÈ¾öÌõ¼ş
+                    // ä¸ç¬¦åˆå…ˆå†³æ¡ä»¶
                     return;
                 }
             }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -26,6 +26,7 @@ namespace Ea.Web.Expressive.Patterned
     public sealed class PropertyConditionEdit<TData> : AbstractConditionEdit, IDataControl
     {
         private readonly HtmlDiv displayInput;
+        private readonly HtmlInputString displayInput2;
         private readonly HtmlClientButton button;
 
         /// <summary>
@@ -41,6 +42,7 @@ namespace Ea.Web.Expressive.Patterned
             group.Controls.Add(displayInput = new HtmlDiv());
             displayInput.AddCss(FormCssName.FormControl, ExpressionViewCssName.Normal);
             displayInput.IsShowClientId = true;
+            group.Controls.Add(displayInput2 = new HtmlInputString(HtmlInputType.Hidden) { IsShowClientId = true});
 
             group.Controls.Add(button = new HtmlClientButton());
             button.AddCss(BtnCssName.Btn, BtnCssName.BtnFormControl);
@@ -91,17 +93,27 @@ namespace Ea.Web.Expressive.Patterned
         protected internal override void PreRender()
         {
             TData target = DataContext.Get<TData>(DataName);
+
             InitialValue = Eval.Do<Expression>(Kernel, target, PropertyName);
             if (InitialValue != null)
             {
                 try
                 {
-                    displayInput.SetHtmlContent(InitialValue.GetDisplayHtml(RunningContext, EditExpressionResource));
+                    displayInput2.InitialValue = InitialValue.GetDisplayHtml(RunningContext, EditExpressionResource);
+                    displayInput.SetHtmlContent(displayInput2.InitialValue);
                 }
                 catch(Exception ex)
                 {
                     displayInput.SetContent(EaException.Brief(ex));
                     InitialValue = null;
+                }
+            }
+
+            if (IsPostBack)
+            {
+                if (displayInput2.TryGetPostBackValue(out string value))
+                {
+                    displayInput.SetHtmlContent(value);
                 }
             }
 
@@ -115,11 +127,12 @@ namespace Ea.Web.Expressive.Patterned
         /// 
         /// </summary>
         /// <returns></returns>
-        protected override JsonDictionary BuildOptions()
+        protected override JsonObject BuildOptions()
         {
-            JsonDictionary options = base.BuildOptions();
-            options.Add("onval", new JsonValue(new StringBuilder("function(value, displayPlain, displayHtml){")
-                                                              .Append("$('#").Append(displayInput.ClientId).Append("').html(displayHtml);")
+            JsonObject options = base.BuildOptions();
+            options.Add("onval", new JsonValue(new JavascriptBuilder("function(value, displayPlain, displayHtml){")
+                                                              .JQuery(displayInput).Append(".html(displayHtml);")
+                                                              .JQuery(displayInput2).Append(".val(displayHtml);")
                                                               .Append("}").ToString(), true));
             return options;
         }

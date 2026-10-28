@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -38,7 +38,7 @@ internal sealed class MetaItemContentCache: IDisposable
         var connectionString = new ConnectionString
         {
             Filename = filePath, // 数据库路径
-            InitialSize = 100 * 1024 * 1024 // 预分配100MB文件，避免频繁扩容
+            InitialSize = 25 * 1024 * 1024 // 预分配25MB文件，避免频繁扩容
         };
 
         database = new LiteDatabase(connectionString);
@@ -90,10 +90,16 @@ internal sealed class MetaItemContentCache: IDisposable
 
         try
         {
-            // 同步等待异步操作完成（无死锁风险：LiteDB操作无同步上下文依赖）
-            string result = TryGetAsync(path, lcid, version, CancellationToken.None).GetAwaiter().GetResult();
+            var collection = GetCollection();
+            var entity = collection.FindById(BuildPath(path, lcid));
 
-            data = result;
+            if (entity == null || version != entity.Version)
+            {
+                data = null;
+                return false;
+            }
+
+            data = entity.Data;
             return data != null;
         }
         catch (Exception)
@@ -113,21 +119,21 @@ internal sealed class MetaItemContentCache: IDisposable
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
 #pragma warning disable CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
-    public async Task<string?> TryGetAsync(string path, int lcid, long version, CancellationToken cancellationToken = default)
+    public Task<string?> TryGetAsync(string path, int lcid, long version, CancellationToken cancellationToken = default)
 #pragma warning restore CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
     {
         ArgumentValidation.CheckEmpty(nameof(path), path);
 
         var collection = GetCollection();
-        var entity = await Task.Run(() => collection.FindById(BuildPath(path, lcid))).ConfigureAwait(false);
+        var entity = collection.FindById(BuildPath(path, lcid));
         string data = entity?.Data;
 
         if (data == null || version != entity?.Version)
         {
-            return null;
+            return Task.FromResult((string)null);
         }
 
-        return data;
+        return Task.FromResult(data);
     }
 
     /// <summary>
@@ -139,7 +145,15 @@ internal sealed class MetaItemContentCache: IDisposable
     /// <param name="version"></param>
     public void Save(string path, int lcid, string data, long version)
     {
-        SaveAsync(path, lcid, data, version).GetAwaiter().GetResult();
+        var collection = GetCollection();
+        // Upsert：存在则更新，不存在则插入（原子操作）
+        collection.Upsert(new MetaItemEntity
+        {
+            Path = BuildPath(path, lcid),
+            Lcid = lcid,
+            Data = data,
+            Version = version
+        });
     }
 
     /// <summary>
@@ -149,20 +163,10 @@ internal sealed class MetaItemContentCache: IDisposable
     /// <param name="lcid"></param>
     /// <param name="data"></param>
     /// <param name="version"></param>
-    public async Task SaveAsync(string path, int lcid, string data, long version)
+    public Task SaveAsync(string path, int lcid, string data, long version)
     {
-        var collection = GetCollection();
-        await Task.Run(() =>
-        {
-            // Upsert：存在则更新，不存在则插入（原子操作）
-            collection.Upsert(new MetaItemEntity
-            {
-                Path = BuildPath(path, lcid),
-                Lcid = lcid,
-                Data = data,
-                Version = version
-            });
-        }).ConfigureAwait(false);
+        Save(path, lcid, data, version);
+        return Task.CompletedTask;
     }
 
     /// <summary>
@@ -172,7 +176,9 @@ internal sealed class MetaItemContentCache: IDisposable
     /// <param name="lcid"></param>
     public void Delete(string path, int lcid)
     {
-        DeleteAsync(path, lcid).GetAwaiter().GetResult();
+        var collection = GetCollection();
+        // 删除
+        collection.Delete(BuildPath(path, lcid));
     }
 
     /// <summary>
@@ -180,14 +186,10 @@ internal sealed class MetaItemContentCache: IDisposable
     /// </summary>
     /// <param name="path"></param>
     /// <param name="lcid"></param>
-    public async Task DeleteAsync(string path, int lcid)
+    public Task DeleteAsync(string path, int lcid)
     {
-        var collection = GetCollection();
-        await Task.Run(() =>
-        {
-            // 删除
-            collection.Delete(BuildPath(path, lcid));
-        }).ConfigureAwait(false);
+        Delete(path, lcid);
+        return Task.CompletedTask;
     }
 
     /// <summary>

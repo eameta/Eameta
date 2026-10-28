@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -24,7 +24,7 @@ using System.Text;
 namespace Ea.Data
 {
     /// <summary>
-    /// ÊµÌåË÷Òı
+    /// å®ä½“ç´¢å¼•
     /// </summary>
     [XmlSerializable]
     [GuidAttribute("f01f7903-b0c7-43ce-83f6-4c6ab3abf1d7")] //03791ff0c7b0ce4383f64c6ab3abf1d7
@@ -54,7 +54,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// À´Ô´Ä£ĞÍ±êÊ¶
+        /// æ¥æºæ¨¡å‹æ ‡è¯†
         /// </summary>
         [XmlIgnore]
         public MetaModelKey SourceKey
@@ -64,7 +64,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÉèÖÃÀ´Ô´Ä£ĞÍ±êÊ¶
+        /// è®¾ç½®æ¥æºæ¨¡å‹æ ‡è¯†
         /// </summary>
         /// <param name="sourceKey"></param>
         public void SetSourceKey(MetaModelKey sourceKey)
@@ -74,7 +74,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÊµÌåÃû
+        /// å®ä½“å
         /// </summary>
         public string EntityName
         {
@@ -83,7 +83,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÎïÀíÃû
+        /// ç‰©ç†å
         /// </summary>
         [XmlIgnore]
         public string PhysicalName
@@ -110,7 +110,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ÒÑ¼ì²é
+        /// å·²æ£€æŸ¥
         /// </summary>
         public bool IsChecked
         {
@@ -121,16 +121,16 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        public DateTime CheckAt
+        public DateTimeOffset? CheckAt
         {
             get;
             private set;
-        } = DateTimeUtil.MinValue;
+        }
 
         /// <summary>
-        /// ºÄÊ±
+        /// è€—æ—¶
         /// </summary>
-        public TimeSpan Timeconsuming
+        public TimeSpan? Timeconsuming
         {
             get;
             private set;
@@ -140,7 +140,7 @@ namespace Ea.Data
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <returns>ÊÇ·ñ·¢ÉúÁË´´½¨</returns>
+        /// <returns>æ˜¯å¦å‘ç”Ÿäº†åˆ›å»º</returns>
         public bool EnsureBuild(IRunningContext runningContext)
         {
             if (IsChecked)
@@ -152,7 +152,7 @@ namespace Ea.Data
             Stopwatch stopwatch = Stopwatch.StartNew();
             bool building = dao.Driver.EnsureBuildIndex(dao, this);
             stopwatch.Stop();
-            CheckAt = DateTimeUtil.Now();
+            CheckAt = DateTimeOffset.Now;
             if (building)
             {
                 Timeconsuming = stopwatch.Elapsed;
@@ -161,7 +161,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// È·±£ÇåÀíË÷Òı
+        /// ç¡®ä¿æ¸…ç†ç´¢å¼•
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="entityName"></param>
@@ -173,7 +173,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// Ç°×º£¬ÓÃÓÚÅĞ¶ÏÆ½Ì¨½¨Á¢µÄË÷Òı£¬·½±ãÇåÀí
+        /// å‰ç¼€ï¼Œç”¨äºåˆ¤æ–­å¹³å°å»ºç«‹çš„ç´¢å¼•ï¼Œæ–¹ä¾¿æ¸…ç†
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="entityName"></param>
@@ -204,10 +204,10 @@ namespace Ea.Data
                     builder.AppendLine(include);
                 }
             }
-            // PostgreSQLË÷ÒıÃû³ÆµÄ³¤¶È²»ÄÜ³¬¹ı63¸ö×Ö·û
-            // MySqlË÷ÒıÃû³ÆµÄ³¤¶È²»ÄÜ³¬¹ı64×Ö·û
-            // SQL SERVERµÄË÷ÒıÃû³ÆµÄ³¤¶ÈÏŞÖÆÊÇ128¸ö×Ö·û
-            // ÎªÁË¼õÉÙË÷ÒıÃû³Æ³¤¶È£¬ËùÒÔ¶ÔHashÖµ½øĞĞ½Ø¶Ì
+            // PostgreSQLç´¢å¼•åç§°çš„é•¿åº¦ä¸èƒ½è¶…è¿‡63ä¸ªå­—ç¬¦
+            // MySqlç´¢å¼•åç§°çš„é•¿åº¦ä¸èƒ½è¶…è¿‡64å­—ç¬¦
+            // SQL SERVERçš„ç´¢å¼•åç§°çš„é•¿åº¦é™åˆ¶æ˜¯128ä¸ªå­—ç¬¦
+            // ä¸ºäº†å‡å°‘ç´¢å¼•åç§°é•¿åº¦ï¼Œæ‰€ä»¥å¯¹Hashå€¼è¿›è¡ŒæˆªçŸ­
             PhysicalName = $"{physicalPrefix}{HashUtil.Compute(HashType.Md5, BinaryFormatType.ZBase32, builder.ToString())}";
         }
 
@@ -221,7 +221,7 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// ²»²ÉÓÃ¶¯Ì¬±í´ïÊ½×ÊÔ´£¬ÒòÎª¶¯Ì¬±í´ïÊ½×ÊÔ´ÒÀÀµ±í¡¢±í¹æ¸ñµÈ
+        /// ä¸é‡‡ç”¨åŠ¨æ€è¡¨è¾¾å¼èµ„æºï¼Œå› ä¸ºåŠ¨æ€è¡¨è¾¾å¼èµ„æºä¾èµ–è¡¨ã€è¡¨è§„æ ¼ç­‰
         /// </summary>
         protected override bool IsDynamicExpressionResource => false;
 
@@ -234,7 +234,7 @@ namespace Ea.Data
             List<string> items = new List<string>();
             foreach (EntityIndexField indexField in Fields)
             {
-                items.Add(indexField.FieldName + (indexField.IsDesc ? "¡ı" : string.Empty));
+                items.Add(indexField.FieldName + (indexField.IsDesc ? "â†“" : string.Empty));
             }
 
             if (Includes != null && Includes.Length > 0)

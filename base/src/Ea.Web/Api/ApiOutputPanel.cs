@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -30,9 +30,9 @@ namespace Ea.Web.Api
         /// 
         /// </summary>
         /// <returns></returns>
-        protected override JsonDictionary GetJson()
+        protected override JsonObject GetJson()
         {
-            JsonDictionary json = null;
+            JsonObject json = null;
 
             Type ioType = DataContext.Get<ResponderMold>().ApiOutputType;
             if (ioType != null)
@@ -46,7 +46,7 @@ namespace Ea.Web.Api
                 Type ioJsonGetterType = DataContext.Get<ResponderMold>().ApiOutputJsonGetterType;
                 if (ioJsonGetterType != null)
                 {
-                    json = (JsonDictionary)Kernel.CreateInstance<IKernelGetter>(ioJsonGetterType).Get(Kernel);
+                    json = (JsonObject)Kernel.CreateInstance<IKernelGetter>(ioJsonGetterType).Get(Kernel);
                 }
             }
 

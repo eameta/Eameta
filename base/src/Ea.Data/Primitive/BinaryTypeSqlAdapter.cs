@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,7 +39,7 @@ namespace Ea.Data.Primitive
         }
 
         /// <summary>
-        /// ×ª»»¶ÔÏóÎªÊı¾İ¿â×Ö·û´®
+        /// è½¬æ¢å¯¹è±¡ä¸ºæ•°æ®åº“å­—ç¬¦ä¸²
         /// </summary>
         /// <param name="dataType"></param>
         /// <param name="driver"></param>
@@ -47,7 +47,7 @@ namespace Ea.Data.Primitive
         /// <returns></returns>
         public override string ObjectToSql(DataType dataType, AbstractDriver driver, object value)
         {
-            // ¶ş½øÖÆ³£Á¿¾ßÓĞÇ°ê¡ 0x ²¢ÇÒÊÇÊ®Áù½øÖÆÊı×Ö×Ö·û´®¡£ÕâĞ©³£Á¿²»Ê¹ÓÃÒıºÅ¡£
+            // äºŒè¿›åˆ¶å¸¸é‡å…·æœ‰å‰è¾ 0x å¹¶ä¸”æ˜¯åå…­è¿›åˆ¶æ•°å­—å­—ç¬¦ä¸²ã€‚è¿™äº›å¸¸é‡ä¸ä½¿ç”¨å¼•å·ã€‚
             byte[] bytes = (byte[]) value;
             return driver.GetBinarySql(bytes);
         }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Text;
@@ -18,7 +19,10 @@ using Ea.Logging;
 using Ea.Net;
 using Ea.Web.Configuration;
 using Ea.Web.Css;
+using Ea.Web.Resource;
+using Ea.Web.Responsive;
 using Ea.Web.Script;
+using Ea.Web.Static;
 
 namespace Ea.Web.UI
 {
@@ -28,6 +32,11 @@ namespace Ea.Web.UI
     public sealed class HtmlHeadPlaceHolder: Control
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        /// <summary>
+        /// 标准页样式资源
+        /// </summary>
+        private const string MDI_CONTROLLER_CSS = "Ea.Web.Resources.MdiController.css";
 
         /// <summary>
         /// 
@@ -106,33 +115,81 @@ namespace Ea.Web.UI
 
                 // 全局自定义样式
                 GetNecessaryCss.Write(RunningContext, Request, writer);
+                writer.WriteLine();
 
                 // 全局控件样式
                 GetEnumCss.Write(RunningContext, Request, writer);
+                writer.WriteLine();
 
                 // 全局定义型样式
                 GetMetaCss.Write(RunningContext, Request, writer);
+                writer.WriteLine();
+
+                // 标准页样式
+                GetMdiCss.Write(RunningContext, Request, writer);
+                writer.WriteLine();
             }
             else
             {
                 // 正式运行情况下，合并样式，提高效率
-                GetGlobalCss.Write(RunningContext, Request, writer);
+                // 合并结果写入 wwwroot 下的静态文件（首次运行时写入，文件名含内容 Hash），之后页面直接引用静态文件；
+                // 调试模式、开关关闭或写盘失败时回退到动态请求。
+                GlobalCss globalCss = RunningContext.Service<ICssService>().GlobalCss;
+                string url = StaticResourcePublisher.TryPublish(RunningContext, Request, nameof(GetGlobalCss), "css", globalCss.Hash,
+                                                                () => globalCss.GetContent(RunningContext, Request));
+                if (url == null)
+                {
+                    GetGlobalCss.Write(RunningContext, Request, writer);
+                }
+                else
+                {
+                    writer.RenderLinkStyleSheet(url);
+                }
+                writer.WriteLine();
             }
 
             // 响应者特别对应的样式资源
             switch (Responder.Mold.PageType)
             {
-                case PageType.Mdi:
-                    GetMdiCss.Write(RunningContext, Request, writer);
-                    break;
-
                 case PageType.MdiController:
-                    cssResourceManager.Write(RunningContext, Request, writer, "Ea.Web.Resources.MdiController.css", debugResource);
+                    {
+                        // 调试模式下直接从资源读取，才能改完即生效
+                        if (debugResource || !WriteMdiControllerCss(writer, cssResourceManager))
+                        {
+                            cssResourceManager.Write(RunningContext, Request, writer, MDI_CONTROLLER_CSS, debugResource);
+                        }
+                        writer.WriteLine();
+                    }
                     break;
             }
         }
 
+        /// <summary>
+        /// 写出标准页样式：非调试模式下优先引用 wwwroot 下的静态文件，返回是否已写出
+        /// <para>
+        /// 该资源本由 GetWebResource 动态提供，这里保持内容与之完全一致（原样字节，不做样式地址处理）。
+        /// </para>
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <param name="cssResourceManager"></param>
+        /// <returns></returns>
+        private bool WriteMdiControllerCss(HtmlWriter writer, CssResourceManager cssResourceManager)
+        {
+            WebResource webResource = WebResourceManager.GetInstance(RunningContext.Kernel).Get(cssResourceManager.InternalGet(MDI_CONTROLLER_CSS).ResourceKey);
+            string url = StaticResourcePublisher.TryPublish(RunningContext, Request, nameof(GetMdiCss), "css", webResource.InternalGetHash(RunningContext),
+                                                            () => webResource.InternalReadBytes(RunningContext));
+            if (url == null)
+            {
+                return false;
+            }
+
+            writer.RenderLinkStyleSheet(url);
+            return true;
+        }
+
         #endregion
+
+        #region 脚本
 
         /// <summary>
         /// 脚本
@@ -158,7 +215,12 @@ namespace Ea.Web.UI
                 try
                 {
                     using (new PerformanceLog(Logger, nameof(GetAddinJsLang)))
-                        writer.RenderScript(GetAddinJsLang.GetUrl(RunningContext, Request, errorWriter));
+                    {
+                        JavascriptLang lang = RunningContext.Service<IJavascriptAddinLangService>().GetLang(CultureInfo.CurrentUICulture);
+                        AppendError(errorWriter, lang.Error);
+                        RenderStaticScript(writer, BuildLangName(nameof(GetAddinJsLang), lang.Culture), lang.Hash, () => lang.Content,
+                                           () => GetAddinJsLang.GetUrl(RunningContext, Request, new StringBuilder()));
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -171,7 +233,12 @@ namespace Ea.Web.UI
                 try
                 {
                     using (new PerformanceLog(Logger, nameof(GetMetaJsLang)))
-                        writer.RenderScript(GetMetaJsLang.GetUrl(RunningContext, Request, errorWriter));
+                    {
+                        JavascriptLang lang = RunningContext.Service<IJavascriptMetaLangService>().GetLang(CultureInfo.CurrentUICulture);
+                        AppendError(errorWriter, lang.Error);
+                        RenderStaticScript(writer, BuildLangName(nameof(GetMetaJsLang), lang.Culture), lang.Hash, () => lang.Content,
+                                           () => GetMetaJsLang.GetUrl(RunningContext, Request, new StringBuilder()));
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -184,7 +251,12 @@ namespace Ea.Web.UI
                 try
                 {
                     using (new PerformanceLog(Logger, nameof(GetAddinJsConst)))
-                        writer.RenderScript(GetAddinJsConst.GetUrl(RunningContext, Request, errorWriter));
+                    {
+                        IJavascriptAddinConstantService service = RunningContext.Service<IJavascriptAddinConstantService>();
+                        AppendError(errorWriter, service.Error);
+                        RenderStaticScript(writer, nameof(GetAddinJsConst), service.Hash, () => service.GetContent(RunningContext, Request),
+                                           () => GetAddinJsConst.GetUrl(RunningContext, Request, new StringBuilder()));
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -197,7 +269,12 @@ namespace Ea.Web.UI
                 try
                 {
                     using (new PerformanceLog(Logger, nameof(GetMetaJsConst)))
-                        writer.RenderScript(GetMetaJsConst.GetUrl(RunningContext, Request, errorWriter));
+                    {
+                        IJavascriptMetaConstantService service = RunningContext.Service<IJavascriptMetaConstantService>();
+                        AppendError(errorWriter, service.Error);
+                        RenderStaticScript(writer, nameof(GetMetaJsConst), service.Hash, () => service.GetContent(RunningContext, Request),
+                                           () => GetMetaJsConst.GetUrl(RunningContext, Request, new StringBuilder()));
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -218,8 +295,13 @@ namespace Ea.Web.UI
                     else
                     {
                         // 呈现合并后的固定脚本，提高效率
+                        // 同样优先引用 wwwroot 下的静态文件
                         using (new PerformanceLog(Logger, nameof(GetGlobal)))
-                            writer.RenderScript(GetGlobal.GetUrl(RunningContext, Request));
+                        {
+                            GlobalScript globalScript = RunningContext.Service<IScriptService>().GlobalScript;
+                            RenderStaticScript(writer, nameof(GetGlobal), globalScript.Hash, () => globalScript.GetContent(RunningContext, Request),
+                                               () => GetGlobal.GetUrl(RunningContext, Request));
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -242,5 +324,46 @@ namespace Ea.Web.UI
                 Logger.Stop();
             }
         }
+
+        /// <summary>
+        /// 写出脚本标签：非调试模式下优先引用 wwwroot 下的静态文件（首次运行时写入，文件名含内容 Hash），
+        /// 调试模式、开关关闭或写盘失败时回退到动态请求地址。
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <param name="name">静态资源逻辑名</param>
+        /// <param name="hash">内容 Hash</param>
+        /// <param name="contentFactory">内容生成方法</param>
+        /// <param name="fallbackUrlFactory">回退用的动态请求地址生成方法</param>
+        private void RenderStaticScript(HtmlWriter writer, string name, string hash, Func<string> contentFactory, Func<string> fallbackUrlFactory)
+        {
+            string url = StaticResourcePublisher.TryPublish(RunningContext, Request, name, "js", hash, contentFactory);
+            writer.RenderScript(url ?? fallbackUrlFactory());
+        }
+
+        /// <summary>
+        /// 收集脚本生成过程中的错误（最后统一以注释输出到页面）
+        /// </summary>
+        /// <param name="errorBuilder"></param>
+        /// <param name="error"></param>
+        private static void AppendError(StringBuilder errorBuilder, string error)
+        {
+            if (!string.IsNullOrEmpty(error))
+            {
+                errorBuilder.AppendLine(error);
+            }
+        }
+
+        /// <summary>
+        /// 多语言脚本的静态资源逻辑名（把语言名并入文件名，便于区分不同语言的文件）
+        /// </summary>
+        /// <param name="baseName"></param>
+        /// <param name="culture"></param>
+        /// <returns></returns>
+        private static string BuildLangName(string baseName, CultureInfo culture)
+        {
+            return culture == null || string.IsNullOrEmpty(culture.Name) ? baseName : string.Concat(baseName, ".", culture.Name);
+        }
+
+        #endregion
     }
 }

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,8 +25,12 @@ namespace Ea.Web.UI
         private readonly Control control;
         private readonly List<string> beforeJavascripts = new List<string>();
         private readonly List<string> beforeModuleJavascripts = new List<string>();
+        private bool beforeUseCurrentScript;
+
         private readonly List<string> afterJavascripts = new List<string>();
         private readonly List<string> afterModuleJavascripts = new List<string>();
+        private bool afterUseCurrentScript;
+
         private readonly List<(string, string)> externals = new List<(string, string)>();
 
         private ClassNullable<ScriptAttribute> scriptAttribute;
@@ -80,7 +84,7 @@ namespace Ea.Web.UI
 
             string bentityHash = control.Service<IBentityService>().Configurator.Hash;
             RegisterBeforeJs(new JavascriptBuilder()
-                                      .Append("Ea.Island.rv(").Append(data.ToJson(kernel).Add(bentityHash).ToString()).Append(");")
+                                      .Append("Ea.Island.rv(").Append(data.ToJson(kernel).Add(bentityHash).ToJsonString()).Append(");")
                                       .ToString());
         }
 
@@ -157,8 +161,13 @@ namespace Ea.Web.UI
         /// </summary>
         /// <param name="statement"></param>
         /// <param name="isModule"></param>
-        public void RegisterBeforeJs(string statement, bool isModule = false)
+        /// <param name="useCurrentScript"></param>
+        public void RegisterBeforeJs(string statement, bool isModule = false, bool useCurrentScript = false)
         {
+            if (useCurrentScript && !beforeUseCurrentScript)
+            {
+                beforeUseCurrentScript = useCurrentScript;
+            }
             if (!string.IsNullOrEmpty(statement))
             {
                 if (isModule)
@@ -177,9 +186,14 @@ namespace Ea.Web.UI
         /// </summary>
         /// <param name="jsBuilder">脚本语句</param>
         /// <param name="isModule"></param>
-        public void RegisterBeforeJs(JavascriptBuilder jsBuilder, bool isModule = false)
+        /// <param name="useCurrentScript"></param>
+        public void RegisterBeforeJs(JavascriptBuilder jsBuilder, bool isModule = false, bool useCurrentScript = false)
         {
             ArgumentValidation.CheckNull(nameof(jsBuilder), jsBuilder);
+            if (useCurrentScript && !beforeUseCurrentScript)
+            {
+                beforeUseCurrentScript = useCurrentScript;
+            }
             if (isModule)
             {
                 beforeModuleJavascripts.Add(jsBuilder.ToString());
@@ -189,6 +203,8 @@ namespace Ea.Web.UI
                 beforeJavascripts.Add(jsBuilder.ToString());
             }
         }
+
+        #region 呈现样式和前脚本
 
         /// <summary>
         /// 呈现样式和前脚本
@@ -233,21 +249,22 @@ namespace Ea.Web.UI
             if (beforeModuleJavascripts.Count > 0)
             {
                 writer.AddAttribute(HtmlAttribute.Type, "module");
+                writer.TryAddNonce();
                 writer.RenderBeginTag(HtmlTag.Script);
 
                 // 导入脚本资源
                 if (hasBeforeImport)
                 {
                     ScriptResourceManager srm = ScriptResourceManager.GetInstance(control.RunningContext);
-                    foreach (string import in scriptAttr.GetBeforeImports())
+                    foreach (var import in scriptAttr.GetBeforeImports())
                     {
-                        writer.WriteScriptImport(srm.Get(import).GetUrl(control.RunningContext, control.Request));
+                        writer.WriteScriptImport(import.NamedImports, srm.Get(import.Src).GetUrl(control.RunningContext, control.Request));
                     }
                 }
 
                 foreach (string statement in beforeJavascripts)
                 {
-                    writer.WriteLine(statement);
+                    writer.WriteLine(JsMin.Minify(statement));
                 }
 
                 writer.RenderEndTag();
@@ -256,6 +273,7 @@ namespace Ea.Web.UI
             // 普通脚本
             if (beforeJavascripts.Count > 0)
             {
+                writer.TryAddNonce();
                 bool defer = string.IsNullOrEmpty(writer.TargetClientId);
                 if (defer)
                 {
@@ -265,21 +283,33 @@ namespace Ea.Web.UI
 
                 if (defer)
                 {
+                    if (beforeUseCurrentScript)
+                    {
+                        writer.WriteLine("{const currentScript = document.currentScript;");
+                    }
                     writer.WriteLine("document.addEventListener('DOMContentLoaded',function(){");
                 }
                 else
                 {
                     writer.WriteLine("try{");
+                    if (beforeUseCurrentScript)
+                    {
+                        writer.WriteLine("const currentScript = document.currentScript;");
+                    }
                 }
 
                 foreach (string statement in beforeJavascripts)
                 {
-                    writer.WriteLine(statement);
+                    writer.WriteLine(JsMin.Minify(statement));
                 }
 
                 if (defer)
                 {
                     writer.WriteLine("});");
+                    if (beforeUseCurrentScript)
+                    {
+                        writer.WriteLine("}");
+                    }
                 }
                 else
                 {
@@ -292,6 +322,8 @@ namespace Ea.Web.UI
 
         #endregion
 
+        #endregion
+
         #region 注册后继脚本
 
         /// <summary>
@@ -299,9 +331,14 @@ namespace Ea.Web.UI
         /// </summary>
         /// <param name="statement">脚本语句</param>
         /// <param name="isModule"></param>
-        public void RegisterAfterJs(string statement, bool isModule = false)
+        /// <param name="useCurrentScript"></param>
+        public void RegisterAfterJs(string statement, bool isModule = false, bool useCurrentScript = false)
         {
-            if(!string.IsNullOrEmpty(statement))
+            if (useCurrentScript && !afterUseCurrentScript)
+            {
+                afterUseCurrentScript = useCurrentScript;
+            }
+            if (!string.IsNullOrEmpty(statement))
             {
                 if (isModule)
                 {
@@ -319,9 +356,14 @@ namespace Ea.Web.UI
         /// </summary>
         /// <param name="jsBuilder">脚本语句</param>
         /// <param name="isModule"></param>
-        public void RegisterAfterJs(JavascriptBuilder jsBuilder, bool isModule = false)
+        /// <param name="useCurrentScript"></param>
+        public void RegisterAfterJs(JavascriptBuilder jsBuilder, bool isModule = false, bool useCurrentScript = false)
         {
             ArgumentValidation.CheckNull(nameof(jsBuilder), jsBuilder);
+            if (useCurrentScript && !afterUseCurrentScript)
+            {
+                afterUseCurrentScript = useCurrentScript;
+            }
             if (isModule)
             {
                 afterModuleJavascripts.Add(jsBuilder.ToString());
@@ -371,8 +413,10 @@ namespace Ea.Web.UI
             RegisterAfterJs(builder);
         }
 
+        #region 呈现后置脚本
+
         /// <summary>
-        /// 
+        /// 呈现后置脚本
         /// </summary>
         /// <param name="writer"></param>
         public void RenderAfterJs(HtmlWriter writer)
@@ -389,6 +433,7 @@ namespace Ea.Web.UI
             if (afterModuleJavascripts.Count > 0)
             {
                 writer.AddAttribute(HtmlAttribute.Type, "module");
+                writer.TryAddNonce();
                 writer.RenderBeginTag(HtmlTag.Script);
 
                 // 导入脚本资源
@@ -396,22 +441,22 @@ namespace Ea.Web.UI
                 {
                     ScriptResourceManager srm = ScriptResourceManager.GetInstance(control.RunningContext);
                     writer.WriteLine();
-                    foreach (string import in scriptAttr.GetAfterImports())
+                    foreach (var (NamedImports, Src) in scriptAttr.GetAfterImports())
                     {
-                        if (srm.TryGet(import, out ScriptResource scriptResource))
+                        if (srm.TryGet(Src, out ScriptResource scriptResource))
                         {
-                            writer.WriteScriptImport(scriptResource.GetUrl(control.RunningContext, control.Request));
+                            writer.WriteScriptImport(NamedImports, scriptResource.GetUrl(control.RunningContext, control.Request));
                         }
                         else
                         {
-                            writer.WriteScriptImport(control.Request.ResolveUrl(control.RunningContext, import));
+                            writer.WriteScriptImport(NamedImports, control.Request.ResolveUrl(control.RunningContext, Src));
                         }
                     }
                 }
 
                 foreach (string statement in afterModuleJavascripts)
                 {
-                    writer.WriteLine(statement);
+                    writer.WriteLine(JsMin.Minify(statement));
                 }
 
                 writer.RenderEndTag();
@@ -421,6 +466,7 @@ namespace Ea.Web.UI
             if (afterJavascripts.Count > 0)
             {
                 bool defer = string.IsNullOrEmpty(writer.TargetClientId);
+                writer.TryAddNonce();
                 if (defer)
                 {
                     writer.AddAttribute("defer", null);
@@ -429,6 +475,10 @@ namespace Ea.Web.UI
 
                 if (defer)
                 {
+                    if (afterUseCurrentScript)
+                    {
+                        writer.WriteLine("{const currentScript = document.currentScript;");
+                    }
                     writer.WriteLine("document.addEventListener('DOMContentLoaded',function(){");
                 }
                 else
@@ -438,12 +488,16 @@ namespace Ea.Web.UI
 
                 foreach (string statement in afterJavascripts)
                 {
-                    writer.WriteLine(statement);
+                    writer.WriteLine(JsMin.Minify(statement));
                 }
 
                 if (defer)
                 {
                     writer.WriteLine("});");
+                    if (afterUseCurrentScript)
+                    {
+                        writer.WriteLine("}");
+                    }
                 }
                 else
                 {
@@ -453,6 +507,8 @@ namespace Ea.Web.UI
                 writer.RenderEndTag();
             }
         }
+
+        #endregion
 
         #endregion
 

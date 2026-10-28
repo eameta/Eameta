@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -33,6 +33,7 @@ namespace Ea.Data
         private const string TAG_ITEM = "Item";
         private const string ATTR_KEY = "Key";
         private const string ATTR_TYPE = "Type";
+        private const string ATTR_TYPE2 = "Type2";
         private readonly Dictionary<string, object> dictionary = new Dictionary<string, object>();
 
         /// <summary>
@@ -170,7 +171,15 @@ namespace Ea.Data
             {
                 writer.WriteStartElement(TAG_ITEM);
                 writer.WriteAttributeString(ATTR_KEY, pair.Key);
-                writer.WriteAttributeString(ATTR_TYPE, BaseTypeUtil.GetBaseType(pair.Value.GetType()).ToString());
+
+                Type type = pair.Value.GetType();
+                BaseType baseType = BaseTypeUtil.GetBaseType(type);
+                writer.WriteAttributeString(ATTR_TYPE, baseType.ToString());
+                if (baseType == BaseType.Other)
+                {
+                    writer.WriteAttributeString(ATTR_TYPE2, kernel.Plain.Serialize(type));
+                }
+
                 writer.WriteValue(kernel.Plain.Serialize(pair.Value));
                 writer.WriteEndElement();
             }
@@ -216,12 +225,21 @@ namespace Ea.Data
                     }
 
                     BaseType baseType = Plain.DeserializeEnum<BaseType>(reader.GetAttribute(ATTR_TYPE));
-                    object value = kernel.Plain.Deserialize(BaseTypeUtil.GetType(baseType), reader.ReadString());
+                    Type type = baseType == BaseType.Other
+                        ? kernel.Plain.Deserialize<Type>(reader.GetAttribute(ATTR_TYPE2))
+                        : BaseTypeUtil.GetType(baseType);
+                    object value = kernel.Plain.Deserialize(type, reader.ReadString());
                     dictionary.Add(key, value);
                 }
                 catch (Exception ex)
                 {
-                    string errorMessage = Formatter.String(Resources.Ex_Ea_Xml_XmlClass_InternalDeserialize_PropertyDeserializeFailed, typeof(PlainDictionary), reader.Name);
+                    string position = null;
+                    if (reader is IXmlLineInfo lineInfo && lineInfo.HasLineInfo())
+                    {
+                        position = $"行：{lineInfo.LineNumber}列：{lineInfo.LinePosition}";
+                    }
+
+                    string errorMessage = Formatter.String(Resources.Ex_Ea_Xml_XmlClass_InternalDeserialize_PropertyDeserializeFailed, typeof(PlainDictionary), reader.Name, position);
                     Logger.Error(errorMessage, ex);
                     if (deserializer.Options.SkipError)
                     {
@@ -260,11 +278,11 @@ namespace Ea.Data
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
         /// <param name="value"></param>
-        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonObject json, object value)
+        void IXmlSerialization.Serialize(Kernel kernel, JsonSerializer serializer, XmlClass xmlClass, JsonNode json, object value)
         {
             foreach (KeyValuePair<string, object> pair in dictionary)
             {
-                json.As<JsonDictionary>().Add(pair.Key, pair.Value);
+                json.AsObject().AddValue(pair.Key, pair.Value);
             }
         }
 
@@ -275,15 +293,15 @@ namespace Ea.Data
         /// <param name="deserializer"></param>
         /// <param name="xmlClass"></param>
         /// <param name="json"></param>
-        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonObject json)
+        void IXmlSerialization.Deserialize(Kernel kernel, JsonDeserializer deserializer, XmlClass xmlClass, JsonNode json)
         {
-            foreach (KeyValuePair<string, JsonObject> pair in json.As<JsonDictionary>())
+            foreach (KeyValuePair<string, JsonNode> pair in json.AsObject())
             {
                 if (pair.Key == XmlClass.PROPERTY_TYPE_ID)
                 {
                     continue;
                 }
-                dictionary.Add(pair.Key, pair.Value.As<JsonValue>().Value);
+                dictionary.Add(pair.Key, pair.Value.AsValue().Value);
             }
         }
 

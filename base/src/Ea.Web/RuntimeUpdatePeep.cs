@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -34,7 +34,7 @@ namespace Ea.Web
         protected override void ProcessRequest()
         {
             int expectedProcess = QueryString.Get<int>(RuntimeUpdateConfirm.PARAM_PROCESS);
-            JsonDictionary json = new JsonDictionary();
+            JsonObject json = new JsonObject();
             try
             {
                 RuntimePackageUpdater updater = Program.PeepUpdate();
@@ -43,25 +43,25 @@ namespace Ea.Web
                     if (expectedProcess == Environment.ProcessId)
                     {
                         // 运行库升级完成
-                        json.Add("isEnd", true).Add("errcode", 0).Add("msgs", new JsonArray());
+                        json.AddValue("isEnd", true).AddValue("errcode", 0).Add("msgs", new JsonArray());
                     }
                     else
                     {
                         // 升级被打断中止
-                        json.Add("isEnd", true).Add("errcode", 1).Add("msgs", BuildMsgs(new List<(string, bool)>() { ("升级被打断中止", true) }));
+                        json.AddValue("isEnd", true).AddValue("errcode", 1).Add("msgs", BuildMsgs(new List<(string, bool)>() { ("升级被打断中止", true) }));
                     }
                 }
                 else
                 {
-                    json.Add("isEnd", updater.IsCompleted)
-                        .Add("errcode", updater.HasError ? 1 : 0)
+                    json.AddValue("isEnd", updater.IsCompleted)
+                        .AddValue("errcode", updater.HasError ? 1 : 0)
                         .Add("msgs", BuildMsgs(updater.GetMessages()));
                 }
             }
             catch(Exception ex)
             {
-                json.Add("isEnd", true)
-                    .Add("errcode", 1)
+                json.AddValue("isEnd", true)
+                    .AddValue("errcode", 1)
                     .Add("msgs", BuildMsgs(new List<(string, bool)>() { (EaException.MessageAndStack(ex), true) }));
             }
             ReturnJson(json);

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Schema;
@@ -63,28 +64,28 @@ namespace Ea.Authentication
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="xmlNode"></param>
+        /// <param name="jsonRoot"></param>
         /// <returns></returns>
-        public static List<DiagnosisAccess> Parse(XmlNode xmlNode)
+        public static List<DiagnosisAccess> Parse(JsonNode jsonRoot)
         {
             List<DiagnosisAccess> list = new List<DiagnosisAccess>();
             HashSet<string> ips = new HashSet<string>();
 
-            if (xmlNode == null)
+            if (jsonRoot == null)
             {
                 return list;
             }
 
-            foreach (XmlNode childNode in xmlNode.SelectNodes(nameof(DiagnosisAccess)))
+            foreach (JsonObject childNode in jsonRoot.AsArray())
             {
-                string ipString = XmlUtil.ReadAttr(childNode, nameof(Ip), null);
-                if (string.IsNullOrEmpty(ipString))
+                if (!childNode.ContainsKey(nameof(Ip)))
                 {
                     continue;
                 }
 
                 try
                 {
+                    string ipString = childNode[nameof(Ip)].GetValue<string>();
                     IPAddress ip = IPAddress.Parse(ipString);
                     ipString = ip.ToString();
                     if (ips.Contains(ipString))
@@ -95,8 +96,8 @@ namespace Ea.Authentication
                     list.Add(new DiagnosisAccess()
                     {
                         Ip = ipString,
-                        Comment = XmlUtil.ReadAttr(childNode, nameof(Comment), null),
-                        CreatingAt = XmlUtil.ReadAttr(childNode, nameof(CreatingAt), null)
+                        Comment = childNode[nameof(Comment)].GetValue<string>(),
+                        CreatingAt = childNode[nameof(CreatingAt)].GetValue<string>()
                     });
                     ips.Add(ipString);
                 }

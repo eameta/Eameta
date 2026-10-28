@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -118,6 +118,34 @@ namespace Ea.Data
                 throw new BentityException(string.Format("Cannot found bfield by id {0}.", bfieldId), ex);
             }
             catch(InvalidCastException ex)
+            {
+                throw new BentityException(string.Format("Bfield is not cast to {0}.", typeof(T).Name), ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="bfieldId"></param>
+        /// <param name="bfield"></param>
+        /// <returns></returns>
+        public bool TryGetBfield<T>(Comb bfieldId, out T bfield) where T : Bfield
+        {
+            ArgumentValidation.CheckEmpty(nameof(bfieldId), bfieldId);
+
+            if (!idBfields.TryGetValue(bfieldId, out Bfield bf))
+            {
+                bfield = default;
+                return false;
+            }
+
+            try
+            {
+                bfield = (T)bf;
+                return true;
+            }
+            catch (InvalidCastException ex)
             {
                 throw new BentityException(string.Format("Bfield is not cast to {0}.", typeof(T).Name), ex);
             }

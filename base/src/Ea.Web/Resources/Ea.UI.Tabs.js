@@ -1,23 +1,23 @@
-﻿/* 标签面板 */
+/* 标签面板 */
 $.extend(Ea.UI, {
    Tabs: function (container) {
       var links = $('#' + container).find('.nav-tabs>li>a');
       var panes = $('#' + container).find('.tab-content>.tab-pane');
-      //Ea.log(links, panes);
+      //log.debug(links, panes);
       var count = links.length;
       if (count !== panes.length) return;
 
       var fn = function (tabIndex) {
-         //Ea.log(tabIndex);
+         //log.debug(tabIndex);
          return function () {
             panes.each(function (index) {
-               //Ea.log($(this));
+               //log.debug($(this));
                if (index === tabIndex) $(this).addClass('active');
                else $(this).removeClass('active');
             });
 
             links.each(function (link, index) {
-               //Ea.log($(this));
+               //log.debug($(this));
                if (index === tabIndex) $(this).parent().addClass('active');
                else $(this).parent().removeClass('active');
             });

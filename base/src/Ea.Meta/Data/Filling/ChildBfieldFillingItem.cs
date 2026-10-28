@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,6 +20,7 @@ using Ea.Data.Island;
 using Ea.Data.Source;
 using Ea.Expressive;
 using Ea.Globalization;
+using Ea.Meta;
 using Ea.Xml;
 
 namespace Ea.Data.Filling;
@@ -730,4 +731,54 @@ public sealed class ChildBfieldFillingItem : AbstractAnyToBfieldFillingItem
                 $" / {BooleanUtil.GetDisplayName<ChildBfieldFillingItem>(runningContext.Kernel, nameof(DifferentTargetIsReserved), DifferentTargetIsReserved)}";
         }
     }
+
+    #region 分析模型的依赖情况
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="targetModel"></param>
+    /// <returns></returns>
+    protected override (MetaModelDependentLevel Level, IMetaModel Model) ParseDependantImpl(IRunningContext runningContext, IMetaModel targetModel)
+    {
+        (MetaModelDependentLevel level, IMetaModel model) = base.ParseDependantImpl(runningContext, targetModel);
+        if (level == MetaModelDependentLevel.Strong)
+        {
+            return (level, model);
+        }
+
+        // 装填目标子表字段属强依赖：字段被删除后装填项无法工作，只能删除装填项
+        var (level2, model2) = GetHardBfieldDependant(targetModel, TargetBfield);
+
+        // 行次字段（TargetLineNumberBfield 暂未在初始化中绑定，故按字段名比对），属可断开依赖
+        AbstractChildBfield targetChildBfield = TargetBfield as AbstractChildBfield;
+        if (targetChildBfield != null
+            && !String.IsNullOrEmpty(TargetLineNumberBfieldName)
+            && targetModel is Bfield lineNumberBfield
+            && lineNumberBfield.Parent != null
+            && lineNumberBfield.Parent.EntityName == targetChildBfield.ChildBentity.EntityName
+            && lineNumberBfield.Name == TargetLineNumberBfieldName)
+        {
+            (level2, model2) = Max((level2, model2), (MetaModelDependentLevel.Breakable, (IMetaModel)this));
+        }
+
+        // 各类条件表达式中的字段引用属可断开依赖：调整表达式即可解除
+        var (level3, model3) = Max(
+            GetExpressionDependant(runningContext, targetModel, FillingExpressionResource, TargetCondition),
+            GetExpressionDependant(runningContext, targetModel, FillingExpressionResource, TargetCountLimitExpression),
+            GetExpressionDependant(runningContext, targetModel, FillingExpressionResource, DifferentTargetReservingCondition),
+            GetExpressionDependant(runningContext, targetModel, IdentifyExpressionResource, IdentifyCondition));
+
+        // 子装填项（仅在已配置时下钻，避免访问 Filling 属性时创建空实例）
+        var (level4, model4) = (MetaModelDependentLevel.None, (IMetaModel)this);
+        if (filling != null)
+        {
+            (level4, model4) = ((ISecondaryMetaModel)filling).ParseDependant(runningContext, targetModel);
+        }
+
+        return Max((level, model), (level2, model2), (level3, model3), (level4, model4));
+    }
+
+    #endregion
 }

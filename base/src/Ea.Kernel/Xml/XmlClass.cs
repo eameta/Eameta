@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. £¨³É¶¼ÎÄË«Èí¼şÓĞÏŞ¹«Ë¾£©
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. ï¼ˆæˆéƒ½æ–‡åŒè½¯ä»¶æœ‰é™å…¬å¸ï¼‰
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -73,13 +73,13 @@ namespace Ea.Xml
             {
                 if (!propertyInfo.CanRead || propertyInfo.GetGetMethod() == null || (ignoreProperties != null && ignoreProperties.Contains(propertyInfo.Name)))
                 {
-                    // 1. Ìø¹ı²»Ö§³Ö¶ÁµÄÊôĞÔ
-                    // 2. Ìø¹ı¶Á·½·¨²»ÊÇ¹«ÓÃ·½·¨µÄÊôĞÔ
-                    // 3. Ìø¹ıÔÚÀàĞÍÌØÕ÷ÉÏÖ¸Ã÷ÒªºöÂÔµÄÊôĞÔ
+                    // 1. è·³è¿‡ä¸æ”¯æŒè¯»çš„å±æ€§
+                    // 2. è·³è¿‡è¯»æ–¹æ³•ä¸æ˜¯å…¬ç”¨æ–¹æ³•çš„å±æ€§
+                    // 3. è·³è¿‡åœ¨ç±»å‹ç‰¹å¾ä¸ŠæŒ‡æ˜è¦å¿½ç•¥çš„å±æ€§
                     continue;
                 }
 
-                // ÊÇ·ñÉùÃ÷ºöÂÔ
+                // æ˜¯å¦å£°æ˜å¿½ç•¥
                 if (propertyInfo.GetCustomAttributes(XmlIgnoreAttributeType, false).Length > 0)
                 {
                     continue;
@@ -89,7 +89,7 @@ namespace Ea.Xml
 
                 if (propertyInfo.CanWrite)
                 {
-                    // Ìø¹ıĞ´·½·¨²»ÊÇ¹«¹²·½·¨µÄÊôĞÔ
+                    // è·³è¿‡å†™æ–¹æ³•ä¸æ˜¯å…¬å…±æ–¹æ³•çš„å±æ€§
                     if (propertyInfo.GetSetMethod() == null)
                     {
                         continue;
@@ -102,25 +102,25 @@ namespace Ea.Xml
                         object[] attrs = propertyInfo.GetCustomAttributes(XmlElementAttributeType, false);
                         if (attrs.Length > 0)
                         {
-                            // ÌØÊâÉùÃ÷°´¸´ÔÓÊôĞÔ·½Ê½ĞòÁĞ»¯µÄ£¬´¦ÀíÎª¸´ÔÓÊôĞÔ
+                            // ç‰¹æ®Šå£°æ˜æŒ‰å¤æ‚å±æ€§æ–¹å¼åºåˆ—åŒ–çš„ï¼Œå¤„ç†ä¸ºå¤æ‚å±æ€§
                             XmlElementAttribute attr = (XmlElementAttribute)attrs[0];
                             propertyList.Add(new XmlElementPlainProperty(this, propertyInfo, isNullable, attr.Cdata, attr.IsRaw));
                         }
                         else
                         {
-                            // ¼òµ¥ÊôĞÔ
+                            // ç®€å•å±æ€§
                             propertyList.Add(new XmlPlainProperty(this, propertyInfo, isNullable));
                         }
                     }
                     else if (propertyType.IsArray)
                     {
-                        // ³ÉÔ±ÀàĞÍÎŞ·¨ĞòÁĞ»¯µÄÊı×éÀàĞÍ
+                        // æˆå‘˜ç±»å‹æ— æ³•åºåˆ—åŒ–çš„æ•°ç»„ç±»å‹
                         if (propertyType.GetArrayRank() == 1)
                         {
                             Type arrayType = propertyType.GetElementType();
                             if (arrayType.IsSealed)
                             {
-                                // ½öÓĞÎ¨Ò»³ÉÔ±ÀàĞÍ
+                                // ä»…æœ‰å”¯ä¸€æˆå‘˜ç±»å‹
                                 propertyList.Add(new XmlArrayProperty(this, propertyInfo, arrayType, null));
                             }
                             else
@@ -133,7 +133,7 @@ namespace Ea.Xml
                                 }
                                 else if (arrayTypes.Count > 1)
                                 {
-                                    // ÓĞ¶à¸ö³ÉÔ±ÀàĞÍ
+                                    // æœ‰å¤šä¸ªæˆå‘˜ç±»å‹
                                     propertyList.Add(new XmlArrayProperty(kernel, this, propertyInfo, new List<Type>(arrayTypes).ToArray(), null));
                                 }
                             }
@@ -141,13 +141,13 @@ namespace Ea.Xml
                     }
                     else
                     {
-                        // ¸´ÔÓÊôĞÔ
+                        // å¤æ‚å±æ€§
                         propertyList.Add(new XmlComplexProperty(this, propertyInfo));
                     }
                 }
                 else if (InterfaceEnumerableType.IsAssignableFrom(propertyType))
                 {
-                    // ¼¯ºÏÊôĞÔ
+                    // é›†åˆå±æ€§
                     object[] attrs = propertyType.GetCustomAttributes(XmlEnumerableAttributeType, false);
                     if (attrs.Length > 0)
                     {
@@ -164,12 +164,12 @@ namespace Ea.Xml
                         XmlEnumerableAttribute firstAttr = (XmlEnumerableAttribute)attrs[0];
                         if (attrs.Length == 1 && !firstAttr.Inherit)
                         {
-                            // ½öÓĞÎ¨Ò»³ÉÔ±ÀàĞÍ
+                            // ä»…æœ‰å”¯ä¸€æˆå‘˜ç±»å‹
                             propertyList.Add(new XmlEnumerableProperty(this, propertyInfo, firstAttr.Type, ignoreDynamicPredict));
                         }
                         else
                         {
-                            // ÓĞ¶àÀàĞÍ³ÉÔ±£¬ĞèÒªÕÒ³öËùÓĞ·ûºÏÌõ¼şµÄÀàĞÍ³ÉÔ±
+                            // æœ‰å¤šç±»å‹æˆå‘˜ï¼Œéœ€è¦æ‰¾å‡ºæ‰€æœ‰ç¬¦åˆæ¡ä»¶çš„ç±»å‹æˆå‘˜
                             List<Type> types = new List<Type>();
                             foreach (XmlEnumerableAttribute attr in attrs)
                             {
@@ -188,7 +188,7 @@ namespace Ea.Xml
                     }
                     else
                     {
-                        // ÌØÊâ´¦ÀíList<T>ÀàĞÍÊôĞÔ
+                        // ç‰¹æ®Šå¤„ç†List<T>ç±»å‹å±æ€§
                         if (propertyType.IsGenericType && propertyType.GetGenericTypeDefinition() == typeof(List<>))
                         {
                             Type memberType = propertyType.GetGenericArguments()[0];
@@ -218,7 +218,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊÇ·ñĞòÁĞ»¯ÎªJsonArray£¨Ä¬ÈÏÎªJsonDictionary£©
+        /// æ˜¯å¦åºåˆ—åŒ–ä¸ºJsonArrayï¼ˆé»˜è®¤ä¸ºJsonDictionaryï¼‰
         /// </summary>
         public bool IsJsonArray
         {
@@ -233,7 +233,7 @@ namespace Ea.Xml
             get { return properties; }
         }
 
-        #region ĞòÁĞ»¯
+        #region åºåˆ—åŒ–
 
         /// <summary>
         /// 
@@ -246,7 +246,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ĞòÁĞ»¯
+        /// åºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="serializer"></param>
@@ -259,7 +259,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ĞòÁĞ»¯
+        /// åºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="serializer"></param>
@@ -273,7 +273,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ĞòÁĞ»¯
+        /// åºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="serializer"></param>
@@ -286,7 +286,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ĞòÁĞ»¯
+        /// åºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="serializer"></param>
@@ -303,7 +303,7 @@ namespace Ea.Xml
             Debug.AssertIsNotNull(instance);
 #endif
 
-            // ÓÅÏÈ²ÉÓÃ×Ô¶¨ÒåµÄXmlĞòÁĞ»¯
+            // ä¼˜å…ˆé‡‡ç”¨è‡ªå®šä¹‰çš„Xmlåºåˆ—åŒ–
             IXmlSerialization xmlSerialization = instance as IXmlSerialization;
             if (xmlSerialization != null)
             {
@@ -313,7 +313,7 @@ namespace Ea.Xml
 
             writer.WriteStartElement(tagName ?? type.Name);
 
-            // ¼òµ¥ÊôĞÔ
+            // ç®€å•å±æ€§
             if (Properties.HasPlain)
             {
                 IEnumerator<XmlProperty> plainEnumerator = Properties.GetPlainEnumerator();
@@ -335,14 +335,14 @@ namespace Ea.Xml
                     if (propertyValue == null || Equals(propertyValue, property.IgnoreValue)
                         || IsEmptyArray(property, propertyValue) || IsXmlIgnoreDynamic(propertyValue))
                     {
-                        // Ìø¹ı¿ÕÖµ£¬µÈÓÚ¶¯Ì¬ºöÂÔÖµÊ±Ìø¹ı
+                        // è·³è¿‡ç©ºå€¼ï¼Œç­‰äºåŠ¨æ€å¿½ç•¥å€¼æ—¶è·³è¿‡
                         continue;
                     }
 
                     try
                     {
-                        // ¶¯Ì¬ºöÂÔ
-                        // ÊôĞÔÉÏÉèÖÃµÄºöÂÔÅĞ¶ÏÆ÷
+                        // åŠ¨æ€å¿½ç•¥
+                        // å±æ€§ä¸Šè®¾ç½®çš„å¿½ç•¥åˆ¤æ–­å™¨
                         if (property.IgnoreDynamicPredictType != null)
                         {
                             if (kernel.CreateInstance<IXmlIgnoreDynamicPredict>(property.IgnoreDynamicPredictType).Predict(kernel, this, property, instance, propertyValue))
@@ -351,7 +351,7 @@ namespace Ea.Xml
                             }
                         }
 
-                        // È«¾Ö´«ÈëµÄºöÂÔÅĞ¶ÏÆ÷
+                        // å…¨å±€ä¼ å…¥çš„å¿½ç•¥åˆ¤æ–­å™¨
                         if (ignoreDynamicPredict != null && ignoreDynamicPredict.Predict(kernel, this, property, instance, propertyValue))
                         {
                             continue;
@@ -367,7 +367,7 @@ namespace Ea.Xml
             }
             writer.WriteAttributeString(PROPERTY_TYPE_ID, idString);
 
-            // ¸´ÔÓÊôĞÔ
+            // å¤æ‚å±æ€§
             if (Properties.HasElement)
             {
                 IEnumerator<XmlProperty> complexEnumerator = Properties.GetElementEnumerator();
@@ -388,13 +388,13 @@ namespace Ea.Xml
 
                     if (propertyValue == null || Equals(propertyValue, property.IgnoreValue) || IsXmlIgnoreDynamic(propertyValue))
                     {
-                        // Ìø¹ı¿ÕÖµ£¬µÈÓÚ¶¯Ì¬ºöÂÔÖµÊ±Ìø¹ı
+                        // è·³è¿‡ç©ºå€¼ï¼Œç­‰äºåŠ¨æ€å¿½ç•¥å€¼æ—¶è·³è¿‡
                         continue;
                     }
 
                     try
                     {
-                        // ¶¯Ì¬ºöÂÔ
+                        // åŠ¨æ€å¿½ç•¥
                         if (property.IgnoreDynamicPredictType != null)
                         {
                             if (kernel.CreateInstance<IXmlIgnoreDynamicPredict>(property.IgnoreDynamicPredictType).Predict(kernel, this, property, instance, propertyValue))
@@ -403,7 +403,7 @@ namespace Ea.Xml
                             }
                         }
 
-                        // ´«ÈëºöÂÔÅĞ¶ÏÆ÷
+                        // ä¼ å…¥å¿½ç•¥åˆ¤æ–­å™¨
                         if (ignoreDynamicPredict != null && ignoreDynamicPredict.Predict(kernel, this, property, instance, propertyValue))
                         {
                             continue;
@@ -418,7 +418,7 @@ namespace Ea.Xml
                 }
             }
 
-            // Ã¶¾ÙÊôĞÔ
+            // æšä¸¾å±æ€§
             if (Properties.HasEnumerable)
             {
                 IEnumerator<XmlEnumerableProperty> enumerableEnumerator = Properties.GetEnumerableEnumerator();
@@ -443,7 +443,7 @@ namespace Ea.Xml
                             continue;
                         }
 
-                        // ¶¯Ì¬ºöÂÔ
+                        // åŠ¨æ€å¿½ç•¥
                         if (property.IgnoreDynamicPredictType != null)
                         {
                             if (kernel.CreateInstance<IXmlIgnoreDynamicPredict>(property.IgnoreDynamicPredictType).Predict(kernel, this, property, instance, propertyValue))
@@ -452,7 +452,7 @@ namespace Ea.Xml
                             }
                         }
 
-                        // ´«ÈëºöÂÔÅĞ¶ÏÆ÷
+                        // ä¼ å…¥å¿½ç•¥åˆ¤æ–­å™¨
                         if (ignoreDynamicPredict != null && ignoreDynamicPredict.Predict(kernel, this, property, instance, propertyValue))
                         {
                             continue;
@@ -471,7 +471,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊÇ·ñÎª¿ÕÊı×é
+        /// æ˜¯å¦ä¸ºç©ºæ•°ç»„
         /// </summary>
         /// <param name="xmlProperty"></param>
         /// <param name="propertyValue"></param>
@@ -482,7 +482,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ÊÇ·ñºöÂÔ
+        /// æ˜¯å¦å¿½ç•¥
         /// </summary>
         /// <param name="propertyValue"></param>
         /// <returns></returns>
@@ -493,10 +493,10 @@ namespace Ea.Xml
 
         #endregion
 
-        #region ·´ĞòÁĞ»¯
+        #region ååºåˆ—åŒ–
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯
+        /// ååºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="deserializer"></param>
@@ -509,7 +509,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯
+        /// ååºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="deserializer"></param>
@@ -523,7 +523,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯
+        /// ååºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="deserializer"></param>
@@ -537,7 +537,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯
+        /// ååºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="deserializer"></param>
@@ -553,7 +553,7 @@ namespace Ea.Xml
             Debug.AssertIsNotNull(reader);
 #endif
 
-            // ÓÅÏÈ²ÉÓÃ×Ô¶¨ÒåµÄ·´ĞòÁĞ»¯
+            // ä¼˜å…ˆé‡‡ç”¨è‡ªå®šä¹‰çš„ååºåˆ—åŒ–
             IXmlSerialization xmlSerialization = instance as IXmlSerialization;
             if (xmlSerialization != null)
             {
@@ -563,7 +563,7 @@ namespace Ea.Xml
 
             bool isEmptyElement = reader.IsEmptyElement;
 
-            // ¶ÁÈ¡ËùÓĞÄÚÇ¶ÊôĞÔ£¨¼òµ¥ÊôĞÔ£©
+            // è¯»å–æ‰€æœ‰å†…åµŒå±æ€§ï¼ˆç®€å•å±æ€§ï¼‰
             if (reader.MoveToFirstAttribute())
             {
                 do
@@ -605,7 +605,7 @@ namespace Ea.Xml
                 deserializer.Listener.InbuiltPropertiesDeserialized(kernel, deserializer, reader, deserializeStack, instance);
             }
 
-            // ¶ÁÈ¡ÆäËûÊôĞÔ
+            // è¯»å–å…¶ä»–å±æ€§
             if (isEmptyElement)
             {
                 return;
@@ -647,7 +647,7 @@ namespace Ea.Xml
                 }
                 else
                 {
-                    // ¼ÌĞø¶ÁÈ¡£¬Ö±µ½Ìø¹ıÕâ¸öÎŞ·¨Ê¶±ğµÄ½ÚµãÎªÖ¹
+                    // ç»§ç»­è¯»å–ï¼Œç›´åˆ°è·³è¿‡è¿™ä¸ªæ— æ³•è¯†åˆ«çš„èŠ‚ç‚¹ä¸ºæ­¢
                     InternalSkipNode(reader);
                 }
             }
@@ -675,7 +675,7 @@ namespace Ea.Xml
 
         #endregion
 
-        #region ¿ËÂ¡
+        #region å…‹éš†
 
         /// <summary>
         /// 
@@ -695,7 +695,7 @@ namespace Ea.Xml
                 return;
             }
 
-            // ¼òµ¥ÊôĞÔ
+            // ç®€å•å±æ€§
             if (properties.HasPlain)
             {
                 IEnumerator<XmlProperty> plainEnumerator = Properties.GetPlainEnumerator();
@@ -714,7 +714,7 @@ namespace Ea.Xml
                 }
             }
 
-            // ¸´ÔÓÊôĞÔ
+            // å¤æ‚å±æ€§
             if (Properties.HasElement)
             {
                 IEnumerator<XmlProperty> complexEnumerator = Properties.GetElementEnumerator();
@@ -733,7 +733,7 @@ namespace Ea.Xml
                 }
             }
 
-            // Ã¶¾ÙÊôĞÔ
+            // æšä¸¾å±æ€§
             if (Properties.HasEnumerable)
             {
                 IEnumerator<XmlEnumerableProperty> enumerableEnumerator = Properties.GetEnumerableEnumerator();
@@ -752,7 +752,7 @@ namespace Ea.Xml
                 }
             }
 
-            // µ÷ÓÃ×Ô¶¨ÒåµÄ¿ËÂ¡´¦Àí
+            // è°ƒç”¨è‡ªå®šä¹‰çš„å…‹éš†å¤„ç†
             IXmlCloneable xmlCloneable = target as IXmlCloneable;
             if (xmlCloneable != null)
             {
@@ -767,14 +767,14 @@ namespace Ea.Xml
 
         #endregion
 
-        #region JSONĞòÁĞ»¯
+        #region JSONåºåˆ—åŒ–
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="serializer"></param>
         /// <param name="json"></param>
-        public void WriteTypeId(JsonSerializer serializer, JsonDictionary json)
+        public void WriteTypeId(JsonSerializer serializer, JsonObject json)
         {
             ArgumentValidation.CheckNull("serializer", serializer);
             ArgumentValidation.CheckNull("json", json);
@@ -782,17 +782,17 @@ namespace Ea.Xml
             {
                 return;
             }
-            json.Add(PROPERTY_TYPE_ID, idString);
+            json.AddValue(PROPERTY_TYPE_ID, idString);
         }
 
         /// <summary>
-        /// JSONĞòÁĞ»¯
+        /// JSONåºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="serializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        public void Serialize(Kernel kernel, JsonSerializer serializer, JsonDictionary json, object instance)
+        public void Serialize(Kernel kernel, JsonSerializer serializer, JsonObject json, object instance)
         {
             ArgumentValidation.CheckNull("kernel", kernel);
             ArgumentValidation.CheckNull("serializer", serializer);
@@ -802,13 +802,13 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// JSONĞòÁĞ»¯
+        /// JSONåºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="serializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
-        internal void InternalSerialize(Kernel kernel, JsonSerializer serializer, JsonObject json, object instance)
+        internal void InternalSerialize(Kernel kernel, JsonSerializer serializer, JsonNode json, object instance)
         {
 #if DEBUG
             Debug.AssertIsNotNull(kernel);
@@ -817,21 +817,21 @@ namespace Ea.Xml
             Debug.AssertIsNotNull(instance);
 #endif
 
-            // ÓÅÏÈ²ÉÓÃ×Ô¶¨ÒåµÄĞòÁĞ»¯½Ó¿Ú
+            // ä¼˜å…ˆé‡‡ç”¨è‡ªå®šä¹‰çš„åºåˆ—åŒ–æ¥å£
             IXmlSerialization xmlSerialization = instance as IXmlSerialization;
             if (xmlSerialization != null)
             {
                 xmlSerialization.Serialize(kernel, serializer, this, json, instance);
-                if (!serializer.IgnoreTypeId && json is JsonDictionary)
+                if (!serializer.IgnoreTypeId && json is JsonObject)
                 {
-                    json.As<JsonDictionary>().Set(PROPERTY_TYPE_ID, idString);
+                    json.AsObject().Set(PROPERTY_TYPE_ID, JsonValue.Create(idString));
                 }
                 return;
             }
 
-            JsonDictionary jsonDictionary = json.As<JsonDictionary>();
+            JsonObject jsonDictionary = json.AsObject();
 
-            // ¼òµ¥ÊôĞÔ
+            // ç®€å•å±æ€§
             if (Properties.HasPlain)
             {
                 IEnumerator<XmlProperty> plainEnumerator = Properties.GetPlainEnumerator();
@@ -852,13 +852,13 @@ namespace Ea.Xml
 
                     if (propertyValue == null || Equals(propertyValue, property.IgnoreValue) || IsXmlIgnoreDynamic(propertyValue))
                     {
-                        // Ìø¹ı¿ÕÖµ£¬µÈÓÚ¶¯Ì¬ºöÂÔÖµÊ±Ìø¹ı
+                        // è·³è¿‡ç©ºå€¼ï¼Œç­‰äºåŠ¨æ€å¿½ç•¥å€¼æ—¶è·³è¿‡
                         continue;
                     }
 
                     try
                     {
-                        // ¶¯Ì¬ºöÂÔ
+                        // åŠ¨æ€å¿½ç•¥
                         if (property.IgnoreDynamicPredictType != null)
                         {
                             if (kernel.CreateInstance<IXmlIgnoreDynamicPredict>(property.IgnoreDynamicPredictType).Predict(kernel, this, property, instance, propertyValue))
@@ -876,7 +876,7 @@ namespace Ea.Xml
                 }
             }
 
-            // ¸´ÔÓÊôĞÔ
+            // å¤æ‚å±æ€§
             if (Properties.HasElement)
             {
                 IEnumerator<XmlProperty> complexEnumerator = Properties.GetElementEnumerator();
@@ -897,13 +897,13 @@ namespace Ea.Xml
 
                     if (propertyValue == null || Equals(propertyValue, property.IgnoreValue) || IsXmlIgnoreDynamic(propertyValue))
                     {
-                        // Ìø¹ı¿ÕÖµ£¬µÈÓÚ¶¯Ì¬ºöÂÔÖµÊ±Ìø¹ı
+                        // è·³è¿‡ç©ºå€¼ï¼Œç­‰äºåŠ¨æ€å¿½ç•¥å€¼æ—¶è·³è¿‡
                         continue;
                     }
 
                     try
                     {
-                        // ¶¯Ì¬ºöÂÔ
+                        // åŠ¨æ€å¿½ç•¥
                         if (property.IgnoreDynamicPredictType != null)
                         {
                             if (kernel.CreateInstance<IXmlIgnoreDynamicPredict>(property.IgnoreDynamicPredictType).Predict(kernel, this, property, instance, propertyValue))
@@ -921,7 +921,7 @@ namespace Ea.Xml
                 }
             }
 
-            // Ã¶¾ÙÊôĞÔ
+            // æšä¸¾å±æ€§
             if (Properties.HasEnumerable)
             {
                 IEnumerator<XmlEnumerableProperty> enumerableEnumerator = Properties.GetEnumerableEnumerator();
@@ -941,7 +941,7 @@ namespace Ea.Xml
                     object propertyValue = property.GetValue(instance);
                     try
                     {
-                        // ¶¯Ì¬ºöÂÔ
+                        // åŠ¨æ€å¿½ç•¥
                         if (property.IgnoreDynamicPredictType != null)
                         {
                             if (kernel.CreateInstance<IXmlIgnoreDynamicPredict>(property.IgnoreDynamicPredictType).Predict(kernel, this, property, instance, propertyValue))
@@ -962,34 +962,34 @@ namespace Ea.Xml
             if (serializer.EnableComment)
             {
                 string typeDisplayName = kernel.Resource.GetString(Type);
-                jsonDictionary.Add("?" + PROPERTY_TYPE_ID, String.Format("ÀàĞÍ±êÊ¶ {{Comb}} {0} {1}", Type.FullName, typeDisplayName));
+                jsonDictionary.AddValue("?" + PROPERTY_TYPE_ID, String.Format("ç±»å‹æ ‡è¯† {{Comb}} {0} {1}", Type.FullName, typeDisplayName));
             }
             if (!serializer.IgnoreTypeId)
             {
-                jsonDictionary.Add(PROPERTY_TYPE_ID, idString);
+                jsonDictionary.AddValue(PROPERTY_TYPE_ID, idString);
             }
         }
 
         #endregion
 
-        #region JSON ·´ĞòÁĞ»¯
+        #region JSON ååºåˆ—åŒ–
 
         /// <summary>
-        /// ·´ĞòÁĞ»¯
+        /// ååºåˆ—åŒ–
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="deserializer"></param>
         /// <param name="json"></param>
         /// <param name="instance"></param>
         /// <returns></returns>
-        internal void InternalDeserialize(Kernel kernel, JsonDeserializer deserializer, JsonObject json, object instance)
+        internal void InternalDeserialize(Kernel kernel, JsonDeserializer deserializer, JsonNode json, object instance)
         {
 #if DEBUG
             Debug.AssertIsNotNull(deserializer);
             Debug.AssertIsNotNull(json);
 #endif
 
-            // ÓÅÏÈ²ÉÓÃ×Ô¶¨ÒåµÄ·´ĞòÁĞ»¯
+            // ä¼˜å…ˆé‡‡ç”¨è‡ªå®šä¹‰çš„ååºåˆ—åŒ–
             IXmlSerialization xmlSerialization = instance as IXmlSerialization;
             if (xmlSerialization != null)
             {
@@ -997,7 +997,7 @@ namespace Ea.Xml
                 return;
             }
 
-            foreach(KeyValuePair<string, JsonObject> kvp in json.As<JsonDictionary>())
+            foreach(KeyValuePair<string, JsonNode> kvp in json.AsObject())
             {
                 XmlProperty xmlProperty;
                 if (!Properties.TryGet(kvp.Key, out xmlProperty))
@@ -1024,16 +1024,16 @@ namespace Ea.Xml
 
             if (deserializer.Listener != null && deserializer.Listener.IsInvokePropertiesDeserialized)
             {
-                deserializer.Listener.PropertiesDeserialized(kernel, deserializer, json.As<JsonDictionary>(), instance);
+                deserializer.Listener.PropertiesDeserialized(kernel, deserializer, json.AsObject(), instance);
             }
         }
 
         #endregion
 
-        #region ×°Ìî·¶ÀıÊı¾İ
+        #region è£…å¡«èŒƒä¾‹æ•°æ®
 
         /// <summary>
-        /// ×°Ìî·¶ÀıÊı¾İ
+        /// è£…å¡«èŒƒä¾‹æ•°æ®
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="xmlClassPool"></param>
@@ -1047,7 +1047,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ×°Ìî·¶ÀıÊı¾İ
+        /// è£…å¡«èŒƒä¾‹æ•°æ®
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="xmlClassPool"></param>
@@ -1060,7 +1060,7 @@ namespace Ea.Xml
                 return;
             }
 
-            // ¼òµ¥ÊôĞÔ
+            // ç®€å•å±æ€§
             if (properties.HasPlain)
             {
                 IEnumerator<XmlProperty> plainEnumerator = Properties.GetPlainEnumerator();
@@ -1072,7 +1072,7 @@ namespace Ea.Xml
                 }
             }
 
-            // ¸´ÔÓÊôĞÔ
+            // å¤æ‚å±æ€§
             if (Properties.HasElement)
             {
                 IEnumerator<XmlProperty> complexEnumerator = Properties.GetElementEnumerator();
@@ -1084,7 +1084,7 @@ namespace Ea.Xml
                 }
             }
 
-            // ¿ÉÃ¶¾ÙÊôĞÔ
+            // å¯æšä¸¾å±æ€§
             if (Properties.HasEnumerable)
             {
                 IEnumerator<XmlEnumerableProperty> enumerableEnumerator = Properties.GetEnumerableEnumerator();
@@ -1099,10 +1099,10 @@ namespace Ea.Xml
 
         #endregion
 
-        #region Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿ÉXMLĞòÁĞ»¯µÄÊôĞÔ
+        #region æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯XMLåºåˆ—åŒ–çš„å±æ€§
 
         /// <summary>
-        /// Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿É¸ß¼¶ĞòÁĞ»¯µÄÊôĞÔ
+        /// æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯é«˜çº§åºåˆ—åŒ–çš„å±æ€§
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="instance"></param>
@@ -1117,7 +1117,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿ÉXMLĞòÁĞ»¯µÄÊôĞÔ
+        /// æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯XMLåºåˆ—åŒ–çš„å±æ€§
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="pool"></param>
@@ -1135,7 +1135,7 @@ namespace Ea.Xml
                 XmlClass propertyXmlClass;
                 if (pool.TryGet(xmlProperty.DataType, out propertyXmlClass))
                 {
-                    // ¸ß¼¶ÊôĞÔ
+                    // é«˜çº§å±æ€§
                     object propertyValue = xmlProperty.GetValue(instance);
                     if(propertyValue != null)
                     {
@@ -1177,11 +1177,11 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿É¸ß¼¶ĞòÁĞ»¯µÄÊôĞÔ
+        /// æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯é«˜çº§åºåˆ—åŒ–çš„å±æ€§
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="instance"></param>
-        /// <param name="handler">±éÀúÖ´ĞĞº¯Êı£¬·µ»ØÖµÎªÕæÊ±¼ÌĞøÏòÏÂ±éÀú£¬Îª¼ÙÊ±Í£Ö¹ÏòÏÂ±éÀú</param>
+        /// <param name="handler">éå†æ‰§è¡Œå‡½æ•°ï¼Œè¿”å›å€¼ä¸ºçœŸæ—¶ç»§ç»­å‘ä¸‹éå†ï¼Œä¸ºå‡æ—¶åœæ­¢å‘ä¸‹éå†</param>
         public static void Recursive(Kernel kernel, object instance, Func<Kernel, XmlClass, object, bool> handler)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
@@ -1192,17 +1192,17 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿ÉXMLĞòÁĞ»¯µÄÊôĞÔ
+        /// æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯XMLåºåˆ—åŒ–çš„å±æ€§
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="pool"></param>
         /// <param name="instance"></param>
-        /// <param name="handler">±éÀúÖ´ĞĞº¯Êı£¬·µ»ØÖµÎªÕæÊ±¼ÌĞøÏòÏÂ±éÀú£¬Îª¼ÙÊ±Í£Ö¹ÏòÏÂ±éÀú</param>
+        /// <param name="handler">éå†æ‰§è¡Œå‡½æ•°ï¼Œè¿”å›å€¼ä¸ºçœŸæ—¶ç»§ç»­å‘ä¸‹éå†ï¼Œä¸ºå‡æ—¶åœæ­¢å‘ä¸‹éå†</param>
         private void Recursive(Kernel kernel, XmlClassPool pool, object instance, Func<Kernel, XmlClass, object, bool> handler)
         {
             if (!handler(kernel, this, instance))
             {
-                // ·µ»ØÖµÎª¼Ù£¬²»ĞèÒª¼ÌĞøÏòÏÂ±éÀú
+                // è¿”å›å€¼ä¸ºå‡ï¼Œä¸éœ€è¦ç»§ç»­å‘ä¸‹éå†
                 return;
             }
 
@@ -1214,7 +1214,7 @@ namespace Ea.Xml
                 XmlClass propertyXmlClass;
                 if (pool.TryGet(xmlProperty.DataType, out propertyXmlClass))
                 {
-                    // ¸ß¼¶ÊôĞÔ
+                    // é«˜çº§å±æ€§
                     object propertyValue = xmlProperty.GetValue(instance);
                     if (propertyValue != null)
                     {
@@ -1257,10 +1257,10 @@ namespace Ea.Xml
 
         #endregion
 
-        #region Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿ÉXmlĞòÁĞ»¯µÄÊôĞÔ
+        #region æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯Xmlåºåˆ—åŒ–çš„å±æ€§
 
         /// <summary>
-        /// Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿É¸ß¼¶ĞòÁĞ»¯µÄÊôĞÔ
+        /// æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯é«˜çº§åºåˆ—åŒ–çš„å±æ€§
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="type"></param>
@@ -1275,7 +1275,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// Éî¶ÈÓÅÏÈ±éÀúËùÓĞ¿ÉXMLĞòÁĞ»¯µÄÊôĞÔ
+        /// æ·±åº¦ä¼˜å…ˆéå†æ‰€æœ‰å¯XMLåºåˆ—åŒ–çš„å±æ€§
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="pool"></param>
@@ -1341,7 +1341,7 @@ namespace Ea.Xml
 
         #endregion
 
-        #region ¹¤¾ß·½·¨ - Ìø¹ıµ±Ç°½Úµã
+        #region å·¥å…·æ–¹æ³• - è·³è¿‡å½“å‰èŠ‚ç‚¹
 
         /// <summary>
         /// 
@@ -1354,7 +1354,7 @@ namespace Ea.Xml
         }
 
         /// <summary>
-        /// ¶ÁÈ¡£¬Ö±µ½Ìø¹ıµ±Ç°½Úµã
+        /// è¯»å–ï¼Œç›´åˆ°è·³è¿‡å½“å‰èŠ‚ç‚¹
         /// </summary>
         /// <param name="reader"></param>
         internal static void InternalSkipNode(XmlReader reader)
@@ -1384,7 +1384,7 @@ namespace Ea.Xml
 
         #endregion
 
-        #region ³Ø
+        #region æ± 
 
         /// <summary>
         /// 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Reflection;
 using System.Text;
 using System.Xml;
@@ -37,6 +38,11 @@ namespace Ea.Authentication.Configuration
         public const int SESSION_INACTIVE_TIMEOUT = 20;
 
         /// <summary>
+        /// 会话保存间隔（秒）
+        /// </summary>
+        public const int SESSION_SAVE_INTERVAL_SEC = 180;
+
+        /// <summary>
         /// 
         /// </summary>
         public const string SECTION_NAME = "Ea.Authentication";
@@ -44,6 +50,7 @@ namespace Ea.Authentication.Configuration
         private PasswordStrength passwordStrength;
         private DesignAccess designAccess;
         private LoginableSpecialization loginableSpecialization;
+        private DefaultPrincipals defaultPrincipals;
 
         /// <summary>
         /// 
@@ -60,12 +67,16 @@ namespace Ea.Authentication.Configuration
             SessionTimeout = Math.Max(3, XmlUtil.ReadAttrInt32(rootNode, nameof(SessionTimeout), SESSION_EXPIRATION_TIMEOUT));
             // 会话发呆时长
             SessionInactiveTimeout = Math.Max(3, XmlUtil.ReadAttrInt32(rootNode, nameof(SessionInactiveTimeout), SESSION_INACTIVE_TIMEOUT));
+            // 会话发呆时长
+            SessionSaveIntervalSec = Math.Max(30, XmlUtil.ReadAttrInt32(rootNode, nameof(SessionSaveIntervalSec), SESSION_SAVE_INTERVAL_SEC));
             // 密码强度
             passwordStrength = new PasswordStrength(this, rootNode.SelectSingleNode(nameof(PasswordStrength)), Logger);
             // 设计进入
             designAccess = new DesignAccess(this, rootNode.SelectSingleNode(nameof(DesignAccess)), Logger);
             // 特殊用户设置
             loginableSpecialization = new LoginableSpecialization(this, rootNode.SelectSingleNode(nameof(LoginableSpecialization)), Logger);
+            // 缺省身份设置
+            defaultPrincipals = new DefaultPrincipals(this, rootNode.SelectSingleNode(nameof(DefaultPrincipals)), Logger);
         }
 
         /// <summary>
@@ -93,6 +104,14 @@ namespace Ea.Authentication.Configuration
         }
 
         /// <summary>
+        /// 缺省身份设置
+        /// </summary>
+        public DefaultPrincipals DefaultPrincipals
+        {
+            get { return defaultPrincipals ??= new DefaultPrincipals(this, null, Logger); }
+        }
+
+        /// <summary>
         /// 会话过期时长（分钟）
         /// </summary>
         public int SessionTimeout
@@ -109,6 +128,15 @@ namespace Ea.Authentication.Configuration
             get;
             private set;
         } = SESSION_INACTIVE_TIMEOUT;
+
+        /// <summary>
+        /// 会话保存间隔（秒）
+        /// </summary>
+        public int SessionSaveIntervalSec
+        {
+            get;
+            private set;
+        } = SESSION_SAVE_INTERVAL_SEC;
 
         /// <summary>
         /// 
@@ -130,6 +158,7 @@ namespace Ea.Authentication.Configuration
             PasswordStrength.Serialize(runningContext, rootNode);
             DesignAccess.Serialize(runningContext, rootNode);
             LoginableSpecialization.Serialize(runningContext, rootNode);
+            DefaultPrincipals.Serialize(runningContext, rootNode);
         }
 
         /// <summary>
@@ -137,20 +166,22 @@ namespace Ea.Authentication.Configuration
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="identity"></param>
+        /// <param name="ip"></param>
+        /// <param name="isLocal"></param>
         /// <returns></returns>
-        public SystemRoles GetSystemRoles(Kernel kernel, Identity identity)
+        public SystemRoles GetSystemRoles(Kernel kernel, Identity identity, IPAddress ip, bool isLocal)
         {
             SystemRoles roles = SystemRoles.None;
 
-            if (identity.Client.IsLocal || EaConfigurationSection.GetCurrent().Authentication.ContainsDiagnosisAccessIpAddress(identity.Client.Ip?.ToString()))
+            if (isLocal || EaConfigurationSection.GetCurrent().Authentication.ContainsDiagnosisAccessIpAddress(ip?.ToString()))
             {
                 roles |= SystemRoles.Diagnosticians;
             }
-            if (DesignAccess.Check(identity.Client.Ip?.ToString()))
+            if (DesignAccess.Check(ip))
             {
                 roles |= SystemRoles.Designers;
             }
-            roles |= LoginableSpecialization.GetSystemRoles(identity.LoginableId);
+            roles |= LoginableSpecialization.GetSystemRoles(identity);
 
             return roles;
         }

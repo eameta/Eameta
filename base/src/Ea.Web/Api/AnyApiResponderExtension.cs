@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -118,7 +118,7 @@ public sealed class AnyApiResponderExtension : ResponderExtension
         switch (RequestContentType)
         {
             case WebRequestContentType.Json:
-                inputJsonObject = DataItemResource.Create(typeof(JsonObject), false, ResponderId, NAME_INPUT, NAME_INPUT)
+                inputJsonObject = DataItemResource.Create(typeof(JsonNode), false, ResponderId, NAME_INPUT, NAME_INPUT)
                     .AddDisplayName(new PlainMultilingualText("输入Json"));
                 DataResource.Items.Add(inputJsonObject);
                 break;
@@ -135,7 +135,7 @@ public sealed class AnyApiResponderExtension : ResponderExtension
             case ResponseContentMode.Json:
             case ResponseContentMode.ApiJson:
                 // 待输出JSON
-                outputJsonObject = DataItemResource.Create(typeof(JsonObject), false, ResponderId, NAME_OUTPUT, NAME_OUTPUT)
+                outputJsonObject = DataItemResource.Create(typeof(JsonNode), false, ResponderId, NAME_OUTPUT, NAME_OUTPUT)
                     .AddDisplayName(new PlainMultilingualText("待输出Json"));
                 DataResource.Items.Add(outputJsonObject);
                 break;
@@ -172,7 +172,7 @@ public sealed class AnyApiResponderExtension : ResponderExtension
         {
             case ResponseContentMode.Json:
             case ResponseContentMode.ApiJson:
-                expressionContext.Parameters.Set(outputJsonObject.GlobalName, new JsonDictionary());
+                expressionContext.Parameters.Set(outputJsonObject.GlobalName, new JsonObject());
                 break;
 
             case ResponseContentMode.Xml:

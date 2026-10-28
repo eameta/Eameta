@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -25,11 +25,12 @@ namespace Ea.Meta;
 /// </summary>
 public sealed class MetaFileCache: IDisposable
 {
+    private const int ExpireDays = 7;
+    private static readonly TimeSpan CleanInterval = TimeSpan.FromMinutes(30);
+
     readonly LiteDatabase database;
     readonly ILiteCollection<FileEntity> collection;
-    // 优化：加“节流”逻辑，1分钟内仅执行一次清理
-    private static DateTime _lastCleanTime = DateTime.MinValue;
-    private static readonly object _cleanLock = new object();
+    private readonly Timer cleanTimer;
 
     /// <summary>
     /// 
@@ -40,7 +41,7 @@ public sealed class MetaFileCache: IDisposable
         var connectionString = new ConnectionString
         {
             Filename = filePath, // 数据库路径
-            InitialSize = 100 * 1024 * 1024 // 预分配100MB文件，避免频繁扩容
+            InitialSize = 25 * 1024 * 1024 // 预分配25MB文件，避免频繁扩容
         };
 
         database = new LiteDatabase(connectionString);
@@ -50,31 +51,38 @@ public sealed class MetaFileCache: IDisposable
         // 创建索引（提升查询/写入性能）
         collection.EnsureIndex(x => x.Path); // 主键索引（必加）
         collection.EnsureIndex(x => x.UpdateTime); // 过期清理索引
+
+        // 后台定时清理过期数据（替代原先每次 Save 触发的 fire-and-forget 清理）
+        cleanTimer = new Timer(_ => CleanExpiredData(), null, CleanInterval, CleanInterval);
     }
 
     /// <summary>
-    /// 
+    /// 清理过期数据（同步；由后台定时器触发，也可手动调用）
+    /// </summary>
+    /// <param name="expireDays"></param>
+    public void CleanExpiredData(int expireDays = ExpireDays)
+    {
+        try
+        {
+            // 删除过期数据
+            DateTime limit = DateTime.UtcNow.AddDays(-expireDays);
+            collection.DeleteMany(x => x.UpdateTime < limit);
+        }
+        catch (Exception)
+        {
+            // 后台清理失败不影响主流程
+        }
+    }
+
+    /// <summary>
+    /// 清理过期数据
     /// </summary>
     /// <param name="expireDays"></param>
     /// <returns></returns>
-    public async Task CleanExpiredDataAsync(int expireDays = 7)
+    public Task CleanExpiredDataAsync(int expireDays = ExpireDays)
     {
-        lock (_cleanLock)
-        {
-            // 1分钟内已执行过，直接返回
-            if (DateTime.Now - _lastCleanTime < TimeSpan.FromMinutes(1))
-            {
-                return;
-            }
-            _lastCleanTime = DateTime.Now;
-        }
-
-        DateTime limit = DateTime.UtcNow.AddDays(-expireDays);
-        await Task.Run(() =>
-        {
-            // 删除7天前的过期数据
-            collection.DeleteMany(x => x.UpdateTime < limit);
-        }).ConfigureAwait(false);
+        CleanExpiredData(expireDays);
+        return Task.CompletedTask;
     }
 
     /// <summary>
@@ -89,10 +97,7 @@ public sealed class MetaFileCache: IDisposable
 
         try
         {
-            // 同步等待异步操作完成（无死锁风险：LiteDB操作无同步上下文依赖）
-            byte[] result = TryGetAsync(path, CancellationToken.None).GetAwaiter().GetResult();
-
-            data = result;
+            data = collection.FindById(path)?.Data;
             return data != null;
         }
         catch (Exception)
@@ -110,20 +115,12 @@ public sealed class MetaFileCache: IDisposable
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
 #pragma warning disable CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
-    public async Task<byte[]?> TryGetAsync(string path, CancellationToken cancellationToken = default)
+    public Task<byte[]?> TryGetAsync(string path, CancellationToken cancellationToken = default)
 #pragma warning restore CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
     {
         ArgumentValidation.CheckEmpty(nameof(path), path);
 
-        var entity = await Task.Run(() => collection.FindById(path)).ConfigureAwait(false);
-        byte[] data = entity?.Data;
-
-        if (data == null)
-        {
-            return null;
-        }
-
-        return data;
+        return Task.FromResult(collection.FindById(path)?.Data);
     }
 
     /// <summary>
@@ -133,7 +130,13 @@ public sealed class MetaFileCache: IDisposable
     /// <param name="data"></param>
     public void Save(string path, byte[] data)
     {
-        SaveAsync(path, data).GetAwaiter().GetResult();
+        // Upsert：存在则更新，不存在则插入（原子操作）
+        collection.Upsert(new FileEntity
+        {
+            Path = path,
+            Data = data,
+            UpdateTime = DateTime.UtcNow
+        });
     }
 
     /// <summary>
@@ -141,21 +144,10 @@ public sealed class MetaFileCache: IDisposable
     /// </summary>
     /// <param name="path"></param>
     /// <param name="data"></param>
-    public async Task SaveAsync(string path, byte[] data)
+    public Task SaveAsync(string path, byte[] data)
     {
-        await Task.Run(() =>
-        {
-            // Upsert：存在则更新，不存在则插入（原子操作）
-            collection.Upsert(new FileEntity
-            {
-                Path = path,
-                Data = data,
-                UpdateTime = DateTime.UtcNow
-            });
-        }).ConfigureAwait(false);
-
-        // 定期清理过期数据
-        _ = CleanExpiredDataAsync();
+        Save(path, data);
+        return Task.CompletedTask;
     }
 
     /// <summary>
@@ -164,20 +156,18 @@ public sealed class MetaFileCache: IDisposable
     /// <param name="path"></param>
     public void Delete(string path)
     {
-        DeleteAsync(path).GetAwaiter().GetResult();
+        // 删除
+        collection.Delete(path);
     }
 
     /// <summary>
     /// 保存
     /// </summary>
     /// <param name="path"></param>
-    public async Task DeleteAsync(string path)
+    public Task DeleteAsync(string path)
     {
-        await Task.Run(() =>
-        {
-            // 删除
-            collection.Delete(path);
-        }).ConfigureAwait(false);
+        Delete(path);
+        return Task.CompletedTask;
     }
 
     /// <summary>
@@ -207,6 +197,7 @@ public sealed class MetaFileCache: IDisposable
     /// </summary>
     public void Dispose()
     {
+        cleanTimer?.Dispose();
         database?.Dispose();
     }
 }

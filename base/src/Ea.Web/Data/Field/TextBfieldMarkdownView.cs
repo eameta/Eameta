@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -39,16 +39,27 @@ namespace Ea.Web.Data.Field
         {
             Edata data = DataContext.Get<Edata>(DataName);
             string value = data.GetString(Bfield.EntityFieldName);
-            bool hasCode = value.Contains("```");
-            writer.RenderLinkStyleSheet(new SimpleUrlBuilder("/prism/prism.css").ToAbsoluteUrl(RunningContext, Request.PathBase));
+            bool hasCode = value != null && value.Contains("```");
+
+            if (hasCode)
+            {
+                writer.RenderLinkStyleSheet(new SimpleUrlBuilder("/prism/prism.css").ToAbsoluteUrl(RunningContext, Request.PathBase));
+            }
 
             if (!string.IsNullOrEmpty(value))
             {
                 MarkdownUtil.HtmlRender(RunningContext, Request, false, writer, value);
             }
 
-            writer.RenderScript(new SimpleUrlBuilder("/prism/prism.js").ToAbsoluteUrl(RunningContext, Request.PathBase));
-            writer.RenderInbuiltScript("Prism.highlightAll();");
+            if (hasCode)
+            {
+                writer.AddAttribute(HtmlAttribute.Type, "module");
+                writer.TryAddNonce();
+                writer.RenderBeginTag(HtmlTag.Script);
+                writer.WriteScriptImport(null, new SimpleUrlBuilder("/prism/prism.js").ToAbsoluteUrl(RunningContext, Request.PathBase));
+                writer.WriteLine("window.Prism.highlightAll();");
+                writer.RenderEndTag();
+            }
         }
 
         /// <summary>

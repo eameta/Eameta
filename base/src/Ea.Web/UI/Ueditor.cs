@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
+// Copyright (c) 2026 Chengdu Vensung Software Co., Ltd. （成都文双软件有限公司）
 // Eameta Middleware Platform is licensed under Mulan PSL v2.
 // See www.eameta.com for more details.
 // You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -363,12 +363,12 @@ namespace Ea.Web.UI
             }
 
             // 
-            JsonDictionary ueditorConfigJson = new JsonDictionary()
-               .Add("serverUrl", GetServerUrl())
+            JsonObject ueditorConfigJson = new JsonObject()
+               .AddValue("serverUrl", GetServerUrl())
                .Add("toolbars", new JsonArray().Add(new JsonArray().AddRange(tools)));
 
             JavascriptBuilder javascriptBuilder = new JavascriptBuilder()
-               .Append($"let editor = window['{ClientId}_for_submit'] = UE.getEditor('{ClientId}', {ueditorConfigJson});")
+               .Append($"let editor = window['{ClientId}_for_submit'] = UE.getEditor('{ClientId}', {ueditorConfigJson.ToJsonString()});")
                .Append(AfterCreateEditorJs);
             if (!String.IsNullOrEmpty(AfterRenderEditorJs))
             {
@@ -509,14 +509,14 @@ namespace Ea.Web.UI
             private AbstractLongTextBfield longTextBfield;
             private string action;
 
-            private JsonDictionary resultJson;
+            private JsonObject resultJson;
 
             /// <summary>
             /// 
             /// </summary>
             protected override void ProcessRequest()
             {
-                resultJson = new JsonDictionary();
+                resultJson = new JsonObject();
 
                 try
                 {
@@ -575,7 +575,7 @@ namespace Ea.Web.UI
                 }
                 catch (Exception ex)
                 {
-                    resultJson.Add("error", EaException.MessageAndStack(ex));
+                    resultJson.AddValue("error", EaException.MessageAndStack(ex));
                 }
 
                 ReturnJson(resultJson);
@@ -628,35 +628,35 @@ namespace Ea.Web.UI
                         attachmentFileTypes = attachmentElement.GetSupportFileExtensions(RunningContext);
                     }
 
-                    resultJson.Add("imageActionName", "uploadimage")
-                       .Add("imageFieldName", UPLOAD_FIELD_NAME)
-                       .Add("imageUrlPrefix", String.Empty)
-                       .Add("imageMaxSize", imageMaxSize * 1024L)
+                    resultJson.AddValue("imageActionName", "uploadimage")
+                       .AddValue("imageFieldName", UPLOAD_FIELD_NAME)
+                       .AddValue("imageUrlPrefix", String.Empty)
+                       .AddValue("imageMaxSize", imageMaxSize * 1024L)
                        .Add("imageAllowFiles", new JsonArray().AddRange(imageFileTypes))
                        // imageCompressEnable必须为true，且imageCompressBorder也必须设置，否则wordimage功能不正常，无法上传文件
-                       .Add("imageCompressEnable", true)
-                       .Add("imageCompressBorder", 1600)
-                       .Add("imageManagerActionName", "listimage")
-                       .Add("imageManagerUrlPrefix", String.Empty)
+                       .AddValue("imageCompressEnable", true)
+                       .AddValue("imageCompressBorder", 1600)
+                       .AddValue("imageManagerActionName", "listimage")
+                       .AddValue("imageManagerUrlPrefix", String.Empty)
                        .Add("imageManagerAllowFiles", new JsonArray().AddRange(imageFileTypes))
 
-                       .Add("scrawlActionName", "uploadscrawl")
-                       .Add("scrawlFieldName", UPLOAD_FIELD_NAME)
-                       .Add("scrawlUrlPrefix", String.Empty)
+                       .AddValue("scrawlActionName", "uploadscrawl")
+                       .AddValue("scrawlFieldName", UPLOAD_FIELD_NAME)
+                       .AddValue("scrawlUrlPrefix", String.Empty)
 
-                       .Add("fileActionName", "uploadfile")
-                       .Add("fileFieldName", UPLOAD_FIELD_NAME)
-                       .Add("fileUrlPrefix", String.Empty)
-                       .Add("fileMaxSize", attachmentMaxSize * 1024L)
+                       .AddValue("fileActionName", "uploadfile")
+                       .AddValue("fileFieldName", UPLOAD_FIELD_NAME)
+                       .AddValue("fileUrlPrefix", String.Empty)
+                       .AddValue("fileMaxSize", attachmentMaxSize * 1024L)
                        .Add("fileAllowFiles", new JsonArray().AddRange(attachmentFileTypes))
-                       .Add("fileManagerActionName", "listfile")
-                       .Add("fileManagerUrlPrefix", String.Empty)
+                       .AddValue("fileManagerActionName", "listfile")
+                       .AddValue("fileManagerUrlPrefix", String.Empty)
                        .Add("fileManagerAllowFiles", new JsonArray().AddRange(attachmentFileTypes))
 
-                       .Add("videoActionName", "uploadvideo")
-                       .Add("videoFieldName", UPLOAD_FIELD_NAME)
-                       .Add("videoUrlPrefix", String.Empty)
-                       .Add("videoMaxSize", videoMaxSize * 1024L)
+                       .AddValue("videoActionName", "uploadvideo")
+                       .AddValue("videoFieldName", UPLOAD_FIELD_NAME)
+                       .AddValue("videoUrlPrefix", String.Empty)
+                       .AddValue("videoMaxSize", videoMaxSize * 1024L)
                        .Add("videoAllowFiles", new JsonArray().AddRange(videoFileTypes));
                 }
             }
@@ -712,7 +712,7 @@ namespace Ea.Web.UI
                 string bizFileListName = GetBizFileListName(fileType);
                 if (String.IsNullOrEmpty(bizFileListName))
                 {
-                    resultJson.Add("state", "不支持上传文件");
+                    resultJson.AddValue("state", "不支持上传文件");
                     return;
                 }
                 FileListBfield bizFileList = this.bentity.Get<FileListBfield>(bizFileListName);
@@ -725,7 +725,7 @@ namespace Ea.Web.UI
                 // 验证文件类型
                 if (!bizFile.CheckFileType(RunningContext, bentitySpec.GetFileNameWithExtension(attachment)))
                 {
-                    resultJson.Add("state", "不允许的文件格式");
+                    resultJson.AddValue("state", "不允许的文件格式");
                     return;
                 }
 
@@ -736,11 +736,11 @@ namespace Ea.Web.UI
                 {
                     if (file.ContentLength == 0)
                     {
-                        resultJson.Add("state", String.Format("文件{0}大小不能为0", file.FileName));
+                        resultJson.AddValue("state", String.Format("文件{0}大小不能为0", file.FileName));
                     }
                     else
                     {
-                        resultJson.Add("state", String.Format("文件大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext))));
+                        resultJson.AddValue("state", String.Format("文件大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext))));
                     }
                     return;
                 }
@@ -781,10 +781,10 @@ namespace Ea.Web.UI
                 }
                 RunningContext.SaveDataIsland();
 
-                resultJson.Add("state", "SUCCESS")
-                   .Add("url", FileGet.CreateUrl(RunningContext, attachment, withIsland: true).ToAbsoluteUrl(RunningContext, Request.PathBase))
-                   .Add("title", file.FileName)
-                   .Add("original", file.FileName);
+                resultJson.AddValue("state", "SUCCESS")
+                   .AddValue("url", FileGet.CreateUrl(RunningContext, attachment, withIsland: true).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                   .AddValue("title", file.FileName)
+                   .AddValue("original", file.FileName);
             }
 
             #endregion
@@ -800,7 +800,7 @@ namespace Ea.Web.UI
                 string bizFileListName = GetBizFileListName(fileType);
                 if (String.IsNullOrEmpty(bizFileListName))
                 {
-                    resultJson.Add("state", "不支持图片列表");
+                    resultJson.AddValue("state", "不支持图片列表");
                     return;
                 }
 
@@ -815,14 +815,14 @@ namespace Ea.Web.UI
                 foreach (Edata fileData in Service<IBentitySpecService>().GetValid<BentityFileBentitySpec>().GetAll(RunningContext, hostKey, bizFileList.Id))
                 {
                     total++;
-                    fileNames.Add(new JsonDictionary().Add("url", FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase)));
+                    fileNames.Add(new JsonObject().AddValue("url", FileGet.CreateUrl(RunningContext, fileData).ToAbsoluteUrl(RunningContext, Request.PathBase)));
                 }
 
-                resultJson.Add("state", "SUCCESS")
+                resultJson.AddValue("state", "SUCCESS")
                    .Add("list", fileNames)
-                   .Add("start", start)
-                   .Add("size", size)
-                   .Add("total", total);
+                   .AddValue("start", start)
+                   .AddValue("size", size)
+                   .AddValue("total", total);
             }
 
             #endregion
@@ -837,7 +837,7 @@ namespace Ea.Web.UI
                 string bizFileListName = GetBizFileListName(FileType.Image);
                 if (String.IsNullOrEmpty(bizFileListName))
                 {
-                    resultJson.Add("state", "不支持上传涂鸦");
+                    resultJson.AddValue("state", "不支持上传涂鸦");
                     return;
                 }
 
@@ -860,11 +860,11 @@ namespace Ea.Web.UI
                 {
                     if (fileBytes.LongLength == 0)
                     {
-                        resultJson.Add("state", "涂鸦大小不能为0");
+                        resultJson.AddValue("state", "涂鸦大小不能为0");
                     }
                     else
                     {
-                        resultJson.Add("state", String.Format("涂鸦大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext))));
+                        resultJson.AddValue("state", String.Format("涂鸦大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext))));
                     }
                     return;
                 }
@@ -888,10 +888,10 @@ namespace Ea.Web.UI
                 }
                 RunningContext.SaveDataIsland();
 
-                resultJson.Add("state", "SUCCESS")
-                   .Add("url", FileGet.CreateUrl(RunningContext, attachment).ToAbsoluteUrl(RunningContext, Request.PathBase))
-                   .Add("title", "scrawl.png")
-                   .Add("original", "scrawl.png");
+                resultJson.AddValue("state", "SUCCESS")
+                   .AddValue("url", FileGet.CreateUrl(RunningContext, attachment).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                   .AddValue("title", "scrawl.png")
+                   .AddValue("original", "scrawl.png");
             }
 
             #endregion
