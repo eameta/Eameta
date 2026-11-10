@@ -11,8 +11,10 @@
 
 using Ea.Dxl;
 using Ea.Json;
+using Ea.Logging;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -33,13 +35,47 @@ namespace Ea.Web.Dxl
         protected override Emrs Process()
         {
             Emls emls = DeserializeInput<Emls>();
-            Emrs emrs;
-            using (ITransactionalRunningContext trc = RunningContext.BeginTransaction($"执行{RunningContext.GetString(GetType())}。"))
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            try
             {
-                emrs = emls.Do(trc);
-                trc.CommitTransaction();
+                Emrs emrs;
+                using (ITransactionalRunningContext trc = RunningContext.BeginTransaction($"执行{RunningContext.GetString(GetType())}。"))
+                {
+                    emrs = emls.Do(trc);
+                    trc.CommitTransaction();
+                }
+                WriteApiAudit("Mutate", emls.Count, stopwatch, null);
+                return emrs;
             }
-            return emrs;
+            catch (Exception ex)
+            {
+                WriteApiAudit("Mutate", emls.Count, stopwatch, ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 写通用数据接口的审核日志
+        /// </summary>
+        /// <param name="api"></param>
+        /// <param name="count"></param>
+        /// <param name="stopwatch"></param>
+        /// <param name="error"></param>
+        private void WriteApiAudit(string api, int count, Stopwatch stopwatch, Exception error)
+        {
+            try
+            {
+                stopwatch.Stop();
+                string detail = $"Api={api}; Count={count}; DurationMs={stopwatch.ElapsedMilliseconds}; Error={(error == null ? String.Empty : error.Message)}";
+                Log.GetLogger(typeof(Mutate)).Audit(AuditEntry.ForEvent(AuditCategory.ApiCall,
+                    api == "Query" ? AuditAction.Query : AuditAction.ApiCall,
+                    error == null ? AuditResult.Success : AuditResult.Failure, AuditClient.Api, api,
+                    stopwatch.ElapsedMilliseconds, detail));
+            }
+            catch
+            {
+                // 审核日志写入失败不影响接口调用
+            }
         }
     }
 }

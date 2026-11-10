@@ -9,11 +9,10 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using LiteDB;
+using Ea.Sqlite;
 using System;
+using System.Data.SQLite;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading;
@@ -22,7 +21,7 @@ using System.Threading.Tasks;
 namespace Ea.Data
 {
     /// <summary>
-    /// 
+    /// 基于 SQLite 的数据岛文件持久化
     /// </summary>
     internal sealed class DataIslandFilePersistence : IDataIslandPersistence, IDisposable
     {
@@ -31,8 +30,15 @@ namespace Ea.Data
         private const int ExpireDays = 7;
         private static readonly TimeSpan CleanInterval = TimeSpan.FromMinutes(30);
 
-        readonly LiteDatabase database;
-        readonly ILiteCollection<DataIslandEntity> collection;
+        private const string CreateTableSql = @"CREATE TABLE IF NOT EXISTS Items (
+    Id         TEXT    NOT NULL PRIMARY KEY,
+    Data       BLOB,
+    UpdateTime INTEGER NOT NULL
+);";
+
+        private const string CreateUpdateTimeIndexSql = "CREATE INDEX IF NOT EXISTS IX_Items_UpdateTime ON Items(UpdateTime);";
+
+        private readonly SqliteCacheDatabase database;
         private readonly Timer cleanTimer;
 
         /// <summary>
@@ -41,18 +47,10 @@ namespace Ea.Data
         /// <param name="filePath"></param>
         public DataIslandFilePersistence(string filePath)
         {
-            var connectionString = new ConnectionString
-            {
-                Filename = filePath, // 数据库路径
-                InitialSize = 25 * 1024 * 1024 // 预分配25MB文件，避免频繁扩容
-            };
+            database = new SqliteCacheDatabase(filePath);
 
-            database = new LiteDatabase(connectionString);
-
-            collection = database.GetCollection<DataIslandEntity>("Items");
-            // 创建索引（提升查询/写入性能）
-            collection.EnsureIndex(x => x.Id); // 主键索引（必加）
-            collection.EnsureIndex(x => x.UpdateTime); // 过期清理索引
+            // 创建表及索引（主键索引由 PRIMARY KEY 覆盖）
+            database.EnsureSchema(CreateTableSql, CreateUpdateTimeIndexSql);
 
             // 后台定时清理过期数据（替代原先每次 Save 触发的 fire-and-forget 清理）
             cleanTimer = new Timer(_ => CleanExpiredData(), null, CleanInterval, CleanInterval);
@@ -67,8 +65,14 @@ namespace Ea.Data
             try
             {
                 // 删除过期数据
-                DateTime limit = DateTime.UtcNow.AddDays(-expireDays);
-                collection.DeleteMany(x => x.UpdateTime < limit);
+                long limit = SqliteCacheDatabase.ToTicks(DateTime.UtcNow.AddDays(-expireDays));
+                database.Execute(connection =>
+                {
+                    using SQLiteCommand command = connection.CreateCommand();
+                    command.CommandText = "DELETE FROM Items WHERE UpdateTime < @limit;";
+                    SqliteCacheDatabase.AddParameter(command, "@limit", limit);
+                    command.ExecuteNonQuery();
+                });
             }
             catch (Exception)
             {
@@ -96,16 +100,24 @@ namespace Ea.Data
         {
             StringBuilder builder = new StringBuilder();
 
-            DateTime limit = DateTime.UtcNow.AddDays(-days);
-            var entities = collection.Query()
-                .Where(x => x.UpdateTime >= limit)
-                .OrderByDescending(x => x.UpdateTime)
-                .Limit(100)
-                .ToList();
-            foreach (DataIslandEntity entity in entities)
+            long limit = SqliteCacheDatabase.ToTicks(DateTime.UtcNow.AddDays(-days));
+            database.Execute(connection =>
             {
-                builder.AppendLine($"{entity.Id} {entity.UpdateTime}");
-            }
+                using SQLiteCommand command = connection.CreateCommand();
+                command.CommandText = @"SELECT Id, UpdateTime FROM Items
+WHERE UpdateTime >= @limit
+ORDER BY UpdateTime DESC
+LIMIT 100;";
+                SqliteCacheDatabase.AddParameter(command, "@limit", limit);
+
+                using SQLiteDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    string id = reader.GetString(0);
+                    DateTime updateTime = SqliteCacheDatabase.FromTicks(reader.GetInt64(1));
+                    builder.AppendLine($"{id} {updateTime}");
+                }
+            });
 
             return builder.ToString();
         }
@@ -124,7 +136,7 @@ namespace Ea.Data
 
             try
             {
-                // 同步等待异步操作完成（无死锁风险：LiteDB操作无同步上下文依赖）
+                // 同步等待异步操作完成（无死锁风险：SQLite 操作走池化短连接，不依赖同步上下文）
                 IDataIsland? result = TryGetAsync(runningContext, id, CancellationToken.None).GetAwaiter().GetResult();
 
                 dataIsland = result;
@@ -153,7 +165,7 @@ namespace Ea.Data
             ArgumentValidation.CheckEmpty(nameof(id), id);
 
             string idString = id.ToString();
-            byte[] bytes = collection.FindById(idString)?.Data;
+            byte[] bytes = FindData(idString);
 
             if (bytes == null)
             {
@@ -216,12 +228,18 @@ namespace Ea.Data
                 Logger.Start($"Write to file {nameof(IDataIsland)} {actualDataIsland.Id} {Formatter.MemorySize(bytes.Length)}.", "Save DataIsland");
                 try
                 {
-                    // Upsert：存在则更新，不存在则插入（原子操作）
-                    collection.Upsert(new DataIslandEntity
+                    string id = actualDataIsland.Id.ToString();
+                    long updateTime = SqliteCacheDatabase.ToTicks(DateTime.UtcNow);
+                    database.Execute(connection =>
                     {
-                        Id = actualDataIsland.Id.ToString(),
-                        Data = bytes,
-                        UpdateTime = DateTime.UtcNow
+                        using SQLiteCommand command = connection.CreateCommand();
+                        // Upsert：存在则更新，不存在则插入（单条语句原子完成）
+                        command.CommandText = @"INSERT INTO Items (Id, Data, UpdateTime) VALUES (@id, @data, @updateTime)
+ON CONFLICT(Id) DO UPDATE SET Data = excluded.Data, UpdateTime = excluded.UpdateTime;";
+                        SqliteCacheDatabase.AddParameter(command, "@id", id);
+                        SqliteCacheDatabase.AddParameter(command, "@data", bytes);
+                        SqliteCacheDatabase.AddParameter(command, "@updateTime", updateTime);
+                        command.ExecuteNonQuery();
                     });
                 }
                 finally
@@ -238,25 +256,19 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 
+        /// 按主键读取序列化后的二进制数据
         /// </summary>
-        public class DataIslandEntity
+        /// <param name="id"></param>
+        /// <returns></returns>
+        private byte[] FindData(string id)
         {
-            /// <summary>
-            /// 主键
-            /// </summary>
-            [BsonId]
-            public string Id { get; set; }
-
-            /// <summary>
-            /// 序列化后的二进制数据
-            /// </summary>
-            public byte[] Data { get; set; } = Array.Empty<byte>();
-
-            /// <summary>
-            /// 更新时间
-            /// </summary>
-            public DateTime UpdateTime { get; set; }
+            return database.Execute(connection =>
+            {
+                using SQLiteCommand command = connection.CreateCommand();
+                command.CommandText = "SELECT Data FROM Items WHERE Id = @id;";
+                SqliteCacheDatabase.AddParameter(command, "@id", id);
+                return command.ExecuteScalar() as byte[];
+            });
         }
 
         /// <summary>

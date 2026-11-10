@@ -9,29 +9,31 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using Ea.Data;
-using LiteDB;
+using Ea.Sqlite;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Reflection;
-using System.Text;
+using System.Data.SQLite;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace Ea.Meta;
 
 /// <summary>
-/// 
+/// 设计时元数据缓存（基于 SQLite 的键值存储）
 /// </summary>
 internal sealed class MetaDesigningCache: IDisposable
 {
     private const int ExpireDays = 30;
     private static readonly TimeSpan CleanInterval = TimeSpan.FromMinutes(30);
 
-    readonly LiteDatabase database;
-    readonly ILiteCollection<MetaItemEntity> collection;
+    private const string CreateTableSql = @"CREATE TABLE IF NOT EXISTS Data (
+    Path       TEXT    NOT NULL PRIMARY KEY,
+    Data       TEXT,
+    UpdateTime INTEGER NOT NULL
+);";
+
+    private const string CreateUpdateTimeIndexSql = "CREATE INDEX IF NOT EXISTS IX_Data_UpdateTime ON Data(UpdateTime);";
+
+    readonly SqliteCacheDatabase database;
     private readonly Timer cleanTimer;
 
     /// <summary>
@@ -40,19 +42,10 @@ internal sealed class MetaDesigningCache: IDisposable
     /// <param name="filePath"></param>
     internal MetaDesigningCache(string filePath)
     {
-        var connectionString = new ConnectionString
-        {
-            Filename = filePath, // 数据库路径
-            InitialSize = 25 * 1024 * 1024 // 预分配25MB文件，避免频繁扩容
-        };
+        database = new SqliteCacheDatabase(filePath);
 
-        database = new LiteDatabase(connectionString);
-
-        collection = database.GetCollection<MetaItemEntity>("Data");
-
-        // 创建索引（提升查询/写入性能）
-        collection.EnsureIndex(x => x.Path); // 主键索引（必加）
-        collection.EnsureIndex(x => x.UpdateTime); // 过期清理索引
+        // 创建表及索引（主键索引由 PRIMARY KEY 覆盖）
+        database.EnsureSchema(CreateTableSql, CreateUpdateTimeIndexSql);
 
         // 后台定时清理过期数据（替代原先每次 Save 触发的 fire-and-forget 清理）
         cleanTimer = new Timer(_ => CleanExpiredData(), null, CleanInterval, CleanInterval);
@@ -67,8 +60,14 @@ internal sealed class MetaDesigningCache: IDisposable
         try
         {
             // 删除过期数据
-            DateTime limit = DateTime.UtcNow.AddDays(-expireDays);
-            collection.DeleteMany(x => x.UpdateTime < limit);
+            long limit = SqliteCacheDatabase.ToTicks(DateTime.UtcNow.AddDays(-expireDays));
+            database.Execute(connection =>
+            {
+                using SQLiteCommand command = connection.CreateCommand();
+                command.CommandText = "DELETE FROM Data WHERE UpdateTime < @limit;";
+                SqliteCacheDatabase.AddParameter(command, "@limit", limit);
+                command.ExecuteNonQuery();
+            });
         }
         catch (Exception)
         {
@@ -99,7 +98,7 @@ internal sealed class MetaDesigningCache: IDisposable
 
         try
         {
-            data = collection.FindById(path)?.Data;
+            data = FindData(path);
             return data != null;
         }
         catch (Exception)
@@ -122,7 +121,7 @@ internal sealed class MetaDesigningCache: IDisposable
     {
         ArgumentValidation.CheckEmpty(nameof(path), path);
 
-        return Task.FromResult(collection.FindById(path)?.Data);
+        return Task.FromResult(FindData(path));
     }
 
     /// <summary>
@@ -132,12 +131,20 @@ internal sealed class MetaDesigningCache: IDisposable
     /// <param name="data"></param>
     public void Save(string path, string data)
     {
-        // Upsert：存在则更新，不存在则插入（原子操作）
-        collection.Upsert(new MetaItemEntity
+        ArgumentValidation.CheckEmpty(nameof(path), path);
+
+        long updateTime = SqliteCacheDatabase.ToTicks(DateTime.UtcNow);
+
+        // Upsert：存在则更新，不存在则插入（单条语句原子完成）
+        database.Execute(connection =>
         {
-            Path = path,
-            Data = data,
-            UpdateTime = DateTime.UtcNow
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = @"INSERT INTO Data (Path, Data, UpdateTime) VALUES (@path, @data, @updateTime)
+ON CONFLICT(Path) DO UPDATE SET Data = excluded.Data, UpdateTime = excluded.UpdateTime;";
+            SqliteCacheDatabase.AddParameter(command, "@path", path);
+            SqliteCacheDatabase.AddParameter(command, "@data", data);
+            SqliteCacheDatabase.AddParameter(command, "@updateTime", updateTime);
+            command.ExecuteNonQuery();
         });
     }
 
@@ -158,8 +165,15 @@ internal sealed class MetaDesigningCache: IDisposable
     /// <param name="path"></param>
     public void Delete(string path)
     {
-        // 删除
-        collection.Delete(path);
+        ArgumentValidation.CheckEmpty(nameof(path), path);
+
+        database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = "DELETE FROM Data WHERE Path = @path;";
+            SqliteCacheDatabase.AddParameter(command, "@path", path);
+            command.ExecuteNonQuery();
+        });
     }
 
     /// <summary>
@@ -173,25 +187,19 @@ internal sealed class MetaDesigningCache: IDisposable
     }
 
     /// <summary>
-    /// 
+    /// 按主键读取数据
     /// </summary>
-    public class MetaItemEntity
+    /// <param name="path"></param>
+    /// <returns></returns>
+    private string FindData(string path)
     {
-        /// <summary>
-        /// 主键
-        /// </summary>
-        [BsonId]
-        public string Path { get; set; }
-
-        /// <summary>
-        /// 数据
-        /// </summary>
-        public string Data { get; set; }
-
-        /// <summary>
-        /// 更新时间
-        /// </summary>
-        public DateTime UpdateTime { get; set; }
+        return database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = "SELECT Data FROM Data WHERE Path = @path;";
+            SqliteCacheDatabase.AddParameter(command, "@path", path);
+            return command.ExecuteScalar() as string;
+        });
     }
 
     /// <summary>

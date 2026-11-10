@@ -155,6 +155,21 @@ namespace Ea.Individual
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="individuality"></param>
+        public void Delete(IRunningContext runningContext, Individuality individuality)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(individuality), individuality);
+
+            Comb typeId = Util.GetTypeFixedId(individuality.GetType());
+            Individuality.Delete(runningContext, typeId, individuality.UserKey, individuality.Target);
+            cache.TryRemove(Individuality.BuildCacheKey(individuality.UserKey, individuality.Target, individuality.GetType()), out _);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="kernel"></param>
         /// <param name="individuality"></param>
         /// <returns></returns>

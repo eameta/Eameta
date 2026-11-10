@@ -48,6 +48,24 @@ namespace Ea.Logging
         } = DEFAULT_FACTORY;
 
         /// <summary>
+        /// 性能日志的最小耗时（毫秒），小于等于0表示全量记录
+        /// </summary>
+        public int PerformanceMinDurationMs
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 每个跟踪最多记录的跨度数量，小于等于0表示不限制
+        /// </summary>
+        public int PerformanceMaxSpansPerTrace
+        {
+            get;
+            set;
+        } = 1000;
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runDirectoryFullPath"></param>

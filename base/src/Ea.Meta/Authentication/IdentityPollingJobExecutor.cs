@@ -45,7 +45,13 @@ namespace Ea.Authentication
             int saveIntervalSec;
             using(IRunningContext runningContext = Kernel.CreateRunningContext(nameof(IdentityPollingJobExecutor)))
             {
-                cache = ((IdentityService)runningContext.Service<IIdentityService>()).GetCache();
+                IdentityService identityService = runningContext.TryService<IIdentityService>() as IdentityService;
+                if (identityService == null)
+                {
+                    // 服务未启动（例如元数据设计态重启中）时跳过本轮
+                    return;
+                }
+                cache = identityService.GetCache();
                 AuthenticationConfiguration ac = AuthenticationConfiguration.GetCurrent(runningContext.Kernel);
                 activeExpiryTime = DateTimeUtil.Now().AddMinutes(-ac.SessionInactiveTimeout);
                 saveIntervalSec = ac.SessionSaveIntervalSec;

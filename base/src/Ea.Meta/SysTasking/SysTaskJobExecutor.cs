@@ -40,7 +40,9 @@ sealed class SysTaskJobExecutor : IPollingJobExecutor
         SysTaskBentitySpec taskBentitySpec;
         using (IRunningContext runningContext = Kernel.CreateRunningContext())
         {
-            if (!BentitySpec.TryGetValid<SysTaskBentitySpec>(runningContext, out taskBentitySpec))
+            // 服务未启动（例如元数据设计态重启中）时跳过本轮
+            IBentitySpecService bentitySpecService = runningContext.TryService<IBentitySpecService>();
+            if (bentitySpecService == null || !bentitySpecService.TryGetValid<SysTaskBentitySpec>(out taskBentitySpec))
             {
                 return;
             }

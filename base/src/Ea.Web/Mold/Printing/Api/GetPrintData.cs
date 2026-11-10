@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.Operational;
@@ -57,16 +58,63 @@ namespace Ea.Web.Mold.Printing.Api
         /// <returns></returns>
         protected override string Process()
         {
+            Stopwatch stopwatch = Stopwatch.StartNew();
             PrintTemplate template = GetTemplate();
             PrintOperation operation = EnsurePrintAccess(template);
 
-            IList<Edata> rows = QueryRows(operation);
+            IList<Edata> rows = null;
+            try
+            {
+                rows = QueryRows(operation);
 
-            JsonObject root = new JsonObject();
-            root.Add("template", ParsePayload(template));
-            root.Add("data", PrintDataBuilder.BuildRows(RunningContext, operation, rows));
-            root.Add("options", BuildOptions(operation));
-            return root.ToJsonString();
+                JsonObject root = new JsonObject();
+                root.Add("template", ParsePayload(template));
+                root.Add("data", PrintDataBuilder.BuildRows(RunningContext, operation, rows));
+                root.Add("options", BuildOptions(operation));
+                string result = root.ToJsonString();
+
+                WritePrintDataLog(template, operation, rows.Count, stopwatch.Elapsed, null);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                WritePrintDataLog(template, operation, rows == null ? 0 : rows.Count, stopwatch.Elapsed, ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 写入一条打印汇总（每次服务端取数一条）
+        /// </summary>
+        /// <param name="template"></param>
+        /// <param name="operation"></param>
+        /// <param name="rowCount"></param>
+        /// <param name="elapsed"></param>
+        /// <param name="error"></param>
+        private void WritePrintDataLog(PrintTemplate template, PrintOperation operation, int rowCount, TimeSpan elapsed, Exception error)
+        {
+            try
+            {
+                string mode;
+                QueryString.TryGet<string>("mode", out mode);
+                Dictionary<string, object> detail = new Dictionary<string, object>()
+                {
+                    ["TemplateId"] = template == null ? String.Empty : template.Id.ToString(),
+                    ["OperationId"] = operation == null ? String.Empty : operation.Id.ToString(),
+                    ["Mode"] = mode ?? String.Empty,
+                    ["Rows"] = rowCount,
+                    ["ElapsedMs"] = (long)elapsed.TotalMilliseconds,
+                    ["Error"] = error == null ? String.Empty : EaException.Brief(error)
+                };
+                string detailJson = JsonUtil.Serialize(RunningContext.Kernel, detail).ToString();
+                int entitySn = operation == null || operation.Bentity == null ? 0 : operation.Bentity.Entity.Sn;
+                Logger.Audit(Ea.Logging.AuditEntry.ForData(new DataKey(entitySn, Comb.Empty), Ea.Logging.AuditAction.Print, null, rowCount, detailJson));
+            }
+            catch (Exception ex)
+            {
+                // 审核日志写入失败不影响打印
+                Logger.Warn("Fail to write data log for print.", ex);
+            }
         }
 
         /// <summary>

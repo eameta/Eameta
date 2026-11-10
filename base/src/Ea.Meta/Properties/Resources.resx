@@ -1503,6 +1503,9 @@
   <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_SourceDateTimeBfieldName" xml:space="preserve">
     <value>基准日期字段</value>
   </data>
+  <data name="Property_Ea_Data_Computing_Extreme_ExtremumItem_Filling" xml:space="preserve">
+    <value>补充装填</value>
+  </data>
   <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing_Points" xml:space="preserve">
     <value>特征采集点</value>
   </data>
@@ -1953,6 +1956,12 @@
   <data name="Property_Ea_Data_Importable_ImportPlan_Operation" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Property_Ea_Data_Importable_ImportPlan_TargetEntityName" xml:space="preserve">
+    <value>目标表</value>
+  </data>
+  <data name="Property_Ea_Data_Importable_ImportPlan_Parameters" xml:space="preserve">
+    <value>参数项</value>
+  </data>
   <data name="Property_Ea_Data_Importable_ImportPlan_PieceSize" xml:space="preserve">
     <value>每批导入数</value>
   </data>
@@ -1988,6 +1997,9 @@
   </data>
   <data name="Property_Ea_Data_Importable_ImportPlan_SkipCondition" xml:space="preserve">
     <value>跳过判断条件</value>
+  </data>
+  <data name="Property_Ea_Data_Importable_ImportPlan_Source" xml:space="preserve">
+    <value>来源列</value>
   </data>
   <data name="Property_Ea_Data_Importable_ImportPlanSourceItem_Name" xml:space="preserve">
     <value>列名</value>
@@ -3599,6 +3611,15 @@
   <data name="Type_Ea_Data_Importable_ImportPlan" xml:space="preserve">
     <value>数据导入模版</value>
   </data>
+  <data name="Type_Ea_Data_Importable_ImportPlanParameterItem" xml:space="preserve">
+    <value>参数项</value>
+  </data>
+  <data name="Type_Ea_Data_Importable_ImportPlanSourceItem" xml:space="preserve">
+    <value>来源列</value>
+  </data>
+  <data name="Type_Ea_Data_Importable_ImportPlanSourceItemToBfield" xml:space="preserve">
+    <value>字段装填项</value>
+  </data>
   <data name="Type_Ea_Data_Inner_AutoNumberBfieldInnercomputing" xml:space="preserve">
     <value>自动编号计算</value>
   </data>
@@ -4677,5 +4698,140 @@
   </data>
   <data name="Property_Ea_AI_AiChatActivity_UserFiles_Schema" xml:space="preserve">
     <value>用户文件：运行时取到的文件作为文件内容片段随用户消息一起提交（图片走图片片段，其余走文件片段）</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Quarter" xml:space="preserve">
+    <value>季</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_DigestPeriod" xml:space="preserve">
+    <value>摘要周期</value>
+  </data>
+  <data name="Enum_Ea_Confluences_Digestive_DigestSectionStatus_Initial" xml:space="preserve">
+    <value>初始</value>
+  </data>
+  <data name="Enum_Ea_Confluences_Digestive_DigestSectionStatus_Dirty" xml:space="preserve">
+    <value>待重算</value>
+  </data>
+  <data name="Enum_Ea_Confluences_Digestive_DigestSectionStatus_Valid" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="Type_Ea_Confluences_Confluence" xml:space="preserve">
+    <value>汇合定义</value>
+  </data>
+  <data name="Type_Ea_Confluences_Digestive_DigestSectionBentitySpec" xml:space="preserve">
+    <value>摘要片段状态</value>
+  </data>
+  <data name="Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_EntityNameBfield" xml:space="preserve">
+    <value>摘要表名</value>
+  </data>
+  <data name="Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StartingTimeBfield" xml:space="preserve">
+    <value>片段起始时间</value>
+  </data>
+  <data name="Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StatusBfield" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_PermitNoFixedItem" xml:space="preserve">
+    <value>允许无基准项</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_Condition" xml:space="preserve">
+    <value>条件</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_DigestStandardTimeFieldName" xml:space="preserve">
+    <value>摘要基准时间字段</value>
+  </data>
+  <data name="Property_Ea_Confluences_Filling_ConfluenceFillingItem_ConfluentSourceId" xml:space="preserve">
+    <value>汇合数据源</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_TargetEntityName" xml:space="preserve">
+    <value>目标表</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_EntityName" xml:space="preserve">
+    <value>来源表</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_Orders" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Month" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_Comment" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_UpdateExistOnly" xml:space="preserve">
+    <value>仅更新现有数据</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Day" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="Type_Ea_Confluences_Filling_ConfluenceFillingItem" xml:space="preserve">
+    <value>汇合数据源装填</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_IgnoreMarginDateTime" xml:space="preserve">
+    <value>忽略边界时间</value>
+  </data>
+  <data name="Type_Ea_Confluences_ConfluentSource" xml:space="preserve">
+    <value>汇合数据源</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Week" xml:space="preserve">
+    <value>周</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_Disabled" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Year" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_BfieldToBfield_SourceBfieldName" xml:space="preserve">
+    <value>来源字段</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_BfieldToBfield_IsMergeReference" xml:space="preserve">
+    <value>合并基准项</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_BfieldToBfield_TargetBfieldName" xml:space="preserve">
+    <value>目标字段</value>
+  </data>
+  <data name="Type_Ea_Confluences_Conversions_BfieldToBfield" xml:space="preserve">
+    <value>字段直映</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_AbstractConfluentConversion_TargetBfieldName" xml:space="preserve">
+    <value>目标字段</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_AbstractConfluentConversion_IsMergeReference" xml:space="preserve">
+    <value>合并基准项</value>
+  </data>
+  <data name="Type_Ea_Confluences_Conversions_ExpressionToBfield" xml:space="preserve">
+    <value>表达式转字段</value>
+  </data>
+  <data name="Type_Ea_Confluences_Conversions_ConvergingToBfield" xml:space="preserve">
+    <value>聚合转字段</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ExpressionToBfield_Converging" xml:space="preserve">
+    <value>含聚合</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Sum" xml:space="preserve">
+    <value>求和</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Avg" xml:space="preserve">
+    <value>平均值</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Min" xml:space="preserve">
+    <value>最小值</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Max" xml:space="preserve">
+    <value>最大值</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Count" xml:space="preserve">
+    <value>计数</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceExpression" xml:space="preserve">
+    <value>聚合表达式</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceFieldName" xml:space="preserve">
+    <value>聚合字段</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ConvergingToBfield_ConvergingType" xml:space="preserve">
+    <value>聚合方式</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ExpressionToBfield_Expression" xml:space="preserve">
+    <value>表达式</value>
   </data>
 </root>

@@ -53,6 +53,20 @@ namespace Ea.Authorization
             data[specification.ContentBfield.EntityFieldName] = XmlUtil.Serialize(Kernel, roleRight);
             RunningContext.Actuator<IDao>().Save(data);
             Service<IRightService>().RefreshRoleRight(roleRight.RoleKey);
+
+            try
+            {
+                Ea.Logging.AuditEntry entry = Ea.Logging.AuditEntry.ForData(
+                    new DataKey(specification.Bentity.Entity.Sn, data.Id), Ea.Logging.AuditAction.PermissionChange, data.Status, 1,
+                    $"RoleKey={roleRight.RoleKey}");
+                entry.Category = Ea.Logging.AuditCategory.Permission;
+                entry.Client = Ea.Logging.AuditClient.Web;
+                Log.GetLogger(typeof(RoleRightSetCommand)).Audit(entry);
+            }
+            catch
+            {
+                // 审核日志写入失败不影响权限设置
+            }
         }
     }
 }

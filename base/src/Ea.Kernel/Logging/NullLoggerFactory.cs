@@ -86,7 +86,7 @@ namespace Ea.Logging
         /// 
         /// </summary>
         /// <returns></returns>
-        public LogFileInfo[] GetDmBackupFiles()
+        public LogFileInfo[] GetAuditBackupFiles()
         {
             return new LogFileInfo[0];
         }

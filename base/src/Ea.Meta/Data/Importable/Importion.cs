@@ -12,6 +12,7 @@
 using Ea.Data.Command;
 using Ea.Data.Importable.Source;
 using Ea.Expressive;
+using Ea.Logging;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -34,8 +35,15 @@ namespace Ea.Data.Importable
         public const string INTERMEDIATE_DATA = "intermediate_data.db";
         public const string PARAMETER_VALUES = "parameter_values.data";
 
+        private static readonly ILogger Logger = Log.GetLogger(typeof(Importion));
+
         private int pieceSize = 10;
         private DataKey appendixDataKey;
+
+        // 审核日志：整批导入的累计计数（在下一批或最后一片时写汇总）
+        private int auditSuccess;
+        private int auditSkip;
+        private int auditError;
 
         private string rawFileName;
         private string[] sheetNames;
@@ -374,41 +382,45 @@ namespace Ea.Data.Importable
             int actualCount = Math.Min(intermediateDataList.Count, PieceSize);
             int success = 0, skip = 0, error = 0, next = 0;
             string dataBrief = String.Empty;
-            for (int i = 0; i < actualCount; i++)
+            // 导入作用域：逐条新增会记为 Import，并附带导入批次信息
+            using (AuditScope.Begin(AuditAction.Import, 1, $"{PlanId}:{RawFileName}"))
             {
-                Edata intermediateData = intermediateDataList[i];
-                completedNumber = intermediateData.GetInt32(ImportPlanSource.FIELD_NUMBER);
-                dataBrief = Plan.Source.BuildBrief(intermediateData);
-                if (intermediateData.GetBoolean(ImportPlanSource.FIELD_SKIP))
+                for (int i = 0; i < actualCount; i++)
                 {
-                    intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_SKIP;
-                    skip++;
-                    continue;
-                }
-
-                using (ITransactionalRunningContext rtc = runningContext.BeginTransaction($"数据导入-执行：“{Plan.GetDesigningDisplayName(runningContext)}”第{CompletedNumber + 1 + i}条。"))
-                {
-                    try
+                    Edata intermediateData = intermediateDataList[i];
+                    completedNumber = intermediateData.GetInt32(ImportPlanSource.FIELD_NUMBER);
+                    dataBrief = Plan.Source.BuildBrief(intermediateData);
+                    if (intermediateData.GetBoolean(ImportPlanSource.FIELD_SKIP))
                     {
-                        Edata target;
-                        ImportOne(rtc, intermediateData, saving, out target);
-                        int result = intermediateData.GetInt32(ImportPlanSource.FIELD_RESULT);
-                        if (result == ImportPlanSource.RESULT_SUCCESS)
-                        {
-                            success++;
-                            rtc.CommitTransaction();
-                        }
-                        else
-                        {
-                            skip++;
-                        }
+                        intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_SKIP;
+                        skip++;
+                        continue;
                     }
-                    catch (Exception ex)
+
+                    using (ITransactionalRunningContext rtc = runningContext.BeginTransaction($"数据导入-执行：“{Plan.GetDesigningDisplayName(runningContext)}”第{CompletedNumber + 1 + i}条。"))
                     {
-                        intermediateData[ImportPlanSource.FIELD_EXCEPTION] = EaException.Brief(ex);
-                        intermediateData[ImportPlanSource.FIELD_EXCEPTION_DETAIL] = EaException.MessageAndStack(ex);
-                        intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_ERROR;
-                        error++;
+                        try
+                        {
+                            Edata target;
+                            ImportOne(rtc, intermediateData, saving, out target);
+                            int result = intermediateData.GetInt32(ImportPlanSource.FIELD_RESULT);
+                            if (result == ImportPlanSource.RESULT_SUCCESS)
+                            {
+                                success++;
+                                rtc.CommitTransaction();
+                            }
+                            else
+                            {
+                                skip++;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            intermediateData[ImportPlanSource.FIELD_EXCEPTION] = EaException.Brief(ex);
+                            intermediateData[ImportPlanSource.FIELD_EXCEPTION_DETAIL] = EaException.MessageAndStack(ex);
+                            intermediateData[ImportPlanSource.FIELD_RESULT] = ImportPlanSource.RESULT_ERROR;
+                            error++;
+                        }
                     }
                 }
             }
@@ -432,7 +444,36 @@ namespace Ea.Data.Importable
             stopwatch.Stop();
             timeConsuming += stopwatch.Elapsed;
 
+            auditSuccess += success;
+            auditSkip += skip;
+            auditError += error;
+            if (next == 0 && auditSuccess + auditSkip + auditError > 0)
+            {
+                // 整批结束时写一条导入汇总
+                WriteImportSummary(runningContext);
+            }
+
             return new ImportReturn(success, skip, error, dataBrief, next);
+        }
+
+        /// <summary>
+        /// 写入一条导入汇总（整批结束时）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        private void WriteImportSummary(IRunningContext runningContext)
+        {
+            Dictionary<string, object> detail = new Dictionary<string, object>()
+            {
+                ["PlanId"] = PlanId.ToString(),
+                ["File"] = RawFileName ?? String.Empty,
+                ["Success"] = auditSuccess,
+                ["Skip"] = auditSkip,
+                ["Error"] = auditError,
+                ["ElapsedMs"] = (long)timeConsuming.TotalMilliseconds
+            };
+            string detailJson = JsonUtil.Serialize(runningContext.Kernel, detail).ToString();
+            int entitySn = Plan == null || Plan.TargetBizTable == null ? 0 : Plan.TargetBizTable.Entity.Sn;
+            Logger.Audit(AuditEntry.ForData(new DataKey(entitySn, Comb.Empty), AuditAction.Import, null, auditSuccess, detailJson));
         }
 
         /// <summary>

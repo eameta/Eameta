@@ -21,6 +21,7 @@ using Ea.Data.Properties;
 using Ea.Data.Schema;
 using Ea.Data.SqlCommand;
 using Ea.Expressive;
+using Ea.Logging;
 
 namespace Ea.Data.Engine
 {
@@ -948,6 +949,23 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
+        /// 审核日志异常诊断（仅在实体编号异常时写入）
+        /// </summary>
+        /// <param name="operation"></param>
+        /// <param name="data"></param>
+        /// <param name="persister"></param>
+        private void DiagnoseAudit(string operation, Edata data, EntityPersister persister)
+        {
+            if (persister.Entity.Sn != 0 && data.EntitySn != 0 && data.EntitySn == persister.Entity.Sn)
+            {
+                return;
+            }
+
+            AuditDiagnose.Write("DaoImpl." + operation,
+                $"EntityName={data.EntityName}; data.EntitySn={data.EntitySn}; persister.Entity.Sn={persister.Entity.Sn}; data.Entity.Sn={data.Entity.Sn}; DataStatus={data.Status}; DataId={data.Id}; TraceId={LogContext.Current.TraceId}; KernelId={LogContext.Current.KernelId}; Thread={Environment.CurrentManagedThreadId}{Environment.NewLine}{Environment.StackTrace}");
+        }
+
+        /// <summary>
         /// 执行新增
         /// </summary>
         /// <param name="data"></param>
@@ -965,9 +983,11 @@ namespace Ea.Data.Engine
             CheckNullable(persister, values);
             int rowsCount = persister.Insert(this, values, data);
             data.Saved = true;
-            if (options.EnableDmLog && persister.Entity.IsEnableLogger(true))
+            if (options.EnableAudit && persister.Entity.IsEnableLogger(true))
             {
-                Logger.Dm(data.DataKey, DataStatus.New, JsonUtil.Serialize(RunningContext.Kernel, data.ToKeyValuePairs()).ToString());
+                DiagnoseAudit(nameof(InsertImpl), data, persister);
+                Logger.Audit(AuditEntry.ForData(new DataKey(persister.Entity.Sn, data.Id), AuditAction.Create, DataStatus.New, 1,
+                    JsonUtil.Serialize(RunningContext.Kernel, data.ToKeyValuePairs()).ToString()));
             }
 
             interceptor.OnInserted(this, eventArgs);
@@ -1008,9 +1028,11 @@ namespace Ea.Data.Engine
             CheckNullable(persister, values);
             int rowsCount = persister.Update(this, id, values, dirties, data);
             data.Saved = true;
-            if (options.EnableDmLog && persister.Entity.IsEnableLogger(true))
+            if (options.EnableAudit && persister.Entity.IsEnableLogger(true))
             {
-                Logger.Dm(data.DataKey, DataStatus.Existing, JsonUtil.Serialize(RunningContext.Kernel, data.Diff()).ToString());
+                DiagnoseAudit(nameof(UpdateImpl), data, persister);
+                Logger.Audit(AuditEntry.ForData(new DataKey(persister.Entity.Sn, data.Id), AuditAction.Update, DataStatus.Existing, 1,
+                    JsonUtil.Serialize(RunningContext.Kernel, data.Diff()).ToString()));
             }
 
             interceptor.OnUpdated(this, eventArgs);
@@ -1036,9 +1058,10 @@ namespace Ea.Data.Engine
             if (persister.HasIdentifier)
             {
                 rowsCount = persister.Delete(this, data.Id, null, data);
-                if (options.EnableDmLog && persister.Entity.IsEnableLogger(true))
+                if (options.EnableAudit && persister.Entity.IsEnableLogger(true))
                 {
-                    Logger.Dm(data.DataKey, DataStatus.Deleting, null);
+                    DiagnoseAudit(nameof(DeleteImpl), data, persister);
+                    Logger.Audit(AuditEntry.ForData(new DataKey(persister.Entity.Sn, data.Id), AuditAction.Delete, DataStatus.Deleting, 1, null));
                 }
             }
             else

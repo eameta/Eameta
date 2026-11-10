@@ -121,10 +121,24 @@ namespace Ea
         T Service<T>();
 
         /// <summary>
+        /// 尝试获取服务，不自动创建（服务不存在或正在重启时返回空）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        T TryService<T>();
+
+        /// <summary>
         /// 释放服务
         /// </summary>
         /// <typeparam name="T"></typeparam>
         void ReleaseService<T>();
+
+        /// <summary>
+        /// 进入元数据写锁（设计态元数据变更期间持有，事务结束时释放）。
+        /// 写锁期间其它线程读取元数据需要等待。
+        /// </summary>
+        /// <returns>释放句柄（非事务场景由调用方释放）</returns>
+        IDisposable EnterMetaWrite();
 
         #region 执行类
 

@@ -12,12 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using System.Text;
 using Ea.Data;
-using Ea.Data.Interactive;
-using Ea.Json;
-using Ea.Net;
-using Ea.Web.Configuration;
 using Ea.Web.UI;
 using Ea.Xml;
 
@@ -35,29 +30,54 @@ namespace Ea.Web.Data.Field
         /// <summary>
         /// 
         /// </summary>
+        protected internal override void Ready()
+        {
+            base.Ready();
+            SortEnable = false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="runtimeAccess"></param>
         protected override void PreRenderWhenReadWrite(BfieldRuntimeAccess runtimeAccess)
         {
             base.PreRenderWhenReadWrite(runtimeAccess);
 
-            Edata data = GetEdata(DataContext);
+            Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".MetaTextEnumBfieldSelect();"));
+            BindSelect();
+        }
+
+        /// <summary>
+        /// 下拉选择控件数据绑定
+        /// </summary>
+        private void BindSelect()
+        {
+            HashSet<string> optionValues = new HashSet<string>();
+            foreach (MetaTextEnumItem item in Bfield.GetItems(RunningContext))
+            {
+                AddOption(item.DisplayName.Get(RunningContext), item.Key);
+                optionValues.Add(item.Key);
+            }
+
+            InitialValue = GetEdata(DataContext).GetString(Bfield.EntityFieldName);
 
             if (Bfield.IsEmptiable)
             {
-                AddOption(GetString(UsualText.EmptyBrackets), String.Empty);
+                // 字段允许空值时，如果当前选项中无空值，则增加空值选项
+                if (!optionValues.Contains(String.Empty))
+                {
+                    AddOption(GetString(UsualText.EmptyBrackets), String.Empty);
+                }
             }
-            else if (NonselectOptionEnable)
+            else if (!optionValues.Contains(InitialValue))
             {
+                // 当前值不在项集中（含空值）时增加未选择选项，
+                // 否则浏览器会默认选中第一项，并在回发时把该值静默写回字段
                 NonselectOptionEnable = true;
                 NonselectValueHandler = () => String.Empty;
                 NonselectOptionText = GetString(UsualText.PleaseSelectAngleBrackets);
             }
-
-            foreach (var item in Bfield.GetItems(RunningContext))
-            {
-                AddOption(item.DisplayName.Get(RunningContext), item.Key);
-            }
-            InitialValue = data.GetString(Bfield.EntityFieldName);
         }
 
         /// <summary>
@@ -80,18 +100,6 @@ namespace Ea.Web.Data.Field
             {
                 Bfield.Empty(data);
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
-        {
-            base.Initialize4NewDesigningImpl(runningContext);
-
-            EnhancePluginEnable = false;
-            SortEnable = false;
         }
     }
 }

@@ -136,8 +136,8 @@ namespace Ea.Data
 
             Bentity = runningContext.Service<IBentityService>().Get(EntityName);
 
-            // 某些表需要禁止记录数据变动日志，提高效率
-            if (Util.ContainsAttribute<DmLogIgnoreAttribute>(GetType(), false))
+            // 某些表需要禁止记录审核日志，提高效率
+            if (Util.ContainsAttribute<AuditIgnoreAttribute>(GetType(), false))
             {
                 Bentity.Entity.EnableLogger = false;
             }

@@ -27,11 +27,29 @@ namespace Ea.Data.Computing.Extreme
     [GuidAttribute("9e6a7e03-4973-4da4-9b8c-3d29ab57f4e2")] //037e6a9e7349a44d9b8c3d29ab57f4e2
     public class ExtremumItem : SecondaryMetaModelWithCombIdentified
     {
+        private ExtremumItemFilling filling;
+
         /// <summary>
         /// 
         /// </summary>
         [XmlIgnore]
         public ExtremumComputing Parent { get; internal set; }
+
+        /// <summary>
+        /// 补充装填（用产生极值的来源数据装填目标数据的其它字段）
+        /// </summary>
+        public ExtremumItemFilling Filling
+        {
+            get { return filling ??= new() { Parent = this }; }
+            set
+            {
+                if (value != null)
+                {
+                    value.Parent = this;
+                }
+                filling = value;
+            }
+        }
 
         /// <summary>
         /// 
@@ -80,6 +98,9 @@ namespace Ea.Data.Computing.Extreme
         {
             TargetBfield = Parent.TargetBentity.Get(TargetBfieldName).As<AbstractFieldBfield>();
             SourceListenFields = JoinField.FindFields(runningContext, Parent.SourceSourcePrefix, Parent.SourceEntityName, SourceExpression, false).AsReadOnly();
+
+            // 补充装填：初始化装填项并分析其对来源字段的依赖
+            Filling.EnsureInitialized(runningContext);
         }
 
         /// <summary>

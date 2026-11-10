@@ -243,12 +243,14 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
         var currentLi = tab.li,
             nextLi = currentLi.nextAll('li[ea-deleted!="1"]').first(),
             nextFrameName = nextLi.attr('frame-name'),
-            previousLi = currentLi.prevAll('li[ea-deleted!="1"]').last(),
+            // prevAll 按“由近及远”返回，取相邻的前一个标签须用 first()（last() 会取到最左的标签）
+            previousLi = currentLi.prevAll('li[ea-deleted!="1"]').first(),
             previousFrameName = previousLi.attr('frame-name');
 
         // 首先最近打开的标签是上一个或下一个标签，则优先采用
-        if (nextFrameName === activeFrameName2) return nextFrameName;
-        if (previousFrameName === activeFrameName2) return previousFrameName;
+        //（加真值判断，避免两者皆为 undefined 时把未定义的帧名当成接替目标）
+        if (nextFrameName && nextFrameName === activeFrameName2) return nextFrameName;
+        if (previousFrameName && previousFrameName === activeFrameName2) return previousFrameName;
 
         // 其次用下一个标签，再次用上一个标签，最后用Home标签
         return nextFrameName || previousFrameName || homeFrameName;

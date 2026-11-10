@@ -116,7 +116,8 @@ namespace Ea.Web.Data.Field
         {
             // 先执行这部分，因为初始化MarkdownEditor需要用到这些值
             Edata data = GetEdata(DataContext);
-            InitialValue = new MarkdownProcessor(RunningContext, Request, true).StorableToRenderable(data.GetString(Bfield.EntityFieldName));
+            // 编辑场景需要数据岛标识，以便预览中显示编辑过程中已上传但尚未保存的图片
+            InitialValue = new MarkdownProcessor(RunningContext, Request, true, withIsland: true).StorableToRenderable(data.GetString(Bfield.EntityFieldName));
             HostId = data.Id;
 
             base.PreRender();

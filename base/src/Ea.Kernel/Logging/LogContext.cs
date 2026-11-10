@@ -33,7 +33,7 @@ namespace Ea.Logging
         public const string PROPERTY_IS_IGNORE_INFO = "IsInfoIgnore";
 
         private readonly long threadRunId = DateTimeUtil.PreciseNow().Ticks;
-        private readonly LogTimeconsuming timeconsuming = new LogTimeconsuming();
+        private readonly PerformanceTracer performance = new PerformanceTracer();
 
         private static readonly ConcurrentInt64Counter runningNumberCounter = new ConcurrentInt64Counter(DateTimeUtil.GetTicksFromBirthday());
 
@@ -270,11 +270,11 @@ namespace Ea.Logging
         } = false;
 
         /// <summary>
-        /// 
+        /// 性能日志采集器（Activity 方式，每次 trace 批量输出多条 span 记录）
         /// </summary>
-        public LogTimeconsuming Timeconsuming
+        public PerformanceTracer Timeconsuming
         {
-            get { return timeconsuming; }
+            get { return performance; }
         }
 
         #region 当前线程存储的日志上下文

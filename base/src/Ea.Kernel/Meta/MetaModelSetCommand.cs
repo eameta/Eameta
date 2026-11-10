@@ -44,6 +44,26 @@ namespace Ea.Meta
         /// </summary>
         protected override void Execute()
         {
+            // 设计态元数据变更期间持有写锁；事务场景由 OnTransactionEnd 释放，非事务场景由本方法释放
+            IDisposable metaWrite = RunningContext.EnterMetaWrite();
+            try
+            {
+                ExecuteCore();
+            }
+            finally
+            {
+                if (!RunningContext.IsInTransaction)
+                {
+                    metaWrite.Dispose();
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void ExecuteCore()
+        {
             // 设置前调用
             model.OnSetting(RunningContext);
 

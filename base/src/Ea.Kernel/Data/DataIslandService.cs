@@ -158,7 +158,7 @@ namespace Ea.Data
         {
             // 数据岛属于短效临时数据，放在run目录中（区别于缓存数据）
             // 分布式部署时，应采用分布式内存服务统一存储
-            string objectPoolKey = "DataIsland.ldb";
+            string objectPoolKey = "DataIsland.db";
             persistence = (DataIslandFilePersistence)runningContext.Kernel.ObjectPool.EnsureGet(objectPoolKey, () => new DataIslandFilePersistence(Path.Combine(runningContext.Kernel.Properties.RunDirectory, objectPoolKey)));
 
             KernelConfiguration configuration = KernelConfiguration.GetCurrent(runningContext.Kernel);

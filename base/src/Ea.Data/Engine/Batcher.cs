@@ -69,6 +69,21 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
+        /// 死锁属于并发冲突，降级为数据验证异常，向用户给出友好提示
+        /// </summary>
+        /// <param name="ex"></param>
+        private void ThrowIfDeadlock(DbException ex)
+        {
+            if (!factory.Driver.IsDeadlock(ex))
+            {
+                return;
+            }
+
+            Logger.Warn($"数据库死锁，已降级为并发冲突提示：{ex.Message}");
+            throw new ValidatingException("当前有其他操作正在修改相同的数据，请稍后重试。", ex);
+        }
+
+        /// <summary>
         /// 执行命令并生成 <see cref="IDataReader"/>。
         /// </summary>
         /// <param name="command"></param>
@@ -84,6 +99,12 @@ namespace Ea.Data.Engine
             try
             {
                 reader = command.ExecuteReader();
+            }
+            catch (DbException ex)
+            {
+                ThrowIfDeadlock(ex);
+                Logger.Error(commandText, ex);
+                throw;
             }
             catch (Exception ex)
             {
@@ -126,6 +147,8 @@ namespace Ea.Data.Engine
             }
             catch(DbException ex)
             {
+                ThrowIfDeadlock(ex);
+
                 // 降级处理违反唯一约束异常，仅作为数据验证异常
                 if (factory.Driver.IsUniqueConstraintViolation(ex))
                 {
@@ -168,6 +191,12 @@ namespace Ea.Data.Engine
                     Logger.DebugFormat("ExecuteScalar return {0}.", result);
                 }
                 return result;
+            }
+            catch (DbException ex)
+            {
+                ThrowIfDeadlock(ex);
+                Logger.Error(commandText, ex);
+                throw;
             }
             catch (Exception ex)
             {
@@ -382,6 +411,12 @@ namespace Ea.Data.Engine
             {
                 reader = await dbCommand.ExecuteReaderAsync();
             }
+            catch (DbException ex)
+            {
+                ThrowIfDeadlock(ex);
+                Logger.Error(commandText, ex);
+                throw;
+            }
             catch (Exception ex)
             {
                 Logger.Error(commandText, ex);
@@ -428,6 +463,8 @@ namespace Ea.Data.Engine
             }
             catch (DbException ex)
             {
+                ThrowIfDeadlock(ex);
+
                 // 降级处理违反唯一约束异常，仅作为数据验证异常
                 if (factory.Driver.IsUniqueConstraintViolation(ex))
                 {
@@ -476,6 +513,12 @@ namespace Ea.Data.Engine
                     Logger.DebugFormat("ExecuteScalar return {0}.", result);
                 }
                 return result;
+            }
+            catch (DbException ex)
+            {
+                ThrowIfDeadlock(ex);
+                Logger.Error(commandText, ex);
+                throw;
             }
             catch (Exception ex)
             {

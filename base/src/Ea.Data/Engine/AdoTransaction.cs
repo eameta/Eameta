@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Diagnostics;
 using System.Reflection;
 using Ea.Data.Properties;
@@ -102,6 +103,19 @@ namespace Ea.Data.Engine
                 dbTransaction.Commit();
                 committed = true;
                 Dispose();
+            }
+            catch (DbException ex)
+            {
+                Logger.Error("Commit database transaction fail.", ex);
+                commitFailed = true;
+
+                // 提交阶段也可能撞上死锁，同样降级为并发冲突提示
+                if (dao.Driver.IsDeadlock(ex))
+                {
+                    throw new ValidatingException("当前有其他操作正在修改相同的数据，请稍后重试。", ex);
+                }
+
+                throw new TransactionException(Resources.Ex_Ea_Data_Engine_AdoTransaction_CommitFailed, ex);
             }
             catch (Exception ex)
             {

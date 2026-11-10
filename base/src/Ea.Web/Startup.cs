@@ -657,8 +657,10 @@ public class Startup
             {
                 if (start)
                 {
-                    // $"DoRequest {rawHttpContext.Request.Method} {rawHttpContext.Request.Path}"
                     Logger.Stop();
+                    // 写入性能日志（耗时项树及标签聚合），由 SqliteAppender 落库到 performance 库；
+                    // 与上面的 Start 门控一致，日志自身渲染时（IsUnderLogging）不记录，避免递归。
+                    Logger.Timeconsuming($"DoRequest {rawHttpContext.Request.Method} {rawHttpContext.Request.Path}");
                 }
 
                 if (requestConfiguration != null && requestConfiguration.EnableLog && LogContext.Current.IsLogRequest)

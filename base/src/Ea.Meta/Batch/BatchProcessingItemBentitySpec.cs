@@ -23,7 +23,7 @@ namespace Ea.Batch;
 /// <summary>
 /// 批处理子项规格描述
 /// </summary>
-[DmLogIgnoreAttribute]
+[AuditIgnoreAttribute]
 [MetaModelRequires(typeof(Bentity))]
 [XmlSerializable]
 [GuidAttribute("e5127403-31b4-4bfa-830f-c8526c36339b")] //037412e5b431fa4b830fc8526c36339b

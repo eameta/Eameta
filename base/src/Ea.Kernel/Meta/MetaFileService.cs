@@ -88,7 +88,7 @@ namespace Ea.Meta
         {
             Kernel kernel = runningContext.Kernel;
 
-            string objectPoolKey = "MetaFile.ldb";
+            string objectPoolKey = "MetaFile.db";
             Cache = (MetaFileCache)kernel.ObjectPool.EnsureGet(objectPoolKey, () => new MetaFileCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, objectPoolKey)));
 
             dictionary = new Dictionary<Comb, MetaFile>();

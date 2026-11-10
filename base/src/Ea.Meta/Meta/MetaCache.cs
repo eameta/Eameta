@@ -349,7 +349,7 @@ namespace Ea.Meta
         {
             if (metaItem.IsStaging)
             {
-                // 暂存（修订中）内容不进入正式区的内容缓存（.ldb），直接使用暂存内容
+                // 暂存（修订中）内容不进入正式区的内容缓存（.db），直接使用暂存内容
                 return metaItem;
             }
 

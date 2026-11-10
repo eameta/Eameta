@@ -51,6 +51,18 @@ namespace Ea.Web.Logging
             {
                 FormatHandler = value => Formatter.TimeSpan(new TimeSpan((long)value), TimeUnit.Millisecond, 0)
             });
+
+            cellPanel.CreateFormTitle("层级");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_LEVEL));
+
+            cellPanel.CreateFormTitle("跨度标识");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, CommonPersistence.FIELD_SPAN_ID));
+
+            cellPanel.CreateFormTitle("上级跨度");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_PARENT_SPAN_ID));
+
+            cellPanel.CreateFormTitle("标签");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_TAGS));
         }
 
         /// <summary>
@@ -61,11 +73,7 @@ namespace Ea.Web.Logging
         {
             base.CreateBody(body);
 
-            Create<HtmlDiv>(new SimpleTableRowFieldLiteral(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_GROUPS))
-                .AppendTo(body.Controls);
-
-            Create<HtmlDiv>(new TimeconsumingView(CommonPersistence.ENTITY_NAME, PerformancePersistence.FIELD_ITEMS))
-                .AppendTo(body.Controls);
+            Create<SpanTreeView>(new SpanTreeView()).AppendTo(body.Controls);
         }
     }
 }

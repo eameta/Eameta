@@ -339,6 +339,9 @@ namespace Ea.Data.Schema
             SchemaTable clone = new SchemaTable(name);
             clone.schema = schema;
             clone.keyColumnName = keyColumnName;
+            // 临时标记必须一并复制：否则 Clone 出来的表会静默退化成普通表，
+            // 导致 RegisterTemporary 抛 TableIsNotTemporary，或建出一张永不释放的持久表。
+            clone.isTemporary = isTemporary;
             clone.columns = new SchemaColumnCollection();
             foreach (SchemaColumn column in columns)
             {

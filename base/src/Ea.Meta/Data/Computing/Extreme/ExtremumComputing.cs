@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data.Expressive;
+using Ea.Data.Filling;
 using Ea.Data.Triggering;
 using Ea.Expressive;
 using Ea.Xml;
@@ -124,6 +125,17 @@ namespace Ea.Data.Computing.Extreme
             foreach (ExtremumItem extremumItem in Items)
             {
                 bfields.Add(new Duality<Bfield, MetaModelKey>(extremumItem.TargetBfield, MetaUtil.BuildKey(extremumItem)));
+
+                // 补充装填的目标字段同样由计算模型写入
+                foreach (BentityFillingItem fillingItem in extremumItem.Filling.Items)
+                {
+                    if (fillingItem is AbstractAnyToBfieldFillingItem anyToBfieldFillingItem
+                        && anyToBfieldFillingItem.TargetBfield is AbstractFieldBfield fillingTargetBfield
+                        && fillingTargetBfield.EntityField != null)
+                    {
+                        bfields.Add(new Duality<Bfield, MetaModelKey>(fillingTargetBfield, MetaUtil.BuildKey(extremumItem)));
+                    }
+                }
             }
         }
 
@@ -151,6 +163,12 @@ namespace Ea.Data.Computing.Extreme
             {
                 item.Initialize(runningContext);
                 SourceListenFields.AddRange(item.SourceListenFields);
+
+                // 补充装填依赖的来源字段也要侦听（如业务员、订单Id被修改时需重新装填）
+                if (item.Filling.DefaultSourceFieldBits != null)
+                {
+                    SourceListenFields.Merge(item.Filling.DefaultSourceFieldBits);
+                }
             }
 
             if (SourceListenFields.HasNoRoot)
@@ -219,13 +237,7 @@ namespace Ea.Data.Computing.Extreme
             ExpressionResource.Queriables.Set(SourceSourcePrefix);
 
             // 查询出来源数据数据并聚合出极值
-            ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(expressionContext, false)
-                .Add(SourceCondition, true)
-                .Add(MatchItems.CreateTargetCondition(), true);
-            if (!excludeSourceId.IsEmpty)
-            {
-                criteria.Add(VariableExpression.Ne(SourceBentity.Entity.IdFieldName, excludeSourceId));
-            }
+            ICriteria criteria = CreateSourceCriteria(runningContext, expressionContext, excludeSourceId);
 
             foreach (ExtremumItem item in Items)
             {
@@ -240,19 +252,103 @@ namespace Ea.Data.Computing.Extreme
             }
 
             SimpleTable results = criteria.GetSimpleTable();
-            if (results.Rows.Count == 0)
+            if (results.Rows.Count > 0)
+            {
+                int index = 0;
+                SimpleTableRow row = results.Rows[0];
+                foreach (ExtremumItem item in Items)
+                {
+                    EntityField targetFiled = item.TargetBfield.EntityField;
+                    object value = row[index++];
+                    target[targetFiled.Name] = value;
+                }
+            }
+
+            // 补充装填：用产生极值的那条来源数据装填目标数据的其它字段
+            foreach (ExtremumItem item in Items)
+            {
+                if (item.Filling.IsEmpty)
+                {
+                    continue;
+                }
+
+                Edata extremumSource = null;
+                if (results.Rows.Count > 0)
+                {
+                    extremumSource = InquiryExtremumSource(runningContext, target, item, excludeSourceId);
+                }
+                FillByExtremumSource(runningContext, item, extremumSource, target);
+            }
+        }
+
+        /// <summary>
+        /// 创建用于查询极值来源数据的查询接口（条件与聚合查询一致）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionContext"></param>
+        /// <param name="excludeSourceId"></param>
+        /// <returns></returns>
+        private ICriteria CreateSourceCriteria(IRunningContext runningContext, ExpressionContext expressionContext, Comb excludeSourceId)
+        {
+            ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(expressionContext, false)
+                .Add(SourceCondition, true)
+                .Add(MatchItems.CreateTargetCondition(), true);
+            if (!excludeSourceId.IsEmpty)
+            {
+                criteria.Add(VariableExpression.Ne(SourceBentity.Entity.IdFieldName, excludeSourceId));
+            }
+            return criteria;
+        }
+
+        /// <summary>
+        /// 查询产生指定极值项极值的那条来源数据
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="target"></param>
+        /// <param name="item"></param>
+        /// <param name="excludeSourceId"></param>
+        /// <returns>找不到时返回空引用</returns>
+        private Edata InquiryExtremumSource(IRunningContext runningContext, Edata target, ExtremumItem item, Comb excludeSourceId)
+        {
+            ExpressionContext expressionContext = ExpressionContext.Create(runningContext, ExpressionResource);
+            expressionContext.VariableSources.Set(TargetSourcePrefix, target);
+
+            ICriteria criteria = CreateSourceCriteria(runningContext, expressionContext, excludeSourceId)
+                .AddOrder(item.Direction ? Order.Desc(item.SourceExpression) : Order.Asc(item.SourceExpression))
+                .SetMaxResults(1);
+            return criteria.List().FirstOrDefault();
+        }
+
+        /// <summary>
+        /// 用产生极值的来源数据装填目标数据的其它字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="item"></param>
+        /// <param name="extremumSource">产生极值的来源数据，为空表示没有来源数据（此时清空装填字段）</param>
+        /// <param name="target"></param>
+        internal void FillByExtremumSource(IRunningContext runningContext, ExtremumItem item, Edata extremumSource, Edata target)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(item), item);
+            ArgumentValidation.CheckNull(nameof(target), target);
+
+            if (item.Filling.IsEmpty)
             {
                 return;
             }
 
-            int index = 0;
-            SimpleTableRow row = results.Rows[0];
-            foreach (ExtremumItem item in Items)
+            ExpressionContext expressionContext = ExpressionContext.Create(runningContext, item.Filling.ExpressionResource);
+            expressionContext.VariableSources.Set(TargetSourcePrefix, target);
+
+            if (extremumSource == null)
             {
-                EntityField targetFiled = item.TargetBfield.EntityField;
-                object value = row[index++];
-                target[targetFiled.Name] = value;
+                // 没有极值来源数据时清空装填字段，避免残留过期的业务员、订单Id等
+                item.Filling.Empty(runningContext, expressionContext, TargetSourcePrefix);
+                return;
             }
+
+            expressionContext.VariableSources.Set(SourceSourcePrefix, extremumSource);
+            item.Filling.Fill(runningContext, expressionContext);
         }
     }
 }

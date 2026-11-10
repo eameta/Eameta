@@ -145,6 +145,14 @@ namespace Ea.Web
             // 加上无刷新参数
             SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder(url);
             urlBuilder.Add(WebUtil.QUERY_PARAM_PPCI, httpContext.Request.Query[WebUtil.QUERY_PARAM_PPCI].ToString());
+
+            // 页面级刷新标记一并保留
+            string pageLevel = httpContext.Request.Query[WebUtil.QUERY_PARAM_PAGE_LEVEL].ToString();
+            if (!string.IsNullOrEmpty(pageLevel))
+            {
+                urlBuilder.Add(WebUtil.QUERY_PARAM_PAGE_LEVEL, pageLevel);
+            }
+
             httpContext.Response.Redirect(urlBuilder.ToUrl(kernel, Encoding.UTF8));
         }
 

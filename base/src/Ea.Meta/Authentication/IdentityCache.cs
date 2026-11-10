@@ -10,15 +10,12 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data;
-using Ea.Expressive.SystemParameters;
-using LiteDB;
+using Ea.Sqlite;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
+using System.Data.SQLite;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using static Ea.ValueRanging.BentityGetter;
@@ -26,13 +23,48 @@ using static Ea.ValueRanging.BentityGetter;
 namespace Ea.Authentication;
 
 /// <summary>
-/// 
+/// 会话缓存（基于 SQLite 的键值存储）
 /// </summary>
 internal sealed class IdentityCache: IDisposable
 {
+    private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+    /// <summary>
+    /// 查询列（顺序与 <see cref="ReadEntity"/> 严格对应）
+    /// </summary>
+    private const string SelectColumns = @"Id, LoginableKey, UserKey, ClientKey, AppendixKey, IsAuthenticated, LoginName,
+    ActiveAt, ActiveAtOffset, IsOffline, ValidTime, ValidTimeOffset, IsChanged, SavingTime, SavingTimeOffset";
+
+    private const string CreateTableSql = @"CREATE TABLE IF NOT EXISTS Data (
+    Id               BLOB    NOT NULL PRIMARY KEY,
+    LoginableKey     BLOB,
+    UserKey          BLOB,
+    ClientKey        TEXT,
+    AppendixKey      TEXT,
+    IsAuthenticated  INTEGER NOT NULL,
+    LoginName        TEXT,
+    ActiveAt         INTEGER NOT NULL,
+    ActiveAtOffset   INTEGER NOT NULL,
+    IsOffline        INTEGER NOT NULL,
+    ValidTime        INTEGER NOT NULL,
+    ValidTimeOffset  INTEGER NOT NULL,
+    IsChanged        INTEGER NOT NULL,
+    SavingTime       INTEGER NOT NULL,
+    SavingTimeOffset INTEGER NOT NULL
+);";
+
+    // 组合键索引（与原 LiteDB 一致：非唯一索引，重复键组合仍可写入）
+    private const string CreateKeysIndexSql = "CREATE INDEX IF NOT EXISTS IX_Data_Keys ON Data(LoginableKey, UserKey, ClientKey, AppendixKey);";
+
+    private const string CreateActiveAtIndexSql = "CREATE INDEX IF NOT EXISTS IX_Data_ActiveAt ON Data(ActiveAt);";
+
+    private const string CreateValidTimeIndexSql = "CREATE INDEX IF NOT EXISTS IX_Data_ValidTime ON Data(ValidTime);";
+
+    private const string CreateSavingTimeIndexSql = "CREATE INDEX IF NOT EXISTS IX_Data_SavingTime ON Data(SavingTime);";
+
     readonly int identityEntitySn;
     readonly ClientManager clientManager;
-    readonly LiteDatabase database;
+    readonly SqliteCacheDatabase database;
 
     /// <summary>
     /// 
@@ -44,38 +76,16 @@ internal sealed class IdentityCache: IDisposable
     {
         this.identityEntitySn = identityEntitySn;
         this.clientManager = clientManager;
-        var connectionString = new ConnectionString
-        {
-            Filename = filePath, // 数据库路径
-            InitialSize = 5 * 1024 * 1024 // 预分配5MB文件，避免频繁扩容
-        };
 
-        database = new LiteDatabase(connectionString);
-    }
+        database = new SqliteCacheDatabase(filePath);
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <returns></returns>
-    private ILiteCollection<IdentityEntity> GetCollection()
-    {
-        var collection = database.GetCollection<IdentityEntity>("Data");
-
-        // 组合唯一索引
-        collection.EnsureIndex("luca", x => new
-        {
-            x.LoginableKey,
-            x.UserKey,
-            x.ClientKey,
-            x.AppendixKey
-        });
-
-        // 最近活动时间
-        collection.EnsureIndex(x => x.ActiveAt);
-        collection.EnsureIndex(x => x.ValidTime);
-        collection.EnsureIndex(x => x.SavingTime);
-
-        return collection;
+        // 建表/建索引只在构造时执行一次（原实现在每次读写前都调用 EnsureIndex）
+        database.EnsureSchema(
+            CreateTableSql,
+            CreateKeysIndexSql,
+            CreateActiveAtIndexSql,
+            CreateValidTimeIndexSql,
+            CreateSavingTimeIndexSql);
     }
 
     /// <summary>
@@ -90,8 +100,7 @@ internal sealed class IdentityCache: IDisposable
 
         try
         {
-            var collection = GetCollection();
-            var data = collection.FindById(id.ToByteArray());
+            IdentityEntity data = FindById(id.ToByteArray());
 
             if (data == null)
             {
@@ -122,8 +131,7 @@ internal sealed class IdentityCache: IDisposable
     {
         ArgumentValidation.CheckEmpty(nameof(id), id);
 
-        var collection = GetCollection();
-        var data = collection.FindById(id.ToByteArray());
+        IdentityEntity data = FindById(id.ToByteArray());
         (Identity, bool, DateTimeOffset)? result = data == null ? null : (ToIdentity(data), data.IsChanged, data.SavingTime);
         return Task.FromResult(result);
     }
@@ -159,23 +167,14 @@ internal sealed class IdentityCache: IDisposable
     {
         try
         {
-            byte[] loginableKeyBytes = loginableKey.ToByteArray();
-            byte[] userKeyBytes = userKey.ToByteArray();
-            clientKey = clientKey ?? string.Empty;
-            appendixKey = appendixKey ?? string.Empty;
+            IdentityEntity data = FindByKeys(loginableKey, userKey, clientKey, appendixKey);
 
-            var collection = GetCollection();
-            var list = collection.Query()
-                .Where(x => x.LoginableKey == loginableKeyBytes && x.UserKey == userKeyBytes && x.ClientKey == clientKey && x.AppendixKey == appendixKey)
-                .ToList();
-
-            if (list == null || list.Count == 0)
+            if (data == null)
             {
                 identityAndSavingTime = null;
                 return false;
             }
 
-            var data = list[0];
             identityAndSavingTime = (ToIdentity(data), data.IsChanged, data.SavingTime);
             return true;
         }
@@ -190,28 +189,23 @@ internal sealed class IdentityCache: IDisposable
     /// <summary>
     /// 尝试获取
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="loginableKey"></param>
+    /// <param name="userKey"></param>
+    /// <param name="clientKey"></param>
+    /// <param name="appendixKey"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
 #pragma warning disable CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
     public Task<(Identity Identity, bool IsChanged, DateTimeOffset SavingTime)?> TryGetAsync(DataKey loginableKey, DataKey userKey, string clientKey, string appendixKey, CancellationToken cancellationToken = default)
 #pragma warning restore CS8632 // 只能在 "#nullable" 注释上下文内的代码中使用可为 null 的引用类型的注释。
     {
-        byte[] loginableKeyBytes = loginableKey.ToByteArray();
-        byte[] userKeyBytes = userKey.ToByteArray();
-        clientKey = clientKey ?? string.Empty;
-        appendixKey = appendixKey ?? string.Empty;
+        IdentityEntity data = FindByKeys(loginableKey, userKey, clientKey, appendixKey);
 
-        var collection = GetCollection();
-        var list = collection.Query()
-            .Where(x => x.LoginableKey == loginableKeyBytes && x.UserKey == userKeyBytes && x.ClientKey == clientKey && x.AppendixKey == appendixKey)
-            .ToList();
-
-        if (list == null || list.Count == 0)
+        if (data == null)
         {
             return Task.FromResult<(Identity, bool, DateTimeOffset)?>(null);
         }
-        var data = list[0];
+
         return Task.FromResult<(Identity, bool, DateTimeOffset)?>((ToIdentity(data), data.IsChanged, data.SavingTime));
     }
 
@@ -223,9 +217,9 @@ internal sealed class IdentityCache: IDisposable
     /// <param name="savingTime"></param>
     public void Save(Identity identity, bool isChanged, DateTimeOffset savingTime)
     {
-        var collection = GetCollection();
-        // Upsert：存在则更新，不存在则插入（原子操作）
-        collection.Upsert(new IdentityEntity
+        ArgumentValidation.CheckNull(nameof(identity), identity);
+
+        IdentityEntity entity = new IdentityEntity
         {
             Id = identity.Id.ToByteArray(),
             LoginableKey = identity.LoginableKey.ToByteArray(),
@@ -237,7 +231,10 @@ internal sealed class IdentityCache: IDisposable
             ValidTime = identity.ValidTime,
             IsChanged = isChanged,
             SavingTime = savingTime
-        });
+        };
+
+        // Upsert：存在则更新，不存在则插入（单条语句原子完成）
+        database.Execute(connection => Upsert(connection, null, entity));
     }
 
     /// <summary>
@@ -258,9 +255,10 @@ internal sealed class IdentityCache: IDisposable
     /// <param name="id"></param>
     public void Delete(Comb id)
     {
-        var collection = GetCollection();
-        // 删除
-        collection.Delete(id.ToByteArray());
+        ArgumentValidation.CheckEmpty(nameof(id), id);
+
+        byte[] key = id.ToByteArray();
+        database.Execute(connection => Delete(connection, null, key));
     }
 
     /// <summary>
@@ -279,8 +277,20 @@ internal sealed class IdentityCache: IDisposable
     /// <returns></returns>
     public IEnumerable<IdentityEntity> FindAll()
     {
-        var collection = GetCollection();
-        return collection.FindAll();
+        return database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = $"SELECT {SelectColumns} FROM Data;";
+
+            List<IdentityEntity> list = new List<IdentityEntity>();
+            using SQLiteDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                list.Add(ReadEntity(reader));
+            }
+
+            return list;
+        });
     }
 
     /// <summary>
@@ -296,17 +306,36 @@ internal sealed class IdentityCache: IDisposable
         savingGapSecends = Math.Max(savingGapSecends, 30);
         DateTime savingTime = now.AddSeconds(savingGapSecends);
 
-        var collection = GetCollection();
+        long activeExpiryTicks = SqliteCacheDatabase.ToTicks(activeExpiryTime);
+        long nowTicks = SqliteCacheDatabase.ToTicks(now);
 
         // 每次拉取一批，不带分页偏移（偏移大性能差，用条件过滤）
-        var q1 = collection.Query().Where(x => x.ActiveAt < activeExpiryTime).ToEnumerable();
-        var q2 = collection.Query().Where(x => x.ValidTime < now).ToEnumerable();
-        var q3 = collection.Query().Where(x => x.SavingTime < now).ToEnumerable();
-        var batch = q1.Union(q2).Union(q3)
-                    .Take(batchSize)
-                    .ToList();
+        // 原实现是 ActiveAt/ValidTime/SavingTime 三路查询的并集后截断；用 OR + LIMIT 等价，
+        // 仅“截断时取到哪 N 条”可能与原来不同，不影响下方按实体自身条件分类的逻辑。
+        List<IdentityEntity> batch = database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = $@"SELECT {SelectColumns} FROM Data
+WHERE ActiveAt < @activeExpiryTime OR ValidTime < @now OR SavingTime < @now
+LIMIT @batchSize;";
+            SqliteCacheDatabase.AddParameter(command, "@activeExpiryTime", activeExpiryTicks);
+            SqliteCacheDatabase.AddParameter(command, "@now", nowTicks);
+            SqliteCacheDatabase.AddParameter(command, "@batchSize", batchSize);
 
-        if (!batch.Any()) return;
+            List<IdentityEntity> list = new List<IdentityEntity>();
+            using SQLiteDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                list.Add(ReadEntity(reader));
+            }
+
+            return list;
+        });
+
+        if (batch.Count == 0)
+        {
+            return;
+        }
 
         // 登出（即从数据库的会话表中删除）
         List<IdentityEntity> toLogout = new();
@@ -347,42 +376,193 @@ internal sealed class IdentityCache: IDisposable
             }
         }
 
-        // LiteDB 事务批量变更
-        database.BeginTrans();
+        // SQLite 事务批量变更
         try
         {
-            if (toLogout.Any())
+            database.ExecuteInTransaction((connection, transaction) =>
             {
                 foreach (var item in toLogout)
                 {
-                    collection.Delete(new BsonValue(item.Id));
+                    Delete(connection, transaction, item.Id);
                 }
-            }
 
-            if (toInactive.Any())
-            {
                 foreach (var item in toInactive)
                 {
-                    collection.Delete(new BsonValue(item.Id));
+                    Delete(connection, transaction, item.Id);
                 }
-            }
 
-            if (toUpdate.Any())
-            {
-                collection.Update(toUpdate);
-            }
-
-            database.Commit();
+                foreach (var item in toUpdate)
+                {
+                    Upsert(connection, transaction, item);
+                }
+            });
         }
-        catch
+        catch (Exception ex)
         {
-            database.Rollback();
+            Logger.Warn("Fail to process identity cache, will retry on next polling.", ex);
             return; // 出错终止本轮轮询，下次定时重试
         }
 
         // 同步关系库
         SaveToDatabase(toLogout, toInactive, toUpdate);
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void Dispose()
+    {
+        database?.Dispose();
+    }
+
+    #region 读写实现
+
+    /// <summary>
+    /// 按主键读取
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    private IdentityEntity FindById(byte[] id)
+    {
+        return database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = $"SELECT {SelectColumns} FROM Data WHERE Id = @id;";
+            SqliteCacheDatabase.AddParameter(command, "@id", id);
+
+            using SQLiteDataReader reader = command.ExecuteReader();
+            return reader.Read() ? ReadEntity(reader) : null;
+        });
+    }
+
+    /// <summary>
+    /// 按组合键读取（与原实现一致：取第一条）
+    /// </summary>
+    /// <param name="loginableKey"></param>
+    /// <param name="userKey"></param>
+    /// <param name="clientKey"></param>
+    /// <param name="appendixKey"></param>
+    /// <returns></returns>
+    private IdentityEntity FindByKeys(DataKey loginableKey, DataKey userKey, string clientKey, string appendixKey)
+    {
+        byte[] loginableKeyBytes = loginableKey.ToByteArray();
+        byte[] userKeyBytes = userKey.ToByteArray();
+        clientKey = clientKey ?? string.Empty;
+        appendixKey = appendixKey ?? string.Empty;
+
+        return database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = $@"SELECT {SelectColumns} FROM Data
+WHERE LoginableKey = @loginableKey AND UserKey = @userKey AND ClientKey = @clientKey AND AppendixKey = @appendixKey
+LIMIT 1;";
+            SqliteCacheDatabase.AddParameter(command, "@loginableKey", loginableKeyBytes);
+            SqliteCacheDatabase.AddParameter(command, "@userKey", userKeyBytes);
+            SqliteCacheDatabase.AddParameter(command, "@clientKey", clientKey);
+            SqliteCacheDatabase.AddParameter(command, "@appendixKey", appendixKey);
+
+            using SQLiteDataReader reader = command.ExecuteReader();
+            return reader.Read() ? ReadEntity(reader) : null;
+        });
+    }
+
+    /// <summary>
+    /// 读取一行
+    /// </summary>
+    /// <param name="reader"></param>
+    /// <returns></returns>
+    private static IdentityEntity ReadEntity(SQLiteDataReader reader)
+    {
+        return new IdentityEntity
+        {
+            Id = reader.IsDBNull(0) ? null : (byte[]) reader.GetValue(0),
+            LoginableKey = reader.IsDBNull(1) ? null : (byte[]) reader.GetValue(1),
+            UserKey = reader.IsDBNull(2) ? null : (byte[]) reader.GetValue(2),
+            ClientKey = reader.IsDBNull(3) ? null : reader.GetString(3),
+            AppendixKey = reader.IsDBNull(4) ? null : reader.GetString(4),
+            IsAuthenticated = reader.GetInt64(5) != 0,
+            LoginName = reader.IsDBNull(6) ? null : reader.GetString(6),
+            ActiveAt = SqliteCacheDatabase.FromAbsoluteTicks(reader.GetInt64(7), (int) reader.GetInt64(8)),
+            IsOffline = reader.GetInt64(9) != 0,
+            ValidTime = SqliteCacheDatabase.FromAbsoluteTicks(reader.GetInt64(10), (int) reader.GetInt64(11)),
+            IsChanged = reader.GetInt64(12) != 0,
+            SavingTime = SqliteCacheDatabase.FromAbsoluteTicks(reader.GetInt64(13), (int) reader.GetInt64(14)),
+        };
+    }
+
+    /// <summary>
+    /// 写入一行（存在则全字段更新）
+    /// </summary>
+    /// <param name="connection"></param>
+    /// <param name="transaction"></param>
+    /// <param name="entity"></param>
+    private static void Upsert(SQLiteConnection connection, SQLiteTransaction transaction, IdentityEntity entity)
+    {
+        using SQLiteCommand command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = $@"INSERT INTO Data ({SelectColumns}) VALUES (
+    @id, @loginableKey, @userKey, @clientKey, @appendixKey, @isAuthenticated, @loginName,
+    @activeAt, @activeAtOffset, @isOffline, @validTime, @validTimeOffset, @isChanged, @savingTime, @savingTimeOffset)
+ON CONFLICT(Id) DO UPDATE SET
+    LoginableKey = excluded.LoginableKey,
+    UserKey = excluded.UserKey,
+    ClientKey = excluded.ClientKey,
+    AppendixKey = excluded.AppendixKey,
+    IsAuthenticated = excluded.IsAuthenticated,
+    LoginName = excluded.LoginName,
+    ActiveAt = excluded.ActiveAt,
+    ActiveAtOffset = excluded.ActiveAtOffset,
+    IsOffline = excluded.IsOffline,
+    ValidTime = excluded.ValidTime,
+    ValidTimeOffset = excluded.ValidTimeOffset,
+    IsChanged = excluded.IsChanged,
+    SavingTime = excluded.SavingTime,
+    SavingTimeOffset = excluded.SavingTimeOffset;";
+
+        AddEntityParameters(command, entity);
+        command.ExecuteNonQuery();
+    }
+
+    /// <summary>
+    /// 删除一行
+    /// </summary>
+    /// <param name="connection"></param>
+    /// <param name="transaction"></param>
+    /// <param name="id"></param>
+    private static void Delete(SQLiteConnection connection, SQLiteTransaction transaction, byte[] id)
+    {
+        using SQLiteCommand command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "DELETE FROM Data WHERE Id = @id;";
+        SqliteCacheDatabase.AddParameter(command, "@id", id);
+        command.ExecuteNonQuery();
+    }
+
+    /// <summary>
+    /// 填充实体参数（顺序与 <see cref="SelectColumns"/> 对应）
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="entity"></param>
+    private static void AddEntityParameters(SQLiteCommand command, IdentityEntity entity)
+    {
+        SqliteCacheDatabase.AddParameter(command, "@id", entity.Id);
+        SqliteCacheDatabase.AddParameter(command, "@loginableKey", entity.LoginableKey);
+        SqliteCacheDatabase.AddParameter(command, "@userKey", entity.UserKey);
+        SqliteCacheDatabase.AddParameter(command, "@clientKey", entity.ClientKey);
+        SqliteCacheDatabase.AddParameter(command, "@appendixKey", entity.AppendixKey);
+        SqliteCacheDatabase.AddParameter(command, "@isAuthenticated", entity.IsAuthenticated ? 1 : 0);
+        SqliteCacheDatabase.AddParameter(command, "@loginName", entity.LoginName);
+        SqliteCacheDatabase.AddParameter(command, "@activeAt", SqliteCacheDatabase.ToAbsoluteTicks(entity.ActiveAt));
+        SqliteCacheDatabase.AddParameter(command, "@activeAtOffset", SqliteCacheDatabase.ToOffsetMinutes(entity.ActiveAt));
+        SqliteCacheDatabase.AddParameter(command, "@isOffline", entity.IsOffline ? 1 : 0);
+        SqliteCacheDatabase.AddParameter(command, "@validTime", SqliteCacheDatabase.ToAbsoluteTicks(entity.ValidTime));
+        SqliteCacheDatabase.AddParameter(command, "@validTimeOffset", SqliteCacheDatabase.ToOffsetMinutes(entity.ValidTime));
+        SqliteCacheDatabase.AddParameter(command, "@isChanged", entity.IsChanged ? 1 : 0);
+        SqliteCacheDatabase.AddParameter(command, "@savingTime", SqliteCacheDatabase.ToAbsoluteTicks(entity.SavingTime));
+        SqliteCacheDatabase.AddParameter(command, "@savingTimeOffset", SqliteCacheDatabase.ToOffsetMinutes(entity.SavingTime));
+    }
+
+    #endregion
 
     /// <summary>
     /// 
@@ -534,14 +714,6 @@ internal sealed class IdentityCache: IDisposable
 
     #endregion
 
-    /// <summary>
-    /// 
-    /// </summary>
-    public void Dispose()
-    {
-        database?.Dispose();
-    }
-
     #region IdentityEntity
 
     /// <summary>
@@ -552,7 +724,6 @@ internal sealed class IdentityCache: IDisposable
         /// <summary>
         /// 主键
         /// </summary>
-        [BsonId]
         public byte[] Id { get; set; }
 
         /// <summary>

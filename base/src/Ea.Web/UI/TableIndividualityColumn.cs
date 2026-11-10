@@ -38,4 +38,14 @@ public sealed class TableIndividualityColumn
         get;
         set;
     }
+
+    /// <summary>
+    /// 是否显示（旧数据无此属性时默认为显示）
+    /// </summary>
+    [XmlIgnoreValue(true)]
+    public bool Visible
+    {
+        get;
+        set;
+    } = true;
 }

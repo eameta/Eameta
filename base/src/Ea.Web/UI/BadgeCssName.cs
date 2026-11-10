@@ -30,6 +30,11 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "badge")]
-        Badge
+        Badge,
+        /// <summary>
+        /// 
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "badge-sm")]
+        BadgeSm
     }
 }

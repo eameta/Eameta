@@ -27,6 +27,10 @@ Ea.LinkMenu = (function () {
     // 模态窗口标记参数（见服务端 Control.SYS_PARAM_MODAL_FLAG）
     const MODAL_FLAG_PARAM = 'Modal.Flag';
 
+    // 平台内部的局部刷新参数（见服务端 WebUtil.QUERY_PARAM_PPCI、WebUtil.QUERY_PARAM_PAGE_LEVEL）
+    // 带上它们直接打开地址时，服务端只返回片段并以脚本/纯文本方式输出，页面会显示成一堆源码
+    const INTERNAL_PARAM_NAMES = ['_ppci_', '_ppl_'];
+
     // 服务端生成的打开脚本：Ea.modal('url', 'ExtraLarge', {...})、Ea.Pages.openMdi('url')
     const ONCLICK_URL_PATTERN = /Ea\.(?:Pages\.)?(?:modal|openMdi)\(\s*(['"])((?:[^'"\\]|\\.)*)\1/;
 
@@ -162,23 +166,45 @@ Ea.LinkMenu = (function () {
     }
 
     /**
+     * 去掉平台内部的局部刷新参数（保留其它参数不动）
+     * @param {URL} u 地址对象
+     * @returns {Boolean} 是否删除过参数
+     */
+    function removeInternalParams(u) {
+        let removed = false;
+        for (let i = 0; i < INTERNAL_PARAM_NAMES.length; i++) {
+            const name = INTERNAL_PARAM_NAMES[i];
+            if (!u.searchParams.has(name)) continue;
+            u.searchParams.delete(name);
+            removed = true;
+        }
+        return removed;
+    }
+
+    /**
      * 取得以模态对话方式打开时的地址（补上模态窗口标记）
      * @param {String} url
      */
     function toModalUrl(url) {
         const u = toUrlObject(url);
         if (!u) return url;
+        // 对话框按完整页面加载，不能带局部刷新参数
+        removeInternalParams(u);
         u.searchParams.set(MODAL_FLAG_PARAM, 'true');
         return u.href;
     }
 
     /**
-     * 取得以新标签、新窗口方式打开时的地址（去掉模态窗口标记）
+     * 取得以新标签、新窗口方式打开时的地址（去掉模态窗口标记和局部刷新参数）
      * @param {String} url
      */
     function toTagUrl(url) {
         const u = toUrlObject(url);
-        if (!u || !u.searchParams.has(MODAL_FLAG_PARAM)) return url;
+        if (!u) return url;
+        const removed = removeInternalParams(u);
+        const hasModalFlag = u.searchParams.has(MODAL_FLAG_PARAM);
+        // 没有需要去掉的参数时保持原地址不变
+        if (!removed && !hasModalFlag) return url;
         u.searchParams.delete(MODAL_FLAG_PARAM);
         return u.href;
     }

@@ -24,14 +24,6 @@ namespace Ea.Logging
         /// <summary>
         /// 
         /// </summary>
-        public const string FIELD_GROUPS = "Groups";
-        /// <summary>
-        /// 
-        /// </summary>
-        public const string FIELD_ITEMS = "Items";
-        /// <summary>
-        /// 
-        /// </summary>
         public const string FIELD_COMMENT = "Comment";
         /// <summary>
         /// 消耗时长
@@ -39,8 +31,30 @@ namespace Ea.Logging
         public const string FIELD_TIME_SPAN = "TimeSpan";
 
         /// <summary>
+        /// 上级跨度Id（根跨度为0）
+        /// </summary>
+        public const string FIELD_PARENT_SPAN_ID = "ParentSpanId";
+        /// <summary>
+        /// 层级（根为0）
+        /// </summary>
+        public const string FIELD_LEVEL = "Level";
+        /// <summary>
+        /// 标签（逗号分隔）
+        /// </summary>
+        public const string FIELD_TAGS = "Tags";
+
+        /// <summary>
+        /// 日志事件属性：本次 trace 采集到的 span 集合（IReadOnlyList&lt;PerformanceSpan&gt;，对象直传，不序列化）
+        /// </summary>
+        public const string FIELD_SPANS = "Ea:PerformanceSpans";
+
+        /// <summary>
         /// 
         /// </summary>
         public const int FIELD_COMMENT_LENGTH = 200;
+        /// <summary>
+        /// 
+        /// </summary>
+        public const int FIELD_TAGS_LENGTH = 500;
     }
 }

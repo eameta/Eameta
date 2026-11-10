@@ -245,46 +245,49 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         private SqlString BuildSqlStringOfUpdateFrom(CriteriaImpl criteriaImpl, string entityAlias, string[] targetFieldNames, string[] returnFieldNames = null)
         {
-            SqlStringOfUpdateBuilder builder = new SqlStringOfUpdateBuilder(tableName);
-
             if (criteriaImpl.SelectList.Count != targetFieldNames.Length)
             {
                 // 批量更新的目标字段数量与查询提供的字段数量不一致。
                 throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_BuildSqlStringOfUpdateFromFieldCountNotEqual, targetFieldNames.Length, criteriaImpl.SelectList.Count));
             }
 
+            // 表达式是否省略表别名由 driver 决定，保持各数据库的既有行为
+            SqlOptions sqlOptions = new SqlOptions(this.driver.UpdateFromExpressionWithoutTableAlias);
+
+            UpdateFromContext context = new UpdateFromContext
+            {
+                TableName = tableName,
+                TableAlias = entityAlias ?? tableName,
+                KeyColumnName = hasIdentifier ? idColumnName : null,
+                ReturnFieldNames = returnFieldNames,
+            };
+
             for (int i = 0; i < targetFieldNames.Length; i++)
             {
                 int index = entity.Fields[targetFieldNames[i]].Index;
-                builder.AddColumn(columnNames[index], criteriaImpl.GetSqlOfSelect(i, new SqlOptions(!driver.IsSupportUpdateFrom)));
+                context.Columns.Add(new UpdateFromColumn(columnNames[index], criteriaImpl.GetSqlOfSelect(i, sqlOptions)));
             }
 
-            if (returnFieldNames != null)
+            if (driver.IsSupportJoinedBatchUpdate)
             {
-                builder.ReturningType = criteriaImpl.Dao.Driver.ReturningType;
-                foreach(string returnFieldName in returnFieldNames)
-                {
-                    builder.AddReturn(returnFieldName);
-                }
+                // 数据库能以自身语法表达"带关联的批量更新"：
+                // SQL Server 用 UPDATE...FROM...，PostgreSQL 用 CTE（见 AbstractPostgreSqlDriver）。
+                // 具体语句由 driver 生成，业务层不感知方言差异。
+                context.FromPart = criteriaImpl.GetSqlStringOfList(false);
             }
-
-            if (driver.IsSupportUpdateFrom)
-            {
-                // 数据库支持UPDATE...FROM...形式的SQL语句
-                return builder.ToSqlString(criteriaImpl.GetSqlStringOfList(false), entityAlias);
-                // TODO: PostgreSQL 中，UPDATE 后面的目标表不能在 FROM 中重复
-                // 如果重复出现，必须以子查询的方式出现
-            }
-
-            // 不支持复杂的针对视图（连接表）的更新
-            if (criteriaImpl.Joins.Count > 0)
+            else if (criteriaImpl.Joins.Count > 0)
             {
                 // 存在多个子句时，必须按UPDATE...FROM...JOIN...的形式。
                 // 但当前数据库不支持这种格式的SQL语句。
                 throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_NotSupportUpdateFromStatement, driver.GetType().Name));
             }
+            else
+            {
+                // 无关联的简化更新：仅拼接 WHERE 片段
+                context.WherePart = criteriaImpl.GetSqlStringOfSelectWithoutFrom();
+            }
 
-            return builder.ToSqlString(criteriaImpl.GetSqlStringOfSelectWithoutFrom(), null);
+            return driver.BuildUpdateFromSqlString(context);
         }
 
         /// <summary>

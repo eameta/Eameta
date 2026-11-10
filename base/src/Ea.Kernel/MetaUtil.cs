@@ -448,26 +448,30 @@ namespace Ea
         /// <returns></returns>
         private static ICollection<MetaItem> InnerGetAllEvery(IRunningContext runningContext, string metaPath, MetaSearchDepth searchDepth, bool excludeSelf, bool lazyLoad)
         {
-            MetaStorageManager manager = MetaStorageManager.GetManager(runningContext.Kernel);
-
-            // Implement
-            ICollection<MetaItem> implements = manager.Get(MetaStoreType.Implement).GetAll(runningContext, metaPath, searchDepth, excludeSelf, null, lazyLoad);
-            // Special
-            ICollection<MetaItem> specials = manager.Get(MetaStoreType.Special).GetAll(runningContext, metaPath, searchDepth, excludeSelf, null, lazyLoad);
-            // Basic
-            ICollection<MetaItem> basics = manager.Get(MetaStoreType.Basic).GetAll(runningContext, metaPath, searchDepth, excludeSelf, null, lazyLoad);
-
-            ICollection<MetaItem> results = MergeEvery(MergeEvery(implements, specials), basics);
-
-            if (Logger.IsDebugEnabled)
+            // 设计态修改元数据期间持有写锁，这里读元数据需要等待写锁释放
+            using (MetaDataLock.Get(runningContext.Kernel).Read())
             {
-                Logger.DebugFormat(@"Get meta every({0}): {1}. Implement = {2}, Special = {3}, Basic = {4}", results.Count, InternalBuildSearchRuleText(metaPath, searchDepth, excludeSelf, 0),
-                                 implements.Count,
-                                 specials.Count,
-                                 basics.Count);
-            }
+                MetaStorageManager manager = MetaStorageManager.GetManager(runningContext.Kernel);
 
-            return results;
+                // Implement
+                ICollection<MetaItem> implements = manager.Get(MetaStoreType.Implement).GetAll(runningContext, metaPath, searchDepth, excludeSelf, null, lazyLoad);
+                // Special
+                ICollection<MetaItem> specials = manager.Get(MetaStoreType.Special).GetAll(runningContext, metaPath, searchDepth, excludeSelf, null, lazyLoad);
+                // Basic
+                ICollection<MetaItem> basics = manager.Get(MetaStoreType.Basic).GetAll(runningContext, metaPath, searchDepth, excludeSelf, null, lazyLoad);
+
+                ICollection<MetaItem> results = MergeEvery(MergeEvery(implements, specials), basics);
+
+                if (Logger.IsDebugEnabled)
+                {
+                    Logger.DebugFormat(@"Get meta every({0}): {1}. Implement = {2}, Special = {3}, Basic = {4}", results.Count, InternalBuildSearchRuleText(metaPath, searchDepth, excludeSelf, 0),
+                                     implements.Count,
+                                     specials.Count,
+                                     basics.Count);
+                }
+
+                return results;
+            }
         }
 
         #region 按获取元数据资源的多级元数据资源

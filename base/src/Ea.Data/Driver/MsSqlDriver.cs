@@ -717,6 +717,23 @@ namespace Ea.Data.Driver
             };
         }
 
+        /// <summary>
+        /// 是否是死锁异常（SQL Server 的死锁牺牲者错误号为 1205）
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public override bool IsDeadlock(DbException ex)
+        {
+            for (DbException current = ex; current != null; current = current.InnerException as DbException)
+            {
+                if (current is SqlException sqlException && sqlException.Number == 1205)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         #region 数据库架构类语句
 
         /// <summary>

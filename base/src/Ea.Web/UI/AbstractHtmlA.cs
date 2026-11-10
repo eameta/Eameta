@@ -389,6 +389,27 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
+        /// 目标为页面级（刷新后更新浏览器地址和标题），仅在外局部刷新控件不为空时有效
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool PartialPageLevel
+        {
+            get;
+            set;
+        } = false;
+
+        /// <summary>
+        /// 设置目标是否为页面级
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public AbstractHtmlA SetPartialPageLevel(bool value)
+        {
+            PartialPageLevel = value;
+            return this;
+        }
+
+        /// <summary>
         /// 启用预获取
         /// </summary>
         [AdvancedProperty]
@@ -558,6 +579,12 @@ namespace Ea.Web.UI
                     if (designingControlInformation != null)
                     {
                         Attributes.Add("ea-external-ppci", designingControlInformation.Control.ClientId);
+
+                        // 目标为页面级时，刷新后同步更新浏览器地址和标题
+                        if (PartialPageLevel)
+                        {
+                            Attributes.Add(WebUtil.ATTRIBUTE_EA_PAGE_LEVEL, "1");
+                        }
                     }
                 }
             }
@@ -686,6 +713,14 @@ namespace Ea.Web.UI
                     {
                         urlBuilder.Add(WebUtil.QUERY_PARAM_PPCI, pageMain.ClientId);
                     }
+                }
+
+                // 页面级目标（主面板、文档根，或声明为页面级的外局部刷新）时，预取地址带上页面级标记，与实际请求保持一致
+                bool pageLevel = UsualTarget != AnchorTarget.MasterPagePlaceHolder
+                    && !(UsualTarget == AnchorTarget.PartialPanel && !ExternalPartialId.IsEmpty && !PartialPageLevel);
+                if (pageLevel)
+                {
+                    urlBuilder.Add(WebUtil.QUERY_PARAM_PAGE_LEVEL, 1);
                 }
 
                 writer.AddAttribute(HtmlAttribute.Rel, "prefetch");

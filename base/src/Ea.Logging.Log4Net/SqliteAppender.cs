@@ -164,7 +164,7 @@ namespace Ea.Logging.Log4Net
 
             List<LoggingEvent> requests = new List<LoggingEvent>();
             List<LoggingEvent> performances = new List<LoggingEvent>();
-            List<LoggingEvent> dms = new List<LoggingEvent>();
+            List<LoggingEvent> audits = new List<LoggingEvent>();
             List<LoggingEvent> sqls = new List<LoggingEvent>();
             try
             {
@@ -189,7 +189,7 @@ namespace Ea.Logging.Log4Net
                             requests.Add(loggingEvent);
                             continue;
                         }
-                        else if (properties.Contains(PerformancePersistence.FIELD_ITEMS))
+                        else if (properties.Contains(PerformancePersistence.FIELD_SPANS))
                         {
                             // 性能日志
                             performances.Add(loggingEvent);
@@ -201,10 +201,10 @@ namespace Ea.Logging.Log4Net
                             sqls.Add(loggingEvent);
                             continue;
                         }
-                        else if (properties.Contains(DmPersistence.FIELD_ENTITY))
+                        else if (properties.Contains(AuditPersistence.FIELD_ACTION))
                         {
-                            // 数据操纵日志
-                            dms.Add(loggingEvent);
+                            // 审核日志
+                            audits.Add(loggingEvent);
                             continue;
                         }
 
@@ -286,10 +286,10 @@ namespace Ea.Logging.Log4Net
                     SqlSendBuffer(sqls);
                 }
 
-                // 保存数据操纵日志
-                if (dms.Count > 0)
+                // 保存审核日志
+                if (audits.Count > 0)
                 {
-                    DmSendBuffer(dms);
+                    AuditSendBuffer(audits);
                 }
 
                 stopwatch.Stop();
@@ -475,8 +475,7 @@ namespace Ea.Logging.Log4Net
         /// <param name="eaLogProperties"></param>
         /// <param name="connection"></param>
         /// <param name="command"></param>
-        /// <param name="detailCommand"></param>
-        private static void PerformancePrepare(LogProperties eaLogProperties, out IDbConnection connection, out IDbCommand command, out IDbCommand detailCommand)
+        private static void PerformancePrepare(LogProperties eaLogProperties, out IDbConnection connection, out IDbCommand command)
         {
             string connectionString = SqlitePerformancePersistence.BuildConnectionString(eaLogProperties.GetDirectoryFullPath());
             connection = SqlitePersistence.CreateConnection();
@@ -488,12 +487,6 @@ namespace Ea.Logging.Log4Net
             command.CommandType = CommandType.Text;
             SqlitePerformancePersistence.PrepareCommand(command);
             command.Prepare();
-
-            detailCommand = connection.CreateCommand();
-            detailCommand.CommandText = SqlitePerformancePersistence.SQL_DETAIL_INSERT;
-            detailCommand.CommandType = CommandType.Text;
-            SqlitePerformancePersistence.PrepareDetailCommand(detailCommand);
-            detailCommand.Prepare();
         }
 
         /// <summary>
@@ -507,8 +500,8 @@ namespace Ea.Logging.Log4Net
             long lastRunningNumber = 0L;
 
             IDbConnection connection;
-            IDbCommand command, detailCommand;
-            PerformancePrepare(eaLogProperties, out connection, out command, out detailCommand);
+            IDbCommand command;
+            PerformancePrepare(eaLogProperties, out connection, out command);
 
             try
             {
@@ -519,33 +512,41 @@ namespace Ea.Logging.Log4Net
                     {
                         LoggingEventData data = loggingEvent.GetLoggingEventData();
                         log4net.Util.PropertiesDictionary properties = data.Properties;
-                        lastRunningNumber = LogContext.NextRunningNumber();
+                        IReadOnlyList<PerformanceSpan> spans = properties[PerformancePersistence.FIELD_SPANS] as IReadOnlyList<PerformanceSpan>;
+                        if (spans == null || spans.Count == 0)
+                        {
+                            continue;
+                        }
 
-                        info.Add();
+                        foreach (PerformanceSpan span in spans)
+                        {
+                            lastRunningNumber = LogContext.NextRunningNumber();
+                            info.Add();
 
-                        Comb id = Comb.NewComb();
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_ID, Comb.NewComb());
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_RUNNING_NUMBER, lastRunningNumber);
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_DATE, span.StartTicks);
+                            string threadName = !String.IsNullOrEmpty(span.ThreadName) ? span.ThreadName : data.ThreadName;
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_THREAD,
+                                Truncate(threadName, CommonPersistence.FIELD_THREAD_LENGTH));
+                            AbstractSqliteLogPersistence.SetValue(command, PerformancePersistence.FIELD_COMMENT,
+                                Truncate(span.Comment, PerformancePersistence.FIELD_COMMENT_LENGTH));
 
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_ID, id);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_RUNNING_NUMBER, lastRunningNumber);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_DATE, data.TimeStampUtc.ToLocalTime().Ticks);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_THREAD, data.ThreadName);
-                        AbstractSqliteLogPersistence.SetValue(command, PerformancePersistence.FIELD_COMMENT, properties[PerformancePersistence.FIELD_COMMENT]);
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, properties[CommonPersistence.FIELD_PROCESS_ID], 0L);
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, properties[CommonPersistence.FIELD_KERNEL_ID], 0L);
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, span.TraceId);
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, span.SpanId);
+                            AbstractSqliteLogPersistence.SetValue(command, PerformancePersistence.FIELD_PARENT_SPAN_ID, span.ParentSpanId);
+                            AbstractSqliteLogPersistence.SetValue(command, PerformancePersistence.FIELD_LEVEL, span.Level);
+                            AbstractSqliteLogPersistence.SetValue(command, PerformancePersistence.FIELD_TAGS,
+                                Truncate(span.Tags == null || span.Tags.Length == 0 ? String.Empty : CUtil.Join(span.Tags, Formatter.COMMA),
+                                    PerformancePersistence.FIELD_TAGS_LENGTH));
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, properties[CommonPersistence.FIELD_IDENTITY_ID], Comb.Empty);
+                            AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_USER_KEY, properties[CommonPersistence.FIELD_USER_KEY], String.Empty);
+                            AbstractSqliteLogPersistence.SetValue(command, PerformancePersistence.FIELD_TIME_SPAN, span.DurationTicks);
 
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, properties[CommonPersistence.FIELD_PROCESS_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, properties[CommonPersistence.FIELD_KERNEL_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.PROPERTY_TRACE_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.PROPERTY_SPAN_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, properties[CommonPersistence.FIELD_IDENTITY_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_USER_KEY, properties[CommonPersistence.FIELD_USER_KEY], String.Empty);
-
-                        AbstractSqliteLogPersistence.SetValue(command, PerformancePersistence.FIELD_TIME_SPAN, properties[PerformancePersistence.FIELD_TIME_SPAN], 0L);
-
-                        command.ExecuteNonQuery();
-
-                        AbstractSqliteLogPersistence.SetValue(detailCommand, CommonPersistence.FIELD_ID, id);
-                        AbstractSqliteLogPersistence.SetValue(detailCommand, PerformancePersistence.FIELD_GROUPS, properties[PerformancePersistence.FIELD_GROUPS]);
-                        AbstractSqliteLogPersistence.SetValue(detailCommand, PerformancePersistence.FIELD_ITEMS, properties[PerformancePersistence.FIELD_ITEMS]);
-                        detailCommand.ExecuteNonQuery();
+                            command.ExecuteNonQuery();
+                        }
                     }
 
                     SqlitePerformancePersistence.SaveInfo(connection, info);
@@ -573,6 +574,21 @@ namespace Ea.Logging.Log4Net
                     SqlitePerformancePersistence.BackupAndClear(eaLogProperties.GetDirectoryFullPath(), lastRunningNumber, MaxSizeRollBackups);
                 }
             }
+        }
+
+        /// <summary>
+        /// 截断字符串（数据库列有长度上限）
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="length"></param>
+        /// <returns></returns>
+        private static string Truncate(string value, int length)
+        {
+            if (String.IsNullOrEmpty(value))
+            {
+                return String.Empty;
+            }
+            return value.Length <= length ? value : value.Substring(0, length);
         }
 
         #endregion
@@ -674,25 +690,25 @@ namespace Ea.Logging.Log4Net
 
         #endregion
 
-        #region 数据操纵日志
+        #region 审核日志
 
         /// <summary>
-        /// 准备数据操纵日志的数据连接和数据命令
+        /// 准备审核日志的数据连接和数据命令
         /// </summary>
         /// <param name="eaLogProperties"></param>
         /// <param name="connection"></param>
         /// <param name="command"></param>
-        private static void DmPrepare(LogProperties eaLogProperties, out IDbConnection connection, out IDbCommand command)
+        private static void AuditPrepare(LogProperties eaLogProperties, out IDbConnection connection, out IDbCommand command)
         {
-            string connectionString = SqliteDmPersistence.BuildConnectionString(eaLogProperties.GetDirectoryFullPath());
+            string connectionString = SqliteAuditPersistence.BuildConnectionString(eaLogProperties.GetDirectoryFullPath());
             connection = SqlitePersistence.CreateConnection();
             connection.ConnectionString = connectionString;
             connection.Open();
 
             command = connection.CreateCommand();
-            command.CommandText = SqliteDmPersistence.SQL_INSERT;
+            command.CommandText = SqliteAuditPersistence.SQL_INSERT;
             command.CommandType = CommandType.Text;
-            SqliteDmPersistence.PrepareCommand(command);
+            SqliteAuditPersistence.PrepareCommand(command);
             command.Prepare();
         }
 
@@ -700,7 +716,7 @@ namespace Ea.Logging.Log4Net
         /// 
         /// </summary>
         /// <param name="events"></param>
-        private void DmSendBuffer(List<LoggingEvent> events)
+        private void AuditSendBuffer(List<LoggingEvent> events)
         {
             LogProperties eaLogProperties = EaConfigurationSection.GetCurrent().Log;
             RequestInfo info = null;
@@ -708,11 +724,11 @@ namespace Ea.Logging.Log4Net
 
             IDbConnection connection;
             IDbCommand command;
-            DmPrepare(eaLogProperties, out connection, out command);
+            AuditPrepare(eaLogProperties, out connection, out command);
 
             try
             {
-                info = SqliteDmPersistence.GetInfo(connection);
+                info = SqliteAuditPersistence.GetInfo(connection);
                 using (IDbTransaction transaction = connection.BeginTransaction())
                 {
                     foreach (LoggingEvent loggingEvent in events)
@@ -727,22 +743,49 @@ namespace Ea.Logging.Log4Net
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_RUNNING_NUMBER, lastRunningNumber);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_DATE, data.TimeStampUtc.ToLocalTime().Ticks);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_THREAD, data.ThreadName);
-                        AbstractSqliteLogPersistence.SetValue(command, DmPersistence.FIELD_ENTITY, properties[DmPersistence.FIELD_ENTITY]);
-                        AbstractSqliteLogPersistence.SetValue(command, DmPersistence.FIELD_DATA_ID, properties[DmPersistence.FIELD_DATA_ID]);
-                        AbstractSqliteLogPersistence.SetValue(command, DmPersistence.FIELD_DATA_STATUS, (int)properties[DmPersistence.FIELD_DATA_STATUS]);
-                        AbstractSqliteLogPersistence.SetValue(command, DmPersistence.FIELD_DETAIL, properties[DmPersistence.FIELD_DETAIL]);
+                        int entity = GetProperty(properties, AuditPersistence.FIELD_ENTITY, 0);
+                        int dataStatus = GetProperty(properties, AuditPersistence.FIELD_DATA_STATUS, -1);
+                        int action = GetProperty(properties, AuditPersistence.FIELD_ACTION, (int)AuditAction.Other);
+                        int quantity = GetProperty(properties, AuditPersistence.FIELD_QUANTITY, 1);
+                        int category = GetProperty(properties, AuditPersistence.FIELD_CATEGORY, (int)AuditCategory.Other);
+                        int result = GetProperty(properties, AuditPersistence.FIELD_RESULT, (int)AuditResult.Unknown);
+                        int client = GetProperty(properties, AuditPersistence.FIELD_CLIENT, (int)AuditClient.Other);
+                        string clientKey = GetProperty(properties, AuditPersistence.FIELD_CLIENT_KEY, String.Empty);
+                        long duration = GetProperty(properties, AuditPersistence.FIELD_DURATION, 0L);
+                        if (!properties.Contains(AuditPersistence.FIELD_ACTION)
+                            || !properties.Contains(AuditPersistence.FIELD_QUANTITY)
+                            || entity == 0
+                            || (action == 0 && dataStatus != 1))
+                        {
+                            AuditDiagnose.Write("SqliteAppender.AuditSendBuffer",
+                                $"HasEntity={properties.Contains(AuditPersistence.FIELD_ENTITY)}; Entity={entity}; HasDataStatus={properties.Contains(AuditPersistence.FIELD_DATA_STATUS)}; DataStatus={dataStatus}; HasAction={properties.Contains(AuditPersistence.FIELD_ACTION)}; Action={action}; HasQuantity={properties.Contains(AuditPersistence.FIELD_QUANTITY)}; Quantity={quantity}; RawEntity={FormatValue(properties[AuditPersistence.FIELD_ENTITY])}; RawDataStatus={FormatValue(properties[AuditPersistence.FIELD_DATA_STATUS])}; RawAction={FormatValue(properties[AuditPersistence.FIELD_ACTION])}; RawQuantity={FormatValue(properties[AuditPersistence.FIELD_QUANTITY])}; Mvid={typeof(Log4NetLogger).Assembly.ManifestModule.ModuleVersionId}; TraceId={GetProperty(properties, CommonPersistence.PROPERTY_TRACE_ID, Comb.Empty)}");
+                        }
 
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, properties[CommonPersistence.FIELD_PROCESS_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, properties[CommonPersistence.FIELD_KERNEL_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, properties[CommonPersistence.PROPERTY_TRACE_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, properties[CommonPersistence.PROPERTY_SPAN_ID], 0L);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, properties[CommonPersistence.FIELD_IDENTITY_ID], Comb.Empty);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_USER_KEY, properties[CommonPersistence.FIELD_USER_KEY], String.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_ENTITY, entity);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_DATA_ID, GetProperty(properties, AuditPersistence.FIELD_DATA_ID, Comb.Empty));
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_DATA_STATUS, dataStatus);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_ACTION, action);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_QUANTITY, quantity);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_CATEGORY, category);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_RESULT, result);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_CLIENT, client);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_CLIENT_KEY, clientKey ?? String.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_DURATION, duration);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_DETAIL, GetProperty(properties, AuditPersistence.FIELD_DETAIL, String.Empty));
+
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_PROCESS_ID, GetProperty(properties, CommonPersistence.FIELD_PROCESS_ID, 0L));
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_KERNEL_ID, GetProperty(properties, CommonPersistence.FIELD_KERNEL_ID, 0L));
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_TRACE_ID, GetProperty(properties, CommonPersistence.PROPERTY_TRACE_ID, Comb.Empty));
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_SPAN_ID, GetProperty(properties, CommonPersistence.PROPERTY_SPAN_ID, 0L));
+                        AbstractSqliteLogPersistence.SetValue(command, RequestPersistence.FIELD_IP_ADDRESS, GetProperty(properties, LogPersistence.FIELD_IP_ADDRESS, String.Empty));
+                        AbstractSqliteLogPersistence.SetValue(command, RequestPersistence.FIELD_HTTP_STATUS_CODE, GetProperty(properties, LogPersistence.FIELD_HTTP_STATUS_CODE, 0));
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_IDENTITY_ID, GetProperty(properties, CommonPersistence.FIELD_IDENTITY_ID, Comb.Empty));
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_USER_KEY, GetProperty(properties, CommonPersistence.FIELD_USER_KEY, String.Empty));
 
                         command.ExecuteNonQuery();
                     }
 
-                    SqliteDmPersistence.SaveInfo(connection, info);
+                    SqliteAuditPersistence.SaveInfo(connection, info);
                     transaction.Commit();
                 }
             }
@@ -764,12 +807,22 @@ namespace Ea.Logging.Log4Net
                 // 日志满时，备份并清空
                 if (info.Counter > MaximumSize)
                 {
-                    SqliteDmPersistence.BackupAndClear(eaLogProperties.GetDirectoryFullPath(), lastRunningNumber, MaxSizeRollBackups);
+                    SqliteAuditPersistence.BackupAndClear(eaLogProperties.GetDirectoryFullPath(), lastRunningNumber, MaxSizeRollBackups);
                 }
             }
         }
 
         #endregion
+
+        /// <summary>
+        /// 诊断用：格式化属性原始值
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static string FormatValue(object value)
+        {
+            return value == null ? "null" : $"{value}({value.GetType().Name})";
+        }
 
         #region 诊断信息
 

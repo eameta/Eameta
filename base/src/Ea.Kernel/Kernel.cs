@@ -442,12 +442,12 @@ namespace Ea
             // 缓存
             try
             {
-                eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, "Cache.ldb"));
+                eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, "Cache.db"));
             }
             catch(IOException)
             {
                 // 文件被锁，改用另一个文件名，避开被锁的文件
-                eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, $"Cache_{Environment.ProcessId}.ldb"));
+                eraConfigCache = new AnyByteArrayCache(Path.Combine(properties.EraConfigDirectory, $"Cache_{Environment.ProcessId}.db"));
             }
 
             startupSettings = new StartupSettingsManager(this);

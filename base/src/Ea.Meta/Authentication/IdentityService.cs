@@ -15,6 +15,8 @@ using Ea.Data.Command;
 using Ea.Data.Graphic;
 using Ea.Data.Primitive;
 using Ea.Expressive;
+using Ea.Json;
+using Ea.Logging;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -165,8 +167,96 @@ namespace Ea.Authentication
             EdataAddCommand.Execute(runningContext, identityData);
 
             cache.Save(identity, false, GetCurrentSavingTime(runningContext));
+            WriteLoginAudit(runningContext, identity, true, null);
 
             return identity;
+        }
+
+        /// <summary>
+        /// 记录登录审核日志
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="identity"></param>
+        /// <param name="success"></param>
+        /// <param name="reason"></param>
+        private static void WriteLoginAudit(IRunningContext runningContext, Identity identity, bool success, string reason)
+        {
+            try
+            {
+                string clientKey = identity == null ? String.Empty : identity.Client.Key;
+                Dictionary<string, object> detail = new Dictionary<string, object>
+                {
+                    { "LoginableId", identity == null ? Comb.Empty.ToString() : identity.LoginableId.ToString() },
+                    { "UserKey", identity == null ? DataKey.Empty.ToString() : identity.UserKey.ToString() },
+                    { "ClientKey", clientKey },
+                    { "IsAuthenticated", identity != null && identity.IsAuthenticated },
+                    { "Success", success },
+                    { "Reason", reason ?? String.Empty }
+                };
+                Log.GetLogger(typeof(IdentityService)).Audit(AuditEntry.ForEvent(AuditCategory.Login, AuditAction.Login,
+                    success ? AuditResult.Success : AuditResult.Failure, ToAuditClient(clientKey), clientKey, 0,
+                    JsonUtil.Serialize(runningContext.Kernel, detail).ToString()));
+            }
+            catch
+            {
+                // 审核日志写入失败不影响登录
+            }
+        }
+
+        /// <summary>
+        /// 记录登出审核日志
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="reason"></param>
+        private void WriteLogoutAudit(IRunningContext runningContext, Edata data, string reason)
+        {
+            try
+            {
+                string clientKey = data.GetString(bentitySpec.ClientKeyBfield.EntityFieldName);
+                Dictionary<string, object> detail = new Dictionary<string, object>
+                {
+                    { "Reason", reason ?? String.Empty },
+                    { "ClientKey", clientKey },
+                    { "LoginName", data.GetString(bentitySpec.LoginNameBfield.EntityFieldName) },
+                    { "SessionId", data.Id.ToString() }
+                };
+                Log.GetLogger(typeof(IdentityService)).Audit(AuditEntry.ForEvent(AuditCategory.Logout, AuditAction.Logout,
+                    AuditResult.Success, ToAuditClient(clientKey), clientKey, 0,
+                    JsonUtil.Serialize(runningContext.Kernel, detail).ToString()));
+            }
+            catch
+            {
+                // 审核日志写入失败不影响登出
+            }
+        }
+
+        /// <summary>
+        /// 客户端标识转审核日志客户端类型
+        /// </summary>
+        /// <param name="clientKey"></param>
+        /// <returns></returns>
+        private static AuditClient ToAuditClient(string clientKey)
+        {
+            if (String.IsNullOrEmpty(clientKey))
+            {
+                return AuditClient.Other;
+            }
+
+            switch (clientKey.ToLowerInvariant())
+            {
+                case "web":
+                    return AuditClient.Web;
+                case "oauth":
+                case "oauth21":
+                    return AuditClient.OAuth;
+                case "mcp":
+                    return AuditClient.Mcp;
+                case "job":
+                    return AuditClient.Job;
+                default:
+                    return AuditClient.Other;
+            }
         }
 
         #endregion
@@ -455,6 +545,8 @@ namespace Ea.Authentication
                 EdataAddCommand.Execute(trc, historyData);
                 EdataDeleteCommand.Execute(trc, data.DataKey);
             });
+
+            WriteLogoutAudit(runningContext, data, reasonString);
         }
 
         #endregion
@@ -494,18 +586,18 @@ namespace Ea.Authentication
             // 设计时缓存
             try
             {
-                cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, "Identity.ldb"));
+                cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, "Identity.db"));
             }
             catch (IOException)
             {
                 // 文件被锁，改用另一个文件名，避开被锁的文件
                 try
                 {
-                    cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, $"Identity_{Environment.ProcessId}.ldb"));
+                    cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, $"Identity_{Environment.ProcessId}.db"));
                 }
                 catch (IOException)
                 {
-                    cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, $"Identity_{Environment.ProcessId}_{DateTimeUtil.GetTicksFromBirthday()}.ldb"));
+                    cache = new IdentityCache(bentitySpec.Bentity.Entity.Sn, clientManager, Path.Combine(kernel.Properties.EraConfigDirectory, $"Identity_{Environment.ProcessId}_{DateTimeUtil.GetTicksFromBirthday()}.db"));
                 }
             }
         }

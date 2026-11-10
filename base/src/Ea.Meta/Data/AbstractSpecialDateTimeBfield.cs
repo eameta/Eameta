@@ -9,6 +9,9 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+
+using System;
+
 namespace Ea.Data
 {
     /// <summary>
@@ -16,5 +19,25 @@ namespace Ea.Data
     /// </summary>
     public abstract class AbstractSystemDateTimeBfield : AbstractDateTimeOffsetHighBfield, IAutoBfield
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="value"></param>
+        /// <param name="formatString"></param>
+        /// <returns></returns>
+        protected override string InnerFormat(IRunningContext runningContext, object value, string formatString)
+        {
+            if (!EntityField.DataType.IsActual(value))
+            {
+                return string.Empty;
+            }
+
+            if (string.IsNullOrEmpty(formatString))
+            {
+                return ((DateTimeOffset)value).ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+            }
+            return base.InnerFormat(runningContext, value, formatString);
+        }
     }
 }

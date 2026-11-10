@@ -356,10 +356,9 @@ namespace Ea
         void StartStop(string comment, params string[] tags);
 
         /// <summary>
-        /// 耗时记录（与Start、Stop配合使用）
+        /// 写入一条性能日志（包含本次收集的耗时项树及标签聚合，与Start、Stop配合使用）
         /// </summary>
         /// <param name="comment"></param>
-        [Obsolete]
         void Timeconsuming(string comment);
 
         #endregion
@@ -401,15 +400,27 @@ namespace Ea
 
         #endregion
 
-        #region 数据增删改
+        #region 审核日志
 
         /// <summary>
-        /// 数据操纵，即数据的增删改
+        /// 记录审核日志（增删改、导入、导出、打印等）
         /// </summary>
         /// <param name="dataKey"></param>
+        /// <param name="action"></param>
         /// <param name="dataStatus"></param>
+        /// <param name="quantity"></param>
         /// <param name="detail"></param>
-        void Dm(DataKey dataKey, DataStatus dataStatus, string detail);
+        /// <example>
+        /// 导出实现接入时调用（每次导出一条汇总）：
+        /// <code>
+        /// Logger.Audit(AuditEntry.ForData(new DataKey(entitySn, Comb.Empty), AuditAction.Export, null, rows.Count, detailJson));
+        /// </code>
+        /// </example>
+        /// <summary>
+        /// 记录审核日志
+        /// </summary>
+        /// <param name="entry"></param>
+        void Audit(AuditEntry entry);
 
         #endregion
 

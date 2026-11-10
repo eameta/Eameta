@@ -39,5 +39,12 @@ namespace Ea.Individual
         /// <param name="runningContext"></param>
         /// <param name="individuality"></param>
         void Save(IRunningContext runningContext, Individuality individuality);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="individuality"></param>
+        void Delete(IRunningContext runningContext, Individuality individuality);
     }
 }

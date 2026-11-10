@@ -30,9 +30,22 @@ namespace Ea.Service
         private readonly object syncLock = new object();
         private readonly ConcurrentInt32Counter allInvokeCounter = new ConcurrentInt32Counter();
 
+        /// <summary>
+        /// 等待重启完成的最长时间（毫秒）
+        /// </summary>
+        private const int RestartWaitTimeoutMilliseconds = 30000;
+
         private volatile ServiceWrapper serviceWrapper;
         private volatile int currentThreadId;
         private volatile int errorThreadId;
+        /// <summary>
+        /// 是否正在重启（释放后尚未重新启动）
+        /// </summary>
+        private volatile bool restarting;
+        /// <summary>
+        /// 正在执行重启的线程标识（用于重启线程自身放行）
+        /// </summary>
+        private volatile int restartingThreadId;
         private string errorMsg;
         private bool disposed;
 
@@ -77,6 +90,75 @@ namespace Ea.Service
         }
 
         /// <summary>
+        /// 重启服务（释放后重新启动）。重启期间其它线程的获取会等待本次重启完成。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        public void Restart(IRunningContext runningContext)
+        {
+#if DEBUG
+            Debug.AssertIsNotNull(runningContext);
+#endif
+            EnterRestart();
+            try
+            {
+                Release(runningContext);
+                EnsureGet(runningContext);
+            }
+            finally
+            {
+                ExitRestart();
+            }
+        }
+
+        /// <summary>
+        /// 进入重启状态。同一线程重入时直接放行。
+        /// </summary>
+        internal void EnterRestart()
+        {
+            int threadId = Thread.CurrentThread.ManagedThreadId;
+            lock (syncLock)
+            {
+                while (restarting && restartingThreadId != threadId)
+                {
+                    if (!Monitor.Wait(syncLock, RestartWaitTimeoutMilliseconds))
+                    {
+                        throw new ServiceException($"等待服务“{serviceType.Name}”的重启超时。");
+                    }
+                }
+                restarting = true;
+                restartingThreadId = threadId;
+            }
+        }
+
+        /// <summary>
+        /// 退出重启状态，并唤醒等待的线程。
+        /// </summary>
+        internal void ExitRestart()
+        {
+            lock (syncLock)
+            {
+                restarting = false;
+                restartingThreadId = 0;
+                Monitor.PulseAll(syncLock);
+            }
+        }
+
+        /// <summary>
+        /// 等待重启完成。调用前必须已持有 syncLock。
+        /// </summary>
+        private void WaitWhileRestarting()
+        {
+            int threadId = Thread.CurrentThread.ManagedThreadId;
+            while (restarting && restartingThreadId != threadId)
+            {
+                if (!Monitor.Wait(syncLock, RestartWaitTimeoutMilliseconds))
+                {
+                    throw new ServiceException($"等待服务“{serviceType.Name}”的重启超时。");
+                }
+            }
+        }
+
+        /// <summary>
         /// 调用次数
         /// </summary>
         public int AllInvokeCount
@@ -98,6 +180,8 @@ namespace Ea.Service
             {
                 lock (syncLock)
                 {
+                    // 服务正在重启时等待重启完成，避免与重启线程争抢启动
+                    WaitWhileRestarting();
                     if (serviceWrapper == null)
                     {
                         int threadId = Thread.CurrentThread.ManagedThreadId;
@@ -189,6 +273,8 @@ namespace Ea.Service
             {
                 lock (syncLock)
                 {
+                    // 服务正在重启时等待重启完成
+                    WaitWhileRestarting();
                     if (serviceWrapper != null)
                     {
                         Logger.InfoFormat("Service {0} is stopping.", serviceType);

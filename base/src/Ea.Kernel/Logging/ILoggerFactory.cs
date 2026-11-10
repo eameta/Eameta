@@ -61,9 +61,9 @@ namespace Ea.Logging
         LogFileInfo[] GetSqlBackupFiles();
 
         /// <summary>
-        /// 获取数据操纵日志备份名
+        /// 获取审核日志备份名
         /// </summary>
         /// <returns></returns>
-        LogFileInfo[] GetDmBackupFiles();
+        LogFileInfo[] GetAuditBackupFiles();
     }
 }

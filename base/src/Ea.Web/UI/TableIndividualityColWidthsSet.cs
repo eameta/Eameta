@@ -22,7 +22,7 @@ namespace Ea.Web.UI;
 /// <summary>
 /// 
 /// </summary>
-[QueryString(nameof(PARAM_PATH), typeof(MetaModelKey), true)]
+[QueryString(PARAM_PATH, typeof(MetaModelKey), true)]
 [GuidAttribute("e4778e03-b5cf-4867-92dc-cc79a5f426a6")] //038e77e4cfb5674892dccc79a5f426a6
 sealed class TableIndividualityColWidthsSet : AbstractApiHandler<ApiStringReturn, string>
 {
@@ -56,6 +56,11 @@ sealed class TableIndividualityColWidthsSet : AbstractApiHandler<ApiStringReturn
 
         MetaModelKey metaModelKey = QueryString.Get<MetaModelKey>(PARAM_PATH);
         TableIndividuality tableIndividuality = TableIndividuality.GetOrCreate(RunningContext, metaModelKey);
+        if (tableIndividuality == null)
+        {
+            // 布局调整后表可能已被移除，忽略列宽设置
+            return string.Empty;
+        }
         JsonObject postJson = ReadPostJsonInput<JsonObject>();
         foreach(string designIdString in postJson.Keys)
         {

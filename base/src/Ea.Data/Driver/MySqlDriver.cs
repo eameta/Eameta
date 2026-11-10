@@ -394,6 +394,24 @@ namespace Ea.Data.Driver
             return false;
         }
 
+        /// <summary>
+        /// 是否是死锁异常（InnoDB 死锁会以 40001 状态码上报，底层错误号 1213）
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public override bool IsDeadlock(DbException ex)
+        {
+            // 驱动通过反射加载，不能直接引用 MySqlException 类型，只能依赖标准 SqlState
+            for (DbException current = ex; current != null; current = current.InnerException as DbException)
+            {
+                if (current.SqlState == "40001")
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         #region 获取数据库版本
 
         /// <summary>

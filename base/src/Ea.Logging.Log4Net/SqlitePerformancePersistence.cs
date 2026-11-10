@@ -32,15 +32,10 @@ namespace Ea.Logging.Log4Net
         public const string FILE_NAME = "performance";
 
         /// <summary>
-        /// 插入日志的SQL语句
+        /// 插入日志的SQL语句（一个 span 一行）
         /// </summary>
-        public const string SQL_INSERT = @"INSERT INTO [Log] ([Id], [RunningNumber], [Date], [Thread], [Comment], [ProcessId], [KernelId], [TraceId], [SpanId], [IdentityId], [UserKey], [TimeSpan])
-    VALUES (@Id, @RunningNumber, @Date, @Thread, @Comment, @ProcessId, @KernelId, @TraceId, @SpanId, @IdentityId, @UserKey, @TimeSpan)";
-
-        /// <summary>
-        /// 插入日志详情的SQL语句
-        /// </summary>
-        public const string SQL_DETAIL_INSERT = @"INSERT INTO [LogDetail] ([Id], [Groups], [Items]) VALUES (@Id, @Groups, @Items)";
+        public const string SQL_INSERT = @"INSERT INTO [Log] ([Id], [RunningNumber], [Date], [Thread], [Comment], [ProcessId], [KernelId], [TraceId], [SpanId], [ParentSpanId], [Level], [Tags], [IdentityId], [UserKey], [TimeSpan])
+    VALUES (@Id, @RunningNumber, @Date, @Thread, @Comment, @ProcessId, @KernelId, @TraceId, @SpanId, @ParentSpanId, @Level, @Tags, @IdentityId, @UserKey, @TimeSpan)";
 
         /// <summary>
         /// 清空全部日志的SQL语句
@@ -62,17 +57,18 @@ CREATE TABLE [Log] (
     [KernelId] INTEGER NOT NULL,
     [TraceId] GUID NOT NULL,
     [SpanId] INTEGER NOT NULL,
+    [ParentSpanId] INTEGER NOT NULL,
+    [Level] INT NOT NULL,
+    [Tags] NVARCHAR(500) NOT NULL,
     [IdentityId] GUID NOT NULL,
     [UserKey] NVARCHAR(50) NOT NULL,
     [TimeSpan] INTEGER NOT NULL);
-CREATE TABLE [LogDetail] (
-    [Id] GUID PRIMARY KEY NOT NULL,
-    [Groups] TEXT,
-    [Items] TEXT);
 CREATE UNIQUE INDEX RunningNumber_Index ON Log (RunningNumber);
 CREATE INDEX ProcessId_Index ON Log (ProcessId);
 CREATE INDEX TraceId_Index ON Log (TraceId);
-CREATE INDEX KernelId_Index ON Log (KernelId);";
+CREATE INDEX KernelId_Index ON Log (KernelId);
+CREATE INDEX TraceId_Date_Index ON Log (TraceId, Date);
+CREATE INDEX Level_Index ON Log (Level);";
 
         private static readonly string SchemaHash;
         private static readonly string FileNameWithoutExtension;
@@ -84,19 +80,6 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
         {
             SchemaHash = HashUtil.Compute(HashType.Md5, BinaryFormatType.ZBase32, SQL_CREATE_TABLES);
             FileNameWithoutExtension = FILE_NAME + "(" + SchemaHash + ")";
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="dao"></param>
-        /// <param name="data"></param>
-        /// <param name="id"></param>
-        protected override void LoadDetail(IDao dao, Edata data, Comb id)
-        {
-            Edata detail = dao.Load(CommonPersistence.ENTITY_DETAIL_NAME, id);
-            data[PerformancePersistence.FIELD_GROUPS] = detail[PerformancePersistence.FIELD_GROUPS];
-            data[PerformancePersistence.FIELD_ITEMS] = detail[PerformancePersistence.FIELD_ITEMS];
         }
 
         #region 信息表更新
@@ -237,20 +220,12 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
             AddParameter(command, CommonPersistence.FIELD_KERNEL_ID, DbType.Int64);
             AddParameter(command, CommonPersistence.FIELD_TRACE_ID, DbType.Guid);
             AddParameter(command, CommonPersistence.FIELD_SPAN_ID, DbType.Int64);
+            AddParameter(command, PerformancePersistence.FIELD_PARENT_SPAN_ID, DbType.Int64);
+            AddParameter(command, PerformancePersistence.FIELD_LEVEL, DbType.Int32);
+            AddParameter(command, PerformancePersistence.FIELD_TAGS, DbType.String, PerformancePersistence.FIELD_TAGS_LENGTH);
             AddParameter(command, CommonPersistence.FIELD_IDENTITY_ID, DbType.Guid);
             AddParameter(command, CommonPersistence.FIELD_USER_KEY, DbType.String, CommonPersistence.FIELD_USER_KEY_LENGTH);
             AddParameter(command, PerformancePersistence.FIELD_TIME_SPAN, DbType.Int64);
-        }
-
-        /// <summary>
-        /// 准备插入日志详情命令（声明并加入参数）
-        /// </summary>
-        /// <param name="command"></param>
-        public static void PrepareDetailCommand(IDbCommand command)
-        {
-            AddParameter(command, CommonPersistence.FIELD_ID, DbType.Guid);
-            AddParameter(command, PerformancePersistence.FIELD_GROUPS, DbType.String, Int32.MaxValue);
-            AddParameter(command, PerformancePersistence.FIELD_ITEMS, DbType.String, Int32.MaxValue);
         }
 
         #endregion
@@ -263,7 +238,7 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
         /// <returns></returns>
         internal static ICollection<Entity> GetEntities()
         {
-            return new Entity[] { CreateLogEntity(), CreateLogDetailEntity(), CreateInfoEntity() };
+            return new Entity[] { CreateLogEntity(), CreateInfoEntity() };
         }
 
         /// <summary>
@@ -285,29 +260,12 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
             entity.Fields.Add(EntityField.Create(CommonPersistence.FIELD_KERNEL_ID, Int64Type.Default));
             entity.Fields.Add(EntityField.Create(CommonPersistence.FIELD_TRACE_ID, CombType.Default));
             entity.Fields.Add(EntityField.Create(CommonPersistence.FIELD_SPAN_ID, Int64Type.Default));
+            entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_PARENT_SPAN_ID, Int64Type.Default));
+            entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_LEVEL, Int32Type.Default));
+            entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_TAGS, new StringType(PerformancePersistence.FIELD_TAGS_LENGTH)));
             entity.Fields.Add(EntityField.Create(CommonPersistence.FIELD_IDENTITY_ID, CombType.Default));
             entity.Fields.Add(EntityField.Create(CommonPersistence.FIELD_USER_KEY, new StringType(CommonPersistence.FIELD_USER_KEY_LENGTH)));
             entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_TIME_SPAN, Int64Type.Default));
-            entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_GROUPS, StringType.Max));
-            entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_ITEMS, StringType.Max));
-            entity.IdFieldName = CommonPersistence.FIELD_ID;
-            entity.IdField = entity.Fields[CommonPersistence.FIELD_ID];
-            return entity;
-        }
-
-        /// <summary>
-        /// 创建日志详情表实体
-        /// </summary>
-        /// <returns></returns>
-        private static Entity CreateLogDetailEntity()
-        {
-            Entity entity = new Entity();
-            entity.Name = CommonPersistence.ENTITY_DETAIL_NAME;
-            entity.Sn = 2;
-            entity.Writable = true;
-            entity.Fields.Add(EntityField.Create(CommonPersistence.FIELD_ID, CombType.Default));
-            entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_GROUPS, StringType.Max));
-            entity.Fields.Add(EntityField.Create(PerformancePersistence.FIELD_ITEMS, StringType.Max));
             entity.IdFieldName = CommonPersistence.FIELD_ID;
             entity.IdField = entity.Fields[CommonPersistence.FIELD_ID];
             return entity;
@@ -397,6 +355,21 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
             if (!String.IsNullOrEmpty(performanceFiltercondition.Comment))
             {
                 criteria.Add(new LikeExpression(PerformancePersistence.FIELD_COMMENT, LikeMatchMode.Any, performanceFiltercondition.Comment));
+            }
+
+            if (performanceFiltercondition.OnlyRoot)
+            {
+                criteria.Add(VariableExpression.Eq(PerformancePersistence.FIELD_LEVEL, 0));
+            }
+            else if (performanceFiltercondition.Level.HasValue)
+            {
+                criteria.Add(VariableExpression.Eq(PerformancePersistence.FIELD_LEVEL, performanceFiltercondition.Level.Value));
+            }
+
+            if (performanceFiltercondition.MinDurationMs > 0)
+            {
+                criteria.Add(VariableExpression.Ge(PerformancePersistence.FIELD_TIME_SPAN,
+                    performanceFiltercondition.MinDurationMs * TimeSpan.TicksPerMillisecond));
             }
         }
 

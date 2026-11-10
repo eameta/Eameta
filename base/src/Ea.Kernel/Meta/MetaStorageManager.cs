@@ -41,12 +41,12 @@ namespace Ea.Meta
             // 设计时缓存
             try
             {
-                designingCache = new MetaDesigningCache(Path.Combine(kernel.Properties.EraConfigDirectory, "MetaDesigning.ldb"));
+                designingCache = new MetaDesigningCache(Path.Combine(kernel.Properties.EraConfigDirectory, "MetaDesigning.db"));
             }
             catch (IOException)
             {
                 // 文件被锁，改用另一个文件名，避开被锁的文件
-                designingCache = new MetaDesigningCache(Path.Combine(kernel.Properties.EraConfigDirectory, $"MetaDesigning_{Environment.ProcessId}.ldb"));
+                designingCache = new MetaDesigningCache(Path.Combine(kernel.Properties.EraConfigDirectory, $"MetaDesigning_{Environment.ProcessId}.db"));
             }
         }
 

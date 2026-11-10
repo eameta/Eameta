@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using System;
+using System.Diagnostics;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,6 +26,7 @@ using Ea.Data.Expressive;
 using Ea.Data.Operational;
 using Ea.Expressive;
 using Ea.Json;
+using Ea.Logging;
 using Ea.Operational;
 
 namespace Ea.Mcp;
@@ -724,16 +726,89 @@ public sealed class McpServer
     /// <returns>工具结果。</returns>
     public object CallTool(string name, IDictionary<string, object> arguments)
     {
-        // 内置工具只在端点发布它们时可用：只投放扩展工具的端点（如设计器的 /designmcp）
-        // 不应能调到未在清单里发布的内置工具。
-        object result = includeBuiltInTools ? CallBuiltInTool(name, arguments) : null;
-        if (result == null)
+        Stopwatch stopwatch = Stopwatch.StartNew();
+        object result = null;
+        Exception error = null;
+        try
         {
-            result = CallToolProvider(name, arguments);
+            // 内置工具只在端点发布它们时可用：只投放扩展工具的端点（如设计器的 /designmcp）
+            // 不应能调到未在清单里发布的内置工具。
+            result = includeBuiltInTools ? CallBuiltInTool(name, arguments) : null;
+            if (result == null)
+            {
+                result = CallToolProvider(name, arguments);
+            }
+
+            // 结果身份统一由端点回填：扩展工具只产出文本，不接触 _meta。
+            return ApplyServerInfo(result);
+        }
+        catch (Exception ex)
+        {
+            error = ex;
+            throw;
+        }
+        finally
+        {
+            stopwatch.Stop();
+            WriteCallToolAudit(name, arguments, stopwatch.ElapsedMilliseconds, error);
+        }
+    }
+
+    /// <summary>
+    /// 写 AI 工具调用的审核日志
+    /// </summary>
+    /// <param name="name"></param>
+    /// <param name="arguments"></param>
+    /// <param name="elapsedMs"></param>
+    /// <param name="error"></param>
+    private static void WriteCallToolAudit(string name, IDictionary<string, object> arguments, long elapsedMs, Exception error)
+    {
+        try
+        {
+            string detail = $"Tool={name}; Arguments={SummarizeArguments(arguments)}; DurationMs={elapsedMs}; Error={(error == null ? String.Empty : error.Message)}";
+            Log.GetLogger(typeof(McpServer)).Audit(AuditEntry.ForEvent(AuditCategory.AiCall, AuditAction.AiCall,
+                error == null ? AuditResult.Success : AuditResult.Failure, AuditClient.Mcp, "Mcp", elapsedMs, detail));
+        }
+        catch
+        {
+            // 审核日志写入失败不影响工具调用
+        }
+    }
+
+    /// <summary>
+    /// 摘要工具参数（截断并避免输出完整敏感值）
+    /// </summary>
+    /// <param name="arguments"></param>
+    /// <returns></returns>
+    private static string SummarizeArguments(IDictionary<string, object> arguments)
+    {
+        if (arguments == null || arguments.Count == 0)
+        {
+            return String.Empty;
         }
 
-        // 结果身份统一由端点回填：扩展工具只产出文本，不接触 _meta。
-        return ApplyServerInfo(result);
+        StringBuilder builder = new StringBuilder();
+        foreach (KeyValuePair<string, object> pair in arguments)
+        {
+            if (builder.Length > 0)
+            {
+                builder.Append("; ");
+            }
+
+            string value = pair.Value == null ? "null" : pair.Value.ToString();
+            if (value.Length > 80)
+            {
+                value = value.Substring(0, 80) + "...";
+            }
+            builder.Append(pair.Key).Append('=').Append(value);
+            if (builder.Length > 400)
+            {
+                builder.Append("...");
+                break;
+            }
+        }
+
+        return builder.ToString();
     }
 
     /// <summary>

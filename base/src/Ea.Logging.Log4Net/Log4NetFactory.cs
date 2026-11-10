@@ -178,9 +178,9 @@ namespace Ea.Logging.Log4Net
         /// 
         /// </summary>
         /// <returns></returns>
-        public LogFileInfo[] GetDmBackupFiles()
+        public LogFileInfo[] GetAuditBackupFiles()
         {
-            return SqliteDmPersistence.GetAllBackupFiles();
+            return SqliteAuditPersistence.GetAllBackupFiles();
         }
     }
 }

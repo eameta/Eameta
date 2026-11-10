@@ -53,6 +53,13 @@ namespace Ea.Service
         IService Peep( Type serviceType );
 
         /// <summary>
+        /// 尝试取得指定类型的服务，没有时不自动创建（服务不存在或正在重启时返回空）
+        /// </summary>
+        /// <param name="serviceType"></param>
+        /// <returns></returns>
+        IService TryGet( Type serviceType );
+
+        /// <summary>
         /// 确保获取指定类型的服务，没有时自动创建
         /// </summary>
         /// <param name="runningContext"></param>
@@ -66,6 +73,20 @@ namespace Ea.Service
         /// <param name="runningContext"></param>
         /// <param name="serviceType"></param>
         void Release( IRunningContext runningContext, Type serviceType );
+
+        /// <summary>
+        /// 重启指定类型的服务（释放后重新启动）。重启期间其它线程的获取会等待本次重启完成。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="serviceType"></param>
+        void Restart( IRunningContext runningContext, Type serviceType );
+
+        /// <summary>
+        /// 批量重启指定类型的服务（先整轮释放，再整轮启动）。重启期间其它线程的获取会等待本次重启完成。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="serviceTypes"></param>
+        void Restart( IRunningContext runningContext, IEnumerable<Type> serviceTypes );
 
         /// <summary>
         /// 获取静态依赖关系

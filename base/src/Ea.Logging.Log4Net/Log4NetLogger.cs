@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
 using Ea.Authorization;
@@ -703,13 +704,19 @@ namespace Ea.Logging.Log4Net
         /// </summary>
         /// <param name="comment"></param>
         public void Timeconsuming(string comment)
-        { 
+        {
+            LogProperties logProperties = EaConfigurationSection.GetCurrent().Log;
+            IReadOnlyList<PerformanceSpan> spans = PerformanceTracer.Filter(Context.Timeconsuming.Take(),
+                logProperties.PerformanceMinDurationMs, logProperties.PerformanceMaxSpansPerTrace);
+            if (spans.Count == 0)
+            {
+                return;
+            }
+
             LoggingEvent loggingEvent = BuildEvent(Level.Info, (string)null, null, null);
             loggingEvent.Properties[PerformancePersistence.FIELD_COMMENT] = comment ?? String.Empty;
-            loggingEvent.Properties[PerformancePersistence.FIELD_GROUPS] = Context.Timeconsuming.BuildTags();
-            loggingEvent.Properties[PerformancePersistence.FIELD_ITEMS] = Context.Timeconsuming.BuildAllItems();
-            long timeSpan = Context.Timeconsuming.GetTimeSpan().Ticks;
-            loggingEvent.Properties[LogPersistence.FIELD_TIME_SPAN] = timeSpan;
+            loggingEvent.Properties[PerformancePersistence.FIELD_SPANS] = spans;
+            loggingEvent.Properties[LogPersistence.FIELD_TIME_SPAN] = Context.Timeconsuming.GetTimeSpan().Ticks;
             logger.Log(loggingEvent);
         }
 
@@ -822,29 +829,50 @@ namespace Ea.Logging.Log4Net
 
         #endregion
 
-        #region 数据操纵，即数据的增删改
+        #region 审核日志
 
         /// <summary>
-        /// 数据操纵，即数据的增删改
+        /// 记录审核日志
         /// </summary>
-        /// <param name="dataKey"></param>
-        /// <param name="dataStatus"></param>
-        /// <param name="detail"></param>
-        public void Dm(DataKey dataKey, DataStatus dataStatus, string detail)
+        /// <param name="entry"></param>
+        public void Audit(AuditEntry entry)
         {
+            if (entry == null)
+            {
+                return;
+            }
+
+            // 导入等作用域内：把逐条新增归入作用域的操作类型，并附带作用域说明
+            AuditScope scope = AuditScope.Current;
+            if (scope != null && entry.Action == AuditAction.Create && scope.Action != AuditAction.Create)
+            {
+                entry.Action = scope.Action;
+                entry.Quantity = 1;
+                if (!String.IsNullOrEmpty(scope.Detail))
+                {
+                    entry.Detail = String.IsNullOrEmpty(entry.Detail) ? scope.Detail : entry.Detail + " | " + scope.Detail;
+                }
+            }
+
+            if (entry.EntitySn == 0 || entry.Quantity <= 0 || (entry.Action == AuditAction.Create && entry.DataStatus != DataStatus.New))
+            {
+                AuditDiagnose.Write("Log4NetLogger.Audit",
+                    $"Category={entry.Category}; Action={entry.Action}({(int)entry.Action}); Result={entry.Result}; Client={entry.Client}; EntitySn={entry.EntitySn}; DataId={entry.DataId}; DataStatus={(entry.DataStatus.HasValue ? entry.DataStatus.Value.ToString() : "null")}; Quantity={entry.Quantity}; Scope={(scope == null ? "null" : scope.Action + ":" + scope.Detail)}; Log4NetMvid={typeof(Log4NetLogger).Assembly.ManifestModule.ModuleVersionId}; TraceId={Context.TraceId}; KernelId={Context.KernelId}; Thread={Environment.CurrentManagedThreadId}{Environment.NewLine}{Environment.StackTrace}");
+            }
+
             LoggingEvent loggingEvent = BuildEvent(Level.Info, (string)null, null, null);
 
-            loggingEvent.Properties[DmPersistence.FIELD_ENTITY] = dataKey.EntitySn;
-            loggingEvent.Properties[DmPersistence.FIELD_DATA_ID] = dataKey.Id;
-            loggingEvent.Properties[DmPersistence.FIELD_DATA_STATUS] = (int)dataStatus;
-            loggingEvent.Properties[DmPersistence.FIELD_DETAIL] = detail ?? String.Empty;
-
-            // TODO: 临时记录一下，以后删除
-            //if (dataKey.EntitySn == 0)
-            //{
-                StackTrace stackTrace = new StackTrace(true);
-                loggingEvent.Properties[DmPersistence.FIELD_DETAIL] = (detail ?? String.Empty) + Environment.NewLine + Util.Log(stackTrace, null, true);
-            //}
+            loggingEvent.Properties[AuditPersistence.FIELD_CATEGORY] = (int)entry.Category;
+            loggingEvent.Properties[AuditPersistence.FIELD_ACTION] = (int)entry.Action;
+            loggingEvent.Properties[AuditPersistence.FIELD_RESULT] = (int)entry.Result;
+            loggingEvent.Properties[AuditPersistence.FIELD_CLIENT] = (int)entry.Client;
+            loggingEvent.Properties[AuditPersistence.FIELD_CLIENT_KEY] = entry.ClientKey ?? String.Empty;
+            loggingEvent.Properties[AuditPersistence.FIELD_ENTITY] = entry.EntitySn;
+            loggingEvent.Properties[AuditPersistence.FIELD_DATA_ID] = entry.DataId;
+            loggingEvent.Properties[AuditPersistence.FIELD_DATA_STATUS] = entry.DataStatus.HasValue ? (int)entry.DataStatus.Value : -1;
+            loggingEvent.Properties[AuditPersistence.FIELD_QUANTITY] = entry.Quantity;
+            loggingEvent.Properties[AuditPersistence.FIELD_DURATION] = entry.DurationMs;
+            loggingEvent.Properties[AuditPersistence.FIELD_DETAIL] = entry.Detail ?? String.Empty;
 
             logger.Log(loggingEvent);
         }

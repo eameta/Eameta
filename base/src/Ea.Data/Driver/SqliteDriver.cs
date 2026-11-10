@@ -131,6 +131,27 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
+        /// 是否是死锁异常（SQLite 无真正死锁，数据库被占用等同于并发冲突）
+        /// </summary>
+        /// <param name="dbEx"></param>
+        /// <returns></returns>
+        public override bool IsDeadlock(DbException dbEx)
+        {
+            for (DbException current = dbEx; current != null; current = current.InnerException as DbException)
+            {
+                if (current is SQLiteException ex)
+                {
+                    // 5 = SQLITE_BUSY，6 = SQLITE_LOCKED
+                    if (ex.ErrorCode == (int)SQLiteErrorCode.Busy || ex.ErrorCode == (int)SQLiteErrorCode.Locked)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
         /// 不支持新增列
         /// </summary>
         /// <value></value>

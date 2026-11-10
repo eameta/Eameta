@@ -9,27 +9,31 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using LiteDB;
+using Ea.Sqlite;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
+using System.Data.SQLite;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace Ea;
 
 /// <summary>
-/// 
+/// 任意字节数组缓存（基于 SQLite 的键值存储）
 /// </summary>
 public sealed class AnyByteArrayCache: IDisposable
 {
     private const int ExpireDays = 7;
     private static readonly TimeSpan CleanInterval = TimeSpan.FromMinutes(30);
 
-    readonly LiteDatabase database;
-    readonly ILiteCollection<ItemEntity> collection;
+    private const string CreateTableSql = @"CREATE TABLE IF NOT EXISTS Items (
+    Id         TEXT    NOT NULL PRIMARY KEY,
+    Data       BLOB,
+    UpdateTime INTEGER NOT NULL
+);";
+
+    private const string CreateUpdateTimeIndexSql = "CREATE INDEX IF NOT EXISTS IX_Items_UpdateTime ON Items(UpdateTime);";
+
+    readonly SqliteCacheDatabase database;
     private readonly Timer cleanTimer;
 
     /// <summary>
@@ -38,19 +42,10 @@ public sealed class AnyByteArrayCache: IDisposable
     /// <param name="filePath"></param>
     internal AnyByteArrayCache(string filePath)
     {
-        var connectionString = new ConnectionString
-        {
-            Filename = filePath, // 数据库路径
-            InitialSize = 25 * 1024 * 1024 // 预分配25MB文件，避免频繁扩容
-        };
+        database = new SqliteCacheDatabase(filePath);
 
-        database = new LiteDatabase(connectionString);
-
-        collection = database.GetCollection<ItemEntity>("Items");
-
-        // 创建索引（提升查询/写入性能）
-        collection.EnsureIndex(x => x.Id); // 主键索引（必加）
-        collection.EnsureIndex(x => x.UpdateTime); // 过期清理索引
+        // 创建表及索引（主键索引由 PRIMARY KEY 覆盖）
+        database.EnsureSchema(CreateTableSql, CreateUpdateTimeIndexSql);
 
         // 后台定时清理过期数据（替代原先每次 Save 触发的 fire-and-forget 清理）
         cleanTimer = new Timer(_ => CleanExpiredData(), null, CleanInterval, CleanInterval);
@@ -65,8 +60,14 @@ public sealed class AnyByteArrayCache: IDisposable
         try
         {
             // 删除过期数据
-            DateTime limit = DateTime.UtcNow.AddDays(-expireDays);
-            collection.DeleteMany(x => x.UpdateTime < limit);
+            long limit = SqliteCacheDatabase.ToTicks(DateTime.UtcNow.AddDays(-expireDays));
+            database.Execute(connection =>
+            {
+                using SQLiteCommand command = connection.CreateCommand();
+                command.CommandText = "DELETE FROM Items WHERE UpdateTime < @limit;";
+                SqliteCacheDatabase.AddParameter(command, "@limit", limit);
+                command.ExecuteNonQuery();
+            });
         }
         catch (Exception)
         {
@@ -97,7 +98,7 @@ public sealed class AnyByteArrayCache: IDisposable
 
         try
         {
-            data = collection.FindById(id)?.Data;
+            data = FindData(id);
             return data != null;
         }
         catch (Exception)
@@ -120,7 +121,7 @@ public sealed class AnyByteArrayCache: IDisposable
     {
         ArgumentValidation.CheckEmpty(nameof(id), id);
 
-        return Task.FromResult(collection.FindById(id)?.Data);
+        return Task.FromResult(FindData(id));
     }
 
     /// <summary>
@@ -130,12 +131,20 @@ public sealed class AnyByteArrayCache: IDisposable
     /// <param name="data"></param>
     public void Save(string id, byte[] data)
     {
-        // Upsert：存在则更新，不存在则插入（原子操作）
-        collection.Upsert(new ItemEntity
+        ArgumentValidation.CheckEmpty(nameof(id), id);
+
+        long updateTime = SqliteCacheDatabase.ToTicks(DateTime.UtcNow);
+
+        // Upsert：存在则更新，不存在则插入（单条语句原子完成）
+        database.Execute(connection =>
         {
-            Id = id,
-            Data = data,
-            UpdateTime = DateTime.UtcNow
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = @"INSERT INTO Items (Id, Data, UpdateTime) VALUES (@id, @data, @updateTime)
+ON CONFLICT(Id) DO UPDATE SET Data = excluded.Data, UpdateTime = excluded.UpdateTime;";
+            SqliteCacheDatabase.AddParameter(command, "@id", id);
+            SqliteCacheDatabase.AddParameter(command, "@data", data);
+            SqliteCacheDatabase.AddParameter(command, "@updateTime", updateTime);
+            command.ExecuteNonQuery();
         });
     }
 
@@ -156,8 +165,15 @@ public sealed class AnyByteArrayCache: IDisposable
     /// <param name="id"></param>
     public void Delete(string id)
     {
-        // 删除
-        collection.Delete(id);
+        ArgumentValidation.CheckEmpty(nameof(id), id);
+
+        database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = "DELETE FROM Items WHERE Id = @id;";
+            SqliteCacheDatabase.AddParameter(command, "@id", id);
+            command.ExecuteNonQuery();
+        });
     }
 
     /// <summary>
@@ -178,30 +194,30 @@ public sealed class AnyByteArrayCache: IDisposable
     {
         ArgumentValidation.CheckEmpty(nameof(prefix), prefix);
 
-        // 主键在 Bson 文档中的字段名固定为 _id（BsonId 约定），这里直接用 Bson 表达式，避免 Linq 字段名映射的歧义
-        collection.DeleteMany(Query.StartsWith("_id", prefix));
+        // 用 substr 做精确前缀匹配：LIKE 会把 % 与 _ 当通配符，且对 ASCII 大小写不敏感
+        database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = "DELETE FROM Items WHERE substr(Id, 1, length(@prefix)) = @prefix;";
+            SqliteCacheDatabase.AddParameter(command, "@prefix", prefix);
+            command.ExecuteNonQuery();
+        });
     }
 
     /// <summary>
-    /// 
+    /// 按主键读取数据
     /// </summary>
-    public class ItemEntity
+    /// <param name="id"></param>
+    /// <returns></returns>
+    private byte[] FindData(string id)
     {
-        /// <summary>
-        /// 主键
-        /// </summary>
-        [BsonId]
-        public string Id { get; set; }
-
-        /// <summary>
-        /// 数据
-        /// </summary>
-        public byte[] Data { get; set; } = Array.Empty<byte>();
-
-        /// <summary>
-        /// 更新时间
-        /// </summary>
-        public DateTime UpdateTime { get; set; }
+        return database.Execute(connection =>
+        {
+            using SQLiteCommand command = connection.CreateCommand();
+            command.CommandText = "SELECT Data FROM Items WHERE Id = @id;";
+            SqliteCacheDatabase.AddParameter(command, "@id", id);
+            return command.ExecuteScalar() as byte[];
+        });
     }
 
     /// <summary>

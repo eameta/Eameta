@@ -117,3 +117,25 @@
     color: var(--bs-secondary);
     border-style: dashed;
 }
+
+/* 表格个性化入口：表头左上角热区角标 */
+table[ea-individuality] > thead > tr:first-child > td:first-child {
+    position: relative;
+}
+
+table[ea-individuality] > thead > tr:first-child > td:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-top: 0.6rem solid var(--bs-secondary);
+    border-right: 0.6rem solid transparent;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+table[ea-individuality].ea-individuality-hover > thead > tr:first-child > td:first-child::before {
+    opacity: 0.9;
+}

@@ -9,15 +9,9 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using System.Text;
 using Ea.Data;
-using Ea.Data.Interactive;
-using Ea.Json;
-using Ea.Net;
-using Ea.Web.Configuration;
 using Ea.Web.UI;
 using Ea.Xml;
 
@@ -35,29 +29,46 @@ namespace Ea.Web.Data.Field
         /// <summary>
         /// 
         /// </summary>
+        protected internal override void Ready()
+        {
+            base.Ready();
+            SortEnable = false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="runtimeAccess"></param>
         protected override void PreRenderWhenReadWrite(BfieldRuntimeAccess runtimeAccess)
         {
             base.PreRenderWhenReadWrite(runtimeAccess);
 
-            Edata data = GetEdata(DataContext);
+            Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".MetaEnumBfieldSelect();"));
+            BindSelect();
+        }
 
-            if (Bfield.IsEmptiable)
-            {
-                AddOption(GetString(UsualText.EmptyBrackets), 0);
-            }
-            else if (NonselectOptionEnable)
-            {
-                NonselectOptionEnable = true;
-                NonselectValueHandler = () => 0;
-                NonselectOptionText = GetString(UsualText.PleaseSelectAngleBrackets);
-            }
-
-            foreach (var item in Bfield.GetItems(RunningContext))
+        /// <summary>
+        /// 下拉选择控件数据绑定
+        /// </summary>
+        private void BindSelect()
+        {
+            HashSet<int> optionValues = new HashSet<int>();
+            foreach (MetaEnumItem item in Bfield.GetItems(RunningContext))
             {
                 AddOption(item.DisplayName.Get(RunningContext), item.Id);
+                optionValues.Add(item.Id);
             }
-            InitialValue = data.GetInt32(Bfield.EntityFieldName);
+
+            InitialValue = GetEdata(DataContext).GetInt32(Bfield.EntityFieldName);
+
+            if (!optionValues.Contains(InitialValue))
+            {
+                // 当前值不在项集中（含空值）时增加未选择选项，
+                // 否则浏览器会默认选中第一项，并在回发时把该值静默写回字段
+                NonselectOptionEnable = true;
+                NonselectValueHandler = () => Bfield.Parent.Entity.IntIdEmpty;
+                NonselectOptionText = GetString(UsualText.PleaseSelectAngleBrackets);
+            }
         }
 
         /// <summary>
@@ -80,18 +91,6 @@ namespace Ea.Web.Data.Field
             {
                 Bfield.Empty(data);
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
-        {
-            base.Initialize4NewDesigningImpl(runningContext);
-
-            EnhancePluginEnable = false;
-            SortEnable = false;
         }
     }
 }

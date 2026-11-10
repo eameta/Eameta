@@ -298,6 +298,24 @@ namespace Ea.Data.Driver
             return false;
         }
 
+        /// <summary>
+        /// 是否是死锁异常（40P01 表示 deadlock_detected）
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public override bool IsDeadlock(DbException ex)
+        {
+            // 驱动偶尔会把 PostgresException 包在外层异常里，因此沿异常链查找
+            for (DbException current = ex; current != null; current = current.InnerException as DbException)
+            {
+                if (current.SqlState == "40P01")
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         #region 架构类
 
         /// <summary>
@@ -933,11 +951,161 @@ END $$;";
         #endregion
 
         /// <summary>
-        /// 是否支持UPDATE...FROM...语法（SQLite不支持这种语法）
+        /// 是否支持UPDATE...FROM...语法（PostgreSQL 不支持 UPDATE 后的目标表在 FROM 中重复）
         /// </summary>
         public override bool IsSupportUpdateFrom
         {
             get { return false; }
+        }
+
+        /// <summary>
+        /// PostgreSQL 用 CTE 表达"带关联的批量更新"，语义与 SQL Server 的 UPDATE...FROM 等价
+        /// </summary>
+        public override bool IsSupportJoinedBatchUpdate
+        {
+            get { return true; }
+        }
+
+        /// <summary>
+        /// CTE 内部需要显式的表别名引用（主键表达式要写成 alias.pk），因此不省略别名
+        /// </summary>
+        public override bool UpdateFromExpressionWithoutTableAlias
+        {
+            get { return false; }
+        }
+
+        /// <summary>
+        /// 带关联的批量更新：把来源查询整体提成 CTE，再按主键关联更新。
+        /// 目标表在外层只出现一次，避开 "table name specified more than once"。
+        /// </summary>
+        /// <param name="context"></param>
+        /// <returns></returns>
+        public override SqlString BuildUpdateFromSqlString(UpdateFromContext context)
+        {
+            ArgumentValidation.CheckNull(nameof(context), context);
+
+            if (context.FromPart == null)
+            {
+                // 无关联的简化更新，与改造前完全一致
+                return base.BuildUpdateFromSqlString(context);
+            }
+
+            if (string.IsNullOrEmpty(context.KeyColumnName))
+            {
+                throw new QueryException(
+                    "PostgreSQL 下带关联的批量更新要求目标表有主键（CTE 需要按主键把结果行映射回目标行）。"
+                    + "表：" + context.TableName);
+            }
+
+            string tableAlias = string.IsNullOrEmpty(context.TableAlias) ? context.TableName : context.TableAlias;
+            const string cteName = "__upd";
+
+            SqlStringBuilder builder = new SqlStringBuilder();
+
+            // WITH "__upd" ("c1", "c2", ..., "pk") AS (
+            builder.Add("WITH ").Add(new DbObjectName(this, cteName)).Add(SqlString.WHITESPACE).Add(SqlString.OpenParen);
+            foreach (UpdateFromColumn column in context.Columns)
+            {
+                builder.Add(new DbObjectName(this, column.ColumnName)).Add(SqlString.CommaSpace);
+            }
+            builder.Add(new DbObjectName(this, context.KeyColumnName));
+            builder.Add(SqlString.ClosedParen).Add(" AS ").Add(SqlString.OpenParen);
+
+            // SELECT <expr1>, <expr2>, "alias"."pk" <FROM/JOIN/WHERE>
+            // 不能用 SELECT *：JOIN 下列名会重复，CTE 的列清单无法对齐
+            builder.Add("SELECT ");
+            foreach (UpdateFromColumn column in context.Columns)
+            {
+                builder.Add(column.Expression).Add(SqlString.CommaSpace);
+            }
+            builder.Add(new DbObjectName(this, tableAlias))
+                .Add(SqlString.DOT)
+                .Add(new DbObjectName(this, context.KeyColumnName));
+            builder.Add(context.FromPart);
+            builder.Add(SqlString.ClosedParen).Add(SqlString.WHITESPACE);
+
+            // UPDATE "t" SET "c1" = "__upd"."c1", ... FROM "__upd" WHERE "t"."pk" = "__upd"."pk"
+            builder.Add("UPDATE ").Add(new DbObjectName(this, context.TableName)).Add(" SET ");
+            bool first = true;
+            foreach (UpdateFromColumn column in context.Columns)
+            {
+                if (first)
+                {
+                    first = false;
+                }
+                else
+                {
+                    builder.Add(SqlString.CommaSpace);
+                }
+
+                builder.Add(new DbObjectName(this, column.ColumnName))
+                    .Add(" = ")
+                    .Add(new DbObjectName(this, cteName))
+                    .Add(SqlString.DOT)
+                    .Add(new DbObjectName(this, column.ColumnName));
+            }
+
+            builder.Add(" FROM ").Add(new DbObjectName(this, cteName))
+                .Add(" WHERE ")
+                .Add(new DbObjectName(this, context.TableName))
+                .Add(SqlString.DOT)
+                .Add(new DbObjectName(this, context.KeyColumnName))
+                .Add(" = ")
+                .Add(new DbObjectName(this, cteName))
+                .Add(SqlString.DOT)
+                .Add(new DbObjectName(this, context.KeyColumnName));
+
+            if (context.ReturnFieldNames != null && context.ReturnFieldNames.Length > 0)
+            {
+                if (this.ReturningType != ReturningType.Returning)
+                {
+                    throw new NotSupportedException(
+                        "PostgreSQL 的带关联批量更新只支持 RETURNING 形式的返回值。");
+                }
+
+                builder.Add(SqlString.WHITESPACE).Add("RETURNING ");
+                first = true;
+                foreach (string returnFieldName in context.ReturnFieldNames)
+                {
+                    if (first)
+                    {
+                        first = false;
+                    }
+                    else
+                    {
+                        builder.Add(SqlString.CommaSpace);
+                    }
+
+                    // 必须限定表名：UPDATE ... FROM "__upd" 时目标表与 CTE 都有同名列，
+                    // 裸列名会触发 PG 的 42702（字段关联是不明确的）
+                    builder.Add(new DbObjectName(this, context.TableName))
+                        .Add(SqlString.DOT)
+                        .Add(new DbObjectName(this, returnFieldName));
+                }
+            }
+
+            return builder.ToSqlString();
+        }
+
+        /// <summary>
+        /// 临时表使用 CREATE TEMPORARY TABLE 关键字
+        /// </summary>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        protected override string GetCreateTableKeyword(SchemaTable table)
+        {
+            return table.IsTemporary ? "CREATE TEMPORARY TABLE" : base.GetCreateTableKeyword(table);
+        }
+
+        /// <summary>
+        /// 临时表必须在事务结束时自动释放：ON COMMIT DROP 让表活到事务边界，
+        /// 因此临时表的创建/写入/读取必须落在同一个事务内。
+        /// </summary>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        protected override SqlString BuildCreateTableSuffix(SchemaTable table)
+        {
+            return table.IsTemporary ? new SqlString(" ON COMMIT DROP") : null;
         }
 
         /// <summary>

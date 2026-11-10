@@ -95,6 +95,18 @@ internal sealed class Oauth21TokenService : AbstractService, IOauth21TokenServic
         AuthenticatingResult result = credential.Authenticate(runningContext);
         if (result.Failure)
         {
+            try
+            {
+                Ea.Log.GetLogger(typeof(Oauth21TokenService)).Audit(Ea.Logging.AuditEntry.ForEvent(
+                    Ea.Logging.AuditCategory.Login, Ea.Logging.AuditAction.Login, Ea.Logging.AuditResult.Failure,
+                    Ea.Logging.AuditClient.OAuth, "OAuth21", 0,
+                    $"LoginName={request.LoginName}; LoginableId={result.LoginableId}; Reason={result.Reason}"));
+            }
+            catch
+            {
+                // 审核日志写入失败不影响认证
+            }
+
             throw new Oauth21Exception(Oauth21Error.AccessDenied, result.Reason);
         }
 

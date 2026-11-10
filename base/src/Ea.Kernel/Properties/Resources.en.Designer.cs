@@ -6066,33 +6066,6 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 数据ID 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Logging_DmFiltercondition_DataId {
-            get {
-                return ResourceManager.GetString("Property_Ea_Logging_DmFiltercondition_DataId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 数据状态 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Logging_DmFiltercondition_DataStatus {
-            get {
-                return ResourceManager.GetString("Property_Ea_Logging_DmFiltercondition_DataStatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 表 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Logging_DmFiltercondition_EntitySn {
-            get {
-                return ResourceManager.GetString("Property_Ea_Logging_DmFiltercondition_EntitySn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 元数据内容 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Meta_MetaItem_Content {

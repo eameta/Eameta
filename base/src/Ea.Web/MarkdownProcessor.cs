@@ -33,6 +33,8 @@ namespace Ea.Web
         private readonly BentityFileBentitySpec bentitySpec;
         // 强制使用本地地址
         private readonly bool local;
+        // 是否在内部地址上附加数据岛标识（仅编辑时需要，用于取得编辑过程中已上传但尚未保存的图片）
+        private readonly bool withIsland;
 
         /// <summary>
         /// Markdown处理器
@@ -57,7 +59,8 @@ namespace Ea.Web
         /// <param name="runningContext"></param>
         /// <param name="httpRequest">可以为空，用于非web环境</param>
         /// <param name="local">强制使用本地地址（编辑时不适合转换成外部地址，不方便转换成存储格式）</param>
-        public MarkdownProcessor(IRunningContext runningContext, HttpRequest httpRequest, bool local)
+        /// <param name="withIsland">是否在内部地址上附加数据岛标识（仅编辑时需要，用于取得编辑过程中已上传但尚未保存的图片；查看场合不应附加）</param>
+        public MarkdownProcessor(IRunningContext runningContext, HttpRequest httpRequest, bool local, bool withIsland = false)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
 
@@ -65,6 +68,7 @@ namespace Ea.Web
             this.runningContext = runningContext;
             this.httpRequest = httpRequest;
             this.local = local;
+            this.withIsland = withIsland;
             pathBase = httpRequest?.PathBase ?? string.Empty;
             bentitySpec = runningContext.Kernel.Status == KernelStatus.Normal
                 ? BentitySpec.Get<BentityFileBentitySpec>(runningContext)
@@ -193,7 +197,7 @@ namespace Ea.Web
                 return storableContent;
             }
 
-            var resolver = new UrlResolver(runningContext, httpRequest, bentitySpec, islandParameterName, isFullPath, local);
+            var resolver = new UrlResolver(runningContext, httpRequest, bentitySpec, islandParameterName, isFullPath, local, withIsland);
             return ReplaceUrls(storableContent, resolver.Resolve);
         }
 
@@ -211,6 +215,8 @@ namespace Ea.Web
             private readonly string islandParameterName;
             // 强制使用本地地址
             private readonly bool local;
+            // 是否在内部地址上附加数据岛标识（仅编辑时需要）
+            private readonly bool withIsland;
 
             /// <summary>
             /// 
@@ -221,7 +227,8 @@ namespace Ea.Web
             /// <param name="islandParameterName"></param>
             /// <param name="isFullPath"></param>
             /// <param name="local"></param>
-            public UrlResolver(IRunningContext runningContext, HttpRequest httpRequest, BentityFileBentitySpec bentitySpec, string islandParameterName, bool isFullPath, bool local)
+            /// <param name="withIsland"></param>
+            public UrlResolver(IRunningContext runningContext, HttpRequest httpRequest, BentityFileBentitySpec bentitySpec, string islandParameterName, bool isFullPath, bool local, bool withIsland)
             {
                 this.runningContext = runningContext;
                 this.bentitySpec = bentitySpec;
@@ -232,6 +239,7 @@ namespace Ea.Web
                     inquiry = new DataIslandInquiry(dataIsland);
                 }
                 this.local = local;
+                this.withIsland = withIsland;
 
                 if (isFullPath)
                 {
@@ -315,8 +323,9 @@ namespace Ea.Web
                 try
                 {
                     SimpleUrlBuilder urlBuilder = new SimpleUrlBuilder(url);
-                    if (inquiry != null && url.StartsWith("/"))
+                    if (withIsland && inquiry != null && url.StartsWith("/"))
                     {
+                        // 仅编辑时需要：让内部地址带上数据岛标识，以便取得编辑过程中已上传但尚未保存的图片
                         urlBuilder.Add(islandParameterName, runningContext.GetDataIsland().Id);
                     }
                     // 已经处理过路径，所以简单转换即可

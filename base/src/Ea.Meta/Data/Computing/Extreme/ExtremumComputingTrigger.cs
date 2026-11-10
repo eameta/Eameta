@@ -134,7 +134,7 @@ namespace Ea.Data.Computing.Extreme
                     return;
                 }
             }
-            AddExtremum(EvaluateCurrents(runningContext, source), targets.GetAfters());
+            AddExtremum(runningContext, source, EvaluateCurrents(runningContext, source), targets.GetAfters());
         }
 
         #endregion
@@ -234,7 +234,7 @@ namespace Ea.Data.Computing.Extreme
             ICollection<Edata> aftersWithoutBefores = targets.GetAftersWithoutBefores();
             if (aftersWithoutBefores.Count > 0)
             {
-                AddExtremum(EvaluateCurrents(runningContext, source), aftersWithoutBefores);
+                AddExtremum(runningContext, source, EvaluateCurrents(runningContext, source), aftersWithoutBefores);
             }
         }
 
@@ -264,15 +264,19 @@ namespace Ea.Data.Computing.Extreme
         /// <summary>
         /// 新增现值后，比较目标值与现值，取要求的极值
         /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="source">当前来源数据（成为新的极值来源数据时用于补充装填）</param>
         /// <param name="values"></param>
         /// <param name="targets"></param>
-        private void AddExtremum(Dictionary<string, object> values, ICollection<Edata> targets)
+        private void AddExtremum(IRunningContext runningContext, Edata source, Dictionary<string, object> values, ICollection<Edata> targets)
         {
             foreach (ExtremumItem item in computing.Items)
             {
                 string targetItemName = item.TargetBfield.EntityFieldName;
                 // 注意：这里使用目标实体项名来获取值，而不是用当前目标实体项名
                 object value = values[item.TargetBfield.EntityFieldName];
+                // 配了补充装填时，极值相等也以后到的记录为准
+                bool hasFilling = !item.Filling.IsEmpty;
                 foreach (Edata target in targets)
                 {
                     object targetValue = target[targetItemName];
@@ -281,21 +285,10 @@ namespace Ea.Data.Computing.Extreme
                         // 日期时间比较
                         DateTime targetValueD = (DateTime)targetValue;
                         DateTime valueD = (DateTime)value;
-                        if (item.Direction)
+                        if (IsExtremum(item.Direction, valueD.CompareTo(targetValueD), hasFilling))
                         {
-                            // 取大值
-                            if (valueD > targetValueD)
-                            {
-                                target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                            }
-                        }
-                        else
-                        {
-                            // 取小值
-                            if (valueD < targetValueD)
-                            {
-                                target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                            }
+                            target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                            FillByExtremumSource(runningContext, item, source, target, hasFilling);
                         }
                     }
                     else
@@ -303,24 +296,75 @@ namespace Ea.Data.Computing.Extreme
                         // 数值比较
                         Decimal currentD = Convert.ToDecimal(targetValue);
                         Decimal valueD = Convert.ToDecimal(value);
-                        if (item.Direction)
+                        if (IsExtremum(item.Direction, valueD.CompareTo(currentD), hasFilling))
                         {
-                            // 取大值
-                            if (valueD > currentD)
-                            {
-                                target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                            }
-                        }
-                        else
-                        {
-                            // 取小值
-                            if (valueD < currentD)
-                            {
-                                target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                            }
+                            target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                            FillByExtremumSource(runningContext, item, source, target, hasFilling);
                         }
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// 补充装填（当前来源数据成为极值来源数据时，用它装填目标数据的其它字段）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="item"></param>
+        /// <param name="source"></param>
+        /// <param name="target"></param>
+        /// <param name="hasFilling"></param>
+        private void FillByExtremumSource(IRunningContext runningContext, ExtremumItem item, Edata source, Edata target, bool hasFilling)
+        {
+            if (!hasFilling)
+            {
+                return;
+            }
+            computing.FillByExtremumSource(runningContext, item, source, target);
+        }
+
+        /// <summary>
+        /// 判断现值是否成为新的极值
+        /// </summary>
+        /// <param name="direction">极值方向（真=最大值、假=最小值）</param>
+        /// <param name="compare">现值与目标值的比较结果（大于0表示现值大）</param>
+        /// <param name="acceptEqual">极值相等时是否也视为新的极值（后到先得）</param>
+        /// <returns></returns>
+        private static bool IsExtremum(bool direction, int compare, bool acceptEqual)
+        {
+            if (direction)
+            {
+                return compare > 0 || (acceptEqual && compare == 0);
+            }
+            return compare < 0 || (acceptEqual && compare == 0);
+        }
+
+        /// <summary>
+        /// 判断两个极值是否相等
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="left"></param>
+        /// <param name="right"></param>
+        /// <returns></returns>
+        private static bool IsSameValue(ExtremumItem item, object left, object right)
+        {
+            if (left == null || right == null)
+            {
+                return left == right;
+            }
+
+            if (item.TargetBfield.IsDateTimeBfield())
+            {
+                return left is DateTime leftDateTime && right is DateTime rightDateTime && leftDateTime == rightDateTime;
+            }
+
+            try
+            {
+                return Convert.ToDecimal(left) == Convert.ToDecimal(right);
+            }
+            catch (Exception)
+            {
+                return Equals(left, right);
             }
         }
 
@@ -397,9 +441,15 @@ namespace Ea.Data.Computing.Extreme
                     // 注意：这里使用目标实体项名来获取值，而不是用当前目标实体项名
                     object originalValue = originalValues[targetItemName];
                     object value = values[targetItemName];
+                    bool hasFilling = !item.Filling.IsEmpty;
                     if (Equals(originalValue, value))
                     {
-                        // 原值与现值相等
+                        // 原值与现值相等：极值字段不变，但当前数据可能就是极值来源数据，
+                        // 其装填字段（如业务员、订单Id）可能已被修改，需要重新装填
+                        if (hasFilling && IsSameValue(item, target[targetItemName], value))
+                        {
+                            computing.FillByExtremumSource(runningContext, item, source, target);
+                        }
                         continue;
                     }
 
@@ -420,21 +470,10 @@ namespace Ea.Data.Computing.Extreme
                         {
                             // 不需要重算时
                             DateTime valueD = (DateTime)value;
-                            if (item.Direction)
+                            if (IsExtremum(item.Direction, valueD.CompareTo(targetValueD), hasFilling))
                             {
-                                // 最大值
-                                if (valueD > targetValueD)
-                                {
-                                    target[targetItemName] = valueD;
-                                }
-                            }
-                            else
-                            {
-                                // 最小值
-                                if (valueD < targetValueD)
-                                {
-                                    target[targetItemName] = valueD;
-                                }
+                                target[targetItemName] = valueD;
+                                FillByExtremumSource(runningContext, item, source, target, hasFilling);
                             }
                         }
                     }
@@ -454,21 +493,10 @@ namespace Ea.Data.Computing.Extreme
                         {
                             // 不需要重算时
                             decimal valueD = Convert.ToDecimal(value);
-                            if (item.Direction)
+                            if (IsExtremum(item.Direction, valueD.CompareTo(targetValueD), hasFilling))
                             {
-                                // 最大值
-                                if (valueD > targetValueD)
-                                {
-                                    target[targetItemName] = valueD;
-                                }
-                            }
-                            else
-                            {
-                                // 最小值
-                                if (valueD < targetValueD)
-                                {
-                                    target[targetItemName] = valueD;
-                                }
+                                target[targetItemName] = valueD;
+                                FillByExtremumSource(runningContext, item, source, target, hasFilling);
                             }
                         }
                     }
@@ -485,26 +513,17 @@ namespace Ea.Data.Computing.Extreme
                         // 注意：这里使用目标实体项名来获取值，而不是用当前目标实体项名
                         object value = values[targetItemName];
                         object targetValue = target[targetItemName];
+                        bool hasFilling = !item.Filling.IsEmpty;
                         if (item.TargetBfield.IsDateTimeBfield())
                         {
                             // 日期时间比较
                             DateTime valueD = (DateTime)value;
                             DateTime targetValueD = (DateTime)targetValue;
-                            if (item.Direction)
+                            // 重算值与现值取极值（配了补充装填时相等也以后到的现值为准）
+                            if (IsExtremum(item.Direction, valueD.CompareTo(targetValueD), hasFilling))
                             {
-                                // 取大值（重算值与现值取大者）
-                                if (valueD > targetValueD)
-                                {
-                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                                }
-                            }
-                            else
-                            {
-                                // 取小值（重算值与现值取小者）
-                                if (valueD < targetValueD)
-                                {
-                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                                }
+                                target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                                FillByExtremumSource(runningContext, item, source, target, hasFilling);
                             }
                         }
                         else
@@ -512,21 +531,11 @@ namespace Ea.Data.Computing.Extreme
                             // 数值比较
                             Decimal valueD = Convert.ToDecimal(value);
                             Decimal targetValueD = Convert.ToDecimal(targetValue);
-                            if (item.Direction)
+                            // 重算值与现值取极值（配了补充装填时相等也以后到的现值为准）
+                            if (IsExtremum(item.Direction, valueD.CompareTo(targetValueD), hasFilling))
                             {
-                                // 取大值（重算值与现值取大者）
-                                if (valueD > targetValueD)
-                                {
-                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                                }
-                            }
-                            else
-                            {
-                                // 取小值（重算值与现值取小者）
-                                if (valueD < targetValueD)
-                                {
-                                    target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
-                                }
+                                target[targetItemName] = Convert.ChangeType(valueD, target.Entity.Fields[targetItemName].DataType.NetType);
+                                FillByExtremumSource(runningContext, item, source, target, hasFilling);
                             }
                         }
                     }

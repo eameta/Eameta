@@ -74,6 +74,16 @@ namespace Ea.Individual
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="runningContext"></param>
+        public void Delete(IRunningContext runningContext)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            runningContext.Service<IIndividualityService>().Delete(runningContext, this);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="runningContext"></param>
         /// <param name="target"></param>

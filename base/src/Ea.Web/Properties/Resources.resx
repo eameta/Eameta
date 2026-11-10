@@ -1886,11 +1886,11 @@
   <data name="Property_Ea_Web_UI_AbstractHtmlA_OffcanvasSize" xml:space="preserve">
     <value>弹窗:侧滑窗大小</value>
   </data>
-  <data name="Type_Ea_Web_Logging_DmLogDetail" xml:space="preserve">
-    <value>数据变动日志详情</value>
+  <data name="Type_Ea_Web_Logging_AuditDetail" xml:space="preserve">
+    <value>审核日志详情</value>
   </data>
-  <data name="Type_Ea_Web_Logging_DmLogList" xml:space="preserve">
-    <value>数据变动日志管理</value>
+  <data name="Type_Ea_Web_Logging_AuditList" xml:space="preserve">
+    <value>审核日志管理</value>
   </data>
   <data name="Type_Ea_Web_Logging_PerformanceLogDetail" xml:space="preserve">
     <value>性能日志详情</value>
@@ -6874,5 +6874,23 @@
   </data>
   <data name="Property_Ea_Web_UI_DashboardPanel_LockCoordinate" xml:space="preserve">
     <value>锁定坐标</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_PartialPageLevel" xml:space="preserve">
+    <value>目标:页面级</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BadgeCssName_BadgeSm" xml:space="preserve">
+    <value>徽标(小)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableIndividuality_FrozenLeftColCount" xml:space="preserve">
+    <value>左锁定列数</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableIndividuality_FrozenRightColCount" xml:space="preserve">
+    <value>右锁定列数</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_TableIndividuality_Msg" xml:space="preserve">
+    <value>左边为待选列，右边为选中列</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableIndividuality" xml:space="preserve">
+    <value>表格个性化</value>
   </data>
 </root>

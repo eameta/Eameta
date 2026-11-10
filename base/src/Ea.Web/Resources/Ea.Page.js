@@ -78,6 +78,26 @@ Ea.Pages = (function () {
     // 历史回退时的当前页面信息（回退时有效）
     let historyPage;
 
+    // 页面主面板的局部刷新目标（与后端 Control.IsRenderNormally 中的特判对应）
+    const MAIN_TARGET = 'main';
+    // 文档根的局部刷新目标（与后端 Control.CLIENT_ID_SPLITTER_STR 对应）
+    const DOCUMENT_ROOT_TARGET = '_';
+    // 页面级局部刷新标记参数名（与后端 WebUtil.QUERY_PARAM_PAGE_LEVEL 对应）
+    const PAGE_LEVEL_PARAM_NAME = '_ppl_';
+    // 页面级局部刷新响应首部的标题区前缀（与后端 WebUtil.PARTIAL_TITLE_PREFIX 对应）
+    const TITLE_LINE_PREFIX = 'EA-TITLE:';
+    // 链接上的页面级声明属性（与后端 WebUtil.ATTRIBUTE_EA_PAGE_LEVEL 对应）
+    const ATTRIBUTE_PAGE_LEVEL = 'ea-page-level';
+
+    /**
+     * 刷新目标是否为页面级（以main为目标或文档根），页面级刷新会更新浏览器地址和标题
+     * @param {String} target 刷新目标，没有则为main
+     * @returns {Boolean}
+     */
+    function isPageLevelTarget(target) {
+        return !target || target === MAIN_TARGET || target === DOCUMENT_ROOT_TARGET;
+    }
+
     /**
      * 设置当前form值
      * @param {String} name
@@ -251,8 +271,8 @@ Ea.Pages = (function () {
 
         // 有缓存内容时，优先使用
         if (page.content) {
-            // 刷新内容
-            refresh(page.src, page.content);
+            // 刷新内容（回退到上一页属于页面级刷新）
+            refresh(page.src, page.content, null, true);
             // 返回 resolved Promise，表示成功
             return Promise.resolve(true);
         }
@@ -298,10 +318,13 @@ Ea.Pages = (function () {
      * 分析路径，处理其中的无显式请求模式使用的参数和值，返回有参数和无参数的路径
      * @param {String} url
      * @param {String} target 目标，没有则为main
+     * @param {Boolean} pageLevel 是否按页面级处理（更新浏览器地址和标题），没有则按目标判断
+     * @returns {Object} {with:有参数的路径, without:无参数的路径, pageLevel:是否页面级}
      */
-    function parseUrl(url, target) {
+    function parseUrl(url, target, pageLevel) {
         const paramName = requestFreeParamName;
-        const value = target ? target : 'main';
+        const value = target ? target : MAIN_TARGET;
+        const isPageLevel = (pageLevel === undefined || pageLevel === null) ? isPageLevelTarget(target) : !!pageLevel;
 
         // 分离 hash 部分
         const hashIndex = url.indexOf('#');
@@ -315,21 +338,24 @@ Ea.Pages = (function () {
 
         const params = new URLSearchParams(search);
         const hasParam = params.has(paramName);
+        const hasPageLevelParam = params.has(PAGE_LEVEL_PARAM_NAME);
 
-        // 生成 with 版本（设置/替换参数值）
+        // 生成 with 版本（设置/替换参数值，页面级时带上页面级标记）
         params.set(paramName, value);
+        if (isPageLevel) params.set(PAGE_LEVEL_PARAM_NAME, '1');
         const withQuery = params.toString();
         const withUrl = path + (withQuery ? '?' + withQuery : '') + hash;
 
-        // 生成 without 版本
-        if (hasParam) {
+        // 生成 without 版本（不带平台内部的局部刷新参数）
+        if (hasParam || hasPageLevelParam) {
             params.delete(paramName);
+            params.delete(PAGE_LEVEL_PARAM_NAME);
             const withoutQuery = params.toString();
             const withoutUrl = path + (withoutQuery ? '?' + withoutQuery : '') + hash;
-            return { with: withUrl, without: withoutUrl };
+            return { with: withUrl, without: withoutUrl, pageLevel: isPageLevel };
         } else {
             // 原本没有该参数，without 就是原 URL
-            return { with: withUrl, without: url };
+            return { with: withUrl, without: url, pageLevel: isPageLevel };
         }
     }
 
@@ -338,9 +364,32 @@ Ea.Pages = (function () {
      * @param {String} url 地址
      * @param {any} html
      * @param {any} target 要更新的目标，没有则为main
+     * @param {Boolean} pageLevel 是否页面级刷新（更新浏览器标题）
      */
-    function refresh(url, html, target) {
+    function refresh(url, html, target, pageLevel) {
         if (!html || html === '') return;
+
+        // 页面级局部刷新时，响应首部带有页面标题区（标题行 + 空行分隔，类似HTTP协议）
+        let titleFromLine = null;
+        if (html.indexOf(TITLE_LINE_PREFIX) === 0) {
+            let titleEnd = html.indexOf('\n');
+            if (titleEnd < 0) {
+                titleFromLine = html.substring(TITLE_LINE_PREFIX.length).replace(/\r$/, '');
+                html = '';
+            } else {
+                titleFromLine = html.substring(TITLE_LINE_PREFIX.length, titleEnd).replace(/\r$/, '');
+                // 跳过标题行与正文之间的空行
+                let contentStart = titleEnd + 1;
+                while (contentStart < html.length && (html.charAt(contentStart) === '\r' || html.charAt(contentStart) === '\n')) {
+                    contentStart++;
+                }
+                html = html.substring(contentStart);
+            }
+            // 更新浏览器标题
+            if (titleFromLine) document.title = titleFromLine;
+            // 没有正文时不做任何更新，避免删除目标控件
+            if (html === '') return;
+        }
 
         // 关闭弹出的对话框
         $('div.modal').each(function () {
@@ -463,6 +512,11 @@ Ea.Pages = (function () {
                 mark.after(html);
                 mark.remove();
             }
+            // 页面级刷新时，没有标题区时从新内容里取页面标题兜底（整页刷新时main上带有ea-page-title）
+            if (pageLevel && !titleFromLine) {
+                let newPageTitle = $('main[ea-page]').attr('ea-page-title');
+                if (newPageTitle) document.title = newPageTitle;
+            }
             setCache(url, html);
         }
     }
@@ -522,22 +576,28 @@ Ea.Pages = (function () {
      * @param {any} url
      * @param {Function} callback 回调
      * @param {String} target 刷新目标
+     * @param {Object} options 选项，{pageLevel:true} 强制按页面级处理（更新浏览器地址和标题）
      * @returns ajax
      */
-    function get(url, callback, target) {
-        let urls = parseUrl(url, target);
+    function get(url, callback, target, options) {
+        // 未显式指定时按刷新目标判断是否页面级
+        let pageLevel = (options && options.pageLevel !== undefined) ? !!options.pageLevel : undefined;
+        let urls = parseUrl(url, target, pageLevel);
 
         // 处理缓存
         let cachedHtml = getCache(urls.with);
         if (cachedHtml) {
-            refresh(urls.with, cachedHtml, target, callback);
+            // 页面级刷新时才更新浏览器地址
+            if (urls.pageLevel) history.replaceState({}, '', urls.without);
+            refresh(urls.with, cachedHtml, target, urls.pageLevel);
             return Ea.createMockJqXHR();
         }
 
         showLoading(target);
         return $.get(urls.with, function (res) {
-            history.replaceState({}, '', urls.without);
-            refresh(urls.with, res, target, callback);
+            // 页面级刷新时才更新浏览器地址
+            if (urls.pageLevel) history.replaceState({}, '', urls.without);
+            refresh(urls.with, res, target, urls.pageLevel);
         }).fail(function (jqXHR, textStatus, errorThrown) {
             // 失败时恢复
             endLoading(target);
@@ -569,9 +629,10 @@ Ea.Pages = (function () {
      * @param {any} url
      * @param {any} data
      * @param {Function} callback 回调
+     * @param {Object} options 选项，{pageLevel:false} 强制按非页面级处理（不更新浏览器地址和标题）
      * @returns ajax
      */
-    function post(url, data, callback) {
+    function post(url, data, callback, options) {
         // 有文件正在上传或数据岛正在与服务端交互时，先显示加载条，待其完成后重新执行提交动作
         let waits = collectSubmitWaits();
         if (waits.length > 0) {
@@ -582,16 +643,17 @@ Ea.Pages = (function () {
                 pendingSubmitPost = null;
                 // 关闭等待期间的加载条（紧随的提交流程会重新显示）
                 endLoading();
-                return post(url, data, callback);
+                return post(url, data, callback, options);
             });
             return pendingSubmitPost;
         }
 
-        let urls = parseUrl(url);
+        let urls = parseUrl(url, null, (options && options.pageLevel !== undefined) ? !!options.pageLevel : undefined);
         showLoading();
         return $.post(urls.with, data, function (res) {
-            history.replaceState({}, '', urls.without);
-            refresh(urls.with, res, null, callback);
+            // 页面级刷新时才更新浏览器地址
+            if (urls.pageLevel) history.replaceState({}, '', urls.without);
+            refresh(urls.with, res, null, urls.pageLevel);
         }).fail(function (jqXHR, textStatus, errorThrown) {
             // 失败时恢复
             endLoading();
@@ -613,9 +675,10 @@ Ea.Pages = (function () {
      * @param {any} invoker
      * @param {any} uniqueId
      * @param {any} argument
+     * @param {Object} options 选项，{pageLevel:true/false} 强制指定是否页面级（更新浏览器地址和标题）
      * @returns
      */
-    function postBack(invoker, uniqueId, argument) {
+    function postBack(invoker, uniqueId, argument, options) {
         //debugger;
         let invokerEl = typeof (invoker) === 'string' ? $('#' + invoker) : $(invoker);
         // 无表单或无主页面
@@ -634,7 +697,7 @@ Ea.Pages = (function () {
                 pendingSubmitPostBack = null;
                 // 关闭等待期间的加载条（紧随的提交流程会重新显示）
                 endLoading(partialEl);
-                return postBack(invoker, uniqueId, argument);
+                return postBack(invoker, uniqueId, argument, options);
             });
             return pendingSubmitPostBack;
         }
@@ -657,10 +720,14 @@ Ea.Pages = (function () {
         if (eventInput.length > 0)
             eventInput.val(uniqueId ? (argument || '') + '@' + uniqueId : '');
 
-        let urls = parseUrl(action, isPartial ? partialEl.get(0).id : null);
+        // 局部刷新面板内的回发不是页面级，主面板的回发是页面级，可由选项强制指定
+        let pageLevel = (options && options.pageLevel !== undefined) ? !!options.pageLevel : undefined;
+        let urls = parseUrl(action, isPartial ? partialEl.get(0).id : null, pageLevel);
         showLoading(partialEl);
         return $.post(urls.with, mainForm.serialize(), function (res) {
-            refresh(urls.with, res, isPartial ? partialEl : null);
+            // 页面级刷新时才更新浏览器地址
+            if (urls.pageLevel) history.replaceState({}, '', urls.without);
+            refresh(urls.with, res, isPartial ? partialEl : null, urls.pageLevel);
         }).fail(function (jqXHR, textStatus, errorThrown) {
             // 失败时
             Ea.toast('服务端报错：' + (errorThrown || textStatus) + '，请稍后重试！');
@@ -1020,15 +1087,18 @@ Ea.Pages = (function () {
             historyPage = null;
             // 是否为外局部刷新
             let externalPpci = a.attr('ea-external-ppci');
+            // 是否为页面级刷新（更新浏览器地址和标题），外局部刷新时可由链接上的页面级属性强制指定
+            let pageLevel = isPageLevelTarget(externalPpci) || !!a.attr(ATTRIBUTE_PAGE_LEVEL);
             if (!externalPpci) {
                 // 非外布局刷新时，禁用点击，因为会刷新链接本身的区域
                 a.attr("disabled", true).css("pointer-events", "none")
             }
             // 请求目标页面
-            get(href, null, externalPpci)
+            get(href, null, externalPpci, { pageLevel: pageLevel })
                 .done(function () {
-                    // 改变地址栏和历史
-                    history.replaceState({}, '', href);
+                    // 地址栏已由 get() 用去掉局部刷新参数的地址更新，这里不再用链接的原始地址覆盖
+                    // （局部刷新后渲染出的链接地址带有 _ppci_、_ppl_，覆盖后地址栏会被污染，
+                    //   在对话框里再按新标签/新窗口打开时即加载片段、页面显示成源码）
                     // 恢复页面滚动条位置
                     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                 })

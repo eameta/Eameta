@@ -40,6 +40,26 @@ namespace Ea.Web.Logging
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="container"></param>
+        protected override void CreateOtherQueries(ControlCollection container)
+        {
+            base.CreateOtherQueries(container);
+
+            new FilterconditionOnlyRootCheckBox()
+                .AppendTo(Create<HtmlDiv>().AddCss(LayoutCssName.ColAuto).AppendTo(container).Controls);
+
+            new PropertyInt32Input<PerformanceFiltercondition>(nameof(PerformanceFiltercondition.MinDurationMs))
+                {
+                    EmptyInputEnable = true,
+                    EmptyInputValue = 0
+                }
+                .SetPlaceHolder("最低耗时(ms)")
+                .AppendTo(Create<HtmlDiv>().AddCss(LayoutCssName.ColAuto).AppendTo(container).Controls);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="table"></param>
         protected override void OnTableCreated(Table table)
         {
@@ -49,6 +69,9 @@ namespace Ea.Web.Logging
             CreateColumn(table, GetString(LogField.Thread), CommonPersistence.FIELD_THREAD).AddAllCss(TextCssName.TextCenter);
             // RequestId
             CreateColumn(table, GetString(LogField.TraceId), CommonPersistence.FIELD_TRACE_ID).AddAllCss(TextCssName.TextCenter);
+
+            // 层级（0 为请求根跨度）
+            CreateColumn(table, "层级", PerformancePersistence.FIELD_LEVEL).AddAllCss(TextCssName.TextCenter);
 
             // Timeconsuming
             Control timeconsumingOrderToggler = new ColumnOrderToggler<PerformanceFiltercondition>()
@@ -67,6 +90,9 @@ namespace Ea.Web.Logging
 
             // Comment
             CreateColumn(table, GetString(UsualText.Comment), PerformancePersistence.FIELD_COMMENT);
+
+            // 标签
+            CreateColumn(table, "标签", PerformancePersistence.FIELD_TAGS);
 
             // 详情
             table.ColumnWith<HtmlA>(GetString(UsualText.Detail), delegate (HtmlA htmlA)

@@ -40,6 +40,7 @@
             <include name="${path::combine(build.dir, 'Ea.Antlr.dll')}" />
             <include name="${path::combine(build.dir, 'Newtonsoft.Json.dll')}" />
             <include name="${path::combine(build.dir, 'ICSharpCode.SharpZipLib.dll')}" />
+            <include name="${path::combine(build.dir, 'System.Data.SQLite.DLL')}" />
 			<include name="${path::combine(build.dir, 'Quartz.dll')}" />
 			<include name="${path::combine(build.dir, 'Common.Logging.dll')}" />
          </references>

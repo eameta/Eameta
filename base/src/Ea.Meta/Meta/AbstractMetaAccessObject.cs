@@ -170,16 +170,16 @@ namespace Ea.Meta
             permitWrite = true;
 
             // 缓存器
-            string cacheObjectKey = $"Meta-{storeType}.ldb";
+            string cacheObjectKey = $"Meta-{storeType}.db";
             contentCache = (MetaItemContentCache)runningContext.Kernel.ObjectPool.EnsureGet(cacheObjectKey, () =>
             {
                 try
                 {
-                    return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, $"Meta-{storeType}.ldb"));
+                    return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, $"Meta-{storeType}.db"));
                 }
                 catch(IOException)
                 {
-                    return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, $"Meta-{storeType}_{Environment.ProcessId}.ldb"));
+                    return new MetaItemContentCache(Path.Combine(runningContext.Kernel.Properties.EraConfigDirectory, $"Meta-{storeType}_{Environment.ProcessId}.db"));
                 }
             });
 

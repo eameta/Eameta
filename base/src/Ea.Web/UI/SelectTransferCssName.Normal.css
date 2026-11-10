@@ -1,21 +1,27 @@
-﻿.$ {
+.$ {
     width: 100%;
     display: flex;
 }
 
-    .$ .candidating, .$ .selected {
-        flex-grow: 1;
+    .$ .candidating,
+    .$ .selected {
+        flex: 1 1 0; /* 关键：等宽 */
+        min-width: 0; /* 关键：防止长选项把容器撑开 */
     }
 
-    .$ .select-btns, .$ .sort-btns {
+    .$ .select-btns,
+    .$ .sort-btns {
         padding: 0.8rem;
         display: flex;
         flex-direction: column;
         justify-content: center;
+        flex: 0 0 auto; /* 按钮列不参与伸缩 */
     }
 
     .$ select {
         height: 100%;
+        width: 100%; /* 让 select 填满父容器 */
+        box-sizing: border-box;
     }
 
     .$ button {

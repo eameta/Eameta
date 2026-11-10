@@ -480,6 +480,67 @@ namespace Ea.Data.Driver
             get { return true; }
         }
 
+        /// <summary>
+        /// 是否支持"带关联"的批量更新，即 <see cref="BuildUpdateFromSqlString"/> 能否处理含 Join 的来源查询。
+        /// 默认等同于 <see cref="IsSupportUpdateFrom"/>；
+        /// 语法形态不同但语义支持的数据库（如 PostgreSQL 使用 CTE）应重写为 true。
+        /// </summary>
+        public virtual bool IsSupportJoinedBatchUpdate
+        {
+            get { return IsSupportUpdateFrom; }
+        }
+
+        /// <summary>
+        /// 生成批量更新时，来源列表达式是否省略表别名。
+        /// 默认与 <see cref="IsSupportUpdateFrom"/> 相反，用于保持各数据库的既有行为。
+        /// </summary>
+        public virtual bool UpdateFromExpressionWithoutTableAlias
+        {
+            get { return !IsSupportUpdateFrom; }
+        }
+
+        /// <summary>
+        /// 生成"带关联的批量更新"语句。
+        /// 默认实现为 SQL Server 风格（UPDATE alias SET ... FROM ...）；
+        /// 语法不同的数据库应重写本方法，业务层不感知差异。
+        /// </summary>
+        /// <param name="context">批量更新所需的全部信息</param>
+        /// <returns></returns>
+        public virtual SqlString BuildUpdateFromSqlString(UpdateFromContext context)
+        {
+            ArgumentValidation.CheckNull(nameof(context), context);
+
+            SqlStringOfUpdateBuilder builder = new SqlStringOfUpdateBuilder(context.TableName);
+
+            foreach (UpdateFromColumn column in context.Columns)
+            {
+                builder.AddColumn(column.ColumnName, column.Expression);
+            }
+
+            if (context.ReturnFieldNames != null)
+            {
+                builder.ReturningType = this.ReturningType;
+                foreach (string returnFieldName in context.ReturnFieldNames)
+                {
+                    builder.AddReturn(returnFieldName);
+                }
+            }
+
+            if (context.FromPart != null)
+            {
+                // 带关联的批量更新：把来源查询的 FROM/JOIN/WHERE 直接接在 SET 之后
+                return builder.ToSqlString(context.FromPart, context.TableAlias);
+            }
+
+            if (context.WherePart != null)
+            {
+                // 无关联的简化更新：仅拼接 WHERE 片段
+                return builder.ToSqlString(context.WherePart, null);
+            }
+
+            return builder.ToSqlString();
+        }
+
         #region DELETE语法相关
 
         /// <summary>
@@ -705,6 +766,16 @@ namespace Ea.Data.Driver
         }
 
         /// <summary>
+        /// 是否是死锁异常（并发冲突，稍后重试即可解决）
+        /// </summary>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public virtual bool IsDeadlock(DbException ex)
+        {
+            return false;
+        }
+
+        /// <summary>
         /// 建立外键连接生成器对象
         /// </summary>
         /// <returns></returns>
@@ -837,8 +908,9 @@ namespace Ea.Data.Driver
         /// <returns></returns>
         public virtual SqlString BuildCreateTableSqlString(SchemaTable table, string defaultSchema, bool includeDefaultConstraint)
         {
-            SqlStringBuilder builder = new SqlStringBuilder().Add("CREATE TABLE ")
-                .Add(table.BuildNameSqlString(this, defaultSchema)).Add(SqlString.WHITESPACE).Add(SqlString.OpenParen);
+            SqlStringBuilder builder = new SqlStringBuilder().Add(GetCreateTableKeyword(table))
+                .Add(SqlString.WHITESPACE).Add(BuildCreateTableNameSqlString(table, defaultSchema))
+                .Add(SqlString.WHITESPACE).Add(SqlString.OpenParen);
 
             bool first = true;
             foreach (SchemaColumn column in table.Columns)
@@ -895,7 +967,54 @@ namespace Ea.Data.Driver
             }
 
             builder.Add(SqlString.ClosedParen);
+
+            SqlString suffix = BuildCreateTableSuffix(table);
+            if (suffix != null)
+            {
+                builder.Add(suffix);
+            }
+
             return builder.ToSqlString();
+        }
+
+        /// <summary>
+        /// 建表语句的关键字。临时表在部分数据库上需要不同的关键字。
+        /// </summary>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        protected virtual string GetCreateTableKeyword(SchemaTable table)
+        {
+            return "CREATE TABLE";
+        }
+
+        /// <summary>
+        /// 建表语句右括号之后的后缀（例如 PostgreSQL 临时表的 ON COMMIT DROP）。
+        /// </summary>
+        /// <param name="table"></param>
+        /// <returns></returns>
+        protected virtual SqlString BuildCreateTableSuffix(SchemaTable table)
+        {
+            return null;
+        }
+
+        /// <summary>
+        /// 生成建表语句中的表名。
+        /// 临时表的物理名由 <see cref="GetTableNameSql"/> 决定（例如 SQL Server 的 ## 前缀），
+        /// 必须与后续 INSERT / 查询使用的名字保持一致，否则会建出普通表而插入临时表。
+        /// </summary>
+        /// <param name="table"></param>
+        /// <param name="defaultSchema"></param>
+        /// <returns></returns>
+        protected virtual SqlString BuildCreateTableNameSqlString(SchemaTable table, string defaultSchema)
+        {
+            if (table.IsTemporary)
+            {
+                SqlStringBuilder builder = new SqlStringBuilder();
+                builder.Add(new DbObjectName(this, GetTableNameSql(table)));
+                return builder.ToSqlString();
+            }
+
+            return table.BuildNameSqlString(this, defaultSchema);
         }
 
         /// <summary>

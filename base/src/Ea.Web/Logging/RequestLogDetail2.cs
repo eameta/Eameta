@@ -82,8 +82,8 @@ namespace Ea.Web.Logging
                 .AddParameter(SqlLogList.PARAM_TRACE, traceId)
                 .SetContent("SQL日志");
             toDmHyperlink.SetTarget(AnchorTarget.Blank)
-                .AddParameter(DmLogList.PARAM_TRACE, traceId)
-                .SetContent("数据操作日志");
+                .AddParameter(AuditList.PARAM_TRACE, traceId)
+                .SetContent("审核日志");
         }
 
         /// <summary>
@@ -161,8 +161,8 @@ namespace Ea.Web.Logging
             cellPanel.CreateFormTitle("SQL日志");
             cellPanel.CreateFormContent(toSqlHyperlink = HtmlA.Create<SqlLogList>(RunningContext));
 
-            cellPanel.CreateFormTitle("数据操作日志");
-            cellPanel.CreateFormContent(toDmHyperlink = HtmlA.Create<DmLogList>(RunningContext));
+            cellPanel.CreateFormTitle("审核日志");
+            cellPanel.CreateFormContent(toDmHyperlink = HtmlA.Create<AuditList>(RunningContext));
 
             cellPanel.CreateFormTitle("路径");
             cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, RequestPersistence.FIELD_PATH))

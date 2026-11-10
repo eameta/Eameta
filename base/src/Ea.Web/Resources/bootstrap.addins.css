@@ -107,6 +107,10 @@ a:hover {
 .badge {
     --bs-badge-font-weight: 500;
 }
+/* 徽标小*/
+.badge-sm {
+    --bs-badge-padding-x: 0.35em;
+}
 
 /* 风格 */
 :root {

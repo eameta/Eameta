@@ -1503,6 +1503,9 @@
   <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_SourceDateTimeBfieldName" xml:space="preserve">
     <value>Base Date Field</value>
   </data>
+  <data name="Property_Ea_Data_Computing_Extreme_ExtremumItem_Filling" xml:space="preserve">
+    <value>Supplement Filling</value>
+  </data>
   <data name="Property_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing_Points" xml:space="preserve">
     <value>Feature Collection Points</value>
   </data>
@@ -1953,6 +1956,12 @@
   <data name="Property_Ea_Data_Importable_ImportPlan_Operation" xml:space="preserve">
     <value>Operation</value>
   </data>
+  <data name="Property_Ea_Data_Importable_ImportPlan_TargetEntityName" xml:space="preserve">
+    <value>Target Table</value>
+  </data>
+  <data name="Property_Ea_Data_Importable_ImportPlan_Parameters" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
   <data name="Property_Ea_Data_Importable_ImportPlan_PieceSize" xml:space="preserve">
     <value>Rows per Batch</value>
   </data>
@@ -1988,6 +1997,9 @@
   </data>
   <data name="Property_Ea_Data_Importable_ImportPlan_SkipCondition" xml:space="preserve">
     <value>Skip Condition</value>
+  </data>
+  <data name="Property_Ea_Data_Importable_ImportPlan_Source" xml:space="preserve">
+    <value>Source Columns</value>
   </data>
   <data name="Property_Ea_Data_Importable_ImportPlanSourceItem_Name" xml:space="preserve">
     <value>Column Name</value>
@@ -3599,6 +3611,15 @@ Checks whether the current user has execution permission for the specified opera
   <data name="Type_Ea_Data_Importable_ImportPlan" xml:space="preserve">
     <value>Data Import Template</value>
   </data>
+  <data name="Type_Ea_Data_Importable_ImportPlanParameterItem" xml:space="preserve">
+    <value>Parameter Item</value>
+  </data>
+  <data name="Type_Ea_Data_Importable_ImportPlanSourceItem" xml:space="preserve">
+    <value>Source Column</value>
+  </data>
+  <data name="Type_Ea_Data_Importable_ImportPlanSourceItemToBfield" xml:space="preserve">
+    <value>Field Filling Item</value>
+  </data>
   <data name="Type_Ea_Data_Inner_AutoNumberBfieldInnercomputing" xml:space="preserve">
     <value>Auto Numbering Computation</value>
   </data>
@@ -4677,5 +4698,140 @@ A table points at an entity (Entity) through EntityName, and table fields corres
   </data>
   <data name="Property_Ea_AI_AiChatActivity_UserFiles_Schema" xml:space="preserve">
     <value>User files: the files resolved at runtime are submitted as file content parts of the user message (images use image parts, others use file parts)</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Quarter" xml:space="preserve">
+    <value>Quarter</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_DigestPeriod" xml:space="preserve">
+    <value>Digest period</value>
+  </data>
+  <data name="Enum_Ea_Confluences_Digestive_DigestSectionStatus_Initial" xml:space="preserve">
+    <value>Initial</value>
+  </data>
+  <data name="Enum_Ea_Confluences_Digestive_DigestSectionStatus_Dirty" xml:space="preserve">
+    <value>Dirty</value>
+  </data>
+  <data name="Enum_Ea_Confluences_Digestive_DigestSectionStatus_Valid" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="Type_Ea_Confluences_Confluence" xml:space="preserve">
+    <value>Confluence</value>
+  </data>
+  <data name="Type_Ea_Confluences_Digestive_DigestSectionBentitySpec" xml:space="preserve">
+    <value>Digest Section</value>
+  </data>
+  <data name="Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_EntityNameBfield" xml:space="preserve">
+    <value>Digest Table</value>
+  </data>
+  <data name="Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StartingTimeBfield" xml:space="preserve">
+    <value>Section Start Time</value>
+  </data>
+  <data name="Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StatusBfield" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_PermitNoFixedItem" xml:space="preserve">
+    <value>Permit no fixed item</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_Condition" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_DigestStandardTimeFieldName" xml:space="preserve">
+    <value>Digest standard time field</value>
+  </data>
+  <data name="Property_Ea_Confluences_Filling_ConfluenceFillingItem_ConfluentSourceId" xml:space="preserve">
+    <value>Confluent source</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_TargetEntityName" xml:space="preserve">
+    <value>Target entity</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_EntityName" xml:space="preserve">
+    <value>Source entity</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_Orders" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_Comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_UpdateExistOnly" xml:space="preserve">
+    <value>Update existing only</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Type_Ea_Confluences_Filling_ConfluenceFillingItem" xml:space="preserve">
+    <value>Confluence Filling</value>
+  </data>
+  <data name="Property_Ea_Confluences_Confluence_IgnoreMarginDateTime" xml:space="preserve">
+    <value>Ignore marginal time</value>
+  </data>
+  <data name="Type_Ea_Confluences_ConfluentSource" xml:space="preserve">
+    <value>Confluent Source</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Week" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="Property_Ea_Confluences_ConfluentSource_Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Enum_Ea_Confluences_DigestPeriod_Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_BfieldToBfield_SourceBfieldName" xml:space="preserve">
+    <value>Source bfield</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_BfieldToBfield_IsMergeReference" xml:space="preserve">
+    <value>Merge reference</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_BfieldToBfield_TargetBfieldName" xml:space="preserve">
+    <value>Target bfield</value>
+  </data>
+  <data name="Type_Ea_Confluences_Conversions_BfieldToBfield" xml:space="preserve">
+    <value>Bfield to Bfield</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_AbstractConfluentConversion_TargetBfieldName" xml:space="preserve">
+    <value>Target Field</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_AbstractConfluentConversion_IsMergeReference" xml:space="preserve">
+    <value>Merge Reference</value>
+  </data>
+  <data name="Type_Ea_Confluences_Conversions_ExpressionToBfield" xml:space="preserve">
+    <value>Expression to Bfield</value>
+  </data>
+  <data name="Type_Ea_Confluences_Conversions_ConvergingToBfield" xml:space="preserve">
+    <value>Converging to Bfield</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ExpressionToBfield_Converging" xml:space="preserve">
+    <value>Converging</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Sum" xml:space="preserve">
+    <value>Sum</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Avg" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Enum_Ea_Confluences_ConvergingType_Count" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceExpression" xml:space="preserve">
+    <value>Aggregate expression</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceFieldName" xml:space="preserve">
+    <value>Aggregate field</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ConvergingToBfield_ConvergingType" xml:space="preserve">
+    <value>Aggregate type</value>
+  </data>
+  <data name="Property_Ea_Confluences_Conversions_ExpressionToBfield_Expression" xml:space="preserve">
+    <value>Expression</value>
   </data>
 </root>

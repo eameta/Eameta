@@ -91,7 +91,7 @@ namespace Ea.Individual
         /// 用户字段
         /// </summary>
         [XmlIgnore]
-        [BiciteBfieldDescription(UserEntityTag.NAME, DeletingMode = CiteDeletingMode.Cascading)]
+        [BiciteBfieldDescription(UserEntityTag.NAME, DeletingMode = CiteDeletingMode.Cascading, IsEmptiable = true)]
         public BiciteBfield UserBfield
         {
             get { return userBfield; }

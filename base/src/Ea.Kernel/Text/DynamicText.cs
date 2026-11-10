@@ -14,12 +14,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace Ea.Text;
 
 /// <summary>
-/// 动态文本，支持表达式估值
+/// 动态文本，支持表达式估值和 foreach 重复片段
 /// </summary>
 public sealed class DynamicText : IEnumerable<DynamicTextSegment>
 {
@@ -31,28 +30,56 @@ public sealed class DynamicText : IEnumerable<DynamicTextSegment>
     /// <param name="text"></param>
     public DynamicText(string text)
     {
+        ParseText(text, 0, text?.Length ?? 0, segments);
+    }
+
+    /// <summary>
+    /// 由已解析的片段创建动态文本（用于嵌套片段）
+    /// </summary>
+    /// <param name="items"></param>
+    private DynamicText(List<DynamicTextSegment> items)
+    {
+        if (items != null)
+        {
+            segments.AddRange(items);
+        }
+    }
+
+    #region 解析
+
+    /// <summary>
+    /// 解析指定范围内的文本
+    /// </summary>
+    /// <param name="text">完整文本</param>
+    /// <param name="start">起始位置</param>
+    /// <param name="end">结束位置（不含）</param>
+    /// <param name="output">解析结果</param>
+    private static void ParseText(string text, int start, int end, List<DynamicTextSegment> output)
+    {
+        ArgumentValidation.CheckNull(nameof(output), output);
+
         if (string.IsNullOrEmpty(text))
         {
-            segments.Add(new DynamicTextPlainSegment(text));
+            output.Add(new DynamicTextPlainSegment(text));
             return;
         }
 
-        var plainBuffer = new StringBuilder();
-        int i = 0;
-        while (i < text.Length)
+        StringBuilder plainBuffer = new StringBuilder();
+        int i = start;
+        while (i < end)
         {
             // 检查是否是转义序列
-            if (text[i] == '\\' && i + 1 < text.Length)
+            if (text[i] == '\\' && i + 1 < end)
             {
                 char next = text[i + 1];
-                if (next == '<' && i + 2 < text.Length && text[i + 2] == '%')
+                if (next == '<' && i + 2 < end && text[i + 2] == '%')
                 {
                     // 处理 \<%
                     plainBuffer.Append("<%");
                     i += 3; // 跳过 \, <, %
                     continue;
                 }
-                else if (next == '%' && i + 2 < text.Length && text[i + 2] == '>')
+                else if (next == '%' && i + 2 < end && text[i + 2] == '>')
                 {
                     // 处理 \%>
                     plainBuffer.Append("%>");
@@ -63,27 +90,56 @@ public sealed class DynamicText : IEnumerable<DynamicTextSegment>
             }
 
             // 检查是否是动态块开始
-            if (i + 1 < text.Length && text[i] == '<' && text[i + 1] == '%')
+            if (i + 1 < end && text[i] == '<' && text[i + 1] == '%')
             {
-                // 先 flush plain buffer
-                if (plainBuffer.Length > 0)
+                int tagEnd = text.IndexOf("%>", i + 2, StringComparison.Ordinal);
+                if (tagEnd < 0 || tagEnd >= end)
                 {
-                    segments.Add(new DynamicTextPlainSegment(plainBuffer.ToString()));
-                    plainBuffer.Clear();
-                }
-
-                // 寻找结束 %>
-                int endIndex = text.IndexOf("%>", i + 2);
-                if (endIndex == -1)
-                {
-                    // 未闭合，视为普通文本（或抛异常）
-                    plainBuffer.Append(text.Substring(i));
+                    // 范围内未闭合，视为普通文本
+                    plainBuffer.Append(text.Substring(i, end - i));
+                    i = end;
                     break;
                 }
 
-                string expr = text.Substring(i + 2, endIndex - (i + 2));
-                segments.Add(new DynamicTextExpressionSegment(expr));
-                i = endIndex + 2;
+                string rawTag = text.Substring(i + 2, tagEnd - (i + 2));
+                string tag = rawTag.Trim();
+                DynamicTextControlKind kind = DynamicTextControlTag.GetKind(tag);
+                if (kind != DynamicTextControlKind.None)
+                {
+                    // 控制标签
+                    FlushPlain(plainBuffer, output);
+
+                    if (kind != DynamicTextControlKind.Foreach)
+                    {
+                        DynamicTextControlTag.ValidateTag(tag, kind);
+                        throw new FormatStringException($"意外的控制标签：<%{tag}%>。");
+                    }
+
+                    DynamicTextRepeatHeader header = DynamicTextRepeatHeader.Parse(tag);
+                    int bodyStart = tagEnd + 2;
+                    DynamicTextControlTag.FindRepeatBounds(text, bodyStart, end, tag, out int elseStart, out int elseEnd, out int closeStart, out int closeEnd);
+
+                    List<DynamicTextSegment> bodySegments = new List<DynamicTextSegment>();
+                    ParseText(text, bodyStart, elseStart >= 0 ? elseStart : closeStart, bodySegments);
+                    DynamicText body = new DynamicText(bodySegments);
+
+                    DynamicText emptyBody = null;
+                    if (elseStart >= 0)
+                    {
+                        List<DynamicTextSegment> emptySegments = new List<DynamicTextSegment>();
+                        ParseText(text, elseEnd, closeStart, emptySegments);
+                        emptyBody = new DynamicText(emptySegments);
+                    }
+
+                    output.Add(new DynamicTextRepeatSegment(header.Expression, header.ItemName, header.TableName, header.Separator, body, emptyBody));
+                    i = closeEnd;
+                    continue;
+                }
+
+                // 表达式
+                FlushPlain(plainBuffer, output);
+                output.Add(new DynamicTextExpressionSegment(rawTag));
+                i = tagEnd + 2;
                 continue;
             }
 
@@ -92,12 +148,24 @@ public sealed class DynamicText : IEnumerable<DynamicTextSegment>
             i++;
         }
 
-        // flush remaining
-        if (plainBuffer.Length > 0)
+        FlushPlain(plainBuffer, output);
+    }
+
+    /// <summary>
+    /// 将普通文本缓冲区写出为片段
+    /// </summary>
+    /// <param name="buffer"></param>
+    /// <param name="output"></param>
+    private static void FlushPlain(StringBuilder buffer, List<DynamicTextSegment> output)
+    {
+        if (buffer.Length > 0)
         {
-            segments.Add(new DynamicTextPlainSegment(plainBuffer.ToString()));
+            output.Add(new DynamicTextPlainSegment(buffer.ToString()));
+            buffer.Clear();
         }
     }
+
+    #endregion
 
     /// <summary>
     /// 
@@ -149,11 +217,23 @@ public sealed class DynamicText : IEnumerable<DynamicTextSegment>
     private void EvaluateToImpl(IRunningContext runningContext, ExpressionContext expressionContext, Encoding encoding, Stream output)
     {
         using StreamWriter writer = new StreamWriter(output, encoding, bufferSize: 4096, leaveOpen: true);
-        foreach (DynamicTextSegment segment in this)
+        InternalEvaluateTo(runningContext, expressionContext, writer);
+        writer.Flush();
+    }
+
+    /// <summary>
+    /// 估值并写入指定的文本写入器（供嵌套片段复用）
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="expressionContext"></param>
+    /// <param name="writer"></param>
+    internal void InternalEvaluateTo(IRunningContext runningContext, ExpressionContext expressionContext, StreamWriter writer)
+    {
+        ArgumentValidation.CheckNull(nameof(writer), writer);
+        foreach (DynamicTextSegment segment in segments)
         {
             segment.InternalEvaluate(runningContext, expressionContext, writer);
         }
-        writer.Flush();
     }
 
     /// <summary>

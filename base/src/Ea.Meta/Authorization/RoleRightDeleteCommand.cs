@@ -43,6 +43,20 @@ namespace Ea.Authorization
                 .Add(specification.RoleBfield.EntityBicite.BuildEq(roleKey))
                 .Delete();
             Service<IRightService>().RefreshRoleRight(roleKey);
+
+            try
+            {
+                Ea.Logging.AuditEntry entry = Ea.Logging.AuditEntry.ForData(
+                    new DataKey(specification.Bentity.Entity.Sn, Comb.Empty), Ea.Logging.AuditAction.PermissionChange, null, 1,
+                    $"RoleKey={roleKey}");
+                entry.Category = Ea.Logging.AuditCategory.Permission;
+                entry.Client = Ea.Logging.AuditClient.Web;
+                Log.GetLogger(typeof(RoleRightDeleteCommand)).Audit(entry);
+            }
+            catch
+            {
+                // 审核日志写入失败不影响权限删除
+            }
         }
     }
 }

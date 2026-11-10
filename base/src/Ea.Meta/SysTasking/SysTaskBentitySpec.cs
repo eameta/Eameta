@@ -26,7 +26,7 @@ namespace Ea.SysTasking
     /// <summary>
     /// 系统任务表规格
     /// </summary>
-    [DmLogIgnoreAttribute]
+    [AuditIgnoreAttribute]
     [BentityDescription(TokenBfield = nameof(CommentBfieldName))]
     [MetaModelRequires(typeof(Bentity))]
     [XmlSerializable]

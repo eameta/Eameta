@@ -4928,6 +4928,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 补充装填 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Computing_Extreme_ExtremumItem_Filling {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Computing_Extreme_ExtremumItem_Filling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 特征采集点 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing_Points {
@@ -5998,6 +6007,24 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 目标表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Importable_ImportPlan_TargetEntityName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Importable_ImportPlan_TargetEntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 参数项 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Importable_ImportPlan_Parameters {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Importable_ImportPlan_Parameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 每批导入数 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_Importable_ImportPlan_PieceSize {
@@ -6021,6 +6048,15 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_Importable_ImportPlan_SkipCondition {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_Importable_ImportPlan_SkipCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源列 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Importable_ImportPlan_Source {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Importable_ImportPlan_Source", resourceCulture);
             }
         }
         
@@ -10954,6 +10990,33 @@ namespace Ea.Properties {
         internal static string Type_Ea_Data_Importable_ImportPlan {
             get {
                 return ResourceManager.GetString("Type_Ea_Data_Importable_ImportPlan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 参数项 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Importable_ImportPlanParameterItem {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Importable_ImportPlanParameterItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源列 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Importable_ImportPlanSourceItem {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Importable_ImportPlanSourceItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字段装填项 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Importable_ImportPlanSourceItemToBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Importable_ImportPlanSourceItemToBfield", resourceCulture);
             }
         }
         

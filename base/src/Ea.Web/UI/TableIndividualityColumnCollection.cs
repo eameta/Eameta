@@ -40,13 +40,64 @@ public sealed class TableIndividualityColumnCollection: IEnumerable<TableIndivid
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="designId"></param>
+    /// <returns></returns>
+    public bool Contains(Comb designId)
+    {
+        return dictionary.ContainsKey(designId);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="column"></param>
     public void Add(TableIndividualityColumn column)
     {
         ArgumentValidation.CheckNull(nameof(column), column);
         ArgumentValidation.CheckEmpty($"{nameof(column)}.{nameof(column.DesignId)}", column.DesignId);
+
+        // 旧数据可能包含重复项，重建时以最后一条为准，但保持原有位置
+        if (dictionary.TryGetValue(column.DesignId, out TableIndividualityColumn existed))
+        {
+            dictionary[column.DesignId] = column;
+            int index = list.IndexOf(existed);
+            if (index >= 0)
+            {
+                list[index] = column;
+            }
+            else
+            {
+                list.Add(column);
+            }
+            return;
+        }
+
         dictionary.Add(column.DesignId, column);
         list.Add(column);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void Clear()
+    {
+        dictionary.Clear();
+        list.Clear();
+    }
+
+    /// <summary>
+    /// 按指定顺序重建集合
+    /// </summary>
+    /// <param name="columns"></param>
+    public void Reset(IEnumerable<TableIndividualityColumn> columns)
+    {
+        ArgumentValidation.CheckNull(nameof(columns), columns);
+
+        Clear();
+        foreach (TableIndividualityColumn column in columns)
+        {
+            Add(column);
+        }
     }
 
     /// <summary>
@@ -78,7 +129,11 @@ public sealed class TableIndividualityColumnCollection: IEnumerable<TableIndivid
             return;
         }
 
-        list.MaxBy(c => c.Width).Width = 0;
+        TableIndividualityColumn maxWidthColumn = list.MaxBy(c => c.Width);
+        if (maxWidthColumn != null)
+        {
+            maxWidthColumn.Width = 0;
+        }
     }
 
     /// <summary>

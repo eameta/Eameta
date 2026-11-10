@@ -84,6 +84,32 @@ namespace Ea.Authorization
             }
 
             Release(runningContext, data);
+
+            try
+            {
+                Ea.Logging.AuditAction auditAction;
+                switch (data.Status)
+                {
+                    case DataStatus.New:
+                        auditAction = Ea.Logging.AuditAction.Create;
+                        break;
+                    case DataStatus.Deleting:
+                        auditAction = Ea.Logging.AuditAction.Delete;
+                        break;
+                    default:
+                        auditAction = Ea.Logging.AuditAction.Update;
+                        break;
+                }
+                Ea.Logging.AuditEntry entry = Ea.Logging.AuditEntry.ForData(data.DataKey, auditAction, data.Status, 1,
+                    $"UserRole={data.DataKey}");
+                entry.Category = Ea.Logging.AuditCategory.Permission;
+                entry.Client = Ea.Logging.AuditClient.Web;
+                Log.GetLogger(typeof(AbstractUserRoleUserAlterTrigger)).Audit(entry);
+            }
+            catch
+            {
+                // 审核日志写入失败不影响用户角色变更
+            }
         }
 
         /// <summary>

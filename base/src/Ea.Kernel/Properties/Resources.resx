@@ -1369,6 +1369,27 @@
   <data name="Enum_Ea_Data_DataStatus_New" xml:space="preserve">
     <value>新增</value>
   </data>
+  <data name="Enum_Ea_Logging_AuditAction_Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Update" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Print" xml:space="preserve">
+    <value>打印</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
   <data name="Enum_Ea_UsualText_Action" xml:space="preserve">
     <value>动作</value>
   </data>
@@ -1906,14 +1927,17 @@
   <data name="Property_Ea_Logging_AbstractLogFiltercondition_Start" xml:space="preserve">
     <value>起始时间</value>
   </data>
-  <data name="Property_Ea_Logging_DmFiltercondition_DataId" xml:space="preserve">
+  <data name="Property_Ea_Logging_AuditFiltercondition_DataId" xml:space="preserve">
     <value>数据ID</value>
   </data>
-  <data name="Property_Ea_Logging_DmFiltercondition_DataStatus" xml:space="preserve">
+  <data name="Property_Ea_Logging_AuditFiltercondition_DataStatus" xml:space="preserve">
     <value>数据状态</value>
   </data>
-  <data name="Property_Ea_Logging_DmFiltercondition_EntitySn" xml:space="preserve">
+  <data name="Property_Ea_Logging_AuditFiltercondition_EntitySn" xml:space="preserve">
     <value>表</value>
+  </data>
+  <data name="Property_Ea_Logging_AuditFiltercondition_Action" xml:space="preserve">
+    <value>操作</value>
   </data>
   <data name="Enum_Ea_Expressive_FunctionCategory_Converge" xml:space="preserve">
     <value>聚合</value>
@@ -2330,6 +2354,12 @@ AES加密
   <data name="Enum_Ea_UsualText_ProcessStartTime" xml:space="preserve">
     <value>进程开始时间</value>
   </data>
+  <data name="Enum_Ea_UsualText_DigestStartingTime" xml:space="preserve">
+    <value>摘要开始</value>
+  </data>
+  <data name="Enum_Ea_UsualText_DigestEndingTime" xml:space="preserve">
+    <value>摘要结束</value>
+  </data>
   <data name="Property_Ea_Authentication_AuthenticationProperties_DiagnosisAccessCode" xml:space="preserve">
     <value>诊断码</value>
   </data>
@@ -2583,7 +2613,7 @@ AES加密
     <value>更多</value>
   </data>
   <data name="Enum_Ea_UsualText_ResetCondition" xml:space="preserve">
-    <value>重置条件</value>
+    <value>重置</value>
   </data>
   <data name="Type_Ea_KernelConfiguration" xml:space="preserve">
     <value>内核配置</value>
@@ -4074,5 +4104,80 @@ Brotli压缩。
   </data>
   <data name="Enum_Ea_UsualText_Normal" xml:space="preserve">
     <value>普通</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditCategory_Data" xml:space="preserve">
+    <value>数据</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditCategory_Login" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditCategory_Logout" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditCategory_AiCall" xml:space="preserve">
+    <value>AI调用</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditCategory_ApiCall" xml:space="preserve">
+    <value>接口调用</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditCategory_Permission" xml:space="preserve">
+    <value>权限</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditCategory_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditResult_Success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditResult_Failure" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditResult_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditClient_Web" xml:space="preserve">
+    <value>网页</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditClient_OAuth" xml:space="preserve">
+    <value>OAuth</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditClient_Mcp" xml:space="preserve">
+    <value>MCP</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditClient_Job" xml:space="preserve">
+    <value>后台任务</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditClient_Api" xml:space="preserve">
+    <value>接口</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditClient_Other" xml:space="preserve">
+    <value>其它</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Login" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Logout" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_AiCall" xml:space="preserve">
+    <value>AI调用</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_ApiCall" xml:space="preserve">
+    <value>接口调用</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Query" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_PermissionChange" xml:space="preserve">
+    <value>权限变更</value>
+  </data>
+  <data name="Property_Ea_Logging_AuditFiltercondition_Category" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="Property_Ea_Logging_AuditFiltercondition_Result" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="Property_Ea_Logging_AuditFiltercondition_Client" xml:space="preserve">
+    <value>客户端</value>
   </data>
 </root>

@@ -1886,11 +1886,11 @@ Finally, click the "Save" button.</value>
   <data name="Property_Ea_Web_UI_AbstractHtmlA_OffcanvasSize" xml:space="preserve">
     <value>Modal: Slide-out Window Size</value>
   </data>
-  <data name="Type_Ea_Web_Logging_DmLogDetail" xml:space="preserve">
-    <value>Data Change Log Details</value>
+  <data name="Type_Ea_Web_Logging_AuditDetail" xml:space="preserve">
+    <value>Audit Log Details</value>
   </data>
-  <data name="Type_Ea_Web_Logging_DmLogList" xml:space="preserve">
-    <value>Data Change Log Management</value>
+  <data name="Type_Ea_Web_Logging_AuditList" xml:space="preserve">
+    <value>Audit Log Management</value>
   </data>
   <data name="Type_Ea_Web_Logging_PerformanceLogDetail" xml:space="preserve">
     <value>Performance Log Details</value>
@@ -6874,5 +6874,23 @@ A presence belongs to a module and is located by its Key.</value>
   </data>
   <data name="Property_Ea_Web_UI_DashboardPanel_LockCoordinate" xml:space="preserve">
     <value>Lock Coordinate</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlA_PartialPageLevel" xml:space="preserve">
+    <value>Target: Page Level</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BadgeCssName_BadgeSm" xml:space="preserve">
+    <value>Badge (Small)</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableIndividuality_FrozenLeftColCount" xml:space="preserve">
+    <value>Left Frozen Cols</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableIndividuality_FrozenRightColCount" xml:space="preserve">
+    <value>Right Frozen Cols</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_TableIndividuality_Msg" xml:space="preserve">
+    <value>Left is candiating columns, Right is selected columns</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TableIndividuality" xml:space="preserve">
+    <value>Table Individuality</value>
   </data>
 </root>

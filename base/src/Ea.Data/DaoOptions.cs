@@ -30,16 +30,16 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="enableDmLog"></param>
-        public DaoOptions(bool enableDmLog)
+        /// <param name="enableAudit"></param>
+        public DaoOptions(bool enableAudit)
         {
-            EnableDmLog = enableDmLog;
+            EnableAudit = enableAudit;
         }
 
         /// <summary>
-        /// 启用数据操纵日志
+        /// 启用审核日志
         /// </summary>
-        public bool EnableDmLog
+        public bool EnableAudit
         {
             get;
         }

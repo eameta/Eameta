@@ -11,8 +11,10 @@
 
 using Ea.Dxl;
 using Ea.Json;
+using Ea.Logging;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -33,7 +35,42 @@ namespace Ea.Web.Dxl
         protected override Eqrs Process()
         {
             Eqls eqls = DeserializeInput<Eqls>();
-            return eqls.DoQuery(RunningContext);
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            try
+            {
+                Eqrs eqrs = eqls.DoQuery(RunningContext);
+                WriteApiAudit("Query", eqls.Count, stopwatch, null);
+                return eqrs;
+            }
+            catch (Exception ex)
+            {
+                WriteApiAudit("Query", eqls.Count, stopwatch, ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 写通用数据接口的审核日志
+        /// </summary>
+        /// <param name="api"></param>
+        /// <param name="count"></param>
+        /// <param name="stopwatch"></param>
+        /// <param name="error"></param>
+        private void WriteApiAudit(string api, int count, Stopwatch stopwatch, Exception error)
+        {
+            try
+            {
+                stopwatch.Stop();
+                string detail = $"Api={api}; Count={count}; DurationMs={stopwatch.ElapsedMilliseconds}; Error={(error == null ? String.Empty : error.Message)}";
+                Log.GetLogger(typeof(Query)).Audit(AuditEntry.ForEvent(AuditCategory.ApiCall,
+                    api == "Query" ? AuditAction.Query : AuditAction.ApiCall,
+                    error == null ? AuditResult.Success : AuditResult.Failure, AuditClient.Api, api,
+                    stopwatch.ElapsedMilliseconds, detail));
+            }
+            catch
+            {
+                // 审核日志写入失败不影响接口调用
+            }
         }
     }
 }

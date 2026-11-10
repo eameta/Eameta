@@ -360,6 +360,16 @@ if(document.readyState==='loading'){
 
             // 递归进行呈现处理，可以使用数据上下文
             string reloadPanelClientId = httpContext.Request.Query.NullableGetString(WebUtil.QUERY_PARAM_PPCI);
+
+            // 页面级局部刷新时，把页面标题放在响应首部（标题行 + 空行分隔，类似HTTP协议），供前端更新浏览器标题
+            // 已取消时（如已输出JSON动作）不再输出，避免破坏JSON响应
+            if (!string.IsNullOrEmpty(reloadPanelClientId)
+                && httpContext.Request.Query.NullableGetString(WebUtil.QUERY_PARAM_PAGE_LEVEL) == "1"
+                && !httpContext.IsCancellationRequested)
+            {
+                context.Response.Write(WebUtil.BuildPartialTitleLine(Title));
+            }
+
             using (StreamWriter sw = new StreamWriter(context.Response.Body, EncodingWithoutBom.Utf8, leaveOpen: true))
             using (HtmlWriter writer = new HtmlWriter(sw, reloadPanelClientId, Nonce))
             {

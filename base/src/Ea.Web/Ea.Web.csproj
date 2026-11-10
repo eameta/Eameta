@@ -1686,6 +1686,8 @@
     <None Remove="Resources\Ea.Data.Island.EdataFieldEvents.js" />
     <None Remove="Resources\Ea.Data.Island.ExpressionEvents.js" />
     <None Remove="Resources\Ea.Data.Island.ExpressionPool.js" />
+    <None Remove="Resources\Ea.Data.MetaEnumBfieldSelect.js" />
+    <None Remove="Resources\Ea.Data.MetaTextEnumBfieldSelect.js" />
     <None Remove="Resources\Ea.Data.MoneyBfieldInput.js" />
     <None Remove="Resources\Ea.Data.MultiBiciteBfieldInput.js" />
     <None Remove="Resources\Ea.Data.MultiSiciteBfieldInput.js" />
@@ -1705,6 +1707,8 @@
     <None Remove="Resources\Ea.UI.Switch.js" />
     <None Remove="Resources\Ea.UI.tableAdjustment.js" />
     <None Remove="Resources\Ea.UI.tableFrozen.js" />
+    <None Remove="Resources\Ea.UI.tableIndividuality.js" />
+    <None Remove="Resources\Ea.UI.mdiHead.js" />
     <None Remove="Resources\flatpickr.css" />
     <None Remove="Resources\flatpickr.js" />
     <None Remove="Resources\flatpickr.lang-zh.js" />
@@ -3606,11 +3610,14 @@
     <EmbeddedResource Include="Resources\Ea.ExpressionInsert.FunctionTab.js" />
     <EmbeddedResource Include="Resources\Ea.UI.tableFrozen.js" />
     <EmbeddedResource Include="Resources\Ea.UI.tableAdjustment.js" />
+    <EmbeddedResource Include="Resources\Ea.UI.tableIndividuality.js" />
     <EmbeddedResource Include="Resources\Ea.Data.Island.ExpressionPool.js" />
     <EmbeddedResource Include="Resources\Ea.Data.Island.EdataEvents.js" />
     <EmbeddedResource Include="Resources\Ea.Data.Island.ExpressionEvents.js" />
     <EmbeddedResource Include="Resources\Ea.Data.Island.EdataFieldEvents.js" />
     <EmbeddedResource Include="Resources\Ea.Data.IntCiteBfieldSelect.js" />
+    <EmbeddedResource Include="Resources\Ea.Data.MetaEnumBfieldSelect.js" />
+    <EmbeddedResource Include="Resources\Ea.Data.MetaTextEnumBfieldSelect.js" />
     <EmbeddedResource Include="Resources\Ea.Data.DynamicTableFieldBfieldInputColumn.js" />
     <EmbeddedResource Include="Resources\Ea.Data.DynamicTableBfieldColumn.js" />
     <EmbeddedResource Include="Resources\Ea.Data.EdataChoiceCollector.js" />
@@ -3633,6 +3640,7 @@
     <EmbeddedResource Include="Resources\Ea.Data.TextBfieldInput.js" />
     <EmbeddedResource Include="Resources\Ea.PageLoading.js" />
     <EmbeddedResource Include="Resources\Ea.UI.bpButton.js" />
+    <EmbeddedResource Include="Resources\Ea.UI.mdiHead.js" />
     <EmbeddedResource Include="Resources\flatpickr.css" />
     <EmbeddedResource Include="Resources\flatpickr.js" />
     <EmbeddedResource Include="Resources\flatpickr.lang-zh.js" />

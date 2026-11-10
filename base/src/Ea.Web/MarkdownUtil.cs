@@ -73,9 +73,10 @@ public static class MarkdownUtil
     /// <param name="local">强制使用本地地址</param>
     /// <param name="writer"></param>
     /// <param name="storableMarkdown"></param>
-    public static void HtmlRender(IRunningContext runningContext, HttpRequest request, bool local, TextWriter writer, string storableMarkdown)
+    /// <param name="withIsland">是否在内部地址上附加数据岛标识（仅编辑时需要，查看场合不应附加）</param>
+    public static void HtmlRender(IRunningContext runningContext, HttpRequest request, bool local, TextWriter writer, string storableMarkdown, bool withIsland = false)
     {
-        string renderable = new MarkdownProcessor(runningContext, request, local).StorableToRenderable(storableMarkdown);
+        string renderable = new MarkdownProcessor(runningContext, request, local, withIsland).StorableToRenderable(storableMarkdown);
         MarkdownDocument markdownDocument = Markdown.Parse(renderable, Pipeline);
         CreateHtmlRenderer(writer).Render(markdownDocument);
     }

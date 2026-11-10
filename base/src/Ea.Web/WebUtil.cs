@@ -33,6 +33,16 @@ namespace Ea.Web
         public const string QUERY_PARAM_PPCI = "_ppci_";
 
         /// <summary>
+        /// 常用参数 - 页面级局部刷新标记（值为1时表示本次局部刷新按页面级处理，即更新浏览器地址和标题）
+        /// </summary>
+        public const string QUERY_PARAM_PAGE_LEVEL = "_ppl_";
+
+        /// <summary>
+        /// 页面级局部刷新响应中标题区的标记前缀
+        /// </summary>
+        public const string PARTIAL_TITLE_PREFIX = "EA-TITLE:";
+
+        /// <summary>
         /// 常用参数 - 用于内嵌script和style的nonce值
         /// </summary>
         public const string QUERY_PARAM_NONCE = "_noncea_";
@@ -62,6 +72,11 @@ namespace Ea.Web
         /// 
         /// </summary>
         public const string ATTRIBUTE_EA_FOCUS = "ea-focus";
+
+        /// <summary>
+        /// 目标为页面级（局部刷新后同步更新浏览器地址和标题）
+        /// </summary>
+        public const string ATTRIBUTE_EA_PAGE_LEVEL = "ea-page-level";
 
         /// <summary>
         /// 空白透明图片
@@ -248,6 +263,28 @@ namespace Ea.Web
                 results[i] = (srcTitle[0], srcTitle[1]);
             }
             return results;
+        }
+
+        /// <summary>
+        /// 组装页面级局部刷新响应首部的标题区（标题行 + 空行 + 正文，类似HTTP协议的头与正文分隔），返回null表示无需输出
+        /// </summary>
+        /// <param name="title">页面标题</param>
+        /// <returns>标题区文本，无标题时为null</returns>
+        public static string BuildPartialTitleLine(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                return null;
+            }
+
+            // 标题区必须以单行呈现，所以把标题中可能存在的换行替换为空格
+            string line = title.Replace(Formatter.CR_CHAR, ' ').Replace(Formatter.LF_CHAR, ' ').Trim();
+            if (line.Length == 0)
+            {
+                return null;
+            }
+
+            return string.Concat(PARTIAL_TITLE_PREFIX, line, "\n\n");
         }
     }
 }

@@ -40,22 +40,35 @@ namespace Ea.Data
         {
             using (IRunningContext runningContext = Kernel.CreateRunningContext(nameof(EntityPollingJobExecutor)))
             {
+                // 服务未启动（例如元数据设计态重启中）时跳过本轮，避免后台线程持锁启动服务
+                IEntityService entityService = runningContext.TryService<IEntityService>();
+                if (entityService == null)
+                {
+                    return;
+                }
+
                 // 先执行唯一索引
-                EntityConfigurator entityConfigurator = runningContext.Service<IEntityService>().Configurator;
+                EntityConfigurator entityConfigurator = entityService.Configurator;
                 if (entityConfigurator.ExecuteOneSchemaUniqueAddition(runningContext, null))
                 {
                     // 还有未执行
                     return;
                 }
 
+                EntityIndexService entityIndexService = runningContext.TryService<IEntityIndexService>() as EntityIndexService;
+                if (entityIndexService == null)
+                {
+                    return;
+                }
+
                 // 继续执行普通索引
-                if (((EntityIndexService)runningContext.Service<IEntityIndexService>()).TryPopUnchecked(out EntityIndex entityIndex))
+                if (entityIndexService.TryPopUnchecked(out EntityIndex entityIndex))
                 {
                     entityIndex.EnsureBuild(runningContext);
                 }
 
                 // 清理索引
-                if (((EntityIndexService)runningContext.Service<IEntityIndexService>()).TryPopUncheckedEntity(out string entityName))
+                if (entityIndexService.TryPopUncheckedEntity(out string entityName))
                 {
                     EntityIndex.EnsureClear(runningContext, entityName);
                 }

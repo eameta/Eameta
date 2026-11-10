@@ -24,7 +24,7 @@ namespace Ea.Batch;
 /// <summary>
 /// 批处理规格描述
 /// </summary>
-[DmLogIgnoreAttribute]
+[AuditIgnoreAttribute]
 [BentityDescription(TokenBfield = nameof(CommentBfieldName))]
 [MetaModelRequires(typeof(Bentity))]
 [XmlSerializable]

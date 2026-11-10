@@ -131,7 +131,7 @@ namespace Ea.Web
             }
             catch(Exception ex)
             {
-                // 捕获所有未处理的致命异常（如 LiteDB 文件被占用、配置完全无法加载等）
+                // 捕获所有未处理的致命异常（如缓存数据库文件被占用、配置完全无法加载等）
                 Console.WriteLine($"[FATAL] 应用程序启动失败: {ex}");
 
                 // 强制退出，防止后台线程或僵尸进程残留

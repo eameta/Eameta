@@ -57,6 +57,10 @@
     border-radius: var(--bs-border-radius);
     padding-left: 1rem;
 }
+/* 没有标签的内容格 */
+.form-group .col-form-nolabel {
+    padding-left: 1rem;
+}
 /* 必填 */
     .form-group .col-form-label.required > span {
         background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='9' height='9' fill='none' stroke='rgb(255,30,0)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E    %3Cpath d='M16 2 L20 12 30 12 22 19 25 30 16 23 7 30 10 19 2 12 12 12 Z'%3E%3C/path%3E%3C/svg%3E");

@@ -211,9 +211,9 @@ namespace Ea.Web.UI
             writer.RenderBeginTag(HtmlTag.Div);
             try
             {
-                RenderLabel(writer);
+                bool labelRendered = RenderLabel(writer);
 
-                writer.AddAttribute(HtmlAttribute.Class, "col-sm");
+                writer.AddAttribute(HtmlAttribute.Class, labelRendered ? "col-sm" : "col-sm col-form-nolabel");
                 writer.RenderBeginTag(HtmlTag.Div);
 
                 try
@@ -267,11 +267,12 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         /// <param name="writer"></param>
-        private void RenderLabel(HtmlWriter writer)
+        /// <returns>是否呈现</returns>
+        private bool RenderLabel(HtmlWriter writer)
         {
             if (LabelIsHidden)
             {
-                return;
+                return false;
             }
 
             string cssName;
@@ -316,6 +317,8 @@ namespace Ea.Web.UI
                 // </label>
                 writer.RenderEndTag();
             }
+
+            return true;
         }
 
         /// <summary>

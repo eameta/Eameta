@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading;
 using Ea.Concurrent;
 using Ea.Logging;
 using Ea.Properties;
@@ -40,26 +41,75 @@ namespace Ea
             public readonly static ActivitySource Ea = new ActivitySource(nameof(Ea));
         }
 
-        #endregion
+        /// <summary>
+        /// 活动监听器（进程级注册，静态持有，避免被垃圾回收后采集静默失效）
+        /// </summary>
+        private static readonly ActivityListener activityListener = CreateActivityListener();
+
+        /// <summary>
+        /// 显式静态构造函数：保证首次访问任意静态成员前已完成监听器注册
+        /// </summary>
+        static Log()
+        {
+            GC.KeepAlive(activityListener);
+        }
+
+        /// <summary>
+        /// 确保活动监听器已注册（采集器首次 Start 前调用，避免静态初始化时序问题）
+        /// </summary>
+        internal static void EnsureActivityListener()
+        {
+            GC.KeepAlive(activityListener);
+        }
 
         /// <summary>
         /// 
+        /// </summary>
+        private static ActivityListener CreateActivityListener()
+        {
+            ActivityListener listener = new ActivityListener()
+            {
+                ShouldListenTo = source => source.Name == nameof(Ea),
+                Sample = (ref ActivityCreationOptions<ActivityContext> options) => ActivitySamplingResult.AllDataAndRecorded,
+                SampleUsingParentId = (ref ActivityCreationOptions<string> options) => ActivitySamplingResult.AllDataAndRecorded
+            };
+            ActivitySource.AddActivityListener(listener);
+            return listener;
+        }
+
+        /// <summary>
+        /// 活动采集是否已启用
+        /// </summary>
+        public static bool IsActivityEnabled
+        {
+            get { return Sources.Ea.HasListeners(); }
+        }
+
+        private static int activityDisabledReported;
+
+        /// <summary>
+        /// 报告一次活动采集未启用（避免每次 Start 都抛异常或刷日志）
+        /// </summary>
+        internal static void ReportActivityDisabled()
+        {
+            if (Interlocked.Exchange(ref activityDisabledReported, 1) == 0)
+            {
+                SetAppenderError(new InvalidOperationException(
+                    "Activity 采集未启用：未找到 Ea ActivitySource 的监听器，性能日志将不会记录。"));
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 批量写入当前跟踪的耗时记录（与 Start、Stop 配合使用）
         /// </summary>
         /// <param name="logger"></param>
         /// <param name="eventName"></param>
         public static void Timeconsuming(ILogger logger, string eventName)
         {
-            var activity = Activity.Current;
-            if (activity == null) return;
-
-            string traceId = activity.TraceId.ToHexString();
-            string spanId = activity.SpanId.ToHexString();
-            string parentSpanId = activity.ParentSpanId.ToHexString();
-            string operationName = activity.DisplayName;
-            DateTime startTime = activity.StartTimeUtc;
-            TimeSpan timeConsuming = activity.Duration;
-
-            logger.InfoFormat("{0} {1} {2}", Formatter.TimeSpanWithColon(timeConsuming), startTime, eventName);
+            ArgumentValidation.CheckNull(nameof(logger), logger);
+            logger.Timeconsuming(eventName);
         }
 
         #region 获取日志创建器

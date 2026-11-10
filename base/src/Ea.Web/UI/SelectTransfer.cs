@@ -44,14 +44,16 @@ namespace Ea.Web.UI
 
             // 中间按钮区
             HtmlDiv selectButtons = new HtmlDiv().AddCss("select-btns").AppendTo<HtmlDiv>(Controls);
+            /*
             new HtmlClientButton().SetHtmlContent("<span>>></span>").AddCss(BtnCssName.Btn, BtnCssName.BtnPrimary, BtnCssName.BtnSmall, "btn-select-all")
-                .AppendTo<HtmlClientButton>(selectButtons.Controls);
+                .AppendTo<HtmlClientButton>(selectButtons.Controls);*/
             new HtmlClientButton().SetHtmlContent("<span>></span>").AddCss(BtnCssName.Btn, BtnCssName.BtnPrimary, BtnCssName.BtnSmall, "btn-select")
                 .AppendTo<HtmlClientButton>(selectButtons.Controls);
             new HtmlClientButton().SetHtmlContent("<span><</span>").AddCss(BtnCssName.Btn, BtnCssName.BtnPrimary, BtnCssName.BtnSmall, "btn-unselect")
                 .AppendTo<HtmlClientButton>(selectButtons.Controls);
+            /*
             new HtmlClientButton().SetHtmlContent("<span><<</span>").AddCss(BtnCssName.Btn, BtnCssName.BtnPrimary, BtnCssName.BtnSmall, "btn-unselect-all")
-                .AppendTo<HtmlClientButton>(selectButtons.Controls);
+                .AppendTo<HtmlClientButton>(selectButtons.Controls);*/
 
             new HtmlDiv()
                 .AddCss("selected")

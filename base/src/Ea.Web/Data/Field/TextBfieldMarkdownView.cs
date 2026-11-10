@@ -48,7 +48,8 @@ namespace Ea.Web.Data.Field
 
             if (!string.IsNullOrEmpty(value))
             {
-                MarkdownUtil.HtmlRender(RunningContext, Request, false, writer, value);
+                // 查看场景不附加数据岛标识（__island 仅用于编辑时取得已上传但尚未保存的图片）
+                MarkdownUtil.HtmlRender(RunningContext, Request, false, writer, value, withIsland: false);
             }
 
             if (hasCode)

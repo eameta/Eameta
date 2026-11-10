@@ -18,6 +18,7 @@ using System.Threading.Tasks;
 using Ea.Data;
 using Ea.Globalization;
 using Ea.Logging;
+using Ea.Meta;
 using Ea.Properties;
 
 namespace Ea
@@ -49,6 +50,11 @@ namespace Ea
         private const int ExecutingCommandMaxCount = 50;
 
         private LogContext logContextCache;
+
+        /// <summary>
+        /// 元数据写锁的持有句柄（当前运行上下文内有效）
+        /// </summary>
+        private IDisposable metaWriteHandle;
 
         /// <summary>
         /// 
@@ -167,12 +173,50 @@ namespace Ea
         }
 
         /// <summary>
+        /// 尝试获取指定类型服务，不自动创建（服务不存在或正在重启时返回空）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        public T TryService<T>()
+        {
+            return (T) kernel.Services.TryGet(typeof (T));
+        }
+
+        /// <summary>
         /// 释放指定类型的服务
         /// </summary>
         /// <typeparam name="T"></typeparam>
         public void ReleaseService<T>()
         {
             kernel.Services.Release(this, typeof (T));
+        }
+
+        /// <summary>
+        /// 进入元数据写锁（设计态元数据变更期间持有，事务结束时释放）
+        /// </summary>
+        /// <returns></returns>
+        public IDisposable EnterMetaWrite()
+        {
+            if (metaWriteHandle != null)
+            {
+                return metaWriteHandle;
+            }
+
+            metaWriteHandle = MetaDataLock.Get(kernel).Write();
+            return metaWriteHandle;
+        }
+
+        /// <summary>
+        /// 释放元数据写锁
+        /// </summary>
+        private void ReleaseMetaWrite()
+        {
+            IDisposable handle = metaWriteHandle;
+            metaWriteHandle = null;
+            if (handle != null)
+            {
+                handle.Dispose();
+            }
         }
 
         #region 执行类
@@ -388,6 +432,9 @@ namespace Ea
             // 设置运行上下文为非事务状态
             actuatorManager.Reload();
             currentTransaction = null;
+
+            // 事务结束（提交或回滚）后释放元数据写锁，确保写锁覆盖到事务提交
+            ReleaseMetaWrite();
 
             // 执行事务后命令
             if (executingEndCommand && transactionEndCommands.Count > 0)
@@ -794,26 +841,26 @@ namespace Ea
         private void ReleaseServices(bool restart)
         {
             CommandProfileManager manager = CommandProfile.GetManager(kernel);
+            HashSet<Type> serviceTypes = new HashSet<Type>();
 
             foreach (ICommand command in executedCommands)
             {
                 foreach (Type serviceType in manager.Get(command.GetType()).InfectedServiceTypes)
                 {
-                    kernel.Services.Release(this, serviceType);
+                    serviceTypes.Add(serviceType);
                 }
             }
 
-            if (!restart)
+            if (restart)
             {
+                // 原子重启：重启期间其它线程对相关服务的获取会等待，重启成功后才提交事务
+                kernel.Services.Restart(this, serviceTypes);
                 return;
             }
 
-            foreach (ICommand command in executedCommands)
+            foreach (Type serviceType in serviceTypes)
             {
-                foreach (Type serviceType in manager.Get(command.GetType()).InfectedServiceTypes)
-                {
-                    kernel.Services.EnsureGet(this, serviceType);
-                }
+                kernel.Services.Release(this, serviceType);
             }
         }
 
@@ -1113,12 +1160,31 @@ namespace Ea
             }
 
             /// <summary>
+            /// 尝试获取指定类型服务，不自动创建（服务不存在或正在重启时返回空）
+            /// </summary>
+            /// <typeparam name="T"></typeparam>
+            /// <returns></returns>
+            T IRunningContext.TryService<T>()
+            {
+                return runningContext.TryService<T>();
+            }
+
+            /// <summary>
             /// 
             /// </summary>
             /// <typeparam name="T"></typeparam>
             void IRunningContext.ReleaseService<T>()
             {
                 runningContext.ReleaseService<T>();
+            }
+
+            /// <summary>
+            /// 进入元数据写锁（转发到内部运行上下文）
+            /// </summary>
+            /// <returns></returns>
+            IDisposable IRunningContext.EnterMetaWrite()
+            {
+                return runningContext.EnterMetaWrite();
             }
 
             /// <summary>

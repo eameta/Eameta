@@ -501,9 +501,11 @@ namespace Ea.Logging
         /// 
         /// </summary>
         /// <param name="dataKey"></param>
+        /// <param name="action"></param>
         /// <param name="dataStatus"></param>
+        /// <param name="quantity"></param>
         /// <param name="detail"></param>
-        public void Dm(DataKey dataKey, DataStatus dataStatus, string detail)
+        public void Audit(AuditEntry entry)
         {
         }
 

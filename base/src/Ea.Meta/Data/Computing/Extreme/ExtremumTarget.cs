@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Ea.Data.Filling;
 
 namespace Ea.Data.Computing.Extreme
 {
@@ -53,6 +54,17 @@ namespace Ea.Data.Computing.Extreme
                 foreach(ExtremumItem offsetItem in computing.Items)
                 {
                     targetFieldBits.Set(offsetItem.TargetBfield.EntityField, true);
+
+                    // 补充装填的目标字段同样由本模型写入，重算前需要一并清空
+                    foreach (BentityFillingItem fillingItem in offsetItem.Filling.Items)
+                    {
+                        if (fillingItem is AbstractAnyToBfieldFillingItem anyToBfieldFillingItem
+                            && anyToBfieldFillingItem.TargetBfield is AbstractFieldBfield fillingTargetBfield
+                            && fillingTargetBfield.EntityField != null)
+                        {
+                            targetFieldBits.Set(fillingTargetBfield.EntityField, true);
+                        }
+                    }
                 }
             }
 

@@ -35,12 +35,6 @@ namespace Ea.Web.UI
     [GuidAttribute("46d77403-47fa-4fe7-9c1b-26c56e5e32f5")] //0374d746fa47e74f9c1b26c56e5e32f5
     public sealed class Table : AbstractHtmlContainerElementControl
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        [Obsolete]
-        public const string PROPERTY_APPEARANCE_ITEM_ID = "AppearanceItemId";
-
         private const string ROW_COUNTER_CLASS = "row-counter";
         private const string ROW_CHECKBOX_CLASS = "row-checkbox";
         private const string ROW_RADIO_CLASS = "row-radio";
@@ -48,6 +42,8 @@ namespace Ea.Web.UI
         private int latestPostBackGroupCount = -1;
         private TableIndividuality individuality;
         private bool individualityInitialized;
+        private bool individualityEntryEnable;
+        private List<TableColumn> renderedColumns;
         private bool? enableRowCheckbox;
         private bool? enableRowRadio;
         private bool? enableRowCounter;
@@ -142,7 +138,11 @@ namespace Ea.Web.UI
                 if (individuality == null && DesignIdIsAssigned && !individualityInitialized && HasRunningContext())
                 {
                     individualityInitialized = true;
-                    TableIndividuality.TryGet(RunningContext, this, out individuality);
+                    if (!TableIndividuality.TryGet(RunningContext, this, out individuality))
+                    {
+                        // 没有个人设置时回退到全局设置
+                        TableIndividuality.TryGetGlobal(RunningContext, this, out individuality);
+                    }
                 }
                 return individuality;
             }
@@ -286,27 +286,80 @@ namespace Ea.Web.UI
 
             BodyRowGroupCount = DataContext.CountMulti();
 
+            // 注意：不能在 PreRender 中构建 RenderedColumns。
+            // 部分页面（如 BentityList）的表格列是在渲染阶段由父控件创建子控件时加入的，
+            // 此处 Controls 可能尚未包含列，提前构建会缓存空列集，导致表格渲染为空。
+            int columnCount = Controls.Count;
+
             if (FrozenEnable)
             {
+                TableIndividuality currentIndividuality = Individuality;
+
+                int frozenLeftColCount = currentIndividuality?.FrozenLeftColCount ?? FrozenLeftColCount;
+                int frozenRightColCount = currentIndividuality?.FrozenRightColCount ?? FrozenRightColCount;
+                if (columnCount > 0)
+                {
+                    TableIndividuality.ClampFrozenColCounts(columnCount, ref frozenLeftColCount, ref frozenRightColCount);
+                }
+
                 AddAttribute("ea-frozen", Plain.Serialize(FrozenEnable));
-                if (Individuality == null)
-                {
-                    AddAttribute("ea-frozen-left", Plain.Serialize(FrozenLeftColCount + ColOffset));
-                    AddAttribute("ea-frozen-right", Plain.Serialize(FrozenRightColCount));
-                    AddAttribute("ea-frozen-foot", Plain.Serialize(FrozenFootEnable));
-                }
-                else
-                {
-                    AddAttribute("ea-frozen-left", Plain.Serialize(Individuality.FrozenLeftColCount + ColOffset));
-                    AddAttribute("ea-frozen-right", Plain.Serialize(Individuality.FrozenRightColCount));
-                    AddAttribute("ea-frozen-foot", Plain.Serialize(Individuality.FrozenFootEnable));
-                }
+                AddAttribute("ea-frozen-left", Plain.Serialize(frozenLeftColCount + ColOffset));
+                AddAttribute("ea-frozen-right", Plain.Serialize(frozenRightColCount));
+                // FrozenFootEnable 已从个性化设置中移除，表脚冻结始终使用表格设计值
+                AddAttribute("ea-frozen-foot", Plain.Serialize(FrozenFootEnable));
             }
 
             if (WidthsAdjustmentEnable && DesignIdIsAssigned && (!Principal.Current.Identity.UserKey.IsEmpty || Principal.Current.Identity.IsAuthenticated))
             {
                 AddAttribute("ea-widths-adjustment", TableIndividualityColWidthsSet.GetUrlBuilder(RunningContext, this).ToAbsoluteUrl(RunningContext, Request));
             }
+
+            if (IsIndividualityEntryEnable())
+            {
+                individualityEntryEnable = true;
+                AddAttribute("ea-individuality", TableIndividualitySettings.GetUrlBuilder(RunningContext, this).ToAbsoluteUrl(RunningContext, Request));
+            }
+        }
+
+        /// <summary>
+        /// 是否允许进入表格个性化设置
+        /// </summary>
+        /// <returns></returns>
+        private bool IsIndividualityEntryEnable()
+        {
+            if (IsDesigningControl || !DesignIdIsAssigned)
+            {
+                return false;
+            }
+
+            Principal principal = Principal.Current;
+            if (principal.Identity.UserKey.IsEmpty && !principal.Identity.IsAuthenticated)
+            {
+                return false;
+            }
+
+            foreach (Control control in Controls)
+            {
+                if (control is TableColumn column && TableIndividuality.IsIndividualizable(column))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 补充设置个性化入口（用于列在 PreRender 之后才创建的情况）
+        /// </summary>
+        private void EnsureIndividualityEntry()
+        {
+            if (individualityEntryEnable || !IsIndividualityEntryEnable())
+            {
+                return;
+            }
+
+            individualityEntryEnable = true;
+            AddAttribute("ea-individuality", TableIndividualitySettings.GetUrlBuilder(RunningContext, this).ToAbsoluteUrl(RunningContext, Request));
         }
 
         #endregion
@@ -332,21 +385,125 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
+        /// 按个性化设置计算实际呈现的列
+        /// </summary>
+        private List<TableColumn> RenderedColumns
+        {
+            get { return renderedColumns ??= BuildRenderedColumns(); }
+        }
+
+        /// <summary>
+        /// 按个性化设置过滤、排序实际呈现的列。
+        /// 始终以当前实际存在的列（Table.Controls）为准，已删除列的记录会被忽略。
+        /// </summary>
+        /// <returns></returns>
+        private List<TableColumn> BuildRenderedColumns()
+        {
+            List<TableColumn> candidates = new List<TableColumn>(Controls.Count);
+            foreach (TableColumn column in Controls)
+            {
+                column.EnsureVisible();
+                if (column.Visible)
+                {
+                    candidates.Add(column);
+                }
+            }
+
+            TableIndividuality currentIndividuality = Individuality;
+            if (currentIndividuality == null)
+            {
+                return candidates;
+            }
+
+            // 可个性化列（以实际存在的列为准）
+            Dictionary<Comb, TableColumn> individualizables = new Dictionary<Comb, TableColumn>();
+            foreach (TableColumn column in candidates)
+            {
+                if (TableIndividuality.IsIndividualizable(column) && !individualizables.ContainsKey(column.DesignId))
+                {
+                    individualizables.Add(column.DesignId, column);
+                }
+            }
+
+            // 个性化记录中的显示顺序；指向已删除列或不可见列的记录直接跳过
+            List<TableColumn> ordered = new List<TableColumn>(individualizables.Count);
+            HashSet<Comb> used = new HashSet<Comb>();
+            foreach (TableIndividualityColumn record in currentIndividuality.Columns)
+            {
+                if (!record.Visible)
+                {
+                    continue;
+                }
+
+                if (!individualizables.TryGetValue(record.DesignId, out TableColumn column))
+                {
+                    continue;
+                }
+
+                if (used.Add(record.DesignId))
+                {
+                    ordered.Add(column);
+                }
+            }
+
+            // 没有记录的新列默认显示，按原顺序追加
+            foreach (TableColumn column in candidates)
+            {
+                if (!individualizables.ContainsKey(column.DesignId))
+                {
+                    continue;
+                }
+
+                // 已有记录的列（包括明确隐藏的列）不再按默认可见处理
+                if (currentIndividuality.Columns.Contains(column.DesignId))
+                {
+                    continue;
+                }
+
+                if (used.Add(column.DesignId))
+                {
+                    ordered.Add(column);
+                }
+            }
+
+            // 记录中的可见列全部失效（被删除/被隐藏）时，回退为全部可个性化列显示
+            if (ordered.Count == 0)
+            {
+                foreach (TableColumn column in candidates)
+                {
+                    if (individualizables.ContainsKey(column.DesignId))
+                    {
+                        ordered.Add(column);
+                    }
+                }
+            }
+
+            // 合并：固定列保持原位置，可个性化列按个性化顺序填充原位置
+            List<TableColumn> result = new List<TableColumn>(candidates.Count);
+            int orderedIndex = 0;
+            foreach (TableColumn column in candidates)
+            {
+                if (!individualizables.ContainsKey(column.DesignId))
+                {
+                    result.Add(column);
+                }
+                else if (orderedIndex < ordered.Count)
+                {
+                    result.Add(ordered[orderedIndex++]);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="writer"></param>
         protected override void RenderChildren(HtmlWriter writer)
         {
             // 获取所有可见列
-            List<TableColumn> columns = new List<TableColumn>(Controls.Count);
-            foreach (TableColumn column in Controls)
-            {
-                column.EnsureVisible();
-                if (column.Visible)
-                {
-                    columns.Add(column);
-                }
-            }
+            List<TableColumn> columns = RenderedColumns;
 
             GetEnableRowChoice(out bool enableRowCheckbox, out bool enableRowRadio);
             bool enableRowCounter = GetEnableRowCounter();
@@ -403,6 +560,10 @@ namespace Ea.Web.UI
         /// <param name="writer"></param>
         protected override void Render(HtmlWriter writer)
         {
+            // 动态创建表格时，列可能在 PreRender 之后才加入（如 BentityList），
+            // 此处再补一次个性化入口判断。
+            EnsureIndividualityEntry();
+
             if (Responsive)
             {
                 writer.AddAttribute(HtmlAttribute.Class, "table-responsive");
@@ -447,6 +608,10 @@ namespace Ea.Web.UI
                 if (FrozenEnable)
                 {
                     javascriptBuilder.Append(".tableFrozen()");
+                }
+                if (individualityEntryEnable)
+                {
+                    javascriptBuilder.Append(".tableIndividuality()");
                 }
                 if (EnableTree)
                 {

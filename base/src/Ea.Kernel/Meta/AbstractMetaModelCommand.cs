@@ -53,16 +53,8 @@ namespace Ea.Meta
         /// </summary>
         protected void RestartModelServices()
         {
-            // 释放
-            foreach (Type serviceType in modelServiceTypes)
-            {
-                Kernel.Services.Release(RunningContext, serviceType);
-            }
-            // 重新获取
-            foreach (Type serviceType in modelServiceTypes)
-            {
-                Kernel.Services.EnsureGet(RunningContext, serviceType);
-            }
+            // 以原子重启方式执行：重启期间其它线程对相关服务的获取会等待，避免与元数据变更事务互等
+            Kernel.Services.Restart(RunningContext, modelServiceTypes);
         }
 
         #region 找到所属的主元模型

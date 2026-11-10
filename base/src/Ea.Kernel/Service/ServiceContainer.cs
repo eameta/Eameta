@@ -107,6 +107,18 @@ namespace Ea.Service
         }
 
         /// <summary>
+        /// 尝试取得指定类型的服务，没有时不自动创建（服务不存在或正在重启时返回空）
+        /// </summary>
+        /// <param name="serviceType"></param>
+        /// <returns></returns>
+        IService IServiceContainer.TryGet(Type serviceType)
+        {
+            ArgumentValidation.CheckNull(nameof(serviceType), serviceType);
+            ServiceWrapper wrapper = PeepImpl(serviceType);
+            return wrapper == null ? null : wrapper.Service;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="serviceType"></param>
@@ -291,6 +303,104 @@ namespace Ea.Service
         {
             ArgumentValidation.CheckNull(nameof(serviceType), serviceType);
             ReleaseImpl(runningContext, serviceType, new HashSet<Type>());
+        }
+
+        /// <summary>
+        /// 重启指定类型的服务（释放后重新启动）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="serviceType"></param>
+        void IServiceContainer.Restart(IRunningContext runningContext, Type serviceType)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(serviceType), serviceType);
+            RestartImpl(runningContext, new Type[] { serviceType });
+        }
+
+        /// <summary>
+        /// 批量重启指定类型的服务（先整轮释放，再整轮启动）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="serviceTypes"></param>
+        void IServiceContainer.Restart(IRunningContext runningContext, IEnumerable<Type> serviceTypes)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(serviceTypes), serviceTypes);
+            RestartImpl(runningContext, serviceTypes);
+        }
+
+        /// <summary>
+        /// 重启实现：先对目标及静态感染闭包打标记，再整轮释放、整轮启动，最后清除标记。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="serviceTypes"></param>
+        private void RestartImpl(IRunningContext runningContext, IEnumerable<Type> serviceTypes)
+        {
+            List<Type> list = new List<Type>(serviceTypes);
+            HashSet<Type> collected = new HashSet<Type>();
+            foreach (Type serviceType in list)
+            {
+                CollectInfections(serviceType, collected);
+            }
+
+            List<Type> targets = new List<Type>(collected);
+            // 固定顺序，避免多线程以不同顺序打标记造成死锁
+            targets.Sort(delegate (Type type1, Type type2) { return String.CompareOrdinal(type1.FullName, type2.FullName); });
+
+            List<LifeSpanController> entered = new List<LifeSpanController>(targets.Count);
+            try
+            {
+                foreach (Type type in targets)
+                {
+                    LifeSpanController controller;
+                    if (controllers.TryGetValue(type, out controller))
+                    {
+                        controller.EnterRestart();
+                        entered.Add(controller);
+                    }
+                }
+
+                // 整轮释放
+                foreach (Type type in list)
+                {
+                    ReleaseImpl(runningContext, type, new HashSet<Type>());
+                }
+
+                // 整轮启动
+                foreach (Type type in list)
+                {
+                    ((IServiceContainer)this).EnsureGet(runningContext, type);
+                }
+            }
+            finally
+            {
+                for (int i = entered.Count - 1; i >= 0; i--)
+                {
+                    entered[i].ExitRestart();
+                }
+            }
+        }
+
+        /// <summary>
+        /// 收集指定服务及其静态感染闭包
+        /// </summary>
+        /// <param name="serviceType"></param>
+        /// <param name="results"></param>
+        private void CollectInfections(Type serviceType, HashSet<Type> results)
+        {
+            if (!results.Add(serviceType))
+            {
+                return;
+            }
+
+            HashSet<Type> infections;
+            if (staticInfections.TryGetValue(serviceType, out infections))
+            {
+                foreach (Type infection in infections)
+                {
+                    CollectInfections(infection, results);
+                }
+            }
         }
 
         /// <summary>

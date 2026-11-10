@@ -60,7 +60,7 @@ namespace Ea.Web
                 HttpStatus httpStatus = HttpStatus.BadRequest;
 
                 apiReturn = new TR();
-                if (ex is ValidatingException validatingException)
+                if (ValidatingException.TryFind(ex, out ValidatingException validatingException))
                 {
                     apiReturn.ErrMsg = validatingException.Message;
                     httpStatus = HttpStatus.UnprocessableEntity;

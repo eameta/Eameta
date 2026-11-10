@@ -62,6 +62,18 @@ namespace Ea.Web.Authentication
             AuthenticatingResult authenticatingResult = Authenticate(primaryCredential, otherCredentials);
             if (!authenticatingResult.Success)
             {
+                try
+                {
+                    Ea.Log.GetLogger(typeof(Login)).Audit(Ea.Logging.AuditEntry.ForEvent(
+                        Ea.Logging.AuditCategory.Login, Ea.Logging.AuditAction.Login, Ea.Logging.AuditResult.Failure,
+                        Ea.Logging.AuditClient.Web, string.Empty, 0,
+                        $"LoginableId={authenticatingResult.LoginableId}; Reason={authenticatingResult.Reason}; ClientKey={authenticatingResult.ClientKey}"));
+                }
+                catch
+                {
+                    // 审核日志写入失败不影响登录
+                }
+
                 // 身份认证失败
                 return new ApiProcessResult<AuthenticatingResult>(HttpStatus.Unauthorized, null, null, authenticatingResult.Reason);
             }

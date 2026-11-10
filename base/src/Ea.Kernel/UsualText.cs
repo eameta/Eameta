@@ -759,6 +759,14 @@ namespace Ea
         /// <summary>
         /// 0表示不限制
         /// </summary>
-        ZeroMeansUnlimiting
+        ZeroMeansUnlimiting,
+        /// <summary>
+        /// 摘要开始
+        /// </summary>
+        DigestStartingTime,
+        /// <summary>
+        /// 摘要结束
+        /// </summary>
+        DigestEndingTime
     }
 }

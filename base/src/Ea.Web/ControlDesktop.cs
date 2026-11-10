@@ -120,7 +120,7 @@ namespace Ea.Web
             HtmlP logP = new HtmlP();
             body.Controls.Add(logP.AddStyle("line-height", "2.75rem"));
             CreateHyperlink<RequestLogList>(logP.Controls, "请求日志");
-            CreateHyperlink<DmLogList>(logP.Controls, "数据变动日志");
+            CreateHyperlink<AuditList>(logP.Controls, "数据日志");
             CreateHyperlink<SqlLogList>(logP.Controls, "SQL日志");
             CreateHyperlink<PerformanceLogList>(logP.Controls, "性能日志");
             CreateHyperlink<LogList>(logP.Controls, "常规日志");

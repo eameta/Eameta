@@ -47,7 +47,7 @@ public sealed class AnyApi: AbstractHttpHandler
         {
             Logger.Error(String.Format("AnyApi error: {0}.", GetType()), ex);
             ApiStringReturn apiReturn = new ApiStringReturn();
-            if (ex is ValidatingException validatingException)
+            if (ValidatingException.TryFind(ex, out ValidatingException validatingException))
             {
                 apiReturn.ErrMsg = validatingException.Message;
             }
