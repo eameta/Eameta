@@ -93,8 +93,15 @@ Ea.Mdi.Region = function (center, container, options) {
         if (container.hasClass('navbar-collapsed')) {
             container.removeClass('navbar-collapsed');
         } else {
-            // 确保一层菜单关闭
-            container.find('ul.ea-nav-normal>li.dir.active>a.dir').click();
+            // 确保一层菜单关闭（直接收起，不依赖 dir 类与点击事件，避免误开未展开的菜单）
+            container.find('ul.ea-nav-normal > li.open').each(function () {
+                let li = $(this);
+                let ul = li.children('ul');
+                li.removeClass('open').addClass('close');
+                ul.removeClass('show collapsing').addClass('collapse')
+                    .css({ height: '', maxHeight: '' });
+                if (ul.length) ul[0].style.removeProperty('--ea-popup-shift');
+            });
             container.toggleClass('navbar-collapsed');
         }
     };

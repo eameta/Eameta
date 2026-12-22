@@ -34,7 +34,7 @@ namespace Ea.Data.Computing
         private IDictionary<string, IDictionary<Type, BentityComputingTarget>> targetMap;
 
         /// <summary>
-        /// 获取全部表间计算模型
+        /// 获取全部表间联动模型
         /// </summary>
         ICollection<BentityComputing> IBentityComputingService.All
         {
@@ -58,7 +58,7 @@ namespace Ea.Data.Computing
         }
 
         /// <summary>
-        /// 获取指定实体的全部表计算模型
+        /// 获取指定实体的全部表间联动模型
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
@@ -74,7 +74,7 @@ namespace Ea.Data.Computing
         }
 
         /// <summary>
-        /// 获取指定实体的全部表计算模型
+        /// 获取指定实体的全部表间联动模型
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
@@ -95,7 +95,7 @@ namespace Ea.Data.Computing
         }
 
         /// <summary>
-        /// 尝试获取指定标识的表间计算模型
+        /// 尝试获取指定标识的表间联动模型
         /// </summary>
         /// <param name="id"></param>
         /// <param name="computing"></param>
@@ -150,7 +150,7 @@ namespace Ea.Data.Computing
         }
 
         /// <summary>
-        /// 获取指定标识的表计算模型
+        /// 获取指定标识的表间联动模型
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -214,7 +214,7 @@ namespace Ea.Data.Computing
             {
                 builders.Add(builder.ComputingType, builder);
             }
-            // 将计算模型加入到对应的目标模型中
+            // 将联动模型加入到对应的目标模型中
             foreach(BentityComputing computing in dictionary.Values)
             {
                 BentityComputingTargetBuilder builder;

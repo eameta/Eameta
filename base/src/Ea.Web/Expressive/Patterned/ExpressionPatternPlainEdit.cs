@@ -179,7 +179,7 @@ namespace Ea.Web.Expressive.Patterned
 
             inputGroup.Controls.Add(button = new HtmlClientButton());
             button.SetContent(GetString(UsualText.Insert));
-            button.AddCss(BtnCssName.Btn, BtnCssName.BtnLight);
+            button.AddCss(BtnCssName.Btn, BtnCssName.BtnSecondary);
             button.IsShowClientId = true;
         }
 

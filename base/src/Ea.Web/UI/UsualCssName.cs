@@ -37,28 +37,26 @@ namespace Ea.Web.UI
         [EnumCssName(EnumCssType.Inbuilt, "clearfix")]
         Clearfix,
         /// <summary>
-        /// 关闭按钮
-        /// </summary>
-        [EnumCssTarget(HtmlTag.Button)]
-        [EnumCssName(EnumCssType.Inbuilt, "close")]
-        Close,
-        /// <summary>
         /// 禁用
         /// </summary>
         [EnumCssTarget(typeof(AbstractHtmlElementControl))]
         [EnumCssName(EnumCssType.Inbuilt, "disabled")]
         Disabled,
         /// <summary>
-        /// 隐藏控件文本（可采用图标取代文本显示，既美观又不影响SEO）
-        /// </summary>
-        [EnumCssTarget(typeof(AbstractHtmlContainerElementControl))]
-        [EnumCssName(EnumCssType.Inbuilt, "text-hide")]
-        TextHide,
-        /// <summary>
         /// 垂直分隔线
         /// </summary>
         [EnumCssTarget(typeof(HtmlDiv))]
         [EnumCssName(EnumCssType.Inbuilt, "vr")]
-        Vr
+        Vr,
+        /// <summary>
+        /// 折叠中
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "collapsing")]
+        Collapsing,
+        /// <summary>
+        /// 淡入淡出
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "fade")]
+        Fade
     }
 }

@@ -30,8 +30,8 @@ namespace Ea.Web.UI
         private const string PARAM_FORCE_ALL = "forceAll";
 
         private SelectTransfer<Comb> transfer;
-        private HtmlInputInt32 frozenLeftInput;
-        private HtmlInputInt32 frozenRightInput;
+        private HtmlSelect<int> frozenLeftSelect;
+        private HtmlSelect<int> frozenRightSelect;
         private HtmlDiv frozenOptionsRow;
         private HtmlButton saveButton;
         private HtmlButton deleteButton;
@@ -165,7 +165,7 @@ namespace Ea.Web.UI
 
             new HtmlDiv()
                 .SetContent(Resources.TypeRes_Ea_Web_UI_TableIndividuality_Msg)
-                .AddCss(SpacingCssName.P1, ColorCssName.TextBlack50)
+                .AddCss(SpacingCssName.P1, ColorCssName.TextSecondary)
                 .AppendTo(Controls);
 
             HtmlDiv body = new HtmlDiv().AddCss(FlexCssName.FlexGrow1).AppendTo<HtmlDiv>(Controls);
@@ -179,25 +179,25 @@ namespace Ea.Web.UI
 
             HtmlDiv leftCell = new HtmlDiv().AddCss(LayoutCssName.ColAuto, SpacingCssName.MS2).AppendTo<HtmlDiv>(frozenOptionsRow.Controls);
             leftCell.Controls.Add(new HtmlText(GetPropertyString<TableIndividuality>(nameof(TableIndividuality.FrozenLeftColCount))));
-            frozenLeftInput = new HtmlInputInt32()
+            frozenLeftSelect = new HtmlSelect<int>()
             {
-                EmptyInputEnable = true,
-                EmptyInputValue = 0,
-                InitialValue = 0
+                EnhancePluginEnable = false,
+                SortEnable = false,
+                IsShowClientId = true
             };
-            frozenLeftInput.AddCss(SizingCssName.WAuto);
-            frozenOptionsRow.Controls.Add(frozenLeftInput);
+            frozenLeftSelect.AddCss(FormCssName.FormSelect, SizingCssName.WAuto);
+            frozenOptionsRow.Controls.Add(frozenLeftSelect);
 
             HtmlDiv rightCell = new HtmlDiv().AddCss(LayoutCssName.ColAuto, SpacingCssName.MS2).AppendTo<HtmlDiv>(frozenOptionsRow.Controls);
             rightCell.Controls.Add(new HtmlText(GetPropertyString<TableIndividuality>(nameof(TableIndividuality.FrozenRightColCount))));
-            frozenRightInput = new HtmlInputInt32()
+            frozenRightSelect = new HtmlSelect<int>()
             {
-                EmptyInputEnable = true,
-                EmptyInputValue = 0,
-                InitialValue = 0
+                EnhancePluginEnable = false,
+                SortEnable = false,
+                IsShowClientId = true
             };
-            frozenRightInput.AddCss(SizingCssName.WAuto);
-            frozenOptionsRow.Controls.Add(frozenRightInput);
+            frozenRightSelect.AddCss(FormCssName.FormSelect, SizingCssName.WAuto);
+            frozenOptionsRow.Controls.Add(frozenRightSelect);
 
             ButtonsBar bottom = CreateFoot(Controls);
 
@@ -334,16 +334,24 @@ namespace Ea.Web.UI
                 }
             }
 
+            int totalColumnCount = currentTable.Controls.Count;
+            int maxFrozenColCount = Math.Max(0, totalColumnCount - 1);
+            for (int i = 0; i <= maxFrozenColCount; i++)
+            {
+                string text = i.ToString();
+                frozenLeftSelect.AddOption(text, i);
+                frozenRightSelect.AddOption(text, i);
+            }
+
             int frozenLeftColCount = individuality.FrozenLeftColCount;
             int frozenRightColCount = individuality.FrozenRightColCount;
             if (IsPostBack)
             {
-                frozenLeftColCount = GetPostedInt32(frozenLeftInput, frozenLeftColCount);
-                frozenRightColCount = GetPostedInt32(frozenRightInput, frozenRightColCount);
-
+                frozenLeftColCount = GetPostedInt32(frozenLeftSelect, frozenLeftColCount);
+                frozenRightColCount = GetPostedInt32(frozenRightSelect, frozenRightColCount);
             }
-            frozenLeftInput.InitialValue = Math.Max(0, frozenLeftColCount);
-            frozenRightInput.InitialValue = Math.Max(0, frozenRightColCount);
+            frozenLeftSelect.InitialValue = Math.Min(Math.Max(0, frozenLeftColCount), maxFrozenColCount);
+            frozenRightSelect.InitialValue = Math.Min(Math.Max(0, frozenRightColCount), maxFrozenColCount);
         }
 
         /// <summary>
@@ -489,17 +497,33 @@ namespace Ea.Web.UI
                 throw new ValidatingException("找不到目标表格，无法保存个性化设置。");
             }
 
-            int frozenLeftColCount = Math.Max(0, GetPostedInt32(frozenLeftInput, individuality.FrozenLeftColCount));
-            int frozenRightColCount = Math.Max(0, GetPostedInt32(frozenRightInput, individuality.FrozenRightColCount));
-            TableIndividuality.ClampFrozenColCounts(selectedDesignIds.Count, ref frozenLeftColCount, ref frozenRightColCount);
-
             // 表不支持冻结时，保留原冻结设置，避免被未呈现的输入框清零
             if (currentTable.FrozenEnable)
             {
+                int totalColumnCount = currentTable.Controls.Count;
+                int maxFrozenColCount = Math.Max(0, totalColumnCount - 1);
+                int frozenLeftColCount = GetPostedInt32(frozenLeftSelect, individuality.FrozenLeftColCount);
+                int frozenRightColCount = GetPostedInt32(frozenRightSelect, individuality.FrozenRightColCount);
+
+                if (frozenLeftColCount < 0 || frozenLeftColCount > maxFrozenColCount)
+                {
+                    throw new ValidatingException($"锁定列数不能超过 {maxFrozenColCount}。");
+                }
+                if (frozenRightColCount < 0 || frozenRightColCount > maxFrozenColCount)
+                {
+                    throw new ValidatingException($"锁定列数不能超过 {maxFrozenColCount}。");
+                }
+                if (frozenLeftColCount + frozenRightColCount > totalColumnCount)
+                {
+                    throw new ValidatingException($"左锁定列数与右锁定列数之和不能大于表格列数 {totalColumnCount}。");
+                }
+
                 individuality.FrozenLeftColCount = frozenLeftColCount;
                 individuality.FrozenRightColCount = frozenRightColCount;
             }
             individuality.SetVisibleColumns(currentTable, selectedDesignIds);
+            // 自动宽度列可能已被隐藏，确保剩余可见列中仍有一列使用自动宽度
+            individuality.Columns.EnsureAutoWidth();
             individuality.Save(RunningContext);
         }
 
@@ -526,12 +550,12 @@ namespace Ea.Web.UI
         /// <param name="input"></param>
         /// <param name="defaultValue"></param>
         /// <returns></returns>
-        private static int GetPostedInt32(HtmlInputInt32 input, int defaultValue)
+        private static int GetPostedInt32(HtmlSelect<int> select, int defaultValue)
         {
             try
             {
                 int value;
-                return input.TryGetPostBackValue(out value) ? value : defaultValue;
+                return select.TryGetPostBackValue(out value) ? value : defaultValue;
             }
             catch
             {

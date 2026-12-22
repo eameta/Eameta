@@ -35,6 +35,11 @@ namespace Ea.Data
         public const string SECTION_NAME = "Ea.Data";
 
         /// <summary>
+        /// 数据缓存默认过期时间（秒）
+        /// </summary>
+        public const int DefaultCacheExpirationSeconds = 300;
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="rootNode"></param>
@@ -50,6 +55,8 @@ namespace Ea.Data
             {
                 LogThresholdMilliseconds = XmlUtil.ReadAttrInt32(rootNode, nameof(LogThresholdMilliseconds), DefaultLogThresholdMilliseconds);
             }
+
+            CacheExpirationSeconds = XmlUtil.ReadAttrInt32(rootNode, nameof(CacheExpirationSeconds), DefaultCacheExpirationSeconds);
         }
 
         /// <summary>
@@ -71,6 +78,15 @@ namespace Ea.Data
         } = DefaultLogThresholdMilliseconds;
 
         /// <summary>
+        /// 数据缓存过期时间（秒）。0 或负数表示不过期。
+        /// </summary>
+        public int CacheExpirationSeconds
+        {
+            get;
+            set;
+        } = DefaultCacheExpirationSeconds;
+
+        /// <summary>
         /// 
         /// </summary>
         public override string SectionName
@@ -90,6 +106,8 @@ namespace Ea.Data
             {
                 XmlUtil.AddAttribute(rootNode, nameof(LogThresholdMilliseconds), Plain.Serialize(LogThresholdMilliseconds));
             }
+
+            XmlUtil.AddAttribute(rootNode, nameof(CacheExpirationSeconds), Plain.Serialize(CacheExpirationSeconds));
         }
 
         /// <summary>

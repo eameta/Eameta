@@ -17,9 +17,9 @@
         }
 
         .$ .uploader > span:hover {
-            color: #444;
-            background: #eee;
-            border-color: #ccc;
+            color: var(--ea-text);
+            background: var(--ea-surface-muted);
+            border-color: var(--ea-border);
             text-decoration: none
         }
 
@@ -29,9 +29,9 @@
         line-height: 16px;
         position: relative;
         cursor: pointer;
-        color: #888;
-        background: #fafafa;
-        border: 1px solid #ddd;
+        color: var(--ea-text-subtle);
+        background: var(--ea-surface-subtle);
+        border: 1px solid var(--ea-border);
         border-radius: 4px;
         overflow: hidden;
         display: inline-block;

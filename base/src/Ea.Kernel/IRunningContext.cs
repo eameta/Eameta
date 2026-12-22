@@ -94,6 +94,14 @@ namespace Ea
         }
 
         /// <summary>
+        /// 当前暂存目标事务标识；为空表示直接写入正式区
+        /// </summary>
+        Comb StagingTransactionId
+        {
+            get;
+        }
+
+        /// <summary>
         /// 获取执行器
         /// </summary>
         /// <typeparam name="T"></typeparam>

@@ -68,6 +68,19 @@ public sealed class BiciteBfieldEntitySnExpressionPattern : AbstractCiteBfieldEx
     /// <param name="writer"></param>
     protected override void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer)
     {
+        WriteDisplay(runningContext, resource, flattenedExpression, writer, ExpressionDisplayOptions.Default);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="resource"></param>
+    /// <param name="flattenedExpression"></param>
+    /// <param name="writer"></param>
+    /// <param name="options"></param>
+    protected override void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer, ExpressionDisplayOptions options)
+    {
         if (EntityBicite.ParseEntitySnStandard(runningContext.Service<IEntityService>().Configurator, resource, flattenedExpression.Expression,
             out Expression variable1, out Expression value))
         {
@@ -77,7 +90,7 @@ public sealed class BiciteBfieldEntitySnExpressionPattern : AbstractCiteBfieldEx
             {
                 int entitySn = entitySnExpression.Value;
                 EntityField entityField = variable.VariableName.GetField(runningContext, resource);
-                writer.Write(variable.GetDisplayPlain(runningContext, resource));
+                writer.Write(variable.GetDisplayPlain(runningContext, resource, options));
                 RelationalExpression relational = (RelationalExpression)flattenedExpression.Expression;
                 writer.Write(runningContext.GetString(relational.GetRelationalOperator()));
                 if (runningContext.Service<IEntityService>().Configurator.TryGet(entitySn, out Entity entity))
@@ -92,6 +105,6 @@ public sealed class BiciteBfieldEntitySnExpressionPattern : AbstractCiteBfieldEx
             }
         }
 
-        writer.Write(flattenedExpression.Expression.GetDisplayPlain(runningContext, resource));
+        writer.Write(flattenedExpression.Expression.GetDisplayPlain(runningContext, resource, options));
     }
 }

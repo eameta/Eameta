@@ -13,17 +13,21 @@
 
         return this.each(function () {
 
-            var island = Ea.Island,
-                $this = $(this),
+            var $this = $(this),
                 hostEntitySn = $this.attr('data-entity'),
                 hostBfield = $this.attr('data-bfield'),
                 hostDataId = $this.attr('data-id'),
+                // 仅有宿主数据行时才属于数据岛；查询控件没有 data-id，
+                // 不能沿用页面上残留的 Ea.Island（页面级切换后可能仍是上一页的数据岛）
+                island = hostDataId ? Ea.Island : null,
                 hostField = $this.attr('data-field'),
                 hostFieldValue = $this.attr('data-value'),
                 hostToken = $this.val(),
                 popupUrl = $this.attr('data-popup'),
                 targetEntitySn = $this.attr('data-target-entity'),
                 targetOperation = $this.attr('data-target-operation'),
+                // 选项模版（服务端已压缩，原样传给查询接口）
+                itemTemplate = $this.attr('data-item-template'),
                 // 只读
                 isReadOnly = $this.attr('readonly') != null,
                 // 查询项
@@ -57,6 +61,8 @@
             // 作为查询控件时没有主数据
             if (hostDataId) inquiryParams.hosi = hostDataId;
             if (island) inquiryParams[$Ea.islandParamName] = island.id;
+            // 选项模版（服务端已压缩，原样传给查询接口）
+            if (itemTemplate) inquiryParams.it = itemTemplate;
             const inquiry = new Ea.Data.SiciteInquiry($Ea.getIdTokensUrl, inquiryParams, function (data, isChanged) {
                 if (dropdown) dropdown.applyResult(data, isChanged);
             });
@@ -72,13 +78,21 @@
                     keywordGetter: function () {
                         return $this.val();
                     },
+                    // 展开时的关键词：已选中值时不再按选中项文本筛选
+                    expandKeywordGetter: function () {
+                        var currentId = idInput.val();
+                        if (currentId && currentId !== Ea.Data.COMB_EMPTY) {
+                            return '';
+                        }
+                        return $this.val() || '';
+                    },
                     // 当前选中数据Id
                     currentIdGetter: function () {
                         return idInput.val();
                     },
-                    // 关键词查询
-                    query: function (keyword) {
-                        inquiry.query(keyword);
+                    // 关键词查询（offset 为已加载条数，用于下拉翻页）
+                    query: function (keyword, offset) {
+                        inquiry.query(keyword, offset);
                     }
                 });
                 dropdown.bind($this, {

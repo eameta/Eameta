@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using System;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Web.UI;
@@ -67,6 +68,56 @@ namespace Ea.Web.Data.Field
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// 最简模式（默认 true）：只显示 textarea 与“切换为高级模式”按钮，按下后才动态加载 Markdown 编辑器。
+        /// 多行内容（忽略空白行）会自动使用高级模式。
+        /// </summary>
+        [PropertyDesigner]
+        [XmlIgnoreValue(true)]
+        public bool SimpleMode
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
+        /// 是否是简单内容：简单内容（单行）用最简模式；多行内容（忽略空白行）默认用高级模式。
+        /// </summary>
+        protected override bool IsSimpleMode
+        {
+            get { return SimpleMode && !IsMultilineContent(InitialValue); }
+        }
+
+        /// <summary>
+        /// 判断内容是否是多行内容（仅含空白字符的行不计入）
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static bool IsMultilineContent(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return false;
+            }
+
+            int lineCount = 0;
+            foreach (string line in value.Split(new string[] { "\r\n", "\n", "\r" }, StringSplitOptions.None))
+            {
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
+
+                lineCount++;
+                if (lineCount > 1)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

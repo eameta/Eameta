@@ -24,13 +24,13 @@ namespace Ea.Web.Expressive.Patterned
     /// 
     /// </summary>
     [Product(typeof(Int32BfieldExpressionPattern))]
-    sealed class Int32BfieldExpressionPattternEdit : AbstractInt32BfieldExpressionPattternEdit<AbstractInt32Bfield>
+    sealed class Int32BfieldExpressionPattternEdit : AbstractInt32BfieldExpressionPattternEdit<Int32Bfield>
     {
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        protected override AbstractFieldBfieldExpressionShortcutSelect<AbstractInt32Bfield> CreateShortcutSelect()
+        protected override AbstractFieldBfieldExpressionShortcutSelect<Int32Bfield> CreateShortcutSelect()
         {
             return new Int32BfieldExpressionShortcutSelect();
         }

@@ -122,8 +122,31 @@ namespace Ea.Data
         /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
         /// </summary>
         /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        Edata Load(DataKey dataKey, bool refresh)
+        {
+            return Load(dataKey);
+        }
+
+        /// <summary>
+        /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
+        /// </summary>
+        /// <param name="dataKey"></param>
         /// <returns></returns>
         Edata Load(DataKey dataKey);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="dataId"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        Edata Load(string entityName, Comb dataId, bool refresh)
+        {
+            return Load(entityName, dataId);
+        }
 
         /// <summary>
         /// 
@@ -137,9 +160,32 @@ namespace Ea.Data
         /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
         /// </summary>
         /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        bool TryLoad(DataKey dataKey, bool refresh, out Edata data)
+        {
+            return TryLoad(dataKey, out data);
+        }
+
+        /// <summary>
+        /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
+        /// </summary>
+        /// <param name="dataKey"></param>
         /// <param name="data"></param>
         /// <returns></returns>
         bool TryLoad(DataKey dataKey, out Edata data);
+
+        /// <summary>
+        /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        Task<Edata> LoadAsync(DataKey dataKey, bool refresh)
+        {
+            return LoadAsync(dataKey);
+        }
 
         /// <summary>
         /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
@@ -153,8 +199,31 @@ namespace Ea.Data
         /// </summary>
         /// <param name="entityName"></param>
         /// <param name="dataId"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        Task<Edata> LoadAsync(string entityName, Comb dataId, bool refresh)
+        {
+            return LoadAsync(entityName, dataId);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="dataId"></param>
         /// <returns></returns>
         Task<Edata> LoadAsync(string entityName, Comb dataId);
+
+        /// <summary>
+        /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        Task<Edata> TryLoadAsync(DataKey dataKey, bool refresh)
+        {
+            return TryLoadAsync(dataKey);
+        }
 
         /// <summary>
         /// 使用指定的 <see cref="DataKey"/> 从数据源中载入一个 <see cref="Edata"/>。
@@ -222,6 +291,19 @@ namespace Ea.Data
         /// <param name="data"></param>
         /// <returns>影响记录数</returns>
         int Save(Edata data);
+
+        /// <summary>
+        /// 保存数据（根据数据状态，可能是新增、修改或删除），并对指定字段强制采用版本检查
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合；为空时等同于 <see cref="Save(Edata)"/></param>
+        /// <returns>影响记录数</returns>
+        /// <remarks>
+        /// 强制版本检查与字段的 <see cref="EntityField.IsUpdatingWithCheckVersion"/> 效果一致：
+        /// 修改时 UPDATE 语句为这些字段追加旧值条件（旧值取自 <see cref="Edata.GetOriginal"/>，即使字段本次未 dirty 也检查）；
+        /// 删除时 DELETE 语句为这些字段追加当前值（被删除数据的快照值）比较条件。
+        /// </remarks>
+        int Save(Edata data, IEnumerable<string> checkVersionFieldNames);
 
         #endregion
 

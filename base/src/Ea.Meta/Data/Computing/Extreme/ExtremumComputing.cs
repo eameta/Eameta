@@ -24,7 +24,7 @@ using System.Threading.Tasks;
 namespace Ea.Data.Computing.Extreme
 {
     /// <summary>
-    /// 极值计算
+    /// 极值联动
     /// </summary>
     /// <remarks>
     /// 计算日期时间和数值的最大值、最小值
@@ -126,7 +126,7 @@ namespace Ea.Data.Computing.Extreme
             {
                 bfields.Add(new Duality<Bfield, MetaModelKey>(extremumItem.TargetBfield, MetaUtil.BuildKey(extremumItem)));
 
-                // 补充装填的目标字段同样由计算模型写入
+                // 补充装填的目标字段同样由联动模型写入
                 foreach (BentityFillingItem fillingItem in extremumItem.Filling.Items)
                 {
                     if (fillingItem is AbstractAnyToBfieldFillingItem anyToBfieldFillingItem
@@ -225,7 +225,7 @@ namespace Ea.Data.Computing.Extreme
         }
 
         /// <summary>
-        /// 重新求指定目标数据的极值计算
+        /// 重新求指定目标数据的极值联动
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="target"></param>

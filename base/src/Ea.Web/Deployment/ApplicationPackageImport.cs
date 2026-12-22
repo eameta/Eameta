@@ -77,8 +77,9 @@ namespace Ea.Web.Deployment
             /// </summary>
             protected override void Execute()
             {
+                // 内核重启由 ApplicationPackageImporter.Execute 在进度落盘之后统一执行，
+                // 这里不能再释放一次，否则会连续触发两次平台重建。
                 importer.Execute(RunningContext, applicationPackage);
-                Kernel.Release(true);
             }
         }
     }

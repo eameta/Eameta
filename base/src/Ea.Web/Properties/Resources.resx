@@ -213,6 +213,12 @@
   <data name="Enum_Ea_Web_UI_HtmlContentPosition_SpaceEnd" xml:space="preserve">
     <value>末尾（前留空白）</value>
   </data>
+  <data name="Enum_Ea_Web_UI_HtmlDivSpecialPurpose_DragScroll" xml:space="preserve">
+    <value>拖动滚动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlDivSpecialPurpose_None" xml:space="preserve">
+    <value>无</value>
+  </data>
   <data name="Ex_Ea_Web_Css_CssResourceManager_CircularReference" xml:space="preserve">
     <value>样式表资源项“{0}”发生循环引用。</value>
   </data>
@@ -312,8 +318,8 @@
   <data name="Property_Ea_Web_Css_MetaCssItem_Name" xml:space="preserve">
     <value>样式名（自动）</value>
   </data>
-  <data name="Property_Ea_Web_Nav_MenuItem_DisplayName" xml:space="preserve">
-    <value>菜单名称</value>
+  <data name="Property_Ea_Web_Nav_MenuItem_DisplayShortName" xml:space="preserve">
+    <value>显示短名</value>
   </data>
   <data name="Property_Ea_Web_Nav_ResponderMenuItem_ResponderKey" xml:space="preserve">
     <value>目标页面</value>
@@ -582,8 +588,11 @@
   <data name="Type_Ea_Web_Mold_Entitic_Detail" xml:space="preserve">
     <value>数据详情页</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopup" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldPickerPopup" xml:space="preserve">
     <value>数据单选页（按字段）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_PickerAutoSelect" xml:space="preserve">
+    <value>自动选中回传页</value>
   </data>
   <data name="Type_Ea_Web_Mold_Entitic_List" xml:space="preserve">
     <value>数据列表页</value>
@@ -665,6 +674,9 @@
   </data>
   <data name="Type_Ea_Web_UI_HtmlA" xml:space="preserve">
     <value>链接</value>
+  </data>
+  <data name="Type_Ea_Web_UI_IResponderKeyControl" xml:space="preserve">
+    <value>链接页面控件接口</value>
   </data>
   <data name="Type_Ea_Web_UI_HtmlB" xml:space="preserve">
     <value>加粗</value>
@@ -842,7 +854,7 @@
   <data name="Type_Ea_Web_UI_PaginationFullDynamicPresence" xml:space="preserve">
     <value>完整分页条</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopup" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldPickerPopup" xml:space="preserve">
     <value>多表数据单选页（按字段）</value>
   </data>
   <data name="TypeRes_Ea_Web_Responsive_ResponderExtension_NotMeetPreconditionMessage" xml:space="preserve">
@@ -916,6 +928,9 @@
   </data>
   <data name="Type_Ea_Web_UI_Sheet" xml:space="preserve">
     <value>表单</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FormPanel" xml:space="preserve">
+    <value>表单项面板</value>
   </data>
   <data name="Type_Ea_Web_Iconic_HtmlIcon" xml:space="preserve">
     <value>图标</value>
@@ -1154,7 +1169,7 @@
   <data name="Type_Ea_Web_Globalization_LanguageChoice" xml:space="preserve">
     <value>切换语言</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopupTabContent" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldPickerPopupTabContent" xml:space="preserve">
     <value>多表数据单选标签（按字段）</value>
   </data>
   <data name="Type_Ea_Web_Mold_SinglePickerRadio" xml:space="preserve">
@@ -1244,7 +1259,7 @@
   <data name="Type_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheetSection" xml:space="preserve">
     <value>表单区域</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Entitic_BentitySinglePickerPopup" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteSinglePickerPopup" xml:space="preserve">
     <value>数据单选页（按表）</value>
   </data>
   <data name="Property_Ea_Web_UI_HtmlA_CustomizedModalSize" xml:space="preserve">
@@ -1424,7 +1439,7 @@
   <data name="Type_Ea_Web_Authentication_Configuration_LoginableSpecializationItemModify" xml:space="preserve">
     <value>修改特殊用户设置</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopup" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_SiciteSinglePickerPopup" xml:space="preserve">
     <value>数据单选页（通用）</value>
   </data>
   <data name="Type_Ea_Web_FileStoring_FileDiskList" xml:space="preserve">
@@ -1442,7 +1457,7 @@
   <data name="Type_Ea_Web_Api_AnyApi" xml:space="preserve">
     <value>自定义API</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldPickerPopupMdiHeadDynamicPresence" xml:space="preserve">
     <value>引用多表弹出单选页头</value>
   </data>
   <data name="Type_Ea_Web_Nav_DirectoryMenuItem" xml:space="preserve">
@@ -1460,7 +1475,7 @@
   <data name="Type_Ea_Web_Mold_Entitic_ListTableDynamicPresence" xml:space="preserve">
     <value>数据表格</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopupTableDynamicPresence" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldPickerPopupTableDynamicPresence" xml:space="preserve">
     <value>引用单表弹出选择页数据表格</value>
   </data>
   <data name="TypeRes_Ea_Web_Data_Appearance_Bentitial_BentityAppearanceSheet_Default" xml:space="preserve">
@@ -1601,6 +1616,9 @@
   <data name="Property_Ea_Web_UI_AbstractHtmlA_ResponderKey" xml:space="preserve">
     <value>链接页面</value>
   </data>
+  <data name="Property_Ea_Web_UI_IResponderKeyControl_ResponderKey" xml:space="preserve">
+    <value>链接页面</value>
+  </data>
   <data name="Property_Ea_Web_UI_AbstractHtmlA_UsualModalSize" xml:space="preserve">
     <value>弹窗:窗口大小(常用)</value>
   </data>
@@ -1619,7 +1637,7 @@
   <data name="Property_Ea_Web_Responsive_OperationResponderExtension_OperationId" xml:space="preserve">
     <value>操作</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopup" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_BiciteSinglePickerPopup" xml:space="preserve">
     <value>多表数据单选页（通用）</value>
   </data>
   <data name="Type_Ea_Web_Mold_Entitic_GroupByPage" xml:space="preserve">
@@ -1684,6 +1702,9 @@
   </data>
   <data name="Property_Ea_Web_UI_HtmlDiv_EnableMasonry" xml:space="preserve">
     <value>砖墙式排列</value>
+  </data>
+  <data name="Property_Ea_Web_UI_HtmlDiv_SpecialPurpose" xml:space="preserve">
+    <value>特殊用途</value>
   </data>
   <data name="Property_Ea_Web_UI_Control_DataSources" xml:space="preserve">
     <value>数据源内容</value>
@@ -1913,7 +1934,7 @@
   <data name="Type_Ea_Web_Mold_Entitic_AddMdiHeadDynamicPresence" xml:space="preserve">
     <value>数据新增页头</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Entitic_BentitySinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
     <value>弹出单选页头</value>
   </data>
   <data name="Type_Ea_Web_Mold_Entitic_DetailHeadDynamicPresence" xml:space="preserve">
@@ -1943,16 +1964,16 @@
   <data name="Type_Ea_Web_Data_EdataSheetViewDynamicPresence" xml:space="preserve">
     <value>数据表单查看布局</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_BiciteSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
     <value>多目标表通用弹出单选页头(按数据)</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_SiciteSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
     <value>引用单表弹出选择页头(按数据)</value>
   </data>
   <data name="Type_Ea_Web_Mold_Entitic_GroupByTableDynamicPresence" xml:space="preserve">
     <value>分组报表格</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldPickerPopupMdiHeadDynamicPresence" xml:space="preserve">
     <value>引用单表弹出选择页头(按字段)</value>
   </data>
   <data name="Property_Ea_Web_Authentication_LoginBox_SuccessResponderKey" xml:space="preserve">
@@ -1999,6 +2020,9 @@
   </data>
   <data name="Property_Ea_Web_Data_DynamicTable_OperationColumnEnable" xml:space="preserve">
     <value>操作列</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_TextBfieldMarkdownEdit_SimpleMode" xml:space="preserve">
+    <value>最简模式</value>
   </data>
   <data name="Type_Ea_Web_Data_BooleanCheckBox" xml:space="preserve">
     <value>布尔值参数复选框</value>
@@ -2158,9 +2182,6 @@
   </data>
   <data name="Type_Ea_Web_UI_InputGroupCssName" xml:space="preserve">
     <value>输入组</value>
-  </data>
-  <data name="Type_Ea_Web_UI_JumbotronCssName" xml:space="preserve">
-    <value>巨幕</value>
   </data>
   <data name="Type_Ea_Web_UI_LayoutCssName" xml:space="preserve">
     <value>布局</value>
@@ -2486,10 +2507,10 @@
   <data name="Type_Ea_Web_Expressive_Normal_QueryItemTextBfieldControl" xml:space="preserve">
     <value>文本字段查询</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopupTabsPanel" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_BiciteSinglePickerPopupTabsPanel" xml:space="preserve">
     <value>单选引用多表面板</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupTablePanel" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_SiciteSinglePickerPopupTablePanel" xml:space="preserve">
     <value>单选引用单表面板</value>
   </data>
   <data name="Type_Ea_Web_Mold_MdiRegion" xml:space="preserve">
@@ -2592,7 +2613,7 @@
     <value>列跨度(自动)</value>
   </data>
   <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_ActSequenceStage" xml:space="preserve">
-    <value>动作序列阶段</value>
+    <value>动作生成序列阶段</value>
   </data>
   <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_IsAddingAct" xml:space="preserve">
     <value>动作生成</value>
@@ -2601,6 +2622,36 @@
     <value>预装填</value>
   </data>
   <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_Preprocess" xml:space="preserve">
+    <value>预处理</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_AddingActPrecondition" xml:space="preserve">
+    <value>动作生成先决条件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_Postfilling" xml:space="preserve">
+    <value>后装填</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_AddOperationEdataPanel_Postprocess" xml:space="preserve">
+    <value>后处理</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationEdataPanel_ActSequenceStage" xml:space="preserve">
+    <value>动作生成序列阶段</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationEdataPanel_AddingActPrecondition" xml:space="preserve">
+    <value>动作生成先决条件</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationEdataPanel_IsModifyingAct" xml:space="preserve">
+    <value>动作生成</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationEdataPanel_Postfilling" xml:space="preserve">
+    <value>后装填</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationEdataPanel_Postprocess" xml:space="preserve">
+    <value>后处理</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationEdataPanel_Prefilling" xml:space="preserve">
+    <value>预装填</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_ModifyOperationEdataPanel_Preprocess" xml:space="preserve">
     <value>预处理</value>
   </data>
   <data name="Type_Ea_Web_Expressive_Normal_NormalQueryPanel" xml:space="preserve">
@@ -2951,7 +3002,7 @@
   <data name="Type_Ea_Web_Authorization_SelectRoleTabsDynamicPresence" xml:space="preserve">
     <value>选择授权角色标签动态布局</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupPresenceProvider" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_SiciteSinglePickerPopupPresenceProvider" xml:space="preserve">
     <value>数据单选页（通用）布局</value>
   </data>
   <data name="Type_Ea_Web_ApplicationCustomConfigure" xml:space="preserve">
@@ -3026,6 +3077,9 @@
   <data name="Property_Ea_Web_Configuration_WebConfiguration_DataIslandParamName" xml:space="preserve">
     <value>数据岛请求参数名</value>
   </data>
+  <data name="Property_Ea_Web_Configuration_WebConfiguration_PageLoadingTimeoutSeconds" xml:space="preserve">
+    <value>页面加载超时（秒）</value>
+  </data>
   <data name="Type_Ea_Web_Configuration_WebConfigurationAuthentication" xml:space="preserve">
     <value>身份认证</value>
   </data>
@@ -3038,7 +3092,7 @@
   <data name="Property_Ea_Web_UI_HtmlFieldset_CollapseInitial" xml:space="preserve">
     <value>折叠初始值</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_MultipleSinglePickerPopupPresenceProvider" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_BiciteSinglePickerPopupPresenceProvider" xml:space="preserve">
     <value>多表数据单选页（通用）</value>
   </data>
   <data name="Type_Ea_Web_Mold_NormalHeadDynamicPresence" xml:space="preserve">
@@ -3095,7 +3149,7 @@
   <data name="Type_Ea_Web_Mold_Entitic_ListResponderExtension" xml:space="preserve">
     <value>数据列表页</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Data_SinglePickerPopupResponderExtension" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Data_SiciteSinglePickerPopupResponderExtension" xml:space="preserve">
     <value>数据单选页（通用）</value>
   </data>
   <data name="Type_Ea_Web_Mold_Entitic_AddResponderExtension" xml:space="preserve">
@@ -3110,10 +3164,10 @@
   <data name="Type_Ea_Web_Mold_Entitic_ModifyResponderExtension" xml:space="preserve">
     <value>数据修改页</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldSinglePickerPopupResponderExtension" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldPickerPopupResponderExtension" xml:space="preserve">
     <value>多表数据单选页（按字段）</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldSinglePickerPopupResponderExtension" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldPickerPopupResponderExtension" xml:space="preserve">
     <value>数据单选页（按字段）</value>
   </data>
   <data name="TypeRes_Ea_Web_StartupUtil_OtherError_Title" xml:space="preserve">
@@ -3170,10 +3224,10 @@
   <data name="Property_Ea_Web_UI_TableColumn_EnableIndividuality" xml:space="preserve">
     <value>支持个性化</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldMultiplePickerPopup" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldPickerPopup" xml:space="preserve">
     <value>多选引用单表多选页</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopup" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldPickerPopup" xml:space="preserve">
     <value>多选引用多表多选页</value>
   </data>
   <data name="Property_Ea_Web_Mold_Field_AbstractBfieldResponderExtension__G_Bentity" xml:space="preserve">
@@ -3235,6 +3289,12 @@
   </data>
   <data name="Type_Ea_Web_Mold_FullscreenButton" xml:space="preserve">
     <value>全屏切换按钮</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_PickerPopupFunctionButton" xml:space="preserve">
+    <value>选择弹窗功能按钮</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_PickerPopupFunctionButton_Function" xml:space="preserve">
+    <value>功能</value>
   </data>
   <data name="Type_Ea_Web_Data_Field_SiciteBfieldText" xml:space="preserve">
     <value>引用单表查看</value>
@@ -3320,6 +3380,9 @@
   <data name="Property_Ea_Web_UI_FormGroup_ColspanSm" xml:space="preserve">
     <value>列跨度(小)</value>
   </data>
+  <data name="Property_Ea_Web_UI_FormGroup_BreakAfter" xml:space="preserve">
+    <value>此后断行</value>
+  </data>
   <data name="Property_Ea_Web_Data_Operational_AddOperationHyperlink_FillingImmediately" xml:space="preserve">
     <value>装填立即执行</value>
   </data>
@@ -3373,6 +3436,27 @@
   </data>
   <data name="Type_Ea_Web_Data_Field_TextBfieldMarkdownView" xml:space="preserve">
     <value>文本字段Markdown查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Converge_NumericBfieldConvergeView" xml:space="preserve">
+    <value>数值字段聚合查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_Converge_CriteriaConvergeView" xml:space="preserve">
+    <value>条件聚合查看</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Converge_AbstractConvergeView_FormatString" xml:space="preserve">
+    <value>格式字符串</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Converge_AbstractConvergeView_BeforeText" xml:space="preserve">
+    <value>前置文本</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Converge_AbstractConvergeView_AfterText" xml:space="preserve">
+    <value>后置文本</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Converge_NumericBfieldConvergeView_ConvergingType" xml:space="preserve">
+    <value>聚合方式</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Converge_CriteriaConvergeView_Expression" xml:space="preserve">
+    <value>聚合表达式</value>
   </data>
   <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_PagingSize_" xml:space="preserve">
     <value>为空为全局默认值</value>
@@ -3458,6 +3542,12 @@
   <data name="Property_Ea_Web_Data_Field_SiciteBfieldInput_TargetOperationId" xml:space="preserve">
     <value>目标表操作</value>
   </data>
+  <data name="Property_Ea_Web_Data_Field_SiciteBfieldInput_ItemTemplate" xml:space="preserve">
+    <value>选项模版</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Field_SiciteBfieldInput_OptionTable" xml:space="preserve">
+    <value>选项表格式</value>
+  </data>
   <data name="Property_Ea_Web_UI_ButtonsBar_Left" xml:space="preserve">
     <value>左区</value>
   </data>
@@ -3524,10 +3614,10 @@
   <data name="Enum_Ea_Web_UI_BtnCssName_BtnSuccess" xml:space="preserve">
     <value>成功按钮</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Entitic_BentitySinglePickerPopupPresenceProvider" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteSinglePickerPopupPresenceProvider" xml:space="preserve">
     <value>数据单选页（按表）布局</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldMultiplePickerPopupPresenceProvider" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldPickerPopupPresenceProvider" xml:space="preserve">
     <value>多选引用单表多选页布局</value>
   </data>
   <data name="Type_Ea_Web_Appearance_ApplicationAppearance" xml:space="preserve">
@@ -3731,10 +3821,10 @@
   <data name="Property_Ea_Web_Responsive_ResponderJump_QueryStringFilling" xml:space="preserve">
     <value>请求参数装填</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupPresenceProvider" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldPickerPopupPresenceProvider" xml:space="preserve">
     <value>多选引用多表多选页布局</value>
   </data>
-  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldMultiplePickerPopupTabContent" xml:space="preserve">
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldPickerPopupTabContent" xml:space="preserve">
     <value>多选引用多表多选标签内容</value>
   </data>
   <data name="Type_Ea_Web_UI_PaginationOptions" xml:space="preserve">
@@ -3939,6 +4029,12 @@
   </data>
   <data name="Enum_Ea_Web_Mold_FullscreenButtonCssName_Normal" xml:space="preserve">
     <value>常规样式</value>
+  </data>
+  <data name="Enum_Ea_Web_Mold_PickerPopupFunction_Clear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="Enum_Ea_Web_Mold_PickerPopupFunction_Close" xml:space="preserve">
+    <value>关闭</value>
   </data>
   <data name="Enum_Ea_Web_Mold_MdiCssName_LeftMenu" xml:space="preserve">
     <value>左侧菜单</value>
@@ -4272,12 +4368,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_CardCssName_CardBody" xml:space="preserve">
     <value>卡片主体</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_CardCssName_CardColumns" xml:space="preserve">
-    <value>卡片分栏</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_CardCssName_CardDeck" xml:space="preserve">
-    <value>卡片组(有间隔)</value>
   </data>
   <data name="Enum_Ea_Web_UI_CardCssName_CardFooter" xml:space="preserve">
     <value>卡片底部</value>
@@ -4630,21 +4720,6 @@
   <data name="Enum_Ea_Web_UI_DropdownCssName_Dropup" xml:space="preserve">
     <value>上拉菜单</value>
   </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive16by9" xml:space="preserve">
-    <value>嵌入比例(16:9)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive1by1" xml:space="preserve">
-    <value>嵌入比例(1:1)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive21by9" xml:space="preserve">
-    <value>嵌入比例(21:9)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive4by3" xml:space="preserve">
-    <value>嵌入比例(4:3)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsiveItem" xml:space="preserve">
-    <value>嵌入内容</value>
-  </data>
   <data name="Enum_Ea_Web_UI_FieldsetCssName_Normal" xml:space="preserve">
     <value>常规样式</value>
   </data>
@@ -4732,47 +4807,23 @@
   <data name="Enum_Ea_Web_UI_FloatCssName_FloatEnd" xml:space="preserve">
     <value>右浮动</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgLeft" xml:space="preserve">
-    <value>左浮动(大屏)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgNone" xml:space="preserve">
     <value>无浮动(大屏)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgRight" xml:space="preserve">
-    <value>右浮动(大屏)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdLeft" xml:space="preserve">
-    <value>左浮动(中屏)</value>
   </data>
   <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdNone" xml:space="preserve">
     <value>无浮动(中屏)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdRight" xml:space="preserve">
-    <value>右浮动(中屏)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_FloatCssName_FloatNone" xml:space="preserve">
     <value>无浮动</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmLeft" xml:space="preserve">
-    <value>左浮动(小屏)</value>
   </data>
   <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmNone" xml:space="preserve">
     <value>无浮动(小屏)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmRight" xml:space="preserve">
-    <value>右浮动(小屏)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_FloatCssName_FloatStart" xml:space="preserve">
     <value>左浮动</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlLeft" xml:space="preserve">
-    <value>左浮动(超大屏)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlNone" xml:space="preserve">
     <value>无浮动(超大屏)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlRight" xml:space="preserve">
-    <value>右浮动(超大屏)</value>
   </data>
   <data name="Enum_Ea_Web_UI_FlowCellCssName_Content" xml:space="preserve">
     <value>内容格</value>
@@ -4867,9 +4918,6 @@
   <data name="Enum_Ea_Web_UI_FormCssName_IsValid" xml:space="preserve">
     <value>有效状态</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FormCssName_NeedsValidation" xml:space="preserve">
-    <value>需要验证</value>
-  </data>
   <data name="Enum_Ea_Web_UI_FormCssName_ValidFeedback" xml:space="preserve">
     <value>有效反馈</value>
   </data>
@@ -4884,9 +4932,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_HtmlFigureCssName_FigureImg" xml:space="preserve">
     <value>图示图片</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_HtmlPreCssName_Scrollable" xml:space="preserve">
-    <value>可滚动</value>
   </data>
   <data name="Enum_Ea_Web_UI_HtmlPreCssName_Wrapable" xml:space="preserve">
     <value>朴素格式</value>
@@ -4933,26 +4978,14 @@
   <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroup" xml:space="preserve">
     <value>输入组</value>
   </data>
-  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupAppend" xml:space="preserve">
-    <value>输入组后置</value>
-  </data>
   <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupLg" xml:space="preserve">
     <value>输入组(大)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupPrepend" xml:space="preserve">
-    <value>输入组前置</value>
   </data>
   <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupSm" xml:space="preserve">
     <value>输入组(小)</value>
   </data>
   <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupText" xml:space="preserve">
     <value>输入组文本</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_JumbotronCssName_Jumbotron" xml:space="preserve">
-    <value>巨幕</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_JumbotronCssName_JumbotronFluid" xml:space="preserve">
-    <value>巨幕(全宽)</value>
   </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_Col" xml:space="preserve">
     <value>列</value>
@@ -5239,12 +5272,6 @@
   <data name="Enum_Ea_Web_UI_LayoutCssName_GY5" xml:space="preserve">
     <value>垂直间隔(5级)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_NoGutters" xml:space="preserve">
-    <value>无间隔</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset0" xml:space="preserve">
-    <value>偏移0</value>
-  </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_Offset1" xml:space="preserve">
     <value>偏移1</value>
   </data>
@@ -5253,9 +5280,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_Offset11" xml:space="preserve">
     <value>偏移11</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset12" xml:space="preserve">
-    <value>偏移12</value>
   </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_Offset2" xml:space="preserve">
     <value>偏移2</value>
@@ -5293,9 +5317,6 @@
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg11" xml:space="preserve">
     <value>偏移11(大屏)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg12" xml:space="preserve">
-    <value>偏移12(大屏)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg2" xml:space="preserve">
     <value>偏移2(大屏)</value>
   </data>
@@ -5331,9 +5352,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd11" xml:space="preserve">
     <value>偏移11(中屏)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd12" xml:space="preserve">
-    <value>偏移12(中屏)</value>
   </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd2" xml:space="preserve">
     <value>偏移2(中屏)</value>
@@ -5371,9 +5389,6 @@
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm11" xml:space="preserve">
     <value>偏移11(小屏)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm12" xml:space="preserve">
-    <value>偏移12(小屏)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm2" xml:space="preserve">
     <value>偏移2(小屏)</value>
   </data>
@@ -5410,9 +5425,6 @@
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl11" xml:space="preserve">
     <value>偏移11(超大屏)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl12" xml:space="preserve">
-    <value>偏移12(超大屏)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl2" xml:space="preserve">
     <value>偏移2(超大屏)</value>
   </data>
@@ -5443,15 +5455,6 @@
   <data name="Enum_Ea_Web_UI_LayoutCssName_Order1" xml:space="preserve">
     <value>排序(1)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order10" xml:space="preserve">
-    <value>排序(10)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order11" xml:space="preserve">
-    <value>排序(11)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order12" xml:space="preserve">
-    <value>排序(12)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_Order2" xml:space="preserve">
     <value>排序(2)</value>
   </data>
@@ -5463,18 +5466,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_Order5" xml:space="preserve">
     <value>排序(5)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order6" xml:space="preserve">
-    <value>排序(6)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order7" xml:space="preserve">
-    <value>排序(7)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order8" xml:space="preserve">
-    <value>排序(8)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order9" xml:space="preserve">
-    <value>排序(9)</value>
   </data>
   <data name="Enum_Ea_Web_UI_LayoutCssName_OrderFirst" xml:space="preserve">
     <value>排序(最前)</value>
@@ -5881,12 +5872,6 @@
   <data name="Enum_Ea_Web_UI_ProgressCssName_ProgressBarStriped" xml:space="preserve">
     <value>进度条(条纹)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnly" xml:space="preserve">
-    <value>仅屏幕阅读器</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnlyFocusable" xml:space="preserve">
-    <value>仅屏幕阅读器(可聚焦)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SelectTransferCssName_Normal" xml:space="preserve">
     <value>常规样式</value>
   </data>
@@ -5920,92 +5905,20 @@
   <data name="Enum_Ea_Web_UI_SizingCssName_Mh100" xml:space="preserve">
     <value>最大高100%</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mh25" xml:space="preserve">
-    <value>最大高25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mh50" xml:space="preserve">
-    <value>最大高50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mh75" xml:space="preserve">
-    <value>最大高75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MhAuto" xml:space="preserve">
-    <value>最大高(自动)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SizingCssName_MinVh100" xml:space="preserve">
     <value>最小视口高100%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh25" xml:space="preserve">
-    <value>最小视口高25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh50" xml:space="preserve">
-    <value>最小视口高50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh75" xml:space="preserve">
-    <value>最小视口高75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVhAuto" xml:space="preserve">
-    <value>最小视口高(自动)</value>
   </data>
   <data name="Enum_Ea_Web_UI_SizingCssName_MinVw100" xml:space="preserve">
     <value>最小视口宽100%</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw25" xml:space="preserve">
-    <value>最小视口宽25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw50" xml:space="preserve">
-    <value>最小视口宽50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw75" xml:space="preserve">
-    <value>最小视口宽75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVwAuto" xml:space="preserve">
-    <value>最小视口宽(自动)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SizingCssName_Mw100" xml:space="preserve">
     <value>最大宽100%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mw25" xml:space="preserve">
-    <value>最大宽25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mw50" xml:space="preserve">
-    <value>最大宽50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mw75" xml:space="preserve">
-    <value>最大宽75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MwAuto" xml:space="preserve">
-    <value>最大宽(自动)</value>
   </data>
   <data name="Enum_Ea_Web_UI_SizingCssName_Vh100" xml:space="preserve">
     <value>视口高100%</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vh25" xml:space="preserve">
-    <value>视口高25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vh50" xml:space="preserve">
-    <value>视口高50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vh75" xml:space="preserve">
-    <value>视口高75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_VhAuto" xml:space="preserve">
-    <value>视口高(自动)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SizingCssName_Vw100" xml:space="preserve">
     <value>视口宽100%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vw25" xml:space="preserve">
-    <value>视口宽25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vw50" xml:space="preserve">
-    <value>视口宽50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vw75" xml:space="preserve">
-    <value>视口宽75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_VwAuto" xml:space="preserve">
-    <value>视口宽(自动)</value>
   </data>
   <data name="Enum_Ea_Web_UI_SizingCssName_W100" xml:space="preserve">
     <value>宽100%</value>
@@ -6169,9 +6082,6 @@
   <data name="Enum_Ea_Web_UI_SpacingCssName_P5" xml:space="preserve">
     <value>内边距(5级)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PAuto" xml:space="preserve">
-    <value>内边距(自动)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PB0" xml:space="preserve">
     <value>下内边距(无)</value>
   </data>
@@ -6189,9 +6099,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PB5" xml:space="preserve">
     <value>下内边距(5级)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PBAuto" xml:space="preserve">
-    <value>下内边距(自动)</value>
   </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PE0" xml:space="preserve">
     <value>结束内边距(无)</value>
@@ -6211,9 +6118,6 @@
   <data name="Enum_Ea_Web_UI_SpacingCssName_PE5" xml:space="preserve">
     <value>结束内边距(5级)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PEAuto" xml:space="preserve">
-    <value>结束内边距(自动)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PS0" xml:space="preserve">
     <value>起始内边距(无)</value>
   </data>
@@ -6231,9 +6135,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PS5" xml:space="preserve">
     <value>起始内边距(5级)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PSAuto" xml:space="preserve">
-    <value>起始内边距(自动)</value>
   </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PT0" xml:space="preserve">
     <value>上内边距(无)</value>
@@ -6253,9 +6154,6 @@
   <data name="Enum_Ea_Web_UI_SpacingCssName_PT5" xml:space="preserve">
     <value>上内边距(5级)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PTAuto" xml:space="preserve">
-    <value>上内边距(自动)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PX0" xml:space="preserve">
     <value>左右内边距(无)</value>
   </data>
@@ -6274,9 +6172,6 @@
   <data name="Enum_Ea_Web_UI_SpacingCssName_PX5" xml:space="preserve">
     <value>左右内边距(5级)</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PXAuto" xml:space="preserve">
-    <value>左右内边距(自动)</value>
-  </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PY0" xml:space="preserve">
     <value>上下内边距(无)</value>
   </data>
@@ -6294,9 +6189,6 @@
   </data>
   <data name="Enum_Ea_Web_UI_SpacingCssName_PY5" xml:space="preserve">
     <value>上下内边距(5级)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PYAuto" xml:space="preserve">
-    <value>上下内边距(自动)</value>
   </data>
   <data name="Enum_Ea_Web_UI_SpinnerCssName_SpinnerBorder" xml:space="preserve">
     <value>加载圈(边框)</value>
@@ -6553,14 +6445,8 @@
   <data name="Enum_Ea_Web_UI_UsualCssName_Clearfix" xml:space="preserve">
     <value>清除浮动</value>
   </data>
-  <data name="Enum_Ea_Web_UI_UsualCssName_Close" xml:space="preserve">
-    <value>关闭按钮</value>
-  </data>
   <data name="Enum_Ea_Web_UI_UsualCssName_Disabled" xml:space="preserve">
     <value>禁用</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_UsualCssName_TextHide" xml:space="preserve">
-    <value>隐藏文本</value>
   </data>
   <data name="Enum_Ea_Web_UI_UsualCssName_Vr" xml:space="preserve">
     <value>垂直分隔线</value>
@@ -6892,5 +6778,3848 @@
   </data>
   <data name="Type_Ea_Web_UI_TableIndividuality" xml:space="preserve">
     <value>表格个性化</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_BiciteMultiplePickerPopup" xml:space="preserve">
+    <value>多表数据多选页（通用）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_BiciteMultiplePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>多表数据多选页（通用）页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_BiciteMultiplePickerPopupPresenceProvider" xml:space="preserve">
+    <value>多表数据多选页（通用）布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_BiciteMultiplePickerPopupResponderExtension" xml:space="preserve">
+    <value>多表数据多选页（通用）响应者扩展</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_BiciteMultiplePickerPopupTabContent" xml:space="preserve">
+    <value>多表数据多选页（通用）标签</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_BiciteMultiplePickerPopupTabsPanel" xml:space="preserve">
+    <value>多表数据多选页（通用）面板</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_BiciteSinglePickerPopupResponderExtension" xml:space="preserve">
+    <value>多表数据单选页（通用）响应者扩展</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SiciteMultiplePickerPopup" xml:space="preserve">
+    <value>数据多选页（通用）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SiciteMultiplePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>数据多选页（通用）页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SiciteMultiplePickerPopupNormalQueryPanel" xml:space="preserve">
+    <value>数据多选页（通用）查询面板</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SiciteMultiplePickerPopupPresenceProvider" xml:space="preserve">
+    <value>数据多选页（通用）布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SiciteMultiplePickerPopupResponderExtension" xml:space="preserve">
+    <value>数据多选页（通用）响应者扩展</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Data_SiciteSinglePickerPopupNormalQueryPanel" xml:space="preserve">
+    <value>数据单选页（通用）查询面板</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteMultiplePickerPopup" xml:space="preserve">
+    <value>数据多选页（按表）</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteMultiplePickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>数据多选页（按表）页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteMultiplePickerPopupPresenceProvider" xml:space="preserve">
+    <value>数据多选页（按表）布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteMultiplePickerPopupResponderExtension" xml:space="preserve">
+    <value>数据多选页（按表）响应者扩展</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteMultiplePickerPopupResponderProcessor" xml:space="preserve">
+    <value>数据多选页（按表）处理器</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteSinglePickerPopupResponderExtension" xml:space="preserve">
+    <value>数据单选页（按表）响应者扩展</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Entitic_SiciteSinglePickerPopupResponderProcessor" xml:space="preserve">
+    <value>数据单选页（按表）处理器</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldPickerPopupPresenceProvider" xml:space="preserve">
+    <value>多表数据单选页（按字段）布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldPickerPopupResponderProcessor" xml:space="preserve">
+    <value>多表数据单选页（按字段）处理器</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_BiciteBfieldPickerPopupTabsDynamicPresence" xml:space="preserve">
+    <value>多表数据单选页（按字段）标签布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldPickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>多表数据多选页（按字段）页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldPickerPopupResponderExtension" xml:space="preserve">
+    <value>多表数据多选页（按字段）响应者扩展</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldPickerPopupResponderProcessor" xml:space="preserve">
+    <value>多表数据多选页（按字段）处理器</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiBiciteBfieldPickerPopupTabsDynamicPresence" xml:space="preserve">
+    <value>多表数据多选页（按字段）标签布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldPickerPopupMdiHeadDynamicPresence" xml:space="preserve">
+    <value>数据多选页（按字段）页头</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldPickerPopupResponderExtension" xml:space="preserve">
+    <value>数据多选页（按字段）响应者扩展</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldPickerPopupResponderProcessor" xml:space="preserve">
+    <value>数据多选页（按字段）处理器</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldPickerPopupTabContent" xml:space="preserve">
+    <value>数据多选页（按字段）标签</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_MultiSiciteBfieldPickerPopupTabsDynamicPresence" xml:space="preserve">
+    <value>数据多选页（按字段）标签布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldPickerPopupPresenceProvider" xml:space="preserve">
+    <value>数据单选页（按字段）布局</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_SiciteBfieldPickerPopupResponderProcessor" xml:space="preserve">
+    <value>数据单选页（按字段）处理器</value>
+  </data>
+  <data name="Type_Ea_Web_Mold_Field_SiciteSinglePickerPopupTableDynamicPresence" xml:space="preserve">
+    <value>数据单选页（通用）表格布局</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_BentityFileViewDynamicPresence" xml:space="preserve">
+    <value>表文件查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_BentityFileThumbViewDynamicPresence" xml:space="preserve">
+    <value>表文件缩略图查看</value>
+  </data>
+  <data name="Type_Ea_Web_Data_File_BentityFileVideoViewDynamicPresence" xml:space="preserve">
+    <value>表文件视频查看</value>
+  </data>
+  <data name="Type_Ea_Web_UI_AccordionCssName" xml:space="preserve">
+    <value>手风琴</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PlaceholderCssName" xml:space="preserve">
+    <value>占位符</value>
+  </data>
+  <data name="Type_Ea_Web_UI_PopoverCssName" xml:space="preserve">
+    <value>弹出框</value>
+  </data>
+  <data name="Type_Ea_Web_UI_TooltipCssName" xml:space="preserve">
+    <value>气泡提示</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ObjectFitCssName" xml:space="preserve">
+    <value>对象适配</value>
+  </data>
+  <data name="Type_Ea_Web_UI_GapCssName" xml:space="preserve">
+    <value>间距</value>
+  </data>
+  <data name="Type_Ea_Web_UI_OpacityCssName" xml:space="preserve">
+    <value>不透明度</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ZIndexCssName" xml:space="preserve">
+    <value>层级</value>
+  </data>
+  <data name="Type_Ea_Web_UI_UserSelectCssName" xml:space="preserve">
+    <value>文本选择</value>
+  </data>
+  <data name="Type_Ea_Web_UI_FocusRingCssName" xml:space="preserve">
+    <value>焦点环</value>
+  </data>
+  <data name="Type_Ea_Web_UI_RatioCssName" xml:space="preserve">
+    <value>比例</value>
+  </data>
+  <data name="Type_Ea_Web_UI_StackCssName" xml:space="preserve">
+    <value>堆叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccordionCssName_Accordion" xml:space="preserve">
+    <value>手风琴</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccordionCssName_AccordionBody" xml:space="preserve">
+    <value>手风琴主体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccordionCssName_AccordionButton" xml:space="preserve">
+    <value>手风琴按钮</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccordionCssName_AccordionCollapse" xml:space="preserve">
+    <value>手风琴折叠区</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccordionCssName_AccordionFlush" xml:space="preserve">
+    <value>无边框手风琴</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccordionCssName_AccordionHeader" xml:space="preserve">
+    <value>手风琴头部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AccordionCssName_AccordionItem" xml:space="preserve">
+    <value>手风琴项</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_AlertCssName_AlertLink" xml:space="preserve">
+    <value>警告框链接</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentAround" xml:space="preserve">
+    <value>多行交叉轴对齐-环绕分布</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentBetween" xml:space="preserve">
+    <value>多行交叉轴对齐-两端对齐</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentCenter" xml:space="preserve">
+    <value>多行交叉轴对齐-居中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentEnd" xml:space="preserve">
+    <value>多行交叉轴对齐-结束</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentLgAround" xml:space="preserve">
+    <value>多行交叉轴对齐-环绕分布（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentLgBetween" xml:space="preserve">
+    <value>多行交叉轴对齐-两端对齐（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentLgCenter" xml:space="preserve">
+    <value>多行交叉轴对齐-居中（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentLgEnd" xml:space="preserve">
+    <value>多行交叉轴对齐-结束（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentLgStart" xml:space="preserve">
+    <value>多行交叉轴对齐-起始（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentLgStretch" xml:space="preserve">
+    <value>多行交叉轴对齐-拉伸（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentMdAround" xml:space="preserve">
+    <value>多行交叉轴对齐-环绕分布（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentMdBetween" xml:space="preserve">
+    <value>多行交叉轴对齐-两端对齐（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentMdCenter" xml:space="preserve">
+    <value>多行交叉轴对齐-居中（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentMdEnd" xml:space="preserve">
+    <value>多行交叉轴对齐-结束（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentMdStart" xml:space="preserve">
+    <value>多行交叉轴对齐-起始（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentMdStretch" xml:space="preserve">
+    <value>多行交叉轴对齐-拉伸（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentSmAround" xml:space="preserve">
+    <value>多行交叉轴对齐-环绕分布（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentSmBetween" xml:space="preserve">
+    <value>多行交叉轴对齐-两端对齐（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentSmCenter" xml:space="preserve">
+    <value>多行交叉轴对齐-居中（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentSmEnd" xml:space="preserve">
+    <value>多行交叉轴对齐-结束（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentSmStart" xml:space="preserve">
+    <value>多行交叉轴对齐-起始（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentSmStretch" xml:space="preserve">
+    <value>多行交叉轴对齐-拉伸（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentStart" xml:space="preserve">
+    <value>多行交叉轴对齐-起始</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentStretch" xml:space="preserve">
+    <value>多行交叉轴对齐-拉伸</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXlAround" xml:space="preserve">
+    <value>多行交叉轴对齐-环绕分布（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXlBetween" xml:space="preserve">
+    <value>多行交叉轴对齐-两端对齐（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXlCenter" xml:space="preserve">
+    <value>多行交叉轴对齐-居中（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXlEnd" xml:space="preserve">
+    <value>多行交叉轴对齐-结束（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXlStart" xml:space="preserve">
+    <value>多行交叉轴对齐-起始（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXlStretch" xml:space="preserve">
+    <value>多行交叉轴对齐-拉伸（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXxlAround" xml:space="preserve">
+    <value>多行交叉轴对齐-环绕分布（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXxlBetween" xml:space="preserve">
+    <value>多行交叉轴对齐-两端对齐（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXxlCenter" xml:space="preserve">
+    <value>多行交叉轴对齐-居中（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXxlEnd" xml:space="preserve">
+    <value>多行交叉轴对齐-结束（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXxlStart" xml:space="preserve">
+    <value>多行交叉轴对齐-起始（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignContentXxlStretch" xml:space="preserve">
+    <value>多行交叉轴对齐-拉伸（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsLgBaseline" xml:space="preserve">
+    <value>交叉轴对齐-基线（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsLgCenter" xml:space="preserve">
+    <value>交叉轴对齐-居中（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsLgEnd" xml:space="preserve">
+    <value>交叉轴对齐-结束（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsLgStart" xml:space="preserve">
+    <value>交叉轴对齐-起始（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsLgStretch" xml:space="preserve">
+    <value>交叉轴对齐-拉伸（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsMdBaseline" xml:space="preserve">
+    <value>交叉轴对齐-基线（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsMdCenter" xml:space="preserve">
+    <value>交叉轴对齐-居中（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsMdEnd" xml:space="preserve">
+    <value>交叉轴对齐-结束（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsMdStart" xml:space="preserve">
+    <value>交叉轴对齐-起始（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsSmBaseline" xml:space="preserve">
+    <value>交叉轴对齐-基线（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsSmCenter" xml:space="preserve">
+    <value>交叉轴对齐-居中（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsSmEnd" xml:space="preserve">
+    <value>交叉轴对齐-结束（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsSmStart" xml:space="preserve">
+    <value>交叉轴对齐-起始（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsSmStretch" xml:space="preserve">
+    <value>交叉轴对齐-拉伸（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXlBaseline" xml:space="preserve">
+    <value>交叉轴对齐-基线（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXlCenter" xml:space="preserve">
+    <value>交叉轴对齐-居中（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXlEnd" xml:space="preserve">
+    <value>交叉轴对齐-结束（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXlStart" xml:space="preserve">
+    <value>交叉轴对齐-起始（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXlStretch" xml:space="preserve">
+    <value>交叉轴对齐-拉伸（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXxlBaseline" xml:space="preserve">
+    <value>交叉轴对齐-基线（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXxlCenter" xml:space="preserve">
+    <value>交叉轴对齐-居中（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXxlEnd" xml:space="preserve">
+    <value>交叉轴对齐-结束（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXxlStart" xml:space="preserve">
+    <value>交叉轴对齐-起始（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignItemsXxlStretch" xml:space="preserve">
+    <value>交叉轴对齐-拉伸（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfAuto" xml:space="preserve">
+    <value>自身交叉轴对齐-自动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfBaseline" xml:space="preserve">
+    <value>自身交叉轴对齐-基线</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfLgAuto" xml:space="preserve">
+    <value>自身交叉轴对齐-自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfLgBaseline" xml:space="preserve">
+    <value>自身交叉轴对齐-基线（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfLgCenter" xml:space="preserve">
+    <value>自身交叉轴对齐-居中（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfLgEnd" xml:space="preserve">
+    <value>自身交叉轴对齐-结束（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfLgStart" xml:space="preserve">
+    <value>自身交叉轴对齐-起始（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfLgStretch" xml:space="preserve">
+    <value>自身交叉轴对齐-拉伸（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfMdAuto" xml:space="preserve">
+    <value>自身交叉轴对齐-自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfMdBaseline" xml:space="preserve">
+    <value>自身交叉轴对齐-基线（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfMdCenter" xml:space="preserve">
+    <value>自身交叉轴对齐-居中（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfMdEnd" xml:space="preserve">
+    <value>自身交叉轴对齐-结束（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfMdStart" xml:space="preserve">
+    <value>自身交叉轴对齐-起始（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfMdStretch" xml:space="preserve">
+    <value>自身交叉轴对齐-拉伸（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfSmAuto" xml:space="preserve">
+    <value>自身交叉轴对齐-自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfSmBaseline" xml:space="preserve">
+    <value>自身交叉轴对齐-基线（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfSmCenter" xml:space="preserve">
+    <value>自身交叉轴对齐-居中（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfSmEnd" xml:space="preserve">
+    <value>自身交叉轴对齐-结束（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfSmStart" xml:space="preserve">
+    <value>自身交叉轴对齐-起始（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfSmStretch" xml:space="preserve">
+    <value>自身交叉轴对齐-拉伸（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfStretch" xml:space="preserve">
+    <value>自身交叉轴对齐-拉伸</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXlAuto" xml:space="preserve">
+    <value>自身交叉轴对齐-自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXlBaseline" xml:space="preserve">
+    <value>自身交叉轴对齐-基线（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXlCenter" xml:space="preserve">
+    <value>自身交叉轴对齐-居中（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXlEnd" xml:space="preserve">
+    <value>自身交叉轴对齐-结束（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXlStart" xml:space="preserve">
+    <value>自身交叉轴对齐-起始（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXlStretch" xml:space="preserve">
+    <value>自身交叉轴对齐-拉伸（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXxlAuto" xml:space="preserve">
+    <value>自身交叉轴对齐-自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXxlBaseline" xml:space="preserve">
+    <value>自身交叉轴对齐-基线（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXxlCenter" xml:space="preserve">
+    <value>自身交叉轴对齐-居中（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXxlEnd" xml:space="preserve">
+    <value>自身交叉轴对齐-结束（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXxlStart" xml:space="preserve">
+    <value>自身交叉轴对齐-起始（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_AlignSelfXxlStretch" xml:space="preserve">
+    <value>自身交叉轴对齐-拉伸（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BgCssName_BgOpacity100" xml:space="preserve">
+    <value>背景不透明度 100</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Border1" xml:space="preserve">
+    <value>边框宽度 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Border2" xml:space="preserve">
+    <value>边框宽度 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Border3" xml:space="preserve">
+    <value>边框宽度 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Border4" xml:space="preserve">
+    <value>边框宽度 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Border5" xml:space="preserve">
+    <value>边框宽度 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderBlack" xml:space="preserve">
+    <value>边框颜色-黑色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderDangerSubtle" xml:space="preserve">
+    <value>边框颜色-危险（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderDarkSubtle" xml:space="preserve">
+    <value>边框颜色-暗色（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderInfoSubtle" xml:space="preserve">
+    <value>边框颜色-信息（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderLightSubtle" xml:space="preserve">
+    <value>边框颜色-亮色（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderOpacity10" xml:space="preserve">
+    <value>边框不透明度 10</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderOpacity100" xml:space="preserve">
+    <value>边框不透明度 100</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderPrimarySubtle" xml:space="preserve">
+    <value>边框颜色-主要（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderSecondarySubtle" xml:space="preserve">
+    <value>边框颜色-次要（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderSuccessSubtle" xml:space="preserve">
+    <value>边框颜色-成功（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_BorderWarningSubtle" xml:space="preserve">
+    <value>边框颜色-警告（柔和）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_BsPopoverAuto" xml:space="preserve">
+    <value>弹出框定位-自动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_BsPopoverBottom" xml:space="preserve">
+    <value>弹出框定位-下</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_BsPopoverEnd" xml:space="preserve">
+    <value>弹出框定位-结束</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_BsPopoverStart" xml:space="preserve">
+    <value>弹出框定位-开始</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_BsPopoverTop" xml:space="preserve">
+    <value>弹出框定位-上</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_BsTooltipAuto" xml:space="preserve">
+    <value>气泡提示定位-自动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_BsTooltipBottom" xml:space="preserve">
+    <value>气泡提示定位-下</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_BsTooltipEnd" xml:space="preserve">
+    <value>气泡提示定位-结束</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_BsTooltipStart" xml:space="preserve">
+    <value>气泡提示定位-开始</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_BsTooltipTop" xml:space="preserve">
+    <value>气泡提示定位-上</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_CaptionTop" xml:space="preserve">
+    <value>表格标题在顶部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardHeaderPills" xml:space="preserve">
+    <value>卡片头部胶囊导航</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardHeaderTabs" xml:space="preserve">
+    <value>卡片头部选项卡</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselDark" xml:space="preserve">
+    <value>深色走马灯</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselFade" xml:space="preserve">
+    <value>淡入淡出走马灯</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselItemEnd" xml:space="preserve">
+    <value>走马灯项-过渡结束</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselItemNext" xml:space="preserve">
+    <value>走马灯项-下一个</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselItemPrev" xml:space="preserve">
+    <value>走马灯项-上一个</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CarouselCssName_CarouselItemStart" xml:space="preserve">
+    <value>走马灯项-过渡开始</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_ColFormLabelLg" xml:space="preserve">
+    <value>表单标签（大）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_ColFormLabelSm" xml:space="preserve">
+    <value>表单标签（小）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl" xml:space="preserve">
+    <value>等分列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl1" xml:space="preserve">
+    <value>列宽 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl10" xml:space="preserve">
+    <value>列宽 10（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl11" xml:space="preserve">
+    <value>列宽 11（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl12" xml:space="preserve">
+    <value>列宽 12（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl2" xml:space="preserve">
+    <value>列宽 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl3" xml:space="preserve">
+    <value>列宽 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl4" xml:space="preserve">
+    <value>列宽 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl5" xml:space="preserve">
+    <value>列宽 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl6" xml:space="preserve">
+    <value>列宽 6（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl7" xml:space="preserve">
+    <value>列宽 7（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl8" xml:space="preserve">
+    <value>列宽 8（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxl9" xml:space="preserve">
+    <value>列宽 9（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColXxlAuto" xml:space="preserve">
+    <value>列宽自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CollapseCssName_Collapsed" xml:space="preserve">
+    <value>已折叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Collapsing" xml:space="preserve">
+    <value>折叠中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGap0" xml:space="preserve">
+    <value>列间距 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGap1" xml:space="preserve">
+    <value>列间距 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGap2" xml:space="preserve">
+    <value>列间距 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGap3" xml:space="preserve">
+    <value>列间距 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGap4" xml:space="preserve">
+    <value>列间距 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGap5" xml:space="preserve">
+    <value>列间距 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapLg0" xml:space="preserve">
+    <value>列间距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapLg1" xml:space="preserve">
+    <value>列间距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapLg2" xml:space="preserve">
+    <value>列间距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapLg3" xml:space="preserve">
+    <value>列间距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapLg4" xml:space="preserve">
+    <value>列间距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapLg5" xml:space="preserve">
+    <value>列间距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapMd0" xml:space="preserve">
+    <value>列间距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapMd1" xml:space="preserve">
+    <value>列间距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapMd2" xml:space="preserve">
+    <value>列间距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapMd3" xml:space="preserve">
+    <value>列间距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapMd4" xml:space="preserve">
+    <value>列间距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapMd5" xml:space="preserve">
+    <value>列间距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapSm0" xml:space="preserve">
+    <value>列间距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapSm1" xml:space="preserve">
+    <value>列间距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapSm2" xml:space="preserve">
+    <value>列间距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapSm3" xml:space="preserve">
+    <value>列间距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapSm4" xml:space="preserve">
+    <value>列间距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapSm5" xml:space="preserve">
+    <value>列间距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXl0" xml:space="preserve">
+    <value>列间距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXl1" xml:space="preserve">
+    <value>列间距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXl2" xml:space="preserve">
+    <value>列间距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXl3" xml:space="preserve">
+    <value>列间距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXl4" xml:space="preserve">
+    <value>列间距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXl5" xml:space="preserve">
+    <value>列间距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXxl0" xml:space="preserve">
+    <value>列间距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXxl1" xml:space="preserve">
+    <value>列间距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXxl2" xml:space="preserve">
+    <value>列间距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXxl3" xml:space="preserve">
+    <value>列间距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXxl4" xml:space="preserve">
+    <value>列间距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_ColumnGapXxl5" xml:space="preserve">
+    <value>列间距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DInlineGrid" xml:space="preserve">
+    <value>显示-行内网格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DLgInlineGrid" xml:space="preserve">
+    <value>显示-行内网格（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DMdInlineGrid" xml:space="preserve">
+    <value>显示-行内网格（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintBlock" xml:space="preserve">
+    <value>打印时显示-块</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintFlex" xml:space="preserve">
+    <value>打印时显示-弹性</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintGrid" xml:space="preserve">
+    <value>打印时显示-网格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintInline" xml:space="preserve">
+    <value>打印时显示-行内</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintInlineBlock" xml:space="preserve">
+    <value>打印时显示-行内块</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintInlineFlex" xml:space="preserve">
+    <value>打印时显示-行内弹性</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintInlineGrid" xml:space="preserve">
+    <value>打印时显示-行内网格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintNone" xml:space="preserve">
+    <value>打印时显示-隐藏</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintTable" xml:space="preserve">
+    <value>打印时显示-表格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintTableCell" xml:space="preserve">
+    <value>打印时显示-表格单元格</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DPrintTableRow" xml:space="preserve">
+    <value>打印时显示-表格行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DSmInlineGrid" xml:space="preserve">
+    <value>显示-行内网格（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXlInlineGrid" xml:space="preserve">
+    <value>显示-行内网格（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlBlock" xml:space="preserve">
+    <value>显示-块（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlFlex" xml:space="preserve">
+    <value>显示-弹性（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlGrid" xml:space="preserve">
+    <value>显示-网格（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlInline" xml:space="preserve">
+    <value>显示-行内（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlInlineBlock" xml:space="preserve">
+    <value>显示-行内块（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlInlineFlex" xml:space="preserve">
+    <value>显示-行内弹性（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlInlineGrid" xml:space="preserve">
+    <value>显示-行内网格（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlNone" xml:space="preserve">
+    <value>显示-隐藏（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlTable" xml:space="preserve">
+    <value>显示-表格（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlTableCell" xml:space="preserve">
+    <value>显示-表格单元格（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DisplayCssName_DXxlTableRow" xml:space="preserve">
+    <value>显示-表格行（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownCenter" xml:space="preserve">
+    <value>下拉菜单居中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXxlEnd" xml:space="preserve">
+    <value>下拉菜单结束对齐（xxl）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropdownMenuXxlStart" xml:space="preserve">
+    <value>下拉菜单起始对齐（xxl）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_DropdownCssName_DropupCenter" xml:space="preserve">
+    <value>上拉菜单居中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Fade" xml:space="preserve">
+    <value>淡入淡出</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexFill" xml:space="preserve">
+    <value>弹性-自动填充</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgFill" xml:space="preserve">
+    <value>弹性-自动填充（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgGrow0" xml:space="preserve">
+    <value>弹性-禁止伸展（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgGrow1" xml:space="preserve">
+    <value>弹性-允许伸展（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgNowrap" xml:space="preserve">
+    <value>弹性-不换行（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgShrink0" xml:space="preserve">
+    <value>弹性-禁止收缩（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgShrink1" xml:space="preserve">
+    <value>弹性-允许收缩（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgWrap" xml:space="preserve">
+    <value>弹性-允许换行（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexLgWrapReverse" xml:space="preserve">
+    <value>弹性-反向换行（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdFill" xml:space="preserve">
+    <value>弹性-自动填充（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdGrow0" xml:space="preserve">
+    <value>弹性-禁止伸展（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdGrow1" xml:space="preserve">
+    <value>弹性-允许伸展（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdNowrap" xml:space="preserve">
+    <value>弹性-不换行（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdShrink0" xml:space="preserve">
+    <value>弹性-禁止收缩（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdShrink1" xml:space="preserve">
+    <value>弹性-允许收缩（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdWrap" xml:space="preserve">
+    <value>弹性-允许换行（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexMdWrapReverse" xml:space="preserve">
+    <value>弹性-反向换行（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexNowrap" xml:space="preserve">
+    <value>弹性-不换行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmFill" xml:space="preserve">
+    <value>弹性-自动填充（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmGrow0" xml:space="preserve">
+    <value>弹性-禁止伸展（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmGrow1" xml:space="preserve">
+    <value>弹性-允许伸展（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmNowrap" xml:space="preserve">
+    <value>弹性-不换行（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmShrink0" xml:space="preserve">
+    <value>弹性-禁止收缩（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmShrink1" xml:space="preserve">
+    <value>弹性-允许收缩（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmWrap" xml:space="preserve">
+    <value>弹性-允许换行（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexSmWrapReverse" xml:space="preserve">
+    <value>弹性-反向换行（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexWrap" xml:space="preserve">
+    <value>弹性-允许换行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexWrapReverse" xml:space="preserve">
+    <value>弹性-反向换行</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlFill" xml:space="preserve">
+    <value>弹性-自动填充（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlGrow0" xml:space="preserve">
+    <value>弹性-禁止伸展（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlGrow1" xml:space="preserve">
+    <value>弹性-允许伸展（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlNowrap" xml:space="preserve">
+    <value>弹性-不换行（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlShrink0" xml:space="preserve">
+    <value>弹性-禁止收缩（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlShrink1" xml:space="preserve">
+    <value>弹性-允许收缩（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlWrap" xml:space="preserve">
+    <value>弹性-允许换行（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXlWrapReverse" xml:space="preserve">
+    <value>弹性-反向换行（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlColumn" xml:space="preserve">
+    <value>弹性-纵向排列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlColumnReverse" xml:space="preserve">
+    <value>弹性-纵向反向排列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlFill" xml:space="preserve">
+    <value>弹性-自动填充（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlGrow0" xml:space="preserve">
+    <value>弹性-禁止伸展（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlGrow1" xml:space="preserve">
+    <value>弹性-允许伸展（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlNowrap" xml:space="preserve">
+    <value>弹性-不换行（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlRow" xml:space="preserve">
+    <value>弹性-横向排列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlRowReverse" xml:space="preserve">
+    <value>弹性-横向反向排列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlShrink0" xml:space="preserve">
+    <value>弹性-禁止收缩（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlShrink1" xml:space="preserve">
+    <value>弹性-允许收缩（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlWrap" xml:space="preserve">
+    <value>弹性-允许换行（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_FlexXxlWrapReverse" xml:space="preserve">
+    <value>弹性-反向换行（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgEnd" xml:space="preserve">
+    <value>浮动-结束（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgStart" xml:space="preserve">
+    <value>浮动-起始（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdEnd" xml:space="preserve">
+    <value>浮动-结束（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdStart" xml:space="preserve">
+    <value>浮动-起始（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmEnd" xml:space="preserve">
+    <value>浮动-结束（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmStart" xml:space="preserve">
+    <value>浮动-起始（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlEnd" xml:space="preserve">
+    <value>浮动-结束（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlStart" xml:space="preserve">
+    <value>浮动-起始（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXxlEnd" xml:space="preserve">
+    <value>浮动-结束（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXxlNone" xml:space="preserve">
+    <value>浮动-不浮动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXxlStart" xml:space="preserve">
+    <value>浮动-起始（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRing" xml:space="preserve">
+    <value>焦点环</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingDanger" xml:space="preserve">
+    <value>焦点环-危险</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingDark" xml:space="preserve">
+    <value>焦点环-暗色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingInfo" xml:space="preserve">
+    <value>焦点环-信息</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingLight" xml:space="preserve">
+    <value>焦点环-亮色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingPrimary" xml:space="preserve">
+    <value>焦点环-主要</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingSecondary" xml:space="preserve">
+    <value>焦点环-次要</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingSuccess" xml:space="preserve">
+    <value>焦点环-成功</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FocusRingCssName_FocusRingWarning" xml:space="preserve">
+    <value>焦点环-警告</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormCheckReverse" xml:space="preserve">
+    <value>反向复选</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormControlColor" xml:space="preserve">
+    <value>颜色控件</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_FormLabel" xml:space="preserve">
+    <value>表单标签</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_FwMedium" xml:space="preserve">
+    <value>字重-中等</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TypographyCssName_FwSemibold" xml:space="preserve">
+    <value>字重-半粗</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GLg0" xml:space="preserve">
+    <value>网格间距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GLg1" xml:space="preserve">
+    <value>网格间距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GLg2" xml:space="preserve">
+    <value>网格间距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GLg3" xml:space="preserve">
+    <value>网格间距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GLg4" xml:space="preserve">
+    <value>网格间距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GLg5" xml:space="preserve">
+    <value>网格间距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GMd0" xml:space="preserve">
+    <value>网格间距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GMd1" xml:space="preserve">
+    <value>网格间距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GMd2" xml:space="preserve">
+    <value>网格间距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GMd3" xml:space="preserve">
+    <value>网格间距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GMd4" xml:space="preserve">
+    <value>网格间距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GMd5" xml:space="preserve">
+    <value>网格间距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GSm0" xml:space="preserve">
+    <value>网格间距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GSm1" xml:space="preserve">
+    <value>网格间距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GSm2" xml:space="preserve">
+    <value>网格间距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GSm3" xml:space="preserve">
+    <value>网格间距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GSm4" xml:space="preserve">
+    <value>网格间距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GSm5" xml:space="preserve">
+    <value>网格间距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXl0" xml:space="preserve">
+    <value>网格间距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXl1" xml:space="preserve">
+    <value>网格间距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXl2" xml:space="preserve">
+    <value>网格间距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXl3" xml:space="preserve">
+    <value>网格间距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXl4" xml:space="preserve">
+    <value>网格间距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXl5" xml:space="preserve">
+    <value>网格间距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G_Xxl0" xml:space="preserve">
+    <value>网格间距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G_Xxl1" xml:space="preserve">
+    <value>网格间距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G_Xxl2" xml:space="preserve">
+    <value>网格间距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G_Xxl3" xml:space="preserve">
+    <value>网格间距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G_Xxl4" xml:space="preserve">
+    <value>网格间距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_G_Xxl5" xml:space="preserve">
+    <value>网格间距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_Gap0" xml:space="preserve">
+    <value>间距 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_Gap1" xml:space="preserve">
+    <value>间距 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_Gap2" xml:space="preserve">
+    <value>间距 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_Gap3" xml:space="preserve">
+    <value>间距 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_Gap4" xml:space="preserve">
+    <value>间距 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_Gap5" xml:space="preserve">
+    <value>间距 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapLg0" xml:space="preserve">
+    <value>间距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapLg1" xml:space="preserve">
+    <value>间距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapLg2" xml:space="preserve">
+    <value>间距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapLg3" xml:space="preserve">
+    <value>间距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapLg4" xml:space="preserve">
+    <value>间距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapLg5" xml:space="preserve">
+    <value>间距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapMd0" xml:space="preserve">
+    <value>间距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapMd1" xml:space="preserve">
+    <value>间距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapMd2" xml:space="preserve">
+    <value>间距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapMd3" xml:space="preserve">
+    <value>间距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapMd4" xml:space="preserve">
+    <value>间距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapMd5" xml:space="preserve">
+    <value>间距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapSm0" xml:space="preserve">
+    <value>间距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapSm1" xml:space="preserve">
+    <value>间距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapSm2" xml:space="preserve">
+    <value>间距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapSm3" xml:space="preserve">
+    <value>间距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapSm4" xml:space="preserve">
+    <value>间距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapSm5" xml:space="preserve">
+    <value>间距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXl0" xml:space="preserve">
+    <value>间距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXl1" xml:space="preserve">
+    <value>间距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXl2" xml:space="preserve">
+    <value>间距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXl3" xml:space="preserve">
+    <value>间距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXl4" xml:space="preserve">
+    <value>间距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXl5" xml:space="preserve">
+    <value>间距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXxl0" xml:space="preserve">
+    <value>间距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXxl1" xml:space="preserve">
+    <value>间距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXxl2" xml:space="preserve">
+    <value>间距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXxl3" xml:space="preserve">
+    <value>间距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXxl4" xml:space="preserve">
+    <value>间距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_GapCssName_GapXxl5" xml:space="preserve">
+    <value>间距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXLg0" xml:space="preserve">
+    <value>水平网格间距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXLg1" xml:space="preserve">
+    <value>水平网格间距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXLg2" xml:space="preserve">
+    <value>水平网格间距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXLg3" xml:space="preserve">
+    <value>水平网格间距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXLg4" xml:space="preserve">
+    <value>水平网格间距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXLg5" xml:space="preserve">
+    <value>水平网格间距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXMd0" xml:space="preserve">
+    <value>水平网格间距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXMd1" xml:space="preserve">
+    <value>水平网格间距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXMd2" xml:space="preserve">
+    <value>水平网格间距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXMd3" xml:space="preserve">
+    <value>水平网格间距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXMd4" xml:space="preserve">
+    <value>水平网格间距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXMd5" xml:space="preserve">
+    <value>水平网格间距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXSm0" xml:space="preserve">
+    <value>水平网格间距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXSm1" xml:space="preserve">
+    <value>水平网格间距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXSm2" xml:space="preserve">
+    <value>水平网格间距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXSm3" xml:space="preserve">
+    <value>水平网格间距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXSm4" xml:space="preserve">
+    <value>水平网格间距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXSm5" xml:space="preserve">
+    <value>水平网格间距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXl0" xml:space="preserve">
+    <value>水平网格间距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXl1" xml:space="preserve">
+    <value>水平网格间距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXl2" xml:space="preserve">
+    <value>水平网格间距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXl3" xml:space="preserve">
+    <value>水平网格间距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXl4" xml:space="preserve">
+    <value>水平网格间距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXl5" xml:space="preserve">
+    <value>水平网格间距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXxl0" xml:space="preserve">
+    <value>水平网格间距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXxl1" xml:space="preserve">
+    <value>水平网格间距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXxl2" xml:space="preserve">
+    <value>水平网格间距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXxl3" xml:space="preserve">
+    <value>水平网格间距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXxl4" xml:space="preserve">
+    <value>水平网格间距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GXXxl5" xml:space="preserve">
+    <value>水平网格间距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYLg0" xml:space="preserve">
+    <value>垂直网格间距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYLg1" xml:space="preserve">
+    <value>垂直网格间距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYLg2" xml:space="preserve">
+    <value>垂直网格间距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYLg3" xml:space="preserve">
+    <value>垂直网格间距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYLg4" xml:space="preserve">
+    <value>垂直网格间距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYLg5" xml:space="preserve">
+    <value>垂直网格间距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYMd0" xml:space="preserve">
+    <value>垂直网格间距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYMd1" xml:space="preserve">
+    <value>垂直网格间距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYMd2" xml:space="preserve">
+    <value>垂直网格间距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYMd3" xml:space="preserve">
+    <value>垂直网格间距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYMd4" xml:space="preserve">
+    <value>垂直网格间距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYMd5" xml:space="preserve">
+    <value>垂直网格间距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYSm0" xml:space="preserve">
+    <value>垂直网格间距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYSm1" xml:space="preserve">
+    <value>垂直网格间距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYSm2" xml:space="preserve">
+    <value>垂直网格间距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYSm3" xml:space="preserve">
+    <value>垂直网格间距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYSm4" xml:space="preserve">
+    <value>垂直网格间距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYSm5" xml:space="preserve">
+    <value>垂直网格间距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXl0" xml:space="preserve">
+    <value>垂直网格间距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXl1" xml:space="preserve">
+    <value>垂直网格间距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXl2" xml:space="preserve">
+    <value>垂直网格间距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXl3" xml:space="preserve">
+    <value>垂直网格间距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXl4" xml:space="preserve">
+    <value>垂直网格间距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXl5" xml:space="preserve">
+    <value>垂直网格间距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXxl0" xml:space="preserve">
+    <value>垂直网格间距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXxl1" xml:space="preserve">
+    <value>垂直网格间距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXxl2" xml:space="preserve">
+    <value>垂直网格间距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXxl3" xml:space="preserve">
+    <value>垂直网格间距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXxl4" xml:space="preserve">
+    <value>垂直网格间距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_GYXxl5" xml:space="preserve">
+    <value>垂直网格间距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_Hiding" xml:space="preserve">
+    <value>隐藏中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_StackCssName_HStack" xml:space="preserve">
+    <value>水平堆叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_IconLinkHover" xml:space="preserve">
+    <value>图标链接悬停</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentEvenly" xml:space="preserve">
+    <value>主轴对齐-均匀分布</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentLgAround" xml:space="preserve">
+    <value>主轴对齐-环绕分布（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentLgBetween" xml:space="preserve">
+    <value>主轴对齐-两端对齐（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentLgCenter" xml:space="preserve">
+    <value>主轴对齐-居中（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentLgEnd" xml:space="preserve">
+    <value>主轴对齐-结束（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentLgEvenly" xml:space="preserve">
+    <value>主轴对齐-均匀分布（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentLgStart" xml:space="preserve">
+    <value>主轴对齐-起始（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentMdAround" xml:space="preserve">
+    <value>主轴对齐-环绕分布（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentMdBetween" xml:space="preserve">
+    <value>主轴对齐-两端对齐（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentMdCenter" xml:space="preserve">
+    <value>主轴对齐-居中（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentMdEnd" xml:space="preserve">
+    <value>主轴对齐-结束（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentMdEvenly" xml:space="preserve">
+    <value>主轴对齐-均匀分布（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentMdStart" xml:space="preserve">
+    <value>主轴对齐-起始（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentSmAround" xml:space="preserve">
+    <value>主轴对齐-环绕分布（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentSmBetween" xml:space="preserve">
+    <value>主轴对齐-两端对齐（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentSmCenter" xml:space="preserve">
+    <value>主轴对齐-居中（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentSmEnd" xml:space="preserve">
+    <value>主轴对齐-结束（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentSmEvenly" xml:space="preserve">
+    <value>主轴对齐-均匀分布（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentSmStart" xml:space="preserve">
+    <value>主轴对齐-起始（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXlAround" xml:space="preserve">
+    <value>主轴对齐-环绕分布（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXlBetween" xml:space="preserve">
+    <value>主轴对齐-两端对齐（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXlCenter" xml:space="preserve">
+    <value>主轴对齐-居中（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXlEnd" xml:space="preserve">
+    <value>主轴对齐-结束（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXlEvenly" xml:space="preserve">
+    <value>主轴对齐-均匀分布（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXlStart" xml:space="preserve">
+    <value>主轴对齐-起始（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXxlAround" xml:space="preserve">
+    <value>主轴对齐-环绕分布（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXxlBetween" xml:space="preserve">
+    <value>主轴对齐-两端对齐（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXxlCenter" xml:space="preserve">
+    <value>主轴对齐-居中（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXxlEnd" xml:space="preserve">
+    <value>主轴对齐-结束（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXxlEvenly" xml:space="preserve">
+    <value>主轴对齐-均匀分布（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FlexCssName_JustifyContentXxlStart" xml:space="preserve">
+    <value>主轴对齐-起始（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOffset1" xml:space="preserve">
+    <value>链接下划线偏移 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOffset1Hover" xml:space="preserve">
+    <value>链接下划线偏移 1（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOffset2" xml:space="preserve">
+    <value>链接下划线偏移 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOffset2Hover" xml:space="preserve">
+    <value>链接下划线偏移 2（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOffset3" xml:space="preserve">
+    <value>链接下划线偏移 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkOffset3Hover" xml:space="preserve">
+    <value>链接下划线偏移 3（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderline" xml:space="preserve">
+    <value>链接下划线</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineDanger" xml:space="preserve">
+    <value>链接下划线颜色-危险</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineDark" xml:space="preserve">
+    <value>链接下划线颜色-暗色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineInfo" xml:space="preserve">
+    <value>链接下划线颜色-信息</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineLight" xml:space="preserve">
+    <value>链接下划线颜色-亮色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity0" xml:space="preserve">
+    <value>链接下划线不透明度 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity0Hover" xml:space="preserve">
+    <value>链接下划线不透明度 0（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity10" xml:space="preserve">
+    <value>链接下划线不透明度 10</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity10Hover" xml:space="preserve">
+    <value>链接下划线不透明度 10（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity100" xml:space="preserve">
+    <value>链接下划线不透明度 100</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity100Hover" xml:space="preserve">
+    <value>链接下划线不透明度 100（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity25" xml:space="preserve">
+    <value>链接下划线不透明度 25</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity25Hover" xml:space="preserve">
+    <value>链接下划线不透明度 25（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity50" xml:space="preserve">
+    <value>链接下划线不透明度 50</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity50Hover" xml:space="preserve">
+    <value>链接下划线不透明度 50（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity75" xml:space="preserve">
+    <value>链接下划线不透明度 75</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineOpacity75Hover" xml:space="preserve">
+    <value>链接下划线不透明度 75（悬停）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlinePrimary" xml:space="preserve">
+    <value>链接下划线颜色-主要</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineSecondary" xml:space="preserve">
+    <value>链接下划线颜色-次要</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineSuccess" xml:space="preserve">
+    <value>链接下划线颜色-成功</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LinkCssName_LinkUnderlineWarning" xml:space="preserve">
+    <value>链接下划线颜色-警告</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupHorizontal" xml:space="preserve">
+    <value>水平列表组</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupHorizontalLg" xml:space="preserve">
+    <value>水平列表组（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupHorizontalMd" xml:space="preserve">
+    <value>水平列表组（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupHorizontalSm" xml:space="preserve">
+    <value>水平列表组（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupHorizontalXl" xml:space="preserve">
+    <value>水平列表组（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupHorizontalXxl" xml:space="preserve">
+    <value>水平列表组（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ListGroupCssName_ListGroupNumbered" xml:space="preserve">
+    <value>带编号列表组</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MLg0" xml:space="preserve">
+    <value>外边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MLg1" xml:space="preserve">
+    <value>外边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MLg2" xml:space="preserve">
+    <value>外边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MLg3" xml:space="preserve">
+    <value>外边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MLg4" xml:space="preserve">
+    <value>外边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MLg5" xml:space="preserve">
+    <value>外边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MLgAuto" xml:space="preserve">
+    <value>外边距 自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MMd0" xml:space="preserve">
+    <value>外边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MMd1" xml:space="preserve">
+    <value>外边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MMd2" xml:space="preserve">
+    <value>外边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MMd3" xml:space="preserve">
+    <value>外边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MMd4" xml:space="preserve">
+    <value>外边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MMd5" xml:space="preserve">
+    <value>外边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MMdAuto" xml:space="preserve">
+    <value>外边距 自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSm0" xml:space="preserve">
+    <value>外边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSm1" xml:space="preserve">
+    <value>外边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSm2" xml:space="preserve">
+    <value>外边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSm3" xml:space="preserve">
+    <value>外边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSm4" xml:space="preserve">
+    <value>外边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSm5" xml:space="preserve">
+    <value>外边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSmAuto" xml:space="preserve">
+    <value>外边距 自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXl0" xml:space="preserve">
+    <value>外边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXl1" xml:space="preserve">
+    <value>外边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXl2" xml:space="preserve">
+    <value>外边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXl3" xml:space="preserve">
+    <value>外边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXl4" xml:space="preserve">
+    <value>外边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXl5" xml:space="preserve">
+    <value>外边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXlAuto" xml:space="preserve">
+    <value>外边距 自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M_Xxl0" xml:space="preserve">
+    <value>外边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M_Xxl1" xml:space="preserve">
+    <value>外边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M_Xxl2" xml:space="preserve">
+    <value>外边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M_Xxl3" xml:space="preserve">
+    <value>外边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M_Xxl4" xml:space="preserve">
+    <value>外边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M_Xxl5" xml:space="preserve">
+    <value>外边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_M_XxlAuto" xml:space="preserve">
+    <value>外边距 自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBLg0" xml:space="preserve">
+    <value>下外边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBLg1" xml:space="preserve">
+    <value>下外边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBLg2" xml:space="preserve">
+    <value>下外边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBLg3" xml:space="preserve">
+    <value>下外边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBLg4" xml:space="preserve">
+    <value>下外边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBLg5" xml:space="preserve">
+    <value>下外边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBLgAuto" xml:space="preserve">
+    <value>下外边距 自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBMd0" xml:space="preserve">
+    <value>下外边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBMd1" xml:space="preserve">
+    <value>下外边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBMd2" xml:space="preserve">
+    <value>下外边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBMd3" xml:space="preserve">
+    <value>下外边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBMd4" xml:space="preserve">
+    <value>下外边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBMd5" xml:space="preserve">
+    <value>下外边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBMdAuto" xml:space="preserve">
+    <value>下外边距 自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBSm0" xml:space="preserve">
+    <value>下外边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBSm1" xml:space="preserve">
+    <value>下外边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBSm2" xml:space="preserve">
+    <value>下外边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBSm3" xml:space="preserve">
+    <value>下外边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBSm4" xml:space="preserve">
+    <value>下外边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBSm5" xml:space="preserve">
+    <value>下外边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBSmAuto" xml:space="preserve">
+    <value>下外边距 自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXl0" xml:space="preserve">
+    <value>下外边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXl1" xml:space="preserve">
+    <value>下外边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXl2" xml:space="preserve">
+    <value>下外边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXl3" xml:space="preserve">
+    <value>下外边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXl4" xml:space="preserve">
+    <value>下外边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXl5" xml:space="preserve">
+    <value>下外边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXlAuto" xml:space="preserve">
+    <value>下外边距 自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXxl0" xml:space="preserve">
+    <value>下外边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXxl1" xml:space="preserve">
+    <value>下外边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXxl2" xml:space="preserve">
+    <value>下外边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXxl3" xml:space="preserve">
+    <value>下外边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXxl4" xml:space="preserve">
+    <value>下外边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXxl5" xml:space="preserve">
+    <value>下外边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MBXxlAuto" xml:space="preserve">
+    <value>下外边距 自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MELg0" xml:space="preserve">
+    <value>结束外边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MELg1" xml:space="preserve">
+    <value>结束外边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MELg2" xml:space="preserve">
+    <value>结束外边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MELg3" xml:space="preserve">
+    <value>结束外边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MELg4" xml:space="preserve">
+    <value>结束外边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MELg5" xml:space="preserve">
+    <value>结束外边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MELgAuto" xml:space="preserve">
+    <value>结束外边距 自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEMd0" xml:space="preserve">
+    <value>结束外边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEMd1" xml:space="preserve">
+    <value>结束外边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEMd2" xml:space="preserve">
+    <value>结束外边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEMd3" xml:space="preserve">
+    <value>结束外边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEMd4" xml:space="preserve">
+    <value>结束外边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEMd5" xml:space="preserve">
+    <value>结束外边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEMdAuto" xml:space="preserve">
+    <value>结束外边距 自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MESm0" xml:space="preserve">
+    <value>结束外边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MESm1" xml:space="preserve">
+    <value>结束外边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MESm2" xml:space="preserve">
+    <value>结束外边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MESm3" xml:space="preserve">
+    <value>结束外边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MESm4" xml:space="preserve">
+    <value>结束外边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MESm5" xml:space="preserve">
+    <value>结束外边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MESmAuto" xml:space="preserve">
+    <value>结束外边距 自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXl0" xml:space="preserve">
+    <value>结束外边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXl1" xml:space="preserve">
+    <value>结束外边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXl2" xml:space="preserve">
+    <value>结束外边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXl3" xml:space="preserve">
+    <value>结束外边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXl4" xml:space="preserve">
+    <value>结束外边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXl5" xml:space="preserve">
+    <value>结束外边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXlAuto" xml:space="preserve">
+    <value>结束外边距 自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXxl0" xml:space="preserve">
+    <value>结束外边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXxl1" xml:space="preserve">
+    <value>结束外边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXxl2" xml:space="preserve">
+    <value>结束外边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXxl3" xml:space="preserve">
+    <value>结束外边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXxl4" xml:space="preserve">
+    <value>结束外边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXxl5" xml:space="preserve">
+    <value>结束外边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MEXxlAuto" xml:space="preserve">
+    <value>结束外边距 自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalBackdrop" xml:space="preserve">
+    <value>模态框背景遮罩</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalDialogCentered" xml:space="preserve">
+    <value>对话框居中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalDialogScrollable" xml:space="preserve">
+    <value>对话框可滚动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalFullscreen" xml:space="preserve">
+    <value>全屏模态框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalFullscreenLgDown" xml:space="preserve">
+    <value>全屏模态框（lg 及以下）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalFullscreenMdDown" xml:space="preserve">
+    <value>全屏模态框（md 及以下）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalFullscreenSmDown" xml:space="preserve">
+    <value>全屏模态框（sm 及以下）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalFullscreenXlDown" xml:space="preserve">
+    <value>全屏模态框（xl 及以下）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalFullscreenXxlDown" xml:space="preserve">
+    <value>全屏模态框（xxl 及以下）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalLg" xml:space="preserve">
+    <value>模态框（大）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalSm" xml:space="preserve">
+    <value>模态框（小）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalStatic" xml:space="preserve">
+    <value>模态框静态背景</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ModalCssName_ModalXl" xml:space="preserve">
+    <value>模态框（超大）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSLg0" xml:space="preserve">
+    <value>起始外边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSLg1" xml:space="preserve">
+    <value>起始外边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSLg2" xml:space="preserve">
+    <value>起始外边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSLg3" xml:space="preserve">
+    <value>起始外边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSLg4" xml:space="preserve">
+    <value>起始外边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSLg5" xml:space="preserve">
+    <value>起始外边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSLgAuto" xml:space="preserve">
+    <value>起始外边距 自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSMd0" xml:space="preserve">
+    <value>起始外边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSMd1" xml:space="preserve">
+    <value>起始外边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSMd2" xml:space="preserve">
+    <value>起始外边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSMd3" xml:space="preserve">
+    <value>起始外边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSMd4" xml:space="preserve">
+    <value>起始外边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSMd5" xml:space="preserve">
+    <value>起始外边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSMdAuto" xml:space="preserve">
+    <value>起始外边距 自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSSm0" xml:space="preserve">
+    <value>起始外边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSSm1" xml:space="preserve">
+    <value>起始外边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSSm2" xml:space="preserve">
+    <value>起始外边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSSm3" xml:space="preserve">
+    <value>起始外边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSSm4" xml:space="preserve">
+    <value>起始外边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSSm5" xml:space="preserve">
+    <value>起始外边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSSmAuto" xml:space="preserve">
+    <value>起始外边距 自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXl0" xml:space="preserve">
+    <value>起始外边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXl1" xml:space="preserve">
+    <value>起始外边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXl2" xml:space="preserve">
+    <value>起始外边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXl3" xml:space="preserve">
+    <value>起始外边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXl4" xml:space="preserve">
+    <value>起始外边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXl5" xml:space="preserve">
+    <value>起始外边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXlAuto" xml:space="preserve">
+    <value>起始外边距 自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXxl0" xml:space="preserve">
+    <value>起始外边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXxl1" xml:space="preserve">
+    <value>起始外边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXxl2" xml:space="preserve">
+    <value>起始外边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXxl3" xml:space="preserve">
+    <value>起始外边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXxl4" xml:space="preserve">
+    <value>起始外边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXxl5" xml:space="preserve">
+    <value>起始外边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MSXxlAuto" xml:space="preserve">
+    <value>起始外边距 自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTLg0" xml:space="preserve">
+    <value>上外边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTLg1" xml:space="preserve">
+    <value>上外边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTLg2" xml:space="preserve">
+    <value>上外边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTLg3" xml:space="preserve">
+    <value>上外边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTLg4" xml:space="preserve">
+    <value>上外边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTLg5" xml:space="preserve">
+    <value>上外边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTLgAuto" xml:space="preserve">
+    <value>上外边距 自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTMd0" xml:space="preserve">
+    <value>上外边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTMd1" xml:space="preserve">
+    <value>上外边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTMd2" xml:space="preserve">
+    <value>上外边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTMd3" xml:space="preserve">
+    <value>上外边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTMd4" xml:space="preserve">
+    <value>上外边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTMd5" xml:space="preserve">
+    <value>上外边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTMdAuto" xml:space="preserve">
+    <value>上外边距 自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTSm0" xml:space="preserve">
+    <value>上外边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTSm1" xml:space="preserve">
+    <value>上外边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTSm2" xml:space="preserve">
+    <value>上外边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTSm3" xml:space="preserve">
+    <value>上外边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTSm4" xml:space="preserve">
+    <value>上外边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTSm5" xml:space="preserve">
+    <value>上外边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTSmAuto" xml:space="preserve">
+    <value>上外边距 自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXl0" xml:space="preserve">
+    <value>上外边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXl1" xml:space="preserve">
+    <value>上外边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXl2" xml:space="preserve">
+    <value>上外边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXl3" xml:space="preserve">
+    <value>上外边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXl4" xml:space="preserve">
+    <value>上外边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXl5" xml:space="preserve">
+    <value>上外边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXlAuto" xml:space="preserve">
+    <value>上外边距 自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXxl0" xml:space="preserve">
+    <value>上外边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXxl1" xml:space="preserve">
+    <value>上外边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXxl2" xml:space="preserve">
+    <value>上外边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXxl3" xml:space="preserve">
+    <value>上外边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXxl4" xml:space="preserve">
+    <value>上外边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXxl5" xml:space="preserve">
+    <value>上外边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MTXxlAuto" xml:space="preserve">
+    <value>上外边距 自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXLg0" xml:space="preserve">
+    <value>左右外边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXLg1" xml:space="preserve">
+    <value>左右外边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXLg2" xml:space="preserve">
+    <value>左右外边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXLg3" xml:space="preserve">
+    <value>左右外边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXLg4" xml:space="preserve">
+    <value>左右外边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXLg5" xml:space="preserve">
+    <value>左右外边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXLgAuto" xml:space="preserve">
+    <value>左右外边距 自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXMd0" xml:space="preserve">
+    <value>左右外边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXMd1" xml:space="preserve">
+    <value>左右外边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXMd2" xml:space="preserve">
+    <value>左右外边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXMd3" xml:space="preserve">
+    <value>左右外边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXMd4" xml:space="preserve">
+    <value>左右外边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXMd5" xml:space="preserve">
+    <value>左右外边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXMdAuto" xml:space="preserve">
+    <value>左右外边距 自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXSm0" xml:space="preserve">
+    <value>左右外边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXSm1" xml:space="preserve">
+    <value>左右外边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXSm2" xml:space="preserve">
+    <value>左右外边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXSm3" xml:space="preserve">
+    <value>左右外边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXSm4" xml:space="preserve">
+    <value>左右外边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXSm5" xml:space="preserve">
+    <value>左右外边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXSmAuto" xml:space="preserve">
+    <value>左右外边距 自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXl0" xml:space="preserve">
+    <value>左右外边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXl1" xml:space="preserve">
+    <value>左右外边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXl2" xml:space="preserve">
+    <value>左右外边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXl3" xml:space="preserve">
+    <value>左右外边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXl4" xml:space="preserve">
+    <value>左右外边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXl5" xml:space="preserve">
+    <value>左右外边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXlAuto" xml:space="preserve">
+    <value>左右外边距 自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXxl0" xml:space="preserve">
+    <value>左右外边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXxl1" xml:space="preserve">
+    <value>左右外边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXxl2" xml:space="preserve">
+    <value>左右外边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXxl3" xml:space="preserve">
+    <value>左右外边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXxl4" xml:space="preserve">
+    <value>左右外边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXxl5" xml:space="preserve">
+    <value>左右外边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MXXxlAuto" xml:space="preserve">
+    <value>左右外边距 自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYLg0" xml:space="preserve">
+    <value>上下外边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYLg1" xml:space="preserve">
+    <value>上下外边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYLg2" xml:space="preserve">
+    <value>上下外边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYLg3" xml:space="preserve">
+    <value>上下外边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYLg4" xml:space="preserve">
+    <value>上下外边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYLg5" xml:space="preserve">
+    <value>上下外边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYLgAuto" xml:space="preserve">
+    <value>上下外边距 自动（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYMd0" xml:space="preserve">
+    <value>上下外边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYMd1" xml:space="preserve">
+    <value>上下外边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYMd2" xml:space="preserve">
+    <value>上下外边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYMd3" xml:space="preserve">
+    <value>上下外边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYMd4" xml:space="preserve">
+    <value>上下外边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYMd5" xml:space="preserve">
+    <value>上下外边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYMdAuto" xml:space="preserve">
+    <value>上下外边距 自动（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYSm0" xml:space="preserve">
+    <value>上下外边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYSm1" xml:space="preserve">
+    <value>上下外边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYSm2" xml:space="preserve">
+    <value>上下外边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYSm3" xml:space="preserve">
+    <value>上下外边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYSm4" xml:space="preserve">
+    <value>上下外边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYSm5" xml:space="preserve">
+    <value>上下外边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYSmAuto" xml:space="preserve">
+    <value>上下外边距 自动（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXl0" xml:space="preserve">
+    <value>上下外边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXl1" xml:space="preserve">
+    <value>上下外边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXl2" xml:space="preserve">
+    <value>上下外边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXl3" xml:space="preserve">
+    <value>上下外边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXl4" xml:space="preserve">
+    <value>上下外边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXl5" xml:space="preserve">
+    <value>上下外边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXlAuto" xml:space="preserve">
+    <value>上下外边距 自动（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXxl0" xml:space="preserve">
+    <value>上下外边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXxl1" xml:space="preserve">
+    <value>上下外边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXxl2" xml:space="preserve">
+    <value>上下外边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXxl3" xml:space="preserve">
+    <value>上下外边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXxl4" xml:space="preserve">
+    <value>上下外边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXxl5" xml:space="preserve">
+    <value>上下外边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_MYXxlAuto" xml:space="preserve">
+    <value>上下外边距 自动（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_NavTabs" xml:space="preserve">
+    <value>选项卡导航</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_NavUnderline" xml:space="preserve">
+    <value>下划线导航</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarExpand" xml:space="preserve">
+    <value>导航栏展开</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarExpandXxl" xml:space="preserve">
+    <value>导航栏展开（xxl）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavbarCssName_NavbarNavScroll" xml:space="preserve">
+    <value>导航栏菜单可滚动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitContain" xml:space="preserve">
+    <value>对象适配-包含</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitCover" xml:space="preserve">
+    <value>对象适配-覆盖</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitFill" xml:space="preserve">
+    <value>对象适配-拉伸填充</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitLgContain" xml:space="preserve">
+    <value>对象适配-包含（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitLgCover" xml:space="preserve">
+    <value>对象适配-覆盖（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitLgFill" xml:space="preserve">
+    <value>对象适配-拉伸填充（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitLgNone" xml:space="preserve">
+    <value>对象适配-原始尺寸（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitLgScale" xml:space="preserve">
+    <value>对象适配-缩放（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitMdContain" xml:space="preserve">
+    <value>对象适配-包含（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitMdCover" xml:space="preserve">
+    <value>对象适配-覆盖（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitMdFill" xml:space="preserve">
+    <value>对象适配-拉伸填充（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitMdNone" xml:space="preserve">
+    <value>对象适配-原始尺寸（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitMdScale" xml:space="preserve">
+    <value>对象适配-缩放（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitNone" xml:space="preserve">
+    <value>对象适配-原始尺寸</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitScale" xml:space="preserve">
+    <value>对象适配-缩放</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitSmContain" xml:space="preserve">
+    <value>对象适配-包含（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitSmCover" xml:space="preserve">
+    <value>对象适配-覆盖（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitSmFill" xml:space="preserve">
+    <value>对象适配-拉伸填充（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitSmNone" xml:space="preserve">
+    <value>对象适配-原始尺寸（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitSmScale" xml:space="preserve">
+    <value>对象适配-缩放（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXlContain" xml:space="preserve">
+    <value>对象适配-包含（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXlCover" xml:space="preserve">
+    <value>对象适配-覆盖（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXlFill" xml:space="preserve">
+    <value>对象适配-拉伸填充（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXlNone" xml:space="preserve">
+    <value>对象适配-原始尺寸（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXlScale" xml:space="preserve">
+    <value>对象适配-缩放（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXxlContain" xml:space="preserve">
+    <value>对象适配-包含（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXxlCover" xml:space="preserve">
+    <value>对象适配-覆盖（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXxlFill" xml:space="preserve">
+    <value>对象适配-拉伸填充（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXxlNone" xml:space="preserve">
+    <value>对象适配-原始尺寸（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ObjectFitCssName_ObjectFitXxlScale" xml:space="preserve">
+    <value>对象适配-缩放（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasBackdrop" xml:space="preserve">
+    <value>抽屉背景遮罩</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasLg" xml:space="preserve">
+    <value>抽屉（lg）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasMd" xml:space="preserve">
+    <value>抽屉（md）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasSm" xml:space="preserve">
+    <value>抽屉（sm）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasXl" xml:space="preserve">
+    <value>抽屉（xl）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_OffcanvasXxl" xml:space="preserve">
+    <value>抽屉（xxl）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl0" xml:space="preserve">
+    <value>偏移 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl1" xml:space="preserve">
+    <value>偏移 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl10" xml:space="preserve">
+    <value>偏移 10（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl11" xml:space="preserve">
+    <value>偏移 11（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl2" xml:space="preserve">
+    <value>偏移 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl3" xml:space="preserve">
+    <value>偏移 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl4" xml:space="preserve">
+    <value>偏移 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl5" xml:space="preserve">
+    <value>偏移 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl6" xml:space="preserve">
+    <value>偏移 6（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl7" xml:space="preserve">
+    <value>偏移 7（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl8" xml:space="preserve">
+    <value>偏移 8（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXxl9" xml:space="preserve">
+    <value>偏移 9（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OpacityCssName_Opacity0" xml:space="preserve">
+    <value>不透明度 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OpacityCssName_Opacity100" xml:space="preserve">
+    <value>不透明度 100</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OpacityCssName_Opacity25" xml:space="preserve">
+    <value>不透明度 25</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OpacityCssName_Opacity50" xml:space="preserve">
+    <value>不透明度 50</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OpacityCssName_Opacity75" xml:space="preserve">
+    <value>不透明度 75</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLg0" xml:space="preserve">
+    <value>排序 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLg1" xml:space="preserve">
+    <value>排序 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLg2" xml:space="preserve">
+    <value>排序 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLg3" xml:space="preserve">
+    <value>排序 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLg4" xml:space="preserve">
+    <value>排序 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLg5" xml:space="preserve">
+    <value>排序 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLgFirst" xml:space="preserve">
+    <value>排序最前（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderLgLast" xml:space="preserve">
+    <value>排序最后（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMd0" xml:space="preserve">
+    <value>排序 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMd1" xml:space="preserve">
+    <value>排序 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMd2" xml:space="preserve">
+    <value>排序 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMd3" xml:space="preserve">
+    <value>排序 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMd4" xml:space="preserve">
+    <value>排序 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMd5" xml:space="preserve">
+    <value>排序 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMdFirst" xml:space="preserve">
+    <value>排序最前（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderMdLast" xml:space="preserve">
+    <value>排序最后（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSm0" xml:space="preserve">
+    <value>排序 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSm1" xml:space="preserve">
+    <value>排序 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSm2" xml:space="preserve">
+    <value>排序 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSm3" xml:space="preserve">
+    <value>排序 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSm4" xml:space="preserve">
+    <value>排序 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSm5" xml:space="preserve">
+    <value>排序 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSmFirst" xml:space="preserve">
+    <value>排序最前（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderSmLast" xml:space="preserve">
+    <value>排序最后（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXl0" xml:space="preserve">
+    <value>排序 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXl1" xml:space="preserve">
+    <value>排序 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXl2" xml:space="preserve">
+    <value>排序 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXl3" xml:space="preserve">
+    <value>排序 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXl4" xml:space="preserve">
+    <value>排序 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXl5" xml:space="preserve">
+    <value>排序 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXlFirst" xml:space="preserve">
+    <value>排序最前（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXlLast" xml:space="preserve">
+    <value>排序最后（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxl0" xml:space="preserve">
+    <value>排序 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxl1" xml:space="preserve">
+    <value>排序 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxl2" xml:space="preserve">
+    <value>排序 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxl3" xml:space="preserve">
+    <value>排序 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxl4" xml:space="preserve">
+    <value>排序 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxl5" xml:space="preserve">
+    <value>排序 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxlFirst" xml:space="preserve">
+    <value>排序最前（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OrderXxlLast" xml:space="preserve">
+    <value>排序最后（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowScroll" xml:space="preserve">
+    <value>溢出-滚动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowVisible" xml:space="preserve">
+    <value>溢出-可见</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowXAuto" xml:space="preserve">
+    <value>溢出-x-auto</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowXHidden" xml:space="preserve">
+    <value>溢出-x-hidden</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowXScroll" xml:space="preserve">
+    <value>溢出-x-scroll</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowXVisible" xml:space="preserve">
+    <value>溢出-x-visible</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowYAuto" xml:space="preserve">
+    <value>溢出-y-auto</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowYHidden" xml:space="preserve">
+    <value>溢出-y-hidden</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowYScroll" xml:space="preserve">
+    <value>溢出-y-scroll</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OverflowCssName_OverflowYVisible" xml:space="preserve">
+    <value>溢出-y-visible</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PLg0" xml:space="preserve">
+    <value>内边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PLg1" xml:space="preserve">
+    <value>内边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PLg2" xml:space="preserve">
+    <value>内边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PLg3" xml:space="preserve">
+    <value>内边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PLg4" xml:space="preserve">
+    <value>内边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PLg5" xml:space="preserve">
+    <value>内边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PMd0" xml:space="preserve">
+    <value>内边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PMd1" xml:space="preserve">
+    <value>内边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PMd2" xml:space="preserve">
+    <value>内边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PMd3" xml:space="preserve">
+    <value>内边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PMd4" xml:space="preserve">
+    <value>内边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PMd5" xml:space="preserve">
+    <value>内边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSm0" xml:space="preserve">
+    <value>内边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSm1" xml:space="preserve">
+    <value>内边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSm2" xml:space="preserve">
+    <value>内边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSm3" xml:space="preserve">
+    <value>内边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSm4" xml:space="preserve">
+    <value>内边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSm5" xml:space="preserve">
+    <value>内边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXl0" xml:space="preserve">
+    <value>内边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXl1" xml:space="preserve">
+    <value>内边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXl2" xml:space="preserve">
+    <value>内边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXl3" xml:space="preserve">
+    <value>内边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXl4" xml:space="preserve">
+    <value>内边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXl5" xml:space="preserve">
+    <value>内边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P_Xxl0" xml:space="preserve">
+    <value>内边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P_Xxl1" xml:space="preserve">
+    <value>内边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P_Xxl2" xml:space="preserve">
+    <value>内边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P_Xxl3" xml:space="preserve">
+    <value>内边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P_Xxl4" xml:space="preserve">
+    <value>内边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_P_Xxl5" xml:space="preserve">
+    <value>内边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBLg0" xml:space="preserve">
+    <value>下内边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBLg1" xml:space="preserve">
+    <value>下内边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBLg2" xml:space="preserve">
+    <value>下内边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBLg3" xml:space="preserve">
+    <value>下内边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBLg4" xml:space="preserve">
+    <value>下内边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBLg5" xml:space="preserve">
+    <value>下内边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBMd0" xml:space="preserve">
+    <value>下内边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBMd1" xml:space="preserve">
+    <value>下内边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBMd2" xml:space="preserve">
+    <value>下内边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBMd3" xml:space="preserve">
+    <value>下内边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBMd4" xml:space="preserve">
+    <value>下内边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBMd5" xml:space="preserve">
+    <value>下内边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBSm0" xml:space="preserve">
+    <value>下内边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBSm1" xml:space="preserve">
+    <value>下内边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBSm2" xml:space="preserve">
+    <value>下内边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBSm3" xml:space="preserve">
+    <value>下内边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBSm4" xml:space="preserve">
+    <value>下内边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBSm5" xml:space="preserve">
+    <value>下内边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXl0" xml:space="preserve">
+    <value>下内边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXl1" xml:space="preserve">
+    <value>下内边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXl2" xml:space="preserve">
+    <value>下内边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXl3" xml:space="preserve">
+    <value>下内边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXl4" xml:space="preserve">
+    <value>下内边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXl5" xml:space="preserve">
+    <value>下内边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXxl0" xml:space="preserve">
+    <value>下内边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXxl1" xml:space="preserve">
+    <value>下内边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXxl2" xml:space="preserve">
+    <value>下内边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXxl3" xml:space="preserve">
+    <value>下内边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXxl4" xml:space="preserve">
+    <value>下内边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBXxl5" xml:space="preserve">
+    <value>下内边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PELg0" xml:space="preserve">
+    <value>结束内边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PELg1" xml:space="preserve">
+    <value>结束内边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PELg2" xml:space="preserve">
+    <value>结束内边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PELg3" xml:space="preserve">
+    <value>结束内边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PELg4" xml:space="preserve">
+    <value>结束内边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PELg5" xml:space="preserve">
+    <value>结束内边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEMd0" xml:space="preserve">
+    <value>结束内边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEMd1" xml:space="preserve">
+    <value>结束内边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEMd2" xml:space="preserve">
+    <value>结束内边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEMd3" xml:space="preserve">
+    <value>结束内边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEMd4" xml:space="preserve">
+    <value>结束内边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEMd5" xml:space="preserve">
+    <value>结束内边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PENone" xml:space="preserve">
+    <value>指针事件-禁用</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PESm0" xml:space="preserve">
+    <value>结束内边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PESm1" xml:space="preserve">
+    <value>结束内边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PESm2" xml:space="preserve">
+    <value>结束内边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PESm3" xml:space="preserve">
+    <value>结束内边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PESm4" xml:space="preserve">
+    <value>结束内边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PESm5" xml:space="preserve">
+    <value>结束内边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXl0" xml:space="preserve">
+    <value>结束内边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXl1" xml:space="preserve">
+    <value>结束内边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXl2" xml:space="preserve">
+    <value>结束内边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXl3" xml:space="preserve">
+    <value>结束内边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXl4" xml:space="preserve">
+    <value>结束内边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXl5" xml:space="preserve">
+    <value>结束内边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXxl0" xml:space="preserve">
+    <value>结束内边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXxl1" xml:space="preserve">
+    <value>结束内边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXxl2" xml:space="preserve">
+    <value>结束内边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXxl3" xml:space="preserve">
+    <value>结束内边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXxl4" xml:space="preserve">
+    <value>结束内边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEXxl5" xml:space="preserve">
+    <value>结束内边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PlaceholderCssName_Placeholder" xml:space="preserve">
+    <value>占位符</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PlaceholderCssName_PlaceholderGlow" xml:space="preserve">
+    <value>占位符微光</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PlaceholderCssName_PlaceholderLg" xml:space="preserve">
+    <value>占位符（大）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PlaceholderCssName_PlaceholderSm" xml:space="preserve">
+    <value>占位符（小）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PlaceholderCssName_PlaceholderWave" xml:space="preserve">
+    <value>占位符波浪</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PlaceholderCssName_PlaceholderXs" xml:space="preserve">
+    <value>占位符（超小）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PointerEvent" xml:space="preserve">
+    <value>指针事件启用</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_Popover" xml:space="preserve">
+    <value>弹出框</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_PopoverArrow" xml:space="preserve">
+    <value>弹出框箭头</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_PopoverBody" xml:space="preserve">
+    <value>弹出框主体</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PopoverCssName_PopoverHeader" xml:space="preserve">
+    <value>弹出框头部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ProgressCssName_ProgressStacked" xml:space="preserve">
+    <value>堆叠进度条</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSLg0" xml:space="preserve">
+    <value>起始内边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSLg1" xml:space="preserve">
+    <value>起始内边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSLg2" xml:space="preserve">
+    <value>起始内边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSLg3" xml:space="preserve">
+    <value>起始内边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSLg4" xml:space="preserve">
+    <value>起始内边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSLg5" xml:space="preserve">
+    <value>起始内边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSMd0" xml:space="preserve">
+    <value>起始内边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSMd1" xml:space="preserve">
+    <value>起始内边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSMd2" xml:space="preserve">
+    <value>起始内边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSMd3" xml:space="preserve">
+    <value>起始内边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSMd4" xml:space="preserve">
+    <value>起始内边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSMd5" xml:space="preserve">
+    <value>起始内边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSSm0" xml:space="preserve">
+    <value>起始内边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSSm1" xml:space="preserve">
+    <value>起始内边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSSm2" xml:space="preserve">
+    <value>起始内边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSSm3" xml:space="preserve">
+    <value>起始内边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSSm4" xml:space="preserve">
+    <value>起始内边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSSm5" xml:space="preserve">
+    <value>起始内边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXl0" xml:space="preserve">
+    <value>起始内边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXl1" xml:space="preserve">
+    <value>起始内边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXl2" xml:space="preserve">
+    <value>起始内边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXl3" xml:space="preserve">
+    <value>起始内边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXl4" xml:space="preserve">
+    <value>起始内边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXl5" xml:space="preserve">
+    <value>起始内边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXxl0" xml:space="preserve">
+    <value>起始内边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXxl1" xml:space="preserve">
+    <value>起始内边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXxl2" xml:space="preserve">
+    <value>起始内边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXxl3" xml:space="preserve">
+    <value>起始内边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXxl4" xml:space="preserve">
+    <value>起始内边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSXxl5" xml:space="preserve">
+    <value>起始内边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTLg0" xml:space="preserve">
+    <value>上内边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTLg1" xml:space="preserve">
+    <value>上内边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTLg2" xml:space="preserve">
+    <value>上内边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTLg3" xml:space="preserve">
+    <value>上内边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTLg4" xml:space="preserve">
+    <value>上内边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTLg5" xml:space="preserve">
+    <value>上内边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTMd0" xml:space="preserve">
+    <value>上内边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTMd1" xml:space="preserve">
+    <value>上内边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTMd2" xml:space="preserve">
+    <value>上内边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTMd3" xml:space="preserve">
+    <value>上内边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTMd4" xml:space="preserve">
+    <value>上内边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTMd5" xml:space="preserve">
+    <value>上内边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTSm0" xml:space="preserve">
+    <value>上内边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTSm1" xml:space="preserve">
+    <value>上内边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTSm2" xml:space="preserve">
+    <value>上内边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTSm3" xml:space="preserve">
+    <value>上内边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTSm4" xml:space="preserve">
+    <value>上内边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTSm5" xml:space="preserve">
+    <value>上内边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXl0" xml:space="preserve">
+    <value>上内边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXl1" xml:space="preserve">
+    <value>上内边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXl2" xml:space="preserve">
+    <value>上内边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXl3" xml:space="preserve">
+    <value>上内边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXl4" xml:space="preserve">
+    <value>上内边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXl5" xml:space="preserve">
+    <value>上内边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXxl0" xml:space="preserve">
+    <value>上内边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXxl1" xml:space="preserve">
+    <value>上内边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXxl2" xml:space="preserve">
+    <value>上内边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXxl3" xml:space="preserve">
+    <value>上内边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXxl4" xml:space="preserve">
+    <value>上内边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTXxl5" xml:space="preserve">
+    <value>上内边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXLg0" xml:space="preserve">
+    <value>左右内边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXLg1" xml:space="preserve">
+    <value>左右内边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXLg2" xml:space="preserve">
+    <value>左右内边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXLg3" xml:space="preserve">
+    <value>左右内边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXLg4" xml:space="preserve">
+    <value>左右内边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXLg5" xml:space="preserve">
+    <value>左右内边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXMd0" xml:space="preserve">
+    <value>左右内边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXMd1" xml:space="preserve">
+    <value>左右内边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXMd2" xml:space="preserve">
+    <value>左右内边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXMd3" xml:space="preserve">
+    <value>左右内边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXMd4" xml:space="preserve">
+    <value>左右内边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXMd5" xml:space="preserve">
+    <value>左右内边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXSm0" xml:space="preserve">
+    <value>左右内边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXSm1" xml:space="preserve">
+    <value>左右内边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXSm2" xml:space="preserve">
+    <value>左右内边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXSm3" xml:space="preserve">
+    <value>左右内边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXSm4" xml:space="preserve">
+    <value>左右内边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXSm5" xml:space="preserve">
+    <value>左右内边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXl0" xml:space="preserve">
+    <value>左右内边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXl1" xml:space="preserve">
+    <value>左右内边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXl2" xml:space="preserve">
+    <value>左右内边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXl3" xml:space="preserve">
+    <value>左右内边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXl4" xml:space="preserve">
+    <value>左右内边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXl5" xml:space="preserve">
+    <value>左右内边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXxl0" xml:space="preserve">
+    <value>左右内边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXxl1" xml:space="preserve">
+    <value>左右内边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXxl2" xml:space="preserve">
+    <value>左右内边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXxl3" xml:space="preserve">
+    <value>左右内边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXxl4" xml:space="preserve">
+    <value>左右内边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXXxl5" xml:space="preserve">
+    <value>左右内边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYLg0" xml:space="preserve">
+    <value>上下内边距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYLg1" xml:space="preserve">
+    <value>上下内边距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYLg2" xml:space="preserve">
+    <value>上下内边距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYLg3" xml:space="preserve">
+    <value>上下内边距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYLg4" xml:space="preserve">
+    <value>上下内边距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYLg5" xml:space="preserve">
+    <value>上下内边距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYMd0" xml:space="preserve">
+    <value>上下内边距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYMd1" xml:space="preserve">
+    <value>上下内边距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYMd2" xml:space="preserve">
+    <value>上下内边距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYMd3" xml:space="preserve">
+    <value>上下内边距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYMd4" xml:space="preserve">
+    <value>上下内边距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYMd5" xml:space="preserve">
+    <value>上下内边距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYSm0" xml:space="preserve">
+    <value>上下内边距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYSm1" xml:space="preserve">
+    <value>上下内边距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYSm2" xml:space="preserve">
+    <value>上下内边距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYSm3" xml:space="preserve">
+    <value>上下内边距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYSm4" xml:space="preserve">
+    <value>上下内边距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYSm5" xml:space="preserve">
+    <value>上下内边距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXl0" xml:space="preserve">
+    <value>上下内边距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXl1" xml:space="preserve">
+    <value>上下内边距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXl2" xml:space="preserve">
+    <value>上下内边距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXl3" xml:space="preserve">
+    <value>上下内边距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXl4" xml:space="preserve">
+    <value>上下内边距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXl5" xml:space="preserve">
+    <value>上下内边距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXxl0" xml:space="preserve">
+    <value>上下内边距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXxl1" xml:space="preserve">
+    <value>上下内边距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXxl2" xml:space="preserve">
+    <value>上下内边距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXxl3" xml:space="preserve">
+    <value>上下内边距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXxl4" xml:space="preserve">
+    <value>上下内边距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYXxl5" xml:space="preserve">
+    <value>上下内边距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_RatioCssName_Ratio" xml:space="preserve">
+    <value>比例容器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_RatioCssName_Ratio16x9" xml:space="preserve">
+    <value>比例 16:9</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_RatioCssName_Ratio1x1" xml:space="preserve">
+    <value>比例 1:1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_RatioCssName_Ratio21x9" xml:space="preserve">
+    <value>比例 21:9</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_RatioCssName_Ratio4x3" xml:space="preserve">
+    <value>比例 4:3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Rounded4" xml:space="preserve">
+    <value>圆角 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_Rounded5" xml:space="preserve">
+    <value>圆角 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottom0" xml:space="preserve">
+    <value>底部圆角 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottom1" xml:space="preserve">
+    <value>底部圆角 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottom2" xml:space="preserve">
+    <value>底部圆角 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottom3" xml:space="preserve">
+    <value>底部圆角 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottom4" xml:space="preserve">
+    <value>底部圆角 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottom5" xml:space="preserve">
+    <value>底部圆角 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottomCircle" xml:space="preserve">
+    <value>底部圆形</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedBottomPill" xml:space="preserve">
+    <value>底部胶囊</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEnd0" xml:space="preserve">
+    <value>结束圆角 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEnd1" xml:space="preserve">
+    <value>结束圆角 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEnd2" xml:space="preserve">
+    <value>结束圆角 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEnd3" xml:space="preserve">
+    <value>结束圆角 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEnd4" xml:space="preserve">
+    <value>结束圆角 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEnd5" xml:space="preserve">
+    <value>结束圆角 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEndCircle" xml:space="preserve">
+    <value>结束圆形</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedEndPill" xml:space="preserve">
+    <value>结束胶囊</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStart0" xml:space="preserve">
+    <value>起始圆角 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStart1" xml:space="preserve">
+    <value>起始圆角 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStart2" xml:space="preserve">
+    <value>起始圆角 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStart3" xml:space="preserve">
+    <value>起始圆角 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStart4" xml:space="preserve">
+    <value>起始圆角 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStart5" xml:space="preserve">
+    <value>起始圆角 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStartCircle" xml:space="preserve">
+    <value>起始圆形</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedStartPill" xml:space="preserve">
+    <value>起始胶囊</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTop0" xml:space="preserve">
+    <value>顶部圆角 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTop1" xml:space="preserve">
+    <value>顶部圆角 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTop2" xml:space="preserve">
+    <value>顶部圆角 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTop3" xml:space="preserve">
+    <value>顶部圆角 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTop4" xml:space="preserve">
+    <value>顶部圆角 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTop5" xml:space="preserve">
+    <value>顶部圆角 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTopCircle" xml:space="preserve">
+    <value>顶部圆形</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_BorderCssName_RoundedTopPill" xml:space="preserve">
+    <value>顶部胶囊</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsLg1" xml:space="preserve">
+    <value>每行 1 列（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsLg2" xml:space="preserve">
+    <value>每行 2 列（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsLg3" xml:space="preserve">
+    <value>每行 3 列（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsLg4" xml:space="preserve">
+    <value>每行 4 列（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsLg5" xml:space="preserve">
+    <value>每行 5 列（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsLg6" xml:space="preserve">
+    <value>每行 6 列（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsLgAuto" xml:space="preserve">
+    <value>每行自动列（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsSm1" xml:space="preserve">
+    <value>每行 1 列（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsSm2" xml:space="preserve">
+    <value>每行 2 列（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsSm3" xml:space="preserve">
+    <value>每行 3 列（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsSm4" xml:space="preserve">
+    <value>每行 4 列（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsSm5" xml:space="preserve">
+    <value>每行 5 列（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsSm6" xml:space="preserve">
+    <value>每行 6 列（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsSmAuto" xml:space="preserve">
+    <value>每行自动列（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXl1" xml:space="preserve">
+    <value>每行 1 列（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXl2" xml:space="preserve">
+    <value>每行 2 列（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXl3" xml:space="preserve">
+    <value>每行 3 列（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXl4" xml:space="preserve">
+    <value>每行 4 列（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXl5" xml:space="preserve">
+    <value>每行 5 列（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXl6" xml:space="preserve">
+    <value>每行 6 列（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXlAuto" xml:space="preserve">
+    <value>每行自动列（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXxl1" xml:space="preserve">
+    <value>每行 1 列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXxl2" xml:space="preserve">
+    <value>每行 2 列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXxl3" xml:space="preserve">
+    <value>每行 3 列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXxl4" xml:space="preserve">
+    <value>每行 4 列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXxl5" xml:space="preserve">
+    <value>每行 5 列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXxl6" xml:space="preserve">
+    <value>每行 6 列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowColsXxlAuto" xml:space="preserve">
+    <value>每行自动列（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGap0" xml:space="preserve">
+    <value>行间距 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGap1" xml:space="preserve">
+    <value>行间距 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGap2" xml:space="preserve">
+    <value>行间距 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGap3" xml:space="preserve">
+    <value>行间距 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGap4" xml:space="preserve">
+    <value>行间距 4</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGap5" xml:space="preserve">
+    <value>行间距 5</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapLg0" xml:space="preserve">
+    <value>行间距 0（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapLg1" xml:space="preserve">
+    <value>行间距 1（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapLg2" xml:space="preserve">
+    <value>行间距 2（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapLg3" xml:space="preserve">
+    <value>行间距 3（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapLg4" xml:space="preserve">
+    <value>行间距 4（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapLg5" xml:space="preserve">
+    <value>行间距 5（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapMd0" xml:space="preserve">
+    <value>行间距 0（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapMd1" xml:space="preserve">
+    <value>行间距 1（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapMd2" xml:space="preserve">
+    <value>行间距 2（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapMd3" xml:space="preserve">
+    <value>行间距 3（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapMd4" xml:space="preserve">
+    <value>行间距 4（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapMd5" xml:space="preserve">
+    <value>行间距 5（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapSm0" xml:space="preserve">
+    <value>行间距 0（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapSm1" xml:space="preserve">
+    <value>行间距 1（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapSm2" xml:space="preserve">
+    <value>行间距 2（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapSm3" xml:space="preserve">
+    <value>行间距 3（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapSm4" xml:space="preserve">
+    <value>行间距 4（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapSm5" xml:space="preserve">
+    <value>行间距 5（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXl0" xml:space="preserve">
+    <value>行间距 0（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXl1" xml:space="preserve">
+    <value>行间距 1（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXl2" xml:space="preserve">
+    <value>行间距 2（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXl3" xml:space="preserve">
+    <value>行间距 3（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXl4" xml:space="preserve">
+    <value>行间距 4（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXl5" xml:space="preserve">
+    <value>行间距 5（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXxl0" xml:space="preserve">
+    <value>行间距 0（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXxl1" xml:space="preserve">
+    <value>行间距 1（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXxl2" xml:space="preserve">
+    <value>行间距 2（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXxl3" xml:space="preserve">
+    <value>行间距 3（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXxl4" xml:space="preserve">
+    <value>行间距 4（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_RowGapXxl5" xml:space="preserve">
+    <value>行间距 5（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_OffcanvasCssName_Showing" xml:space="preserve">
+    <value>显示中</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyBottom" xml:space="preserve">
+    <value>粘性 底部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyLgBottom" xml:space="preserve">
+    <value>粘性 底部（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyLgTop" xml:space="preserve">
+    <value>粘性 顶部（lg 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyMdBottom" xml:space="preserve">
+    <value>粘性 底部（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyMdTop" xml:space="preserve">
+    <value>粘性 顶部（md 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickySmBottom" xml:space="preserve">
+    <value>粘性 底部（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickySmTop" xml:space="preserve">
+    <value>粘性 顶部（sm 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyXlBottom" xml:space="preserve">
+    <value>粘性 底部（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyXlTop" xml:space="preserve">
+    <value>粘性 顶部（xl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyXxlBottom" xml:space="preserve">
+    <value>粘性 底部（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_PositionCssName_StickyXxlTop" xml:space="preserve">
+    <value>粘性 顶部（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_TabContent" xml:space="preserve">
+    <value>选项卡内容</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_NavCssName_TabPane" xml:space="preserve">
+    <value>选项卡面板</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableGroupDivider" xml:space="preserve">
+    <value>表格分组分隔线</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableResponsiveXxl" xml:space="preserve">
+    <value>表格响应式（xxl）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TableCssName_TableStripedColumns" xml:space="preserve">
+    <value>表格列条纹</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextBlack" xml:space="preserve">
+    <value>文本颜色-黑色</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ColorCssName_TextOpacity100" xml:space="preserve">
+    <value>文本不透明度 100</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextXxlCenter" xml:space="preserve">
+    <value>文本对齐-居中（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextXxlEnd" xml:space="preserve">
+    <value>文本对齐-结束（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TextCssName_TextXxlStart" xml:space="preserve">
+    <value>文本对齐-起始（xxl 及以上）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ToastCssName_ToastContainer" xml:space="preserve">
+    <value>轻提示容器</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_Tooltip" xml:space="preserve">
+    <value>气泡提示</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_TooltipArrow" xml:space="preserve">
+    <value>气泡提示箭头</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_TooltipCssName_TooltipInner" xml:space="preserve">
+    <value>气泡提示内容</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UserSelectCssName_UserSelectAll" xml:space="preserve">
+    <value>文本选择-全部</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UserSelectCssName_UserSelectAuto" xml:space="preserve">
+    <value>文本选择-自动</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UserSelectCssName_UserSelectNone" xml:space="preserve">
+    <value>文本选择-禁止</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_VisuallyHidden" xml:space="preserve">
+    <value>视觉隐藏</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_VisuallyHiddenFocusable" xml:space="preserve">
+    <value>视觉隐藏（可聚焦）</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_StackCssName_VStack" xml:space="preserve">
+    <value>垂直堆叠</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_WasValidated" xml:space="preserve">
+    <value>校验通过状态</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ZIndexCssName_Z0" xml:space="preserve">
+    <value>层级 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ZIndexCssName_Z1" xml:space="preserve">
+    <value>层级 1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ZIndexCssName_Z2" xml:space="preserve">
+    <value>层级 2</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ZIndexCssName_Z3" xml:space="preserve">
+    <value>层级 3</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ZIndexCssName_ZN1" xml:space="preserve">
+    <value>层级 -1</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEAuto" xml:space="preserve">
+    <value>指针事件-自动</value>
+  </data>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_TextAlign" xml:space="preserve">
+    <value>水平对齐</value>
+  </data>
+  <data name="Property_Ea_Web_UI_TableColumn_TextAlign" xml:space="preserve">
+    <value>水平对齐</value>
+  </data>
+  <data name="Type_Ea_Web_UI_ThemeSwitch" xml:space="preserve">
+    <value>主题切换</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_ThemeSwitch_SwitchTheme" xml:space="preserve">
+    <value>切换主题</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_ThemeSwitch_Light" xml:space="preserve">
+    <value>白天</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_ThemeSwitch_Dark" xml:space="preserve">
+    <value>夜晚</value>
+  </data>
+  <data name="TypeRes_Ea_Web_UI_ThemeSwitch_Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ThemeSwitch_Text" xml:space="preserve">
+    <value>按钮文字</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ThemeSwitch_ShowText" xml:space="preserve">
+    <value>显示文字</value>
+  </data>
+  <data name="Property_Ea_Web_UI_ThemeSwitch_MenuEnd" xml:space="preserve">
+    <value>下拉菜单右对齐</value>
   </data>
 </root>

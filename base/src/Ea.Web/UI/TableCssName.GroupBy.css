@@ -12,7 +12,7 @@
 
     .$ > tbody > tr.groupby-subtotal > td {
         background-color: rgba(var(--bs-success-rgb), 0.04);
-        color: var(--bs-gray-600);
+        color: var(--ea-text-secondary);
     }
 
     .$ td .a-modal:after {

@@ -23,6 +23,11 @@ namespace Ea.Web.UI
     /// </summary>
     public class RadioList<T>: Control
     {
+        /// <summary>
+        /// 设计时的占位选项文本
+        /// </summary>
+        private static readonly string[] DESIGNING_OPTION_TEXTS = new string[] { "选项一", "选项二", "选项三" };
+
         private T initialValue;
 
         /// <summary>
@@ -73,6 +78,39 @@ namespace Ea.Web.UI
         {
             return default(T);
         }
+
+        #region 设计时呈现
+
+        /// <summary>
+        /// 设计时呈现占位选项（本类型的选项通常在 PreRender 中按数据创建，设计时不会创建选项）
+        /// </summary>
+        /// <param name="writer"></param>
+        protected internal override void RenderOnDesigning(HtmlWriter writer)
+        {
+            AddDesigningOptions();
+            base.RenderOnDesigning(writer);
+        }
+
+        /// <summary>
+        /// 添加设计时的占位选项，派生类已自行创建选项时不处理
+        /// </summary>
+        private void AddDesigningOptions()
+        {
+            // 本方法在 EnsureChildControls 之后执行，此时派生类自建的选项已存在
+            if (Controls.Count > 0)
+            {
+                return;
+            }
+
+            foreach (string text in DESIGNING_OPTION_TEXTS)
+            {
+                HtmlInputRadio radio = new HtmlInputRadio();
+                radio.SetEnableDefaultCssName(false);
+                radio.WrapLable(text, true).AppendTo(Controls);
+            }
+        }
+
+        #endregion
 
         /// <summary>
         /// 

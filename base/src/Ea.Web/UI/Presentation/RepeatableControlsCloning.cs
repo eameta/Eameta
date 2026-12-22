@@ -21,10 +21,12 @@ namespace Ea.Web.UI.Presentation
     /// </summary>
     sealed class RepeatableControlsCloning
     {
-        private readonly Presence presence;
+        private readonly Func<IRunningContext, Control, Control> cloneControl;
         readonly List<Control> befores;
         private readonly List<Control> sources;
         readonly List<Control> afters;
+        private readonly Dictionary<Control, List<Control>> beforesByOwner = new Dictionary<Control, List<Control>>(ReferenceEqualityComparer.Instance);
+        private readonly Dictionary<Control, List<Control>> aftersByOwner = new Dictionary<Control, List<Control>>(ReferenceEqualityComparer.Instance);
 
         /// <summary>
         /// 
@@ -32,8 +34,18 @@ namespace Ea.Web.UI.Presentation
         /// <param name="presence"></param>
         /// <param name="controls"></param>
         internal RepeatableControlsCloning(Presence presence, IEnumerable<Control> controls)
+            : this(controls, (runningContext, source) => CloneControl(runningContext, presence, source))
         {
-            this.presence = presence;
+        }
+
+        /// <summary>
+        /// 供测试注入控件克隆委托
+        /// </summary>
+        /// <param name="controls"></param>
+        /// <param name="cloneControl"></param>
+        internal RepeatableControlsCloning(IEnumerable<Control> controls, Func<IRunningContext, Control, Control> cloneControl)
+        {
+            this.cloneControl = cloneControl ?? throw new ArgumentNullException(nameof(cloneControl));
 
             befores = new List<Control>();
             bool isBefore = true;
@@ -69,16 +81,27 @@ namespace Ea.Web.UI.Presentation
         }
 
         /// <summary>
+        /// 采用Xml方式克隆单个控件（保留声明布局与嵌套重复控件处理器）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="presence"></param>
+        /// <param name="source"></param>
+        /// <returns></returns>
+        private static Control CloneControl(IRunningContext runningContext, Presence presence, Control source)
+        {
+            Kernel kernel = runningContext.Kernel;
+            XmlCloner xmlCloner = new XmlCloner(XmlClass.GetPool(kernel), new ControlCloningListener(runningContext, presence));
+            return (Control)xmlCloner.Clone(kernel, source);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="controls"></param>
         internal void Before(IRunningContext runningContext, ControlCollection controls)
         {
-            foreach(Control control in befores)
-            {
-                controls.Add(control);
-            }
+            AddOwnerControls(runningContext, controls, befores, beforesByOwner, true);
         }
 
         /// <summary>
@@ -89,11 +112,9 @@ namespace Ea.Web.UI.Presentation
         /// <param name="groupIndex"></param>
         internal void Clone(IRunningContext runningContext, ControlCollection controls, int groupIndex)
         {
-            Kernel kernel = runningContext.Kernel;
-            XmlCloner xmlCloner = new XmlCloner(XmlClass.GetPool(kernel), new ControlCloningListener(runningContext, presence));
             foreach(Control source in sources)
             {
-                Control target = (Control)xmlCloner.Clone(kernel, source);
+                Control target = cloneControl(runningContext, source);
                 ((IDataContextFlattenControl) target).SetIndex(groupIndex);
                 //target.Recursive(delegate(Control control) { control.DeclearingPresence = presence; });
                 controls.Add(target);
@@ -107,10 +128,92 @@ namespace Ea.Web.UI.Presentation
         /// <param name="controls"></param>
         internal void After(IRunningContext runningContext, ControlCollection controls)
         {
-            foreach (Control control in afters)
+            AddOwnerControls(runningContext, controls, afters, aftersByOwner, false);
+        }
+
+        /// <summary>
+        /// 按重复容器实例（controls.Owner）缓存并添加前后不可重复成员；
+        /// 不同克隆实例各自持有独立副本，同一实例多次触发时复用同一批副本。
+        /// 位于前的成员必须保持在控件集合开头，位于后的成员必须保持在控件集合末尾，
+        /// 否则重复触发前后动作（如回发后 CreateChildControls 与 PreRender 各触发一次）
+        /// 会因 ControlCollection.Add 把已存在控件移动到末尾而导致顺序颠倒。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="controls"></param>
+        /// <param name="templates"></param>
+        /// <param name="controlsByOwner"></param>
+        /// <param name="atStart"></param>
+        private void AddOwnerControls(IRunningContext runningContext, ControlCollection controls, List<Control> templates, Dictionary<Control, List<Control>> controlsByOwner, bool atStart)
+        {
+            if (templates.Count == 0)
             {
-                controls.Add(control);
+                return;
             }
+
+            Control owner = controls.Owner;
+            if (!controlsByOwner.TryGetValue(owner, out List<Control> ownerControls))
+            {
+                ownerControls = new List<Control>(templates.Count);
+                foreach (Control template in templates)
+                {
+                    ownerControls.Add(cloneControl(runningContext, template));
+                }
+                controlsByOwner.Add(owner, ownerControls);
+            }
+
+            if (IsAtBoundary(controls, ownerControls, atStart))
+            {
+                return;
+            }
+
+            // 先摘除已有实例，再按目标位置重新加入，避免 Add 自动把已有控件移到末尾
+            foreach (Control control in ownerControls)
+            {
+                if (controls.Contains(control))
+                {
+                    controls.Remove(control);
+                }
+            }
+
+            if (atStart)
+            {
+                for (int i = ownerControls.Count - 1; i >= 0; i--)
+                {
+                    controls.Insert(0, ownerControls[i]);
+                }
+            }
+            else
+            {
+                foreach (Control control in ownerControls)
+                {
+                    controls.Add(control);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 判断前后成员是否已经位于控件集合的指定边界
+        /// </summary>
+        /// <param name="controls"></param>
+        /// <param name="ownerControls"></param>
+        /// <param name="atStart"></param>
+        /// <returns></returns>
+        private static bool IsAtBoundary(ControlCollection controls, List<Control> ownerControls, bool atStart)
+        {
+            if (controls.Count < ownerControls.Count)
+            {
+                return false;
+            }
+
+            int offset = atStart ? 0 : controls.Count - ownerControls.Count;
+            for (int i = 0; i < ownerControls.Count; i++)
+            {
+                if (!ReferenceEquals(controls[offset + i], ownerControls[i]))
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         /// <summary>

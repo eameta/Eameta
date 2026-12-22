@@ -1,26 +1,26 @@
 ﻿.$ {
 }
 
-    .$ li > * {
+    .$ li > *:not(script) {
         display: inline-block;
         vertical-align: middle;
         margin-right: 0.5rem;
-        color: #888;
+        color: var(--ea-text-subtle);
     }
 
     .$ li > .file-name {
-        color: #333;
+        color: var(--ea-text-strong);
     }
 
     .$ .file-type-icon {
         margin-right: 0.3rem;
         width: 1em;
         height: 1em;
-        stroke: #555;
+        stroke: var(--ea-text-secondary);
     }
 
     .$ a {
-        color: #888;
+        color: var(--ea-text-subtle);
     }
 
         .$ a:hover {

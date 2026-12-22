@@ -42,6 +42,60 @@ namespace Ea.Data
             get => items ??= new MetaEnumItemCollection(this);
         }
 
+        #region 获取下一项的Id
+
+        /// <summary>
+        /// 获取下一项的Id，默认+1，如果操作两项，则计算按两项之间的步长，下一向+步长
+        /// </summary>
+        /// <returns></returns>
+        public int GetNextId()
+        {
+            int first = int.MinValue;   // 最大 Id
+            int second = int.MinValue;  // 次大 Id
+            bool hasFirst = false;
+            bool hasSecond = false;
+
+            foreach (var item in Items)
+            {
+                if (!hasFirst || item.Id > first)
+                {
+                    second = first;
+                    hasSecond = hasFirst;
+
+                    first = item.Id;
+                    hasFirst = true;
+                }
+                else if (item.Id != first && (!hasSecond || item.Id > second))
+                {
+                    second = item.Id;
+                    hasSecond = true;
+                }
+            }
+
+            // 空集合：如果项目约定 Id 从 1 开始，这里改为 return 1;
+            if (!hasFirst)
+            {
+                return 0;
+            }
+
+            // 只有一项：默认 +1
+            if (!hasSecond)
+            {
+                return checked(first + 1);
+            }
+
+            // 存在两项及以上：按最大两项之间的步长递增
+            long step = (long)first - second;
+            if (step <= 0)
+            {
+                step = 1;
+            }
+
+            return checked((int)(first + step));
+        }
+
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>

@@ -22,6 +22,15 @@ namespace Ea.Web.Responsive
     public interface IEdataLocalizer
     {
         /// <summary>
+        /// 检查数据范围权限
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="silence"></param>
+        /// <returns></returns>
+        bool Check(IRunningContext runningContext, Edata data, bool silence);
+
+        /// <summary>
         /// 加入参数到指定参数表中
         /// </summary>
         /// <param name="runningContext"></param>

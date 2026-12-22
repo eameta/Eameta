@@ -20,6 +20,7 @@
                 field = $this.attr('data-field'),
                 emptyValue = $this.attr('data-empty'),
                 getOptionsUrl = $this.attr('data-get-options'),
+                enhance = !!$this.attr("ea-enhance"),
                 dependentFields = null;
             if (getOptionsUrl && $this.attr('data-dependent-fields')) {
                 dependentFields = JSON.parse($this.attr('data-dependent-fields'));
@@ -54,7 +55,9 @@
                             emptyOption = Ea.Select.getOption($this, emptyValue);
                         }
                         $this.empty();
-                        $this.selectpicker('destroy');
+                        if (enhance) {
+                            $this.selectpicker('destroy');
+                        }
                         $.each(data.Items, function () {
                             Ea.Select.add($this, this.Token, this.IntId);
                         });
@@ -63,7 +66,9 @@
                             Ea.Select.add($this, emptyOption);
                         }
                         $this.val(value);
-                        $this.selectpicker();
+                        if (enhance) {
+                            $this.selectpicker();
+                        }
                     }
                 });
             }

@@ -160,11 +160,11 @@ namespace Ea.Workflowing.Web.Properties {
         }
         
         /// <summary>
-        ///   查找类似 发起流程实例链接 的本地化字符串。
+        ///   查找类似 流程数据链接 的本地化字符串。
         /// </summary>
-        internal static string Type_Ea_Workflowing_Web_CreateWorkflowInstanceHyperlink {
+        internal static string Type_Ea_Workflowing_Web_WorkflowDataHyperlink {
             get {
-                return ResourceManager.GetString("Type_Ea_Workflowing_Web_CreateWorkflowInstanceHyperlink", resourceCulture);
+                return ResourceManager.GetString("Type_Ea_Workflowing_Web_WorkflowDataHyperlink", resourceCulture);
             }
         }
         

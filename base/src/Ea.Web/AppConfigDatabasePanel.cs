@@ -161,7 +161,7 @@ namespace Ea.Web
             cellPanel.CreateFormContent(tryConnectButton = new HtmlButton());
             tryConnectButton.AddSubmit(TryConnect)
                 .SetFollowupAction(ButtonFollowupAction.None)
-                .AddCss(BtnCssName.Btn, BtnCssName.BtnLight, BtnCssName.BtnSmall);
+                .AddCss(BtnCssName.Btn, BtnCssName.BtnSecondary, BtnCssName.BtnSmall);
 
             fieldset.AddBody(tryConnectAlert = new());
             tryConnectAlert.Visible = false;

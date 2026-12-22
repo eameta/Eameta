@@ -39,7 +39,7 @@ namespace Ea.Data.Caching
         public void Set(K key, V value)
         {
             ICollection<string> tags = TagsHandler?.Invoke(key, value) ?? Array.Empty<string>();
-            SetImpl(EmptyTransaction.Instance, key, value, tags);
+            SetImpl(EmptyTransaction.Instance, key, value, tags, null, Owner.CacheExpiration);
         }
     }
 }

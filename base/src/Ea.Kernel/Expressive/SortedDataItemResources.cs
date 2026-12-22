@@ -43,7 +43,7 @@ namespace Ea.Expressive
                 }
 
                 globalNameMap.Add(queriable.GlobalName);
-                queriables.Add((queriable, queriable.Alias ?? queriable.GlobalName));
+                queriables.Add((queriable, queriable.GetAliasOrGlobalName(expressionResource)));
             }
             queriables.Sort((item1, item2) => string.Compare(item1.Item2, item2.Item2));
 
@@ -55,7 +55,7 @@ namespace Ea.Expressive
                 }
 
                 globalNameMap.Add(variable.GlobalName);
-                variables.Add((variable, variable.Alias??variable.GlobalName));
+                variables.Add((variable, variable.GetAliasOrGlobalName(expressionResource)));
             }
             variables.Sort((item1, item2) =>
             {

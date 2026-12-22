@@ -53,14 +53,10 @@ namespace Ea.Web.Mold
 
             root.Controls.Clear();
 
-            // 内嵌样式
+            // 内嵌基本样式
             InbuiltCss inbuiltCss = new InbuiltCss(@"
 html,body{height:100%}
-main{height:100%;
-background-color: #ffffff;
-background-image: linear-gradient(180deg, rgba(var(--bs-body-bg-rgb), 0.01), rgba(var(--bs-body-bg-rgb), 1) 85%),radial-gradient(ellipse at top left, rgba(var(--bs-primary-rgb), 0.7), transparent 50%),radial-gradient(ellipse at top right, rgba(var(--bs-warning-rgb), 0.7), transparent 50%),radial-gradient(ellipse at center right, rgba(var(--bs-info-rgb), 0.7), transparent 50%),radial-gradient(ellipse at center left, rgba(var(--bs-success-rgb), 0.7), transparent 50%);
-background-attachment: fixed;
-background-size: cover;}
+main{height:100%;}
 
 .auth-form {
     position: relative;
@@ -78,7 +74,53 @@ background-size: cover;}
 	}
 }
 ");
+            inbuiltCss.SetDesignTitle("基本样式");
             root.Controls.Add(inbuiltCss);
+
+            // 背景样式
+            InbuiltCss inbuiltBgCss = new InbuiltCss(@"
+/* ===== 主题变量：浅色 ===== */
+:root,
+[data-bs-theme=""light""] {
+  --page-bg: #f0f4ff;
+  --glow-1: rgba(56, 189, 248, .30);
+  --glow-2: rgba(139, 92, 246, .26);
+  --glow-3: rgba(52, 211, 153, .28);
+  --form-card-bg: rgba(255, 255, 255, .72);
+  --form-card-border: rgba(255, 255, 255, .60);
+  --form-card-shadow: 0 .5rem 1.5rem rgba(15, 23, 42, .08);
+}
+
+/* ===== 主题变量：深色 ===== */
+[data-bs-theme=""dark""] {
+  --page-bg: #0b1026;
+  --glow-1: rgba(56, 189, 248, .42);
+  --glow-2: rgba(139, 92, 246, .42);
+  --glow-3: rgba(34, 197, 94, .32);
+  --form-card-bg: rgba(15, 23, 42, .65);
+  --form-card-border: rgba(255, 255, 255, .08);
+  --form-card-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .50);
+}
+
+main {
+  background-color: var(--page-bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 20% 20%, var(--glow-1), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 80% 30%, var(--glow-2), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 85%, var(--glow-3), transparent 70%);
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  background-position: 0% 0%, 100% 0%, 50% 100%;
+  animation: aurora 8s ease-in-out infinite alternate;
+  transition: background-color .35s ease;
+}
+
+@keyframes aurora {
+  to { background-position: 60% 40%, 30% 70%, 80% 20%; }
+}
+");
+            inbuiltBgCss.SetDesignTitle("背景样式");
+            root.Controls.Add(inbuiltBgCss);
 
             // 整高整宽，垂直水平居中
             HtmlDiv main = ControlAnatomy.Create<HtmlDiv>(runningContext).AddCss(DisplayCssName.DFlex, SizingCssName.H100, SizingCssName.W100, FlexCssName.JustifyContentCenter, FlexCssName.AlignItemsCenter)

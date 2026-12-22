@@ -115,6 +115,23 @@ public class SseController: ControllerBase
         {
             try
             {
+                // 长连接不会重新走请求认证：每轮重新取一次用户角色，避免组织调整后继续使用旧快照。
+                if (principal.Identity != null && principal.Identity.IsAuthenticated)
+                {
+                    try
+                    {
+                        using (IRunningContext refreshContext = Kernel.CreateRunningContext(nameof(GetScalar)))
+                        {
+                            Principal refreshed = PrincipalUtil.Create(refreshContext, principal.Identity);
+                            principal = refreshed;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Warn("刷新SSE用户角色失败，继续使用旧身份", ex);
+                    }
+                }
+
                 // 认证是在另一个异步方法里做的，当前用户（AsyncLocal）不会自动带到这里，每轮显式设一次
                 Principal.SetCurrent(principal);
 

@@ -9,9 +9,12 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
 using Ea.Globalization;
 using Ea.Meta;
 using Ea.Operational;
+using Ea.Web.Data;
+using Ea.Web.Data.Field;
 using Ea.Web.Properties;
 using Ea.Web.Responsive;
 using Ea.Web.UI.Presentation;
@@ -1813,7 +1816,10 @@ namespace Ea.Web.UI
             }
             set
             {
-                if (value != null)
+                // 设计期展开引用布局时，引用方控件会被标记为被引用片段的声明者（见 SnippetPresence.BeforeDesigningLoad），
+                // 于是控件会同时持有该片段的声明标识和引用标识。属性保存会把控件当前的引用原样回发，
+                // 原样重设不改变引用链、不会引入新的循环，必须放行；否则任何设置了引用布局的控件都无法保存属性。
+                if (value != null && !value.Equals(referencingPresenceKey))
                 {
                     // 片段布局会递归展开成子控件，引用的片段中若又引用了当前控件所在的片段，展开时就会无限递归
                     EnsurePresenceReferenceNotCircular(this, value);
@@ -1925,8 +1931,7 @@ namespace Ea.Web.UI
         /// <summary>
         /// 动态布局（部位信息），为空表示不采用动态布局
         /// </summary>
-        [AdvancedProperty]
-        [PropertyDesigner(DeclaringType = typeof (Control))]
+        [PropertyDesignerIgnore]
         public Comb DynamicPresence
         {
             get;
@@ -2301,41 +2306,42 @@ namespace Ea.Web.UI
                 return null;
             }
 
-            ControlAnatomy controlAnatomy;
-            if (ControlAnatomy.GetPool(kernel).TryGet(parent.GetType(), out controlAnatomy))
+            // 直接上级可能是控件内部自建的容器控件（如 HtmlFieldset 的 Body 容器），它们不在布局中，
+            // 不参与设计，因此需要继续向上查找第一个可设计的祖先控件
+            Control designParent = ControlAnatomy.NullSafeGetDesignableParent(this);
+            if (designParent == null)
             {
-                // 上级为单容器控件
-                containerName = null;
-                return parent.IsDesignable ? parent : null;
-            }
-
-            parent = parent.Parent;
-            if (parent == null || !parent.IsDesignable)
-            {
-                // 这里可以提前判断可设计性，提高效率
                 containerName = null;
                 return null;
             }
 
-            if (ControlAnatomy.GetPool(kernel).TryGet(parent.GetType(), out controlAnatomy))
+            ControlAnatomy controlAnatomy;
+            if (!ControlAnatomy.GetPool(kernel).TryGet(designParent.GetType(), out controlAnatomy) || !controlAnatomy.HasChildrenProperty)
             {
-                // 上级为多容器控件
-                foreach (ControlChildrenPropertyAnatomy ccpa in controlAnatomy.ChildrenProperties)
-                {
-                    ControlCollection children = (ControlCollection)ccpa.Property.GetValue(parent);
-                    if (children != null && children.Contains(this))
-                    {
-                        containerName = ccpa.Property.Name;
-                        return parent;
-                    }
-                }
+                // 上级为单容器控件
+                containerName = null;
+                return designParent;
+            }
 
-                // 结构异常
-                throw new CodeException($"Control {parent.GetType()} cannot find child: {GetType()}.");
+            // 上级为多容器控件：找出设计意义上持有当前控件的子容器（中间可能隔着内部容器控件）
+            foreach (ControlChildrenPropertyAnatomy ccpa in controlAnatomy.ChildrenProperties)
+            {
+                ControlCollection children = (ControlCollection)ccpa.Property.GetValue(designParent);
+                if (children != null && children.Contains(this))
+                {
+                    containerName = ccpa.Property.Name;
+                    return designParent;
+                }
+            }
+
+            if (!ReferenceEquals(parent, designParent))
+            {
+                // 结构异常：控件隔在内部容器控件里，却找不到它所属的设计容器
+                throw new CodeException($"Control {designParent.GetType()} cannot find child: {GetType()}.");
             }
 
             containerName = null;
-            return null;
+            return designParent;
         }
 
         /// <summary>
@@ -2777,6 +2783,11 @@ namespace Ea.Web.UI
                         }
                     }
                 }
+                catch (UnauthorizedException)
+                {
+                    // 未授权异常，不拦截
+                    throw;
+                }
                 catch(Exception ex)
                 {
                     Logger.Error($"Fail to data binding or context in prerender control ({UniqueId}, {GetType().Name}).", ex);
@@ -2792,6 +2803,10 @@ namespace Ea.Web.UI
                         child.PreRenderRecursiveInternal();
                     }
                 }
+            }
+            catch (UnauthorizedException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
@@ -3344,8 +3359,47 @@ namespace Ea.Web.UI
             catch(Exception ex)
             {
                 // 这里忽略错误，因为控件错误不是大错误，直接报错会导致修复困难
-                Register(ex);
-                Logger.Error(String.Format("Control {0} initialize error.", GetType()), ex);
+                // 仅记录异常本身不足以定位出错的元数据，因此补充控件、布局与字段绑定上下文
+                if (Page != null)
+                {
+                    Page.ExceptionManager.Register(this, ex);
+                }
+                string message;
+                try
+                {
+                    message = String.Format("Control {0} initialize error. {1}", NameInLog, GetInitializeErrorContext(runningContext));
+                }
+                catch(Exception contextException)
+                {
+                    message = String.Format("Control {0} initialize error. 上下文获取失败：{1}", GetType(), contextException.Message);
+                }
+
+                // 元模型优先指向出错控件所属的布局（页面或自定义控件模板），便于从日志直接进入该布局修正；
+                // 取不到布局时退回异常自身携带的元模型（如字段所属的表）。
+                Presence errorPresence = null;
+                try
+                {
+                    errorPresence = GetErrorPresence(runningContext);
+                }
+                catch(Exception)
+                {
+                    // 忽略布局上下文获取失败，不能影响原始异常日志
+                }
+                if (errorPresence != null)
+                {
+                    try
+                    {
+                        Logger.Error(errorPresence, message, ex);
+                    }
+                    catch(Exception)
+                    {
+                        Logger.Error(message, ex);
+                    }
+                }
+                else
+                {
+                    Logger.Error(message, ex);
+                }
             }
             finally
             {
@@ -3370,6 +3424,140 @@ namespace Ea.Web.UI
         }
 
         #endregion
+
+        /// <summary>
+        /// 获取控件初始化异常的上下文信息（用于日志定位具体元数据）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        private string GetInitializeErrorContext(IRunningContext runningContext)
+        {
+            List<string> parts = new List<string>();
+            parts.Add("UniqueId=" + UniqueId);
+            parts.Add("ClientId=" + ClientId);
+            parts.Add("ParentChain=" + GetControlChainInLog());
+
+            try
+            {
+                parts.Add("Presence=" + GetPresenceInLog(runningContext));
+            }
+            catch(Exception ex)
+            {
+                parts.Add("Presence=<error: " + ex.Message + ">");
+            }
+
+            if (this is IEdataBfieldControl edataBfieldControl)
+            {
+                parts.Add("EntityName=" + edataBfieldControl.EntityName);
+                parts.Add("BfieldName=" + edataBfieldControl.BfieldName);
+                parts.Add("DataName=" + edataBfieldControl.DataName);
+                parts.Add("JoinPrefix=" + edataBfieldControl.JoinPrefix);
+            }
+            else if (this is IBfieldControl bfieldControl)
+            {
+                parts.Add("EntityName=" + bfieldControl.EntityName);
+                parts.Add("BfieldName=" + bfieldControl.BfieldName);
+            }
+            else if (this is IEntityControl entityControl)
+            {
+                parts.Add("EntityName=" + entityControl.EntityName);
+            }
+
+            return String.Join("; ", parts);
+        }
+
+        /// <summary>
+        /// 获取控件链的日志文本（从根控件到当前控件）
+        /// </summary>
+        /// <returns></returns>
+        private string GetControlChainInLog()
+        {
+            List<string> names = new List<string>();
+            Control current = this;
+            while (current != null && names.Count < MAX_CONTROL_HIERARCHY_DEPTH)
+            {
+                names.Add(current.NameInLog);
+                current = current.Parent;
+            }
+            names.Reverse();
+            return String.Join(" > ", names);
+        }
+
+        /// <summary>
+        /// 获取控件所属布局的日志文本
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        private string GetPresenceInLog(IRunningContext runningContext)
+        {
+            List<string> parts = new List<string>();
+            AppendPresenceKeyInLog(parts, "Referencing", ReferencingPresenceKey, runningContext);
+            PresenceKey declearingKey = DeclearingPresenceKey;
+            if (declearingKey != null && !declearingKey.Equals(ReferencingPresenceKey))
+            {
+                AppendPresenceKeyInLog(parts, "Declearing", declearingKey, runningContext);
+            }
+            return parts.Count == 0 ? "None" : String.Join(", ", parts);
+        }
+
+        /// <summary>
+        /// 获取控件初始化异常所属的布局元模型（用于日志定位与跳转修正）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        private Presence GetErrorPresence(IRunningContext runningContext)
+        {
+            PresenceKey referencingKey = ReferencingPresenceKey;
+            Presence presence;
+            if (referencingKey != null && referencingKey.TryGet(runningContext, out presence) && presence != null)
+            {
+                return presence;
+            }
+
+            PresenceKey declearingKey = DeclearingPresenceKey;
+            if (declearingKey != null && declearingKey.TryGet(runningContext, out presence) && presence != null)
+            {
+                return presence;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 追加布局标识的日志文本（显示名 + 元路径）
+        /// </summary>
+        /// <param name="parts"></param>
+        /// <param name="label"></param>
+        /// <param name="key"></param>
+        /// <param name="runningContext"></param>
+        private static void AppendPresenceKeyInLog(List<string> parts, string label, PresenceKey key, IRunningContext runningContext)
+        {
+            if (key == null)
+            {
+                return;
+            }
+
+            string metaPath = key.BuildMetaPath();
+            try
+            {
+                Presence presence;
+                if (key.TryGet(runningContext, out presence) && presence != null)
+                {
+                    string displayName = presence.GetDesigningDisplayName(runningContext);
+                    if (!String.IsNullOrEmpty(displayName))
+                    {
+                        parts.Add(label + "=" + displayName + "(" + metaPath + ")");
+                        return;
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                parts.Add(label + "=" + metaPath + "(<error: " + ex.Message + ">)");
+                return;
+            }
+            parts.Add(label + "=" + metaPath);
+        }
 
         #region 设计时加入新控件后初始化
 

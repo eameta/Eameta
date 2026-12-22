@@ -158,6 +158,16 @@ namespace Ea.Web.Data.Operational
                 return;
             }
 
+            // 处于单表选择页（数据上下文有 SinglePickerOptions）时，运行时携带自动选中回传参数
+            if (!IsDesigningControl && DataContext.Contains<SinglePickerOptions>())
+            {
+                string autoSelectCallback = DataContext.Get<SinglePickerOptions>().AutoSelectCallback;
+                if (!string.IsNullOrEmpty(autoSelectCallback))
+                {
+                    Parameters.Add(SinglePickerOptions.PARAM_AUTO_SELECT, autoSelectCallback);
+                }
+            }
+
             Prefill();
         }
 

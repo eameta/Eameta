@@ -66,6 +66,14 @@ namespace Ea.Data.FileStoring
         /// <param name="data"></param>
         protected void Process(IRunningContext runningContext, Edata data)
         {
+            // 修改时 data 里已经是新值，原索引要从数据库中的当前行取（此时尚未写入新值）；新增时没有原索引
+            Comb originalIndexId = Comb.Empty;
+            if (data.Status == DataStatus.Existing
+                && Inquiry.TryGet(runningContext, data.DataKey, out Edata originalData))
+            {
+                originalIndexId = originalData.GetComb(Spec.IndexBfield.EntitySicite.LocalIdFieldName);
+            }
+
             int diskKey = data.GetInt32(Spec.DiskBfield.EntityFieldName);
             FileIndex temporaryFileIndex = new FileIndex(data.GetComb(Spec.IndexBfield.EntitySicite.LocalIdFieldName),
                                                             data.GetString(Spec.HashBfield.EntityFieldName),
@@ -82,6 +90,12 @@ namespace Ea.Data.FileStoring
             data[Spec.ExtensionBfield.EntityFieldName] = fileIndex.Extension;
             data[Spec.HashBfield.EntityFieldName] = fileIndex.Hash;
             data[Spec.SizeBfield.EntityFieldName] = fileIndex.Size;
+
+            // 维护文件索引引用数：按实际行数 ± 本次增量回写（存量错误值也会被顺带纠正）
+            foreach ((Comb indexId, int delta) in FileIndexReferenceCount.GetSynchronizations(data.Status, originalIndexId, fileIndex.Id))
+            {
+                FileIndexReferenceCount.Synchronize(runningContext, indexId, delta);
+            }
         }
     }
 }

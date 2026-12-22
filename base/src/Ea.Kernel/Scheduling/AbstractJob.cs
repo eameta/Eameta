@@ -40,6 +40,7 @@ namespace Ea.Scheduling
             {
                 LogContext.Current.TraceId = traceId;
                 LogContext.Current.SpanId = SpanIdManager.Instance.Next();
+                LogContext.Current.UserKey = $"Job:{GetType().Name}";
 
                 await Execute(context);
             }

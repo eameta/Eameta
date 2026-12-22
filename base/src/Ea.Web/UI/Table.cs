@@ -135,7 +135,7 @@ namespace Ea.Web.UI
         {
             get
             {
-                if (individuality == null && DesignIdIsAssigned && !individualityInitialized && HasRunningContext())
+                if (individuality == null && !IsDesigningControl && DesignIdIsAssigned && !individualityInitialized && HasRunningContext())
                 {
                     individualityInitialized = true;
                     if (!TableIndividuality.TryGet(RunningContext, this, out individuality))
@@ -293,7 +293,8 @@ namespace Ea.Web.UI
 
             if (FrozenEnable)
             {
-                TableIndividuality currentIndividuality = Individuality;
+                // 设计时不使用表格个性化设置
+                TableIndividuality currentIndividuality = IsDesigningControl ? null : Individuality;
 
                 int frozenLeftColCount = currentIndividuality?.FrozenLeftColCount ?? FrozenLeftColCount;
                 int frozenRightColCount = currentIndividuality?.FrozenRightColCount ?? FrozenRightColCount;
@@ -309,7 +310,7 @@ namespace Ea.Web.UI
                 AddAttribute("ea-frozen-foot", Plain.Serialize(FrozenFootEnable));
             }
 
-            if (WidthsAdjustmentEnable && DesignIdIsAssigned && (!Principal.Current.Identity.UserKey.IsEmpty || Principal.Current.Identity.IsAuthenticated))
+            if (!IsDesigningControl && WidthsAdjustmentEnable && DesignIdIsAssigned && (!Principal.Current.Identity.UserKey.IsEmpty || Principal.Current.Identity.IsAuthenticated))
             {
                 AddAttribute("ea-widths-adjustment", TableIndividualityColWidthsSet.GetUrlBuilder(RunningContext, this).ToAbsoluteUrl(RunningContext, Request));
             }
@@ -409,7 +410,7 @@ namespace Ea.Web.UI
                 }
             }
 
-            TableIndividuality currentIndividuality = Individuality;
+            TableIndividuality currentIndividuality = IsDesigningControl ? null : Individuality;
             if (currentIndividuality == null)
             {
                 return candidates;

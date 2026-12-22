@@ -48,6 +48,33 @@ namespace Ea.Expressive
         /// <param name="resource"></param>
         /// <param name="displayText"></param>
         /// <param name="writer"></param>
+        /// <param name="options"></param>
+        void IExpressionDisplayTextPlainAdapter.Write(IRunningContext runningContext, ExpressionResource resource, ExpressionDisplayText displayText, StringBuilder writer, ExpressionDisplayOptions options)
+        {
+            Write(runningContext, resource, (T)displayText, writer, options);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="displayText"></param>
+        /// <param name="writer"></param>
         protected abstract void Write(IRunningContext runningContext, ExpressionResource resource, T displayText, StringBuilder writer);
+
+        /// <summary>
+        /// 写入友好文本（纯文本，带显示选项）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="displayText"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        /// <remarks>默认忽略显示选项，直接调用不带选项的版本。</remarks>
+        protected virtual void Write(IRunningContext runningContext, ExpressionResource resource, T displayText, StringBuilder writer, ExpressionDisplayOptions options)
+        {
+            Write(runningContext, resource, displayText, writer);
+        }
     }
 }

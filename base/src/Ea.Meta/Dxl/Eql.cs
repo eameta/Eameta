@@ -409,10 +409,16 @@ namespace Ea.Dxl
             }
 
             List<EqlField> actualFields = new List<EqlField>();
+            Dictionary<string, Bfield> queryFieldBfields = CreateQueryFieldBfields(queryBentity);
             if (queryOperation != null)
             {
                 foreach (EqlField eqlField in Fields)
                 {
+                    if (!IsQueryFieldVisible(runningContext, queryFieldBfields, eqlField.Name))
+                    {
+                        continue;
+                    }
+
                     // 操作筛选字段
                     actualFields.Add(eqlField);
                     criteria.AddSelect(new VariableName(null, null, eqlField.Name).CreateVariable());
@@ -422,7 +428,8 @@ namespace Ea.Dxl
             {
                 foreach (EqlField eqlField in Fields)
                 {
-                    if (queryBentity.IsFieldInNonoperationInquiry(eqlField.Name))
+                    if (queryBentity.IsFieldInNonoperationInquiry(eqlField.Name)
+                        && IsQueryFieldVisible(runningContext, queryFieldBfields, eqlField.Name))
                     {
                         actualFields.Add(eqlField);
                         criteria.AddSelect(new VariableName(null, null, eqlField.Name).CreateVariable());
@@ -467,6 +474,48 @@ namespace Ea.Dxl
                     eqr.DataTable.Add(eqrData);
                 }
             }
+        }
+
+        /// <summary>
+        /// 构建实体字段名到字段模型的映射（用于字段授权过滤）
+        /// </summary>
+        /// <param name="bentity"></param>
+        /// <returns></returns>
+        internal static Dictionary<string, Bfield> CreateQueryFieldBfields(Bentity bentity)
+        {
+            Dictionary<string, Bfield> bfields = new Dictionary<string, Bfield>(StringComparer.Ordinal);
+            foreach (Bfield bfield in bentity.Fields)
+            {
+                if (bfield.EntityFields == null)
+                {
+                    continue;
+                }
+
+                foreach (EntityField entityField in bfield.EntityFields)
+                {
+                    bfields[entityField.Name] = bfield;
+                }
+            }
+            return bfields;
+        }
+
+        /// <summary>
+        /// 检查查询字段对当前用户是否可见
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="bfields"></param>
+        /// <param name="entityFieldName"></param>
+        /// <returns></returns>
+        internal static bool IsQueryFieldVisible(IRunningContext runningContext, Dictionary<string, Bfield> bfields, string entityFieldName)
+        {
+            Bfield bfield;
+            if (bfields.TryGetValue(entityFieldName, out bfield))
+            {
+                return bfield.CheckPurview(runningContext, BfieldRightUsage.Query);
+            }
+
+            // 未建模到字段模型的实体字段不参与字段授权
+            return true;
         }
 
         /// <summary>

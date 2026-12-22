@@ -130,18 +130,31 @@ namespace Ea.FileStoring
                 {
                     int diskKey = fileData.GetInt32(fileSpec.DiskBfield.EntityFieldName);
                     IFileStorage fileStorage = runningContext.Service<IFileDiskService>().Get(diskKey).GetCustom(runningContext).GetStorage(runningContext);
-                    if (!(fileStorage is IFileStreamAccess streamAccess))
+                    if (fileStorage is IFileStreamAccess streamAccess)
+                    {
+                        string hash = fileData.GetString(fileSpec.HashBfield.EntityFieldName);
+                        using (Stream stream = streamAccess.GetReadStream(runningContext, fileIndexId, hash))
+                        using (MemoryStream memoryStream = new MemoryStream())
+                        {
+                            stream.CopyTo(memoryStream);
+                            data = memoryStream.ToArray();
+                        }
+                    }
+                    else if (fileStorage.ShouldUseLocalCopy(runningContext, fileIndexId)
+                             && ((IFileLocalStreamAccess)fileStorage).TryGetLocalReadStream(runningContext, fileIndexId, out Stream localStream))
+                    {
+                        // 外部存储尚未完成上传：退回本地暂存副本
+                        using (localStream)
+                        using (MemoryStream memoryStream = new MemoryStream())
+                        {
+                            localStream.CopyTo(memoryStream);
+                            data = memoryStream.ToArray();
+                        }
+                    }
+                    else
                     {
                         Logger.Warn($"File storage \"{fileStorage?.GetType()}\" does not support stream access, file ignored (fileId = {fileIndexId}).");
                         return null;
-                    }
-
-                    string hash = fileData.GetString(fileSpec.HashBfield.EntityFieldName);
-                    using (Stream stream = streamAccess.GetReadStream(runningContext, fileIndexId, hash))
-                    using (MemoryStream memoryStream = new MemoryStream())
-                    {
-                        stream.CopyTo(memoryStream);
-                        data = memoryStream.ToArray();
                     }
                 }
 

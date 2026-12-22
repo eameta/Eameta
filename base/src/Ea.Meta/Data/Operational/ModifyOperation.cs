@@ -11,6 +11,7 @@
 
 using System;
 using System.Runtime.InteropServices;
+using Ea.Authorization;
 using Ea.Data.Command;
 using Ea.Data.Island;
 using Ea.Expressive;
@@ -42,6 +43,11 @@ namespace Ea.Data.Operational
             : base(bentity)
         {
         }
+
+        /// <summary>
+        /// 字段授权的使用场景
+        /// </summary>
+        protected internal override BfieldRightUsage RightUsage => BfieldRightUsage.Modify;
 
         /// <summary>
         /// 执行

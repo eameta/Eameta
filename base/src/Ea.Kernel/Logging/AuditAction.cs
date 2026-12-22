@@ -67,6 +67,10 @@ namespace Ea.Logging
         /// <summary>
         /// 其它
         /// </summary>
-        Other = 12
+        Other = 12,
+        /// <summary>
+        /// 发布
+        /// </summary>
+        Publish = 13
     }
 }

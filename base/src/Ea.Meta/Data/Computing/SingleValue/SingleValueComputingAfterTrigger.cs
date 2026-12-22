@@ -104,7 +104,7 @@ internal sealed class SingleValueComputingAfterTrigger : AbstractDataTrigger
         // 特殊情况，新增一条标记删除的数据
         if (!computing.IgnoreDeleteFlagBfield && computing.SourceBentity.DeleteFlagBfield != null && source.GetBoolean(computing.SourceBentity.DeleteFlagBfield.EntityFieldName))
         {
-            // 新增一条标记删除的数据，不影响单值计算，跳过
+            // 新增一条标记删除的数据，不影响单值联动，跳过
             return;
         }
 
@@ -141,7 +141,7 @@ internal sealed class SingleValueComputingAfterTrigger : AbstractDataTrigger
         // 修改一条标记删除的数据
         if (!computing.IgnoreDeleteFlagBfield && computing.SourceBentity.DeleteFlagBfield != null && source.GetBoolean(computing.SourceBentity.DeleteFlagBfield.EntityFieldName))
         {
-            // 修改一条标记删除的数据，不影响单值计算，跳过
+            // 修改一条标记删除的数据，不影响单值联动，跳过
             return;
         }
 
@@ -169,7 +169,7 @@ internal sealed class SingleValueComputingAfterTrigger : AbstractDataTrigger
         // 特殊情况，删除一条标记删除的数据
         if (!computing.IgnoreDeleteFlagBfield && computing.SourceBentity.DeleteFlagBfield != null && source.GetBoolean(computing.SourceBentity.DeleteFlagBfield.EntityFieldName))
         {
-            // 删除一条标记删除的数据，不影响单值计算，跳过
+            // 删除一条标记删除的数据，不影响单值联动，跳过
             return;
         }
 

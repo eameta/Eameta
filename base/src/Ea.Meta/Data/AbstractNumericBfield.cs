@@ -11,6 +11,7 @@
 
 using Ea.Data.Validating;
 using Ea.Expressive;
+using Ea.Globalization;
 using Ea.UI;
 using Ea.Xml;
 using System;
@@ -23,6 +24,8 @@ namespace Ea.Data
     /// </summary>
     public abstract class AbstractNumericBfield : AbstractFieldBfield
     {
+        private MetaMultilingualText rangeValidationAlertMessage;
+
         /// <summary>
         /// 是否采用偏移更新方式（只能用于数值字段）
         /// </summary>
@@ -67,6 +70,14 @@ namespace Ea.Data
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// 范围验证提示信息（上下限验证失败时使用）
+        /// </summary>
+        public MetaMultilingualText RangeValidationAlertMessage
+        {
+            get { return rangeValidationAlertMessage ??= new MetaMultilingualText(this, nameof(RangeValidationAlertMessage)); }
         }
 
         /// <summary>
@@ -295,7 +306,12 @@ namespace Ea.Data
                         }
                         else
                         {
-                            throw BentityValidatingException.Create(runningContext, string.Format("值“{0}”已超出下限值“{1}”", value, lowerLimitValue), data.DataKey, Name);
+                            string alertMessage = RangeValidationAlertMessage.Get(runningContext);
+                            if (string.IsNullOrEmpty(alertMessage))
+                            {
+                                alertMessage = string.Format("值“{0}”已超出下限值“{1}”", value, lowerLimitValue);
+                            }
+                            throw BentityValidatingException.Create(runningContext, alertMessage, data.DataKey, Name);
                         }
                     }
                 }
@@ -312,7 +328,12 @@ namespace Ea.Data
                         }
                         else
                         {
-                            throw BentityValidatingException.Create(runningContext, string.Format("值“{0}”已超出上限值“{1}”", value, upperLimitValue), data.DataKey, Name);
+                            string alertMessage = RangeValidationAlertMessage.Get(runningContext);
+                            if (string.IsNullOrEmpty(alertMessage))
+                            {
+                                alertMessage = string.Format("值“{0}”已超出上限值“{1}”", value, upperLimitValue);
+                            }
+                            throw BentityValidatingException.Create(runningContext, alertMessage, data.DataKey, Name);
                         }
                     }
                 }
@@ -331,7 +352,12 @@ namespace Ea.Data
                         }
                         else
                         {
-                            throw BentityValidatingException.Create(runningContext, string.Format("值“{0}”已超出下限值“{1}”", value, lowerLimitValue), data.DataKey, Name);
+                            string alertMessage = RangeValidationAlertMessage.Get(runningContext);
+                            if (string.IsNullOrEmpty(alertMessage))
+                            {
+                                alertMessage = string.Format("值“{0}”已超出下限值“{1}”", value, lowerLimitValue);
+                            }
+                            throw BentityValidatingException.Create(runningContext, alertMessage, data.DataKey, Name);
                         }
                     }
                 }
@@ -348,7 +374,12 @@ namespace Ea.Data
                         }
                         else
                         {
-                            throw BentityValidatingException.Create(runningContext, string.Format("值“{0}”已超出上限值“{1}”", value, upperLimitValue), data.DataKey, Name);
+                            string alertMessage = RangeValidationAlertMessage.Get(runningContext);
+                            if (string.IsNullOrEmpty(alertMessage))
+                            {
+                                alertMessage = string.Format("值“{0}”已超出上限值“{1}”", value, upperLimitValue);
+                            }
+                            throw BentityValidatingException.Create(runningContext, alertMessage, data.DataKey, Name);
                         }
                     }
                 }

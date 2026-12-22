@@ -9,15 +9,16 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using System.Text;
 using Ea.Data;
+using Ea.UI;
 using Ea.Web.Css;
 using Ea.Web.Data.Field;
 using Ea.Web.Expressive.Normal;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
 
 namespace Ea.Web.UI
 {
@@ -131,6 +132,41 @@ namespace Ea.Web.UI
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// 当前文本对齐方式
+        /// </summary>
+        [XmlIgnoreValue(TextAlign.Auto)]
+        public TextAlign TextAlign
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 获取文本对齐方式
+        /// </summary>
+        /// <returns></returns>
+        public virtual TextAlign GetTextAlign()
+        {
+            if (TextAlign != TextAlign.Auto)
+            {
+                return TextAlign;
+            }
+
+            if (!string.IsNullOrEmpty(EntityName) && !string.IsNullOrEmpty(BfieldName) && HasRunningContext())
+            {
+                if (Service<IBentityService>().TryGet(EntityName, out Bentity bentity))
+                {
+                    if (bentity.Fields.TryGet(BfieldName, out Bfield bfield))
+                    {
+                        return bfield.GetTextAlign();
+                    }
+                }
+            }
+
+            return TextAlign;
         }
 
         /// <summary>

@@ -77,8 +77,10 @@ namespace Ea.Web.Data.File
             FileDisk disk = runningContext.Service<IFileDiskService>().Get(diskKey);
             FileDiskCustom diskCustom = disk.GetCustom(runningContext);
             IFileStorage fileStorage = diskCustom.GetStorage(runningContext);
+            Comb fileIndexId = fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntitySicite.LocalIdFieldName);
 
-            if (local || fileData.Status == DataStatus.New || fileStorage is IFileStreamAccess)
+            if (local || fileData.Status == DataStatus.New || fileStorage is IFileStreamAccess
+                || fileStorage.ShouldUseLocalCopy(runningContext, fileIndexId))
             {
                 UrlBuilder urlBuilder = UrlBuilder.Create<FileGet>(runningContext.Kernel)
                     .Add(PARAM_DATA_ID, fileData.Id)
@@ -101,7 +103,7 @@ namespace Ea.Web.Data.File
 
             if (fileStorage is IFileUrlAccess fileUrlAccess)
             {
-                return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntitySicite.LocalIdFieldName), null));
+                return new SimpleUrlBuilder(fileUrlAccess.GetUrl(runningContext, fileIndexId, null));
             }
 
             throw new NotSupportedException(string.Format("\"{0}\" has not any Access interface.", fileStorage.GetType()));
@@ -124,8 +126,9 @@ namespace Ea.Web.Data.File
             FileDisk disk = runningContext.Service<IFileDiskService>().Get(diskKey);
             FileDiskCustom diskCustom = disk.GetCustom(runningContext);
             IFileStorage fileStorage = diskCustom.GetStorage(runningContext);
+            Comb fileIndexId = fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntitySicite.LocalIdFieldName);
 
-            if (fileStorage is IFileStreamAccess)
+            if (fileStorage is IFileStreamAccess || fileStorage.ShouldUseLocalCopy(runningContext, fileIndexId))
             {
                 htmlA.SetResponder<FileGet>()
                         .AddParameter(PARAM_DATA_ID, fileData.Id)
@@ -150,7 +153,7 @@ namespace Ea.Web.Data.File
                     fileUrlOptions = new FileUrlOptions(true, bentityFileBentitySpec.GetFileNameWithExtension(fileData));
                 }
 
-                htmlA.Href = fileUrlAccess.GetUrl(runningContext, fileData.GetComb(bentityFileBentitySpec.IndexBfield.EntitySicite.LocalIdFieldName), fileUrlOptions);
+                htmlA.Href = fileUrlAccess.GetUrl(runningContext, fileIndexId, fileUrlOptions);
                 return;
             }
         }
@@ -195,6 +198,30 @@ namespace Ea.Web.Data.File
             IFileStreamAccess streamAccess = fileStorage as IFileStreamAccess;
             if (streamAccess == null)
             {
+                // 外部存储尚未完成上传（远端对象还不存在）时，退回本地暂存副本，避免刚保存就 404
+                if (fileStorage.ShouldUseLocalCopy(RunningContext, fileIndexId)
+                    && ((IFileLocalStreamAccess)fileStorage).TryGetLocalReadStream(RunningContext, fileIndexId, out Stream localStream))
+                {
+                    FileTransfer localTransfer = new FileTransfer();
+                    localTransfer.MimeType = fileData.GetString(bentitySpec.MimeTypeBfield.EntityFieldName);
+                    localTransfer.FileName = bentitySpec.GetFileNameWithExtension(fileData);
+                    localTransfer.ForceDownload = QueryString.Get(PARAM_DATA_DOWNLOAD, false);
+
+                    try
+                    {
+                        using (localStream)
+                        {
+                            await localTransfer.TransferAsync(HttpContext, localStream);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Warn($"Fail to transfer local file {localTransfer.FileName} (fileId = {fileIndexId} at disk {diskKey})", ex);
+                        Return404($"Cannot find file {localTransfer.FileName}.");
+                    }
+                    return;
+                }
+
                 // 其他存储方式，尝试采用重定向
                 if (fileStorage is IFileUrlAccess fileUrlAccess)
                 {

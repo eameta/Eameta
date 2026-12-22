@@ -230,7 +230,7 @@ namespace Ea.Web.Data.Field
             try
             {
                 AbstractBiciteBfield currentBfield = (AbstractBiciteBfield)runningContext.Service<IBentityService>().Get(EntityName).Get(BfieldName);
-                return BiciteBfieldSinglePickerPopup.HasResponder(runningContext, currentBfield);
+                return BiciteBfieldPickerPopup.HasResponder(runningContext, currentBfield);
             }
             catch
             {

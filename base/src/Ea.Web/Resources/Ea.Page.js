@@ -77,6 +77,10 @@ Ea.Pages = (function () {
     let currentData;
     // 历史回退时的当前页面信息（回退时有效）
     let historyPage;
+    // 进行中的请求登记：container(DOM) -> { xhr, cancelled }，用于超时/取消时定位请求
+    let pendingRequests = new WeakMap();
+    // 本页面打开以来是否发生过页面级请求（回发、刷新、跳转等）
+    let requested = false;
 
     // 页面主面板的局部刷新目标（与后端 Control.IsRenderNormally 中的特判对应）
     const MAIN_TARGET = 'main';
@@ -96,6 +100,14 @@ Ea.Pages = (function () {
      */
     function isPageLevelTarget(target) {
         return !target || target === MAIN_TARGET || target === DOCUMENT_ROOT_TARGET;
+    }
+
+    /**
+     * 记录本页面发生过页面级请求（回发、刷新、跳转等），
+     * 供模态窗口关闭时判定是否需要执行返回动作（等同“回退到尽头再回退”）
+     */
+    function markRequested() {
+        requested = true;
     }
 
     /**
@@ -179,6 +191,20 @@ Ea.Pages = (function () {
         var historySet = historyPage.data ? historyPage.data[owner] : null;
         return historySet ? historySet[key] : null;
     };
+
+    /**
+     * 获取当前页面的历史路径栈（由早到晚，含当前页面标题）
+     * @param {String} currentTitle 当前页面标题
+     * @returns {String[]} 页面标题数组
+     */
+    function getPathStack(currentTitle) {
+        let titles = [];
+        $.each(pages, function () {
+            if (this.title) titles.push(this.title);
+        });
+        if (currentTitle) titles.push(currentTitle);
+        return titles;
+    }
 
     /**
      * 加入历史页面
@@ -394,6 +420,9 @@ Ea.Pages = (function () {
         // 关闭弹出的对话框
         $('div.modal').each(function () {
             try {
+                // 页面级刷新时的强制关闭不是用户主动关闭，不执行对话框返回动作（避免刷新过程中再触发一次回发）
+                let options = $(this).data('modalOptions');
+                if (options) options.skipReturn = true;
                 let modal = bootstrap.Modal.getOrCreateInstance(this);
                 modal.hide();
                 modal.dispose();
@@ -460,13 +489,11 @@ Ea.Pages = (function () {
                         }
                     }
                     else {
-                        endLoading();
                         Ea.toast('未找到函数：' + json.name);
                     }
                 }
                 else if (action === 'Toast') {
                     // 微提醒
-                    endLoading();
                     Ea.toast(json.text);
                 }
                 else if (action === 'Sos.DoneAndJump') {
@@ -479,6 +506,14 @@ Ea.Pages = (function () {
 
             // 销毁旧对象
             Ea.destroy();
+
+            // 页面级刷新（替换主区域或页面根）时，旧页面的数据岛随旧页面一起移除。
+            // 新页面若启用数据岛，会由 DataIslandInput 注入的脚本重新创建；
+            // 否则必须清除，避免新页面沿用旧数据岛（查询控件会因此只写数据岛、不回写标志）。
+            // 局部刷新（target 为容器）时保留当前数据岛。
+            if (isPageLevelTarget(target)) {
+                Ea.Island = null;
+            }
 
             if (target === '_') {
                 // pageRoot
@@ -540,20 +575,93 @@ Ea.Pages = (function () {
     }
 
     /**
+     * 获取加载状态的目标容器（字符串 / jQuery 对象 / DOM 元素），没有则用主面板
+     * @param {any} target
+     * @returns {Element} 目标容器，没有则为 null
+     */
+    function loadingContainer(target) {
+        if (typeof target === 'string') target = $('#' + target);
+        if (target && target.nodeType === 1) return target;
+        if (target && target.length > 0) return target.get(0);
+        return (main && main.length > 0) ? main.get(0) : null;
+    }
+
+    /**
+     * 读取页面加载超时（毫秒），0 表示不限制
+     * @returns {Number}
+     */
+    function loadingTimeout() {
+        let seconds = window.$Ea ? window.$Ea.pageLoadingTimeout : undefined;
+        seconds = parseInt(seconds, 10);
+        if (isNaN(seconds) || seconds < 0) seconds = 120;
+        return seconds === 0 ? 0 : seconds * 1000;
+    }
+
+    /**
+     * 生成请求错误提示
+     * @param {String} textStatus jQuery 状态
+     * @param {String} errorThrown 异常信息
+     * @param {Boolean} isPost 是否提交类请求
+     * @returns {String}
+     */
+    function requestErrorText(textStatus, errorThrown, isPost) {
+        if (textStatus === 'timeout') {
+            let text = '请求超时，已停止等待，请稍后重试！';
+            if (isPost) text += '（服务端可能已完成处理，请刷新后确认结果）';
+            return text;
+        }
+        return '服务端报错：' + (errorThrown || textStatus) + '，请稍后重试！';
+    }
+
+    /**
      * 显示加载中
+     * @returns {Element} 实际显示加载状态的容器
      */
     function showLoading(target) {
         try {
-            if (typeof target === 'string') target = $('#' + target);
-
-            if (target && target.length > 0) {
-                target.trigger('ealoading');
-            } else {
-                main.trigger('ealoading');
-            }
+            const container = loadingContainer(target);
+            if (container) $(container).trigger('ealoading');
+            return container;
         } catch (e) {
             console.error(e);
+            return null;
         };
+    }
+
+    /**
+     * 登记进行中的请求
+     * @param {Element} container 加载状态容器
+     * @param {Object} xhr 请求对象，等待上传/数据岛等阶段可为空
+     * @param {Boolean} isPost 是否提交类请求
+     * @returns {Object} 登记信息
+     */
+    function trackRequest(container, xhr, isPost) {
+        if (!container) return null;
+        const pending = { xhr: xhr || null, cancelled: false, isPost: !!isPost };
+        pendingRequests.set(container, pending);
+        return pending;
+    }
+
+    /**
+     * 生成取消加载的提示
+     * @param {Object} pending 请求登记信息
+     * @returns {String}
+     */
+    function cancelMessage(pending) {
+        if (pending && pending.isPost) {
+            return '已取消等待。服务端可能已完成处理，请刷新后确认结果。';
+        }
+        return '已取消加载。';
+    }
+
+    /**
+     * 结束请求登记
+     * @param {Element} container 加载状态容器
+     * @param {Object} pending 登记信息
+     */
+    function untrackRequest(container, pending) {
+        if (!container || !pending) return;
+        if (pendingRequests.get(container) === pending) pendingRequests.delete(container);
     }
 
     /**
@@ -561,14 +669,33 @@ Ea.Pages = (function () {
      */
     function endLoading(target) {
         try {
-            if (typeof target === 'string') target = $('#' + target);
-
-            if (target && target.length > 0) {
-                targe.trigger('ealoadingend');
-            } else {
-                main.trigger('ealoadingend');
-            }
+            const container = loadingContainer(target);
+            if (container) $(container).trigger('ealoadingend');
         } catch (e) { };
+    }
+
+    /**
+     * 取消加载状态（用户点击加载框上的“取消”按钮时调用）
+     * @param {any} target 目标容器，没有则取消主面板上的请求
+     */
+    function cancelLoading(target) {
+        const container = loadingContainer(target);
+        if (!container) return;
+
+        const pending = pendingRequests.get(container);
+        if (pending) {
+            pending.cancelled = true;
+            // 等待上传/数据岛阶段没有 xhr，清理挂起登记，避免等待结束后继续提交
+            if (typeof pending.clearPending === 'function') pending.clearPending();
+            if (pending.xhr && typeof pending.xhr.abort === 'function') {
+                pending.xhr.abort();
+            }
+            pendingRequests.delete(container);
+        }
+
+        // 失败回调里 abort 会被静默，这里统一关闭蒙板并提示
+        endLoading(container);
+        Ea.toast(cancelMessage(pending));
     }
 
     /**
@@ -593,16 +720,28 @@ Ea.Pages = (function () {
             return Ea.createMockJqXHR();
         }
 
-        showLoading(target);
-        return $.get(urls.with, function (res) {
+        markRequested();
+        const container = showLoading(target);
+        const xhr = $.ajax({
+            url: urls.with,
+            type: 'GET',
+            timeout: loadingTimeout()
+        });
+        const pending = trackRequest(container, xhr, false);
+        xhr.done(function (res) {
             // 页面级刷新时才更新浏览器地址
             if (urls.pageLevel) history.replaceState({}, '', urls.without);
             refresh(urls.with, res, target, urls.pageLevel);
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            // 失败时恢复
-            endLoading(target);
-            Ea.toast('服务端报错：' + (errorThrown || textStatus) + '，请稍后重试！');
+            // 用户主动取消时静默
+            if (textStatus === 'abort') return;
+            Ea.toast(requestErrorText(textStatus, errorThrown, false));
+        }).always(function () {
+            // 统一关闭加载状态，保证与 showLoading 一一配对
+            endLoading(container);
+            untrackRequest(container, pending);
         });
+        return xhr;
     }
 
     // 等待后台动作完成后再提交的挂起动作（等待期间重复发起时复用，避免重复提交）
@@ -638,27 +777,50 @@ Ea.Pages = (function () {
         if (waits.length > 0) {
             if (pendingSubmitPost) return pendingSubmitPost;
 
-            showLoading();
-            pendingSubmitPost = Promise.all(waits).then(function () {
-                pendingSubmitPost = null;
+            const container = showLoading();
+            const pending = trackRequest(container, null, true);
+            let waiting;
+            waiting = pendingSubmitPost = Promise.all(waits).then(function () {
+                // 仅当全局登记仍是本次等待时才清空，避免覆盖后续新提交
+                if (pendingSubmitPost === waiting) pendingSubmitPost = null;
                 // 关闭等待期间的加载条（紧随的提交流程会重新显示）
-                endLoading();
+                endLoading(container);
+                untrackRequest(container, pending);
+                // 等待期间被取消时不再发起提交
+                if (pending.cancelled) return null;
                 return post(url, data, callback, options);
             });
-            return pendingSubmitPost;
+            // 取消等待时清理挂起登记，避免后续提交复用已取消的 Promise
+            pending.clearPending = function () {
+                if (pendingSubmitPost === waiting) pendingSubmitPost = null;
+            };
+            return waiting;
         }
 
+        markRequested();
         let urls = parseUrl(url, null, (options && options.pageLevel !== undefined) ? !!options.pageLevel : undefined);
-        showLoading();
-        return $.post(urls.with, data, function (res) {
+        const container = showLoading();
+        const xhr = $.ajax({
+            url: urls.with,
+            type: 'POST',
+            data: data,
+            timeout: loadingTimeout()
+        });
+        const pending = trackRequest(container, xhr, true);
+        xhr.done(function (res) {
             // 页面级刷新时才更新浏览器地址
             if (urls.pageLevel) history.replaceState({}, '', urls.without);
             refresh(urls.with, res, null, urls.pageLevel);
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            // 失败时恢复
-            endLoading();
-            Ea.toast('服务端报错：' + (errorThrown || textStatus) + '，请稍后重试！');
+            // 用户主动取消时静默
+            if (textStatus === 'abort') return;
+            Ea.toast(requestErrorText(textStatus, errorThrown, true));
+        }).always(function () {
+            // 统一关闭加载状态，保证与 showLoading 一一配对
+            endLoading(container);
+            untrackRequest(container, pending);
         });
+        return xhr;
     }
 
     /**
@@ -692,14 +854,24 @@ Ea.Pages = (function () {
         if (waits.length > 0) {
             if (pendingSubmitPostBack) return pendingSubmitPostBack;
 
-            showLoading(partialEl);
-            pendingSubmitPostBack = Promise.all(waits).then(function () {
-                pendingSubmitPostBack = null;
+            const container = showLoading(partialEl);
+            const pending = trackRequest(container, null, true);
+            let waiting;
+            waiting = pendingSubmitPostBack = Promise.all(waits).then(function () {
+                // 仅当全局登记仍是本次等待时才清空，避免覆盖后续新提交
+                if (pendingSubmitPostBack === waiting) pendingSubmitPostBack = null;
                 // 关闭等待期间的加载条（紧随的提交流程会重新显示）
-                endLoading(partialEl);
+                endLoading(container);
+                untrackRequest(container, pending);
+                // 等待期间被取消时不再发起提交
+                if (pending.cancelled) return null;
                 return postBack(invoker, uniqueId, argument, options);
             });
-            return pendingSubmitPostBack;
+            // 取消等待时清理挂起登记，避免后续提交复用已取消的 Promise
+            pending.clearPending = function () {
+                if (pendingSubmitPostBack === waiting) pendingSubmitPostBack = null;
+            };
+            return waiting;
         }
 
         let action = main.attr('ea-page-src'), isPartial = false;
@@ -715,6 +887,7 @@ Ea.Pages = (function () {
             if (!invokeSubmitEvents(main)) return;
         }
 
+        markRequested();
         // 设置事件触发参数
         let eventInput = $('#__EVENT');
         if (eventInput.length > 0)
@@ -723,18 +896,28 @@ Ea.Pages = (function () {
         // 局部刷新面板内的回发不是页面级，主面板的回发是页面级，可由选项强制指定
         let pageLevel = (options && options.pageLevel !== undefined) ? !!options.pageLevel : undefined;
         let urls = parseUrl(action, isPartial ? partialEl.get(0).id : null, pageLevel);
-        showLoading(partialEl);
-        return $.post(urls.with, mainForm.serialize(), function (res) {
+        const container = showLoading(partialEl);
+        const xhr = $.ajax({
+            url: urls.with,
+            type: 'POST',
+            data: mainForm.serialize(),
+            timeout: loadingTimeout()
+        });
+        const pending = trackRequest(container, xhr, true);
+        xhr.done(function (res) {
             // 页面级刷新时才更新浏览器地址
             if (urls.pageLevel) history.replaceState({}, '', urls.without);
             refresh(urls.with, res, isPartial ? partialEl : null, urls.pageLevel);
         }).fail(function (jqXHR, textStatus, errorThrown) {
-            // 失败时
-            Ea.toast('服务端报错：' + (errorThrown || textStatus) + '，请稍后重试！');
-        }).always(function (jqXHR, textStatus, errorThrown) {
-            // 关闭加载条
-            endLoading(partialEl);
+            // 用户主动取消时静默
+            if (textStatus === 'abort') return;
+            Ea.toast(requestErrorText(textStatus, errorThrown, true));
+        }).always(function () {
+            // 关闭加载条，保证与 showLoading 一一配对
+            endLoading(container);
+            untrackRequest(container, pending);
         });
+        return xhr;
     }
 
     /**
@@ -945,7 +1128,7 @@ Ea.Pages = (function () {
         let dropdownObj = null;
         function showDropdownMenu() {
             if (!dropdownObj) {
-                let ul = $('<ul class="dropdown-menu shadow" id="backHistoryMenu"/>').appendTo(dropdown);
+                let ul = $('<ul class="dropdown-menu small shadow" id="backHistoryMenu"/>').appendTo(dropdown);
                 $.each(pages, function () {
                     let li = $('<li/>').prependTo(ul);
                     let page = this;
@@ -964,7 +1147,7 @@ Ea.Pages = (function () {
                     }).appendTo(li);
                 });
                 $('<h6/>', {
-                    'class': 'dropdown-header text-dark text-opacity-25',
+                    'class': 'dropdown-header text-body-secondary',
                     html: '历史页面<em>（由近到远）</em>'
                 }).appendTo($('<li/>').prependTo(ul));
                 dropdownObj = new bootstrap.Dropdown(dropdown.get(0), { autoClose: true });
@@ -1129,6 +1312,8 @@ Ea.Pages = (function () {
             let pageInfo = new Ea.PageInfo(Ea.uniqueId());
             pageInfo.frameName = window.name;
             pageInfo.title = pageTitle;
+            // 历史路径栈随页面信息上报给父页面，用于标签悬停提示
+            pageInfo.pathStack = getPathStack(pageTitle);
             parentAccessor.setCurrent(window.name, pageInfo);
         }
 
@@ -1175,6 +1360,11 @@ Ea.Pages = (function () {
         // 启用缓存
         enableCache = (main.attr('ea-client-cache') === 'on');
 
+        // 加载框上的“取消”按钮：中止当前请求并关闭加载状态
+        main.off('ealoadingcancel').on('ealoadingcancel', function (e) {
+            cancelLoading(e.target);
+        });
+
         // 启动bootstrap的tooltip和popover插件
         document.querySelectorAll('main [data-bs-toggle="tooltip"]').forEach(el => { bootstrap.Tooltip.getOrCreateInstance(el) });
         document.querySelectorAll('main [data-bs-toggle="popover"]').forEach(el => { bootstrap.Popover.getOrCreateInstance(el) });
@@ -1214,6 +1404,10 @@ Ea.Pages = (function () {
         addHistory,
         back,
         setCache,
+        /**
+         * 本页面打开以来是否发生过页面级请求（回发、刷新、跳转等）
+         */
+        hasRequested() { return requested; },
         /**
          * 重置当前页面
          */
@@ -1260,17 +1454,25 @@ Ea.Pages = (function () {
             buildConfigBtn();
             // 设置当前
             setCurrent();
+            // 修正尾成员
+            Ea.PageFixLastChild();
         },
         /**
          * 非mdi页面加载时调用
          */
         pageLoad() {
             onPageLoaded();
+            // 修正尾成员
+            Ea.PageFixLastChild();
         },
         /**
          * 显示加载中
          */
-        showLoading
+        showLoading,
+        /**
+         * 取消加载状态（中止请求并关闭蒙板）
+         */
+        cancelLoading
     }
 })();
 
@@ -1330,4 +1532,55 @@ Ea.createMockJqXHR = function (config = {}) {
     }, config.delay || 0);
 
     return jqxhr;
+}
+
+
+/**
+ * 修正尾成员是script导致尾成员样式失效的问题
+ */
+Ea.PageFixLastChild = function () {
+    // 需要“首尾元素拼接圆角”的容器，统一放进这里
+    const SELECTOR = [
+        '.input-group',
+        '.btn-group',
+        '.btn-group-vertical',
+        '.pagination',
+        '.list-group',
+        '.card-group'          // 可选，视项目是否在 card 尾部插 script
+    ].join(', ');
+
+    function fix(group) {
+        if (!group || group.nodeType !== 1 || !group.matches(SELECTOR)) return;
+
+        // 从末尾往前跳过空白文本，找到最后一个"实"节点
+        let node = group.lastChild;
+        while (node && node.nodeType === 3 && !node.nodeValue.trim()) {
+            node = node.previousSibling;
+        }
+
+        // 只有它是 <script> 才处理
+        if (!node || node.nodeType !== 1 || node.tagName !== 'SCRIPT') return;
+
+        group.removeChild(node);
+        group.parentNode.insertBefore(node, group.nextSibling);
+    }
+
+    // 初始页面
+    document.querySelectorAll(SELECTOR).forEach(fix);
+
+    // 动态插入兜底（幂等：fix 找不到尾 script 就直接返回，不会死循环）
+    new MutationObserver(muts => {
+        for (const m of muts) {
+            // 情况 1：<script> 被插入到某个容器内部 → target 是容器（或容器的祖先）
+            const t = m.target;
+            if (t.nodeType === 1) fix(t.closest(SELECTOR));
+
+            // 情况 2：容器本身被动态插入
+            for (const n of m.addedNodes) {
+                if (n.nodeType !== 1) continue;
+                if (n.matches(SELECTOR)) fix(n);
+                n.querySelectorAll(SELECTOR).forEach(fix);
+            }
+        }
+    }).observe(document.documentElement, { childList: true, subtree: true });
 }

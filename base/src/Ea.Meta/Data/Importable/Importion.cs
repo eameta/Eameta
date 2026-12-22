@@ -473,7 +473,9 @@ namespace Ea.Data.Importable
             };
             string detailJson = JsonUtil.Serialize(runningContext.Kernel, detail).ToString();
             int entitySn = Plan == null || Plan.TargetBizTable == null ? 0 : Plan.TargetBizTable.Entity.Sn;
-            Logger.Audit(AuditEntry.ForData(new DataKey(entitySn, Comb.Empty), AuditAction.Import, null, auditSuccess, detailJson));
+            AuditEntry entry = AuditEntry.ForData(new DataKey(entitySn, Comb.Empty), AuditAction.Import, null, auditSuccess, detailJson);
+            entry.Result = auditError > 0 ? AuditResult.Failure : AuditResult.Success;
+            Logger.Audit(entry);
         }
 
         /// <summary>

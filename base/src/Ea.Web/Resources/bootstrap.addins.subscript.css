@@ -9,9 +9,9 @@
     height: 16px;
     line-height: 16px;
     font-size: 11px;
-    background-color: #FB5050;
+    background-color: var(--ea-subscript-bg);
     white-space: nowrap;
-    color: #fff;
+    color: var(--bs-white);
     padding: 0px 50px;
     transform: rotate(-45deg) translate(-31%, -205%)
 }

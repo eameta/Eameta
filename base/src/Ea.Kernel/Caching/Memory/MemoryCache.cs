@@ -18,7 +18,7 @@ namespace Ea.Caching.Memory;
 /// <summary>
 /// 内存式缓存
 /// </summary>
-public sealed class MemoryCache : ITaggedCache
+public sealed class MemoryCache : ITaggedCache, IEpochTaggedCache
 {
     private readonly MemoryCacheImpl impl;
     private readonly ConcurrentInt32Counter visitorCounter;
@@ -30,7 +30,7 @@ public sealed class MemoryCache : ITaggedCache
     /// <param name="countLimit"></param>
     public MemoryCache(int sizeLimit, int countLimit)
     {
-        impl = new MemoryCacheImpl();
+        impl = new MemoryCacheImpl(sizeLimit, countLimit);
         visitorCounter = new ConcurrentInt32Counter();
     }
 
@@ -74,6 +74,43 @@ public sealed class MemoryCache : ITaggedCache
         ArgumentValidation.CheckNull(nameof(key), key);
         ArgumentValidation.CheckNull(nameof(data), data);
         impl.Set(key, data, data.Length, tags, expiration);
+    }
+
+    /// <summary>
+    /// 当前清理纪元。
+    /// </summary>
+    public long Epoch
+    {
+        get { return impl.Epoch; }
+    }
+
+    /// <summary>
+    /// 读取缓存，并返回读取时记录的清理纪元（未命中时同样返回）。
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="data"></param>
+    /// <param name="epoch"></param>
+    /// <returns></returns>
+    public bool TryGet(string key, out byte[] data, out long epoch)
+    {
+        ArgumentValidation.CheckNull(nameof(key), key);
+        return impl.TryGet(key, out data, out epoch);
+    }
+
+    /// <summary>
+    /// 写回缓存，并校验读取之后是否发生过清理。
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="data"></param>
+    /// <param name="tags"></param>
+    /// <param name="readEpoch">读取时记录的清理纪元；为 null 表示不做校验</param>
+    /// <param name="expiration"></param>
+    /// <returns>是否真正写入</returns>
+    public bool Set(string key, byte[] data, ICollection<string> tags, long? readEpoch, TimeSpan? expiration = null)
+    {
+        ArgumentValidation.CheckNull(nameof(key), key);
+        ArgumentValidation.CheckNull(nameof(data), data);
+        return impl.Set(key, data, data.Length, tags, expiration, readEpoch);
     }
 
     /// <summary>

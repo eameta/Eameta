@@ -13,6 +13,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Ea.Authorization.Data;
+using Ea.Authorization.Field;
 using Ea.Data;
 
 namespace Ea.Authorization
@@ -74,6 +75,38 @@ namespace Ea.Authorization
         public bool Check(Comb itemId)
         {
             return isAllRights || roleRights.Check(itemId);
+        }
+
+        /// <summary>
+        /// 检查字段权限（独立授权）
+        /// </summary>
+        /// <param name="entityName">表名</param>
+        /// <param name="fieldName">字段名</param>
+        /// <returns></returns>
+        public BfieldPurviewTypes CheckBfield(string entityName, string fieldName)
+        {
+            if (string.IsNullOrEmpty(entityName) || string.IsNullOrEmpty(fieldName))
+            {
+                return BfieldPurviewTypes.None;
+            }
+
+            if (isAllRights)
+            {
+                return BfieldPurviewTypes.All;
+            }
+
+            return ((IRight)roleRights).Check(entityName, fieldName);
+        }
+
+        /// <summary>
+        /// 检查字段权限（独立授权）
+        /// </summary>
+        /// <param name="bfield"></param>
+        /// <returns></returns>
+        public BfieldPurviewTypes CheckBfield(Bfield bfield)
+        {
+            ArgumentValidation.CheckNull(nameof(bfield), bfield);
+            return CheckBfield(bfield.Parent.EntityName, bfield.Name);
         }
 
         /// <summary>

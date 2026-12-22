@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 using Ea.Extensive;
+using Ea.Meta;
 using Ea.Web.Configuration;
 
 namespace Ea.Web
@@ -35,6 +36,9 @@ namespace Ea.Web
             HtmlDiv body = CreateBody(Controls);
             OneDimCellPanel cellPanel = OneDimCellPanel.CreateOneGroupForm();
             body.Controls.Add(cellPanel);
+
+            cellPanel.CreateFormTitle(GetPropertyString<KernelConfiguration>(nameof(KernelConfiguration.DesignStoreType)));
+            cellPanel.CreateFormContent(new PropertyEnumSelect<KernelConfiguration, MetaStoreType>(nameof(KernelConfiguration.DesignStoreType)));
 
             cellPanel.CreateFormTitle(GetPropertyString<KernelConfiguration>(nameof(KernelConfiguration.DataIslandCacheSizeLimit)));
             cellPanel.CreateFormContent(new PropertyInt64Input<KernelConfiguration>(nameof(KernelConfiguration.DataIslandCacheSizeLimit)));

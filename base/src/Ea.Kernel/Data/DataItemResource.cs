@@ -126,12 +126,13 @@ namespace Ea.Data
         /// <returns></returns>
         public string GetAliasOrGlobalName(ExpressionResource expressionResource)
         {
-            if (HasAlias)
+            if (expressionResource == null)
             {
-                // 判断是否被覆盖
-                return Alias;
+                return HasAlias ? Alias : GlobalName;
             }
-            return GlobalName;
+
+            // 别名可能已被更高优先级的数据项占用（尤其是空别名默认数据源），被占用时回退为全名
+            return expressionResource.GetAvailableAlias(this) ?? GlobalName;
         }
 
         /// <summary>

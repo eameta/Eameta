@@ -124,6 +124,23 @@ namespace Ea.Web.Data.Maintain
                 })
                 .Append(new HtmlText("确保文件已存储"))
                 .AppendTo(bottom.Right);
+
+            // 重算文件引用数
+            new EdataBatchProcessingButton<FileIndexRefCountBatchProcessing>()
+                .AddDataBinding(delegate (Control control, QueryConditions qc)
+                {
+                    if (qc.EntityName != BentitySpec.Get<FileIndexBentitySpec>(control.RunningContext).EntityName)
+                    {
+                        control.Visible = false;
+                        return;
+                    }
+
+                    EdataBatchProcessingButton<FileIndexRefCountBatchProcessing> button = control.As<EdataBatchProcessingButton<FileIndexRefCountBatchProcessing>>();
+                    button.EntityName = qc.EntityName;
+                    button.Condition = qc.BuildCondition();
+                })
+                .Append(new HtmlText("重算文件引用数"))
+                .AppendTo(bottom.Right);
         }
     }
 }

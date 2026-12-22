@@ -85,6 +85,11 @@ namespace Ea.Web.UI
         [EnumCssTarget(HtmlTag.H5)]
         [EnumCssTarget(HtmlTag.H6)]
         [EnumCssName(EnumCssType.Inbuilt, "alert-heading")]
-        AlertHeading
+        AlertHeading,
+        /// <summary>
+        /// 警告框链接
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "alert-link")]
+        AlertLink
     }
 }

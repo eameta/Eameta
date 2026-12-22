@@ -10,7 +10,9 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data;
+using Ea.Data.Expressive;
 using Ea.Data.Triggering;
+using Ea.Data.Validating;
 using Ea.Expressive;
 using Ea.Workflowing.Persistent;
 using System;
@@ -42,6 +44,18 @@ namespace Ea.Workflowing.Runtime
         /// <param name="data"></param>
         protected override void Trigger(IRunningContext runningContext, Edata data)
         {
+            WorkflowBentitySpec bentitySpec = BentitySpec.Get<WorkflowBentitySpec>(runningContext);
+
+            // 禁止删除已被后续发起的流程实例引用（前实例）的实例，避免流程链断裂
+            bool referenced = runningContext.Actuator<IDao>()
+                .CreateCriteria(bentitySpec.EntityName)
+                .Add(VariableExpression.Eq(bentitySpec.PreviousInstanceBfield.EntityFieldName, data.Id))
+                .Exists();
+            if (referenced)
+            {
+                throw new ValidatingException("该流程实例已被后续发起的流程实例引用，不能删除。");
+            }
+
             WorkflowRunner workflowRunner = WorkflowRunner.Create(runningContext, data, true);
             workflowRunner.Delete(runningContext);
         }

@@ -30,8 +30,20 @@ namespace Ea.Caching
         /// <returns></returns>
         public bool TryGet( K key, out V value )
         {
+            return TryGet( key, out value, out _ );
+        }
+
+        /// <summary>
+        /// 读取缓存，并返回读取时记录的清理纪元（未命中时同样返回）。
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <param name="epoch">读取时的清理纪元，用于写回校验</param>
+        /// <returns></returns>
+        public bool TryGet( K key, out V value, out long epoch )
+        {
             ArgumentValidation.CheckNull( nameof(key), key );
-            return TryGetImpl( key, out value );
+            return TryGetImpl( key, out value, out epoch );
         }
 
         /// <summary>
@@ -42,8 +54,30 @@ namespace Ea.Caching
         /// <returns></returns>
         protected bool TryGetImpl( K key, out V value )
         {
+            return TryGetImpl( key, out value, out _ );
+        }
+
+        /// <summary>
+        /// 读取缓存，并返回读取时记录的清理纪元（未命中时同样返回）。
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <param name="epoch"></param>
+        /// <returns></returns>
+        protected bool TryGetImpl( K key, out V value, out long epoch )
+        {
             string cacheKey = BuildKey(key);
-            byte[] cacheValue = Cache.Get(cacheKey);
+            byte[] cacheValue;
+
+            if (Cache is IEpochTaggedCache epochCache)
+            {
+                epochCache.TryGet(cacheKey, out cacheValue, out epoch);
+            }
+            else
+            {
+                epoch = 0;
+                cacheValue = Cache.Get(cacheKey);
+            }
 
             if (cacheValue == null)
             {
@@ -80,10 +114,47 @@ namespace Ea.Caching
         /// <param name="tags"></param>
         protected void SetImpl( ITransaction transaction, K key, V value, ICollection<string> tags )
         {
+            SetImpl( transaction, key, value, tags, null );
+        }
+
+        /// <summary>
+        /// 写入缓存，并校验读取之后是否发生过清理。
+        /// </summary>
+        /// <param name="transaction"></param>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <param name="tags"></param>
+        /// <param name="readEpoch">读取时记录的清理纪元；为 null 表示不做校验</param>
+        protected void SetImpl( ITransaction transaction, K key, V value, ICollection<string> tags, long? readEpoch )
+        {
+            SetImpl( transaction, key, value, tags, readEpoch, null );
+        }
+
+        /// <summary>
+        /// 写入缓存，并校验读取之后是否发生过清理。
+        /// </summary>
+        /// <param name="transaction"></param>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <param name="tags"></param>
+        /// <param name="readEpoch">读取时记录的清理纪元；为 null 表示不做校验</param>
+        /// <param name="expiration">缓存过期时间；为 null 表示不过期</param>
+        protected void SetImpl( ITransaction transaction, K key, V value, ICollection<string> tags, long? readEpoch, TimeSpan? expiration )
+        {
             Debug.Assert(value != null );
 
-            Cache.Set( BuildKey(key), Serialize(value), CUtil.Unique<string>(tags));
-            if ( transaction != null )
+            bool written;
+            if (Cache is IEpochTaggedCache epochCache)
+            {
+                written = epochCache.Set( BuildKey(key), Serialize(value), CUtil.Unique<string>(tags), readEpoch, expiration );
+            }
+            else
+            {
+                Cache.Set( BuildKey(key), Serialize(value), CUtil.Unique<string>(tags), expiration );
+                written = true;
+            }
+
+            if ( written && transaction != null )
             {
                 transaction.DirtyCache(tags);
             }

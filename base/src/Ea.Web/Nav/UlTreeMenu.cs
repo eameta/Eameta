@@ -108,9 +108,18 @@ namespace Ea.Web.Nav
         /// <param name="writer"></param>
         private void RenderMenuItem(MenuItemInstance menuItemInstance, int level, IMenuRender menuRender, HtmlWriter writer)
         {
+            // 目录节点（含下级菜单）标记 dir，供收缩态浮层及菜单收起逻辑识别
+            if (menuItemInstance.HasChild)
+            {
+                writer.AddAttribute(HtmlAttribute.Class, "dir");
+            }
             writer.RenderBeginTag(HtmlTag.Li);
 
             // <a />
+            if (menuItemInstance.HasChild)
+            {
+                writer.AddAttribute(HtmlAttribute.Class, "dir");
+            }
             if (IsDesigningControl)
             {
                 writer.AddAttribute(HtmlAttribute.Href, JsUtil.HREF_JS_VOID0);
@@ -153,6 +162,21 @@ namespace Ea.Web.Nav
             else
             {
                 HttpUtil.HtmlEncode(menuItemInstance.DisplayName, writer);
+            }
+            // </span>
+            writer.RenderEndTag();
+
+            // text-short
+            writer.AddAttribute(HtmlAttribute.Class, "menu-text-short");
+            writer.RenderBeginTag(HtmlTag.Span);
+            string displayShortName = menuItemInstance.DisplayShortName ?? menuItemInstance.DisplayName;
+            if (String.IsNullOrEmpty(displayShortName))
+            {
+                writer.Write("&nbsp;");
+            }
+            else
+            {
+                HttpUtil.HtmlEncode(displayShortName, writer);
             }
             // </span>
             writer.RenderEndTag();

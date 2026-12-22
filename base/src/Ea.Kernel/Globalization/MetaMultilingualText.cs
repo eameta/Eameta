@@ -305,7 +305,14 @@ namespace Ea.Globalization
                 return;
             }
 
-            MetaItem metaItem = MetaUtil.Get(runningContext, runningContext.Kernel.Properties.License.CurrentStoreType, primary.MetaPath, true);
+            MetaStoreType storeType = runningContext.Kernel.DesignStoreType;
+            if (storeType == MetaStoreType.None)
+            {
+                // 设计不可用时仍按基础级读取既有资源，避免运行时多语言读取失败
+                storeType = MetaStoreType.Basic;
+            }
+
+            MetaItem metaItem = MetaUtil.Get(runningContext, storeType, primary.MetaPath, true);
             foreach (int lcid in metaItem.Cultures)
             {
                 runningContext.Execute(new DeleteCommand(this, lcid));
@@ -514,7 +521,13 @@ namespace Ea.Globalization
             if (primary != null)
             {
                 // 当前模型是主元模型时，直接删除主元模型对应资源，提高效率
-                if (MetaUtil.TryGet(runningContext, runningContext.Kernel.Properties.License.CurrentStoreType, primary.MetaPath, out MetaItem metaItem))
+                MetaStoreType storeType = runningContext.Kernel.DesignStoreType;
+                if (storeType == MetaStoreType.None)
+                {
+                    // 设计不可用时仍按基础级读取既有资源
+                    storeType = MetaStoreType.Basic;
+                }
+                if (MetaUtil.TryGet(runningContext, storeType, primary.MetaPath, out MetaItem metaItem))
                 {
                     foreach (int lcid in metaItem.Cultures)
                     {

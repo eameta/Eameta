@@ -100,7 +100,7 @@ namespace Ea.Extensive
 
             Kernel kernel = runningContext.Kernel;
 
-            MetaItem metaItem = new MetaItem(kernel.Properties.License.CurrentStoreType,
+            MetaItem metaItem = new MetaItem(MetaStoreType.Basic,
                                                         MetaUtil.Combine(META_PATH_ROOT, Plain.Serialize(kernel.GetTypeId(startupSettings.GetType()))));
             metaItem.Content = XmlUtil.Serialize(kernel, startupSettings);
             return MetaUtil.CreateSetCommand(runningContext, metaItem);

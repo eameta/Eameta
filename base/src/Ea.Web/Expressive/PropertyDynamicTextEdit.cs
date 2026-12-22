@@ -45,7 +45,7 @@ namespace Ea.Web.Expressive
 
             new HtmlSpan()
                 .SetContent("<% 与 %>之间的内容为表达式，会进行估值计算并呈现结果")
-                .AddCss(ColorCssName.TextBlack50, TextCssName.Small)
+                .AddCss(ColorCssName.TextSecondary, TextCssName.Small)
                 .AppendTo(Controls);
         }
 

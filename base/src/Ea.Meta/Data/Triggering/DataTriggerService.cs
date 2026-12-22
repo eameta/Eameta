@@ -17,6 +17,7 @@ using Ea.Data.Computing;
 using Ea.Data.Inner;
 using Ea.Data.Listening;
 using Ea.Data.Primitive;
+using Ea.Data.Redundant;
 using Ea.Meta;
 using Ea.Properties;
 
@@ -27,7 +28,7 @@ namespace Ea.Data.Triggering
     /// </summary>
     [Service(typeof(IDataTriggerService), 
         typeof(IBentityService), typeof(IBentitySpecService), typeof(IDataListeningService),
-        typeof(IBentityComputingService), typeof(IBentityScalarService))]
+        typeof(IBentityComputingService), typeof(IBentityScalarService), typeof(RedundantService))]
     internal sealed class DataTriggerService : AbstractService, IDataTriggerService
     {
         private readonly IList<IDataTrigger> emptyTriggers = new List<IDataTrigger>().AsReadOnly();

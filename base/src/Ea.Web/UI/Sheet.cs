@@ -9,92 +9,40 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using Ea.UI;
-using Ea.Web.Css;
-using Ea.Web.UI;
-using Ea.Xml;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using Ea.Xml;
 
 namespace Ea.Web.UI
 {
     /// <summary>
-    /// 
+    /// 表单：详情/编辑表单的默认根，可放任意控件，表单项需经 FormPanel
     /// </summary>
     [XmlSerializable]
-    [Children(typeof(FormGroup), true)]
+    [Children]
     [HtmlTag(HtmlTag.Div)]
     [ControlTag(ControlTag.Typography, nameof(TypographyControlTag.Advanced))]
-    [GuidAttribute("8e056d03-efcf-42fa-8c29-63a1d56a2c3a")] //036d058ecfeffa428c2963a1d56a2c3a
-    public sealed class Sheet: AbstractHtmlContainerElementControl
+    [GuidAttribute("2423611e-d892-4e29-9713-a758a3988b9a")] //1e61232492d8294e9713a758a3988b9a
+    public sealed class Sheet : AbstractHtmlContainerElementControl
     {
         /// <summary>
         /// 
         /// </summary>
-        public Sheet() : base(HtmlTag.Div)
+        public Sheet()
+            : base(HtmlTag.Div)
         {
-        }
-
-        /// <summary>
-        /// 表单项默认跨度
-        /// </summary>
-        [XmlIgnoreValue(Grid12Colspan.Auto)]
-        public Grid12Colspan ItemDefaultColspan
-        {
-            get;
-            set;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        protected internal override void PreRender()
-        {
-            base.PreRender();
-
-            foreach (Control child in Controls)
-            {
-                if (child is FormGroup formGroup)
-                {
-                    formGroup.EnsureVisible();
-                }
-            }
-        }
-
-        /// <summary>
-        /// 获取最小项跨度
-        /// </summary>
-        /// <returns></returns>
-        public int GetMinItemColspan()
-        {
-            if (Controls.Count > 0)
-            {
-                int min = 12;
-                foreach (Control child in Controls)
-                {
-                    if (child is FormGroup formGroup)
-                    {
-                        min = Math.Min(min, formGroup.ColspanXl);
-                    }
-                }
-                return min;
-            }
-            return Grid12Util.GetColspan(ItemDefaultColspan);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="value"></param>
-        protected override void OnCssNameCreated(CssName value)
+        protected override void OnCssNameCreated(Css.CssName value)
         {
             base.OnCssNameCreated(value);
-            if (!value.Contains(LayoutCssName.Row))
-            {
-                value.Add(LayoutCssName.Row);
-            }
+            value.Add(FormCssName.Sheet);
         }
     }
 }

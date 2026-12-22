@@ -11,6 +11,7 @@
 
 using Ea.Data;
 using Ea.Data.FileStoring;
+using Ea.Web.Appearance;
 using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
@@ -33,6 +34,26 @@ namespace Ea.Web.Data.File
         /// </summary>
         public BentityFileListView(): base(HtmlTag.Div)
         {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
+        {
+            base.Initialize4NewDesigningImpl(runningContext);
+
+            // 表文件实体未创建时无法生成内置自定义控件
+            if (!BentitySpec.IsValid<BentityFileBentitySpec>(runningContext))
+            {
+                return;
+            }
+
+            // 同时生成普通版与缩略图版，方便设计时在“自定义控件”里直接选择
+            ApplicationAppearance appearance = ApplicationAppearance.GetInstance(runningContext);
+            appearance.EnsureBentityFileListViewPresenceKey(runningContext);
+            appearance.EnsureBentityFileListThumbPresenceKey(runningContext);
         }
 
         /// <summary>
@@ -65,11 +86,12 @@ namespace Ea.Web.Data.File
         /// <param name="runningContext"></param>
         /// <param name="isThumb"></param>
         /// <param name="comment"></param>
+        /// <param name="id">自定义控件标识，为空时自动生成</param>
         /// <returns></returns>
-        public static SnippetPresence CreateSnippetPresence(IRunningContext runningContext, bool isThumb, string comment)
+        public static SnippetPresence CreateSnippetPresence(IRunningContext runningContext, bool isThumb, string comment, Comb id = default)
         {
             SnippetPresence snippetPresence = new SnippetPresence();
-            snippetPresence.Key = new SnippetPresenceKey(Comb.NewComb());
+            snippetPresence.Key = new SnippetPresenceKey(id.IsEmpty ? Comb.NewComb() : id);
             snippetPresence.ModuleId = Module.Unknow.Id;
             snippetPresence.RootControlType = typeof(BentityFileListView);
             snippetPresence.DataResourceDeclaration = new DataResourceDeclaration();

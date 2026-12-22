@@ -21,6 +21,24 @@ namespace Ea.Data.Expressive.Patterned;
 public sealed class FieldBfieldInExpressionPattern : AbstractFieldBfieldExpressionPattern<AbstractFieldBfield>
 {
     /// <summary>
+    /// 模板优先级（通用模板排在字段类型专属模板之后）
+    /// </summary>
+    /// <remarks>“包含”对所有字段类型都可用，属于通用模板，展示顺序应略后于“等于/不等于”等专属模式。</remarks>
+    protected override int TemplatePriority
+    {
+        get { return -1; }
+    }
+
+    /// <summary>
+    /// 匹配优先级（通用模板低于字段类型专属的“包含”模式，如枚举字段）
+    /// </summary>
+    /// <remarks>“包含”对所有字段类型都可用，属于兜底模式；同表达式类型下应让更具体的字段类型模式先匹配。</remarks>
+    protected override int Priority
+    {
+        get { return -1; }
+    }
+
+    /// <summary>
     /// 
     /// </summary>
     /// <param name="types"></param>

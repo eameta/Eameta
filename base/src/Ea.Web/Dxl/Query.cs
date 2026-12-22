@@ -65,7 +65,7 @@ namespace Ea.Web.Dxl
                 Log.GetLogger(typeof(Query)).Audit(AuditEntry.ForEvent(AuditCategory.ApiCall,
                     api == "Query" ? AuditAction.Query : AuditAction.ApiCall,
                     error == null ? AuditResult.Success : AuditResult.Failure, AuditClient.Api, api,
-                    stopwatch.ElapsedMilliseconds, detail));
+                    stopwatch.ElapsedMilliseconds, detail, "Api", api));
             }
             catch
             {

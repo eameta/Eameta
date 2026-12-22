@@ -145,7 +145,7 @@ public sealed class SysTaskExecutor
         fieldNameValues[bentitySpec.HeartbeatTimeBfield.EntityFieldName] = now;
 
         Expression condition = Expression.And(
-            VariableExpression.In(bentitySpec.StatusBfield.EntityFieldName, (int)SysTaskStatus.Created, (int)SysTaskStatus.FailedRetrying),
+            VariableExpression.In(bentitySpec.StatusBfield.EntityFieldName, (int)SysTaskStatus.Created, (int)SysTaskStatus.Scheduled, (int)SysTaskStatus.FailedRetrying),
             Expression.Or(
                 VariableExpression.Eq(bentitySpec.StatusBfield.EntityFieldName, (int)SysTaskStatus.Created),
                 VariableExpression.Le(bentitySpec.NextRunTimeBfield.EntityFieldName, now)

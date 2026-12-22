@@ -194,7 +194,7 @@ Ea.Data.MultiBiciteBfieldSelector = function (pickerName, arg) {
         });
 
         // 绑定事件
-        $('tbody>tr>td.row-checkbox>input[type="checkbox"]').click(function () {
+        $('tbody>tr>td.row-checkbox>input[type="checkbox"]').on('change', function () {
             const tr = $(this).closest('tr');
             const values = [tr.attr('data-key'),tr.attr('data-token')];
             if (this.checked) {

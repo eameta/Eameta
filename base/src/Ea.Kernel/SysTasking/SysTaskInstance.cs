@@ -51,6 +51,35 @@ public sealed class SysTaskInstance
     }
 
     /// <summary>
+    /// 任务类型（系统任务处理器的类型标识），为空表示按预定义行为执行
+    /// </summary>
+    public Comb TaskType
+    {
+        get;
+        set;
+    }
+
+    /// <summary>
+    /// 创建由指定处理器执行的系统任务（自动填入处理器的类型标识）
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="handler"></param>
+    /// <param name="payload"></param>
+    /// <returns></returns>
+    public static SysTaskInstance CreateForHandler(IRunningContext runningContext, ISysTaskHandler handler, PlainDictionary payload)
+    {
+        ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+        ArgumentValidation.CheckNull(nameof(handler), handler);
+
+        return new SysTaskInstance()
+        {
+            Id = Comb.NewComb(),
+            TaskType = runningContext.Kernel.GetTypeId(handler.GetType()),
+            Payload = payload,
+        };
+    }
+
+    /// <summary>
     /// 载荷
     /// </summary>
     public PlainDictionary Payload
@@ -66,7 +95,7 @@ public sealed class SysTaskInstance
     {
         get;
         set;
-    }
+    } = DataKey.Empty;
 
     /// <summary>
     /// 

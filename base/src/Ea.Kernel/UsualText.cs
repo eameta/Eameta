@@ -141,6 +141,10 @@ namespace Ea
         /// </summary>
         Control,
         /// <summary>
+        /// 控件类型显示名
+        /// </summary>
+        ControlTypeDisplayName,
+        /// <summary>
         /// 修正
         /// </summary>
         Correct,
@@ -767,6 +771,10 @@ namespace Ea
         /// <summary>
         /// 摘要结束
         /// </summary>
-        DigestEndingTime
+        DigestEndingTime,
+        /// <summary>
+        /// 关闭
+        /// </summary>
+        Close
     }
 }

@@ -31,7 +31,7 @@
     /* 标签内容体 */
     .$ > .tab-content {
         overflow: visible;
-        background-color: #fff;
+        background-color: var(--ea-surface);
         padding-top: 1rem;
         padding-bottom: 1rem;
     }

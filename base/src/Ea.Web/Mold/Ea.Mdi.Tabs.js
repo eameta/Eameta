@@ -107,8 +107,7 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
                     .append(
                         $('<span/>', {
                             'class': 'title',
-                            text: title||'..',
-                            title: options.subtitle
+                            text: title||'..'
                         }))
                     .append(
                         icon = $('<button/>', {
@@ -119,6 +118,9 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
                             }
                         }).append($('<span>&times;</span>')))
             );
+
+        // 悬停提示放在整个标签上，保证鼠标位于标签任意位置都能显示
+        if (options.subtitle) li.attr('title', options.subtitle);
 
         var inserted = false;
         if (options.after) {
@@ -162,8 +164,11 @@ Ea.Mdi.Tabs = function (center, rootContainer, tabsOptions) {
                 var span = li.find('span.title');
                 span.text(pageInfo.title || ' ! ');
                 loading.css('display', 'none');
-                if (pageInfo.subtitle) {
-                    span.attr('title', pageInfo.subtitle);
+                // 历史路径栈写入标签悬停提示
+                if (pageInfo.pathStack && pageInfo.pathStack.length > 0) {
+                    li.attr('title', pageInfo.pathStack.join(' > '));
+                } else if (pageInfo.subtitle) {
+                    li.attr('title', pageInfo.subtitle);
                 }
             },
             // 销毁

@@ -23,7 +23,7 @@ using System.Text;
 namespace Ea.Data.Computing
 {
     /// <summary>
-    /// 表计算模型基类
+    /// 表间联动模型基类
     /// </summary>
     [GuidAttribute("4f22a303-68d8-40f3-9c03-a4818f33b145")] //03a3224fd868f3409c03a4818f33b145
     public abstract class BentityComputing: PrimaryMetaModelWithCombIdentified, IByModule
@@ -156,7 +156,7 @@ namespace Ea.Data.Computing
         }
 
         /// <summary>
-        /// 获取计算模型要输入的目标字段集合，即这些目标字段会被计算模型写入
+        /// 获取联动模型要输入的目标字段集合，即这些目标字段会被联动模型写入
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>
@@ -169,7 +169,7 @@ namespace Ea.Data.Computing
         }
 
         /// <summary>
-        /// 计入计算模型要输入的目标字段到集合
+        /// 计入联动模型要输入的目标字段到集合
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="bfields"></param>
@@ -222,7 +222,7 @@ namespace Ea.Data.Computing
             {
                 VariableExpression.ForEach(SourceCondition, delegate(VariableExpression ve)
                     {
-                        if (ve.VariableName.SourcePrefix == SourceSourcePrefix)
+                        if (SourceDataItemResource.IsEquals(ve.VariableName.SourcePrefix, out _))
                         {
                             SourceListenFields.Add(runningContext, ve.VariableName.GetJoinFieldName());
                         }

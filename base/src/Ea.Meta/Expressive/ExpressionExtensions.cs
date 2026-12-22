@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Ea.Data;
 
 namespace Ea.Expressive
 {
@@ -28,12 +29,13 @@ namespace Ea.Expressive
         /// <param name="expression"></param>
         /// <param name="runningContext"></param>
         /// <param name="expressionResource"></param>
+        /// <param name="displayOptions">显示选项，空引用时按默认选项处理（默认隐藏“空(默认)”数据源的名称）</param>
         /// <returns></returns>
-        public static string GetDisplayHtml(this Expression expression, IRunningContext runningContext, ExpressionResource expressionResource)
+        public static string GetDisplayHtml(this Expression expression, IRunningContext runningContext, ExpressionResource expressionResource, ExpressionDisplayOptions displayOptions = null)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(expressionResource), expressionResource);
-            return new ExpressionPatternFlatter(runningContext.Kernel, expression).GetDisplayHtml(runningContext, expressionResource);
+            return new ExpressionPatternFlatter(runningContext.Kernel, expression).GetDisplayHtml(runningContext, expressionResource, displayOptions);
         }
 
         /// <summary>
@@ -42,12 +44,43 @@ namespace Ea.Expressive
         /// <param name="expression"></param>
         /// <param name="runningContext"></param>
         /// <param name="expressionResource"></param>
+        /// <param name="displayOptions">显示选项，空引用时按默认选项处理（默认隐藏“空(默认)”数据源的名称）</param>
         /// <returns></returns>
-        public static string GetDisplayPlain(this Expression expression, IRunningContext runningContext, ExpressionResource expressionResource)
+        public static string GetDisplayPlain(this Expression expression, IRunningContext runningContext, ExpressionResource expressionResource, ExpressionDisplayOptions displayOptions = null)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(expressionResource), expressionResource);
-            return new ExpressionPatternFlatter(runningContext.Kernel, expression).GetDisplayPlain(runningContext, expressionResource);
+            return new ExpressionPatternFlatter(runningContext.Kernel, expression).GetDisplayPlain(runningContext, expressionResource, displayOptions);
+        }
+
+        /// <summary>
+        /// 获取表达式的友好文本（纯文本），直接值优先按目标字段翻译（如元枚举项的名称）
+        /// </summary>
+        /// <param name="expression"></param>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="valueBfield">表达式结果所属的字段，用于翻译直接值；空引用时按普通表达式显示</param>
+        /// <param name="displayOptions">显示选项，空引用时按默认选项处理（默认隐藏“空(默认)”数据源的名称）</param>
+        /// <returns></returns>
+        public static string GetDisplayPlain(this Expression expression, IRunningContext runningContext, ExpressionResource expressionResource, AbstractNativeBfield valueBfield, ExpressionDisplayOptions displayOptions = null)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(expressionResource), expressionResource);
+            if (expression == null)
+            {
+                return null;
+            }
+
+            // 直接值按字段的友好文本显示（例如元枚举项的显示名），其余交给常规表达式显示
+            if (valueBfield != null && expression is ValueExpression valueExpression)
+            {
+                string displayText = valueBfield.GetValueDisplayText(runningContext, valueExpression.ObjectValue);
+                if (!string.IsNullOrEmpty(displayText))
+                {
+                    return displayText;
+                }
+            }
+            return expression.GetDisplayPlain(runningContext, expressionResource, displayOptions);
         }
     }
 }

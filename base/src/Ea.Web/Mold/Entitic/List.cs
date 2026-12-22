@@ -16,6 +16,7 @@ using Ea.Data.Expressive;
 using Ea.Data.Operational;
 using Ea.Expressive;
 using Ea.Globalization;
+using Ea.Web.Data.Converge;
 using Ea.Web.Responsive;
 using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
@@ -184,6 +185,10 @@ namespace Ea.Web.Mold.Entitic
                 current.Set(queryOrders);
             }
 
+            // 页面级聚合值：由聚合控件在预收集阶段登记表达式，主查询完成后统一求值
+            ConvergeScalars convergeScalars = new ConvergeScalars();
+            current.Set(convergeScalars);
+
             ProdromalCollect(current);
 
             ExpressionContext expressionContext = ExpressionContext.Create(RunningContext, CreateQueryExpressionResource(RunningContext));
@@ -276,6 +281,13 @@ namespace Ea.Web.Mold.Entitic
                 current.Set(pagingInfo.ToWritable());
             }
 
+            // 页面级聚合：主查询完成后用同一 criteria 统一求值（标量查询忽略选择列、排序与分页）
+            if (!criteria.IsNothing)
+            {
+                convergeScalars.SetInquirer(expressions => criteria.ExecuteScalar(expressions));
+                convergeScalars.Inquire();
+            }
+
             current.Set(extension.BentityOperation.GetRuntimeReadAccess(RunningContext));
 
             // 批量选择
@@ -345,6 +357,9 @@ namespace Ea.Web.Mold.Entitic
             {
                 current.Add<BatchChoice>(String.Empty, new PlainMultilingualText(GetString<BatchChoice>()));
             }
+
+            // 页面级聚合值（由聚合控件登记、主查询后统一求值）
+            current.Add<ConvergeScalars>(String.Empty, new PlainMultilingualText("页面聚合值"));
         }
 
         /// <summary>

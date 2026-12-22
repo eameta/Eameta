@@ -201,7 +201,7 @@ public sealed class ServiceDesk : AbstractPageControl
             AddCss(DropdownCssName.Dropdown);
 
             toggle = new HtmlClientButton()
-                .AddCss(BtnCssName.Btn, BtnCssName.BtnLight, BtnCssName.BtnInline, DropdownCssName.DropdownToggle)
+                .AddCss(BtnCssName.Btn, BtnCssName.BtnSecondary, BtnCssName.BtnInline, DropdownCssName.DropdownToggle)
                 .SetDataToggle(UI.DataToggle.Dropdown)
                 .AppendTo<HtmlClientButton>(Controls);
 

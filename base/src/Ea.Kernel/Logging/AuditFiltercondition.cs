@@ -83,6 +83,24 @@ namespace Ea.Logging
             set;
         }
 
+        /// <summary>
+        /// 客体类型
+        /// </summary>
+        public string TargetType
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 主体账号
+        /// </summary>
+        public string UserKey
+        {
+            get;
+            set;
+        }
+
         #region 简单序列化器
 
         /// <summary>
@@ -98,7 +116,7 @@ namespace Ea.Logging
             /// <returns></returns>
             protected override string Serialize(Kernel kernel, AuditFiltercondition value)
             {
-                string[] args = new string[10];
+                string[] args = new string[12];
                 args[0] = Plain.Serialize(value.CurrentRun);
                 args[1] = Plain.Serialize(value.TraceId);
                 args[2] = value.BackupName;
@@ -109,6 +127,8 @@ namespace Ea.Logging
                 args[7] = value.Category == null ? "-1" : Plain.SerializeEnum(value.Category);
                 args[8] = value.Result == null ? "-1" : Plain.SerializeEnum(value.Result);
                 args[9] = value.Client == null ? "-1" : Plain.SerializeEnum(value.Client);
+                args[10] = value.TargetType ?? String.Empty;
+                args[11] = value.UserKey ?? String.Empty;
                 return Plain.Serialize(args);
             }
 
@@ -132,6 +152,8 @@ namespace Ea.Logging
                 condition.Category = args.Length > 7 && args[7] != "-1" ? Plain.DeserializeEnum<AuditCategory>(args[7]) : (AuditCategory?)null;
                 condition.Result = args.Length > 8 && args[8] != "-1" ? Plain.DeserializeEnum<AuditResult>(args[8]) : (AuditResult?)null;
                 condition.Client = args.Length > 9 && args[9] != "-1" ? Plain.DeserializeEnum<AuditClient>(args[9]) : (AuditClient?)null;
+                condition.TargetType = args.Length > 10 ? args[10] : null;
+                condition.UserKey = args.Length > 11 ? args[11] : null;
                 return condition;
             }
         }

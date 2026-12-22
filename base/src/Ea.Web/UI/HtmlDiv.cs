@@ -34,5 +34,30 @@ namespace Ea.Web.UI
             : base( HtmlTag.Div )
         {
         }
+
+        /// <summary>
+        /// 特殊用途
+        /// </summary>
+        [AdvancedProperty]
+        [XmlIgnoreValue(HtmlDivSpecialPurpose.None)]
+        public HtmlDivSpecialPurpose SpecialPurpose
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+
+            if (SpecialPurpose == HtmlDivSpecialPurpose.DragScroll)
+            {
+                Script.RegisterExternalJsResource("Ea.Web.Resources.Ea.UI.enableDragScroll.js");
+                Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".enableDragScroll();"));
+            }
+        }
     }
 }

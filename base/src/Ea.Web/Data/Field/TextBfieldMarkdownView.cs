@@ -39,7 +39,7 @@ namespace Ea.Web.Data.Field
         {
             Edata data = DataContext.Get<Edata>(DataName);
             string value = data.GetString(Bfield.EntityFieldName);
-            bool hasCode = value != null && value.Contains("```");
+            bool hasCode = HasFencedCode(value);
 
             if (hasCode)
             {
@@ -73,6 +73,32 @@ namespace Ea.Web.Data.Field
             writer.RenderBeginTag(HtmlTag.Strong);
             HttpUtil.HtmlEncode("Markdown", writer);
             writer.RenderEndTag();
+        }
+
+        /// <summary>
+        /// 判断内容是否包含围栏代码块（``` 或 ~~~，允许行首空白）。
+        /// 只有存在代码块时才需要加载 Prism 的样式与高亮脚本；
+        /// 按行判断可避免把行内的 ~~（删除线）误当成围栏。
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static bool HasFencedCode(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return false;
+            }
+
+            foreach (string line in value.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                string trimmed = line.TrimStart(' ', '\t');
+                if (trimmed.StartsWith("```", StringComparison.Ordinal) || trimmed.StartsWith("~~~", StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

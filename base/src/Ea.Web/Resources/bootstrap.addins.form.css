@@ -2,11 +2,11 @@
     只读控件
 */
 .form-control[readonly] {
-    background-color: #f3fff9;
+    background-color: var(--ea-readonly-bg);
 }
 
 .form-control::placeholder {
-    color: var(--bs-dark-bg-subtle);
+    color: var(--ea-text-subtle);
 }
 
 /*
@@ -16,75 +16,6 @@
     padding-left: 5px;
     padding-right: 5px;
 }
-
-/*
-    任意标签（用于非表单中的标签）
-*/
-.ea-any-label {
-    color: #999;
-    margin-right: 0.25rem;
-}
-
-/*
-    改变标签文本颜色（排除radio和checkbox中的label）
-*/
-.form-group label {
-    color: #999;
-}
-    .form-group label.form-check-label {
-        color: inherit;
-    }
-    .form-group label.form-check-label {
-        color: inherit;
-    }
-
-/*
-    修正水平表格中，单选和复选框无法和标题垂直对齐的问题
-*/
-.form-group .form-check-inline,
-.form-group .form-check {
-    padding-top: calc(0.375rem + 1px);
-}
-
-.form-group .form-row {
-    margin-right: -8px;
-    margin-left: -8px;
-}
-
-.form-group .col-form-label {
-    max-width: 10rem;
-    min-width: 10rem;
-    border-radius: var(--bs-border-radius);
-    padding-left: 1rem;
-}
-/* 没有标签的内容格 */
-.form-group .col-form-nolabel {
-    padding-left: 1rem;
-}
-/* 必填 */
-    .form-group .col-form-label.required > span {
-        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='9' height='9' fill='none' stroke='rgb(255,30,0)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E    %3Cpath d='M16 2 L20 12 30 12 22 19 25 30 16 23 7 30 10 19 2 12 12 12 Z'%3E%3C/path%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right top;
-        padding-right: 0.7rem;
-    }
-
-@media (min-width: 576px) {
-    .form-group .col-form-label {
-    }
-}
-
-.form-group fieldset{
-    margin-top: 1rem;
-}
-    .form-group fieldset legend {
-        font-size: 1.1rem;
-        color: #666;
-        max-width: inherit;
-    }
-    .form-group fieldset .fieldset-body {
-        padding: 0.5rem;
-    }
 
 
 /* 日期范围控件 */
@@ -134,6 +65,7 @@
 .cm-editor {
     height: 100%;
 }
+/* 代码编辑器固定深色沟槽，不随主题切换 */
 .cm-gutters {
     background-color: #383c44!important;
 }

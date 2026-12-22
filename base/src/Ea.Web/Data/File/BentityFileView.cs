@@ -11,6 +11,7 @@
 
 using Ea.Data;
 using Ea.Data.FileStoring;
+using Ea.Web.Appearance;
 using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
@@ -38,6 +39,27 @@ namespace Ea.Web.Data.File
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
+        {
+            base.Initialize4NewDesigningImpl(runningContext);
+
+            // 表文件实体未创建时无法生成内置自定义控件
+            if (!BentitySpec.IsValid<BentityFileBentitySpec>(runningContext))
+            {
+                return;
+            }
+
+            // 同时生成普通版、缩略图版与视频版，方便设计时在“自定义控件”里直接选择
+            ApplicationAppearance appearance = ApplicationAppearance.GetInstance(runningContext);
+            appearance.EnsureBentityFileViewPresenceKey(runningContext);
+            appearance.EnsureBentityFileThumbPresenceKey(runningContext);
+            appearance.EnsureBentityFileVideoPresenceKey(runningContext);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         protected internal override void PreRender()
         {
             base.PreRender();
@@ -50,11 +72,40 @@ namespace Ea.Web.Data.File
         /// <param name="runningContext"></param>
         /// <param name="isThumb"></param>
         /// <param name="comment"></param>
+        /// <param name="id">自定义控件标识，为空时自动生成</param>
         /// <returns></returns>
-        public static SnippetPresence CreateSnippetPresence(IRunningContext runningContext, bool isThumb, string comment)
+        public static SnippetPresence CreateSnippetPresence(IRunningContext runningContext, bool isThumb, string comment, Comb id = default)
+        {
+            Comb dynamicPresence = isThumb
+                ? runningContext.Kernel.GetTypeId<BentityFileThumbViewDynamicPresence>()
+                : runningContext.Kernel.GetTypeId<BentityFileViewDynamicPresence>();
+            return CreateSnippetPresenceCore(runningContext, dynamicPresence, comment, id);
+        }
+
+        /// <summary>
+        /// 创建表文件视频查看的自定义控件
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="comment"></param>
+        /// <param name="id">自定义控件标识，为空时自动生成</param>
+        /// <returns></returns>
+        public static SnippetPresence CreateVideoSnippetPresence(IRunningContext runningContext, string comment, Comb id = default)
+        {
+            return CreateSnippetPresenceCore(runningContext, runningContext.Kernel.GetTypeId<BentityFileVideoViewDynamicPresence>(), comment, id);
+        }
+
+        /// <summary>
+        /// 创建表文件查看的自定义控件
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="dynamicPresence"></param>
+        /// <param name="comment"></param>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        private static SnippetPresence CreateSnippetPresenceCore(IRunningContext runningContext, Comb dynamicPresence, string comment, Comb id)
         {
             SnippetPresence snippetPresence = new SnippetPresence();
-            snippetPresence.Key = new SnippetPresenceKey(Comb.NewComb());
+            snippetPresence.Key = new SnippetPresenceKey(id.IsEmpty ? Comb.NewComb() : id);
             snippetPresence.ModuleId = Module.Unknow.Id;
             snippetPresence.RootControlType = typeof(BentityFileView);
             snippetPresence.DataResourceDeclaration = new DataResourceDeclaration();
@@ -71,7 +122,7 @@ namespace Ea.Web.Data.File
 
             // 生成根控件并设置动态布局
             BentityFileView root = snippetPresence.CreateRoot(runningContext)
-                .SetDynamicPresence(isThumb ? runningContext.Kernel.GetTypeId<BentityFileThumbViewDynamicPresence>(): runningContext.Kernel.GetTypeId<BentityFileViewDynamicPresence>())
+                .SetDynamicPresence(dynamicPresence)
                 .As<BentityFileView>();
 
             snippetPresence.Content.SetRoot(runningContext.Kernel, root);

@@ -41,7 +41,7 @@ namespace Ea.Data.Computing.Extreme
         }
 
         /// <summary>
-        /// 装填目标表（即极值计算的目标表）
+        /// 装填目标表（即极值联动的目标表）
         /// </summary>
         [XmlIgnore]
         public override Bentity TargetBentity
@@ -50,12 +50,12 @@ namespace Ea.Data.Computing.Extreme
         }
 
         /// <summary>
-        /// 装填目标数据项名（即极值计算的目标数据项名）
+        /// 装填目标数据项名（即极值联动的目标数据项名）
         /// </summary>
         public override string TargetSourcePrefix => Parent.Parent.TargetSourcePrefix;
 
         /// <summary>
-        /// 默认的来源数据项名（即极值计算的来源数据项名）
+        /// 默认的来源数据项名（即极值联动的来源数据项名）
         /// </summary>
         public override string DefaultSourceSourcePrefix
         {

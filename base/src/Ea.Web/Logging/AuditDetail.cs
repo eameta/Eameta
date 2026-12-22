@@ -35,6 +35,52 @@ namespace Ea.Web.Logging
         {
             base.CreateProperties(cellPanel);
 
+            cellPanel.CreateFormTitle("时间 (UTC)");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, CommonPersistence.FIELD_DATE)
+            {
+                ValueHandler = value => new DateTime((long)value, DateTimeKind.Utc).ToString("yyyy-MM-dd HH:mm:ss") + " UTC"
+            });
+
+            cellPanel.CreateFormTitle("主体 (账号)");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, CommonPersistence.FIELD_USER_KEY));
+
+            cellPanel.CreateFormTitle("主体 (会话)");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, CommonPersistence.FIELD_IDENTITY_ID));
+
+            cellPanel.CreateFormTitle("客体类型");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_TARGET_TYPE));
+
+            cellPanel.CreateFormTitle("客体标识");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_TARGET_ID))
+                .SetColspan(5);
+
+            cellPanel.CreateFormTitle("来源 IP");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, RequestPersistence.FIELD_IP_ADDRESS));
+
+            cellPanel.CreateFormTitle("类别");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_CATEGORY)
+            {
+                ValueHandler = value => AuditList.GetCategoryText((int)value)
+            });
+
+            cellPanel.CreateFormTitle("结果");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_RESULT)
+            {
+                ValueHandler = value => AuditList.GetResultText((int)value)
+            });
+
+            cellPanel.CreateFormTitle("客户端");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_CLIENT)
+            {
+                ValueHandler = value => AuditList.GetClientText((int)value)
+            });
+
+            cellPanel.CreateFormTitle("客户端标识");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_CLIENT_KEY));
+
+            cellPanel.CreateFormTitle("耗时(ms)");
+            cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_DURATION));
+
             cellPanel.CreateFormTitle("表");
             cellPanel.CreateFormContent(new SimpleTableRowFieldText(CommonPersistence.ENTITY_NAME, AuditPersistence.FIELD_ENTITY)
             {

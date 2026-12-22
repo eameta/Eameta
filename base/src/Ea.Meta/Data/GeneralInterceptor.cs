@@ -76,7 +76,7 @@ namespace Ea.Data
             // 重算树形数据展开
             if (data.Entity.Tree != null && data.Entity.Tree.Spread && data.IsUpdated(data.Entity.Tree.ParentSicite.LocalIdFieldName))
             {
-                data.Entity.Tree.RecalculateSpread(dao);
+                data.Entity.Tree.ProcessSpreadsWhenMoved(dao, data);
             }
         }
 
@@ -128,6 +128,8 @@ namespace Ea.Data
             {
                 return;
             }
+
+            tree.ValidateParent(dao, data);
 
             switch (data.Status)
             {

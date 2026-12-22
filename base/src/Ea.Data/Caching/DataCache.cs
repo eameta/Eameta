@@ -39,6 +39,7 @@ namespace Ea.Data.Caching
         {
             ActualCache = cache;
             RunningContext = runningContext;
+            CacheExpiration = ResolveCacheExpiration(runningContext);
 
             token = new TokenCacheVisitor() { KeyPrefix = "Tkn", Owner = this};
             token2 = new Token2CacheVisitor() { KeyPrefix = "Tkn2", Owner = this };
@@ -64,6 +65,40 @@ namespace Ea.Data.Caching
         {
             get;
             private set;
+        }
+
+        /// <summary>
+        /// 数据缓存过期时间；null 表示不过期。
+        /// </summary>
+        public TimeSpan? CacheExpiration
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 从配置读取数据缓存过期时间（秒）。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        private static TimeSpan? ResolveCacheExpiration(IRunningContext runningContext)
+        {
+            int seconds = DataConfiguration.DefaultCacheExpirationSeconds;
+
+            try
+            {
+                DataConfiguration configuration = DataConfiguration.GetCurrent(runningContext.Kernel);
+                if (configuration != null)
+                {
+                    seconds = configuration.CacheExpirationSeconds;
+                }
+            }
+            catch
+            {
+                // 配置节缺失或不可读时使用默认值
+            }
+
+            return seconds > 0 ? TimeSpan.FromSeconds(seconds) : (TimeSpan?)null;
         }
 
         /// <summary>

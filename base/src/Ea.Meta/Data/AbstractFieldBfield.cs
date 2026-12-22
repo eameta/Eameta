@@ -103,6 +103,20 @@ namespace Ea.Data
         }
 
         /// <summary>
+        /// 判断候选值是否为空值（按字段类型声明的空值判断）
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        protected override bool IsEmptyValue(object value)
+        {
+            if (value == null)
+            {
+                return true;
+            }
+            return EntityField != null && Equals(value, EntityField.DataType.EmptyValue);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>

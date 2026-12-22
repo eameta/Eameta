@@ -234,6 +234,26 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Td)]
         [EnumCssName(EnumCssType.Inbuilt, "row-radio")]
-        RowRadio
+        RowRadio,
+        /// <summary>
+        /// 表格标题在顶部
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "caption-top")]
+        CaptionTop,
+        /// <summary>
+        /// 表格分组分隔线
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "table-group-divider")]
+        TableGroupDivider,
+        /// <summary>
+        /// 表格响应式（xxl）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "table-responsive-xxl")]
+        TableResponsiveXxl,
+        /// <summary>
+        /// 表格列条纹
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "table-striped-columns")]
+        TableStripedColumns
     }
 }

@@ -25,7 +25,7 @@ using System.Threading.Tasks;
 namespace Ea.Data.Computing.FeatureExtract;
 
 /// <summary>
-/// 特征提取计算模型
+/// 特征采集联动模型
 /// </summary>
 /// <remarks>
 /// 提取目标表及其子表的特征数据，存放在目标表中（目标表一般是无主键表）

@@ -64,6 +64,8 @@ namespace Ea.Web.Data.Field
             {
                 InitialValue = data.GetInt32(Bfield.EntityFieldName);
             }
+
+            Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".EnumBfieldSelect();"));
         }
 
         /// <summary>

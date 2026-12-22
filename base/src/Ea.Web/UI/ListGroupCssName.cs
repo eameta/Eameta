@@ -117,6 +117,41 @@ namespace Ea.Web.UI
         [EnumCssTarget(HtmlTag.A)]
         [EnumCssTarget(HtmlTag.Button)]
         [EnumCssName(EnumCssType.Inbuilt, "list-group-item-dark")]
-        ListGroupItemDark
+        ListGroupItemDark,
+        /// <summary>
+        /// 水平列表组
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "list-group-horizontal")]
+        ListGroupHorizontal,
+        /// <summary>
+        /// 水平列表组（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "list-group-horizontal-lg")]
+        ListGroupHorizontalLg,
+        /// <summary>
+        /// 水平列表组（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "list-group-horizontal-md")]
+        ListGroupHorizontalMd,
+        /// <summary>
+        /// 水平列表组（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "list-group-horizontal-sm")]
+        ListGroupHorizontalSm,
+        /// <summary>
+        /// 水平列表组（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "list-group-horizontal-xl")]
+        ListGroupHorizontalXl,
+        /// <summary>
+        /// 水平列表组（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "list-group-horizontal-xxl")]
+        ListGroupHorizontalXxl,
+        /// <summary>
+        /// 带编号列表组
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "list-group-numbered")]
+        ListGroupNumbered
     }
 }

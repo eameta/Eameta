@@ -39,6 +39,11 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "toast-body")]
-        ToastBody
+        ToastBody,
+        /// <summary>
+        /// 轻提示容器
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "toast-container")]
+        ToastContainer
     }
 }

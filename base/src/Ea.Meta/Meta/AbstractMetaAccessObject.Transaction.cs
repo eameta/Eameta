@@ -45,6 +45,11 @@ namespace Ea.Meta
         private bool disableCache;
 
         /// <summary>
+        /// 当前提交事务的描述（提交期间写入版本备注）
+        /// </summary>
+        private string transactionComment;
+
+        /// <summary>
         /// 是否因存在活跃变更事务（暂存内容可见）而禁用元数据缓存
         /// </summary>
         /// <returns></returns>
@@ -423,7 +428,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// 获取指定事务的暂存内容（每个路径取最新版本）
+        /// 获取指定事务的暂存内容（每个路径+语言取最新版本）
         /// </summary>
         /// <param name="transactionId"></param>
         /// <returns></returns>
@@ -435,7 +440,7 @@ namespace Ea.Meta
                 .AddOrder(Order.Asc(FIELD_STAGING_VERSION))
                 .List())
             {
-                latest[data.GetString(FIELD_STAGING_PATH)] = data;
+                latest[data.GetString(FIELD_STAGING_PATH) + "|" + data.GetInt32(FIELD_STAGING_LCID)] = data;
             }
 
             List<MetaItem> results = new List<MetaItem>(latest.Count);
@@ -447,7 +452,7 @@ namespace Ea.Meta
         }
 
         /// <summary>
-        /// 获取全部活跃事务的暂存内容（每个路径取最新版本），用于缓存合成
+        /// 获取全部活跃事务的暂存内容（每个路径+语言取最新版本），用于缓存合成
         /// </summary>
         /// <returns></returns>
         internal List<MetaItem> GetActiveStagingItems()
@@ -473,7 +478,7 @@ namespace Ea.Meta
                 {
                     continue;
                 }
-                latest[data.GetString(FIELD_STAGING_PATH)] = data;
+                latest[data.GetString(FIELD_STAGING_PATH) + "|" + data.GetInt32(FIELD_STAGING_LCID)] = data;
             }
 
             foreach (Edata data in latest.Values)
@@ -600,6 +605,7 @@ namespace Ea.Meta
                 }
             }
 
+            transactionComment = transaction.Comment;
             using (ITransaction scope = BeginTransaction(IsolationLevel.ReadCommitted))
             {
                 try
@@ -625,11 +631,13 @@ namespace Ea.Meta
                 {
                     // 提交失败时保留暂存与占用，允许修正后重试
                     scope.Rollback();
+                    transactionComment = null;
                     throw;
                 }
             }
 
             ReleaseCache();
+            transactionComment = null;
         }
 
         /// <summary>

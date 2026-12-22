@@ -126,6 +126,40 @@ namespace Ea.Data
         }
 
         /// <summary>
+        /// 批量创建字段（按实体对象取表名，适用于暂存中的新表）
+        /// </summary>
+        /// <param name="runningContext">运行上下文</param>
+        /// <param name="entity">实体（提供物理表名）</param>
+        /// <param name="fields">待创建字段</param>
+        public static void CreateFields(IRunningContext runningContext, Entity entity, IEnumerable<EntityField> fields)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(entity), entity);
+            ArgumentValidation.CheckNull(nameof(fields), fields);
+
+            DaoImpl daoImpl = (DaoImpl)runningContext.Actuator<IDao>();
+            AbstractDriver driver = daoImpl.Factory.Driver;
+            SchemaTable schemaTable = new SchemaTable(entity.Name);
+            SchemaTable actualSchemaTable = driver.GetSchemaTable(daoImpl, entity.Name);
+
+            List<SqlString> sqlStrings = new List<SqlString>();
+            foreach (EntityField field in fields)
+            {
+                if (actualSchemaTable != null && actualSchemaTable.Columns.ContainsKey(field.Name))
+                {
+                    // 列已存在时跳过，保证可对暂存中的新表做幂等补齐
+                    continue;
+                }
+                sqlStrings.AddRange(schemaTable.BuildAddColumnSqlStrings(driver, new SchemaColumn(driver, field), null));
+            }
+
+            if (sqlStrings.Count > 0)
+            {
+                ExecuteSqlStrings(daoImpl, sqlStrings);
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>

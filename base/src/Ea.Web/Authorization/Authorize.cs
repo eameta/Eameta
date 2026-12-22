@@ -95,7 +95,7 @@ namespace Ea.Web.Authorization
             // 保存
             HtmlButton.CreatePrimary(GetString(UsualText.Save))
                 .AppendTo<HtmlButton>(head.Right)
-                .SetFollowupAction(ButtonFollowupAction.Return)
+                .SetFollowupAction(ButtonFollowupAction.None)
                 .AddSubmit(Save);
 
             // 删除
@@ -172,6 +172,7 @@ namespace Ea.Web.Authorization
             Collect(false);
             RoleRight roleRight = DataContext.Get<RoleRight>();
             Transact($"修改角色权限（{roleRight.RoleKey}）", new RoleRightSetCommand(roleRight));
+            Script.RegisterAfterJs(Script.GetToastJs("角色权限已保存！"));
         }
 
         /// <summary>

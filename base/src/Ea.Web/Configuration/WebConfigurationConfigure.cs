@@ -65,6 +65,10 @@ namespace Ea.Web.Configuration
             cellPanel.CreateFormContent(new PropertyStringInput<WebConfiguration>(nameof(WebConfiguration.ExpectedHosts)),
                 new HtmlDiv().SetContent("用于防止Host欺骗，为空则不验证，以英文逗号分隔多个").AddCss(FormCssName.FormText));
 
+            cellPanel.CreateFormTitle(GetPropertyString<WebConfiguration>(nameof(WebConfiguration.PageLoadingTimeoutSeconds)));
+            cellPanel.CreateFormContent(new PropertyInt32Input<WebConfiguration>(nameof(WebConfiguration.PageLoadingTimeoutSeconds)),
+                new HtmlDiv().SetContent($"页面局部刷新的等待上限（秒），0 表示不限制；超时后中止请求并关闭加载状态，刷新页面后生效。默认值：{WebConfiguration.DEFAULT_PAGE_LOADING_TIMEOUT_SECONDS}").AddCss(FormCssName.FormText));
+
             // 身份认证
             cellPanel.CreateFormGroup(GetString<WebConfigurationAuthentication>());
 

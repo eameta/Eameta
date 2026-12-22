@@ -249,7 +249,7 @@ namespace Ea.Web.Data.Appearance.Bentitial
                 }
             }
 
-            SnippetPresence popupTable = CreateTableSnippetPresence<SinglePickerPopupTableDynamicPresence>(runningContext, Bentity, id, "弹出选择");
+            SnippetPresence popupTable = CreateTableSnippetPresence<SiciteSinglePickerPopupTableDynamicPresence>(runningContext, Bentity, id, "弹出选择");
             PopupTablePresenceKey = popupTable.SnippetPresenceKey;
 
             runningContext.Transact(MetaUtil.CommentNew(runningContext, popupTable),
@@ -429,8 +429,19 @@ namespace Ea.Web.Data.Appearance.Bentitial
             {
                 id = DetailSheetPresenceKey.Id;
                 // 确保该自定义控件已存在
-                if (DetailSheetPresenceKey.TryGet(runningContext, out _))
+                if (DetailSheetPresenceKey.TryGet(runningContext, out Presence presence))
                 {
+                    // 旧表单兼容布局（根为 FormPanel）升级为 Sheet 根布局片段，旧片段原样放进新 Sheet 中
+                    SnippetPresence wrapper = UpgradeCompatibleSheetPresence(runningContext, (SnippetPresence)presence, "查看");
+                    if (wrapper == null)
+                    {
+                        return DetailSheetPresenceKey;
+                    }
+
+                    DetailSheetPresenceKey = wrapper.SnippetPresenceKey;
+                    runningContext.Transact(MetaUtil.CommentNew(runningContext, wrapper),
+                        MetaUtil.CreateSetCommand(wrapper),
+                        MetaUtil.CreateSetCommand(this));
                     return DetailSheetPresenceKey;
                 }
             }
@@ -444,6 +455,73 @@ namespace Ea.Web.Data.Appearance.Bentitial
                 MetaUtil.CreateSetCommand(this));
 
             return DetailSheetPresenceKey;
+        }
+
+        /// <summary>
+        /// 将旧表单兼容布局（根为 FormPanel 的片段）升级为 Sheet 根布局片段
+        /// <para>
+        /// 新片段内容为 Sheet > FormPanel（引用旧片段），旧片段内容保持不变；
+        /// 根不是 FormPanel 时返回 null。
+        /// </para>
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sheetPresence">现有布局片段</param>
+        /// <param name="comment">新片段注释后缀</param>
+        /// <returns>升级后的 Sheet 根片段；无需升级时返回 null</returns>
+        private SnippetPresence UpgradeCompatibleSheetPresence(IRunningContext runningContext, SnippetPresence sheetPresence, string comment)
+        {
+            Kernel kernel = runningContext.Kernel;
+            if (sheetPresence.GetContentRootType(kernel) != typeof(FormPanel))
+            {
+                return null;
+            }
+
+            SnippetPresence wrapper = new SnippetPresence();
+            wrapper.Key = new SnippetPresenceKey(Comb.NewComb());
+            wrapper.ModuleId = sheetPresence.ModuleId;
+            wrapper.RootControlType = typeof(Sheet);
+            wrapper.DataResourceDeclaration = sheetPresence.DataResourceDeclaration == null
+                ? CreateSheetDataResourceDeclaration(runningContext, Bentity)
+                : XmlUtil.Clone(kernel, sheetPresence.DataResourceDeclaration);
+            wrapper.ModelComment = string.IsNullOrEmpty(sheetPresence.ModelComment)
+                ? $"{Bentity.GetDesigningDisplayName(runningContext)}{comment}"
+                : sheetPresence.ModelComment;
+
+            // 新 Sheet 作为布局根，旧的 FormPanel 兼容布局由内层 FormPanel 引用，保持原内容不变
+            Sheet sheet = wrapper.CreateRoot(runningContext).As<Sheet>();
+            sheet.SetDesignTitle(wrapper.ModelComment);
+            FormPanel formPanel = new FormPanel();
+            formPanel.SetReferencingPresence(sheetPresence.SnippetPresenceKey)
+                .SetDesignTitle(wrapper.ModelComment);
+            sheet.Controls.Add(formPanel);
+            wrapper.Content.SetRoot(kernel, sheet);
+
+            return wrapper;
+        }
+
+        /// <summary>
+        /// 创建表单布局片段默认的数据资源声明
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="bentity"></param>
+        /// <returns></returns>
+        private static DataResourceDeclaration CreateSheetDataResourceDeclaration(IRunningContext runningContext, Bentity bentity)
+        {
+            DataResourceDeclaration declaration = new DataResourceDeclaration();
+            declaration.Items.Add(new DataItemResourceDeclaration()
+            {
+                Type = typeof(Edata),
+                ItemKey = string.Empty,
+                SpecKey = MetaUtil.BuildKey(bentity),
+                ModelComment = bentity.GetDesigningDisplayName(runningContext)
+            });
+            // 字段权限
+            declaration.Items.Add(new DataItemResourceDeclaration()
+            {
+                Type = typeof(BentityRuntimeAccess),
+                ItemKey = string.Empty
+            });
+            return declaration;
         }
 
         /// <summary>
@@ -462,25 +540,15 @@ namespace Ea.Web.Data.Appearance.Bentitial
             snippetPresence.Key = key;
             snippetPresence.ModuleId = bentity.ModuleId;
             snippetPresence.RootControlType = typeof(Sheet);
-            snippetPresence.DataResourceDeclaration = new DataResourceDeclaration();
-            snippetPresence.DataResourceDeclaration.Items.Add(new DataItemResourceDeclaration()
-            {
-                Type = typeof(Edata),
-                ItemKey = string.Empty,
-                SpecKey = MetaUtil.BuildKey(bentity),
-                ModelComment = bentity.GetDesigningDisplayName(runningContext)
-            });
-            // 字段权限
-            snippetPresence.DataResourceDeclaration.Items.Add(new DataItemResourceDeclaration()
-            {
-                Type = typeof(BentityRuntimeAccess),
-                ItemKey = string.Empty
-            });
+            snippetPresence.DataResourceDeclaration = CreateSheetDataResourceDeclaration(runningContext, bentity);
             snippetPresence.ModelComment = $"{bentity.GetDesigningDisplayName(runningContext)}{comment}";
-            // 生成根控件并设置动态布局
+            // 生成根控件并设置动态布局（表单外包一层 Sheet，字段动态布局绑在其中的 FormPanel 上）
             Sheet sheet = snippetPresence.CreateRoot(runningContext).As<Sheet>();
-            sheet.SetDynamicPresence(runningContext.Kernel.GetTypeId<EdataSheetViewDynamicPresence>())
+            sheet.SetDesignTitle(snippetPresence.ModelComment);
+            FormPanel formPanel = new FormPanel();
+            formPanel.SetDynamicPresence(runningContext.Kernel.GetTypeId<EdataSheetViewDynamicPresence>())
                 .SetDesignTitle(snippetPresence.ModelComment);
+            sheet.Controls.Add(formPanel);
             snippetPresence.Content.SetRoot(runningContext.Kernel, sheet);
 
             return snippetPresence;
@@ -507,8 +575,19 @@ namespace Ea.Web.Data.Appearance.Bentitial
             {
                 id = EditSheetPresenceKey.Id;
                 // 确保该自定义控件已存在
-                if (EditSheetPresenceKey.TryGet(runningContext, out _))
+                if (EditSheetPresenceKey.TryGet(runningContext, out Presence presence))
                 {
+                    // 旧表单兼容布局（根为 FormPanel）升级为 Sheet 根布局片段，旧片段原样放进新 Sheet 中
+                    SnippetPresence wrapper = UpgradeCompatibleSheetPresence(runningContext, (SnippetPresence)presence, "编辑");
+                    if (wrapper == null)
+                    {
+                        return EditSheetPresenceKey;
+                    }
+
+                    EditSheetPresenceKey = wrapper.SnippetPresenceKey;
+                    runningContext.Transact(MetaUtil.CommentNew(runningContext, wrapper),
+                        MetaUtil.CreateSetCommand(wrapper),
+                        MetaUtil.CreateSetCommand(this));
                     return EditSheetPresenceKey;
                 }
             }
@@ -540,25 +619,15 @@ namespace Ea.Web.Data.Appearance.Bentitial
             snippetPresence.Key = key;
             snippetPresence.ModuleId = bentity.ModuleId;
             snippetPresence.RootControlType = typeof(Sheet);
-            snippetPresence.DataResourceDeclaration = new DataResourceDeclaration();
-            snippetPresence.DataResourceDeclaration.Items.Add(new DataItemResourceDeclaration()
-            {
-                Type = typeof(Edata),
-                ItemKey = string.Empty,
-                SpecKey = MetaUtil.BuildKey(bentity),
-                ModelComment = bentity.GetDesigningDisplayName(runningContext)
-            });
-            // 字段权限
-            snippetPresence.DataResourceDeclaration.Items.Add(new DataItemResourceDeclaration()
-            {
-                Type = typeof(BentityRuntimeAccess),
-                ItemKey = string.Empty
-            });
+            snippetPresence.DataResourceDeclaration = CreateSheetDataResourceDeclaration(runningContext, bentity);
             snippetPresence.ModelComment = $"{bentity.GetDesigningDisplayName(runningContext)}{comment}";
-            // 生成根控件并设置动态布局
+            // 生成根控件并设置动态布局（表单外包一层 Sheet，字段动态布局绑在其中的 FormPanel 上）
             Sheet sheet = snippetPresence.CreateRoot(runningContext).As<Sheet>();
-            sheet.SetDynamicPresence(runningContext.Kernel.GetTypeId<EdataSheetEditDynamicPresence>())
+            sheet.SetDesignTitle(snippetPresence.ModelComment);
+            FormPanel formPanel = new FormPanel();
+            formPanel.SetDynamicPresence(runningContext.Kernel.GetTypeId<EdataSheetEditDynamicPresence>())
                 .SetDesignTitle(snippetPresence.ModelComment);
+            sheet.Controls.Add(formPanel);
             snippetPresence.Content.SetRoot(runningContext.Kernel, sheet);
 
             return snippetPresence;

@@ -165,6 +165,26 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Div)]
         [EnumCssName(EnumCssType.Inbuilt, "dropdown-divider")]
-        DropdownDivider
+        DropdownDivider,
+        /// <summary>
+        /// 下拉菜单居中
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "dropdown-center")]
+        DropdownCenter,
+        /// <summary>
+        /// 下拉菜单结束对齐（xxl）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "dropdown-menu-xxl-end")]
+        DropdownMenuXxlEnd,
+        /// <summary>
+        /// 下拉菜单起始对齐（xxl）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "dropdown-menu-xxl-start")]
+        DropdownMenuXxlStart,
+        /// <summary>
+        /// 上拉菜单居中
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "dropup-center")]
+        DropupCenter
     }
 }

@@ -330,15 +330,27 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         private SqlString BuildSqlStringOfUpdate(bool[] includeFields)
         {
-            return CreateSqlStringOfUpdateBuilder(includeFields).ToSqlString();
+            return BuildSqlStringOfUpdate(includeFields, null);
         }
 
         /// <summary>
-        /// 
+        /// 简单的UPDATE语句
         /// </summary>
         /// <param name="includeFields"></param>
+        /// <param name="checkVersions">本次需要强制版本检查的字段标志数组</param>
         /// <returns></returns>
-        private SqlStringOfUpdateBuilder CreateSqlStringOfUpdateBuilder(bool[] includeFields)
+        private SqlString BuildSqlStringOfUpdate(bool[] includeFields, bool[] checkVersions)
+        {
+            return CreateSqlStringOfUpdateBuilder(includeFields, checkVersions).ToSqlString();
+        }
+
+        /// <summary>
+        /// 生成 UPDATE 语句构建工具
+        /// </summary>
+        /// <param name="includeFields">本次更新涉及的字段标志数组</param>
+        /// <param name="checkVersions">本次需要强制版本检查的字段标志数组</param>
+        /// <returns></returns>
+        private SqlStringOfUpdateBuilder CreateSqlStringOfUpdateBuilder(bool[] includeFields, bool[] checkVersions)
         {
             SqlStringOfUpdateBuilder builder = new SqlStringOfUpdateBuilder(tableName);
 
@@ -352,11 +364,51 @@ namespace Ea.Data.Engine
                 if (includeFields[i])
                 {
                     EntityField field = fields[i];
-                    builder.AddColumn(columnNames[i], field.DataType, field.IsUpdatingWithOffset, field.IsUpdatingWithCheckVersion);
+                    builder.AddColumn(columnNames[i], field.DataType, field.IsUpdatingWithOffset, false);
+                }
+            }
+
+            // 版本检查条件统一按字段索引顺序加入 WHERE；
+            // 显式指定检查的字段即使本次未发生变化（未 dirty）也要比较旧值。
+            // 此顺序必须与 FillCommand 的参数绑定顺序保持一致。
+            for (int i = 0; i < fields.Length; i++)
+            {
+                if (IsCheckVersionField(i, checkVersions))
+                {
+                    builder.AddWhereFragment(columnNames[i], fields[i].DataType, " = ");
                 }
             }
 
             return builder;
+        }
+
+        /// <summary>
+        /// 判断指定字段是否需要追加旧值比较条件
+        /// </summary>
+        /// <param name="index">字段索引</param>
+        /// <param name="checkVersions">本次需要强制版本检查的字段标志数组</param>
+        /// <returns></returns>
+        private bool IsCheckVersionField(int index, bool[] checkVersions)
+        {
+            // 显式指定检查的字段或字段自身配置了版本检查：即使本次未发生变化也要比较旧值
+            return fields[index].IsUpdatingWithCheckVersion
+                || (checkVersions != null && checkVersions[index]);
+        }
+
+        /// <summary>
+        /// 是否存在字段自身配置了版本检查
+        /// </summary>
+        /// <returns></returns>
+        private bool HasConfiguredCheckVersionFields()
+        {
+            for (int i = 0; i < fields.Length; i++)
+            {
+                if (fields[i].IsUpdatingWithCheckVersion)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>
@@ -397,14 +449,52 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         private SqlString BuildSqlStringOfDelete()
         {
+            return BuildSqlStringOfDelete(null);
+        }
+
+        /// <summary>
+        /// 生成 DELETE 语句
+        /// </summary>
+        /// <param name="checkVersions">需要追加旧值比较条件的字段标志数组；为空时沿用基础删除语句</param>
+        /// <returns></returns>
+        private SqlString BuildSqlStringOfDelete(bool[] checkVersions)
+        {
+            if (checkVersions == null)
+            {
+                SqlStringOfDeleteBuilder baseBuilder = new SqlStringOfDeleteBuilder(tableName);
+
+                if (HasIdentifier)
+                {
+                    baseBuilder.SetIdentityColumn(idColumnName, idField.DataType);
+                }
+                else
+                {
+                    for (int i = 0; i < fields.Length; i++)
+                    {
+                        baseBuilder.AddWhereFragment(columnNames[i], fields[i].DataType, "=");
+                    }
+                }
+
+                return baseBuilder.ToSqlString();
+            }
+
             SqlStringOfDeleteBuilder builder = new SqlStringOfDeleteBuilder(tableName);
 
             if (HasIdentifier)
             {
                 builder.SetIdentityColumn(idColumnName, idField.DataType);
+                // 顺序必须与 Delete 参数绑定顺序一致
+                for (int i = 0; i < fields.Length; i++)
+                {
+                    if (IsCheckVersionField(i, checkVersions))
+                    {
+                        builder.AddWhereFragment(columnNames[i], fields[i].DataType, " = ");
+                    }
+                }
             }
             else
             {
+                // 无标识表按所有字段比较，已经覆盖全部旧值条件
                 for (int i = 0; i < fields.Length; i++)
                 {
                     builder.AddWhereFragment(columnNames[i], fields[i].DataType, "=");
@@ -495,7 +585,8 @@ namespace Ea.Data.Engine
         /// <param name="values"></param>
         /// <param name="command"></param>
         /// <param name="originalValues"></param>
-        private int FillCommand(Kernel kernel, Comb id, bool[] includeFields, object[] values, IDbCommand command, object[] originalValues)
+        /// <param name="checkVersions">本次需要强制版本检查的字段标志数组</param>
+        private int FillCommand(Kernel kernel, Comb id, bool[] includeFields, object[] values, IDbCommand command, object[] originalValues, bool[] checkVersions = null)
         {
 #if DEBUG
             Debug.AssertIsNotNull(command);
@@ -532,12 +623,12 @@ namespace Ea.Data.Engine
                 index++;
             }
 
-            // 版本检查条件
+            // 版本检查条件（显式指定检查的字段即使本次未变化也要绑定旧值，顺序与 WHERE 一致）
             if (originalValues != null)
             {
                 for (int i = 0; i < includeFields.Length; i++)
                 {
-                    if (includeFields[i] && fields[i].IsUpdatingWithCheckVersion)
+                    if (IsCheckVersionField(i, checkVersions))
                     {
                         dataTypeSqlAdapterManager.NullSafeSetParameter(fields[i].DataType, command, index, originalValues[i]);
                         index++;
@@ -980,13 +1071,52 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         public int Delete(DaoImpl daoImpl, Comb id, object[] values, Edata data)
         {
+            return Delete(daoImpl, id, values, data, null);
+        }
+
+        /// <summary>
+        /// 删除数据，并对指定字段追加旧值比较条件
+        /// </summary>
+        /// <param name="daoImpl">数据访问对象</param>
+        /// <param name="id">数据标识</param>
+        /// <param name="values">数据字段值（用于旧值比较）</param>
+        /// <param name="data"></param>
+        /// <param name="checkVersionFieldNames">需要追加旧值比较条件的字段名集合</param>
+        /// <returns></returns>
+        public int Delete(DaoImpl daoImpl, Comb id, object[] values, Edata data, ICollection<string> checkVersionFieldNames)
+        {
+            bool[] checkVersions = CreateCheckVersions(checkVersionFieldNames);
+            SqlString deleteSqlString = checkVersions == null ? sqlStringOfDelete : BuildSqlStringOfDelete(checkVersions);
             try
             {
-                IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlStringOfDelete);
+                IDbCommand command = daoImpl.Batcher.PrepareCommand(deleteSqlString);
 
                 try
                 {
-                    FillCommand(daoImpl.RunningContext.Kernel, id, insertables, values, command, null);
+                    if (checkVersions == null)
+                    {
+                        FillCommand(daoImpl.RunningContext.Kernel, id, insertables, HasIdentifier ? null : values, command, null);
+                    }
+                    else if (HasIdentifier)
+                    {
+                        DataTypeSqlAdapterManager dataTypeSqlAdapterManager = driver.DataTypes;
+                        int index = 0;
+                        dataTypeSqlAdapterManager.NullSafeSetParameter(idField.DataType, command, index, id);
+                        index++;
+                        object[] deleteValues = values ?? data.InternalGetValues();
+                        for (int i = 0; i < fields.Length; i++)
+                        {
+                            if (IsCheckVersionField(i, checkVersions))
+                            {
+                                dataTypeSqlAdapterManager.NullSafeSetParameter(fields[i].DataType, command, index, deleteValues[i]);
+                                index++;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        FillCommand(daoImpl.RunningContext.Kernel, id, insertables, values, command, null);
+                    }
                     return daoImpl.Batcher.ExecuteNonQuery(command);
                 }
                 finally
@@ -997,7 +1127,7 @@ namespace Ea.Data.Engine
             }
             catch (Exception ex)
             {
-                Logger.Error($"Fail to delete data ({data.DataKey}) with sql: {sqlStringOfDelete}", ex);
+                Logger.Error($"Fail to delete data ({data.DataKey}) with sql: {deleteSqlString}", ex);
                 throw new QueryException(Formatter.String(Resources.Ex_Ea_Data_Engine_EntityPersister_DeleteFailed, data.DataKey), ex);
             }
         }
@@ -1046,21 +1176,67 @@ namespace Ea.Data.Engine
         /// <param name="data"></param>
         public int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, Edata data)
         {
+            return Update(daoImpl, id, values, dirties, data, null);
+        }
+
+        /// <summary>
+        /// 更新指定的数据，并对指定字段强制采用版本检查
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <param name="id">标识列</param>
+        /// <param name="values">更新后字段值列表</param>
+        /// <param name="dirties">需要更新的字段</param>
+        /// <param name="data"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合</param>
+        /// <returns></returns>
+        public int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, Edata data, ICollection<string> checkVersionFieldNames)
+        {
+            bool[] checkVersions = CreateCheckVersions(checkVersionFieldNames);
             bool[] currentDirties;
             SqlString sqlString;
 
             if (dirties != null)
             {
                 currentDirties = dirties;
-                sqlString = BuildSqlStringOfUpdate(currentDirties);
+                sqlString = BuildSqlStringOfUpdate(currentDirties, checkVersions);
             }
             else
             {
                 currentDirties = updatables;
-                sqlString = sqlStringOfUpdate;
+                // 强制版本检查时不能复用按字段自身配置构建的语句。
+                sqlString = checkVersions == null ? sqlStringOfUpdate : BuildSqlStringOfUpdate(currentDirties, checkVersions);
             }
 
-            return Update(daoImpl, id, values, currentDirties, sqlString, data);
+            return Update(daoImpl, id, values, currentDirties, sqlString, data, checkVersions);
+        }
+
+        /// <summary>
+        /// 根据字段名集合生成版本检查标志数组
+        /// </summary>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合</param>
+        /// <returns>与字段索引对齐的标志数组；无有效字段时返回空引用</returns>
+        private bool[] CreateCheckVersions(ICollection<string> checkVersionFieldNames)
+        {
+            if (checkVersionFieldNames == null || checkVersionFieldNames.Count == 0)
+            {
+                return null;
+            }
+
+            bool[] checkVersions = new bool[fields.Length];
+            bool hasCheckVersion = false;
+            foreach (string fieldName in checkVersionFieldNames)
+            {
+                EntityField field;
+                if (String.IsNullOrEmpty(fieldName) || !entity.Fields.TryGet(fieldName, out field))
+                {
+                    continue;
+                }
+
+                checkVersions[field.Index] = true;
+                hasCheckVersion = true;
+            }
+
+            return hasCheckVersion ? checkVersions : null;
         }
 
         #endregion
@@ -1076,19 +1252,20 @@ namespace Ea.Data.Engine
         /// <param name="dirties">将要进行更新操作的字段列表</param>
         /// <param name="sqlString">更新语句，<see cref="SqlString"/>。</param>
         /// <param name="data"></param>
-        private int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, SqlString sqlString, Edata data)
+        /// <param name="checkVersions">本次需要强制版本检查的字段标志数组</param>
+        private int Update(DaoImpl daoImpl, Comb id, object[] values, bool[] dirties, SqlString sqlString, Edata data, bool[] checkVersions)
         {
             try
             {
                 IDbCommand command = daoImpl.Batcher.PrepareCommand(sqlString);
                 object[] originalValues = null;
-                if (Entity.IsUpdatingWithCheckVersion)
+                if (Entity.IsUpdatingWithCheckVersion || checkVersions != null || HasConfiguredCheckVersionFields())
                 {
                     originalValues = data.GetOriginal().GetValues();
                 }
                 try
                 {
-                    FillCommand(daoImpl.RunningContext.Kernel, id, dirties, values, command, originalValues);
+                    FillCommand(daoImpl.RunningContext.Kernel, id, dirties, values, command, originalValues, checkVersions);
                     return daoImpl.Batcher.ExecuteNonQuery(command);
                 }
                 finally

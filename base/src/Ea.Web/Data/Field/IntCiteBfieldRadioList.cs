@@ -89,14 +89,40 @@ namespace Ea.Web.Data.Field
         {
             base.PreRender();
 
+            Edata data = DataContext.Get<Edata>(DataName);
+            BfieldRuntimeAccess runtimeAccess = DataContext.Get<BentityRuntimeAccess>(DataName).EnsureGet(RunningContext, Bfield.Name, data);
+            if (runtimeAccess.IsNone())
+            {
+                Visible = false;
+                return;
+            }
+
+            bool readOnly = runtimeAccess.IsReadOnly();
+            HtmlInputRadio firstRadio = null;
             foreach (Edata intIdData in Bfield.GetAll(RunningContext))
             {
-                new HtmlInputRadio()
-                    .SetValue(Kernel.Plain.Serialize(intIdData.IntId))
-                    .SetEnableDefaultCssName(false)
-                    .As<HtmlInputRadio>()
-                    .WrapLable(intIdData.GetToken(Kernel), true)
-                    .AppendTo(Controls);
+                HtmlInputRadio radio = new HtmlInputRadio();
+                radio.SetValue(Kernel.Plain.Serialize(intIdData.IntId));
+                radio.SetEnableDefaultCssName(false);
+                radio.IsShowClientId = true;
+                // 输出数据岛联动所需的属性
+                radio.AddAttribute(HtmlAttribute.DataEntity, Plain.Serialize(data.EntitySn));
+                radio.AddAttribute(HtmlAttribute.DataId, Plain.Serialize(data.Id));
+                radio.AddAttribute(HtmlAttribute.DataField, Bfield.EntityIntCite.LocalIdFieldName);
+                radio.AddAttribute(HtmlAttribute.DataBfield, Bfield.Name);
+                if (readOnly)
+                {
+                    radio.AddAttribute(HtmlAttribute.Disabled, HtmlAttributeValue.ON);
+                }
+
+                firstRadio ??= radio;
+                radio.WrapLable(intIdData.GetToken(Kernel), true).AppendTo(Controls);
+            }
+
+            // 注册客户端数据岛联动（无选项时无需注册）
+            if (firstRadio != null)
+            {
+                Script.RegisterAfterJs(new JavascriptBuilder().JQuery(firstRadio).Append(".IntCiteBfieldRadioList();"));
             }
         }
 

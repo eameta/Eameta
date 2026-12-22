@@ -134,7 +134,7 @@ namespace Ea.Expressive
         }
 
         /// <summary>
-        /// 获取可用别名（即最优先出现，如无别名或已被别的别名覆盖，则返回null）
+        /// 获取可用别名（别名允许重复，后声明的数据源优先；无别名或已被更高优先级的数据源占用时返回null）
         /// </summary>
         /// <param name="dir"></param>
         /// <returns></returns>
@@ -146,23 +146,29 @@ namespace Ea.Expressive
                 return null;
             }
 
+            // 别名（包括空别名）允许重复，按变量源枚举优先级判断归属（后声明的数据源优先）。
+            // 先找第一个声明了相同别名的数据项：它是 dir 时别名可用，否则已被更高优先级者占用。
+            foreach (DataItemResource item in Variables)
+            {
+                if (item.Alias == dir.Alias)
+                {
+                    return item.GlobalName == dir.GlobalName ? dir.Alias : null;
+                }
+            }
+
+            // 空别名可能被其他数据源占用，无法确定归属时不使用，避免错误清空数据源前缀。
+            if (string.IsNullOrEmpty(dir.Alias))
+            {
+                return null;
+            }
+
+            // 非空别名：兼容查询量、动态变量源等不在变量源枚举器中的情况。
             if (Variables.TryGet(dir.Alias, out DataItemResource existed))
             {
-                if (existed.GlobalName == dir.GlobalName)
-                {
-                    return dir.Alias;
-                }
-                else
-                {
-                    // 别名已被优先级更高者占用
-                    return null;
-                }
+                return existed.GlobalName == dir.GlobalName ? dir.Alias : null;
             }
-            else
-            {
-                // 别名唯一
-                return dir.Alias;
-            }
+
+            return dir.Alias;
         }
 
         /// <summary>

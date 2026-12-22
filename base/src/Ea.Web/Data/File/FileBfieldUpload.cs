@@ -69,6 +69,38 @@ namespace Ea.Web.Data.File
         }
 
         /// <summary>
+        /// 获取字段允许的单文件大小上限（图片/视频走各自开关）
+        /// </summary>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        protected override long GetMaxFileSize(string fileName)
+        {
+            if (FileBfield is IFileBfield fileBfield)
+            {
+                return fileBfield.GetSupportFileMaxSize(RunningContext, fileName);
+            }
+            return base.GetMaxFileSize(fileName);
+        }
+
+        /// <summary>
+        /// 当前上传绑定的字段标识
+        /// </summary>
+        /// <returns></returns>
+        protected override string GetChunkBfieldId()
+        {
+            return FileBfield == null ? null : FileBfield.Id.ToString();
+        }
+
+        /// <summary>
+        /// 当前上传绑定的主数据标识
+        /// </summary>
+        /// <returns></returns>
+        protected override string GetChunkHostId()
+        {
+            return QueryString.Get<Comb>(PARAM_HOST).ToString();
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="uploadFile"></param>

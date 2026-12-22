@@ -18,12 +18,13 @@ using System.Text;
 using Ea.Data.Expressive;
 using Ea.Data.Triggering;
 using Ea.Expressive;
+using Ea.Properties;
 using Ea.Xml;
 
 namespace Ea.Data.Computing.NumericOffset
 {
     /// <summary>
-    /// 数据偏移计算模型
+    /// 数值偏移联动模型
     /// </summary>
     /// <remarks>
     /// 条件、偏移匹配项和偏移项只能来自本表，仅日期等可以来自紧密关联表
@@ -54,7 +55,90 @@ namespace Ea.Data.Computing.NumericOffset
         /// <summary>
         /// 
         /// </summary>
+        [XmlIgnore]
+        public override Expression TargetCondition { get => Expression.Empty; set { } }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public NumericOffsetMissingTargetTreatment MissingTargetTreatment { get; set; } = NumericOffsetMissingTargetTreatment.Abort;
+
+        /// <summary>
+        /// 偏移联动不允许多目标
+        /// </summary>
+        [XmlIgnore]
+        public override bool EnableMultitarget { get => false; set { } }
+
+        /// <summary>
+        /// 获取需要强制版本检查的偏移目标字段名集合
+        /// </summary>
+        /// <returns>偏移目标字段名集合（没有偏移项时返回空集合）</returns>
+        internal ICollection<string> GetCheckVersionFieldNames()
+        {
+            List<string> fieldNames = new List<string>();
+            foreach (NumericOffsetItem item in Items)
+            {
+                if (item.TargetBfield == null || item.TargetBfield.EntityField == null)
+                {
+                    continue;
+                }
+
+                string fieldName = item.TargetBfield.EntityField.Name;
+                if (!fieldNames.Contains(fieldName))
+                {
+                    fieldNames.Add(fieldName);
+                }
+            }
+
+            return fieldNames;
+        }
+
+        /// <summary>
+        /// 将偏移量累加到目标字段，并校验收敛后的结果是否能被目标字段精确表示
+        /// </summary>
+        /// <param name="target">目标数据</param>
+        /// <param name="targetField">目标字段</param>
+        /// <param name="offset">偏移量</param>
+        internal static void ApplyOffset(Edata target, EntityField targetField, decimal offset)
+        {
+            decimal current = Convert.ToDecimal(target[targetField.Name]);
+            decimal result = Decimal.Add(current, offset);
+            object converted = Convert.ChangeType(result, targetField.DataType.NetType);
+            target[targetField.Name] = converted;
+            decimal actual = Convert.ToDecimal(target[targetField.Name]);
+            if (actual != result)
+            {
+                throw new EaException(Formatter.String(
+                    Resources.Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_OffsetPrecisionLost,
+                    result, target.EntityName + "." + targetField.Name));
+            }
+        }
+
+        /// <summary>
+        /// 获取来源表（来源实体）修改时需要做旧值检查的字段名集合
+        /// </summary>
+        /// <returns>参与联动计算的来源字段名（即数值偏移侦听的来源字段）</returns>
+        internal ICollection<string> GetSourceCheckVersionFieldNames()
+        {
+            List<string> fieldNames = new List<string>();
+            if (SourceListenFields == null)
+            {
+                return fieldNames;
+            }
+
+            foreach (JoinEntityFieldBits joinEntityFieldBits in SourceListenFields)
+            {
+                foreach (EntityField field in joinEntityFieldBits.Bits.GetFields())
+                {
+                    if (!fieldNames.Contains(field.Name))
+                    {
+                        fieldNames.Add(field.Name);
+                    }
+                }
+            }
+
+            return fieldNames;
+        }
 
         /// <summary>
         /// 
@@ -142,6 +226,23 @@ namespace Ea.Data.Computing.NumericOffset
 
             Kernel kernel = runningContext.Kernel;
 
+            try
+            {
+                ValidateSourceCondition();
+            }
+            catch (Exception ex)
+            {
+                if (kernel.SkipMetaError)
+                {
+                    Logger.Error(this, "Fail to validate source condition.", ex);
+                    HasError = true;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
             if (!String.IsNullOrEmpty(SourceDateTimeBfieldName))
             {
                 // 时间基准变化不影响触发，所以不需要侦听
@@ -179,7 +280,7 @@ namespace Ea.Data.Computing.NumericOffset
                 {
                     if (kernel.SkipMetaError)
                     {
-                        MatchItems.Remove(item.Id);
+                        Items.Remove(item.Id);
                         Logger.Error(item, $"Fail to initialize {nameof(NumericOffsetItem)}.", ex);
                         HasError = true;
                         continue;
@@ -191,7 +292,43 @@ namespace Ea.Data.Computing.NumericOffset
             if (SourceListenFields.HasNoRoot)
             {
                 // 数值偏移模型仅支持本表
-                throw new EaException("Not support other entity.");
+                EaException ex = new EaException("Not support other entity.");
+                if (kernel.SkipMetaError)
+                {
+                    Logger.Error(this, "Fail to validate source listen fields.", ex);
+                    HasError = true;
+                }
+                else
+                {
+                    throw ex;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 校验来源条件只能引用来源表本表的字段，禁止引用关联表或其它数据源字段
+        /// </summary>
+        private void ValidateSourceCondition()
+        {
+            if (Expression.IsNullOrEmpty(SourceCondition))
+            {
+                return;
+            }
+
+            foreach (VariableExpression variable in VariableExpression.FindAll(SourceCondition))
+            {
+                VariableName variableName = variable.VariableName;
+                bool isSource = SourceDataItemResource != null
+                    && SourceDataItemResource.IsEquals(variableName.SourcePrefix, out _);
+                if (!isSource
+                    || !String.IsNullOrEmpty(variableName.JoinPrefix)
+                    || SourceBentity == null
+                    || !SourceBentity.Entity.Fields.Contains(variableName.FieldName))
+                {
+                    throw new EaException(Formatter.String(
+                        Resources.Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceConditionOnlySourceEntity,
+                        SourceEntityName, variableName.FullName));
+                }
             }
         }
 
@@ -273,14 +410,12 @@ namespace Ea.Data.Computing.NumericOffset
             {
                 EntityField targetFiled = offsetItem.TargetBfield.EntityField;
                 object value = row[index++];
-                if (offsetItem.OffsetDirection)
+                decimal delta = value == null || value is DBNull ? 0m : Convert.ToDecimal(value);
+                if (!offsetItem.OffsetDirection)
                 {
-                    target[targetFiled.Name] = Eval.Add(runningContext.Kernel, target[targetFiled.Name], value);
+                    delta = -delta;
                 }
-                else
-                {
-                    target[targetFiled.Name] = Eval.Subtract(runningContext.Kernel, target[targetFiled.Name], value);
-                }
+                ApplyOffset(target, targetFiled, delta);
             }
         }
     }

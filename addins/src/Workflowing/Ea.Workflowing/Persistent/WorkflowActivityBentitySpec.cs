@@ -47,7 +47,7 @@ namespace Ea.Workflowing.Persistent
         /// 
         /// </summary>
         [XmlIgnore]
-        [SiciteBfieldDescription(typeof(WorkflowBentitySpec))]
+        [SiciteBfieldDescription(typeof(WorkflowBentitySpec), DeletingMode = CiteDeletingMode.Cascading, IsEmptiable = false)]
         public SiciteBfield WorkflowInstanceBfield
         {
             get;

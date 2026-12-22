@@ -100,19 +100,20 @@
 
                     // 
                     allCheckbox.on('click', function () {
-                        if (allCheckboxEl.checked) {
-                            // 全选
-                            $.each(checkboxes, function () {
-                                this.get(0).checked = true;
+                        const checked = allCheckboxEl.checked;
+                        $.each(checkboxes, function () {
+                            const cb = this.get(0);
+                            cb.checked = checked;
+                            if (checked) {
+                                // 全选
                                 selectedMap[this.closest('tr').attr('data-key')] = true;
-                            });
-                        } else {
-                            // 全不选
-                            $.each(checkboxes, function () {
-                                this.get(0).checked = false;
+                            } else {
+                                // 全不选
                                 delete selectedMap[this.closest('tr').attr('data-key')];
-                            });
-                        }
+                            }
+                            // 通知行级监听（如多选选择器），使其与单行勾选走同一条回调链路
+                            $(cb).trigger('change');
+                        });
 
                         input.val(JSON.stringify(Object.keys(selectedMap)));
                         form.trigger('ea:batch-choice-change', selectedMap);

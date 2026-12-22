@@ -184,6 +184,10 @@ namespace Ea.Authentication
             try
             {
                 string clientKey = identity == null ? String.Empty : identity.Client.Key;
+                if (identity != null)
+                {
+                    LogContext.Current.UserKey = identity.UserKey.ToString();
+                }
                 Dictionary<string, object> detail = new Dictionary<string, object>
                 {
                     { "LoginableId", identity == null ? Comb.Empty.ToString() : identity.LoginableId.ToString() },
@@ -195,7 +199,8 @@ namespace Ea.Authentication
                 };
                 Log.GetLogger(typeof(IdentityService)).Audit(AuditEntry.ForEvent(AuditCategory.Login, AuditAction.Login,
                     success ? AuditResult.Success : AuditResult.Failure, ToAuditClient(clientKey), clientKey, 0,
-                    JsonUtil.Serialize(runningContext.Kernel, detail).ToString()));
+                    JsonUtil.Serialize(runningContext.Kernel, detail).ToString(),
+                    "Session", identity == null ? String.Empty : identity.Id.ToString()));
             }
             catch
             {
@@ -223,7 +228,7 @@ namespace Ea.Authentication
                 };
                 Log.GetLogger(typeof(IdentityService)).Audit(AuditEntry.ForEvent(AuditCategory.Logout, AuditAction.Logout,
                     AuditResult.Success, ToAuditClient(clientKey), clientKey, 0,
-                    JsonUtil.Serialize(runningContext.Kernel, detail).ToString()));
+                    JsonUtil.Serialize(runningContext.Kernel, detail).ToString(), "Session", data.Id.ToString()));
             }
             catch
             {

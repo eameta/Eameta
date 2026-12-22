@@ -139,6 +139,21 @@ namespace Ea.Web.UI
         [EnumCssTarget(HtmlTag.Nav)]
         [EnumCssTarget(HtmlTag.Header)]
         [EnumCssName(EnumCssType.Meta, "037f80bbdb806c41bf14bd88f7790399", FixedName = "navbar-mdicontroller")]
-        NavbarMdiController
+        NavbarMdiController,
+        /// <summary>
+        /// 导航栏展开
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "navbar-expand")]
+        NavbarExpand,
+        /// <summary>
+        /// 导航栏展开（xxl）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "navbar-expand-xxl")]
+        NavbarExpandXxl,
+        /// <summary>
+        /// 导航栏菜单可滚动
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "navbar-nav-scroll")]
+        NavbarNavScroll
     }
 }

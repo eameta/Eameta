@@ -23,7 +23,25 @@ namespace Ea.Web.Nav
     /// </summary>
     public abstract class MenuItem : SecondaryMetaModelWithDisplayNameCombIdentified, ITree
     {
+        private MetaMultilingualText displayShortName;
         private MenuItemCollection children;
+
+        /// <summary>
+        /// 显示短名
+        /// </summary>
+        public MetaMultilingualText DisplayShortName
+        {
+            get { return displayShortName ??= CreateDisplayShortName(); }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected virtual MetaMultilingualText CreateDisplayShortName()
+        {
+            return new MetaMultilingualText(this, nameof(DisplayShortName));
+        }
 
         /// <summary>
         /// 图标
@@ -174,6 +192,7 @@ namespace Ea.Web.Nav
         {
             MenuItemInstance instance = this is IMenuRegion ? new MenuRegionInstance() : new MenuItemInstance();
             instance.DisplayName = DisplayName.Get(runningContext);
+            instance.DisplayShortName = DisplayShortName.Get(runningContext);
             instance.AheadHtml = AheadHtml;
             instance.IconKey = IconKey ?? Tree.ItemDefaultIconKey;
             instance.Item = this;

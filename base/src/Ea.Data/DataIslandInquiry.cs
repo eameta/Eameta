@@ -414,9 +414,30 @@ namespace Ea.Data
         private Edata InquiryPositiveJoinImpl(IRunningContext runningContext, Edata start, JoinSegment joinSegment)
         {
             DataKey dataKey = joinSegment.GetDataKey(start);
-            if (dataKey.IsEntityEmpty || (joinSegment.Bicite != null && dataKey.EntitySn != joinSegment.BiciteTargetEntitySn))
+            if (dataKey.IsEntityEmpty)
             {
                 return null;
+            }
+
+            // 引用多表有两种情况：指定引用表 或 不指定引用表
+            if (joinSegment.Bicite != null)
+            {
+                if (joinSegment.IsPendentBicite)
+                {
+                    // 不指定引用表 且 全键目标表不在引用多表范围内
+                    if (!joinSegment.Bicite.Items.Contains(dataKey.EntitySn))
+                    {
+                        return null;
+                    }
+                }
+                else
+                {
+                    // 指定引用表不等于全键目标表
+                    if (dataKey.EntitySn != joinSegment.BiciteTargetEntitySn)
+                    {
+                        return null;
+                    }
+                }
             }
 
             Edata data;

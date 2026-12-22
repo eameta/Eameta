@@ -23,7 +23,7 @@ using System.Threading.Tasks;
 namespace Ea.Data.Computing.SingleValue;
 
 /// <summary>
-/// 单值计算，仅用于子表数据，约定相同主表的子表数据中有且仅有一条符合条件的数据
+/// 单值联动，仅用于子表数据，约定相同主表的子表数据中有且仅有一条符合条件的数据
 /// </summary>
 [XmlSerializable]
 [GuidAttribute("bc70a203-844e-4cdc-8517-6ae53b7e6852")] //03a270bc4e84dc4c85176ae53b7e6852

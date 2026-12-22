@@ -2,9 +2,9 @@
     提示框
 */
 .tooltip {
-    --bs-tooltip-bg: var(--bs-white);
-    --bs-tooltip-color: var(--bs-dark);
-    box-shadow: 0 0.125rem 0.45rem rgba(0, 0, 0, 0.2);
+    --bs-tooltip-bg: var(--bs-body-bg);
+    --bs-tooltip-color: var(--bs-body-color);
+    box-shadow: 0 0.125rem 0.45rem var(--ea-shadow-color);
     border-radius: var(--bs-tooltip-border-radius);
 }
 

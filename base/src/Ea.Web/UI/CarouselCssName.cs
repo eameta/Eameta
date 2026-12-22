@@ -83,6 +83,36 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Span)]
         [EnumCssName(EnumCssType.Inbuilt, "carousel-control-next-icon")]
-        CarouselControlNextIcon
+        CarouselControlNextIcon,
+        /// <summary>
+        /// 深色走马灯
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "carousel-dark")]
+        CarouselDark,
+        /// <summary>
+        /// 淡入淡出走马灯
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "carousel-fade")]
+        CarouselFade,
+        /// <summary>
+        /// 走马灯项-过渡结束
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "carousel-item-end")]
+        CarouselItemEnd,
+        /// <summary>
+        /// 走马灯项-下一个
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "carousel-item-next")]
+        CarouselItemNext,
+        /// <summary>
+        /// 走马灯项-上一个
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "carousel-item-prev")]
+        CarouselItemPrev,
+        /// <summary>
+        /// 走马灯项-过渡开始
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "carousel-item-start")]
+        CarouselItemStart
     }
 }

@@ -46,8 +46,10 @@ namespace Ea.Workflowing.Runtime
         internal WorkflowInstance(WorkflowBentitySpec bentitySpec, Edata data)
         {
             Id = data.Id;
+            RunningNumber = data.GetInt64(bentitySpec.RunningNumberBfield.EntityFieldName);
             WorkflowId = data.GetComb(bentitySpec.WorkflowIdBfield.EntityFieldName);
             DataKey = data.GetDataKey(bentitySpec.DataBfield.EntityBicite);
+            PreviousInstanceId = data.GetComb(bentitySpec.PreviousInstanceBfield.EntityFieldName);
             Subject = data.GetString(bentitySpec.SubjectBfield.EntityFieldName);
             Sponsor = data.GetDataKey(bentitySpec.SponsorBfield.EntityBicite);
             SponsorName = data.GetString(bentitySpec.SponsorNameBfield.EntityFieldName);
@@ -168,6 +170,15 @@ namespace Ea.Workflowing.Runtime
             get;
             set;
         }
+
+        /// <summary>
+        /// 前一个流程实例（同一表单数据、同一流程族的上一次发起）
+        /// </summary>
+        public Comb PreviousInstanceId
+        {
+            get;
+            set;
+        } = Comb.Empty;
 
         /// <summary>
         /// 
@@ -463,6 +474,7 @@ namespace Ea.Workflowing.Runtime
             data[bentitySpec.WorkflowNameBfield.EntityFieldName] = Workflow.DisplayName.Get(runningContext);
             data[bentitySpec.WorkflowOriginalIdBfield.EntityFieldName] = Workflow.OriginalId;
             data.SetDataKey(bentitySpec.DataBfield.EntityBicite, DataKey);
+            data[bentitySpec.PreviousInstanceBfield.EntityFieldName] = PreviousInstanceId;
             data[bentitySpec.CompletedAtBfield.EntityFieldName] = CompletedAt;
             data.SetDataKey(bentitySpec.SponsorBfield.EntityBicite, Sponsor);
             data[bentitySpec.SponsorNameBfield.EntityFieldName] = SponsorName;

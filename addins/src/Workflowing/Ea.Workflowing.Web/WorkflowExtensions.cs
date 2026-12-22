@@ -109,8 +109,8 @@ namespace Ea.Workflowing.Web
                 .AddCss(FieldsetCssName.Normal)
                 .AppendTo<HtmlFieldset>(root.Controls);
 
-            Sheet sheet;
-            fieldset.Body.Add(sheet = new Sheet());
+            FormPanel sheet;
+            fieldset.Body.Add(sheet = new FormPanel());
 
             BentityAppearance bentityAppearance = runningContext.Service<IBentityAppearanceService>().Get(workflow.Bentity.EntityName);
             EdataSheetDynamicPresence dynamicPresence = (EdataSheetDynamicPresence)DynamicPresenceManager.GetInstance(runningContext.Kernel).GetDynamicPresence(Util.GetTypeFixedId(typeof(EdataSheetViewDynamicPresence)));

@@ -69,5 +69,21 @@ namespace Ea.Logging
         /// 客户端标识长度
         /// </summary>
         public const int FIELD_CLIENT_KEY_LENGTH = 50;
+        /// <summary>
+        /// 客体类型（Data/Session/Tool/Api/RoleRight/UserRole/Job 等）
+        /// </summary>
+        public const string FIELD_TARGET_TYPE = "TargetType";
+        /// <summary>
+        /// 客体标识
+        /// </summary>
+        public const string FIELD_TARGET_ID = "TargetId";
+        /// <summary>
+        /// 客体类型长度
+        /// </summary>
+        public const int FIELD_TARGET_TYPE_LENGTH = 50;
+        /// <summary>
+        /// 客体标识长度
+        /// </summary>
+        public const int FIELD_TARGET_ID_LENGTH = 200;
     }
 }

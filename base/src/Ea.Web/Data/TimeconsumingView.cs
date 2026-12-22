@@ -85,9 +85,26 @@ namespace Ea.Web.Data
             }
 
             ExpressionContext expressionContext = CreateExpressionContext(DataContext);
-            DateTime start = Start.Evaluate<DateTime>(RunningContext, expressionContext);
-            DateTime end = End.Evaluate<DateTime>(RunningContext, expressionContext);
-            TimeSpan timeSpan = end - start;
+            object start = Start.Evaluate<object>(RunningContext, expressionContext);
+            object end = End.Evaluate<object>(RunningContext, expressionContext);
+            TimeSpan timeSpan;
+
+            if (start is DateTime startDt)
+            {
+                DateTime endDt = (DateTime)end;
+                timeSpan = endDt - startDt;
+            }
+            else if (start is DateTimeOffset startDto)
+            {
+                DateTimeOffset endDto = (DateTimeOffset)end;
+                timeSpan = endDto - startDto;
+            }
+            else
+            {
+                writer.Write($"{start?.GetType()?.Name}不支持");
+                return;
+            }
+
             writer.Write(Format(timeSpan));
         }
 

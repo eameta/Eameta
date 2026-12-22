@@ -142,13 +142,20 @@ namespace Ea.Web.Data.Field
                 options.AddValue("value", value.ToString("yyyy-MM-dd HH:mm:ss"));
             }
 
-            JavascriptBuilder builder = new JavascriptBuilder("new Rolldate(").Append(options).Append(");");
+            JavascriptBuilder builder = new JavascriptBuilder("new Rolldate($.extend(")
+                .Append(options)
+                .Append(", { confirm: function(){ var el = document.getElementById(")
+                .String(ClientId)
+                .Append("); setTimeout(function(){ $(el).trigger('change'); }, 0); } }));");
             if (Bfield.EntityField.DataType.IsActual(value))
             {
                 // 修正初值只能接收完全格式的日期时间的bug
                 builder.JQuery(this).Append(".val(").String(value.ToString(format4Net)).Append(");");
             }
             Script.RegisterAfterJs(builder, isModule: true);
+
+            // 注册数据岛联动（控件初始化仍由 Rolldate 完成）
+            Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".DateTimeBfieldRollInput();"));
         }
     }
 }

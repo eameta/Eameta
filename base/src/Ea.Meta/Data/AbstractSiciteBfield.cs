@@ -326,7 +326,7 @@ namespace Ea.Data
         /// <returns></returns>
         protected int GetMaxLimit(IRunningContext runningContext)
         {
-            return 200;
+            return Edata.MAX_RECORD_COUNT;
         }
 
         /// <summary>
@@ -352,12 +352,25 @@ namespace Ea.Data
         {
             ICriteria criteria = runningContext.Actuator<IDao>()
                         .CreateCriteria(EntitySicite.TargetEntityName, false);
+            AddTreeOrders(criteria);
             queryOperation.ProcessCriteria(runningContext, Principal.Current, criteria, false);
 
             TargetBentity.Entity.AddDefaultOrders(criteria);
 
             criteria.SetMaxResults(GetMaxLimit(runningContext));
             return criteria.List();
+        }
+
+        /// <summary>
+        /// 添加目标数据的排序：树形表按树形码排序，且排在默认排序之前
+        /// </summary>
+        /// <param name="criteria"></param>
+        private void AddTreeOrders(ICriteria criteria)
+        {
+            if (IsTree())
+            {
+                criteria.AddOrder(Order.Asc(TargetBentity.Entity.Tree.TreecodeFieldName));
+            }
         }
 
         /// <summary>
@@ -397,10 +410,14 @@ namespace Ea.Data
                     ExpressionContext expressionContext = new ExpressionContext(null, intercomputation.SourceExpressionResource);
                     expressionContext.VariableSources.Set(intercomputation.HostSourcePrefix, citor);
 
+                    // 筛选条件可能带发散关系（负向的一对多关系路径），会返回重复主键行：
+                    // 结果用于构建 EdataForest 时重复键会抛异常，下拉也会出现重复选项
                     ICriteria criteria = runningContext.Actuator<IDao>()
                         .CreateCriteria(expressionContext, false)
+                        .DistinctIfRadiant(true)
                         .Add(intercomputationItem.FilterCondition);
 
+                    AddTreeOrders(criteria);
                     queryOperation.ProcessCriteria(runningContext, Principal.Current, criteria, false);
 
                     TargetBentity.Entity.AddDefaultOrders(criteria);

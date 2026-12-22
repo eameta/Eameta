@@ -11,6 +11,7 @@
 
 using System.Runtime.InteropServices;
 using Ea.Data;
+using Ea.UI;
 using Ea.Xml;
 
 namespace Ea.Web.UI
@@ -78,6 +79,20 @@ namespace Ea.Web.UI
         {
             GroupIndex = value;
             return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override TextAlign GetTextAlign()
+        {
+            TextAlign textAlign = base.GetTextAlign();
+            if (textAlign != TextAlign.Auto)
+            {
+                return textAlign;
+            }
+            return ((TableCellContainer)Parent).Column.GetTextAlign();
         }
 
         /// <summary>

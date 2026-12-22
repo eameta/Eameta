@@ -86,18 +86,7 @@ namespace Ea.Web.Appearance
         /// <returns></returns>
         public SnippetPresenceKey EnsureBentityFileViewPresenceKey(IRunningContext runningContext)
         {
-            if (BentityFileViewPresenceKey != null)
-            {
-                return BentityFileViewPresenceKey;
-            }
-
-            SnippetPresence snippetPresence = BentityFileView.CreateSnippetPresence(runningContext, false, "通用表文件查看");
-            BentityFileViewPresenceKey = snippetPresence.SnippetPresenceKey;
-
-            runningContext.Transact(MetaUtil.CommentNew(runningContext, snippetPresence),
-                MetaUtil.CreateSetCommand(snippetPresence),
-                MetaUtil.CreateSetCommand(this));
-
+            EnsureBentityFileViewPresenceKeys(runningContext);
             return BentityFileViewPresenceKey;
         }
 
@@ -117,19 +106,28 @@ namespace Ea.Web.Appearance
         /// <returns></returns>
         public SnippetPresenceKey EnsureBentityFileThumbPresenceKey(IRunningContext runningContext)
         {
-            if (BentityFileThumbPresenceKey != null)
-            {
-                return BentityFileThumbPresenceKey;
-            }
-
-            SnippetPresence snippetPresence = BentityFileView.CreateSnippetPresence(runningContext, true, "通用表文件缩略图");
-            BentityFileThumbPresenceKey = snippetPresence.SnippetPresenceKey;
-
-            runningContext.Transact(MetaUtil.CommentNew(runningContext, snippetPresence),
-                MetaUtil.CreateSetCommand(snippetPresence),
-                MetaUtil.CreateSetCommand(this));
-
+            EnsureBentityFileViewPresenceKeys(runningContext);
             return BentityFileThumbPresenceKey;
+        }
+
+        /// <summary>
+        /// 表文件视频查看布局
+        /// </summary>
+        public SnippetPresenceKey BentityFileVideoPresenceKey
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 确保获取表文件视频查看
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public SnippetPresenceKey EnsureBentityFileVideoPresenceKey(IRunningContext runningContext)
+        {
+            EnsureBentityFileViewPresenceKeys(runningContext);
+            return BentityFileVideoPresenceKey;
         }
 
         /// <summary>
@@ -148,18 +146,7 @@ namespace Ea.Web.Appearance
         /// <returns></returns>
         public SnippetPresenceKey EnsureBentityFileListViewPresenceKey(IRunningContext runningContext)
         {
-            if (BentityFileListViewPresenceKey != null)
-            {
-                return BentityFileListViewPresenceKey;
-            }
-
-            SnippetPresence snippetPresence = BentityFileListView.CreateSnippetPresence(runningContext, false, "通用表文件列表查看");
-            BentityFileListViewPresenceKey = snippetPresence.SnippetPresenceKey;
-
-            runningContext.Transact(MetaUtil.CommentNew(runningContext, snippetPresence),
-                MetaUtil.CreateSetCommand(snippetPresence),
-                MetaUtil.CreateSetCommand(this));
-
+            EnsureBentityFileListViewPresenceKeys(runningContext);
             return BentityFileListViewPresenceKey;
         }
 
@@ -179,19 +166,115 @@ namespace Ea.Web.Appearance
         /// <returns></returns>
         public SnippetPresenceKey EnsureBentityFileListThumbPresenceKey(IRunningContext runningContext)
         {
-            if (BentityFileListThumbPresenceKey != null)
+            EnsureBentityFileListViewPresenceKeys(runningContext);
+            return BentityFileListThumbPresenceKey;
+        }
+
+        /// <summary>
+        /// 确保获取表文件查看的内置自定义控件（普通、缩略图与视频）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        private void EnsureBentityFileViewPresenceKeys(IRunningContext runningContext)
+        {
+            List<ICommand> commands = null;
+            SnippetPresence snippetPresence;
+
+            if (!IsPresenceExists(runningContext, BentityFileViewPresenceKey))
             {
-                return BentityFileListThumbPresenceKey;
+                snippetPresence = BentityFileView.CreateSnippetPresence(runningContext, false, "通用表文件查看",
+                    BentityFileViewPresenceKey == null ? default : BentityFileViewPresenceKey.Id);
+                BentityFileViewPresenceKey = snippetPresence.SnippetPresenceKey;
+                if (commands == null)
+                {
+                    commands = new List<ICommand>();
+                }
+                commands.Add(MetaUtil.CreateSetCommand(snippetPresence));
             }
 
-            SnippetPresence snippetPresence = BentityFileListView.CreateSnippetPresence(runningContext, true, "通用表文件列表缩略图查看");
-            BentityFileListThumbPresenceKey = snippetPresence.SnippetPresenceKey;
+            if (!IsPresenceExists(runningContext, BentityFileThumbPresenceKey))
+            {
+                snippetPresence = BentityFileView.CreateSnippetPresence(runningContext, true, "通用表文件缩略图",
+                    BentityFileThumbPresenceKey == null ? default : BentityFileThumbPresenceKey.Id);
+                BentityFileThumbPresenceKey = snippetPresence.SnippetPresenceKey;
+                if (commands == null)
+                {
+                    commands = new List<ICommand>();
+                }
+                commands.Add(MetaUtil.CreateSetCommand(snippetPresence));
+            }
 
-            runningContext.Transact(MetaUtil.CommentNew(runningContext, snippetPresence),
-                MetaUtil.CreateSetCommand(snippetPresence),
-                MetaUtil.CreateSetCommand(this));
+            if (!IsPresenceExists(runningContext, BentityFileVideoPresenceKey))
+            {
+                snippetPresence = BentityFileView.CreateVideoSnippetPresence(runningContext, "通用表文件视频查看",
+                    BentityFileVideoPresenceKey == null ? default : BentityFileVideoPresenceKey.Id);
+                BentityFileVideoPresenceKey = snippetPresence.SnippetPresenceKey;
+                if (commands == null)
+                {
+                    commands = new List<ICommand>();
+                }
+                commands.Add(MetaUtil.CreateSetCommand(snippetPresence));
+            }
 
-            return BentityFileListThumbPresenceKey;
+            if (commands == null)
+            {
+                return;
+            }
+
+            commands.Add(MetaUtil.CreateSetCommand(this));
+            runningContext.Transact("补齐通用表文件查看的内置自定义控件（普通、缩略图与视频）。", commands.ToArray());
+        }
+
+        /// <summary>
+        /// 确保获取表文件列表查看的内置自定义控件（普通与缩略图）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        private void EnsureBentityFileListViewPresenceKeys(IRunningContext runningContext)
+        {
+            List<ICommand> commands = null;
+            SnippetPresence snippetPresence;
+
+            if (!IsPresenceExists(runningContext, BentityFileListViewPresenceKey))
+            {
+                snippetPresence = BentityFileListView.CreateSnippetPresence(runningContext, false, "通用表文件列表查看",
+                    BentityFileListViewPresenceKey == null ? default : BentityFileListViewPresenceKey.Id);
+                BentityFileListViewPresenceKey = snippetPresence.SnippetPresenceKey;
+                if (commands == null)
+                {
+                    commands = new List<ICommand>();
+                }
+                commands.Add(MetaUtil.CreateSetCommand(snippetPresence));
+            }
+
+            if (!IsPresenceExists(runningContext, BentityFileListThumbPresenceKey))
+            {
+                snippetPresence = BentityFileListView.CreateSnippetPresence(runningContext, true, "通用表文件列表缩略图查看",
+                    BentityFileListThumbPresenceKey == null ? default : BentityFileListThumbPresenceKey.Id);
+                BentityFileListThumbPresenceKey = snippetPresence.SnippetPresenceKey;
+                if (commands == null)
+                {
+                    commands = new List<ICommand>();
+                }
+                commands.Add(MetaUtil.CreateSetCommand(snippetPresence));
+            }
+
+            if (commands == null)
+            {
+                return;
+            }
+
+            commands.Add(MetaUtil.CreateSetCommand(this));
+            runningContext.Transact("补齐通用表文件列表查看的内置自定义控件（普通与缩略图）。", commands.ToArray());
+        }
+
+        /// <summary>
+        /// 判断指定的自定义控件指针是否存在且可解析
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        private static bool IsPresenceExists(IRunningContext runningContext, SnippetPresenceKey key)
+        {
+            return key != null && key.TryGet(runningContext, out _);
         }
 
         /// <summary>

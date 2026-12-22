@@ -24,30 +24,30 @@
 
 /* 表头冻结 */
     .table > thead {
-        background-color: var(--bs-light);
+        background-color: var(--ea-surface-subtle);
     }
     .table > thead.frozing {
-        background-color: var(--bs-light) !important;
-        box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 20%) !important;
+        background-color: var(--ea-surface-subtle) !important;
+        box-shadow: 0 0.125rem 0.5rem var(--ea-shadow-color) !important;
     }
 
     /* 表脚冻结 */
     .table > tfoot {
-        background-color: var(--bs-light);
+        background-color: var(--ea-surface-subtle);
     }
         .table > tfoot.frozing {
-            background-color: var(--bs-light) !important;
-            box-shadow: 0 -0.125rem 0.3rem rgb(0 0 0 / 20%) !important;
+            background-color: var(--ea-surface-subtle) !important;
+            box-shadow: 0 -0.125rem 0.3rem var(--ea-shadow-color), 0 1px 0 0 var(--ea-surface-subtle) !important;
         }
         /* 表脚背景色 */
         .table > tfoot > tr > td {
-            background-color: rgba(var(--bs-success-rgb), 0.04);
-            color: var(--bs-gray-700);
+            background-color: var(--ea-table-foot-bg);
+            color: var(--ea-text-secondary);
         }
 
     /* 表体冻结 */
     .table td.frozing {
-        background-color: var(--bs-light)!important;
+        background-color: var(--ea-surface-subtle)!important;
         z-index: 2;
     }
 

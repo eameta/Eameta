@@ -67,12 +67,13 @@ namespace Ea.Expressive
         public void Write(IRunningContext runningContext, ExpressionResource resource, Expression expression, StringBuilder writer, ExpressionDisplayOptions options)
         {
             ExpressionDisplayTextBuilder builder = new ExpressionDisplayTextBuilder();
-            expression.WriteDisplayText(builder, options);
+            expression.WriteDisplayText(builder, options ?? ExpressionDisplayOptions.Default);
 
+            options ??= ExpressionDisplayOptions.Default;
             foreach (ExpressionDisplayText displayText in builder)
             {
                 IExpressionDisplayTextPlainAdapter adapter = GetAdapter(displayText.GetType());
-                adapter.Write(runningContext, resource, displayText, writer);
+                adapter.Write(runningContext, resource, displayText, writer, options);
             }
         }
 
@@ -87,6 +88,8 @@ namespace Ea.Expressive
         /// <returns></returns>
         public void Write(IRunningContext runningContext, ExpressionResource resource, Expression expression, TextWriter writer, ExpressionDisplayOptions options)
         {
+            options ??= ExpressionDisplayOptions.Default;
+
             ExpressionDisplayTextBuilder builder = new ExpressionDisplayTextBuilder();
             expression.WriteDisplayText(builder, options);
 
@@ -94,7 +97,7 @@ namespace Ea.Expressive
             foreach (ExpressionDisplayText displayText in builder)
             {
                 IExpressionDisplayTextPlainAdapter adapter = GetAdapter(displayText.GetType());
-                adapter.Write(runningContext, resource, displayText, stringBuilder);
+                adapter.Write(runningContext, resource, displayText, stringBuilder, options);
             }
             writer.Write(stringBuilder);
         }

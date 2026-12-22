@@ -98,6 +98,38 @@ namespace Ea.Logging
         /// <summary>
         /// 用户标识
         /// </summary>
-        UserKey
+        UserKey,
+        /// <summary>
+        /// 操作
+        /// </summary>
+        Action,
+        /// <summary>
+        /// 数量
+        /// </summary>
+        Quantity,
+        /// <summary>
+        /// 类别
+        /// </summary>
+        Category,
+        /// <summary>
+        /// 结果
+        /// </summary>
+        Result,
+        /// <summary>
+        /// 客户端
+        /// </summary>
+        Client,
+        /// <summary>
+        /// 耗时
+        /// </summary>
+        Duration,
+        /// <summary>
+        /// 客体类型
+        /// </summary>
+        TargetType,
+        /// <summary>
+        /// 客体标识
+        /// </summary>
+        TargetId
     }
 }

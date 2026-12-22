@@ -189,7 +189,14 @@ namespace Ea
         public MetaItem CreateCurrentMetaItem(Kernel kernel)
         {
             ArgumentValidation.CheckNull(nameof(kernel), kernel);
-            return new MetaItem(kernel.Properties.License.CurrentStoreType, MetaPath, MetaId);
+
+            // 设计写入统一落到“设计等级”指定的元数据存储；未配置可写等级时设计功能不可用
+            MetaStoreType storeType = kernel.DesignStoreType;
+            if (storeType == MetaStoreType.None)
+            {
+                throw new MetaException("当前未配置可写的设计等级（DesignStoreType），设计功能不可用。");
+            }
+            return new MetaItem(storeType, MetaPath, MetaId);
         }
 
         /// <summary>

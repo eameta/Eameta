@@ -600,7 +600,7 @@ namespace Ea.Web.UI
                     else
                     {
                         IFileBfield imageElement = (IFileBfield)bentity.Get(longTextBfield.ImageListBfieldName);
-                        imageMaxSize = imageElement.GetSupportFileMaxSize(RunningContext);
+                        imageMaxSize = imageElement.GetSupportFileMaxSize(RunningContext, FileKind.Image);
                         imageFileTypes = imageElement.GetSupportFileExtensions(RunningContext);
                     }
 
@@ -612,7 +612,7 @@ namespace Ea.Web.UI
                     else
                     {
                         IFileBfield videoElement = (IFileBfield)bentity.Get(longTextBfield.VideoListBfieldName);
-                        videoMaxSize = videoElement.GetSupportFileMaxSize(RunningContext);
+                        videoMaxSize = videoElement.GetSupportFileMaxSize(RunningContext, FileKind.Video);
                         videoFileTypes = videoElement.GetSupportFileExtensions(RunningContext);
                     }
 
@@ -624,7 +624,7 @@ namespace Ea.Web.UI
                     else
                     {
                         IFileBfield attachmentElement = (IFileBfield)bentity.Get(longTextBfield.FileListBfieldName);
-                        attachmentMaxSize = attachmentElement.GetSupportFileMaxSize(RunningContext);
+                        attachmentMaxSize = attachmentElement.GetSupportFileMaxSize(RunningContext, FileKind.Default);
                         attachmentFileTypes = attachmentElement.GetSupportFileExtensions(RunningContext);
                     }
 
@@ -732,7 +732,7 @@ namespace Ea.Web.UI
                 Comb temporaryId = Comb.NewComb();
                 file.SaveAs(Kernel.TempDir.GetFilePath(temporaryId));
 
-                if (!bizFile.CheckFileSize(RunningContext, file.ContentLength))
+                if (!bizFile.CheckFileSize(RunningContext, file.FileName, file.ContentLength))
                 {
                     if (file.ContentLength == 0)
                     {
@@ -740,7 +740,7 @@ namespace Ea.Web.UI
                     }
                     else
                     {
-                        resultJson.AddValue("state", String.Format("文件大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext))));
+                        resultJson.AddValue("state", String.Format("文件大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext, file.FileName))));
                     }
                     return;
                 }
@@ -856,7 +856,7 @@ namespace Ea.Web.UI
                 Comb temporaryId = Comb.NewComb();
                 byte[] fileBytes = Convert.FromBase64String(Request.Form.GetString(UPLOAD_FIELD_NAME));
 
-                if (!bizFile.CheckFileSize(RunningContext, fileBytes.LongLength))
+                if (!bizFile.CheckFileSize(RunningContext, "scrawl.png", fileBytes.LongLength))
                 {
                     if (fileBytes.LongLength == 0)
                     {
@@ -864,7 +864,7 @@ namespace Ea.Web.UI
                     }
                     else
                     {
-                        resultJson.AddValue("state", String.Format("涂鸦大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext))));
+                        resultJson.AddValue("state", String.Format("涂鸦大小不能大于{0}", Formatter.MemorySizeCompact(bizFile.GetSupportFileMaxSize(RunningContext, "scrawl.png"))));
                     }
                     return;
                 }

@@ -78,6 +78,78 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
+        /// 其他文件的默认大小上限（字节）
+        /// </summary>
+        public long MaxFileSize
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 图片大小上限（字节）
+        /// </summary>
+        public long ImageMaxSize
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 视频大小上限（字节）
+        /// </summary>
+        public long VideoMaxSize
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 图片扩展名列表（逗号分隔）
+        /// </summary>
+        public string ImageTypes
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 视频扩展名列表（逗号分隔）
+        /// </summary>
+        public string VideoTypes
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 分片大小（字节）
+        /// </summary>
+        public int ChunkSize
+        {
+            get;
+            set;
+        } = 5 * 1024 * 1024;
+
+        /// <summary>
+        /// 启用分片的上限阈值（字节，小于等于该值走整文件）
+        /// </summary>
+        public int ChunkThreshold
+        {
+            get;
+            set;
+        } = 5 * 1024 * 1024;
+
+        /// <summary>
+        /// 分片失败重试次数
+        /// </summary>
+        public int ChunkRetry
+        {
+            get;
+            set;
+        } = 2;
+
+        /// <summary>
         /// 
         /// </summary>
         public UploadFileCollection Currents

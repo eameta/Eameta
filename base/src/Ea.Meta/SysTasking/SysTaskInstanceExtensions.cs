@@ -34,6 +34,16 @@ public static class SysTaskInstanceExtensions
     public static async Task ExecuteAsync(this SysTaskInstance taskInstance, IRunningContext runningContext)
     {
         ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+        ArgumentValidation.CheckNull(nameof(taskInstance), taskInstance);
+
+        if (!taskInstance.TaskType.IsEmpty)
+        {
+            // 任务类型非空：按处理器执行（预定义行为之外的内部任务）
+            ISysTaskHandler handler = SysTaskHandlerManager.GetInstance(runningContext.Kernel).Get(taskInstance.TaskType);
+            taskInstance.Payload ??= new PlainDictionary();
+            await handler.ExecuteAsync(runningContext, taskInstance);
+            return;
+        }
 
         PredefinedBehavior predefinedBehavior = runningContext.Service<IPredefinedBehaviorService>().Get(taskInstance.BehaviorId);
         ExpressionContext expressionContext = new ExpressionContext(null, predefinedBehavior.ExpressionResource);

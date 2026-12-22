@@ -59,7 +59,7 @@ namespace Ea.Authorization
             {
                 foreach (Bfield bfield in bentity.Fields)
                 {
-                    if (bfield.EnableRight)
+                    if (bfield.IsIndependentRight())
                     {
                         Dictionary<string, int> dict;
                         if (!bfieldPositions.TryGetValue(bentity.EntityName, out dict))

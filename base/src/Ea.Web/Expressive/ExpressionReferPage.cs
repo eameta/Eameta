@@ -520,7 +520,7 @@ namespace Ea.Web.Expressive
                         control.Visible = !string.IsNullOrEmpty(funcDetail);
                     });
                 }, null)
-                    .AddBodyCss(TextCssName.Small, ColorCssName.TextBlack50, TextCssName.TextWrap));
+                    .AddBodyCss(TextCssName.Small, ColorCssName.TextSecondary, TextCssName.TextWrap));
 
             }
 

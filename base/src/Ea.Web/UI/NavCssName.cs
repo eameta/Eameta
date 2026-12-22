@@ -73,6 +73,26 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.A)]
         [EnumCssName(EnumCssType.Inbuilt, "nav-link")]
-        NavLink
+        NavLink,
+        /// <summary>
+        /// 选项卡导航
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "nav-tabs")]
+        NavTabs,
+        /// <summary>
+        /// 下划线导航
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "nav-underline")]
+        NavUnderline,
+        /// <summary>
+        /// 选项卡内容
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "tab-content")]
+        TabContent,
+        /// <summary>
+        /// 选项卡面板
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "tab-pane")]
+        TabPane
     }
 }

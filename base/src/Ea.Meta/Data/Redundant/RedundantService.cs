@@ -48,15 +48,17 @@ namespace Ea.Data.Redundant
                 {
                     if (bfield.IsRedundant)
                     {
-                        string bfieldFullName = bfield.GetFullName();
+                        // 按冗余关联字段分组：同一关联字段上的多个冗余字段共用一个订阅，
+                        // 这样来源数据变化时一次回写全部冗余字段，触发器标识也不会重复。
+                        string citeBfieldFullName = bfield.RedundantCiteBfield.GetFullName();
                         RedundantSubscribing subscribing;
-                        if (subscribings.TryGetValue(bfieldFullName, out subscribing))
+                        if (subscribings.TryGetValue(citeBfieldFullName, out subscribing))
                         {
                             subscribing.Add(bfield);
                         }
                         else
                         {
-                            subscribings.Add(bfieldFullName, new RedundantSubscribing(bfield));
+                            subscribings.Add(citeBfieldFullName, new RedundantSubscribing(bfield));
                         }
                     }
                 }

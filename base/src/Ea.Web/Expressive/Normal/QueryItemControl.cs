@@ -58,7 +58,16 @@ namespace Ea.Web.Expressive.Normal
         /// 
         /// </summary>
         /// <param name="writer"></param>
-        /// <exception cref="NotImplementedException"></exception>
+        protected override void BeforeRenderLabel(HtmlWriter writer)
+        {
+            base.BeforeRenderLabel(writer);
+            writer.AddAttribute(HtmlAttribute.Title, QueryItem.GetDisplayName(RunningContext));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
         protected override void RenderLabel(HtmlWriter writer)
         {
             HttpUtil.HtmlEncode(QueryItem.GetDisplayName(RunningContext), writer);

@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using Ea.Data.Checking;
 using Ea.Data.Expressive;
 using Ea.Data.FileStoring;
 using Ea.Data.Island;
@@ -26,13 +27,16 @@ namespace Ea.Data.Command
     public sealed class EdataModifyCommand : AbstractEdataCommand
     {
         bool saved;
+        private readonly string[] checkVersionFieldNames;
 
         /// <summary>
         /// 修改数据保存命令
         /// </summary>
         /// <param name="dataKey"></param>
-        internal EdataModifyCommand(DataKey dataKey) : base(dataKey)
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合</param>
+        internal EdataModifyCommand(DataKey dataKey, IEnumerable<string> checkVersionFieldNames = null) : base(dataKey)
         {
+            this.checkVersionFieldNames = checkVersionFieldNames == null ? null : new List<string>(checkVersionFieldNames).ToArray();
         }
 
         /// <summary>
@@ -85,7 +89,7 @@ namespace Ea.Data.Command
             bentity.Validate(RunningContext, data, false);
             Validate(RunningContext, data, BentityValidatingMoment.Before);
 
-            dao.Save(data);
+            dao.Save(data, GetCheckVersionFieldNames(entityName));
             RunningContext.GetDataIsland().SetSaved(data.DataKey, true);
             saved = true;
 
@@ -106,6 +110,52 @@ namespace Ea.Data.Command
 
             // 验证
             Validate(RunningContext, data, BentityValidatingMoment.After);
+        }
+
+        /// <summary>
+        /// 获取本次保存需要做旧值检查的字段名集合（显式指定 + 数据检查要求）
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <returns></returns>
+        private IEnumerable<string> GetCheckVersionFieldNames(string entityName)
+        {
+            ICollection<string> requiredFieldNames = RunningContext.Service<IDataCheckRequirementService>().GetCheckVersionFieldNames(entityName);
+            return MergeCheckVersionFieldNames(checkVersionFieldNames, requiredFieldNames);
+        }
+
+        /// <summary>
+        /// 合并显式指定的检查字段与数据检查要求中的检查字段（去重）
+        /// </summary>
+        /// <param name="explicitFieldNames">显式指定的检查字段名集合</param>
+        /// <param name="requiredFieldNames">数据检查要求中的检查字段名集合</param>
+        /// <returns></returns>
+        internal static IEnumerable<string> MergeCheckVersionFieldNames(IEnumerable<string> explicitFieldNames, IEnumerable<string> requiredFieldNames)
+        {
+            if (requiredFieldNames == null)
+            {
+                return explicitFieldNames;
+            }
+            if (explicitFieldNames == null)
+            {
+                return requiredFieldNames;
+            }
+
+            List<string> merged = new List<string>();
+            foreach (string fieldName in explicitFieldNames)
+            {
+                if (!String.IsNullOrEmpty(fieldName) && !merged.Contains(fieldName))
+                {
+                    merged.Add(fieldName);
+                }
+            }
+            foreach (string fieldName in requiredFieldNames)
+            {
+                if (!String.IsNullOrEmpty(fieldName) && !merged.Contains(fieldName))
+                {
+                    merged.Add(fieldName);
+                }
+            }
+            return merged;
         }
 
         /// <summary>
@@ -142,8 +192,9 @@ namespace Ea.Data.Command
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="data"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合</param>
         /// <returns></returns>
-        public static void Execute(IRunningContext runningContext, Edata data)
+        public static void Execute(IRunningContext runningContext, Edata data, IEnumerable<string> checkVersionFieldNames = null)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(data), data);
@@ -151,14 +202,14 @@ namespace Ea.Data.Command
             {
                 DataIslandBatcher dataIslandBatcher = DataIslandBatcher.Get(runningContext);
                 dataIslandBatcher.Modify(data.DataKey, data.Diff());
-                runningContext.Execute(new EdataModifyCommand(data.DataKey));
+                runningContext.Execute(new EdataModifyCommand(data.DataKey, checkVersionFieldNames));
             }
             else
             {
                 using (DataIslandBatcher dataIslandBatcher = DataIslandBatcher.OpenConvert(runningContext, false))
                 {
                     dataIslandBatcher.Modify(data.DataKey, data.Diff());
-                    runningContext.Execute(new EdataModifyCommand(data.DataKey));
+                    runningContext.Execute(new EdataModifyCommand(data.DataKey, checkVersionFieldNames));
                 }
             }
         }
@@ -168,20 +219,21 @@ namespace Ea.Data.Command
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="dataKey"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合</param>
         /// <returns></returns>
-        public static void Execute(IRunningContext runningContext, DataKey dataKey)
+        public static void Execute(IRunningContext runningContext, DataKey dataKey, IEnumerable<string> checkVersionFieldNames = null)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(dataKey), dataKey);
             if (DataIslandBatcher.Has(runningContext))
             {
-                runningContext.Execute(new EdataModifyCommand(dataKey));
+                runningContext.Execute(new EdataModifyCommand(dataKey, checkVersionFieldNames));
             }
             else
             {
                 using (DataIslandBatcher dataIslandBatcher = DataIslandBatcher.OpenConvert(runningContext, false))
                 {
-                    runningContext.Execute(new EdataModifyCommand(dataKey));
+                    runningContext.Execute(new EdataModifyCommand(dataKey, checkVersionFieldNames));
                 }
             }
         }

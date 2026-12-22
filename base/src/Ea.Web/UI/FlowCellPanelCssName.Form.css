@@ -1,15 +1,15 @@
 ﻿.$ 
 {
-    border: 1px solid #efefef;
+    border: 1px solid var(--ea-border);
     width: 100%;
     margin-bottom:12px;
 }
 
 .$>thead>tr>td {
-    border-bottom:1px solid #efefef;
+    border-bottom:1px solid var(--ea-border);
 }
 .$>tbody>tr>td {
-    border-bottom:1px solid #efefef;
+    border-bottom:1px solid var(--ea-border);
     height:3rem;
     padding: 0.2rem;
 }
@@ -17,8 +17,8 @@
     text-align: right;
     vertical-align: middle;
     padding: 5px 12px 2px 0;
-    color: #666;
-    background-color:#f4f4f4;
+    color: var(--ea-text-secondary);
+    background-color:var(--ea-surface-subtle);
 }
 
 .$>tbody>tr>td.cell-title-top {
@@ -30,15 +30,15 @@
     text-align: left;
     vertical-align: middle;
     padding: 5px 12px 2px 0.2rem;
-    color: #333;
-    background-color: #808080;
+    color: var(--ea-text-strong);
+    background-color: var(--ea-surface-muted);
 }
 
-.$>tbody>tr>td.l{padding-left:8px;border-left:1px solid #4F9BCF;}
-.$>tbody>tr>td.r{padding-right:8px;border-right:1px solid #4F9BCF;}
-.$>tbody>tr>td.t{padding-top:5px;border-top:1px solid #4F9BCF;}
-.$>tbody>tr>td.b{padding-bottom:5px;border-bottom:1px solid #4F9BCF;}
-.$>tbody>tr>td.cell-group{white-space:nowrap;color:#276B9E;font-weight:bold;background-color:#eee;}
+.$>tbody>tr>td.l{padding-left:8px;border-left:1px solid var(--bs-primary);}
+.$>tbody>tr>td.r{padding-right:8px;border-right:1px solid var(--bs-primary);}
+.$>tbody>tr>td.t{padding-top:5px;border-top:1px solid var(--bs-primary);}
+.$>tbody>tr>td.b{padding-bottom:5px;border-bottom:1px solid var(--bs-primary);}
+.$>tbody>tr>td.cell-group{white-space:nowrap;color:var(--ea-link);font-weight:bold;background-color:var(--ea-surface-muted);}
 
 .$ .input-container>input,
 .$ .input-container>.input-full {
@@ -87,18 +87,18 @@
     width:100%;
 }
 .ie6 .$ thead tr td {
-    border-bottom:1px solid #efefef;
+    border-bottom:1px solid var(--ea-border);
 }
 .ie6 .$ tbody tr td {
-    border-bottom:1px solid #efefef;
+    border-bottom:1px solid var(--ea-border);
     padding:5px 2px 2px 3px;
 }
 .ie6 .$ tbody tr td.cell-title {
     text-align: right;
     vertical-align: middle;
     padding: 5px 12px 2px 0;
-    color: #666;
-    background-color:#f4f4f4;
+    color: var(--ea-text-secondary);
+    background-color:var(--ea-surface-subtle);
 }
 .ie6 .$ tbody tr td.cell-title-top {
     vertical-align: top;

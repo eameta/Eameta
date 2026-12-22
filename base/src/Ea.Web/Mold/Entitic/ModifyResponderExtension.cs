@@ -9,14 +9,15 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Runtime.InteropServices;
+using Ea.Authorization;
 using Ea.Data;
 using Ea.Data.Operational;
 using Ea.Globalization;
 using Ea.Web.Properties;
 using Ea.Web.Responsive;
 using Ea.Xml;
+using System;
+using System.Runtime.InteropServices;
 
 namespace Ea.Web.Mold.Entitic
 {
@@ -69,6 +70,18 @@ namespace Ea.Web.Mold.Entitic
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="silence"></param>
+        /// <returns></returns>
+        bool IEdataLocalizer.Check(IRunningContext runningContext, Edata data, bool silence)
+        {
+            return ModifyOperation.CheckDataRange(runningContext, Principal.Current, data, silence);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
         /// <param name="dataKey"></param>
         /// <param name="parameters"></param>
         /// <returns></returns>
@@ -90,7 +103,7 @@ namespace Ea.Web.Mold.Entitic
             }
             else
             {
-                DisplayName.AddCandidate(BentityOperation.FullDisplayName);
+                DisplayName.AddCandidate(BentityOperation.DisplayName);
             }
         }
     }

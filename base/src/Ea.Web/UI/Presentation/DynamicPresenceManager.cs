@@ -117,8 +117,18 @@ namespace Ea.Web.UI.Presentation
         /// <returns></returns>
         public IList<IDynamicPresence> Match(IRunningContext runningContext, Control root)
         {
-            List<IDynamicPresence> list;
-            if (hostTypeListMap.TryGetValue(root.GetType(), out list))
+            return Match(runningContext, root.GetType());
+        }
+
+        /// <summary>
+        /// 查找与指定载体类型匹配的动态布局
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="hostType"></param>
+        /// <returns></returns>
+        public IList<IDynamicPresence> Match(IRunningContext runningContext, Type hostType)
+        {
+            if (hostTypeListMap.TryGetValue(hostType, out List<IDynamicPresence> list))
             {
                 return list.AsReadOnly();
             }

@@ -9,6 +9,8 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
+using Ea.Authorization.Field;
 using Ea.Data;
 using Ea.Net;
 using Ea.Web.UI;
@@ -26,7 +28,7 @@ namespace Ea.Web.Data.Field
     /// </summary>
     [XmlSerializable]
     [HtmlTag(HtmlTag.Div)]
-    [SpecialParent(typeof(Sheet), true)]
+    [SpecialParent(typeof(FormPanel), true)]
     [ControlTag(ControlTag.Field, nameof(BfieldControlTag.Generic))]
     [GuidAttribute("f4ef6f03-e133-46bb-a5dc-b38d17651b6b")] //036feff433e1bb46a5dcb38d17651b6b
     public sealed class BfieldFormGroup: FormGroup, IBfieldControl, IDataControl
@@ -76,12 +78,58 @@ namespace Ea.Web.Data.Field
         /// </summary>
         public override void EnsureVisible()
         {
-            if (IsDesigningControl || string.IsNullOrEmpty(EntityName) || string.IsNullOrEmpty(BfieldName))
+            if (IsDesigningControl || string.IsNullOrEmpty(BfieldName))
             {
                 return;
             }
 
-            Visible = DataContext.Get<BentityRuntimeAccess>(string.Empty).EnsureGet(BfieldName).IsReadable();
+            if (!DataContext.Contains<BentityRuntimeAccess>())
+            {
+                return;
+            }
+
+            BentityRuntimeAccess access = DataContext.Get<BentityRuntimeAccess>(string.Empty);
+
+            Bfield bfield = null;
+            if (!string.IsNullOrEmpty(EntityName))
+            {
+                bfield = GetBentity(EntityName).Get(BfieldName);
+            }
+
+            if (bfield == null || bfield.RightMode == BfieldRightMode.None)
+            {
+                Visible = access.EnsureGet(BfieldName).IsReadable();
+                return;
+            }
+
+            // 字段授权直接决定表单分组是否显示：
+            // 查询场景看查询位；新增/修改场景看“查询位或对应操作位”。
+            BfieldPurviewTypes types = bfield.GetPurviewTypes(RunningContext);
+            bool readable = (types & BfieldPurviewTypes.Read) > 0;
+            switch (access.Usage)
+            {
+                case BfieldRightUsage.Add:
+                    Visible = readable || (types & BfieldPurviewTypes.Add) > 0;
+                    break;
+
+                case BfieldRightUsage.Modify:
+                    Visible = readable || (types & BfieldPurviewTypes.Modify) > 0;
+                    break;
+
+                default:
+                    Visible = readable;
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected internal override void PreRender()
+        {
+            base.PreRender();
+            // FormPanel 只遍历直接子 FormGroup；这里再执行一次，确保字段分组自身也按字段授权计算
+            EnsureVisible();
         }
 
         /// <summary>

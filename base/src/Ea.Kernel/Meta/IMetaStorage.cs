@@ -179,7 +179,7 @@ namespace Ea.Meta
         int GetTotal(IRunningContext runningContext);
 
         /// <summary>
-        /// 清除所有元数据项
+        /// 清除所有元数据项（用于导入应用包前整体替换，不视为删除操作，不更新最高版本）
         /// </summary>
         /// <param name="runningContext"></param>
         void Clear(IRunningContext runningContext);
@@ -193,7 +193,8 @@ namespace Ea.Meta
         string GetNodeHash(IRunningContext runningContext, string metaPath);
 
         /// <summary>
-        /// 获取最高版本号
+        /// 获取最高版本号（包含删除等变更：删除时通过内部标记项 __LATEST_DELETED__ 记录删除动作的版本，
+        /// 因此删除元数据后最高版本仍会前进，不会回退或停滞）
         /// </summary>
         /// <param name="runningContext"></param>
         /// <returns></returns>

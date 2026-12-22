@@ -84,7 +84,7 @@ namespace Ea.Web
                 .AddCss(InputGroupCssName.InputGroup)
                 .Append(diagnosisAccessCodeInput = new HtmlInputString() { IsShowClientId = true})
                 .Append(diagnosisAccessCodeButton = new HtmlClientButton() { IsShowClientId = true}
-                    .AddCss(BtnCssName.Btn, BtnCssName.BtnLight).As<HtmlClientButton>())
+                    .AddCss(BtnCssName.Btn, BtnCssName.BtnSecondary).As<HtmlClientButton>())
                 .As<HtmlDiv>(),
                 diagnosisAccessCodeText = new HtmlDiv().AddCss(FormCssName.FormText).As<HtmlDiv>());
         }

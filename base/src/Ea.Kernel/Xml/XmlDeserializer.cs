@@ -121,7 +121,7 @@ namespace Ea.Xml
             ArgumentValidation.CheckEmpty(nameof(xml), xml);
             try
             {
-                return (T)InternalDeserialize(kernel, XmlReader.Create(new StringReader(RemoveBom(xml))));
+                return (T)InternalDeserialize(kernel, XmlReader.Create(new StringReader(RemoveBom(xml))), typeof(T));
             }
             catch (Exception ex)
             {
@@ -210,6 +210,18 @@ namespace Ea.Xml
         /// <returns></returns>
         internal object InternalDeserialize(Kernel kernel, XmlReader xmlReader)
         {
+            return InternalDeserialize(kernel, xmlReader, null);
+        }
+
+        /// <summary>
+        /// 反序列化
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <param name="xmlReader"></param>
+        /// <param name="possibleType">可选的候选类型（调用方已声明的目标类型），用于 type-id 缺失或不可识别时按元素名定位</param>
+        /// <returns></returns>
+        internal object InternalDeserialize(Kernel kernel, XmlReader xmlReader, Type possibleType)
+        {
             do
             {
                 if (xmlReader.IsStartElement())
@@ -219,10 +231,11 @@ namespace Ea.Xml
             } while (xmlReader.Read());
 
             // 根据Xml上声明的数据类型Id来获取类型对应的XmlClass
-            XmlClass xmlClass;
+            XmlClass xmlClass = null;
+            Exception typeIdException = null;
+            string typeIdString = xmlReader.GetAttribute(XmlClass.PROPERTY_TYPE_ID);
             try
             {
-                string typeIdString = xmlReader.GetAttribute(XmlClass.PROPERTY_TYPE_ID);
                 if (typeIdString == null)
                 {
                     throw new XmlException(Resources.Ex_Ea_Xml_XmlDeserializer_TypeIdIsNull);
@@ -232,7 +245,46 @@ namespace Ea.Xml
             }
             catch (Exception ex)
             {
-                throw new XmlException(String.Format("无法分析Xml标签{0}的反序列化类型", xmlReader.Name), ex);
+                // type-id 缺失、格式非法或未注册时，回退到按类型名定位
+                typeIdException = ex;
+            }
+
+            if (xmlClass == null)
+            {
+                // 优先在调用方声明的类型范围内按根元素名匹配
+                if (possibleType != null)
+                {
+                    XmlClass possibleXmlClass;
+                    if (classPool.TryGetByName(xmlReader.Name, possibleType, out possibleXmlClass))
+                    {
+                        xmlClass = possibleXmlClass;
+                    }
+                }
+
+                // 再在整个类型池内按根元素名唯一匹配
+                if (xmlClass == null)
+                {
+                    XmlClass namedXmlClass;
+                    if (classPool.TryGetByName(xmlReader.Name, out namedXmlClass))
+                    {
+                        xmlClass = namedXmlClass;
+                    }
+                }
+
+                // 最后退回调用方声明的具体类型
+                if (xmlClass == null && possibleType != null && !possibleType.IsAbstract)
+                {
+                    XmlClass possibleXmlClass;
+                    if (classPool.TryGet(possibleType, out possibleXmlClass))
+                    {
+                        xmlClass = possibleXmlClass;
+                    }
+                }
+            }
+
+            if (xmlClass == null)
+            {
+                throw new XmlException(String.Format("无法分析Xml标签{0}的反序列化类型", xmlReader.Name), typeIdException);
             }
 
             Stack<object> deserializeStack = new Stack<object>();
@@ -280,15 +332,15 @@ namespace Ea.Xml
             XmlClass xmlClass = classPool.Get(instance.GetType());
 
             // 验证实例类型与Xml上声明的数据类型是否一致
+            // type-id 缺失、格式非法或未注册时，以已创建的实例类型为准
             string typeIdString = xmlReader.GetAttribute(XmlClass.PROPERTY_TYPE_ID);
-            if (typeIdString == null)
+            if (!String.IsNullOrEmpty(typeIdString))
             {
-                throw new XmlException(Resources.Ex_Ea_Xml_XmlDeserializer_TypeIdIsNull);
-            }
-            Comb typeId = Plain.DeserializeComb(typeIdString);
-            if (xmlClass.Id != typeId)
-            {
-                throw new XmlException(Formatter.String(Resources.Ex_Ea_Xml_XmlDeserializer_InstanceTypeIsNotMatch, instance.GetType(), typeIdString));
+                XmlClass declaredXmlClass;
+                if (XmlTypeResolver.TryGetByTypeId(classPool, typeIdString, out declaredXmlClass) && xmlClass.Id != declaredXmlClass.Id)
+                {
+                    throw new XmlException(Formatter.String(Resources.Ex_Ea_Xml_XmlDeserializer_InstanceTypeIsNotMatch, instance.GetType(), typeIdString));
+                }
             }
 
             xmlClass.InternalDeserialize(kernel, this, xmlReader, new Stack<object>(), instance);

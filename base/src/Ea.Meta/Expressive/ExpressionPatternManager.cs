@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace Ea.Expressive
@@ -42,7 +43,15 @@ namespace Ea.Expressive
                 }
                 patterns.Add(pattern);
             }
-            patterns = ((List<IExpressionPattern>) patterns).AsReadOnly();
+
+            // 同一表达式类型下可能有多个模式同时匹配（例如“引用字段 == 参数”既匹配字段模式、也匹配参数模式），
+            // 由模式自身声明优先级，按优先级从高到低排序，匹配时仍取第一个。
+            // OrderByDescending 为稳定排序，优先级相同的模式保持扩展扫描顺序。
+            patterns = patterns.OrderByDescending(pattern => pattern.Priority).ToList().AsReadOnly();
+            foreach (Type supportType in typePatterns.Keys.ToList())
+            {
+                typePatterns[supportType] = typePatterns[supportType].OrderByDescending(pattern => pattern.Priority).ToList();
+            }
         }
 
         /// <summary>
@@ -76,6 +85,22 @@ namespace Ea.Expressive
 
             pattern = null;
             return false;
+        }
+
+        /// <summary>
+        /// 获取指定表达式类型下按优先级排序的模式集合（供测试及诊断使用）
+        /// </summary>
+        /// <param name="expressionType"></param>
+        /// <returns></returns>
+        internal IList<IExpressionPattern> GetPatterns(Type expressionType)
+        {
+            ArgumentValidation.CheckNull(nameof(expressionType), expressionType);
+            List<IExpressionPattern> patternList;
+            if (!typePatterns.TryGetValue(expressionType, out patternList))
+            {
+                return Array.Empty<IExpressionPattern>();
+            }
+            return patternList.AsReadOnly();
         }
 
         /// <summary>

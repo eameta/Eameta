@@ -25,7 +25,7 @@ namespace Ea
         /// </summary>
         Bentity,
         /// <summary>
-        /// 表间计算
+        /// 表间联动
         /// </summary>
         BentityComputing,
         /// <summary>

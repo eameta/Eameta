@@ -85,6 +85,15 @@ namespace Ea.Data.Computing.FeatureExtract
                 sourceKey = listenFieldBits.JoinSequence.Reverse().GetDataKey(runningContext, listened);
             }
 
+            // 来源（主）数据自身正在执行删除命令时，跳过特征采集联动。
+            // 子表删除只是"视为对主表的修改"，主数据本来就要删除，推算没有意义；
+            // 其目标数据由目标线索字段的引用删除规则一并处理。
+            // 注意：触发时主数据可能已预告删除、命令却要等根命令执行完才运行，届时主数据已不存在。
+            if (runningContext.Actuator<IDao>().HasForecastDeleting(sourceKey))
+            {
+                return;
+            }
+
             FeatureExtractComputingCommand command = new(computing, sourceKey);
             command.Identity = $"{computing.Id}-{sourceKey}";
 

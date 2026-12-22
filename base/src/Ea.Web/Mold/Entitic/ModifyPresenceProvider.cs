@@ -57,17 +57,16 @@ namespace Ea.Web.Mold.Entitic
 
             BentityAppearance bentityAppearance = runningContext.Service<IBentityAppearanceService>().Get(responderExtension.EntityName);
             SnippetPresenceKey editSheetKey = bentityAppearance.EnsureEditSheetKey(runningContext);
-            Sheet sheet = ControlAnatomy.Create<Sheet>(runningContext)
-                .SetReferencingPresence(editSheetKey)
-                .AppendTo<Sheet>(bodySheet.Controls);
-            sheet.DataResourceMapping.Items.Add(new DataItemResourceMapping()
+            Control sheet = CreateFormRoot(runningContext, editSheetKey, out Control referencingControl);
+            bodySheet.Controls.Add(sheet);
+            referencingControl.DataResourceMapping.Items.Add(new DataItemResourceMapping()
             {
                 Id = Comb.NewComb(),
                 MappedOwnerId = editSheetKey.Id,
                 MappedType = typeof(Edata),
                 OwnerId = root.DesignId
             });
-            sheet.DataResourceMapping.Items.Add(new DataItemResourceMapping()
+            referencingControl.DataResourceMapping.Items.Add(new DataItemResourceMapping()
             {
                 Id = Comb.NewComb(),
                 MappedOwnerId = editSheetKey.Id,

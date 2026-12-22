@@ -73,6 +73,19 @@ namespace Ea.Data.Expressive.Patterned
         /// <param name="writer"></param>
         protected override void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer)
         {
+            WriteDisplay(runningContext, resource, flattenedExpression, writer, ExpressionDisplayOptions.Default);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="flattenedExpression"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        protected override void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer, ExpressionDisplayOptions options)
+        {
             if (EntityBicite.ParseStandard(runningContext.Service<IEntityService>().Configurator, resource, flattenedExpression.Expression,
                 out Expression leftVariable, out Expression leftValue, out Expression rightVariable, out Expression rightValue))
             {
@@ -86,7 +99,7 @@ namespace Ea.Data.Expressive.Patterned
                     EntityField entityField = variable.VariableName.GetField(runningContext, resource);
                     if (Inquiry.TryGetToken(runningContext, entitySn, dataId, out string token))
                     {
-                        writer.Write(variable.GetDisplayPlain(runningContext, resource));
+                        writer.Write(variable.GetDisplayPlain(runningContext, resource, options));
                         writer.Write(runningContext.GetString(relational.GetRelationalOperator()));
                         writer.Write(token);
                         return;
@@ -95,14 +108,14 @@ namespace Ea.Data.Expressive.Patterned
                 else if (leftValue is VariableExpression variable2)
                 {
                     RelationalExpression relational = (RelationalExpression)flattenedExpression.Expression.Children[0];
-                    writer.Write(variable.GetDisplayPlain(runningContext, resource));
+                    writer.Write(variable.GetDisplayPlain(runningContext, resource, options));
                     writer.Write(runningContext.GetString(relational.GetRelationalOperator()));
-                    writer.Write(variable2.GetDisplayPlain(runningContext, resource));
+                    writer.Write(variable2.GetDisplayPlain(runningContext, resource, options));
                     return;
                 }
             }
 
-            writer.Write(flattenedExpression.Expression.Children[0].GetDisplayPlain(runningContext, resource));
+            writer.Write(flattenedExpression.Expression.Children[0].GetDisplayPlain(runningContext, resource, options));
         }
     }
 }

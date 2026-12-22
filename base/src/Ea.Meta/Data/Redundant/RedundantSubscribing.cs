@@ -31,8 +31,12 @@ namespace Ea.Data.Redundant
         /// <param name="bfield"></param>
         internal RedundantSubscribing(AbstractNativeBfield bfield)
         {
-            SiciteBfield = bfield.RedundantSiciteBfield;
-            DependentFields = bfield.GetRedundantSourceDependentFields();
+            CiteBfield = bfield.RedundantCiteBfield;
+
+            // 复制一份依赖位图，避免把后续合并结果写回元模型上缓存的 JoinEntityFieldBits
+            JoinEntityFieldBits sourceFields = bfield.GetRedundantSourceDependentFields();
+            DependentFields = new JoinEntityFieldBits(sourceFields.JoinSequence);
+            DependentFields.AddRange(sourceFields.Bits.GetFields());
             bfields.Add(bfield);
         }
 
@@ -42,14 +46,14 @@ namespace Ea.Data.Redundant
         /// <param name="bfield"></param>
         public void Add(AbstractNativeBfield bfield)
         {
-            DependentFields.Bits.Or(bfield.GetRedundantSourceDependentFields().Bits);
+            DependentFields.AddRange(bfield.GetRedundantSourceDependentFields().Bits.GetFields());
             bfields.Add(bfield);
         }
 
         /// <summary>
-        /// 引用业务元素
+        /// 冗余关联字段（引用单表或字典关联）
         /// </summary>
-        public AbstractSiciteBfield SiciteBfield
+        public AbstractCiteBfield CiteBfield
         {
             get;
         }

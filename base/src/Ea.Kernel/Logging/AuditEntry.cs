@@ -119,6 +119,24 @@ namespace Ea.Logging
         } = String.Empty;
 
         /// <summary>
+        /// 客体类型（Data/Session/Tool/Api/RoleRight/UserRole/Job 等）
+        /// </summary>
+        public string TargetType
+        {
+            get;
+            set;
+        } = String.Empty;
+
+        /// <summary>
+        /// 客体标识
+        /// </summary>
+        public string TargetId
+        {
+            get;
+            set;
+        } = String.Empty;
+
+        /// <summary>
         /// 创建一条数据变更审核记录
         /// </summary>
         /// <param name="dataKey"></param>
@@ -134,9 +152,11 @@ namespace Ea.Logging
                 Category = AuditCategory.Data,
                 Action = action,
                 Result = AuditResult.Success,
-                Client = AuditClient.Web,
+                Client = (LogContext.Current.UserKey ?? String.Empty).StartsWith("Job:", StringComparison.Ordinal) ? AuditClient.Job : AuditClient.Web,
                 EntitySn = dataKey.EntitySn,
                 DataId = dataKey.Id,
+                TargetType = "Data",
+                TargetId = dataKey.Id.IsEmpty ? String.Empty : dataKey.Id.ToString(),
                 DataStatus = dataStatus,
                 Quantity = quantity,
                 Detail = detail ?? String.Empty
@@ -154,7 +174,7 @@ namespace Ea.Logging
         /// <param name="durationMs"></param>
         /// <param name="detail"></param>
         /// <returns></returns>
-        public static AuditEntry ForEvent(AuditCategory category, AuditAction action, AuditResult result, AuditClient client, string clientKey, long durationMs, string detail)
+        public static AuditEntry ForEvent(AuditCategory category, AuditAction action, AuditResult result, AuditClient client, string clientKey, long durationMs, string detail, string targetType = null, string targetId = null)
         {
             return new AuditEntry()
             {
@@ -164,7 +184,9 @@ namespace Ea.Logging
                 Client = client,
                 ClientKey = clientKey ?? String.Empty,
                 DurationMs = durationMs,
-                Detail = detail ?? String.Empty
+                Detail = detail ?? String.Empty,
+                TargetType = targetType ?? String.Empty,
+                TargetId = targetId ?? String.Empty
             };
         }
     }

@@ -73,11 +73,34 @@ namespace Ea.SysTasking
         }
 
         /// <summary>
-        /// 预定义行为字段
+        /// 预定义行为字段（与任务类型二选一：有任务类型时按处理器执行，此字段可为空）
         /// </summary>
         [XmlIgnore]
-        [FieldBfieldDescription(IsEmptiable = false)]
+        [FieldBfieldDescription(IsEmptiable = true)]
         public PredefinedBehaviorBfield BehaviorBfield
+        {
+            get;
+            private set;
+        }
+
+        #endregion
+
+        #region 任务类型
+
+        /// <summary>
+        /// 任务类型字段
+        /// </summary>
+        public string TypeBfieldName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 任务类型字段（系统内部任务的处理器类型标识，与预定义行为二选一）
+        /// </summary>
+        [FieldBfieldDescription(IsEmptiable = true)]
+        public CombBfield TypeBfield
         {
             get;
             private set;

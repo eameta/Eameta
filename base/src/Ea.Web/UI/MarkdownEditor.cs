@@ -33,10 +33,44 @@ namespace Ea.Web.UI
     /// <summary>
     /// 
     /// </summary>
-    [Script.Script(AfterImports = new string[] { "~/editormd/editormd.min.js" })]
     public abstract class MarkdownEditor : AbstractHtmlElementControl, IControlHeight
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        /// <summary>
+        /// 最简模式顶菜单中切换按钮的标记
+        /// </summary>
+        private const string SWITCH_ATTRIBUTE = "data-ea-markdown-switch";
+
+        /// <summary>
+        /// 切换按钮文案
+        /// </summary>
+        private const string SWITCH_TEXT = "切换更多编辑格式";
+
+        /// <summary>
+        /// 默认编辑高度
+        /// </summary>
+        private const string DEFAULT_HEIGHT = "16rem";
+
+        /// <summary>
+        /// 按需加载脚本（最简模式下点击切换后才加载 editormd）
+        /// </summary>
+        private const string SCRIPT = "~/markdown/ea-markdown-editor.js";
+
+        /// <summary>
+        /// editormd 样式地址
+        /// </summary>
+        private const string EDITORMD_CSS = "/editormd/css/editormd.css";
+
+        /// <summary>
+        /// editormd 主脚本地址
+        /// </summary>
+        private const string EDITORMD_JS = "/editormd/editormd.min.js";
+
+        /// <summary>
+        /// editormd 依赖库目录
+        /// </summary>
+        private const string EDITORMD_LIB_PATH = "/editormd/lib/";
 
         /// <summary>
         /// 
@@ -94,6 +128,30 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
+        /// 是否使用最简模式：只显示 textarea 与“切换为高级模式”按钮，按下后才动态加载 Markdown 编辑器。
+        /// </summary>
+        protected virtual bool IsSimpleMode
+        {
+            get { return true; }
+        }
+
+        /// <summary>
+        /// 承载 textarea 的容器标识（editormd 在此初始化）
+        /// </summary>
+        private string EditorHolderId
+        {
+            get { return ClientId + "_editor"; }
+        }
+
+        /// <summary>
+        /// 最简模式顶菜单标识
+        /// </summary>
+        private string ToolbarId
+        {
+            get { return ClientId + "_toolbar"; }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public virtual string EntityName
@@ -118,18 +176,16 @@ namespace Ea.Web.UI
         {
             base.PreRender();
 
-            Script.RegisterExternalCssUrl(new SimpleUrlBuilder("/editormd/css/editormd.css").ToAbsoluteUrl(RunningContext, Request.PathBase));
-
             JsonObject options = new JsonObject()
                 .AddValue("width", "100%")
                 .AddValue("toolbarIcons", "simple")
-                .AddValue("path", new SimpleUrlBuilder("/editormd/lib/").ToAbsoluteUrl(RunningContext, Request.PathBase))
+                .AddValue("path", new SimpleUrlBuilder(EDITORMD_LIB_PATH).ToAbsoluteUrl(RunningContext, Request.PathBase))
                 .AddValue("flowChart", true)
                 .AddValue("tex", true)
                 .AddValue("sequenceDiagram", true);
             if (string.IsNullOrEmpty(Height))
             {
-                options.AddValue("height", "16rem");
+                options.AddValue("height", DEFAULT_HEIGHT);
             }
             else
             {
@@ -170,7 +226,18 @@ namespace Ea.Web.UI
                 options.AddValue("imageUpload", false);
             }
 
-            Script.RegisterAfterJs(new JavascriptBuilder("$(function(){let editor=editormd(").String(ClientId).Comma(options).Append(");").Append("});"), true);
+            Script.RegisterExternalJsUrl(Request.ResolveUrl(RunningContext, SCRIPT));
+
+            JsonObject initOptions = new JsonObject()
+                .AddValue("simpleMode", IsSimpleMode)
+                .AddValue("toolbarId", ToolbarId)
+                .AddValue("holderId", EditorHolderId)
+                .AddValue("cssUrl", new SimpleUrlBuilder(EDITORMD_CSS).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                .AddValue("jsUrl", new SimpleUrlBuilder(EDITORMD_JS).ToAbsoluteUrl(RunningContext, Request.PathBase))
+                .AddValue("switchText", SWITCH_TEXT)
+                .Add("editorOptions", options);
+
+            Script.RegisterAfterJs(new JavascriptBuilder("window.Ea&&Ea.UI&&Ea.UI.MarkdownEditor&&Ea.UI.MarkdownEditor.init(").Append(initOptions.ToJsonString()).Append(");"));
         }
 
         /// <summary>
@@ -203,13 +270,51 @@ namespace Ea.Web.UI
         /// <param name="writer"></param>
         protected override void RenderChildren(HtmlWriter writer)
         {
+            // 最简模式：顶部只放“切换为高级模式”按钮，按下后才加载 editormd
+            if (IsSimpleMode && !IsDesigningControl)
+            {
+                writer.AddAttribute(HtmlAttribute.Class, "d-flex justify-content-end");
+                writer.AddAttribute(HtmlAttribute.Id, ToolbarId);
+                writer.RenderBeginTag(HtmlTag.Div);
+
+                writer.AddAttribute(HtmlAttribute.Type, HtmlAttributeValue.BUTTON);
+                writer.AddAttribute(HtmlAttribute.Class, GetSwitchButtonCssClass());
+                writer.AddAttribute(SWITCH_ATTRIBUTE, null);
+                writer.RenderBeginTag(HtmlTag.Button);
+                HttpUtil.HtmlEncode(SWITCH_TEXT, writer);
+                writer.RenderEndTag();
+
+                writer.RenderEndTag();
+            }
+
+            // editormd 必须在包含 textarea 的容器上初始化
+            writer.AddAttribute(HtmlAttribute.Id, EditorHolderId);
+            writer.RenderBeginTag(HtmlTag.Div);
+
+            writer.AddAttribute(HtmlAttribute.Id, UniqueId);
             writer.AddAttribute(HtmlAttribute.Name, UniqueId);
+            writer.AddAttribute(HtmlAttribute.Class, "form-control");
+            if (IsSimpleMode)
+            {
+                writer.AddStyleAttribute(HtmlStyle.Height, string.IsNullOrEmpty(Height) ? DEFAULT_HEIGHT : $"{Height}px");
+            }
             writer.RenderBeginTag(HtmlTag.Textarea);
             if (!string.IsNullOrEmpty(InitialValue))
             {
                 HttpUtil.HtmlEncode(InitialValue, writer);
             }
             writer.RenderEndTag();
+
+            writer.RenderEndTag();
+        }
+
+        /// <summary>
+        /// 切换按钮的样式类
+        /// </summary>
+        /// <returns></returns>
+        private string GetSwitchButtonCssClass()
+        {
+            return CssName.ToString(RunningContext, BtnCssName.Btn, BtnCssName.BtnInline, TextCssName.Small);
         }
 
         /// <summary>
@@ -344,7 +449,7 @@ namespace Ea.Web.UI
                 Comb temporaryId = Comb.NewComb();
                 await file.SaveAsAsync(Kernel.TempDir.GetFilePath(temporaryId));
 
-                if (!fileBfield.CheckFileSize(RunningContext, file.ContentLength))
+                if (!fileBfield.CheckFileSize(RunningContext, file.FileName, file.ContentLength))
                 {
                     if (file.ContentLength == 0)
                     {
@@ -352,7 +457,7 @@ namespace Ea.Web.UI
                     }
                     else
                     {
-                        resultJson.AddValue("success", 0).AddValue("message", String.Format("文件大小不能大于{0}", Formatter.MemorySizeCompact(fileBfield.GetSupportFileMaxSize(RunningContext))));
+                        resultJson.AddValue("success", 0).AddValue("message", String.Format("文件大小不能大于{0}", Formatter.MemorySizeCompact(fileBfield.GetSupportFileMaxSize(RunningContext, file.FileName))));
                     }
                     return;
                 }

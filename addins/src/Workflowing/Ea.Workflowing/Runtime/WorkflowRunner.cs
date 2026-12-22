@@ -208,6 +208,9 @@ namespace Ea.Workflowing.Runtime
         {
             WorkflowInstance.OnStart();
 
+            // 发起流程：表单上的数据记录状态置为“审批中”
+            SetDataRecordStatus(runningContext, DataRecordStatus.InApproval);
+
             ExpressionContext expressionContext = WorkflowInstance.CreateExpressionContext(runningContext);
 
             // 执行开始动作集
@@ -303,6 +306,26 @@ namespace Ea.Workflowing.Runtime
         {
             WorkflowInstance.EvaluateStatus();
 
+            // 按流程实例状态回写表单上的数据记录状态（实例化预览时不写）
+            if (!isInstantiating)
+            {
+                switch (WorkflowInstance.Status)
+                {
+                    case WorkflowInstanceStatus.Agreed:
+                        SetDataRecordStatus(runningContext, DataRecordStatus.Approved);
+                        break;
+                    case WorkflowInstanceStatus.Refused:
+                        SetDataRecordStatus(runningContext, DataRecordStatus.Rejected);
+                        break;
+                    case WorkflowInstanceStatus.Returned:
+                        SetDataRecordStatus(runningContext, DataRecordStatus.Returned);
+                        break;
+                    case WorkflowInstanceStatus.Withdrawn:
+                        SetDataRecordStatus(runningContext, DataRecordStatus.Withdrawn);
+                        break;
+                }
+            }
+
             if (WorkflowInstance.Status == WorkflowInstanceStatus.Agreed)
             {
                 // 执行批准动作
@@ -331,11 +354,7 @@ namespace Ea.Workflowing.Runtime
             {
                 Workflow.AgreeActionSet.Execute(runningContext, expressionContext);
             }
-            else
-            {
-                // 默认的同意动作
-                SetResult(runningContext, WorkflowInstanceResult.Agree);
-            }
+            // 默认的同意动作：表单数据记录状态已在 EvaluateStatus 中统一写入
         }
 
         /// <summary>
@@ -354,11 +373,7 @@ namespace Ea.Workflowing.Runtime
             {
                 Workflow.RefuseActionSet.Execute(runningContext, expressionContext);
             }
-            else
-            {
-                // 默认的拒绝动作
-                SetResult(runningContext, WorkflowInstanceResult.Refuse);
-            }
+            // 默认的拒绝动作：表单数据记录状态已在 EvaluateStatus 中统一写入
         }
 
         /// <summary>
@@ -380,22 +395,40 @@ namespace Ea.Workflowing.Runtime
         }
 
         /// <summary>
-        /// 
+        /// 设置表单上的数据记录状态（没有 DataRecordStatus 字段时不写）
         /// </summary>
         /// <param name="runningContext"></param>
-        /// <param name="result"></param>
-        internal void SetResult(IRunningContext runningContext, WorkflowInstanceResult result)
+        /// <param name="status"></param>
+        internal void SetDataRecordStatus(IRunningContext runningContext, DataRecordStatus status)
         {
-            if (Workflow.StatusBfield == null)
+            if (Workflow.DataRecordStatusBfield == null)
             {
                 return;
             }
 
             ExecuteDataAction(runningContext, (rc, data) =>
             {
-                // 设置结果
-                data[Workflow.StatusBfield.EntityFieldName] = result;
+                data[Workflow.DataRecordStatusBfield.EntityFieldName] = status;
             });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="result"></param>
+        internal void SetResult(IRunningContext runningContext, WorkflowInstanceResult result)
+        {
+            // 统一走数据记录状态写入，不再直接写旧的流程结果字段
+            switch (result)
+            {
+                case WorkflowInstanceResult.Agree:
+                    SetDataRecordStatus(runningContext, DataRecordStatus.Approved);
+                    break;
+                case WorkflowInstanceResult.Refuse:
+                    SetDataRecordStatus(runningContext, DataRecordStatus.Rejected);
+                    break;
+            }
         }
 
         /// <summary>

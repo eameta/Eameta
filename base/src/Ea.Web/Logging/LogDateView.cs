@@ -24,6 +24,15 @@ namespace Ea.Web.Logging
         private readonly HtmlText text;
 
         /// <summary>
+        /// 是否按 UTC 显示（审核日志存 UTC ticks）
+        /// </summary>
+        public bool IsUtc
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public LogDateView()
@@ -38,7 +47,16 @@ namespace Ea.Web.Logging
         {
             base.PreRender();
             SimpleTableRow row = DataContext.Get<SimpleTableRow>();
-            text.Value = Formatter.DateTime(new DateTime(row.Get<long>(CommonPersistence.FIELD_DATE)));
+            DateTime date = new DateTime(row.Get<long>(CommonPersistence.FIELD_DATE));
+            if (IsUtc)
+            {
+                date = DateTime.SpecifyKind(date, DateTimeKind.Utc);
+                text.Value = Formatter.DateTime(date) + " UTC";
+            }
+            else
+            {
+                text.Value = Formatter.DateTime(date);
+            }
         }
     }
 }

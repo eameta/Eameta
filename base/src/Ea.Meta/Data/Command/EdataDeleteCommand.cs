@@ -11,10 +11,12 @@
 
 using System;
 using System.Data;
+using Ea.Data.Checking;
 using Ea.Data.Citing;
 using Ea.Data.Island;
 using Ea.Data.Triggering;
 using Ea.Data.Validating;
+using Ea.Properties;
 
 namespace Ea.Data.Command
 {
@@ -24,6 +26,15 @@ namespace Ea.Data.Command
     public sealed class EdataDeleteCommand: AbstractEdataCommand
     {
         private bool saved;
+        private int rowsAffected;
+
+        /// <summary>
+        /// 删除影响记录数
+        /// </summary>
+        public int RowsAffected
+        {
+            get { return rowsAffected; }
+        }
 
         /// <summary>
         /// 
@@ -72,7 +83,15 @@ namespace Ea.Data.Command
                 // 再次进行删除检测
                 cdm.OnDeleting(dao, data);
 
-                dao.Save(data);
+                // 记录删除影响记录数，并按数据检查要求决定是否校验；
+                // 同时把来源修改检查字段集作为删除时的旧值比较条件，防止并发修改后仍按旧值退账。
+                var checkVersionFieldNames = RunningContext.Service<IDataCheckRequirementService>().GetCheckVersionFieldNames(entityName);
+                rowsAffected = dao.Save(data, checkVersionFieldNames.Count == 0 ? null : checkVersionFieldNames);
+                if (RunningContext.Service<IDataCheckRequirementService>().IsDeleteRowsCheckRequired(entityName)
+                    && rowsAffected != 1)
+                {
+                    throw new ValidatingException(Formatter.String(Resources.Ex_Ea_Data_Command_EdataDeleteCommand_Conflict, entityName, DataKey.Id));
+                }
             }
             finally
             {
@@ -105,8 +124,8 @@ namespace Ea.Data.Command
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="dataKey"></param>
-        /// <returns></returns>
-        public static void Execute(IRunningContext runningContext, DataKey dataKey)
+        /// <returns>影响记录数</returns>
+        public static int Execute(IRunningContext runningContext, DataKey dataKey)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
@@ -116,8 +135,11 @@ namespace Ea.Data.Command
                 if (dataIslandBatcher.GetInquiry().TryGet(runningContext, dataKey, true, out Edata data))
                 {
                     dataIslandBatcher.Delete(dataKey, data.ToKeyValuePairs());
-                    runningContext.Execute(new EdataDeleteCommand(dataKey));
+                    EdataDeleteCommand command = new EdataDeleteCommand(dataKey);
+                    runningContext.Execute(command);
+                    return command.RowsAffected;
                 }
+                return 0;
             }
             else
             {
@@ -126,8 +148,11 @@ namespace Ea.Data.Command
                     if (dataIslandBatcher.GetInquiry().TryGet(runningContext, dataKey, true, out Edata data))
                     {
                         dataIslandBatcher.Delete(dataKey, data.ToKeyValuePairs());
-                        runningContext.Execute(new EdataDeleteCommand(dataKey));
+                        EdataDeleteCommand command = new EdataDeleteCommand(dataKey);
+                        runningContext.Execute(command);
+                        return command.RowsAffected;
                     }
+                    return 0;
                 }
             }
         }

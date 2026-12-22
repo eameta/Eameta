@@ -43,7 +43,7 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        private TableColumn Column
+        internal TableColumn Column
         {
             get { return (TableColumn)Parent; }
         }

@@ -19,7 +19,7 @@ namespace Ea.Web.Expressive.Patterned
     /// <summary>
     /// 
     /// </summary>
-    sealed class Int32BfieldExpressionShortcutSelect : AbstractInt32BfieldExpressionShortcutSelect<AbstractInt32Bfield>
+    sealed class Int32BfieldExpressionShortcutSelect : AbstractInt32BfieldExpressionShortcutSelect<Int32Bfield>
     {
     }
 }

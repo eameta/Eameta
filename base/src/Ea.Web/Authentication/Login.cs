@@ -67,7 +67,8 @@ namespace Ea.Web.Authentication
                     Ea.Log.GetLogger(typeof(Login)).Audit(Ea.Logging.AuditEntry.ForEvent(
                         Ea.Logging.AuditCategory.Login, Ea.Logging.AuditAction.Login, Ea.Logging.AuditResult.Failure,
                         Ea.Logging.AuditClient.Web, string.Empty, 0,
-                        $"LoginableId={authenticatingResult.LoginableId}; Reason={authenticatingResult.Reason}; ClientKey={authenticatingResult.ClientKey}"));
+                        $"LoginableId={authenticatingResult.LoginableId}; Reason={authenticatingResult.Reason}; ClientKey={authenticatingResult.ClientKey}",
+                        "Session", authenticatingResult.LoginableId.ToString()));
                 }
                 catch
                 {

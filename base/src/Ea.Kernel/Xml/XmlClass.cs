@@ -165,7 +165,7 @@ namespace Ea.Xml
                         if (attrs.Length == 1 && !firstAttr.Inherit)
                         {
                             // 仅有唯一成员类型
-                            propertyList.Add(new XmlEnumerableProperty(this, propertyInfo, firstAttr.Type, ignoreDynamicPredict));
+                            propertyList.Add(new XmlEnumerableProperty(this, propertyInfo, firstAttr.Type, ignoreDynamicPredict, false));
                         }
                         else
                         {
@@ -192,7 +192,7 @@ namespace Ea.Xml
                         if (propertyType.IsGenericType && propertyType.GetGenericTypeDefinition() == typeof(List<>))
                         {
                             Type memberType = propertyType.GetGenericArguments()[0];
-                            propertyList.Add(new XmlEnumerableProperty(this, propertyInfo, memberType, null));
+                            propertyList.Add(new XmlEnumerableProperty(this, propertyInfo, memberType, null, true));
                         }
                     }
                 }

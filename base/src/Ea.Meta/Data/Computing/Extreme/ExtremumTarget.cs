@@ -96,7 +96,7 @@ namespace Ea.Data.Computing.Extreme
                 }
                 catch (Exception ex)
                 {
-                    throw new EaException(String.Format("调用极值计算模型“{0}”定位目标数据时发生异常。", computing.GetDesigningDisplayName(runningContext)), ex);
+                    throw new EaException(String.Format("调用极值联动模型“{0}”定位目标数据时发生异常。", computing.GetDesigningDisplayName(runningContext)), ex);
                 }
             }
         }

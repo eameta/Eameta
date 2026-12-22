@@ -51,6 +51,24 @@ namespace Ea.Web.UI.Presentation
         }
 
         /// <summary>
+        /// 递归去掉指定控件及其下级的动态布局标记
+        /// </summary>
+        /// <param name="control"></param>
+        internal static void ClearRecursive(Control control)
+        {
+            if (control.HasDynamicPresence)
+            {
+                // 动态下面可能还有动态，所以需要继续递归
+                control.SetDynamicPresence(Comb.Empty);
+            }
+
+            foreach (Control child in control.Controls)
+            {
+                ClearRecursive(child);
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>

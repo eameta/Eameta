@@ -28,10 +28,22 @@ namespace Ea.Data.Caching
         /// <param name="value"></param>
         public void Set(ITransaction transaction, DataKey key, string value)
         {
+            Set(transaction, key, value, null);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="transaction"></param>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        /// <param name="readEpoch">读取时记录的清理纪元；为 null 表示不做校验</param>
+        public void Set(ITransaction transaction, DataKey key, string value, long? readEpoch)
+        {
             List<string> tags = new List<string>();
             tags.Add(DataCache.BuildTagByDataKey(key));
             tags.Add(DataCache.BuildTagByEntity(key.EntitySn, DataCacheEntityTagType.Special));
-            SetImpl(transaction, key, value, tags);
+            SetImpl(transaction, key, value, tags, readEpoch, Owner.CacheExpiration);
         }
 
         /// <summary>

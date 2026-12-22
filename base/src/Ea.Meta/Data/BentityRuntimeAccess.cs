@@ -10,6 +10,8 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Acting;
+using Ea.Authorization;
+using Ea.Authorization.Field;
 using Ea.Expressive;
 using System;
 using System.Collections.Generic;
@@ -30,6 +32,8 @@ namespace Ea.Data
     {
         private readonly JoinBentity readables;
         private readonly JoinBentity writables;
+        private readonly IRunningContext runningContext;
+        private readonly BfieldRightUsage usage;
 
         private readonly Dictionary<string, BfieldRuntimeAccess> bfields = new Dictionary<string, BfieldRuntimeAccess>();
         private readonly Dictionary<string, BentityRuntimeAccess> joinCache = new Dictionary<string, BentityRuntimeAccess>();
@@ -38,10 +42,33 @@ namespace Ea.Data
         /// 
         /// </summary>
         /// <param name="readables"></param>
+        /// <param name="writables"></param>
         public BentityRuntimeAccess(JoinBentity readables, JoinBentity writables)
+            : this(readables, writables, null, BfieldRightUsage.Query)
+        {
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="readables"></param>
+        /// <param name="writables"></param>
+        /// <param name="runningContext">用于计算字段授权；为空时不启用字段授权</param>
+        /// <param name="usage">字段授权的使用场景</param>
+        public BentityRuntimeAccess(JoinBentity readables, JoinBentity writables, IRunningContext runningContext, BfieldRightUsage usage)
         {
             this.readables = readables;
             this.writables = writables;
+            this.runningContext = runningContext;
+            this.usage = usage;
+        }
+
+        /// <summary>
+        /// 字段授权的使用场景
+        /// </summary>
+        public BfieldRightUsage Usage
+        {
+            get { return usage; }
         }
 
         /// <summary>
@@ -67,7 +94,7 @@ namespace Ea.Data
             BentityRuntimeAccess joinBra;
             if (!joinCache.TryGetValue(joinPrefix, out joinBra))
             {
-                joinCache.Add(joinPrefix, joinBra = new BentityRuntimeAccess(readables.Joins.Get(joinPrefix), writables?.Joins.Get(joinPrefix)));
+                joinCache.Add(joinPrefix, joinBra = new BentityRuntimeAccess(readables.Joins.Get(joinPrefix), writables?.Joins.Get(joinPrefix), runningContext, usage));
             }
             return joinBra;
         }
@@ -102,10 +129,79 @@ namespace Ea.Data
                                 || bfield.HasEditingDynamicCondition();
                         }
                     }
+
+                    if (runningContext != null)
+                    {
+                        // 合入字段授权（字段授权只会收紧访问范围）
+                        BfieldPurviewTypes purviewTypes = readables.Bentity.Fields.Get(bfieldName).GetPurviewTypes(runningContext);
+                        access = ApplyPurview(purviewTypes, access, out bool writableAllowed);
+                        isDynamic = isDynamic && writableAllowed && access != BfieldAccess.None;
+                    }
                 }
                 bfields.Add(bfieldName, bfieldRuntimeAccess = new BfieldRuntimeAccess(access, isDynamic));
             }
             return bfieldRuntimeAccess;
+        }
+
+        /// <summary>
+        /// 把字段权限合入运行时访问性
+        /// </summary>
+        /// <param name="purviewTypes"></param>
+        /// <param name="access"></param>
+        /// <param name="writableAllowed">授权是否允许该场景下写入</param>
+        /// <returns></returns>
+        private BfieldAccess ApplyPurview(BfieldPurviewTypes purviewTypes, BfieldAccess access, out bool writableAllowed)
+        {
+            return ApplyPurview(purviewTypes, access, usage, out writableAllowed);
+        }
+
+        /// <summary>
+        /// 把字段权限合入运行时访问性
+        /// </summary>
+        /// <param name="purviewTypes"></param>
+        /// <param name="access"></param>
+        /// <param name="usage"></param>
+        /// <param name="writableAllowed">授权是否允许该场景下写入</param>
+        /// <returns></returns>
+        internal static BfieldAccess ApplyPurview(BfieldPurviewTypes purviewTypes, BfieldAccess access, BfieldRightUsage usage, out bool writableAllowed)
+        {
+            bool readable = (purviewTypes & BfieldPurviewTypes.Read) > 0;
+            bool addable = (purviewTypes & BfieldPurviewTypes.Add) > 0;
+            bool modifiable = (purviewTypes & BfieldPurviewTypes.Modify) > 0;
+
+            writableAllowed = true;
+            switch (usage)
+            {
+                case BfieldRightUsage.Add:
+                    // 可见 = 查询位或新增位；可写 = 新增位
+                    if (!readable && !addable)
+                    {
+                        return BfieldAccess.None;
+                    }
+                    writableAllowed = addable;
+                    if (!addable)
+                    {
+                        access &= ~BfieldAccess.Writable;
+                    }
+                    return access;
+
+                case BfieldRightUsage.Modify:
+                    // 可见 = 查询位或修改位；可写 = 修改位
+                    if (!readable && !modifiable)
+                    {
+                        return BfieldAccess.None;
+                    }
+                    writableAllowed = modifiable;
+                    if (!modifiable)
+                    {
+                        access &= ~BfieldAccess.Writable;
+                    }
+                    return access;
+
+                default:
+                    // 查询场景只控制读取
+                    return readable ? access : BfieldAccess.None;
+            }
         }
 
         /// <summary>
@@ -124,7 +220,15 @@ namespace Ea.Data
             }
 
             Bfield bfield = readables.Bentity.Fields.Get(bfieldName);
-            return bfield.EvaluateAccess(runningContext, data);
+            BfieldRuntimeAccess evaluated = bfield.EvaluateAccess(runningContext, data);
+
+            // 动态求值不能突破静态的字段授权，读写权限取交集
+            BfieldAccess merged = bfieldRuntimeAccess.Current & evaluated.Current;
+            if (merged == BfieldAccess.None)
+            {
+                return BfieldRuntimeAccess.None;
+            }
+            return new BfieldRuntimeAccess(merged, true);
         }
 
         #region 简单创建 - 用于非操作场景
@@ -139,7 +243,7 @@ namespace Ea.Data
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(bentity), bentity);
-            return new BentityRuntimeAccess(JoinBentity.CreateAll(runningContext, bentity), JoinBentity.CreateAll(runningContext, bentity));
+            return new BentityRuntimeAccess(JoinBentity.CreateAll(runningContext, bentity), JoinBentity.CreateAll(runningContext, bentity), runningContext, BfieldRightUsage.Query);
         }
 
         #endregion

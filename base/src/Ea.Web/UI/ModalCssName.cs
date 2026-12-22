@@ -82,6 +82,71 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Div)]
         [EnumCssName(EnumCssType.Meta, "038fb169c0437549b6881a89f2ed0f07", FixedName = "ea-modal-confirm")]
-        ModalConfirm
+        ModalConfirm,
+        /// <summary>
+        /// 模态框背景遮罩
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-backdrop")]
+        ModalBackdrop,
+        /// <summary>
+        /// 对话框居中
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-dialog-centered")]
+        ModalDialogCentered,
+        /// <summary>
+        /// 对话框可滚动
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-dialog-scrollable")]
+        ModalDialogScrollable,
+        /// <summary>
+        /// 全屏模态框
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-fullscreen")]
+        ModalFullscreen,
+        /// <summary>
+        /// 全屏模态框（lg 及以下）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-fullscreen-lg-down")]
+        ModalFullscreenLgDown,
+        /// <summary>
+        /// 全屏模态框（md 及以下）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-fullscreen-md-down")]
+        ModalFullscreenMdDown,
+        /// <summary>
+        /// 全屏模态框（sm 及以下）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-fullscreen-sm-down")]
+        ModalFullscreenSmDown,
+        /// <summary>
+        /// 全屏模态框（xl 及以下）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-fullscreen-xl-down")]
+        ModalFullscreenXlDown,
+        /// <summary>
+        /// 全屏模态框（xxl 及以下）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-fullscreen-xxl-down")]
+        ModalFullscreenXxlDown,
+        /// <summary>
+        /// 模态框（大）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-lg")]
+        ModalLg,
+        /// <summary>
+        /// 模态框（小）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-sm")]
+        ModalSm,
+        /// <summary>
+        /// 模态框静态背景
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-static")]
+        ModalStatic,
+        /// <summary>
+        /// 模态框（超大）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "modal-xl")]
+        ModalXl
     }
 }

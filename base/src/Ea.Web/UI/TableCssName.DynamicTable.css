@@ -4,13 +4,13 @@
         white-space: nowrap;
         text-overflow: ellipsis;
         border: 0;
-        border-bottom: 1px solid #dee2e6;
+        border-bottom: 1px solid var(--ea-border);
         padding: 0.5rem;
     }
 
     .$ > thead > tr > td {
         text-align: left;
-        color: #666;
+        color: var(--ea-text-secondary);
     }
 
         .$ > tbody > tr > td {
@@ -20,12 +20,12 @@
 
     .$ > tfoot > tr > td {
         border:0;
-        border-top: 1px solid #dee2e6;
+        border-top: 1px solid var(--ea-border);
     }
 
     .$ .form-control:focus {
         box-shadow: none;
-        background-color:#ffe;
+        background-color: var(--ea-input-focus-bg);
     }
 
     .$ td.row-number-column {
@@ -48,11 +48,11 @@
         .$ td.operation-column button {
             background-color: transparent;
             border: 0;
-            color: #999;
+            color: var(--ea-text-subtle);
         }
             .$ td.operation-column button.add:hover {
-                color: #007bff;
+                color: var(--bs-primary);
             }
             .$ td.operation-column button.delete:hover {
-                color: #dc3545;
+                color: var(--bs-danger);
             }

@@ -132,8 +132,8 @@
   <data name="Type_Ea_Workflowing_Web_CreateWorkflowInstance" xml:space="preserve">
     <value>发起流程</value>
   </data>
-  <data name="Type_Ea_Workflowing_Web_CreateWorkflowInstanceHyperlink" xml:space="preserve">
-    <value>发起流程实例链接</value>
+  <data name="Type_Ea_Workflowing_Web_WorkflowDataHyperlink" xml:space="preserve">
+    <value>流程数据链接</value>
   </data>
   <data name="Type_Ea_Workflowing_Web_CreateWorkflowInstancePresenceProvider" xml:space="preserve">
     <value>发起流程布局</value>

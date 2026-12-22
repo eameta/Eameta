@@ -26,8 +26,9 @@ namespace Ea.Data.Command
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="data"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合（仅修改时生效）</param>
         /// <returns></returns>
-        public static void Execute(IRunningContext runningContext, Edata data)
+        public static void Execute(IRunningContext runningContext, Edata data, IEnumerable<string> checkVersionFieldNames = null)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(data), data);
@@ -39,7 +40,7 @@ namespace Ea.Data.Command
                     break;
 
                 case DataStatus.Existing:
-                    EdataModifyCommand.Execute(runningContext, data);
+                    EdataModifyCommand.Execute(runningContext, data, checkVersionFieldNames);
                     break;
 
                 case DataStatus.Deleting:

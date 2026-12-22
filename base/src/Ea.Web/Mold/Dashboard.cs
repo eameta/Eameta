@@ -171,7 +171,7 @@ namespace Ea.Web.Mold
             {
                 PresenceDesignerScreenInfo pdsi = DataResource.Items.Get<PresenceDesignerScreenInfo>(string.Empty).GetSpec<PresenceDesignerScreenInfo>();                
                 JavascriptBuilder js = new JavascriptBuilder("$(function(){Ea.Design.Presence.Dashboard(")
-                    .Append(pdsi.ClientId)
+                    .String(pdsi.ClientId)
                     .Append(");});");
                 writer.RenderInbuiltScript(js.ToString());
             }

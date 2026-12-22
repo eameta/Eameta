@@ -105,7 +105,7 @@ namespace Ea.Data.Filling
         /// <returns></returns>
         protected override string InnerGetDesigningDisplayName(IRunningContext runningContext)
         {
-            string edt = Expression?.GetDisplayPlain(runningContext, ExpressionResource);
+            string edt = Expression?.GetDisplayPlain(runningContext, ExpressionResource, TargetBfield as AbstractNativeBfield);
             if (string.IsNullOrEmpty(ModelComment))
             {
                 return $"{edt} → {TargetBfield.DisplayName.Get(runningContext)}";

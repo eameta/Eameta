@@ -57,6 +57,21 @@ namespace Ea
         private IDisposable metaWriteHandle;
 
         /// <summary>
+        /// 当前暂存目标事务标识（为空表示写正式区）
+        /// </summary>
+        private Comb stagingTransactionId;
+
+        /// <summary>
+        /// 暂存作用域内待重启的服务类型（为空表示不延迟重启）
+        /// </summary>
+        private HashSet<Type> stagingServiceTypes;
+
+        /// <summary>
+        /// 暂存作用域是否延迟重启
+        /// </summary>
+        private bool stagingRestartDeferred;
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="kernel"></param>
@@ -361,6 +376,152 @@ namespace Ea
         }
 
         #endregion
+
+        /// <summary>
+        /// 当前暂存目标事务标识（为空表示写正式区）
+        /// </summary>
+        public Comb StagingTransactionId
+        {
+            get { return stagingTransactionId; }
+        }
+
+        /// <summary>
+        /// 是否处于延迟重启的暂存作用域
+        /// </summary>
+        internal bool IsStagingRestartDeferred
+        {
+            get { return stagingRestartDeferred; }
+        }
+
+        /// <summary>
+        /// 进入暂存作用域（返回的对象释放时恢复原有暂存目标）
+        /// </summary>
+        /// <param name="transactionId">暂存目标事务标识</param>
+        /// <param name="deferRestart">是否延迟到作用域结束时统一重启相关服务</param>
+        /// <returns>作用域</returns>
+        internal IDisposable EnterStaging(Comb transactionId, bool deferRestart = true)
+        {
+            Comb previousTransactionId = stagingTransactionId;
+            HashSet<Type> previousServiceTypes = stagingServiceTypes;
+            bool previousDeferred = stagingRestartDeferred;
+
+            stagingTransactionId = transactionId;
+            stagingServiceTypes = deferRestart ? new HashSet<Type>() : null;
+            stagingRestartDeferred = deferRestart;
+            return new StagingScope(this, previousTransactionId, previousServiceTypes, previousDeferred);
+        }
+
+        /// <summary>
+        /// 登记暂存作用域内受影响的服务类型
+        /// </summary>
+        /// <param name="serviceType">服务类型</param>
+        internal void AddStagingServiceType(Type serviceType)
+        {
+            if (serviceType == null || stagingServiceTypes == null)
+            {
+                return;
+            }
+            stagingServiceTypes.Add(serviceType);
+        }
+
+        /// <summary>
+        /// 按元数据路径登记暂存作用域内受影响的服务类型
+        /// </summary>
+        /// <param name="metaPath">元数据路径</param>
+        internal void AddStagingServiceTypeByPath(string metaPath)
+        {
+            if (String.IsNullOrEmpty(metaPath) || stagingServiceTypes == null)
+            {
+                return;
+            }
+
+            IPrimaryMetaModelProvider provider;
+            if (MetaModelManager.GetInstance(kernel).TryGetProvider(metaPath, out provider) && provider.ServiceType != null)
+            {
+                stagingServiceTypes.Add(provider.ServiceType);
+            }
+        }
+
+        /// <summary>
+        /// 退出暂存作用域，恢复原有暂存目标，并在最外层统一重启受影响的服务
+        /// </summary>
+        /// <param name="previousTransactionId">进入前的暂存事务标识</param>
+        /// <param name="previousServiceTypes">进入前的服务类型集合</param>
+        /// <param name="previousDeferred">进入前的是否延迟重启</param>
+        private void ExitStaging(Comb previousTransactionId, HashSet<Type> previousServiceTypes, bool previousDeferred)
+        {
+            HashSet<Type> currentServiceTypes = stagingServiceTypes;
+            stagingTransactionId = previousTransactionId;
+            stagingServiceTypes = previousServiceTypes;
+            stagingRestartDeferred = previousDeferred;
+
+            if (currentServiceTypes == null || currentServiceTypes.Count == 0)
+            {
+                return;
+            }
+
+            if (previousServiceTypes != null)
+            {
+                // 嵌套作用域：合并到外层，由最外层统一重启
+                previousServiceTypes.UnionWith(currentServiceTypes);
+                return;
+            }
+
+            // 最外层：统一重启一次
+            Kernel.Services.Restart(this, currentServiceTypes);
+        }
+
+        /// <summary>
+        /// 取运行上下文的内部实例（包装器时取被包装的实例）
+        /// </summary>
+        /// <param name="runningContext">运行上下文</param>
+        /// <returns>内部实例；无法取到时返回 null</returns>
+        internal static RunningContext UnwrapRunningContext(IRunningContext runningContext)
+        {
+            if (runningContext == null)
+            {
+                return null;
+            }
+
+            RunningContext context = runningContext as RunningContext;
+            if (context != null)
+            {
+                return context;
+            }
+
+            RunningContextTransactionWrapper wrapper = runningContext as RunningContextTransactionWrapper;
+            return wrapper == null ? null : wrapper.Inner;
+        }
+
+        /// <summary>
+        /// 暂存作用域
+        /// </summary>
+        private sealed class StagingScope : IDisposable
+        {
+            private readonly RunningContext context;
+            private readonly Comb previousTransactionId;
+            private readonly HashSet<Type> previousServiceTypes;
+            private readonly bool previousDeferred;
+            private bool disposed;
+
+            internal StagingScope(RunningContext context, Comb previousTransactionId, HashSet<Type> previousServiceTypes, bool previousDeferred)
+            {
+                this.context = context;
+                this.previousTransactionId = previousTransactionId;
+                this.previousServiceTypes = previousServiceTypes;
+                this.previousDeferred = previousDeferred;
+            }
+
+            public void Dispose()
+            {
+                if (disposed)
+                {
+                    return;
+                }
+                disposed = true;
+                context.ExitStaging(previousTransactionId, previousServiceTypes, previousDeferred);
+            }
+        }
 
         #region 事务类
 
@@ -944,9 +1105,17 @@ namespace Ea
         /// <summary>
         /// 事务处理器封装
         /// </summary>
-        private sealed class RunningContextTransactionWrapper : ITransactionalRunningContext
+        internal sealed class RunningContextTransactionWrapper : ITransactionalRunningContext
         {
             private readonly RunningContext runningContext;
+
+            /// <summary>
+            /// 被包装的运行上下文
+            /// </summary>
+            internal RunningContext Inner
+            {
+                get { return runningContext; }
+            }
             private readonly string comment;
             private bool committed;
             /// <summary>
@@ -1077,6 +1246,11 @@ namespace Ea
             /// <summary>
             /// 
             /// </summary>
+            Comb IRunningContext.StagingTransactionId
+            {
+                get { return runningContext.StagingTransactionId; }
+            }
+
             bool IRunningContext.IsInTransaction
             {
                 get => true;

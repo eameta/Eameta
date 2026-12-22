@@ -14,6 +14,7 @@ using Ea.Net;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -64,9 +65,18 @@ namespace Ea
         private string internetUrl;
         private int pagingSize = PAGING_SIZE_DEFAULT;
 
+        private int fileMaxSizeK = FILE_MAX_SIZE_K;
+        private int imageMaxSizeK = IMAGE_MAX_SIZE_K;
+        private int videoMaxSizeK = VIDEO_MAX_SIZE_K;
+        private string fileTypesText = FILE_TYPES;
+        private string imageTypesText = IMAGE_TYPES;
+        private string videoTypesText = VIDEO_TYPES;
+
         private IList<string> fileTypes;
         private IList<string> imageTypes;
         private IList<string> videoTypes;
+
+        private static readonly IList<string> EmptyExtensions = new List<string>().AsReadOnly();
 
         #region 互联网地址
 
@@ -155,9 +165,9 @@ namespace Ea
         [XmlIgnoreValue(FILE_MAX_SIZE_K)]
         public int FileMaxSizeK
         {
-            get;
-            set;
-        } = FILE_MAX_SIZE_K;
+            get => fileMaxSizeK;
+            set => fileMaxSizeK = value > 0 ? value : FILE_MAX_SIZE_K;
+        }
 
         /// <summary>
         /// 
@@ -169,14 +179,135 @@ namespace Ea
         }
 
         /// <summary>
+        /// 获取指定文件的大小上限（图片/视频走各自开关，其余走默认值）
+        /// </summary>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public long GetFileMaxSize(string fileName)
+        {
+            return GetMaxSize(GetFileKind(fileName));
+        }
+
+        /// <summary>
+        /// 获取指定类型文件的大小上限
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public long GetMaxSize(FileKind kind)
+        {
+            switch (kind)
+            {
+                case FileKind.Image:
+                    return GetImageMaxSize();
+                case FileKind.Video:
+                    return GetVideoMaxSize();
+                default:
+                    return GetFileMaxSize();
+            }
+        }
+
+        /// <summary>
+        /// 获取指定文件的类型分类
+        /// </summary>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public FileKind GetFileKind(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName))
+            {
+                return FileKind.Default;
+            }
+
+            string extension = NormalizeExtension(Path.GetExtension(fileName));
+            if (string.IsNullOrEmpty(extension))
+            {
+                return FileKind.Default;
+            }
+
+            if (ContainsExtension(GetImageTypes(), extension))
+            {
+                return FileKind.Image;
+            }
+
+            if (ContainsExtension(GetVideoTypes(), extension))
+            {
+                return FileKind.Video;
+            }
+
+            return FileKind.Default;
+        }
+
+        /// <summary>
+        /// 归一化扩展名（去空白、转小写、补前导句点）
+        /// </summary>
+        /// <param name="extension"></param>
+        /// <returns></returns>
+        private static string NormalizeExtension(string extension)
+        {
+            if (string.IsNullOrWhiteSpace(extension))
+            {
+                return null;
+            }
+
+            extension = extension.Trim().ToLowerInvariant();
+            if (!extension.StartsWith("."))
+            {
+                extension = "." + extension;
+            }
+            return extension;
+        }
+
+        /// <summary>
+        /// 判断归一化后的扩展名是否在类型列表中
+        /// </summary>
+        /// <param name="extensions"></param>
+        /// <param name="normalizedExtension"></param>
+        /// <returns></returns>
+        private static bool ContainsExtension(IEnumerable<string> extensions, string normalizedExtension)
+        {
+            foreach (string extension in extensions)
+            {
+                if (string.Equals(NormalizeExtension(extension), normalizedExtension, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 解析并归一化扩展名列表
+        /// </summary>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        private static IList<string> BuildExtensions(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return EmptyExtensions;
+            }
+
+            List<string> extensions = new List<string>();
+            foreach (string part in text.Split(','))
+            {
+                string extension = NormalizeExtension(part);
+                if (!string.IsNullOrEmpty(extension) && !extensions.Contains(extension))
+                {
+                    extensions.Add(extension);
+                }
+            }
+            return extensions.AsReadOnly();
+        }
+
+        /// <summary>
         /// 图片大小限制
         /// </summary>
         [XmlIgnoreValue(IMAGE_MAX_SIZE_K)]
         public int ImageMaxSizeK
         {
-            get;
-            set;
-        } = IMAGE_MAX_SIZE_K;
+            get => imageMaxSizeK;
+            set => imageMaxSizeK = value > 0 ? value : IMAGE_MAX_SIZE_K;
+        }
 
         /// <summary>
         /// 
@@ -193,9 +324,9 @@ namespace Ea
         [XmlIgnoreValue(VIDEO_MAX_SIZE_K)]
         public int VideoMaxSizeK
         {
-            get;
-            set;
-        } = VIDEO_MAX_SIZE_K;
+            get => videoMaxSizeK;
+            set => videoMaxSizeK = value > 0 ? value : VIDEO_MAX_SIZE_K;
+        }
 
         /// <summary>
         /// 
@@ -212,9 +343,13 @@ namespace Ea
         [XmlIgnoreValue(FILE_TYPES)]
         public string FileTypes
         {
-            get;
-            set;
-        } = FILE_TYPES;
+            get => fileTypesText;
+            set
+            {
+                fileTypesText = value;
+                fileTypes = null;
+            }
+        }
 
         /// <summary>
         /// 
@@ -222,7 +357,7 @@ namespace Ea
         /// <returns></returns>
         public IEnumerable<string> GetFileTypes()
         {
-            return fileTypes ??= new List<string>(string.IsNullOrEmpty(FileTypes)? new string[0] : FileTypes.Split(',')).AsReadOnly();
+            return fileTypes ??= BuildExtensions(FileTypes);
         }
 
         /// <summary>
@@ -231,9 +366,13 @@ namespace Ea
         [XmlIgnoreValue(IMAGE_TYPES)]
         public string ImageTypes
         {
-            get;
-            set;
-        } = IMAGE_TYPES;
+            get => imageTypesText;
+            set
+            {
+                imageTypesText = value;
+                imageTypes = null;
+            }
+        }
 
         /// <summary>
         /// 
@@ -241,7 +380,7 @@ namespace Ea
         /// <returns></returns>
         public IEnumerable<string> GetImageTypes()
         {
-            return imageTypes ??= new List<string>(string.IsNullOrEmpty(ImageTypes) ? new string[0] : ImageTypes.Split(',')).AsReadOnly();
+            return imageTypes ??= BuildExtensions(ImageTypes);
         }
 
         /// <summary>
@@ -250,9 +389,13 @@ namespace Ea
         [XmlIgnoreValue(VIDEO_TYPES)]
         public string VideoTypes
         {
-            get;
-            set;
-        } = VIDEO_TYPES;
+            get => videoTypesText;
+            set
+            {
+                videoTypesText = value;
+                videoTypes = null;
+            }
+        }
 
         /// <summary>
         /// 
@@ -260,7 +403,7 @@ namespace Ea
         /// <returns></returns>
         public IEnumerable<string> GetVideoTypes()
         {
-            return videoTypes ??= new List<string>(string.IsNullOrEmpty(VideoTypes) ? new string[0] : VideoTypes.Split(',')).AsReadOnly();
+            return videoTypes ??= BuildExtensions(VideoTypes);
         }
 
         #endregion

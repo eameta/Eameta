@@ -231,6 +231,30 @@
   <data name="Ex_Ea_Data_EntityItem_NameEmpty" xml:space="preserve">
     <value>The data format of the {0} entity item is invalid; the entity item name cannot be empty.</value>
   </data>
+  <data name="Ex_Ea_Data_EntityTree_BatchCycle" xml:space="preserve">
+    <value>Tree data {0} contains a circular reference and cannot be batch added.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_FilterMismatch" xml:space="preserve">
+    <value>The filter value of the tree data is inconsistent with that of its parent.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_InfiniteLoop" xml:space="preserve">
+    <value>Data exception: an infinite loop was detected while processing data {0}.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_LevelExceeded" xml:space="preserve">
+    <value>The tree data level exceeds the upper limit {0}.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_ParentIsDescendant" xml:space="preserve">
+    <value>Tree data cannot be attached to one of its own descendants.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_ParentIsSelf" xml:space="preserve">
+    <value>The parent of tree data cannot be itself.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_ParentNotFound" xml:space="preserve">
+    <value>The parent of the tree data does not exist. Please save the parent data first.</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_SpreadCycle" xml:space="preserve">
+    <value>Tree data {0} contains a circular reference; writing spread data is refused.</value>
+  </data>
   <data name="Ex_Ea_Data_Entity_FailOnInitializing" xml:space="preserve">
     <value>An error occurred while initializing entity table &quot;{0}&quot;.</value>
   </data>
@@ -442,6 +466,12 @@
   </data>
   <data name="Property_Ea_Data_Entity_TokenFieldName" xml:space="preserve">
     <value>Token Field</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ExtraTokenFieldNames" xml:space="preserve">
+    <value>Extra Token Fields</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ExtraTokenFieldNames_" xml:space="preserve">
+    <value>Used only for keyword search in single-cite dropdowns and queries; only short text fields are allowed, and configuring several fields increases query cost.</value>
   </data>
   <data name="Property_Ea_Data_Entity_ViewPrimaryCondition" xml:space="preserve">
     <value>View Primary Table Condition</value>
@@ -676,6 +706,9 @@ The fields collection defines the columns; citations (Sicites/Bicites/IntCites),
   </data>
   <data name="Property_Ea_Data_Entity_TokenFieldName_Schema" xml:space="preserve">
     <value>Name of the token field (the field reflecting the data version); together with IsUpdatingWithCheckVersion it is used for concurrency checks on update.</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ExtraTokenFieldNames_Schema" xml:space="preserve">
+    <value>Names of extra token fields: for keyword search in single-cite dropdowns and queries, these short text fields are fuzzy-matched in addition to the token field.</value>
   </data>
   <data name="Property_Ea_Data_Entity_RunningNumberFieldName_Schema" xml:space="preserve">
     <value>Name of the running number field; it carries the automatically increasing running number and the platform keeps the maximum.</value>

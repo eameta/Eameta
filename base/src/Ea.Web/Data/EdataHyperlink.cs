@@ -49,31 +49,19 @@ namespace Ea.Web.Data
                 return;
             }
 
-            Edata data = GetEdata(DataContext);
             Responder responder = Responder.Get(RunningContext, ResponderKey);
+            Edata data = GetEdata(DataContext);
+            IEdataLocalizer localizer = (IEdataLocalizer)responder.GetExtension(RunningContext);
 
-            // 此处应考虑数据范围权限
-
-            ((IEdataLocalizer) responder.GetExtension(RunningContext)).AddParametersTo(RunningContext, data.DataKey, Parameters);
-        }
-
-        #region 设计时加入新控件后初始化
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        protected override void SetContent(IRunningContext runningContext)
-        {
-            base.SetContent(runningContext);
-            if (!ResponderKey.IsEmpty)
+            // 带上数据检查数据范围权限（基类已经对页面基本权限做了验证）
+            if (!localizer.Check(RunningContext, data, true))
             {
-                Responder responder = Responder.Get(RunningContext, ResponderKey);
-                SetContent(responder.GetPageTitle(runningContext));
+                Visible = false;
+                return;
             }
-        }
 
-        #endregion
+            localizer.AddParametersTo(RunningContext, data.DataKey, Parameters);
+        }
 
         #region 内嵌类 - 响应者过滤
 

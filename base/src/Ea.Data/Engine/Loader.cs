@@ -30,6 +30,11 @@ namespace Ea.Data.Engine
     {
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        /// <summary>
+        /// 查询结果缓存的最大行数：超过该行数的查询结果不写缓存，避免大结果集挤占内存。
+        /// </summary>
+        protected const int CriteriaCacheMaxRows = 21;
+
         private SqlString sqlString;
 
         /// <summary>
@@ -118,7 +123,7 @@ namespace Ea.Data.Engine
                 daoImpl.Batcher.CloseQueryCommand(command, reader);
             }
 
-            if (cacheHelper != null && !distribution.HasJoin)
+            if (cacheHelper != null && !distribution.HasJoin && results.Count <= CriteriaCacheMaxRows)
             {
                 cacheHelper.SetEdatas(results);
             }
@@ -187,7 +192,7 @@ namespace Ea.Data.Engine
                 daoImpl.Batcher.CloseQueryCommand(command, reader);
             }
 
-            if (cacheHelper != null && !distribution.HasJoin)
+            if (cacheHelper != null && !distribution.HasJoin && results.Count <= CriteriaCacheMaxRows)
             {
                 cacheHelper.SetEdatas(results);
             }
@@ -503,9 +508,10 @@ namespace Ea.Data.Engine
             IDbCommand command = PrepareQueryCommand(SqlString, queryParameters, daoImpl);
             string commandText = command.CommandText;
             object[] results;
+            IDataReader reader = null;
             try
             {
-                IDataReader reader = daoImpl.Batcher.ExecuteReader(command);
+                reader = daoImpl.Batcher.ExecuteReader(command);
                 if (reader.Read())
                 {
                     results = new object[reader.FieldCount];
@@ -527,12 +533,15 @@ namespace Ea.Data.Engine
             }
             finally
             {
-                daoImpl.Batcher.CloseCommand(command);
+                // 必须带上 reader：SQL Server 下未关闭的 DataReader 会占住连接，
+                // 导致后续查询报“There is already an open DataReader associated with this Command”。
+                daoImpl.Batcher.CloseCommand(command, reader);
             }
 
             if (cacheHelper != null)
             {
-                cacheHelper.SetScalar(results);
+                // 多值必须走 SetScalars：SetScalar 走单值 visitor，无法序列化 object[]。
+                cacheHelper.SetScalars(results);
             }
             return results.Length == 0 ? null : results;
         }

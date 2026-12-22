@@ -2,7 +2,7 @@
     width: 100%;
     border-collapse: separate;
     border-spacing: 1px;
-    border: 2px solid #fff;
+    border: 2px solid var(--ea-surface);
     border-radius: 5px;
 }
 
@@ -11,7 +11,7 @@
     }
 
     .$ .expression-tree .cell-row:hover {
-        border-color: #bbb;
+        border-color: var(--ea-border-strong);
     }
 
     .$ .expression-tree .cell-row > * {
@@ -19,37 +19,37 @@
     }
 
     .$ .expression-tree .cell-and {
-        background-color: #9cf;
+        background-color: var(--ea-condition-normal-bg);
         width: 22px;
         text-align: center;
-        border: 2px solid #9cf;
+        border: 2px solid var(--ea-condition-normal-border);
         border-radius: 5px;
     }
 
     .$ .expression-tree .cell-or {
-        background-color: #cf9;
+        background-color: var(--ea-condition-success-bg);
         width: 22px;
         text-align: center;
-        border: 2px solid #cf9;
+        border: 2px solid var(--ea-condition-success-border);
         border-radius: 5px;
     }
 
     .$ .expression-tree .cell-not {
-        background-color: #f9c;
+        background-color: var(--ea-condition-warning-bg);
         width: 22px;
         text-align: center;
-        border: 2px solid #f9c;
+        border: 2px solid var(--ea-condition-warning-border);
         border-radius: 5px;
     }
 
     .$ .expression-tree .cell-pattern {
         text-align: left;
-        border: 2px solid #fff;
+        border: 2px solid var(--ea-surface);
         border-radius: 5px;
         padding-right: 4px;
     }
 
     .$ .expression-tree .active {
-        border: 2px dashed #999;
+        border: 2px dashed var(--ea-border-strong);
     }
 

@@ -35,16 +35,29 @@ internal sealed class SysTaskService : AbstractService, ISysTaskService
         ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
         ArgumentValidation.CheckNull(nameof(task), task);
         ArgumentValidation.CheckEmpty($"{nameof(task)}.{nameof(task.Id)}", task.Id);
+        if (task.BehaviorId.IsEmpty && task.TaskType.IsEmpty)
+        {
+            throw new CodeException("系统任务必须指定预定义行为或任务类型。");
+        }
 
-        task.Status = SysTaskStatus.Created;
+        // 保留调用方设置的状态；默认 0 即 Created。
+        DateTimeOffset nextRunTime = task.NextRunTime == default ? DateTimeOffset.UtcNow : task.NextRunTime;
 
         SysTaskBentitySpec bentitySpec = BentitySpec.Get<SysTaskBentitySpec>(runningContext);
         Edata data = bentitySpec.Bentity.CreateNew(runningContext, task.Id);
-        data[bentitySpec.BehaviorBfield.EntityFieldName] = task.BehaviorId;
+        if (!task.BehaviorId.IsEmpty)
+        {
+            data[bentitySpec.BehaviorBfield.EntityFieldName] = task.BehaviorId;
+        }
+        if (!task.TaskType.IsEmpty)
+        {
+            data[bentitySpec.TypeBfield.EntityFieldName] = task.TaskType;
+        }
         data.SetDataKey(bentitySpec.UserBfield.EntityBicite, task.UserKey);
         data[bentitySpec.StatusBfield.EntityFieldName] = task.Status;
         data[bentitySpec.MaxRetryCountBfield.EntityFieldName] = task.MaxRetryCount;
         data[bentitySpec.CreatedTimeBfield.EntityFieldName] = DateTimeOffset.UtcNow;
+        data[bentitySpec.NextRunTimeBfield.EntityFieldName] = nextRunTime;
         if (task.Payload != null)
         {
             data[bentitySpec.PayloadBfield.EntityFieldName] = XmlUtil.Serialize(runningContext.Kernel, task.Payload);
@@ -71,6 +84,7 @@ internal sealed class SysTaskService : AbstractService, ISysTaskService
         {
             Id = taskId,
             BehaviorId = data.GetComb(bentitySpec.BehaviorBfield.EntityFieldName),
+            TaskType = data.GetComb(bentitySpec.TypeBfield.EntityFieldName),
             UserKey = data.GetDataKey(bentitySpec.UserBfield.EntityBicite),
             Status = data.GetEnum<SysTaskStatus>(bentitySpec.StatusBfield.EntityFieldName),
             Payload = XmlUtil.Deserialize<PlainDictionary>(runningContext.Kernel, data.GetString(bentitySpec.PayloadBfield.EntityFieldName)),

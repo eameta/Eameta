@@ -43,8 +43,66 @@ namespace Ea.Authorization
         /// <param name="data"></param>
         protected override void Trigger(IRunningContext runningContext, Edata data)
         {
-            new RoleInheritCalculator().Calculate(runningContext);
-            new UserRoleCalculator().ReleaseAll(runningContext);
+            List<DataKey> changedRoles = new List<DataKey>();
+            List<RoleInheritEdgeChange> changes = new List<RoleInheritEdgeChange>();
+            CollectRoleKeys(runningContext, data?.GetOriginal(), changedRoles);
+            CollectRoleKeys(runningContext, data, changedRoles);
+            CollectChanges(runningContext, data?.GetOriginal(), false, changes);
+            CollectChanges(runningContext, data, true, changes);
+            if (changedRoles.Count == 0)
+            {
+                return;
+            }
+
+            RoleInheritImpact impact = RoleInheritTriggerHelper.Analyze(runningContext, changedRoles);
+            RoleInheritTriggerHelper.ScheduleOrApply(runningContext, impact, "角色继承项修改", changes);
+        }
+
+        /// <summary>
+        /// 收集修改前后的直接边变更
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="isAdd"></param>
+        /// <param name="target"></param>
+        private void CollectChanges(IRunningContext runningContext, Edata data, bool isAdd, List<RoleInheritEdgeChange> target)
+        {
+            if (data == null)
+            {
+                return;
+            }
+
+            DataKey fromKey = RoleInheritItem.FromJoinSequence.GetDataKey(runningContext, data);
+            DataKey toKey = RoleInheritItem.ToJoinSequence.GetDataKey(runningContext, data);
+            if (!fromKey.IsEmpty && !toKey.IsEmpty)
+            {
+                target.Add(new RoleInheritEdgeChange { From = fromKey, To = toKey, IsAdd = isAdd });
+            }
+        }
+
+        /// <summary>
+        /// 从修改前或修改后的数据里取出 from/to 角色
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="target"></param>
+        private void CollectRoleKeys(IRunningContext runningContext, Edata data, List<DataKey> target)
+        {
+            if (data == null)
+            {
+                return;
+            }
+
+            DataKey fromKey = RoleInheritItem.FromJoinSequence.GetDataKey(runningContext, data);
+            DataKey toKey = RoleInheritItem.ToJoinSequence.GetDataKey(runningContext, data);
+            if (!fromKey.IsEmpty)
+            {
+                target.Add(fromKey);
+            }
+            if (!toKey.IsEmpty)
+            {
+                target.Add(toKey);
+            }
         }
     }
 }

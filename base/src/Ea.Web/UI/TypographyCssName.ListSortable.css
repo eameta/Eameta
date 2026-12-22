@@ -8,10 +8,10 @@
     margin: 0 0.2rem 0.2rem 0.2rem;
     padding: 0.4rem;
     padding-left: 1rem;
-    border: 1px solid #e3e3e3;
+    border: 1px solid var(--ea-border);
     border-radius:0.2rem;
-	background-color: #f8f8f8;
+	background-color: var(--ea-surface-subtle);
 	font-weight: normal;
-	color: #555555;
+	color: var(--ea-text-secondary);
     cursor: move;
 }

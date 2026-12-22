@@ -121,25 +121,20 @@ namespace Ea.Web.UI
         [EnumCssName(EnumCssType.Inbuilt, "card-group")]
         CardGroup,
         /// <summary>
-        /// 多个Card并排显示，有间隔
-        /// </summary>
-        [EnumCssTarget(HtmlTag.Div)]
-        [EnumCssName(EnumCssType.Inbuilt, "card-deck")]
-        [Obsolete]
-        CardDeck,
-        /// <summary>
-        /// 多个Card分栏显示
-        /// </summary>
-        [EnumCssTarget(HtmlTag.Div)]
-        [EnumCssName(EnumCssType.Inbuilt, "card-columns")]
-        [Obsolete]
-        CardColumns,
-        /// <summary>
         /// 仪表盘
         /// </summary>
         [EnumCssTarget(HtmlTag.Div)]
         [EnumCssName(EnumCssType.Meta, "039d8067b753a546b7085b678ad80f60", FixedName = "ea-dashboard")]
-        Dashboard
-
+        Dashboard,
+        /// <summary>
+        /// 卡片头部胶囊导航
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "card-header-pills")]
+        CardHeaderPills,
+        /// <summary>
+        /// 卡片头部选项卡
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "card-header-tabs")]
+        CardHeaderTabs
     }
 }

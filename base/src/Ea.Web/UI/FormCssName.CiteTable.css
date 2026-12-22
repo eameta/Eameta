@@ -1,0 +1,41 @@
+/* 引用表编辑（选项表格式）：仅展开时按表格布局，收起时回落到 Bootstrap 的 display:none */
+.$.ea-cite-input .ea-cite-dropdown.show {
+    display: table;
+    min-width: 30rem;
+    width: max-content;
+    max-width: 80vw;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+/* 选项模版输出多个 span 时，li 作为一行、直接子 span 作为单元格 */
+    .$.ea-cite-input .ea-cite-dropdown > li.dropdown-item:not(.ea-cite-pager) {
+        display: table-row;
+        white-space: normal;
+    }
+
+.$.ea-cite-input .ea-cite-dropdown > li.dropdown-item:not(.ea-cite-pager) > span {
+    display: table-cell;
+    padding: 0.25rem 0.5rem;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* 分页条：与数据行同为表格行，按列数生成单元格以占满整行（保持在菜单边框内） */
+    .$.ea-cite-input .ea-cite-dropdown .ea-cite-pager {
+        display: table-row;
+        padding: 0;
+    }
+
+    .$.ea-cite-input .ea-cite-dropdown .ea-cite-pager .ea-cite-pager-cell {
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    .$.ea-cite-input .ea-cite-dropdown .ea-cite-pager .ea-cite-pager-buttons {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0.5rem;
+    }

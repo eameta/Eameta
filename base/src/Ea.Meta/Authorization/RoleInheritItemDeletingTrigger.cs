@@ -45,8 +45,10 @@ namespace Ea.Authorization
         {
             DataKey fromKey = RoleInheritItem.FromJoinSequence.GetDataKey(runningContext, data);
             DataKey toKey = RoleInheritItem.ToJoinSequence.GetDataKey(runningContext, data);
-            Save(runningContext, fromKey, toKey);
-            new UserRoleCalculator().ReleaseBy2Role(runningContext, fromKey, toKey);
+            RoleInheritImpact impact = RoleInheritTriggerHelper.Analyze(runningContext, new[] { fromKey, toKey });
+            Delete(runningContext, fromKey, toKey);
+            RoleInheritTriggerHelper.ScheduleOrApply(runningContext, impact, "角色继承项删除",
+                new[] { new RoleInheritEdgeChange { From = fromKey, To = toKey, IsAdd = false } });
         }
     }
 }

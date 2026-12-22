@@ -124,7 +124,7 @@ namespace Ea
         public ICommand CreateSetCommand(IRunningContext runningContext)
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
-            MetaItem metaItem = new MetaItem(runningContext.Kernel.Properties.License.CurrentStoreType, META_PATH);
+            MetaItem metaItem = new MetaItem(MetaStoreType.Basic, META_PATH);
             metaItem.Content = Serialize();
             return MetaUtil.CreateSetCommand(runningContext, metaItem);
         }

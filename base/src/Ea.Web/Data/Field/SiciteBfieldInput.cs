@@ -67,6 +67,19 @@ namespace Ea.Web.Data.Field
         public Comb TargetOperationId { get; set; }
 
         /// <summary>
+        /// 选项模版（支持表达式估值，数据源为引用目标表）
+        /// </summary>
+        [PropertyDesigner]
+        [XmlIgnoreValue("")]
+        public string ItemTemplate { get; set; }
+
+        /// <summary>
+        /// 选项表格式
+        /// </summary>
+        [PropertyDesigner]
+        public bool? OptionTable { get; set; }
+
+        /// <summary>
         /// 
         /// </summary>
         private AbstractSiciteBfield Bfield
@@ -124,6 +137,12 @@ namespace Ea.Web.Data.Field
                 Attributes.Add(HtmlAttribute.DataPopup, popupUrl);
                 Attributes.Add(HtmlAttribute.DataTargetEntity, Plain.Serialize(sicite.TargetEntity.Sn));
 
+                // 选项模版（压缩后传输，避免 URL 过长）
+                if (!string.IsNullOrEmpty(ItemTemplate))
+                {
+                    Attributes.Add("data-item-template", Util.ZipBase64Url(ItemTemplate));
+                }
+
                 // 目标表查询操作
                 Comb? targetOperationId = TargetOperationId;
                 if (targetOperationId == null || targetOperationId.Value.IsEmpty)
@@ -163,7 +182,14 @@ namespace Ea.Web.Data.Field
         /// <param name="writer"></param>
         protected override void Render(HtmlWriter writer)
         {
-            writer.AddAttribute(HtmlAttribute.Class, Css.CssName.ToString(RunningContext, InputGroupCssName.InputGroup, FormCssName.CiteInput));
+            if (OptionTable == true)
+            {
+                writer.AddAttribute(HtmlAttribute.Class, Css.CssName.ToString(RunningContext, InputGroupCssName.InputGroup, FormCssName.CiteInput, FormCssName.CiteTable));
+            }
+            else
+            {
+                writer.AddAttribute(HtmlAttribute.Class, Css.CssName.ToString(RunningContext, InputGroupCssName.InputGroup, FormCssName.CiteInput));
+            }
             writer.RenderBeginTag(HtmlTag.Div);
             base.Render(writer);
 

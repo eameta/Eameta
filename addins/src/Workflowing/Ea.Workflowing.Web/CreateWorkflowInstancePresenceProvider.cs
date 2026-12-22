@@ -61,7 +61,7 @@ namespace Ea.Workflowing.Web
             body.Controls.Add(baseInfo);
             baseInfo.AddTitle(new HtmlText() { Value = new EnumText(UsualText.Profile)});
             baseInfo.AddCss(FieldsetCssName.Normal);
-            new Sheet()
+            new FormPanel()
                 .SetDynamicPresence(kernel.GetTypeId<CreateWorkflowInstanceSheetDynamicPresence>())
                 .AppendTo(baseInfo.Body);
 

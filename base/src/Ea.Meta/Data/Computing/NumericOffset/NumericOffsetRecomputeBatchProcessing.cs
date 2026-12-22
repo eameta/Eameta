@@ -11,6 +11,7 @@
 
 using Ea.Batch;
 using Ea.Data.Command;
+using Ea.Expressive;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -35,9 +36,9 @@ namespace Ea.Data.Computing.NumericOffset
         /// <param name="pageSize"></param>
         /// <param name="criteria"></param>
         /// <returns></returns>
-        public static NumericOffsetEnsureTargetBatchProcessing Create(IRunningContext runningContext, int pageSize, ICriteria criteria)
+        public static NumericOffsetRecomputeBatchProcessing Create(IRunningContext runningContext, int pageSize, ICriteria criteria)
         {
-            return CreateAndPrepare<NumericOffsetEnsureTargetBatchProcessing>(runningContext, pageSize, null, criteria);
+            return CreateAndPrepare<NumericOffsetRecomputeBatchProcessing>(runningContext, pageSize, null, criteria);
         }
 
         /// <summary>
@@ -55,15 +56,25 @@ namespace Ea.Data.Computing.NumericOffset
             foreach(string targetDataKeyString in taskItem.Content.Split(Formatter.COMMA_CHAR))
             {
                 DataKey targetDataKey = Plain.DeserializeDataKey(targetDataKeyString);
-                Edata targetData = Inquiry.Get(runningContext, targetDataKey);
+                // 先锁定目标行，再读取来源汇总并写回，保证重算与在线增量偏移串行化：
+                // 在线偏移事务的 UPDATE 会等待目标行锁；重算提交后其 WHERE 旧值不匹配则整体回滚（含来源修改）。
+                Entity targetEntity = runningContext.Service<IEntityService>().Get(targetDataKey.EntitySn);
+                ICriteria lockCriteria = runningContext.Actuator<IDao>().CreateCriteria(targetEntity.Name)
+                    .Add(VariableExpression.Eq(targetEntity.IdField.Name, targetDataKey.Id))
+                    .SetLockOptions(new LockOptions(LockType.Update, LockConflictSolution.None));
+                Edata targetData = lockCriteria.UniqueResult();
+                if (targetData == null)
+                {
+                    continue;
+                }
                 NumericOffsetTarget numericOffsetTarget;
                 if (runningContext.Service<IBentityComputingService>().TryGetTarget(targetData.EntityName, out numericOffsetTarget))
                 {
                     numericOffsetTarget.Recompute(runningContext, targetData);
-                }
-                if (targetData.IsUpdated())
-                {
-                    EdataModifyCommand.Execute(runningContext, targetData);
+                    if (targetData.IsUpdated())
+                    {
+                        EdataModifyCommand.Execute(runningContext, targetData, numericOffsetTarget.GetCheckVersionFieldNames());
+                    }
                 }
             }
         }

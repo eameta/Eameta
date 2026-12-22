@@ -44,7 +44,16 @@ namespace Ea.Web.Deployment
             base.DataContextInitialize(parent, current);
 
             Comb importId = QueryString.Get<Comb>(DeploymentConst.PARAM_IMPORT);
-            current.Set(ApplicationPackageImporterManager.GetInstance(Kernel).GetProgress(Kernel, importId));
+            ApplicationPackageImportProgress progress = ApplicationPackageImporterManager.GetInstance(Kernel).GetProgress(Kernel, importId);
+            if (progress == null)
+            {
+                // 进度文件缺失（导入尚未开始或读取失败）时不能把 null 放入数据上下文，
+                // DataContext.Set 会拒绝 null 并导致页面 500。
+                // 这里构造一个失败的进度，让页面按“导入失败”展示并给出日志提示。
+                progress = new ApplicationPackageImportProgress { IsCompleted = true, IsSuccess = false };
+                progress.EnqueueLog("未能读取导入进度，导入可能尚未完成或已失败，请重新导入。");
+            }
+            current.Set(progress);
         }
 
         /// <summary>

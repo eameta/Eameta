@@ -46,7 +46,7 @@ namespace Ea.Workflowing.Persistent
         /// 
         /// </summary>
         [XmlIgnore]
-        [SiciteBfieldDescription(typeof(WorkflowBentitySpec))]
+        [SiciteBfieldDescription(typeof(WorkflowBentitySpec), DeletingMode = CiteDeletingMode.Cascading, IsEmptiable = false)]
         public SiciteBfield WorkflowInstanceBfield
         {
             get;
@@ -66,7 +66,7 @@ namespace Ea.Workflowing.Persistent
         /// 
         /// </summary>
         [XmlIgnore]
-        [SiciteBfieldDescription(typeof(WorkflowActivityBentitySpec))]
+        [SiciteBfieldDescription(typeof(WorkflowActivityBentitySpec), DeletingMode = CiteDeletingMode.Cascading, IsEmptiable = false)]
         public SiciteBfield ActivityInstanceBfield
         {
             get;
@@ -146,8 +146,8 @@ namespace Ea.Workflowing.Persistent
         /// 
         /// </summary>
         [XmlIgnore]
-        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "@Sys:CurrentDateTime")]
-        public DateTimeBfield CreatingAtBfield
+        [DateTimeOffsetHighBfieldDescription(InitialValue = "@Sys:CurrentDateTimeOffsetHigh")]
+        public DateTimeOffsetHighBfield CreatingAtBfield
         {
             get;
             private set;
@@ -206,8 +206,8 @@ namespace Ea.Workflowing.Persistent
         /// 
         /// </summary>
         [XmlIgnore]
-        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "@Sys:MinDateTime")]
-        public DateTimeBfield StartingAtBfield
+        [DateTimeOffsetHighBfieldDescription(InitialValue = "@Sys:MinDateTimeOffsetHigh")]
+        public DateTimeOffsetHighBfield StartingAtBfield
         {
             get;
             private set;
@@ -326,8 +326,8 @@ namespace Ea.Workflowing.Persistent
         /// 
         /// </summary>
         [XmlIgnore]
-        [DateTimeBfieldDescription(DateTimePrecise.Second, InitialValue = "@Sys:MaxDateTime")]
-        public DateTimeBfield CompletedAtBfield
+        [DateTimeOffsetHighBfieldDescription(InitialValue = "@Sys:MaxDateTimeOffsetHigh")]
+        public DateTimeOffsetHighBfield CompletedAtBfield
         {
             get;
             private set;

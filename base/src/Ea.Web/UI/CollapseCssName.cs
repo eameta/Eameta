@@ -41,6 +41,11 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(typeof(AbstractHtmlContainerElementControl))]
         [EnumCssName(EnumCssType.Inbuilt, "show")]
-        Show
+        Show,
+        /// <summary>
+        /// 已折叠
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "collapsed")]
+        Collapsed
     }
 }

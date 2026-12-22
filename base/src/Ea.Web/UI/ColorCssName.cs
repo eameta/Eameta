@@ -154,6 +154,16 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "text-opacity-25")]
-        TextOpacity25
+        TextOpacity25,
+        /// <summary>
+        /// 文本颜色-黑色
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "text-black")]
+        TextBlack,
+        /// <summary>
+        /// 文本不透明度 100
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "text-opacity-100")]
+        TextOpacity100
     }
 }

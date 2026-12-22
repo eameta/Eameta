@@ -73,7 +73,7 @@ namespace Ea.Data.Engine
             Caching.EdataCacheVisitor cache = daoImpl.Cache.Edata;
 
             Edata data;
-            if (cache.TryGet(dataKey, out data))
+            if (cache.TryGet(dataKey, out data, out long epoch))
             {
                 return data;
             }
@@ -83,7 +83,7 @@ namespace Ea.Data.Engine
             if (list.Count == 1)
             {
                 data = list[0];
-                cache.Set(daoImpl.Transaction, data);
+                cache.Set(daoImpl.Transaction, data, epoch);
                 return data;
             }
             if (list.Count == 0)
@@ -107,7 +107,7 @@ namespace Ea.Data.Engine
             Caching.EdataCacheVisitor cache = daoImpl.Cache.Edata;
 
             Edata data;
-            if (cache.TryGet(dataKey, out data))
+            if (cache.TryGet(dataKey, out data, out long epoch))
             {
                 return data;
             }
@@ -117,7 +117,7 @@ namespace Ea.Data.Engine
             if (list.Count == 1)
             {
                 data = list[0];
-                cache.Set(daoImpl.Transaction, data);
+                cache.Set(daoImpl.Transaction, data, epoch);
                 return data;
             }
             if (list.Count == 0)

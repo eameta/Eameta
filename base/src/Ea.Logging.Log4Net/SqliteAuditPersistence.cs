@@ -34,8 +34,8 @@ namespace Ea.Logging.Log4Net
         /// <summary>
         /// 插入日志的SQL语句
         /// </summary>
-        public const string SQL_INSERT = @"INSERT INTO [Log] ([Id], [RunningNumber], [Date], [Thread], [Entity], [DataId], [DataStatus], [Category], [Action], [Result], [Client], [ClientKey], [Quantity], [Duration], [Detail], [ProcessId], [KernelId], [TraceId], [SpanId], [IpAddress], [HttpStatusCode], [IdentityId], [UserKey])
-    VALUES (@Id, @RunningNumber, @Date, @Thread, @Entity, @DataId, @DataStatus, @Category, @Action, @Result, @Client, @ClientKey, @Quantity, @Duration, @Detail, @ProcessId, @KernelId, @TraceId, @SpanId, @IpAddress, @HttpStatusCode, @IdentityId, @UserKey)";
+        public const string SQL_INSERT = @"INSERT INTO [Log] ([Id], [RunningNumber], [Date], [Thread], [Entity], [DataId], [DataStatus], [Category], [Action], [Result], [Client], [ClientKey], [TargetType], [TargetId], [Quantity], [Duration], [Detail], [ProcessId], [KernelId], [TraceId], [SpanId], [IpAddress], [HttpStatusCode], [IdentityId], [UserKey])
+    VALUES (@Id, @RunningNumber, @Date, @Thread, @Entity, @DataId, @DataStatus, @Category, @Action, @Result, @Client, @ClientKey, @TargetType, @TargetId, @Quantity, @Duration, @Detail, @ProcessId, @KernelId, @TraceId, @SpanId, @IpAddress, @HttpStatusCode, @IdentityId, @UserKey)";
 
         /// <summary>
         /// 清空全部日志的SQL语句
@@ -60,6 +60,8 @@ CREATE TABLE [Log] (
     [Result] INTEGER NOT NULL,
     [Client] INTEGER NOT NULL,
     [ClientKey] NVARCHAR(50) NOT NULL,
+    [TargetType] NVARCHAR(50) NOT NULL,
+    [TargetId] NVARCHAR(200) NOT NULL,
     [Quantity] INTEGER NOT NULL,
     [Duration] INTEGER NOT NULL,
     [Detail] TEXT,
@@ -77,6 +79,7 @@ CREATE INDEX Category_Index ON Log (Category);
 CREATE INDEX Action_Index ON Log (Action);
 CREATE INDEX Result_Index ON Log (Result);
 CREATE INDEX Client_Index ON Log (Client);
+CREATE INDEX TargetType_TargetId_Index ON Log (TargetType, TargetId);
 CREATE INDEX ProcessId_Index ON Log (ProcessId);
 CREATE INDEX TraceId_Index ON Log (TraceId);
 CREATE INDEX KernelId_Index ON Log (KernelId);";
@@ -219,6 +222,8 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
             AddParameter(command, AuditPersistence.FIELD_RESULT, DbType.Int32);
             AddParameter(command, AuditPersistence.FIELD_CLIENT, DbType.Int32);
             AddParameter(command, AuditPersistence.FIELD_CLIENT_KEY, DbType.String, AuditPersistence.FIELD_CLIENT_KEY_LENGTH);
+            AddParameter(command, AuditPersistence.FIELD_TARGET_TYPE, DbType.String, AuditPersistence.FIELD_TARGET_TYPE_LENGTH);
+            AddParameter(command, AuditPersistence.FIELD_TARGET_ID, DbType.String, AuditPersistence.FIELD_TARGET_ID_LENGTH);
             AddParameter(command, AuditPersistence.FIELD_QUANTITY, DbType.Int32);
             AddParameter(command, AuditPersistence.FIELD_DURATION, DbType.Int64);
             AddParameter(command, AuditPersistence.FIELD_DETAIL, DbType.String, Int32.MaxValue);
@@ -263,6 +268,8 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
             entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_RESULT, Int32Type.Default));
             entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_CLIENT, Int32Type.Default));
             entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_CLIENT_KEY, new StringType(AuditPersistence.FIELD_CLIENT_KEY_LENGTH)));
+            entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_TARGET_TYPE, new StringType(AuditPersistence.FIELD_TARGET_TYPE_LENGTH)));
+            entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_TARGET_ID, new StringType(AuditPersistence.FIELD_TARGET_ID_LENGTH)));
             entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_QUANTITY, Int32Type.Default));
             entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_DURATION, Int64Type.Default));
             entity.Fields.Add(EntityField.Create(AuditPersistence.FIELD_DETAIL, StringType.Max));
@@ -391,6 +398,16 @@ CREATE INDEX KernelId_Index ON Log (KernelId);";
             if (auditFiltercondition.Client != null)
             {
                 criteria.Add(VariableExpression.Eq(AuditPersistence.FIELD_CLIENT, (int)auditFiltercondition.Client));
+            }
+
+            if (!String.IsNullOrEmpty(auditFiltercondition.TargetType))
+            {
+                criteria.Add(VariableExpression.Eq(AuditPersistence.FIELD_TARGET_TYPE, auditFiltercondition.TargetType));
+            }
+
+            if (!String.IsNullOrEmpty(auditFiltercondition.UserKey))
+            {
+                criteria.Add(VariableExpression.Eq(CommonPersistence.FIELD_USER_KEY, auditFiltercondition.UserKey));
             }
         }
 

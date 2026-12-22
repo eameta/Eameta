@@ -27,7 +27,7 @@
 }
     .modal-body > .iframe-loading > .content {
         color: var(--bs-body-color);
-        background-color: var(--bs-gray-100);
+        background-color: var(--ea-surface-subtle);
         border-radius: var(--bs-border-radius-xl);
         box-shadow: var(--bs-box-shadow) !important;
         padding: 1rem;
@@ -69,7 +69,7 @@
             border-radius: initial;
         }
         .modal-iframe .modal-header .modal-toolbar button:hover {
-            background-color: var(--bs-gray-500);
+            background-color: var(--ea-surface-hover);
         }
         .modal-iframe .modal-header .modal-toolbar button .icon,
         .modal-iframe .modal-header .modal-toolbar button .icon svg {
@@ -80,7 +80,7 @@
             box-sizing: content-box;
             width: 1em;
             height: 1em;
-            color: #000;
+            color: var(--ea-text-strong);
             background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M4 12 L4 4 12 4 M20 4 L28 4 28 12 M4 20 L4 28 12 28 M28 20 L28 28 20 28'%3e%3c/path%3e%3c/svg%3e") center/1em auto no-repeat;
             background-size: 75% 75%;
             opacity: 0.6;
@@ -95,7 +95,7 @@
             box-sizing: content-box;
             width: 1em;
             height: 1em;
-            color: #000;
+            color: var(--ea-text-strong);
             background-color: transparent;
             background-position: center;
             background-repeat: no-repeat;
@@ -110,13 +110,31 @@
         .modal-iframe .modal-header .modal-toolbar .btn-open-blank {
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='currentcolor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M4 12 L20 12 20 28 4 28 Z'%3e%3c/path%3e%3cpath d='M12 12 L12 4 28 4 28 20 20 20'%3e%3c/path%3e%3c/svg%3e");
         }
+
+/*
+    dark 主题：background-image 中的 currentcolor 不会继承外部 color，
+    这里改用浅色描边版本，避免深色标题栏上的图标仍然是黑色。
+*/
+[data-bs-theme=dark] .modal-iframe .modal-header .modal-toolbar .btn-resize {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M4 12 L4 4 12 4 M20 4 L28 4 28 12 M4 20 L4 28 12 28 M28 20 L28 28 20 28'%3e%3c/path%3e%3c/svg%3e");
+}
+[data-bs-theme=dark] .modal-iframe .modal-full .modal-header .modal-toolbar .btn-resize {
+    background-image: url("data:image/svg+xml,%3csvg id='i-fullscreen-exit' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M5 11 L11 11 11 5 M21 5 L21 11 27 11 M5 21 L11 21 11 27 M27 21 L21 21 21 27'%3e%3c/path%3e%3c/svg%3e");
+}
+[data-bs-theme=dark] .modal-iframe .modal-header .modal-toolbar .btn-open-mdi {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M6 4 L26 4 26 28 6 28 Z M6 11 L26 11'%3e%3c/path%3e%3c/svg%3e");
+}
+[data-bs-theme=dark] .modal-iframe .modal-header .modal-toolbar .btn-open-blank {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3e%3cpath d='M4 12 L20 12 20 28 4 28 Z'%3e%3c/path%3e%3cpath d='M12 12 L12 4 28 4 28 20 20 20'%3e%3c/path%3e%3c/svg%3e");
+}
+
     .modal-iframe .modal-header .modal-toolbar .btn-close {
         background-size: 60% 60%;
     }
         .modal-iframe .modal-header .modal-toolbar .btn-close:hover {
             background-color: var(--bs-danger);
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e");
-            color: var(--bs-light);
+            color: var(--bs-white);
         }
 
 /* 让模态框支持任意调整大小 */

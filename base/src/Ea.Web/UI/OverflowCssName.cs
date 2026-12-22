@@ -34,6 +34,56 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "overflow-hidden")]
-        OverflowHidden
+        OverflowHidden,
+        /// <summary>
+        /// 溢出-滚动
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-scroll")]
+        OverflowScroll,
+        /// <summary>
+        /// 溢出-可见
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-visible")]
+        OverflowVisible,
+        /// <summary>
+        /// 溢出-x-auto
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-x-auto")]
+        OverflowXAuto,
+        /// <summary>
+        /// 溢出-x-hidden
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-x-hidden")]
+        OverflowXHidden,
+        /// <summary>
+        /// 溢出-x-scroll
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-x-scroll")]
+        OverflowXScroll,
+        /// <summary>
+        /// 溢出-x-visible
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-x-visible")]
+        OverflowXVisible,
+        /// <summary>
+        /// 溢出-y-auto
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-y-auto")]
+        OverflowYAuto,
+        /// <summary>
+        /// 溢出-y-hidden
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-y-hidden")]
+        OverflowYHidden,
+        /// <summary>
+        /// 溢出-y-scroll
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-y-scroll")]
+        OverflowYScroll,
+        /// <summary>
+        /// 溢出-y-visible
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "overflow-y-visible")]
+        OverflowYVisible
     }
 }

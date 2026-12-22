@@ -55,6 +55,8 @@ namespace Ea.Web.Data.Computing.NumericOffset
             ensureTargetButton.AddDataBinding(delegate (Control control, NumericOffsetTarget not)
             {
                 control.As<NumericOffsetEnsureTargetBatchProcessingButton>().EntityName = not.TargetEntityName;
+                // 没有任何“自动添加”策略的联动模型时，不需要展示“确保生成偏移目标”按钮
+                control.Visible = not.Computings.OfType<NumericOffsetComputing>().Any(computing => computing.MissingTargetTreatment == NumericOffsetMissingTargetTreatment.New);
             });
             ensureTargetButton.Append(new HtmlText("确保生成偏移目标"));
             bottom.Right.Append(ensureTargetButton);

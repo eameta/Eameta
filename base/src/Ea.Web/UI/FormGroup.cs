@@ -28,7 +28,7 @@ namespace Ea.Web.UI
     /// </summary>
     [XmlSerializable]
     [HtmlTag(HtmlTag.Div)]
-    [SpecialParent(typeof(Sheet), true)]
+    [SpecialParent(typeof(FormPanel), true)]
     [ControlTag(ControlTag.Typography, nameof(TypographyControlTag.Advanced))]
     [GuidAttribute("a7d77403-8732-4411-a225-dd84413a621d")] //0374d7a732871144a225dd84413a621d
     public class FormGroup: AbstractHtmlElementControl
@@ -161,6 +161,106 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
+        /// 此后断行（下一个表单项另起一行）
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool BreakAfter
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 断行时填充本行剩余空间的列跨度
+        /// </summary>
+        internal readonly struct FillSpans
+        {
+            private FillSpans(bool isAuto)
+            {
+                IsAuto = isAuto;
+                Sm = 0;
+                Md = 0;
+                Lg = 0;
+                Xl = 0;
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="isAuto"></param>
+            /// <param name="sm"></param>
+            /// <param name="md"></param>
+            /// <param name="lg"></param>
+            /// <param name="xl"></param>
+            public FillSpans(bool isAuto, int sm, int md, int lg, int xl)
+            {
+                IsAuto = isAuto;
+                Sm = sm;
+                Md = md;
+                Lg = lg;
+                Xl = xl;
+            }
+
+            /// <summary>
+            /// 宽度由内容决定，用不带格数的 col 自动吸附本行剩余空间
+            /// </summary>
+            public static FillSpans Auto => new FillSpans(true);
+
+            /// <summary>
+            /// 无需填充
+            /// </summary>
+            public static FillSpans None => new FillSpans(false);
+
+            /// <summary>
+            /// 宽度是否由内容决定
+            /// </summary>
+            public bool IsAuto
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 小屏幕填充跨度
+            /// </summary>
+            public int Sm
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 中屏幕填充跨度
+            /// </summary>
+            public int Md
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 大屏幕填充跨度
+            /// </summary>
+            public int Lg
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 加大屏幕填充跨度
+            /// </summary>
+            public int Xl
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 是否无需呈现填充区
+            /// </summary>
+            public bool IsEmpty
+            {
+                get { return !IsAuto && Sm == 0 && Md == 0 && Lg == 0 && Xl == 0; }
+            }
+        }
+
+        /// <summary>
         /// 确保计算可见性
         /// </summary>
         public virtual void EnsureVisible()
@@ -179,25 +279,209 @@ namespace Ea.Web.UI
             }
             else
             {
-                int xl = ColspanXl, lg = ColspanLg , md = ColspanMd, sm = ColspanSm;
-                xl = Math.Min(12, Math.Max(1, xl));
-                if (xl == 0)
-                {
-                    xl = Grid12Util.GetColspan(Parent.As<Sheet>().ItemDefaultColspan);
-                }
-                int defaultLg, defaultMd, defaultSm;
-                LayoutUtil.CalculateMediaCols(xl, out defaultLg, out defaultMd, out defaultSm);
-                if (lg <= 0 || lg > 12)
-                {
-                    lg = defaultLg;
-                }
-                if (md <= 0 || md > 12)
-                {
-                    md = defaultMd;
-                }
-
-                object[] cols = new object[] { LayoutUtil.GetColXlCssName(xl), LayoutUtil.GetColLgCssName(lg), LayoutUtil.GetColMdCssName(md), LayoutUtil.GetColSmCssName(sm) };
+                ColumnSpans spans = GetColumnSpans();
+                object[] cols = new object[] { LayoutUtil.GetColXlCssName(spans.Xl), LayoutUtil.GetColLgCssName(spans.Lg), LayoutUtil.GetColMdCssName(spans.Md), LayoutUtil.GetColSmCssName(spans.Sm) };
                 return Css.CssName.ToString(RunningContext, Css.CssName.ToString(RunningContext, cols), base.ExecuteCssName());
+            }
+        }
+
+        /// <summary>
+        /// 获取实际生效的各断点列跨度（1-12格）
+        /// </summary>
+        /// <returns></returns>
+        internal ColumnSpans GetColumnSpans()
+        {
+            if (ColAuto)
+            {
+                return ColumnSpans.Auto;
+            }
+
+            int xl = ColspanXl, lg = ColspanLg, md = ColspanMd, sm = ColspanSm;
+            xl = Math.Min(12, Math.Max(1, xl));
+            if (xl == 0)
+            {
+                // 历史写法：xl 已按不小于 1 处理，本分支实际不会命中，保留以维持原有行为
+                xl = Grid12Util.GetColspan(Parent.As<FormPanel>().ItemDefaultColspan);
+            }
+            int defaultLg, defaultMd, defaultSm;
+            LayoutUtil.CalculateMediaCols(xl, out defaultLg, out defaultMd, out defaultSm);
+            if (lg <= 0 || lg > 12)
+            {
+                lg = defaultLg;
+            }
+            if (md <= 0 || md > 12)
+            {
+                md = defaultMd;
+            }
+            if (sm <= 0 || sm > 12)
+            {
+                // GetColSmCssName 对非法值返回 12 格
+                sm = 12;
+            }
+            return new ColumnSpans(false, sm, md, lg, xl);
+        }
+
+        /// <summary>
+        /// 各断点的列跨度
+        /// </summary>
+        internal readonly struct ColumnSpans
+        {
+            private ColumnSpans(bool isAuto)
+            {
+                IsAuto = isAuto;
+                Sm = 0;
+                Md = 0;
+                Lg = 0;
+                Xl = 0;
+            }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="isAuto"></param>
+            /// <param name="sm"></param>
+            /// <param name="md"></param>
+            /// <param name="lg"></param>
+            /// <param name="xl"></param>
+            public ColumnSpans(bool isAuto, int sm, int md, int lg, int xl)
+            {
+                IsAuto = isAuto;
+                Sm = sm;
+                Md = md;
+                Lg = lg;
+                Xl = xl;
+            }
+
+            /// <summary>
+            /// 宽度由内容决定（col-auto），无法按格数计算
+            /// </summary>
+            public static ColumnSpans Auto => new ColumnSpans(true);
+
+            /// <summary>
+            /// 宽度是否由内容决定
+            /// </summary>
+            public bool IsAuto
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 小屏幕跨度
+            /// </summary>
+            public int Sm
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 中屏幕跨度
+            /// </summary>
+            public int Md
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 大屏幕跨度
+            /// </summary>
+            public int Lg
+            {
+                get;
+            }
+
+            /// <summary>
+            /// 加大屏幕跨度
+            /// </summary>
+            public int Xl
+            {
+                get;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected override void Render(HtmlWriter writer)
+        {
+            base.Render(writer);
+            RenderBreakAfterFiller(writer);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected internal override void RenderOnDesigning(HtmlWriter writer)
+        {
+            base.RenderOnDesigning(writer);
+            RenderBreakAfterFiller(writer);
+        }
+
+        /// <summary>
+        /// 呈现断行填充区（占满本行剩余空间，使下一个表单项另起一行）
+        /// </summary>
+        /// <param name="writer"></param>
+        protected virtual void RenderBreakAfterFiller(HtmlWriter writer)
+        {
+            if (!BreakAfter || !Visible)
+            {
+                return;
+            }
+
+            if (!(Parent is FormPanel formPanel))
+            {
+                return;
+            }
+
+            FillSpans fill = formPanel.CalculateBreakAfterFiller(this);
+            if (fill.IsEmpty)
+            {
+                return;
+            }
+
+            if (fill.IsAuto)
+            {
+                // 行宽由内容决定，无法按格数计算，用 col 自动吸附本行剩余空间
+                writer.AddAttribute(HtmlAttribute.Class, Css.CssName.ToString(RunningContext, LayoutCssName.Col));
+            }
+            else
+            {
+                List<object> classNames = new List<object>();
+                // 手机竖屏时表单项本来独占一行，故基础隐藏，只在需要填充的断点显示
+                classNames.Add(DisplayCssName.DNone);
+                bool display = false;
+                AppendBreakpointClass(classNames, ref display, fill.Sm, LayoutUtil.GetColSmCssName(fill.Sm), DisplayCssName.DSmBlock, DisplayCssName.DSmNone);
+                AppendBreakpointClass(classNames, ref display, fill.Md, LayoutUtil.GetColMdCssName(fill.Md), DisplayCssName.DMdBlock, DisplayCssName.DMdNone);
+                AppendBreakpointClass(classNames, ref display, fill.Lg, LayoutUtil.GetColLgCssName(fill.Lg), DisplayCssName.DLgBlock, DisplayCssName.DLgNone);
+                AppendBreakpointClass(classNames, ref display, fill.Xl, LayoutUtil.GetColXlCssName(fill.Xl), DisplayCssName.DXlBlock, DisplayCssName.DXlNone);
+                writer.AddAttribute(HtmlAttribute.Class, Css.CssName.ToString(RunningContext, classNames.ToArray()));
+            }
+
+            writer.RenderBeginTag(HtmlTag.Div);
+            writer.RenderEndTag();
+        }
+
+        /// <summary>
+        /// 追加一个断点的列跨度类名与显示类名
+        /// </summary>
+        /// <param name="classNames">类名集合</param>
+        /// <param name="display">当前断点之前的显示状态</param>
+        /// <param name="fill">该断点的填充跨度（0表示无需填充）</param>
+        /// <param name="colCssName">列跨度类名</param>
+        /// <param name="blockCssName">显示类名</param>
+        /// <param name="noneCssName">隐藏类名</param>
+        private static void AppendBreakpointClass(List<object> classNames, ref bool display, int fill, LayoutCssName colCssName, DisplayCssName blockCssName, DisplayCssName noneCssName)
+        {
+            bool need = fill > 0;
+            if (need)
+            {
+                classNames.Add(colCssName);
+            }
+            if (need != display)
+            {
+                classNames.Add(need ? blockCssName : noneCssName);
+                display = need;
             }
         }
 
@@ -213,7 +497,7 @@ namespace Ea.Web.UI
             {
                 bool labelRendered = RenderLabel(writer);
 
-                writer.AddAttribute(HtmlAttribute.Class, labelRendered ? "col-sm" : "col-sm col-form-nolabel");
+                writer.AddAttribute(HtmlAttribute.Class, labelRendered ? "col-sm col-form-content" : "col-sm col-form-content col-form-nolabel");
                 writer.RenderBeginTag(HtmlTag.Div);
 
                 try

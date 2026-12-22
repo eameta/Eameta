@@ -1269,6 +1269,7 @@ namespace Ea.Data.Engine
         internal bool ReduceEvaluation
         {
             get { return reduceEvaluation; }
+            set { reduceEvaluation = value; }
         }
 
         /// <summary>
@@ -1551,7 +1552,20 @@ namespace Ea.Data.Engine
         /// <returns></returns>
         public bool Exists()
         {
-            return GetRecordCount() > 0;
+            int originalMaxResults = maxResults;
+            int originalFirstResult = firstResult;
+            try
+            {
+                // 只取一行，且不受外层分页约束
+                maxResults = 1;
+                firstResult = 0;
+                return DaoImpl.Exists(this);
+            }
+            finally
+            {
+                maxResults = originalMaxResults;
+                firstResult = originalFirstResult;
+            }
         }
 
         /// <summary>

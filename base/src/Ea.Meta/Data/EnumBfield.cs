@@ -27,6 +27,7 @@ namespace Ea.Data
     /// 
     /// </summary>
     [Bfield(BfieldCategory.Other)]
+    [BfieldDataTypes(typeof(Int32Type))]
     [XmlSerializable]
     [GuidAttribute("96d77403-2897-4a74-b0de-0492a09dbe06")] //0374d7969728744ab0de0492a09dbe06
     public sealed class EnumBfield : AbstractFieldBfield
@@ -52,7 +53,7 @@ namespace Ea.Data
         /// <summary>
         /// 
         /// </summary>
-        [BentityValueRange(null, typeof(EnumTypesGetter))]
+        [TypeValueRange(null, typeof(EnumTypesGetter))]
         public Type EnumType
         {
             get;
@@ -78,6 +79,22 @@ namespace Ea.Data
         {
             object enumValue = Enum.ToObject(EnumType, value);
             return runningContext.GetString(enumValue) ?? enumValue.ToString();
+        }
+
+        /// <summary>
+        /// 获取值在设计器中的友好文本（枚举成员的显示名）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="value"></param>
+        /// <returns>无法翻译时返回 null，由调用方按原值显示</returns>
+        public override string GetValueDisplayText(IRunningContext runningContext, object value)
+        {
+            // 枚举类型可能尚未配置（设计期新建字段），此时不做翻译
+            if (EnumType == null || !(value is int int32Value))
+            {
+                return null;
+            }
+            return runningContext.GetString(Enum.ToObject(EnumType, int32Value));
         }
 
         #region 静态帮助方法

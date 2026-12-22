@@ -595,6 +595,9 @@
   <data name="Property_Ea_Deployment_ApplicationSummary_BasicMeta" xml:space="preserve">
     <value>Basic Level Metadata</value>
   </data>
+  <data name="Enum_Ea_Meta_MetaStoreType_None" xml:space="preserve">
+    <value>None (design disabled)</value>
+  </data>
   <data name="Enum_Ea_Meta_MetaStoreType_Basic" xml:space="preserve">
     <value>Basic Level Metadata</value>
   </data>
@@ -2359,6 +2362,9 @@ Gets a random integer value in the specified range.
   <data name="Enum_Ea_UsualText_DigestEndingTime" xml:space="preserve">
     <value>Digest End</value>
   </data>
+  <data name="Enum_Ea_UsualText_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
   <data name="Property_Ea_Authentication_AuthenticationProperties_DiagnosisAccessCode" xml:space="preserve">
     <value>Diagnosis Code</value>
   </data>
@@ -2619,6 +2625,9 @@ A simple conditional expression; uses *trueExpression* when the condition is met
   </data>
   <data name="Property_Ea_KernelConfiguration_DataIslandCacheSizeLimit" xml:space="preserve">
     <value>Data Island Cache Size Limit</value>
+  </data>
+  <data name="Property_Ea_KernelConfiguration_DesignStoreType" xml:space="preserve">
+    <value>Design Level</value>
   </data>
   <data name="Property_Ea_EaConfigurationSection_Designable_" xml:space="preserve">
     <value>Be sure to "restart the process" after toggling this item</value>
@@ -4047,6 +4056,9 @@ Checks whether the specified type is public.
   <data name="Enum_Ea_SysTasking_SysTaskStatus_Created" xml:space="preserve">
     <value>Created</value>
   </data>
+  <data name="Enum_Ea_SysTasking_SysTaskStatus_Scheduled" xml:space="preserve">
+    <value>Scheduled</value>
+  </data>
   <data name="Enum_Ea_SysTasking_SysTaskStatus_Processing" xml:space="preserve">
     <value>Processing</value>
   </data>
@@ -4160,5 +4172,41 @@ Checks whether the specified type is public.
   </data>
   <data name="Property_Ea_Logging_AuditFiltercondition_Client" xml:space="preserve">
     <value>Client</value>
+  </data>
+  <data name="Enum_Ea_Logging_AuditAction_Publish" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_Client" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_Duration" xml:space="preserve">
+    <value>Duration(ms)</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_TargetType" xml:space="preserve">
+    <value>Target Type</value>
+  </data>
+  <data name="Enum_Ea_Logging_LogField_TargetId" xml:space="preserve">
+    <value>Target ID</value>
+  </data>
+  <data name="Property_Ea_Logging_AuditFiltercondition_UserKey" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Property_Ea_Logging_AuditFiltercondition_TargetType" xml:space="preserve">
+    <value>Target Type</value>
+  </data>
+  <data name="Enum_Ea_UsualText_ControlTypeDisplayName" xml:space="preserve">
+    <value>Control Type Display Name</value>
   </data>
 </root>

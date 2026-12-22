@@ -97,6 +97,16 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Ul)]
         [EnumCssName(EnumCssType.Meta, "036c882661846946803b77b0a2e71a78")]
-        ListSortable
+        ListSortable,
+        /// <summary>
+        /// 字重-中等
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "fw-medium")]
+        FwMedium,
+        /// <summary>
+        /// 字重-半粗
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "fw-semibold")]
+        FwSemibold
     }
 }

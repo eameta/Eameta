@@ -121,6 +121,12 @@ namespace Ea.Web.UI
                 }
             }
 
+            // 链接目标控件
+            if (typeof(IResponderKeyControl).IsAssignableFrom(type))
+            {
+                propertyInterfaces.Add(nameof(IResponderKeyControl.ResponderKey), typeof(IResponderKeyControl));
+            }
+
             // 特殊声明上级控件
             object[] parentAttrs = type.GetCustomAttributes(typeof (SpecialParentAttribute), true);
             if (parentAttrs.Length > 0)

@@ -345,16 +345,7 @@ namespace Ea.Web.UI.Presentation
         /// <param name="control"></param>
         private static void RecursiveClearDynamicPresence(Control control)
         {
-            if (control.HasDynamicPresence)
-            {
-                // 动态下面可能还有动态，所以需要继续递归
-                control.SetDynamicPresence(Comb.Empty);
-            }
-
-            foreach (Control child in control.Controls)
-            {
-                RecursiveClearDynamicPresence(child);
-            }
+            DynamicPresenceUtil.ClearRecursive(control);
         }
 
         /// <summary>

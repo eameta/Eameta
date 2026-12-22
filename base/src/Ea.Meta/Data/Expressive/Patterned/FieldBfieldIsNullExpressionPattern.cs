@@ -21,6 +21,15 @@ namespace Ea.Data.Expressive.Patterned
     public sealed class FieldBfieldIsNullExpressionPattern : AbstractFieldBfieldExpressionPattern<AbstractFieldBfield>
     {
         /// <summary>
+        /// 模板优先级（通用模板排在字段类型专属模板之后）
+        /// </summary>
+        /// <remarks>“是否空引用”对所有字段类型都可用，属于通用模板，展示顺序应略后于“等于/不等于”等专属模式。</remarks>
+        protected override int TemplatePriority
+        {
+            get { return -1; }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="types"></param>

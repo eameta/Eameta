@@ -17,7 +17,7 @@ using System.Text;
 namespace Ea.Authorization
 {
     /// <summary>
-    /// 
+    /// 未授权异常（这种异常的优先级高，不拦截）
     /// </summary>
     [Serializable]
     public class UnauthorizedException: EaException

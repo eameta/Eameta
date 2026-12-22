@@ -20,6 +20,7 @@ using Ea.Authentication;
 using Ea.Authorization;
 using Ea.Authorization.Data;
 using Ea.Collections;
+using Ea.Data.Engine;
 using Ea.Data.Expressive;
 using Ea.Expressive;
 using Ea.Meta;
@@ -550,6 +551,13 @@ namespace Ea.Data.Operational
         /// <returns></returns>
         protected bool CheckDataRangeImpl(IRunningContext runningContext, Principal principal, Edata data, bool silence)
         {
+            // 修改/删除操作的数据范围应按修改前的数据判断，避免通过修改字段值绕过数据范围；
+            // 删除操作本身不改数据（结果与当前数据一致）；新增操作没有修改前数据，仍使用当前数据。
+            if (this is ModifyOperation || this is DeleteOperation)
+            {
+                data = data.GetOriginal();
+            }
+
             // 有父操作时，采用父操作的数据范围
             if (ParentOperation != null)
             {
@@ -590,14 +598,143 @@ namespace Ea.Data.Operational
 
             // 条件估值
             ExpressionResource expressionResource = Bentity.GetDynamicExpressionResource(runningContext);
+
+            // 发散关系（负向的一对多关系）会得到多条关联数据，内存估值只能取第一条，
+            // 因此改为把条件交给数据库按“存在性”判定；其余条件仍使用内存估值。
+            // 注意：只替换条件中的当前数据字段；JOIN 连接条件由 JoinSegment 生成并直接引用当前表列，
+            // 因此关系起点字段仍使用数据库中的值（未保存的修改不参与 JOIN）。
+            // 注意：IsRadiant 需要基于动态表达式资源、封装一层并设置查询量（参考 BentityComputing.CreateTargetCriteriaImpl）；
+            // 查询量不向上级追溯，直接在动态表达式资源上判断会恒为无发散关系，而表的静态表达式资源又不含动态资源。
+            ExpressionResource queryExpressionResource = new ExpressionResource(expressionResource);
+            queryExpressionResource.Queriables.Set(Bentity.SourcePrefix);
+            if (!data.DataKey.IsEmpty && EntityVariable.IsRadiant(runningContext, queryExpressionResource, condition))
+            {
+                Expression queryCondition = ReplaceCurrentDataVariables(condition, data, expressionResource, Bentity.SourcePrefix);
+                Expression queryExpression = Expression.And(queryCondition, EntityVariable.Eq(Bentity.Entity.IdFieldName, data.Id));
+                ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(queryExpressionResource, false);
+                // 这里是数据库查询，不应对查询条件做估值化简：条件中的当前数据字段已替换为内存值，
+                // 若再化简会把常量子条件提前求值（例如 `200 in (0, 100)` 恒假时整条条件短路成 1=0），
+                // 失去交给数据库按 JOIN/存在性判定的意义。
+                ((CriteriaImpl) criteria).ReduceEvaluation = false;
+                criteria.Add(queryExpression);
+                if (criteria.Exists())
+                {
+                    return true;
+                }
+                return UnauthorizedException.ReturnOrThrow(silence, Resources.TypeRes_Ea_Operational_Operation_UnauthorizedMessage);
+            }
+
             ExpressionContext expressionContext = ExpressionContext.Create(runningContext, expressionResource);
             expressionContext.VariableSources.Set(Bentity.SourcePrefix, data);
-            return condition.Evaluate<bool>(runningContext, expressionContext);
+            bool result = condition.Evaluate<bool>(runningContext, expressionContext);
+
+            if (result)
+            {
+                return true;
+            }
+
+            return UnauthorizedException.ReturnOrThrow(silence, Resources.TypeRes_Ea_Operational_Operation_UnauthorizedMessage);
+        }
+
+        /// <summary>
+        /// 将条件中当前数据自身字段的变量替换为数据中的内存值。
+        /// 关系变量（带关系前缀）保留给数据库 JOIN 处理。
+        /// </summary>
+        /// <param name="condition"></param>
+        /// <param name="data"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="currentSourcePrefix"></param>
+        /// <returns></returns>
+        internal static Expression ReplaceCurrentDataVariables(Expression condition, Edata data, ExpressionResource expressionResource, string currentSourcePrefix)
+        {
+            ArgumentValidation.CheckNull(nameof(condition), condition);
+            ArgumentValidation.CheckNull(nameof(data), data);
+            ArgumentValidation.CheckNull(nameof(expressionResource), expressionResource);
+
+            return condition.Replace(expression =>
+            {
+                if (!(expression is VariableExpression variable))
+                {
+                    return expression;
+                }
+
+                VariableName variableName = variable.VariableName;
+
+                // 关系变量由数据库 JOIN 处理
+                if (!string.IsNullOrEmpty(variableName.JoinPrefix))
+                {
+                    return expression;
+                }
+
+                // 只替换当前操作数据源的变量（别名先换成全局名再比较）
+                string sourcePrefix = expressionResource.EnsureGetSourcePrefix(variableName.SourcePrefix);
+                if (!string.IsNullOrEmpty(sourcePrefix)
+                    && sourcePrefix != currentSourcePrefix)
+                {
+                    return expression;
+                }
+
+                return CreateValueExpression(data[variableName.FieldName]);
+            });
+        }
+
+        /// <summary>
+        /// 根据运行时值创建常量表达式（按值类型分派，避免数值退化为字符串）。
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        internal static Expression CreateValueExpression(object value)
+        {
+            if (value == null)
+            {
+                return NullExpression.Instance;
+            }
+
+            switch (value)
+            {
+                case Comb comb:
+                    return new CombExpression(comb);
+
+                case bool boolean:
+                    return boolean ? TrueExpression.Instance : FalseExpression.Instance;
+
+                case short int16:
+                    return new Int16Expression(int16);
+
+                case int int32:
+                    return new Int32Expression(int32);
+
+                case long int64:
+                    return new Int64Expression(int64);
+
+                case double doubleValue:
+                    return new DoubleExpression(doubleValue);
+
+                case decimal decimalValue:
+                    return new DecimalExpression(decimalValue);
+
+                case DateTime dateTime:
+                    return new DateTimeExpression(dateTime);
+
+                case DateTimeOffset dateTimeOffset:
+                    return new DateTimeOffsetExpression(dateTimeOffset);
+
+                case string text:
+                    return new StringExpression(text);
+
+                default:
+                    return new StringExpression(value.ToString());
+            }
         }
 
         #endregion
 
         #region 运行时表单及字段可访问性
+
+        /// <summary>
+        /// 字段授权的使用场景
+        /// </summary>
+        protected internal virtual BfieldRightUsage RightUsage => BfieldRightUsage.Query;
 
         /// <summary>
         /// 获取运行时表单及字段读取访问性
@@ -606,7 +743,7 @@ namespace Ea.Data.Operational
         /// <returns></returns>
         public BentityRuntimeAccess GetRuntimeReadAccess(IRunningContext runningContext)
         {
-            return new BentityRuntimeAccess(Readables, null);
+            return new BentityRuntimeAccess(Readables, null, runningContext, RightUsage);
         }
 
         #endregion

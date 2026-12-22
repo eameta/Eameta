@@ -122,6 +122,9 @@ namespace Ea.Logging.Log4Net
             }
 
             LogContext logContext = LogContext.Current;
+            loggingEvent.Properties[CommonPersistence.FIELD_USER_KEY] = principal != null && principal.Identity != null && !principal.Identity.UserKey.IsEmpty
+                ? principal.Identity.UserKey.ToString()
+                : (logContext.UserKey ?? String.Empty);
             loggingEvent.Properties[LogContext.PROPERTY_IS_IGNORE_DEBUG] = logContext.IsDebugIgnore;
             loggingEvent.Properties[CommonPersistence.FIELD_PROCESS_ID] = Kernel.ProcessId;
             loggingEvent.Properties[CommonPersistence.FIELD_KERNEL_ID] = logContext.KernelId;

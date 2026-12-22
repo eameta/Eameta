@@ -16,6 +16,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Ea.Json;
 using Ea.Globalization;
+using Ea.Upload;
 using Ea.Security;
 using Ea.FileStoring;
 using Ea.Xml;
@@ -90,6 +91,18 @@ namespace Ea.Web.UI
             clientOptions.CountUpperLimit = 1;
             clientOptions.Currents.AddRange(InitialFiles);
 
+            ApplicationCustom applicationCustom = ApplicationCustom.Get(RunningContext);
+            clientOptions.MaxFileSize = applicationCustom.GetFileMaxSize();
+            clientOptions.ImageMaxSize = applicationCustom.GetImageMaxSize();
+            clientOptions.VideoMaxSize = applicationCustom.GetVideoMaxSize();
+            clientOptions.ImageTypes = string.Join(",", applicationCustom.GetImageTypes());
+            clientOptions.VideoTypes = string.Join(",", applicationCustom.GetVideoTypes());
+
+            UploadConfiguration uploadConfiguration = UploadConfiguration.GetCurrent();
+            clientOptions.ChunkSize = uploadConfiguration.ChunkSize;
+            clientOptions.ChunkThreshold = uploadConfiguration.ChunkThreshold;
+            clientOptions.ChunkRetry = uploadConfiguration.ChunkRetry;
+
             Script.RegisterAfterJs(new JavascriptBuilder().Append("Ea.UI.FileInput(")
                                               .Append(JsonUtil.Serialize(Kernel, clientOptions))
                                               .Append(");"));
@@ -131,6 +144,15 @@ namespace Ea.Web.UI
         [GuidAttribute("4cd77403-a43a-47fb-bc79-384d990a6076")] //0374d74c3aa4fb47bc79384d990a6076
         internal sealed class Upload: FileUpload
         {
+            /// <summary>
+            /// 通用文件上传按应用级“其他文件”默认上限校验（图片/视频仍按扩展名选择）
+            /// </summary>
+            /// <param name="fileName"></param>
+            /// <returns></returns>
+            protected override long GetMaxFileSize(string fileName)
+            {
+                return ApplicationCustom.Get(RunningContext).GetFileMaxSize(fileName);
+            }
         }
 
         #endregion

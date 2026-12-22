@@ -9,17 +9,18 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Runtime.InteropServices;
 using Ea.Authorization;
 using Ea.Data;
 using Ea.Data.Island;
 using Ea.Data.Operational;
 using Ea.Expressive;
+using Ea.Globalization;
 using Ea.Web.Responsive;
 using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
+using System;
+using System.Runtime.InteropServices;
 
 namespace Ea.Web.Mold.Entitic
 {
@@ -91,7 +92,10 @@ namespace Ea.Web.Mold.Entitic
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            current.Add<Edata>(GetResponderExtension().BentityOperation.ToSpecs()).Add<BentityRuntimeAccess>();
+            current.Items.Add<Edata>(string.Empty, string.Empty)
+                .AddDisplayName(new PlainMultilingualText("页面修改数据"))
+                .AddSpecs(GetResponderExtension().BentityOperation.ToSpecs());
+            current.Add<BentityRuntimeAccess>();
         }
     }
 }

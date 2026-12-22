@@ -286,6 +286,21 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "text-decoration-none")]
-        TextDecorationNone
+        TextDecorationNone,
+        /// <summary>
+        /// 文本对齐-居中（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "text-xxl-center")]
+        TextXxlCenter,
+        /// <summary>
+        /// 文本对齐-结束（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "text-xxl-end")]
+        TextXxlEnd,
+        /// <summary>
+        /// 文本对齐-起始（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "text-xxl-start")]
+        TextXxlStart
     }
 }

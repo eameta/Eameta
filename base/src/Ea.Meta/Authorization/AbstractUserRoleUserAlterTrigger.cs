@@ -68,23 +68,41 @@ namespace Ea.Authorization
         /// <param name="data"></param>
         protected override void Trigger(IRunningContext runningContext, Edata data)
         {
-            if (data.Status == DataStatus.New || data.Status == DataStatus.Existing)
+            try
             {
-                Edata endData = UserRoleTransference.RoleJoinSequence.InquiryFirst(runningContext, data, null);
-                DataKey roleKey = endData.GetDataKey(UserRoleTransference.RoleCite);
-
-                if (runningContext.Service<ISystemRoleService>().SystemRoles.TryGet(roleKey, out SystemRoles systemRoles))
+                if (data.Status == DataStatus.New || data.Status == DataStatus.Existing)
                 {
-                    if ((systemRoles & SystemRoles.Diagnosticians) > 0)
+                    Edata endData = UserRoleTransference.RoleJoinSequence.InquiryFirst(runningContext, data, null);
+                    DataKey roleKey = endData.GetDataKey(UserRoleTransference.RoleCite);
+
+                    if (runningContext.Service<ISystemRoleService>().SystemRoles.TryGet(roleKey, out SystemRoles systemRoles))
                     {
-                        // 不允许在这里设置诊断者身份（诊断者身份只能在配置中设置或通过诊断白名单设置）
-                        throw new UnauthorizedException($"不允许通过用户角色的方式设置{runningContext.GetString(SystemRoles.Diagnosticians)}身份。");
+                        if ((systemRoles & SystemRoles.Diagnosticians) > 0)
+                        {
+                            // 不允许在这里设置诊断者身份（诊断者身份只能在配置中设置或通过诊断白名单设置）
+                            throw new UnauthorizedException($"不允许通过用户角色的方式设置{runningContext.GetString(SystemRoles.Diagnosticians)}身份。");
+                        }
                     }
                 }
+
+                Release(runningContext, data);
+                WriteAudit(data, Ea.Logging.AuditResult.Success, null);
             }
+            catch (Exception ex)
+            {
+                WriteAudit(data, Ea.Logging.AuditResult.Failure, ex);
+                throw;
+            }
+        }
 
-            Release(runningContext, data);
-
+        /// <summary>
+        /// 写用户角色变更审核日志
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="result"></param>
+        /// <param name="error"></param>
+        private static void WriteAudit(Edata data, Ea.Logging.AuditResult result, Exception error)
+        {
             try
             {
                 Ea.Logging.AuditAction auditAction;
@@ -101,9 +119,12 @@ namespace Ea.Authorization
                         break;
                 }
                 Ea.Logging.AuditEntry entry = Ea.Logging.AuditEntry.ForData(data.DataKey, auditAction, data.Status, 1,
-                    $"UserRole={data.DataKey}");
+                    $"UserRole={data.DataKey}" + (error == null ? String.Empty : $"; Error={error.Message}"));
                 entry.Category = Ea.Logging.AuditCategory.Permission;
                 entry.Client = Ea.Logging.AuditClient.Web;
+                entry.Result = result;
+                entry.TargetType = "UserRole";
+                entry.TargetId = data.DataKey.Id.ToString();
                 Log.GetLogger(typeof(AbstractUserRoleUserAlterTrigger)).Audit(entry);
             }
             catch

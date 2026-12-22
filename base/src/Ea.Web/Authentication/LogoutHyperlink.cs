@@ -28,7 +28,7 @@ namespace Ea.Web.Authentication
     [ControlTag(ControlTag.Other)]
     [XmlSerializable]
     [GuidAttribute("eed67403-9d44-49ec-a63c-d06056a5af13")] //0374d6ee449dec49a63cd06056a5af13
-    public sealed class LogoutHyperlink : AbstractHtmlContainerElementControl
+    public sealed class LogoutHyperlink : AbstractHtmlContainerElementControl, IResponderKeyControl
     {
         /// <summary>
         /// 

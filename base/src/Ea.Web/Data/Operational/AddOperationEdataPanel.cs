@@ -9,16 +9,18 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using Ea.Acting;
 using Ea.Data.Island;
 using Ea.Data.Operational;
 using Ea.Expressive;
+using Ea.Globalization;
 using Ea.Operational;
+using Ea.Web.Authentication;
 using Ea.Web.Operational;
 using Ea.Xml;
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace Ea.Web.Data.Operational
 {
@@ -33,10 +35,12 @@ namespace Ea.Web.Data.Operational
     {
         private AddOperation operation;
         AddOperationEdataPanelPrefilling prefilling;
+        AddOperationEdataPanelPostfilling postfilling;
         private ActionSet preprocess;
+        private ActionSet postprocess;
         private Comb dataId;
 
-        private string prefillingTargetSourcePrefix;
+        private string fillingTargetSourcePrefix;
 
         /// <summary>
         /// 
@@ -83,6 +87,7 @@ namespace Ea.Web.Data.Operational
         /// <summary>
         /// 预处理流程
         /// </summary>
+        [AdvancedProperty]
         public ActionSet Preprocess
         {
             get { return preprocess ??= new ActionSet(this) { PropertyName = nameof(Preprocess) }; }
@@ -94,6 +99,24 @@ namespace Ea.Web.Data.Operational
                     value.PropertyName = nameof(Preprocess);
                 }
                 preprocess = value;
+            }
+        }
+
+        /// <summary>
+        /// 后处理流程（后装填之后执行）
+        /// </summary>
+        [AdvancedProperty]
+        public ActionSet Postprocess
+        {
+            get { return postprocess ??= new ActionSet(this) { PropertyName = nameof(Postprocess) }; }
+            set
+            {
+                if (value != null)
+                {
+                    value.SetParentMetaModel(this);
+                    value.PropertyName = nameof(Postprocess);
+                }
+                postprocess = value;
             }
         }
 
@@ -120,15 +143,15 @@ namespace Ea.Web.Data.Operational
         /// <summary>
         /// 
         /// </summary>
-        internal string PrefillingTargetSourcePrefix
+        internal string FillingTargetSourcePrefix
         {
             get
             {
-                if (prefillingTargetSourcePrefix == null)
+                if (fillingTargetSourcePrefix == null)
                 {
-                    prefillingTargetSourcePrefix = DataResource.Items.Get<Edata>(String.Empty).GlobalName;
+                    fillingTargetSourcePrefix = DataResource.Items.Get<Edata>(String.Empty).GlobalName;
                 }
-                return prefillingTargetSourcePrefix;
+                return fillingTargetSourcePrefix;
             }
         }
 
@@ -149,10 +172,37 @@ namespace Ea.Web.Data.Operational
         }
 
         /// <summary>
-        /// 加入动作
+        /// 新增后装填（提交收集数据后执行）
+        /// </summary>
+        public AddOperationEdataPanelPostfilling Postfilling
+        {
+            get { return postfilling ??= new() { Parent = this }; }
+            set
+            {
+                postfilling = value;
+                if (value != null)
+                {
+                    value.Parent = this;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 动作生成：为真时进入动作生成分支，否则进入普通数据收集分支
         /// </summary>
         [XmlIgnoreValue(false)]
+        [PropertyDesigner(InstantSaving = true)]
         public bool IsAddingAct
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 动作生成先决条件（为空表示无先决条件）
+        /// </summary>
+        [PropertyDesigner(IgnoreDynamicPredict = typeof(IgnoreDynamicIsNotAddingAct), DataType2 = typeof(LogicalExpression))]
+        public Expression AddingActPrecondition
         {
             get;
             set;
@@ -162,6 +212,7 @@ namespace Ea.Web.Data.Operational
         /// 动作序列阶段
         /// </summary>
         [XmlIgnoreValue(ActSequenceStage.AfterMain)]
+        [PropertyDesigner(IgnoreDynamicPredict = typeof(IgnoreDynamicIsNotAddingAct))]
         public ActSequenceStage ActSequenceStage
         {
             get;
@@ -232,6 +283,54 @@ namespace Ea.Web.Data.Operational
         }
 
         /// <summary>
+        /// 后装填
+        /// </summary>
+        /// <param name="data">装填目标数据</param>
+        private void Postfill(Edata data)
+        {
+            if (Postfilling == null || Postfilling.IsEmpty)
+            {
+                return;
+            }
+
+            Postfilling.EnsureInitialized(RunningContext);
+
+            ExpressionContext expressionContext = CreateExpressionContext(DataContext);
+            expressionContext.VariableSources.Set(Postfilling.TargetSourcePrefix, data);
+
+            Postfilling.Fill(RunningContext, expressionContext);
+        }
+
+        /// <summary>
+        /// 后处理
+        /// </summary>
+        private void ProcessPostprocess()
+        {
+            if (Postprocess.IsEmpty)
+            {
+                return;
+            }
+
+            ExpressionContext expressionContext = CreateExpressionContext(DataContext);
+            Transact($"执行“{GetDesigningDisplayName(RunningContext)}”的“{GetPropertyString<AddOperationEdataPanel>(nameof(Postprocess))}”。", trc => Postprocess.Execute(trc, expressionContext));
+        }
+
+        /// <summary>
+        /// 获取动作生成先决条件的估值结果（未配置先决条件时视为满足）
+        /// </summary>
+        /// <returns></returns>
+        private bool EvaluateAddingActPrecondition()
+        {
+            if (Expression.IsNullOrEmpty(AddingActPrecondition))
+            {
+                return true;
+            }
+
+            ExpressionContext expressionContext = CreateExpressionContext(DataContext);
+            return AddingActPrecondition.Evaluate<bool>(RunningContext, expressionContext);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="parent"></param>
@@ -239,7 +338,10 @@ namespace Ea.Web.Data.Operational
         protected override void DataResourceInitialize(DataResource parent, DataResource current)
         {
             base.DataResourceInitialize(parent, current);
-            current.Add<Edata>(AddOperation.ToSpecs()).Add<BentityRuntimeAccess>();
+            current.Items.Add<Edata>(string.Empty, string.Empty)
+                .AddDisplayName(new PlainMultilingualText("面板新增数据"))
+                .AddSpecs(AddOperation.ToSpecs());
+            current.Add<BentityRuntimeAccess>();
         }
 
         /// <summary>
@@ -261,16 +363,72 @@ namespace Ea.Web.Data.Operational
         /// <param name="prodromal"></param>
         protected override void CollectControl(bool prodromal)
         {
-            base.CollectControl(prodromal);
-
             if (IsAddingAct)
             {
-                ActSequence actSequence = DataContext.Get<ActSequence>();
-                Edata data = DataContext.Get<Edata>();
-
-                DataIsland.Set(data.DataKey, data.Diff());
-                actSequence.Add(new AddOperationAct(AddOperation, data.Id), ActSequenceStage.AfterMain);
+                CollectForAddingAct(prodromal);
             }
+            else
+            {
+                CollectForData(prodromal);
+            }
+        }
+
+        /// <summary>
+        /// 普通数据收集分支
+        /// </summary>
+        /// <param name="prodromal">预收集</param>
+        private void CollectForData(bool prodromal)
+        {
+            base.CollectControl(prodromal);
+
+            // 预收集不是正式提交，不执行后装填、后处理
+            if (prodromal)
+            {
+                return;
+            }
+
+            Edata data = DataContext.Get<Edata>();
+
+            // 后装填
+            Postfill(data);
+
+            // 后处理
+            ProcessPostprocess();
+        }
+
+        /// <summary>
+        /// 动作生成分支
+        /// </summary>
+        /// <param name="prodromal">预收集</param>
+        private void CollectForAddingAct(bool prodromal)
+        {
+            base.CollectControl(prodromal);
+
+            // 预收集不是正式提交，不执行后装填、后处理、动作生成
+            if (prodromal)
+            {
+                return;
+            }
+
+            Edata data = DataContext.Get<Edata>();
+
+            // 后装填
+            Postfill(data);
+
+            // 后处理
+            ProcessPostprocess();
+
+            // 数据写入数据岛，供动作执行时使用
+            DataIsland.Set(data.DataKey, data.Diff());
+
+            // 动作生成先决条件不满足时，只跳过生成动作
+            if (!EvaluateAddingActPrecondition())
+            {
+                return;
+            }
+
+            ActSequence actSequence = DataContext.Get<ActSequence>();
+            actSequence.Add(new AddOperationAct(AddOperation, data.Id), ActSequenceStage);
         }
 
         /// <summary>
@@ -280,7 +438,7 @@ namespace Ea.Web.Data.Operational
         protected override void Initialize4NewDesigningImpl(IRunningContext runningContext)
         {
             base.Initialize4NewDesigningImpl(runningContext);
-            Append(new Sheet().SetDynamicPresence(runningContext.Kernel.GetTypeId<EdataSheetEditDynamicPresence>()));
+            Append(new FormPanel().SetDynamicPresence(runningContext.Kernel.GetTypeId<EdataSheetEditDynamicPresence>()));
         }
 
         /// <summary>
@@ -292,7 +450,34 @@ namespace Ea.Web.Data.Operational
             base.Initialize(runningContext);
             operation = runningContext.Service<IOperationService>().Get<AddOperation>(OperationId);
             prefilling?.EnsureInitialized(runningContext);
+            postfilling?.EnsureInitialized(runningContext);
             preprocess?.Initialize(runningContext);
+            postprocess?.Initialize(runningContext);
         }
+
+        #region 属性动态忽略判断器
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private sealed class IgnoreDynamicIsNotAddingAct : IControlPropertyIgnoreDynamicPredict
+        {
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="runningContext"></param>
+            /// <param name="controlAnatomy"></param>
+            /// <param name="propertyAnatomy"></param>
+            /// <param name="instance"></param>
+            /// <param name="propertyValue"></param>
+            /// <returns></returns>
+            bool IControlPropertyIgnoreDynamicPredict.Predict(IRunningContext runningContext, ControlAnatomy controlAnatomy, ControlValuePropertyAnatomy propertyAnatomy, Control instance, object propertyValue)
+            {
+                AddOperationEdataPanel control = (AddOperationEdataPanel)instance;
+                return !control.IsAddingAct;
+            }
+        }
+
+        #endregion
     }
 }

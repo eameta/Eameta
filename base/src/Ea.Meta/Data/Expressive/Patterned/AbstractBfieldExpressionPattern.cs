@@ -28,6 +28,26 @@ namespace Ea.Data.Expressive.Patterned
         }
 
         /// <summary>
+        /// 模板优先级（数值越大越优先），默认为 0
+        /// </summary>
+        int IBfieldExpressionPattern.TemplatePriority
+        {
+            get { return TemplatePriority; }
+        }
+
+        /// <summary>
+        /// 模板优先级（数值越大越优先），默认为 0
+        /// </summary>
+        /// <remarks>
+        /// 仅用于决定同一业务元素下多个表达式样板的展示顺序，不影响表达式匹配裁决
+        /// （后者使用 IExpressionPattern.Priority）。
+        /// </remarks>
+        protected virtual int TemplatePriority
+        {
+            get { return 0; }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>

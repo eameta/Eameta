@@ -27,6 +27,10 @@ public enum SysTaskStatus
     /// </summary>
     Created = 0,
     /// <summary>
+    /// 待执行（按 NextRunTime 执行）
+    /// </summary>
+    Scheduled = 50,
+    /// <summary>
     /// 执行中
     /// </summary>
     Processing = 100,

@@ -163,7 +163,12 @@ namespace Ea.Data
             ArgumentValidation.CheckEmpty(nameof(name), name);
             try
             {
-                return (T)dictionary[name];
+                Bfield bfield = dictionary[name];
+                if (bfield is T result)
+                {
+                    return result;
+                }
+                throw CreateInvalidCastException(bfield, typeof(T), String.Format("“{0}”表中的字段“{1}”类型为“{2}”，不能作为“{3}”使用。", owner.EntityName, name, bfield.GetType().Name, typeof(T).Name));
             }
             catch (KeyNotFoundException ex)
             {
@@ -182,11 +187,37 @@ namespace Ea.Data
             ArgumentValidation.CheckEmpty(nameof(id), id);
             try
             {
-                return (T)idDictionary[id];
+                Bfield bfield = idDictionary[id];
+                if (bfield is T result)
+                {
+                    return result;
+                }
+                throw CreateInvalidCastException(bfield, typeof(T), String.Format("“{0}”表中标识为“{1}”的字段“{2}”类型为“{3}”，不能作为“{4}”使用。", owner.EntityName, id, bfield.Name, bfield.GetType().Name, typeof(T).Name));
             }
             catch (KeyNotFoundException ex)
             {
                 throw new EaException(String.Format("“{0}”表中找不到标识为“{1}”的字段。", owner.EntityName, id), ex);
+            }
+        }
+
+        /// <summary>
+        /// 创建字段类型不匹配的异常（携带字段所属表与期望类型的上下文，便于定位元数据）
+        /// </summary>
+        /// <param name="bfield">字段</param>
+        /// <param name="targetType">期望的字段类型</param>
+        /// <param name="message">异常消息</param>
+        /// <returns></returns>
+        private Exception CreateInvalidCastException(Bfield bfield, Type targetType, string message)
+        {
+            InvalidCastException inner = new InvalidCastException(String.Format("Unable to cast object of type '{0}' to type '{1}'.", bfield.GetType().FullName, targetType.FullName));
+            try
+            {
+                return new MetaModelException(owner, message, inner);
+            }
+            catch (Exception)
+            {
+                // 表未初始化（如未设置 EntityName，无法生成元模型标识）时，退化为仅携带表/字段/类型上下文的异常
+                return new EaException(message, inner);
             }
         }
 

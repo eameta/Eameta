@@ -9,6 +9,7 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
 using Ea.Data.Command;
 using Ea.Data.Island;
 using Ea.Expressive;
@@ -52,6 +53,11 @@ namespace Ea.Data.Operational
             get;
             set;
         }
+
+        /// <summary>
+        /// 字段授权的使用场景
+        /// </summary>
+        protected internal override BfieldRightUsage RightUsage => BfieldRightUsage.Add;
 
         /// <summary>
         /// 执行

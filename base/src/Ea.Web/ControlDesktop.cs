@@ -12,6 +12,7 @@
 using Ea.Authentication;
 using Ea.Authorization;
 using Ea.Data;
+using Ea.Meta;
 using Ea.Web.Authorization;
 using Ea.Web.Customization;
 using Ea.Web.Data.Maintain;
@@ -119,8 +120,8 @@ namespace Ea.Web
             CreateHeader(body.Controls, "日志", "各种类型日志查看");
             HtmlP logP = new HtmlP();
             body.Controls.Add(logP.AddStyle("line-height", "2.75rem"));
+            CreateHyperlink<AuditList>(logP.Controls, GetString<AuditList>());
             CreateHyperlink<RequestLogList>(logP.Controls, "请求日志");
-            CreateHyperlink<AuditList>(logP.Controls, "数据日志");
             CreateHyperlink<SqlLogList>(logP.Controls, "SQL日志");
             CreateHyperlink<PerformanceLogList>(logP.Controls, "性能日志");
             CreateHyperlink<LogList>(logP.Controls, "常规日志");
@@ -158,6 +159,10 @@ namespace Ea.Web
                     if (!control.Kernel.Properties.ConfigurationSection.Designable)
                     {
                         div.SetContent("由于应用基本配置未开启设计功能，当前设计功能已禁用。");
+                    }
+                    else if (control.Kernel.DesignStoreType == MetaStoreType.None)
+                    {
+                        div.SetContent("由于未配置可用的设计等级（DesignStoreType），当前设计功能已禁用。");
                     }
                     else if (GetDesignEntryType(control.Kernel) == null)
                     {
@@ -209,7 +214,7 @@ namespace Ea.Web
             new HtmlA().AppendTo<HtmlA>(container)
                 .AddDataBinding(delegate(DataContext dataContext, AbstractHtmlA a)
                                          {
-                                             if (!a.Kernel.Designable)
+                                             if (!a.Kernel.DesignAvailable)
                                              {
                                                  a.Visible = false;
                                                  return;

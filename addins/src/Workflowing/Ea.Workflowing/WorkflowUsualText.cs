@@ -35,9 +35,17 @@ namespace Ea.Workflowing
         /// </summary>
         ActivityAllocate,
         /// <summary>
+        /// 流程{流程号}:分派
+        /// </summary>
+        ActivityAllocate0,
+        /// <summary>
         /// 抄送
         /// </summary>
         ActivityCc,
+        /// <summary>
+        /// 流程{流程号}:抄送
+        /// </summary>
+        ActivityCc0,
         /// <summary>
         /// 完成
         /// </summary>
@@ -46,6 +54,10 @@ namespace Ea.Workflowing
         /// 主办
         /// </summary>
         ActivityExecute,
+        /// <summary>
+        /// 流程{流程号}:主办
+        /// </summary>
+        ActivityExecute0,
         /// <summary>
         /// 仅保存
         /// </summary>
@@ -59,6 +71,10 @@ namespace Ea.Workflowing
         /// </summary>
         AddPreManualActivity,
         /// <summary>
+        /// 送审
+        /// </summary>
+        CreateWorkflow,
+        /// <summary>
         /// 办理设置
         /// </summary>
         DoingOptions,
@@ -70,6 +86,10 @@ namespace Ea.Workflowing
         /// 运行过程
         /// </summary>
         RunProcessing,
+        /// <summary>
+        /// 查看流程{流程号}-{状态}
+        /// </summary>
+        ViewWorkflow0_1,
         /// <summary>
         /// 工作项
         /// </summary>

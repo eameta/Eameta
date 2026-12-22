@@ -106,6 +106,33 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 主动作后 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Acting_ActSequenceStage_AfterMain {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Acting_ActSequenceStage_AfterMain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 主动作前 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Acting_ActSequenceStage_BeforeMain {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Acting_ActSequenceStage_BeforeMain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 主动作 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Acting_ActSequenceStage_Main {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Acting_ActSequenceStage_Main", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 高精度数数组 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_AI_AiFuncToolArgType_ArrayDecimal {
@@ -264,6 +291,123 @@ namespace Ea.Properties {
         internal static string Enum_Ea_Authentication_UserStatus_Online {
             get {
                 return ResourceManager.GetString("Enum_Ea_Authentication_UserStatus_Online", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 平均值 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_ConvergingType_Avg {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_ConvergingType_Avg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 计数 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_ConvergingType_Count {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_ConvergingType_Count", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最大值 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_ConvergingType_Max {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_ConvergingType_Max", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 最小值 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_ConvergingType_Min {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_ConvergingType_Min", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 求和 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_ConvergingType_Sum {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_ConvergingType_Sum", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 待重算 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_Digestive_DigestSectionStatus_Dirty {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_Digestive_DigestSectionStatus_Dirty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 初始 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_Digestive_DigestSectionStatus_Initial {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_Digestive_DigestSectionStatus_Initial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 有效 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_Digestive_DigestSectionStatus_Valid {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_Digestive_DigestSectionStatus_Valid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 日 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_DigestPeriod_Day {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_DigestPeriod_Day", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 月 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_DigestPeriod_Month {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_DigestPeriod_Month", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 季 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_DigestPeriod_Quarter {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_DigestPeriod_Quarter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 周 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_DigestPeriod_Week {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_DigestPeriod_Week", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 年 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Confluences_DigestPeriod_Year {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Confluences_DigestPeriod_Year", resourceCulture);
             }
         }
         
@@ -511,20 +655,74 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 忽略 的本地化字符串。
-        /// </summary>
-        internal static string Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Ignore {
-            get {
-                return ResourceManager.GetString("Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Ignore", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 自动添加 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_New {
             get {
                 return ResourceManager.GetString("Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 已批准 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_DataRecordStatus_Approved {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_DataRecordStatus_Approved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 草稿 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_DataRecordStatus_Draft {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_DataRecordStatus_Draft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 审批中 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_DataRecordStatus_InApproval {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_DataRecordStatus_InApproval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 已作废 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_DataRecordStatus_Invalidated {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_DataRecordStatus_Invalidated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 已否决 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_DataRecordStatus_Rejected {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_DataRecordStatus_Rejected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 已退回 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_DataRecordStatus_Returned {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_DataRecordStatus_Returned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 已撤销 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Data_DataRecordStatus_Withdrawn {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Data_DataRecordStatus_Withdrawn", resourceCulture);
             }
         }
         
@@ -1006,7 +1204,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表间计算 的本地化字符串。
+        ///   查找类似 表间联动 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_UsualMetaModel_BentityComputing {
             get {
@@ -1141,6 +1339,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 字段“{0}”配置为冗余字段，但冗余关联字段“{1}”不是引用单表或字典关联字段。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_AbstractNativeBfield_InvalidRedundantCiteBfield {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_AbstractNativeBfield_InvalidRedundantCiteBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 找不到名称为“{0}”的表。 的本地化字符串。
         /// </summary>
         internal static string Ex_Ea_Data_BentityConfigurator_NotFoundByName {
@@ -1173,6 +1380,42 @@ namespace Ea.Properties {
         internal static string Ex_Ea_Data_Citing_CiteRequirement_CannotDeleting {
             get {
                 return ResourceManager.GetString("Ex_Ea_Data_Citing_CiteRequirement_CannotDeleting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 删除{0}数据({1})时发生并发冲突：数据不存在或已被其他操作删除，请刷新后重试。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Command_EdataDeleteCommand_Conflict {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Command_EdataDeleteCommand_Conflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数值偏移结果“{0}”无法精确写入目标字段“{1}”，请检查偏移表达式与目标字段的数据类型/精度是否匹配。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_OffsetPrecisionLost {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_OffsetPrecisionLost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数值偏移联动的来源条件只能引用来源表“{0}”的本表字段，不能引用字段“{1}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceConditionOnlySourceEntity {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceConditionOnlySourceEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数据侦听器的触发条件只能引用本表“{0}”的字段，不能引用字段“{1}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields", resourceCulture);
             }
         }
         
@@ -1650,6 +1893,24 @@ namespace Ea.Properties {
         internal static string Property_Ea_AI_AiChatActivity_TopP {
             get {
                 return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_TopP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 用户文件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiChatActivity_UserFiles {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_UserFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 用户文件：运行时取到的文件作为文件内容片段随用户消息一起提交（图片走图片片段，其余走文件片段） 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_AI_AiChatActivity_UserFiles_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_AI_AiChatActivity_UserFiles_Schema", resourceCulture);
             }
         }
         
@@ -2821,6 +3082,51 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 状态键 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_RoleInheritStateBentitySpec_KeyBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_RoleInheritStateBentitySpec_KeyBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 版本号 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_RoleInheritStateBentitySpec_VersionBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_RoleInheritStateBentitySpec_VersionBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 锁定者 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_RoleInheritStateBentitySpec_LockOwnerBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_RoleInheritStateBentitySpec_LockOwnerBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 锁定时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_RoleInheritStateBentitySpec_LockTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_RoleInheritStateBentitySpec_LockTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 更新时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_RoleInheritStateBentitySpec_UpdatedTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_RoleInheritStateBentitySpec_UpdatedTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 关系来源表 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Authorization_RoleInheritItem_Entity {
@@ -2952,6 +3258,33 @@ namespace Ea.Properties {
         internal static string Property_Ea_Authorization_UserRoleTransference_EntityName {
             get {
                 return ResourceManager.GetString("Property_Ea_Authorization_UserRoleTransference_EntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_UserRoleExpansion_EntityName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_UserRoleExpansion_EntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀关系 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_UserRoleExpansion_RoleJoinPrefix {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_UserRoleExpansion_RoleJoinPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀关系 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Authorization_UserRoleExpansion_RoleJoinSequence {
+            get {
+                return ResourceManager.GetString("Property_Ea_Authorization_UserRoleExpansion_RoleJoinSequence", resourceCulture);
             }
         }
         
@@ -3217,6 +3550,231 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 备注 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Confluence_Comment {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Confluence_Comment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 摘要周期 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Confluence_DigestPeriod {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Confluence_DigestPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 忽略边界时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Confluence_IgnoreMarginDateTime {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Confluence_IgnoreMarginDateTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Confluence_TargetEntityName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Confluence_TargetEntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 条件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_ConfluentSource_Condition {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_ConfluentSource_Condition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 摘要基准时间字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_ConfluentSource_DigestStandardTimeFieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_ConfluentSource_DigestStandardTimeFieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 禁用 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_ConfluentSource_Disabled {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_ConfluentSource_Disabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_ConfluentSource_EntityName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_ConfluentSource_EntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 排序 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_ConfluentSource_Orders {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_ConfluentSource_Orders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 允许无基准项 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_ConfluentSource_PermitNoFixedItem {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_ConfluentSource_PermitNoFixedItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 仅更新现有数据 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_ConfluentSource_UpdateExistOnly {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_ConfluentSource_UpdateExistOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 合并基准项 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_AbstractConfluentConversion_IsMergeReference {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_AbstractConfluentConversion_IsMergeReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_AbstractConfluentConversion_TargetBfieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_AbstractConfluentConversion_TargetBfieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 合并基准项 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_BfieldToBfield_IsMergeReference {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_BfieldToBfield_IsMergeReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_BfieldToBfield_SourceBfieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_BfieldToBfield_SourceBfieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_BfieldToBfield_TargetBfieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_BfieldToBfield_TargetBfieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 聚合方式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_ConvergingToBfield_ConvergingType {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_ConvergingToBfield_ConvergingType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 聚合表达式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceExpression {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 聚合字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceFieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_ConvergingToBfield_SourceFieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 含聚合 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_ExpressionToBfield_Converging {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_ExpressionToBfield_Converging", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表达式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Conversions_ExpressionToBfield_Expression {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Conversions_ExpressionToBfield_Expression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 摘要表名 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_EntityNameBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_EntityNameBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 片段起始时间 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StartingTimeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StartingTimeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 状态 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StatusBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Digestive_DigestSectionBentitySpec_StatusBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 汇合数据源 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Confluences_Filling_ConfluenceFillingItem_ConfluentSourceId {
+            get {
+                return ResourceManager.GetString("Property_Ea_Confluences_Filling_ConfluenceFillingItem_ConfluentSourceId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 常用布尔含义，取值域为 BooleanMeaning，决定真和假在界面上的文字与语义，例如是/否、启用/停用。 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_AbstractBooleanBfield_UsualMeaning_Schema {
@@ -3298,6 +3856,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 范围验证提示信息 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_AbstractDateBfield_RangeValidationAlertMessage {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_AbstractDateBfield_RangeValidationAlertMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 编辑精度 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_AbstractDateTimeBfield_EditingPrecise {
@@ -3330,6 +3897,15 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_AbstractDateTimeBfield_LinkedBfield {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_AbstractDateTimeBfield_LinkedBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 范围验证提示信息 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_AbstractDateTimeBfield_RangeValidationAlertMessage {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_AbstractDateTimeBfield_RangeValidationAlertMessage", resourceCulture);
             }
         }
         
@@ -3685,7 +4261,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 冗余来源字段名：该冗余字段的值取自来源表的这个字段。 的本地化字符串。
+        ///   查找类似 冗余来源字段名：该冗余字段的值取自来源表（引用单表或字典关联的目标表）的该字段。 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_AbstractNativeBfield_BfieldNameOfRedundantSource_Schema {
             get {
@@ -3820,7 +4396,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 冗余关联字段名：冗余数据所在的关联字段，指向冗余目标表。 的本地化字符串。
+        ///   查找类似 冗余关联字段名：冗余数据所在的关联字段（引用单表或字典关联字段），指向冗余目标表。 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_AbstractNativeBfield_RedundantSiciteBfieldName_Schema {
             get {
@@ -3888,6 +4464,33 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_AbstractNativeBfield_UniqueMessage_Schema {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_AbstractNativeBfield_UniqueMessage_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 验证提示信息 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_AbstractNativeBfield_ValidationAlertMessage {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_AbstractNativeBfield_ValidationAlertMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 验证条件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_AbstractNativeBfield_ValidationCondition {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_AbstractNativeBfield_ValidationCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 验证条件：为真时字段值才有效，同时决定编辑时可选的枚举项。 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_AbstractNativeBfield_ValidationCondition_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_AbstractNativeBfield_ValidationCondition_Schema", resourceCulture);
             }
         }
         
@@ -3960,6 +4563,15 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_AbstractNumericBfield_LowerLimit_Schema {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_AbstractNumericBfield_LowerLimit_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 范围验证提示信息 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_AbstractNumericBfield_RangeValidationAlertMessage {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_AbstractNumericBfield_RangeValidationAlertMessage", resourceCulture);
             }
         }
         
@@ -4510,24 +5122,6 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_Bfield_EnableQueryShortcut {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_Bfield_EnableQueryShortcut", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 启用独立授权 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Data_Bfield_EnableRight {
-            get {
-                return ResourceManager.GetString("Property_Ea_Data_Bfield_EnableRight", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 省略即 false；为 true 时该字段可单独授权，否则随模块权限。 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Data_Bfield_EnableRight_Schema {
-            get {
-                return ResourceManager.GetString("Property_Ea_Data_Bfield_EnableRight_Schema", resourceCulture);
             }
         }
         
@@ -6007,15 +6601,6 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 目标表 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Data_Importable_ImportPlan_TargetEntityName {
-            get {
-                return ResourceManager.GetString("Property_Ea_Data_Importable_ImportPlan_TargetEntityName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 参数项 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_Importable_ImportPlan_Parameters {
@@ -6057,6 +6642,15 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_Importable_ImportPlan_Source {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_Importable_ImportPlan_Source", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Importable_ImportPlan_TargetEntityName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Importable_ImportPlan_TargetEntityName", resourceCulture);
             }
         }
         
@@ -6502,7 +7096,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 枚举项 的本地化字符串。
+        ///   查找类似 枚举项集 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_MetaEnumBfield_Items {
             get {
@@ -6516,15 +7110,6 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_MetaEnumBfield_Items_Schema {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_MetaEnumBfield_Items_Schema", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 元枚举项集 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Data_MetaEnumBfield_MetaEnumItems {
-            get {
-                return ResourceManager.GetString("Property_Ea_Data_MetaEnumBfield_MetaEnumItems", resourceCulture);
             }
         }
         
@@ -6547,7 +7132,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 枚举项 的本地化字符串。
+        ///   查找类似 枚举项集 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Data_MetaTextEnumBfield_Items {
             get {
@@ -6561,15 +7146,6 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_MetaTextEnumBfield_Items_Schema {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_MetaTextEnumBfield_Items_Schema", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 文本元枚举项集 的本地化字符串。
-        /// </summary>
-        internal static string Property_Ea_Data_MetaTextEnumBfield_MetaTextEnumItems {
-            get {
-                return ResourceManager.GetString("Property_Ea_Data_MetaTextEnumBfield_MetaTextEnumItems", resourceCulture);
             }
         }
         
@@ -7727,6 +8303,150 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 来源数据筛选条件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceCondition {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据筛选条件：对来源数据逐条筛选 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceCondition_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceCondition_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceEntityName {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceEntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据表：直接查询方式下要取数的数据表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceEntityName_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceEntityName_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源文件字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceFileBfieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceFileBfieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源文件字段：来源数据上的文件字段，文件列表字段会展开为多个文件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceFileBfieldName_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceFileBfieldName_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源关联关系 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceJoinPrefix {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceJoinPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源关联关系：从来源数据源到来源数据表的关联路径 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceJoinPrefix_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceJoinPrefix_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据排序条件 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceOrders {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceOrders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据排序条件：决定取数的先后顺序 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceOrders_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceOrders_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据随机排序 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceRandomOrder {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceRandomOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据随机排序：为真时随机取来源数据 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceRandomOrder_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceRandomOrder_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据源 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceSourcePrefix {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceSourcePrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据源前缀：为空表示直接查询来源数据表 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceSourcePrefix_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceSourcePrefix_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据条数上限 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceUpperLimit {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceUpperLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源数据条数上限：默认只取第一条来源数据 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_BentityFileItem_SourceUpperLimit_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_BentityFileItem_SourceUpperLimit_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 标识 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_FileStoring_FileDisk_Key {
@@ -7804,6 +8524,24 @@ namespace Ea.Properties {
         internal static string Property_Ea_FileStoring_FileIndexBentitySpec_SizeBfield {
             get {
                 return ResourceManager.GetString("Property_Ea_FileStoring_FileIndexBentitySpec_SizeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件项 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_FileSet_Items {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_FileSet_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件项集合：按顺序取文件，取单个内容时取第一个 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_FileStoring_FileSet_Items_Schema {
+            get {
+                return ResourceManager.GetString("Property_Ea_FileStoring_FileSet_Items_Schema", resourceCulture);
             }
         }
         
@@ -8735,6 +9473,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 任务类型 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_SysTasking_SysTaskBentitySpec_TypeBfield {
+            get {
+                return ResourceManager.GetString("Property_Ea_SysTasking_SysTaskBentitySpec_TypeBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 用户 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_SysTasking_SysTaskBentitySpec_UserBfield {
@@ -9518,6 +10265,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 角色继承状态 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Authorization_RoleInheritStateBentitySpec {
+            get {
+                return ResourceManager.GetString("Type_Ea_Authorization_RoleInheritStateBentitySpec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 角色继承重算 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Authorization_RoleInheritCalculatingAction {
@@ -9608,6 +10364,123 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 膨胀表 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Authorization_UserRoleExpansion {
+            get {
+                return ResourceManager.GetString("Type_Ea_Authorization_UserRoleExpansion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀表实体名不能为空。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_EntityNameEmpty {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_EntityNameEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体不能与用户角色实体“{0}”相同。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_SameAsUserRole {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_SameAsUserRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”被重复配置，同一用户角色规格下每张膨胀表只能配置一次。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_DuplicateEntityName {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_DuplicateEntityName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 找不到膨胀目标实体“{0}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_NotFound {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”必须是无主键实体。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_MustBeNoId {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_MustBeNoId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 用户角色规格缺少用户字段或角色字段，无法校验膨胀目标。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_UserRoleFieldMissing {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_UserRoleFieldMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”缺少{1}字段“{2}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_FieldMissing {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_FieldMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”的{1}字段“{2}”类型与用户角色表不一致。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_FieldTypeMismatch {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_FieldTypeMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”未配置膨胀关系。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_RoleJoinNotConfigured {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_RoleJoinNotConfigured", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”的膨胀关系无法解析。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_RoleJoinParseFailed {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_RoleJoinParseFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”的膨胀关系不能为空。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEmpty {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 膨胀目标实体“{0}”的膨胀关系终点必须是角色实体。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEndNotRole {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEndNotRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 用户角色来源新增触发器 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Authorization_UserRoleUserAddTrigger {
@@ -9667,6 +10540,69 @@ namespace Ea.Properties {
         internal static string Type_Ea_Batch_BatchProcessingItemBentitySpec {
             get {
                 return ResourceManager.GetString("Type_Ea_Batch_BatchProcessingItemBentitySpec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 汇合定义 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Confluences_Confluence {
+            get {
+                return ResourceManager.GetString("Type_Ea_Confluences_Confluence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 汇合数据源 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Confluences_ConfluentSource {
+            get {
+                return ResourceManager.GetString("Type_Ea_Confluences_ConfluentSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 字段直映 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Confluences_Conversions_BfieldToBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_Confluences_Conversions_BfieldToBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 聚合转字段 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Confluences_Conversions_ConvergingToBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_Confluences_Conversions_ConvergingToBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 表达式转字段 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Confluences_Conversions_ExpressionToBfield {
+            get {
+                return ResourceManager.GetString("Type_Ea_Confluences_Conversions_ExpressionToBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 摘要片段状态 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Confluences_Digestive_DigestSectionBentitySpec {
+            get {
+                return ResourceManager.GetString("Type_Ea_Confluences_Digestive_DigestSectionBentitySpec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 汇合数据源装填 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Confluences_Filling_ConfluenceFillingItem {
+            get {
+                return ResourceManager.GetString("Type_Ea_Confluences_Filling_ConfluenceFillingItem", resourceCulture);
             }
         }
         
@@ -9959,7 +10895,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表间计算 的本地化字符串。
+        ///   查找类似 表间联动 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_BentityComputing {
             get {
@@ -9968,7 +10904,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 依存计算 的本地化字符串。
+        ///   查找类似 依存联动 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_Dependent_DependentComputing {
             get {
@@ -9986,7 +10922,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 极值计算 的本地化字符串。
+        ///   查找类似 极值联动 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_Extreme_ExtremumComputing {
             get {
@@ -10022,7 +10958,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 特征采集计算 的本地化字符串。
+        ///   查找类似 特征采集联动 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing {
             get {
@@ -10040,7 +10976,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表间计算服务 的本地化字符串。
+        ///   查找类似 表间联动服务 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_IBentityComputingService {
             get {
@@ -10049,7 +10985,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 数值偏移计算 的本地化字符串。
+        ///   查找类似 数值偏移联动 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_NumericOffset_NumericOffsetComputing {
             get {
@@ -10085,7 +11021,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 单值计算 的本地化字符串。
+        ///   查找类似 单值联动 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_SingleValue_SingleValueComputing {
             get {
@@ -10108,6 +11044,15 @@ namespace Ea.Properties {
         internal static string Type_Ea_Data_CreatorBfield {
             get {
                 return ResourceManager.GetString("Type_Ea_Data_CreatorBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数据记录状态 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_DataRecordStatus {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_DataRecordStatus", resourceCulture);
             }
         }
         
@@ -10441,6 +11386,15 @@ namespace Ea.Properties {
         internal static string Type_Ea_Data_Expressive_Patterned_FieldBfieldIsNullExpressionPattern {
             get {
                 return ResourceManager.GetString("Type_Ea_Data_Expressive_Patterned_FieldBfieldIsNullExpressionPattern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 (不)等于/大小于 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Expressive_Patterned_FileListBfieldExpressionPattern {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Expressive_Patterned_FileListBfieldExpressionPattern", resourceCulture);
             }
         }
         
@@ -11984,6 +12938,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 表文件项 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_FileStoring_BentityFileItem {
+            get {
+                return ResourceManager.GetString("Type_Ea_FileStoring_BentityFileItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 文件区 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_FileStoring_FileDisk {
@@ -12016,6 +12979,24 @@ namespace Ea.Properties {
         internal static string Type_Ea_FileStoring_FileIndexBfield {
             get {
                 return ResourceManager.GetString("Type_Ea_FileStoring_FileIndexBfield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件项 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_FileStoring_FileItem {
+            get {
+                return ResourceManager.GetString("Type_Ea_FileStoring_FileItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件集 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_FileStoring_FileSet {
+            get {
+                return ResourceManager.GetString("Type_Ea_FileStoring_FileSet", resourceCulture);
             }
         }
         
@@ -12982,7 +13963,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表计算来源表 的本地化字符串。
+        ///   查找类似 表间联动来源表 的本地化字符串。
         /// </summary>
         internal static string TypeRes_Ea_Data_Computing_BentityComputing_SourceSourcePrefix {
             get {
@@ -12991,7 +13972,7 @@ namespace Ea.Properties {
         }
         
         /// <summary>
-        ///   查找类似 表计算目标表 的本地化字符串。
+        ///   查找类似 表间联动目标表 的本地化字符串。
         /// </summary>
         internal static string TypeRes_Ea_Data_Computing_BentityComputing_TargetSourcePrefix {
             get {
@@ -13315,11 +14296,38 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 表文件项：按来源数据（数据源或数据表）取指定文件字段的文件内容 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_FileStoring_BentityFileItem_Schema {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_FileStoring_BentityFileItem_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 &lt;默认&gt; 的本地化字符串。
         /// </summary>
         internal static string TypeRes_Ea_FileStoring_FileDisk_Default {
             get {
                 return ResourceManager.GetString("TypeRes_Ea_FileStoring_FileDisk_Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件项：文件集中的一个来源，可提供零到多个文件内容 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_FileStoring_FileItem_Schema {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_FileStoring_FileItem_Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 文件集：一组文件项，运行时汇总各文件项取到的文件内容 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_FileStoring_FileSet_Schema {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_FileStoring_FileSet_Schema", resourceCulture);
             }
         }
         

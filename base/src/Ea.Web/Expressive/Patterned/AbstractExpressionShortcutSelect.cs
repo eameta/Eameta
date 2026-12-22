@@ -238,7 +238,8 @@ namespace Ea.Web.Expressive.Patterned
         /// <param name="group"></param>
         private void AddExpressionOptions(IEnumerable<UsualExpression> enumerable, string group)
         {
-            HashSet<string> existed = new();
+            List<string> values = new List<string>();
+            List<UsualExpression> usualExpressions = new List<UsualExpression>();
             foreach (UsualExpression usualExpression in enumerable)
             {
                 string value;
@@ -251,13 +252,23 @@ namespace Ea.Web.Expressive.Patterned
                     value = usualExpression.Expression.ToString();
                 }
 
-                if (existed.Contains(value))
+                // 后加入的优先
+                if (values.Contains(value))
                 {
-                    // 排除已有
-                    continue;
+                    int index = values.IndexOf(value);
+                    values.RemoveAt(index);
+                    usualExpressions.RemoveAt(index);
                 }
+
+                values.Add(value);
+                usualExpressions.Add(usualExpression);
+            }
+
+            for (int i = 0; i < values.Count; i++)
+            {
+                UsualExpression usualExpression = usualExpressions[i];
+                string value = values[i];
                 expressionSelect.Options.Add(new ControlDataItem<string>(usualExpression.DisplayName, value, group) { Subtext = usualExpression.Comment });
-                existed.Add(value);
             }
         }
 

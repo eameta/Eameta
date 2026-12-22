@@ -1,4 +1,4 @@
-﻿.$ {
+.$ {
     --ea-workflow-bg-color: #f5f5f7;
     --ea-workflow-node-box-width: 16rem;
     --ea-workflow-node-box-min-height: 5rem;
@@ -10,6 +10,23 @@
     --ea-workflow-agree-or-refuse-node-box-title-bg: rgb(255, 148, 62);
     --ea-workflow-done-node-box-title-bg: rgb(158, 200, 82);
     --ea-workflow-cc-node-box-title-bg: rgb(50, 150, 250);
+    /* 画布/连线/节点/文字：统一变量，dark 在文件末尾覆盖 */
+    --ea-workflow-line-color: #cacaca;
+    --ea-workflow-active-color: #3296fa;
+    --ea-workflow-active-shadow-color: #3296fa4d;
+    --ea-workflow-error-color: #f25643;
+    --ea-workflow-success-color: #15bc83;
+    --ea-workflow-text-color: #191f25;
+    --ea-workflow-text-subtle: #191f258f;
+    --ea-workflow-placeholder-color: #bfbfbf;
+    --ea-workflow-node-bg: #fff;
+    --ea-workflow-hover-bg: #efefef;
+    --ea-workflow-border-subtle: #f6f6f6;
+    --ea-workflow-shadow-color: #0000001a;
+    --ea-workflow-close-color: #00000040;
+    --ea-workflow-end-node-color: #191f2566;
+    --ea-workflow-end-node-bg: #dbdcdc;
+    --ea-workflow-arrow-color: #979797;
     background-color: var(--ea-workflow-bg-color);
     position: relative;
 }
@@ -78,14 +95,14 @@
         overflow: visible;
         min-height: 180px;
         height: auto;
-        border-bottom: 2px solid #ccc;
-        border-top: 2px solid #ccc;
+        border-bottom: 2px solid var(--ea-workflow-line-color);
+        border-top: 2px solid var(--ea-workflow-line-color);
         position: relative;
         margin-top: 15px
     }
 
         .$ .branch-box .col-box {
-            background: #f5f5f7
+            background: var(--ea-workflow-bg-color)
         }
 
             .$ .branch-box .col-box:before {
@@ -99,7 +116,7 @@
                 margin: auto;
                 width: 2px;
                 height: 100%;
-                background-color: #cacaca
+                background-color: var(--ea-workflow-line-color)
             }
 
     .$ .add-branch {
@@ -113,9 +130,9 @@
         height: 30px;
         line-height: 30px;
         border-radius: 15px;
-        color: #3296fa;
-        background: #fff;
-        box-shadow: 0 2px 4px #0000001a;
+        color: var(--ea-workflow-active-color);
+        background: var(--ea-workflow-node-bg);
+        box-shadow: 0 2px 4px var(--ea-workflow-shadow-color);
         position: absolute;
         top: -16px;
         left: 50%;
@@ -131,7 +148,7 @@
 
         .$ .add-branch:hover {
             transform: translate(-50%) scale(1.1);
-            box-shadow: 0 8px 16px #0000001a
+            box-shadow: 0 8px 16px var(--ea-workflow-shadow-color)
         }
 
         .$ .add-branch:active {
@@ -183,14 +200,14 @@
             margin: auto;
             width: 2px;
             height: 100%;
-            background-color: #cacaca
+            background-color: var(--ea-workflow-line-color)
         }
 
     .$ .auto-judge {
         position: relative;
         width: var(--ea-workflow-judge-node-box-width);
         min-height: var(--ea-workflow-judge-node-box-min-height);
-        background: #fff;
+        background: var(--ea-workflow-node-bg);
         border-radius: 4px;
         padding: 0.5rem;
         cursor: pointer
@@ -208,12 +225,12 @@
             border-radius: 4px;
             border: 1px solid transparent;
             transition: all .1s cubic-bezier(.645,.045,.355,1);
-            box-shadow: 0 2px 5px #0000001a
+            box-shadow: 0 2px 5px var(--ea-workflow-shadow-color)
         }
 
         .$ .auto-judge.active:after, .$ .auto-judge:active:after, .$ .auto-judge:hover:after {
-            border: 1px solid #3296fa;
-            box-shadow: 0 0 6px #3296fa4d
+            border: 1px solid var(--ea-workflow-active-color);
+            box-shadow: 0 0 6px var(--ea-workflow-active-shadow-color)
         }
 
         .$ .auto-judge.active .close, .$ .auto-judge:active .close, .$ .auto-judge:hover .close {
@@ -221,14 +238,14 @@
         }
 
         .$ .auto-judge.error:after {
-            border: 1px solid #f25643;
-            box-shadow: 0 2px 5px #0000001a
+            border: 1px solid var(--ea-workflow-error-color);
+            box-shadow: 0 2px 5px var(--ea-workflow-shadow-color)
         }
 
         .$ .auto-judge .title-wrapper {
             position: relative;
             font-size: 12px;
-            color: #15bc83;
+            color: var(--ea-workflow-success-color);
             text-align: left;
             line-height: 16px
         }
@@ -245,11 +262,11 @@
                 display: inline;
                 float: right;
                 margin-right: 0;
-                color: #191f258f
+                color: var(--ea-workflow-text-subtle)
             }
 
         .$ .auto-judge .placeholder {
-            color: #bfbfbf
+            color: var(--ea-workflow-placeholder-color)
         }
 
         .$ .auto-judge .close {
@@ -260,7 +277,7 @@
             width: 20px;
             height: 20px;
             font-size: 14px;
-            color: #00000040;
+            color: var(--ea-workflow-close-color);
             border-radius: 50%;
             text-align: center;
             line-height: 20px;
@@ -269,7 +286,7 @@
 
         .$ .auto-judge .content {
             font-size: 14px;
-            color: #191f25;
+            color: var(--ea-workflow-text-color);
             text-align: left;
             margin-top: 6px;
             overflow: hidden;
@@ -290,12 +307,12 @@
 
         .$ .auto-judge .sort-left {
             left: 0;
-            border-right: 1px solid #f6f6f6
+            border-right: 1px solid var(--ea-workflow-border-subtle)
         }
 
         .$ .auto-judge .sort-right {
             right: 0;
-            border-left: 1px solid #f6f6f6
+            border-left: 1px solid var(--ea-workflow-border-subtle)
         }
 
         .$ .auto-judge:hover .sort-left, .$ .auto-judge:hover .sort-right {
@@ -304,13 +321,13 @@
         }
 
         .$ .auto-judge .sort-left:hover, .$ .auto-judge .sort-right:hover {
-            background: #efefef
+            background: var(--ea-workflow-hover-bg)
         }
 
     .$ .end-node {
         border-radius: 50%;
         font-size: 14px;
-        color: #191f2566;
+        color: var(--ea-workflow-end-node-color);
         text-align: left
     }
 
@@ -319,7 +336,7 @@
             height: 20px;
             margin: auto;
             border-radius: 50%;
-            background: #dbdcdc
+            background: var(--ea-workflow-end-node-bg)
         }
 
         .$ .end-node .end-node-text {
@@ -340,7 +357,7 @@
         min-height: var(--ea-workflow-node-box-min-height);
         -ms-flex-negative: 0;
         flex-shrink: 0;
-        background: #fff;
+        background: var(--ea-workflow-node-bg);
         border-radius: 4px;
         cursor: pointer
     }
@@ -357,14 +374,14 @@
             border-radius: 4px;
             border: 1px solid transparent;
             transition: all .1s cubic-bezier(.645,.045,.355,1);
-            box-shadow: 0 2px 5px #0000001a
+            box-shadow: 0 2px 5px var(--ea-workflow-shadow-color)
         }
 
         .$ .node-wrap-box.active:after,
         .$ .node-wrap-box:active:after,
         .$ .node-wrap-box:hover:after {
-            border: 1px solid #3296fa;
-            box-shadow: 0 0 6px #3296fa4d
+            border: 1px solid var(--ea-workflow-active-color);
+            box-shadow: 0 0 6px var(--ea-workflow-active-shadow-color)
         }
 
         .$ .node-wrap-box.active .close,
@@ -380,8 +397,8 @@
         }
 
         .$ .node-wrap-box.error:after {
-            border: 1px solid #f25643;
-            box-shadow: 0 2px 5px #0000001a
+            border: 1px solid var(--ea-workflow-error-color);
+            box-shadow: 0 2px 5px var(--ea-workflow-shadow-color)
         }
 
         .$ .node-wrap-box .title {
@@ -394,7 +411,7 @@
             height: 24px;
             line-height: 24px;
             font-size: 12px;
-            color: #fff;
+            color: var(--bs-white);
             text-align: left;
             background: var(--ea-workflow-node-box-title-bg);
             border-radius: 4px 4px 0 0
@@ -406,7 +423,7 @@
             }
 
         .$ .node-wrap-box .placeholder {
-            color: #bfbfbf
+            color: var(--ea-workflow-placeholder-color)
         }
 
         .$ .node-wrap-box .close {
@@ -418,7 +435,7 @@
             width: 20px;
             height: 20px;
             font-size: 14px;
-            color: #fff;
+            color: var(--bs-white);
             border-radius: 50%;
             text-align: center;
             line-height: 20px
@@ -433,7 +450,7 @@
             width: 20px;
             height: 20px;
             font-size: 14px;
-            color: #fff;
+            color: var(--bs-white);
             border-radius: 50%;
             text-align: center;
             line-height: 20px
@@ -462,7 +479,7 @@
                 width: 20px;
                 height: 14px;
                 font-size: 14px;
-                color: #979797
+                color: var(--ea-workflow-arrow-color)
             }
 
     .$ .start-node.node-wrap-box .content .text {
@@ -482,8 +499,8 @@
         height: 4px;
         border-style: solid;
         border-width: 8px 6px 4px;
-        border-color: #cacaca transparent transparent;
-        background: #f5f5f7
+        border-color: var(--ea-workflow-line-color) transparent transparent;
+        background: var(--ea-workflow-bg-color)
     }
 
     .$ .node-wrap-box.start-node:before {
@@ -516,7 +533,7 @@
         position: absolute;
         height: 8px;
         width: 50%;
-        background-color: #f5f5f7;
+        background-color: var(--ea-workflow-bg-color);
         top: -4px
     }
 
@@ -533,7 +550,7 @@
         position: absolute;
         height: 8px;
         width: 50%;
-        background-color: #f5f5f7;
+        background-color: var(--ea-workflow-bg-color);
         bottom: -4px
     }
 
@@ -566,7 +583,7 @@
             margin: auto;
             width: 2px;
             height: 100%;
-            background-color: #cacaca;
+            background-color: var(--ea-workflow-line-color);
         }
 
         .$ .add-node-btn-box .add-node-btn {
@@ -604,7 +621,7 @@
         width: fit-content;
         padding: 0.25rem;
         border-bottom-right-radius: 6px;
-        background-color: #fff;
+        background-color: var(--ea-workflow-node-bg);
         z-index: 10;
         -webkit-box-align: center;
         -ms-flex-align: center;
@@ -666,3 +683,24 @@
 
             .$ .content fieldset .work-item .completed-at {
             }
+
+/* 深色主题：画布与节点使用低饱和深色，标题品牌色保持不变 */
+[data-bs-theme=dark] .$ {
+    --ea-workflow-bg-color: #16181b;
+    --ea-workflow-line-color: #495057;
+    --ea-workflow-active-color: #66b1ff;
+    --ea-workflow-active-shadow-color: rgba(102, 177, 255, 0.3);
+    --ea-workflow-error-color: #ea868f;
+    --ea-workflow-success-color: #75b798;
+    --ea-workflow-text-color: #cfd3dc;
+    --ea-workflow-text-subtle: rgba(222, 226, 230, 0.55);
+    --ea-workflow-placeholder-color: rgba(222, 226, 230, 0.5);
+    --ea-workflow-node-bg: #2b3035;
+    --ea-workflow-hover-bg: #343a40;
+    --ea-workflow-border-subtle: #343a40;
+    --ea-workflow-shadow-color: rgba(0, 0, 0, 0.5);
+    --ea-workflow-close-color: rgba(222, 226, 230, 0.4);
+    --ea-workflow-end-node-color: rgba(222, 226, 230, 0.4);
+    --ea-workflow-end-node-bg: #495057;
+    --ea-workflow-arrow-color: rgba(222, 226, 230, 0.55);
+}

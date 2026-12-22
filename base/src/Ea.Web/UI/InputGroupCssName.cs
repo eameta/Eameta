@@ -44,18 +44,6 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Span)]
         [EnumCssName(EnumCssType.Inbuilt, "input-group-text")]
-        InputGroupText,
-        /// <summary>
-        /// input组内前置组件
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "input-group-prepend")]
-        [System.Obsolete]
-        InputGroupPrepend,
-        /// <summary>
-        /// input组内后置组件
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "input-group-append")]
-        [System.Obsolete]
-        InputGroupAppend
+        InputGroupText
     }
 }

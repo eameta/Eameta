@@ -75,6 +75,93 @@ namespace Ea.Globalization
         }
 
         /// <summary>
+        /// 判断资源XML中是否有资源项的名称包含指定文本
+        /// </summary>
+        /// <param name="xml">资源XML</param>
+        /// <param name="value">要查找的文本</param>
+        /// <returns></returns>
+        public static bool ContainsItemName(string xml, string value)
+        {
+            ArgumentValidation.CheckNull(nameof(xml), xml);
+            ArgumentValidation.CheckNull(nameof(value), value);
+
+            foreach (string name in GetItemNames(xml))
+            {
+                if (name.Contains(value))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 替换资源XML中资源项名称包含的指定文本（只替换资源项名称，不替换显示值）
+        /// </summary>
+        /// <param name="xml">资源XML</param>
+        /// <param name="oldValue">原文本</param>
+        /// <param name="newValue">新文本</param>
+        /// <returns></returns>
+        public static string ReplaceItemName(string xml, string oldValue, string newValue)
+        {
+            ArgumentValidation.CheckNull(nameof(xml), xml);
+            ArgumentValidation.CheckNull(nameof(oldValue), oldValue);
+            ArgumentValidation.CheckNull(nameof(newValue), newValue);
+
+            string result = xml;
+            foreach (string name in GetItemNames(xml))
+            {
+                if (name.Contains(oldValue))
+                {
+                    // 按完整的属性值做精确替换，避免改变资源XML的缩进、换行等格式
+                    result = result.Replace("name=\"" + name + "\"", "name=\"" + name.Replace(oldValue, newValue) + "\"");
+                }
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 获取资源XML中所有资源项的名称
+        /// </summary>
+        /// <param name="xml">资源XML</param>
+        /// <returns></returns>
+        private static List<string> GetItemNames(string xml)
+        {
+            List<string> names = new List<string>();
+            XmlDocument xmlDoc = new XmlDocument();
+            try
+            {
+                xmlDoc.LoadXml(xml);
+            }
+            catch (XmlException)
+            {
+                // 内容不是合法的资源XML时，不作为资源项处理
+                return names;
+            }
+
+            XmlNode root = xmlDoc.DocumentElement;
+            if (root == null)
+            {
+                return names;
+            }
+
+            foreach (XmlNode childNode in root.ChildNodes)
+            {
+                if (childNode.Attributes == null)
+                {
+                    continue;
+                }
+
+                XmlAttribute nameAttribute = childNode.Attributes["name"];
+                if (nameAttribute != null)
+                {
+                    names.Add(nameAttribute.Value);
+                }
+            }
+            return names;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public MetaResourceItemCollection Items

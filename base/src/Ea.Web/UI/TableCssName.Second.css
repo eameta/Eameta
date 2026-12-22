@@ -10,7 +10,7 @@
     }
         .$ tbody.empty td:after {
             content: "- 无 -";
-            color: #ccc;
+            color: var(--ea-text-subtle);
         }
 
     .$ > thead > tr > td.row-checkbox,
@@ -19,7 +19,7 @@
     .$ > tbody > tr > td.row-radio,
     .$ > thead > tr > td.row-counter,
     .$ > tbody > tr > td.row-counter {
-        background-color: #f9fafb;
+        background-color: var(--ea-surface-subtle);
         text-align: center;
         color: var(--bs-secondary);
         padding-left: 0.5rem;
@@ -41,4 +41,92 @@
     .$ > tbody > tr:has(.row-counter) > .row-radio {
         padding-right: 0;
         width: 1.75rem;
+    }
+
+/* 行选择列：表格默认 vertical-align 为 top，这里让选择控件在格子里垂直居中；
+   左右内边距置零，避免窄列（padding-right: 0）时控件被内容盒推向一侧 */
+.$ > thead > tr > td.row-checkbox,
+.$ > tbody > tr > td.row-checkbox,
+.$ > thead > tr > td.row-radio,
+.$ > tbody > tr > td.row-radio {
+    padding-left: 0;
+    padding-right: 0;
+    vertical-align: middle;
+}
+
+    /* 行选择控件：列宽太窄，套不下 Bootstrap 的 .form-check 容器（min-height、padding-left），
+       这里只复刻 .form-check-input 的外观；margin、vertical-align 按窄格居中需要调整 */
+    .$ td.row-checkbox > input[type="checkbox"],
+    .$ td.row-radio > input[type="radio"] {
+        --bs-form-check-bg: var(--bs-body-bg);
+        width: 1em;
+        height: 1em;
+        display: block;
+        margin: 0 auto;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-color: var(--bs-form-check-bg);
+        background-image: var(--bs-form-check-bg-image);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .$ td.row-checkbox > input[type="checkbox"] {
+        border-radius: 0.25em;
+    }
+
+    .$ td.row-radio > input[type="radio"] {
+        border-radius: 50%;
+    }
+
+    /* 按下 */
+    .$ td.row-checkbox > input[type="checkbox"]:active,
+    .$ td.row-radio > input[type="radio"]:active {
+        filter: brightness(90%);
+    }
+
+    /* 聚焦：边框与光环跟随品牌主色，深色主题自动适配 */
+    .$ td.row-checkbox > input[type="checkbox"]:focus,
+    .$ td.row-radio > input[type="radio"]:focus {
+        border-color: var(--bs-primary);
+        outline: 0;
+        box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+    }
+
+    /* 选中 */
+    .$ td.row-checkbox > input[type="checkbox"]:checked,
+    .$ td.row-radio > input[type="radio"]:checked {
+        background-color: var(--bs-primary);
+        border-color: var(--bs-primary);
+    }
+
+    /* 选中：勾 */
+    .$ td.row-checkbox > input[type="checkbox"]:checked {
+        --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+    }
+
+    /* 选中：圆点 */
+    .$ td.row-radio > input[type="radio"]:checked {
+        --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+    }
+
+    /* 半选（表头全选框由脚本设为 indeterminate） */
+    .$ td.row-checkbox > input[type="checkbox"]:indeterminate {
+        background-color: var(--bs-primary);
+        border-color: var(--bs-primary);
+        --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+    }
+
+    /* 禁用 */
+    .$ td.row-checkbox > input[type="checkbox"]:disabled,
+    .$ td.row-radio > input[type="radio"]:disabled {
+        pointer-events: none;
+        filter: none;
+        opacity: 0.5;
     }

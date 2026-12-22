@@ -83,7 +83,7 @@ internal sealed class ModuleOperationsAuthorAnalysis : Control
                 }
                 else
                 {
-                    span.AddCss(ColorCssName.TextBlack50);
+                    span.AddCss(ColorCssName.TextSecondary);
                 }
             })
             .AppendTo(repeaterItem.Controls);

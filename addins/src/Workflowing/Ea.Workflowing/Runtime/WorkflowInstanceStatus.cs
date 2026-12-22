@@ -71,4 +71,26 @@ namespace Ea.Workflowing.Runtime
         /// </summary>
         Agreed = 600
     }
+
+    /// <summary>
+    /// 流程实例状态辅助方法
+    /// </summary>
+    public static class WorkflowInstanceStatusUtil
+    {
+        /// <summary>
+        /// 是否为进行中的状态（需要处理或可处理）
+        /// </summary>
+        /// <param name="status"></param>
+        /// <returns></returns>
+        public static bool IsProcessing(WorkflowInstanceStatus status)
+        {
+            return status == WorkflowInstanceStatus.Running
+                || status == WorkflowInstanceStatus.Returned
+                || status == WorkflowInstanceStatus.Overdue
+                || status == WorkflowInstanceStatus.Additional
+                || status == WorkflowInstanceStatus.Forwarded
+                || status == WorkflowInstanceStatus.Active
+                || status == WorkflowInstanceStatus.Unallocated;
+        }
+    }
 }

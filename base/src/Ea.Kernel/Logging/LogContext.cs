@@ -91,6 +91,15 @@ namespace Ea.Logging
         }
 
         /// <summary>
+        /// 操作者账号标识（无 Principal 的场景，如后台任务）
+        /// </summary>
+        public string UserKey
+        {
+            get;
+            set;
+        } = string.Empty;
+
+        /// <summary>
         /// 
         /// </summary>
         public IPAddress IpAddress

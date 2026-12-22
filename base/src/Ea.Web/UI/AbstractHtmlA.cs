@@ -26,7 +26,7 @@ namespace Ea.Web.UI
     /// 超链接控件
     /// </summary>
     [HtmlTag(HtmlTag.A)]
-    public abstract class AbstractHtmlA : AbstractHtmlContainerElementControl
+    public abstract class AbstractHtmlA : AbstractHtmlContainerElementControl, IResponderKeyControl
     {
         private ResponderKey responderKey;
         private NameObjectCollection parameters;
@@ -743,16 +743,16 @@ namespace Ea.Web.UI
             {
                 CssName.Add(BtnCssName.Btn, BtnCssName.BtnOutlinePrimary);
             }
-            SetContent(runningContext);
-        }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="runningContext"></param>
-        protected virtual void SetContent(IRunningContext runningContext)
-        {
-            SetContent(runningContext.GetString(GetType()));
+            if (ResponderKey.IsEmpty)
+            {
+                SetContent(new TypeText(GetType()));
+            }
+            else
+            {
+                ResponderExtension responderExtension = Responder.Get(runningContext, ResponderKey).GetExtension(runningContext);
+                SetContent(new MetaModelText() { Key = MetaUtil.BuildKey(responderExtension) });
+            }
         }
 
         #endregion

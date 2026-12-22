@@ -15,6 +15,7 @@ using System.Reflection;
 using System.Text;
 using System.Xml;
 using Ea.Customization.Configuration;
+using Ea.Meta;
 using Ea.Xml;
 
 namespace Ea
@@ -29,6 +30,11 @@ namespace Ea
         /// 
         /// </summary>
         public const long DefaultDataIslandCacheSizeLimit = 10000L;
+
+        /// <summary>
+        /// 默认设计等级（无可写等级，设计功能不可用）
+        /// </summary>
+        public const MetaStoreType DefaultDesignStoreType = MetaStoreType.None;
 
         /// <summary>
         /// 
@@ -47,7 +53,34 @@ namespace Ea
             }
 
             DataIslandCacheSizeLimit = XmlUtil.ReadAttrInt64(rootNode, nameof(DataIslandCacheSizeLimit), DefaultDataIslandCacheSizeLimit);
+
+            // 设计等级：只允许 None/Basic/Special/Implement 的枚举名称，非法值直接失败（不能静默回退为默认值）
+            string designStoreType = XmlUtil.ReadAttr(rootNode, nameof(DesignStoreType), null);
+            if (!String.IsNullOrEmpty(designStoreType))
+            {
+                MetaStoreType storeType;
+                if (!Enum.TryParse(designStoreType, true, out storeType)
+                    || !Enum.IsDefined(typeof(MetaStoreType), storeType)
+                    || !String.Equals(storeType.ToString(), designStoreType.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new EaException(String.Format(
+                        "配置节“{0}”的设计等级（DesignStoreType）值“{1}”无效，只能是 None、Basic、Special 或 Implement。",
+                        SECTION_NAME,
+                        designStoreType));
+                }
+                DesignStoreType = storeType;
+            }
         }
+
+        /// <summary>
+        /// 设计等级（当前可写的元数据存储类型；None 表示设计功能不可用）
+        /// </summary>
+        [XmlIgnoreValue(MetaStoreType.None)]
+        public MetaStoreType DesignStoreType
+        {
+            get;
+            set;
+        } = DefaultDesignStoreType;
 
         /// <summary>
         /// 数据岛缓存大小上限
@@ -75,6 +108,16 @@ namespace Ea
         protected override void Serialize(IRunningContext runningContext, XmlNode rootNode)
         {
             XmlUtil.AddAttribute(rootNode, nameof(DataIslandCacheSizeLimit), Plain.Serialize(DataIslandCacheSizeLimit));
+            XmlUtil.AddAttribute(rootNode, nameof(DesignStoreType), DesignStoreType.ToString());
+        }
+
+        /// <summary>
+        /// 获取当前可写的设计等级（None 表示设计功能不可用）
+        /// </summary>
+        /// <returns>当前可写的元数据存储类型。</returns>
+        public MetaStoreType GetDesignStoreType()
+        {
+            return DesignStoreType;
         }
 
         /// <summary>

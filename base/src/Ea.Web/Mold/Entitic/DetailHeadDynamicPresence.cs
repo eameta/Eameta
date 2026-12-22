@@ -15,11 +15,13 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Ea.Data;
 using Ea.Data.Operational;
+using Ea.Data.Printing;
 using Ea.Globalization;
 using Ea.Web.Data;
 using Ea.Web.Data.Appearance.Bentitial;
 using Ea.Web.Data.Operational;
 using Ea.Web.Mold;
+using Ea.Web.Mold.Printing;
 using Ea.Web.Responsive;
 using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
@@ -45,6 +47,16 @@ namespace Ea.Web.Mold.Entitic
 
             IBentityResponderExtension extension = (IBentityResponderExtension)parent.Responder.GetExtension(runningContext);
             BentityAppearance bentityAppearance = runningContext.Service<IBentityAppearanceService>().Get(extension.EntityName);
+
+            // 打印按钮：按实体的默认打印操作动态生成
+            PrintOperation printOperation = BentityOperation.NullSafeGetDefault<PrintOperation>(runningContext, extension.EntityName);
+            if (printOperation != null)
+            {
+                PrintButton printButton = Control.Create<PrintButton>()
+                    .AddCss(BtnCssName.Btn, BtnCssName.BtnOutlinePrimary)
+                    .AppendTo<PrintButton>(host.Right);
+                printButton.OperationId = printOperation.Id;
+            }
 
             if (!bentityAppearance.ModifyResponderKey.IsEmpty)
             {

@@ -235,6 +235,15 @@ namespace Ea.Data
         }
 
         /// <summary>
+        /// 补充标志字段名集合（引用单表控件下拉/查询时，关键字检索除标志字段外再模糊匹配的短文本字段）
+        /// </summary>
+        public string[] ExtraTokenFieldNames
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         [XmlIgnore]
@@ -436,6 +445,25 @@ namespace Ea.Data
         public bool HasTokenField
         {
             get { return TokenField != null; }
+        }
+
+        /// <summary>
+        /// 补充标志字段（仅在已存在且为短文本字段时保留，见 <see cref="ResolveExtraTokenFields"/>）
+        /// </summary>
+        [XmlIgnore]
+        public EntityField[] ExtraTokenFields
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 是否存在补充标志字段
+        /// </summary>
+        [XmlIgnore]
+        public bool HasExtraTokenFields
+        {
+            get { return ExtraTokenFields != null && ExtraTokenFields.Length > 0; }
         }
 
         /// <summary>
@@ -981,6 +1009,7 @@ namespace Ea.Data
                 {
                     TokenField = Fields[TokenFieldName];
                 }
+                ResolveExtraTokenFields();
                 if (!String.IsNullOrEmpty(IntIdFieldName))
                 {
                     IntIdField = Fields[IntIdFieldName];
@@ -1049,6 +1078,43 @@ namespace Ea.Data
                 initialized = false;
                 throw;
             }
+        }
+
+        /// <summary>
+        /// 解析补充标志字段：只保留确实存在且为短文本的字段，并跳过与标志字段重复的项
+        /// </summary>
+        internal void ResolveExtraTokenFields()
+        {
+            if (ExtraTokenFieldNames == null || ExtraTokenFieldNames.Length == 0)
+            {
+                ExtraTokenFields = null;
+                return;
+            }
+
+            List<EntityField> fields = new List<EntityField>(ExtraTokenFieldNames.Length);
+            foreach (string fieldName in ExtraTokenFieldNames)
+            {
+                if (string.IsNullOrEmpty(fieldName) || fieldName == TokenFieldName)
+                {
+                    continue;
+                }
+                if (!Fields.TryGet(fieldName, out EntityField field))
+                {
+                    // 历史元数据或手工编辑可能残留已删除的字段名，忽略而不是让整张实体加载失败
+                    continue;
+                }
+                if (!(field.DataType is StringType))
+                {
+                    // 关键字检索按 LIKE 匹配，只有文本字段可用
+                    continue;
+                }
+                if (!fields.Exists(item => item.Name == fieldName))
+                {
+                    fields.Add(field);
+                }
+            }
+
+            ExtraTokenFields = fields.ToArray();
         }
 
         /// <summary>
@@ -1142,6 +1208,14 @@ namespace Ea.Data
                 if (TokenFieldName == itemName)
                 {
                     TokenFieldName = null;
+                }
+                if (ExtraTokenFieldNames != null && ExtraTokenFieldNames.Contains(itemName))
+                {
+                    ExtraTokenFieldNames = ExtraTokenFieldNames.Where(name => name != itemName).ToArray();
+                }
+                if (ExtraTokenFields != null && ExtraTokenFields.Any(field => field.Name == itemName))
+                {
+                    ExtraTokenFields = ExtraTokenFields.Where(field => field.Name != itemName).ToArray();
                 }
             }
             else if (item is EntitySicite)

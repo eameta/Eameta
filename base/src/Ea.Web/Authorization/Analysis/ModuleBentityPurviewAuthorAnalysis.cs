@@ -49,7 +49,7 @@ namespace Ea.Web.Authorization.Analysis
 
             Bentity bentity = current.Get<Bentity>();
 
-            List<Bfield> bfields = CUtil.Filter<Bfield>(bentity.Fields, delegate (Bfield bfield) { return bfield.EnableRight; });
+            List<Bfield> bfields = CUtil.Filter<Bfield>(bentity.Fields, delegate (Bfield bfield) { return bfield.IsIndependentRight(); });
             current.SetMulti<Bfield>(string.Empty, bfields);
         }
 

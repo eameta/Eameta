@@ -767,7 +767,8 @@ public sealed class McpServer
         {
             string detail = $"Tool={name}; Arguments={SummarizeArguments(arguments)}; DurationMs={elapsedMs}; Error={(error == null ? String.Empty : error.Message)}";
             Log.GetLogger(typeof(McpServer)).Audit(AuditEntry.ForEvent(AuditCategory.AiCall, AuditAction.AiCall,
-                error == null ? AuditResult.Success : AuditResult.Failure, AuditClient.Mcp, "Mcp", elapsedMs, detail));
+                error == null ? AuditResult.Success : AuditResult.Failure, AuditClient.Mcp, "Mcp", elapsedMs, detail,
+                "Tool", name));
         }
         catch
         {

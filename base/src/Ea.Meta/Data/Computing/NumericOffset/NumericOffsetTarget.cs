@@ -60,6 +60,29 @@ namespace Ea.Data.Computing.NumericOffset
         }
 
         /// <summary>
+        /// 获取需要强制版本检查的偏移目标字段名集合
+        /// </summary>
+        /// <returns>没有偏移项时返回空引用</returns>
+        internal ICollection<string> GetCheckVersionFieldNames()
+        {
+            HashSet<string> fieldNames = new HashSet<string>();
+            foreach (NumericOffsetComputing computing in Computings)
+            {
+                foreach (NumericOffsetItem item in computing.Items)
+                {
+                    if (item.TargetBfield == null || item.TargetBfield.EntityField == null)
+                    {
+                        continue;
+                    }
+
+                    fieldNames.Add(item.TargetBfield.EntityField.Name);
+                }
+            }
+
+            return fieldNames.Count == 0 ? null : fieldNames;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -84,7 +107,7 @@ namespace Ea.Data.Computing.NumericOffset
                 }
                 catch (Exception ex)
                 {
-                    throw new EaException(String.Format("调用数值偏移模型“{0}”偏移目标数据时发生异常。", computing.GetDesigningDisplayName(runningContext)), ex);
+                    throw new EaException(String.Format("调用数值偏移联动模型“{0}”偏移目标数据时发生异常。", computing.GetDesigningDisplayName(runningContext)), ex);
                 }
             }
         }

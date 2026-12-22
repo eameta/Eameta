@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.FileStoring;
+using Ea.Upload;
 using Ea.Web.UI;
 using Ea.Web.Data.File;
 using Ea.Xml;
@@ -61,6 +62,18 @@ namespace Ea.Web.Data.Field
             clientOptions.UniqueId = UniqueId;
             clientOptions.Accept = CUtil.Join(Bfield.GetAccept(RunningContext), Formatter.COMMA);
             clientOptions.AppearanceStyle = Bfield.AppearanceStyle;
+
+            ApplicationCustom applicationCustom = ApplicationCustom.Get(RunningContext);
+            clientOptions.MaxFileSize = applicationCustom.GetFileMaxSize();
+            clientOptions.ImageMaxSize = applicationCustom.GetImageMaxSize();
+            clientOptions.VideoMaxSize = applicationCustom.GetVideoMaxSize();
+            clientOptions.ImageTypes = string.Join(",", applicationCustom.GetImageTypes());
+            clientOptions.VideoTypes = string.Join(",", applicationCustom.GetVideoTypes());
+
+            UploadConfiguration uploadConfiguration = UploadConfiguration.GetCurrent();
+            clientOptions.ChunkSize = uploadConfiguration.ChunkSize;
+            clientOptions.ChunkThreshold = uploadConfiguration.ChunkThreshold;
+            clientOptions.ChunkRetry = uploadConfiguration.ChunkRetry;
 
             // 上传的处理页面
             clientOptions.UploadUrl = UrlBuilder.Create<FileBfieldUpload>(Kernel)

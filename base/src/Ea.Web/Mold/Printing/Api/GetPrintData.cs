@@ -108,7 +108,9 @@ namespace Ea.Web.Mold.Printing.Api
                 };
                 string detailJson = JsonUtil.Serialize(RunningContext.Kernel, detail).ToString();
                 int entitySn = operation == null || operation.Bentity == null ? 0 : operation.Bentity.Entity.Sn;
-                Logger.Audit(Ea.Logging.AuditEntry.ForData(new DataKey(entitySn, Comb.Empty), Ea.Logging.AuditAction.Print, null, rowCount, detailJson));
+                Ea.Logging.AuditEntry entry = Ea.Logging.AuditEntry.ForData(new DataKey(entitySn, Comb.Empty), Ea.Logging.AuditAction.Print, null, rowCount, detailJson);
+                entry.Result = error == null ? Ea.Logging.AuditResult.Success : Ea.Logging.AuditResult.Failure;
+                Logger.Audit(entry);
             }
             catch (Exception ex)
             {

@@ -39,6 +39,19 @@ namespace Ea.Data.Caching
         /// <param name="entitySns"></param>
         public void Set(AdoTransaction transaction, string cacheKey, object value, ICollection<int> entitySns)
         {
+            Set(transaction, cacheKey, value, entitySns, null);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="transaction"></param>
+        /// <param name="cacheKey"></param>
+        /// <param name="value"></param>
+        /// <param name="entitySns"></param>
+        /// <param name="readEpoch">读取时记录的清理纪元；为 null 表示不做校验</param>
+        public void Set(AdoTransaction transaction, string cacheKey, object value, ICollection<int> entitySns, long? readEpoch)
+        {
 #if DEBUG
             Debug.AssertIsNotNull(value);
             Debug.AssertIsNotNull(entitySns);
@@ -49,7 +62,7 @@ namespace Ea.Data.Caching
             {
                 tags.Add(DataCache.BuildTagByEntity(entitySn, DataCacheEntityTagType.Every));
             }
-            SetImpl(transaction, cacheKey, value, tags);
+            SetImpl(transaction, cacheKey, value, tags, readEpoch, Owner.CacheExpiration);
         }
 
         /// <summary>

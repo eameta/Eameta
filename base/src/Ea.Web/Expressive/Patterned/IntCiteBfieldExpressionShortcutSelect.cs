@@ -120,5 +120,30 @@ namespace Ea.Web.Expressive.Patterned
                 Comment = GetBentity(intCite.Parent.Name).GetDesigningDisplayName(RunningContext)
             });
         }
+
+        #region 参数
+
+        /// <summary>
+        /// 判断参数是否匹配
+        /// </summary>
+        /// <param name="parameter"></param>
+        /// <returns></returns>
+        protected override bool IsMatch(IParameter parameter)
+        {
+            if (parameter.Type != typeof(Int32))
+            {
+                return false;
+            }
+
+            // 有实体语义的参数（如当前用户的表序）必须与引用目标表匹配
+            if (parameter is IEdataParameter edataParameter)
+            {
+                return edataParameter.IsMatch(RunningContext, Service<IEntityService>().Configurator, Bfield.EntityIntCite.TargetEntityName);
+            }
+
+            return true;
+        }
+
+        #endregion
     }
 }

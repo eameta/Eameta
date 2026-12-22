@@ -13,6 +13,7 @@ using Ea.Data.Primitive;
 using Ea.Data.Validating;
 using Ea.Expressive;
 using Ea.Expressive.SystemParameters;
+using Ea.Globalization;
 using Ea.UI;
 using Ea.ValueRanging;
 using Ea.Xml;
@@ -65,6 +66,16 @@ namespace Ea.Data
         {
             get;
             set;
+        }
+
+        private MetaMultilingualText rangeValidationAlertMessage;
+
+        /// <summary>
+        /// 范围验证提示信息（上下限验证失败时使用）
+        /// </summary>
+        public MetaMultilingualText RangeValidationAlertMessage
+        {
+            get { return rangeValidationAlertMessage ??= new MetaMultilingualText(this, nameof(RangeValidationAlertMessage)); }
         }
 
         /// <summary>
@@ -162,7 +173,12 @@ namespace Ea.Data
                     }
                     else
                     {
-                        throw BentityValidatingException.Create(runningContext, String.Format("不能小于下限值{0}", lowerLimitValue), data.DataKey, Name);
+                        string alertMessage = RangeValidationAlertMessage.Get(runningContext);
+                        if (string.IsNullOrEmpty(alertMessage))
+                        {
+                            alertMessage = String.Format("不能小于下限值{0}", lowerLimitValue);
+                        }
+                        throw BentityValidatingException.Create(runningContext, alertMessage, data.DataKey, Name);
                     }
                 }
             }
@@ -178,7 +194,12 @@ namespace Ea.Data
                     }
                     else
                     {
-                        throw BentityValidatingException.Create(runningContext, String.Format("不能大于上限值{0}", upperLimitValue), data.DataKey, Name);
+                        string alertMessage = RangeValidationAlertMessage.Get(runningContext);
+                        if (string.IsNullOrEmpty(alertMessage))
+                        {
+                            alertMessage = String.Format("不能大于上限值{0}", upperLimitValue);
+                        }
+                        throw BentityValidatingException.Create(runningContext, alertMessage, data.DataKey, Name);
                     }
                 }
             }

@@ -121,6 +121,28 @@ namespace Ea.Data
         }
 
         /// <summary>
+        /// 获取指定类型文件的上限（图片/视频走各自开关）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public long GetSupportFileMaxSize(IRunningContext runningContext, FileKind kind)
+        {
+            return ApplicationCustom.Get(runningContext).GetMaxSize(kind);
+        }
+
+        /// <summary>
+        /// 获取指定文件的上限（按扩展名选择图片/视频/其他开关）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public long GetSupportFileMaxSize(IRunningContext runningContext, string fileName)
+        {
+            return ApplicationCustom.Get(runningContext).GetFileMaxSize(fileName);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -151,6 +173,18 @@ namespace Ea.Data
         public bool CheckFileSize(IRunningContext runningContext, long fileSize)
         {
             return fileSize <= GetSupportFileMaxSize(runningContext);
+        }
+
+        /// <summary>
+        /// 按文件扩展名选择图片/视频/其他开关后校验大小
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileName"></param>
+        /// <param name="fileSize"></param>
+        /// <returns></returns>
+        public bool CheckFileSize(IRunningContext runningContext, string fileName, long fileSize)
+        {
+            return fileSize <= GetSupportFileMaxSize(runningContext, fileName);
         }
 
         /// <summary>

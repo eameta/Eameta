@@ -53,14 +53,20 @@ namespace Ea.Web.Data.Field
         /// </summary>
         private void BindSelect()
         {
+            Edata data = GetEdata(DataContext);
             HashSet<string> optionValues = new HashSet<string>();
             foreach (MetaTextEnumItem item in Bfield.GetItems(RunningContext))
             {
+                // 只保留满足验证条件的枚举项
+                if (!Bfield.IsValidatedValue(RunningContext, data, item.Key))
+                {
+                    continue;
+                }
                 AddOption(item.DisplayName.Get(RunningContext), item.Key);
                 optionValues.Add(item.Key);
             }
 
-            InitialValue = GetEdata(DataContext).GetString(Bfield.EntityFieldName);
+            InitialValue = data.GetString(Bfield.EntityFieldName);
 
             if (Bfield.IsEmptiable)
             {

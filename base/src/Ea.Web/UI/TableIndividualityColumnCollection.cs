@@ -120,16 +120,18 @@ public sealed class TableIndividualityColumnCollection: IEnumerable<TableIndivid
     }
 
     /// <summary>
-    /// 设置最大宽度列为自动宽度（0），避免所有列宽之和小于表格宽度时出现自动拉伸现象
+    /// 确保至少有一个可见列使用自动宽度（0），避免所有列宽之和小于表格宽度时出现自动拉伸现象。
+    /// 已有自动列时不做改动，避免每次保存都更换自动列导致列宽漂移；隐藏列不参与自动列的选择。
     /// </summary>
-    public void SetMaxAutoWidth()
+    public void EnsureAutoWidth()
     {
-        if (list.Count == 0)
+        List<TableIndividualityColumn> visibleColumns = list.Where(x => x.Visible).ToList();
+        if (visibleColumns.Count == 0 || visibleColumns.Any(x => x.Width <= 0))
         {
             return;
         }
 
-        TableIndividualityColumn maxWidthColumn = list.MaxBy(c => c.Width);
+        TableIndividualityColumn maxWidthColumn = visibleColumns.MaxBy(x => x.Width);
         if (maxWidthColumn != null)
         {
             maxWidthColumn.Width = 0;

@@ -394,6 +394,78 @@ namespace Ea.Data.Properties {
         }
         
         /// <summary>
+        ///   查找类似 树形数据{0}存在循环引用，无法批量新增。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_BatchCycle {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_BatchCycle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 树形数据与其上级的筛选值不一致。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_FilterMismatch {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_FilterMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 数据异常，处理数据{0}时检测到无限循环。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_InfiniteLoop {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_InfiniteLoop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 树形数据层级超过上限{0}。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_LevelExceeded {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_LevelExceeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 不能把树形数据挂到自己的下级。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_ParentIsDescendant {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_ParentIsDescendant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 树形数据的上级不能是自己。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_ParentIsSelf {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_ParentIsSelf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 树形数据的上级不存在，请先保存上级数据。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_ParentNotFound {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_ParentNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 树形数据{0}存在循环引用，拒绝写入展开数据。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_EntityTree_SpreadCycle {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_EntityTree_SpreadCycle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 为实体表{0}的{1}集合添加{2}实体项时发生异常。 的本地化字符串。
         /// </summary>
         internal static string Ex_Ea_Data_EntityItemCollection_AddFailed {

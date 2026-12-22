@@ -93,6 +93,7 @@ namespace Ea.Web.Expressive
                 Controls.Add(usualExpressionSelect = new HtmlSelect<string>());
                 usualExpressionSelect.NonselectOptionEnable = true;
                 usualExpressionSelect.IsShowClientId = true;
+                usualExpressionSelect.SortEnable = false;
                 usualExpressionSelect.AddCss(SizingCssName.WAuto);
             }
 

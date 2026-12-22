@@ -66,6 +66,12 @@ namespace Ea.Web.Data.Field
                 }
             }
 
+            // 使用增强插件
+            if (EnhancePluginEnable)
+            {
+                AddAttribute("ea-enhance", "1");
+            }
+
             Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".IntCiteBfieldSelect();"));
             BindSelect(citor);
         }
@@ -88,6 +94,22 @@ namespace Ea.Web.Data.Field
 
             Edata data = GetEdata(DataContext);
             InitialValue = data.GetInt32(Bfield.EntityIntCite.LocalIdFieldName);
+
+            int emptyValue = Bfield.TargetBentity.Entity.IntIdEmpty;
+            if (InitialValue != emptyValue && !optionValues.Contains(InitialValue))
+            {
+                // 当前引用值不满足交互计算筛选时，仍保留为额外选项，避免保存表单时被清空
+                string token;
+                if (Inquiry.TryGetToken(RunningContext, new DataIntKey(targetBentity.Entity.Sn, InitialValue), out token))
+                {
+                    Options.Add(new ControlDataItem<int>(token, InitialValue));
+                }
+                else
+                {
+                    Options.Add(new ControlDataItem<int>(Plain.Serialize(InitialValue), InitialValue));
+                }
+                optionValues.Add(InitialValue);
+            }
 
             if (Bfield.IsEmptiable)
             {

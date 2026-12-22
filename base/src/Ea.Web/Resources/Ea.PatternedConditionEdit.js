@@ -1,4 +1,4 @@
-﻿/**
+/**
 逻辑表达式友好编辑控件
 @namespace Ea
 @class Ea.PatternedConditionEdit
@@ -162,12 +162,12 @@ Ea.PatternedConditionEdit.Page = function (operationPanelContainerId, actionInpu
             });
 
         // 否表达式包装按钮
-        $('<button type="button" class="btn btn-dark btn-sm"><i class="icon">' + icon_not + '</i> 加否</button>')
+        $('<button type="button" class="btn btn-warning btn-sm"><i class="icon">' + icon_not + '</i> 加否</button>')
             .appendTo(operationPanelContainer)
             .bind('click', function () {
                 not(true);
             });
-        unwrapNotButton = $('<button type="button" class="btn btn-dark btn-sm"><i class="icon">' + icon_not + '</i> 去否</button>')
+        unwrapNotButton = $('<button type="button" class="btn btn-warning btn-sm"><i class="icon">' + icon_not + '</i> 去否</button>')
             .appendTo(operationPanelContainer)
             .bind('click', function () {
                 if (!$(this).hasClass('disabled')) not(false);
@@ -217,7 +217,7 @@ Ea.PatternedConditionEdit.AddModal = function (expressionResource, specialStanda
     }
 
     function createModel() {
-        let tabs = $('<div/>');
+        let tabs = $('<div class="ea-tab-control"/>');
         // 标签区
         let ul = $('<ul class="nav nav-tabs"/>').appendTo(tabs);
         // 内容区
@@ -272,7 +272,7 @@ Ea.PatternedConditionEdit.PlainTab = function (ul, tabContent, isActived, insert
         .appendTo(ul);
 
     var pane = $('<div class="tab-pane' + (isActived ? ' active' : '') + '" id="plaintab">');
-    var textarea = $('<textarea style="height:230px;width:100%">').appendTo($('<div class="textarea-container">').appendTo(pane));
+    var textarea = $('<textarea class="form-control" style="height:230px;width:100%">').appendTo($('<div class="textarea-container">').appendTo(pane));
     var btnBar = $('<div class="mt-3 text-center">').appendTo(pane);
 
     $('<button>', {

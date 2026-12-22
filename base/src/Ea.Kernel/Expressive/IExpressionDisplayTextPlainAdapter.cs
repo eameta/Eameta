@@ -36,5 +36,19 @@ namespace Ea.Expressive
         /// <param name="displayText"></param>
         /// <param name="writer"></param>
         void Write(IRunningContext runningContext, ExpressionResource resource, ExpressionDisplayText displayText, StringBuilder writer);
+
+        /// <summary>
+        /// 写入友好文本（纯文本，带显示选项）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="displayText"></param>
+        /// <param name="writer"></param>
+        /// <param name="options">显示选项，空引用时按默认选项处理</param>
+        /// <remarks>默认实现忽略显示选项，直接调用不带选项的重载，以兼容已有的适配器实现。</remarks>
+        void Write(IRunningContext runningContext, ExpressionResource resource, ExpressionDisplayText displayText, StringBuilder writer, ExpressionDisplayOptions options)
+        {
+            Write(runningContext, resource, displayText, writer);
+        }
     }
 }

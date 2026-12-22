@@ -243,6 +243,18 @@ namespace Ea.Data.Engine
         /// <summary>
         /// 载入指定主键值的数据，找不到时抛出异常。
         /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        public Edata Load(DataKey dataKey, bool refresh)
+        {
+            ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
+            return LoadImpl(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, true, refresh);
+        }
+
+        /// <summary>
+        /// 载入指定主键值的数据，找不到时抛出异常。
+        /// </summary>
         /// <param name="entityName"></param>
         /// <param name="dataId"></param>
         /// <returns></returns>
@@ -251,6 +263,20 @@ namespace Ea.Data.Engine
             ArgumentValidation.CheckNull(nameof(entityName), entityName);
             ArgumentValidation.CheckEmpty(nameof(dataId), dataId);
             return LoadImpl(entityName, EntityConfigurator.Get(entityName).Sn, dataId, true);
+        }
+
+        /// <summary>
+        /// 载入指定主键值的数据，找不到时抛出异常。
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="dataId"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        public Edata Load(string entityName, Comb dataId, bool refresh)
+        {
+            ArgumentValidation.CheckNull(nameof(entityName), entityName);
+            ArgumentValidation.CheckEmpty(nameof(dataId), dataId);
+            return LoadImpl(entityName, EntityConfigurator.Get(entityName).Sn, dataId, true, refresh);
         }
 
         /// <summary>
@@ -267,6 +293,18 @@ namespace Ea.Data.Engine
         /// <summary>
         /// 载入指定主键值的数据，找不到时抛出异常。
         /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        public async Task<Edata> LoadAsync(DataKey dataKey, bool refresh)
+        {
+            ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
+            return await LoadImplAsync(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, true, refresh);
+        }
+
+        /// <summary>
+        /// 载入指定主键值的数据，找不到时抛出异常。
+        /// </summary>
         /// <param name="entityName"></param>
         /// <param name="dataId"></param>
         /// <returns></returns>
@@ -275,6 +313,20 @@ namespace Ea.Data.Engine
             ArgumentValidation.CheckNull(nameof(entityName), entityName);
             ArgumentValidation.CheckEmpty(nameof(dataId), dataId);
             return await LoadImplAsync(entityName, EntityConfigurator.Get(entityName).Sn, dataId, true);
+        }
+
+        /// <summary>
+        /// 载入指定主键值的数据，找不到时抛出异常。
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="dataId"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        public async Task<Edata> LoadAsync(string entityName, Comb dataId, bool refresh)
+        {
+            ArgumentValidation.CheckNull(nameof(entityName), entityName);
+            ArgumentValidation.CheckEmpty(nameof(dataId), dataId);
+            return await LoadImplAsync(entityName, EntityConfigurator.Get(entityName).Sn, dataId, true, refresh);
         }
 
         #endregion
@@ -298,11 +350,37 @@ namespace Ea.Data.Engine
         /// 尝试载入指定主键值的数据。
         /// </summary>
         /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        public bool TryLoad(DataKey dataKey, bool refresh, out Edata data)
+        {
+            ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
+            data = LoadImpl(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, false, refresh);
+            return data != null;
+        }
+
+        /// <summary>
+        /// 尝试载入指定主键值的数据。
+        /// </summary>
+        /// <param name="dataKey"></param>
         /// <returns></returns>
         public async Task<Edata> TryLoadAsync(DataKey dataKey)
         {
             ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
             return await LoadImplAsync(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, false);
+        }
+
+        /// <summary>
+        /// 尝试载入指定主键值的数据。
+        /// </summary>
+        /// <param name="dataKey"></param>
+        /// <param name="refresh">是否强制刷新（先清除该行及相关查询缓存，再从数据库读取）</param>
+        /// <returns></returns>
+        public async Task<Edata> TryLoadAsync(DataKey dataKey, bool refresh)
+        {
+            ArgumentValidation.CheckEmpty(nameof(dataKey), dataKey);
+            return await LoadImplAsync(EntityConfigurator.Get(dataKey.EntitySn).Name, dataKey.EntitySn, dataKey.Id, false, refresh);
         }
 
         #endregion
@@ -377,7 +455,7 @@ namespace Ea.Data.Engine
             TokenCacheVisitor cache = Cache.Token;
 
             string token;
-            if (cache.TryGet(new DataKey(entitySn, dataId), out token))
+            if (cache.TryGet(new DataKey(entitySn, dataId), out token, out long epoch))
             {
                 return token;
             }
@@ -389,7 +467,7 @@ namespace Ea.Data.Engine
             }
 
             token = data.GetToken(kernel);
-            cache.Set(Transaction, data.DataKey, token);
+            cache.Set(Transaction, data.DataKey, token, epoch);
             return token;
         }
 
@@ -434,7 +512,7 @@ namespace Ea.Data.Engine
             Token2CacheVisitor cache = Cache.Token2;
 
             string token;
-            if (cache.TryGet(new DataIntKey(entitySn, dataIntId), out token))
+            if (cache.TryGet(new DataIntKey(entitySn, dataIntId), out token, out long epoch))
             {
                 return token;
             }
@@ -454,7 +532,7 @@ namespace Ea.Data.Engine
             }
 
             token = data.GetToken(kernel);
-            cache.Set(Transaction, data.DataIntKey, token);
+            cache.Set(Transaction, data.DataIntKey, token, epoch);
             return token;
         }
 
@@ -472,9 +550,15 @@ namespace Ea.Data.Engine
         /// <param name="id"></param>
         /// <param name="throwIfNotFound"></param>
         /// <returns></returns>
-        private Edata LoadImpl(string entityName, int entitySn, Comb id, bool throwIfNotFound)
+        private Edata LoadImpl(string entityName, int entitySn, Comb id, bool throwIfNotFound, bool refresh = false)
         {
             CheckIsOpen();
+
+            if (refresh)
+            {
+                // 强一致读取：先清掉该行及相关查询缓存，再从数据库读取
+                Cache.RemoveByDataKey(new DataKey(entitySn, id));
+            }
 
             EntityPersister persister = GetEntityPersister(entityName);
             Edata result = persister.Load(this, id);
@@ -500,9 +584,15 @@ namespace Ea.Data.Engine
         /// <param name="id"></param>
         /// <param name="throwIfNotFound"></param>
         /// <returns></returns>
-        private async Task<Edata> LoadImplAsync(string entityName, int entitySn, Comb id, bool throwIfNotFound)
+        private async Task<Edata> LoadImplAsync(string entityName, int entitySn, Comb id, bool throwIfNotFound, bool refresh = false)
         {
             CheckIsOpen();
+
+            if (refresh)
+            {
+                // 强一致读取：先清掉该行及相关查询缓存，再从数据库读取
+                Cache.RemoveByDataKey(new DataKey(entitySn, id));
+            }
 
             EntityPersister persister = GetEntityPersister(entityName);
             Edata result = await persister.LoadAsync(this, id);
@@ -535,7 +625,33 @@ namespace Ea.Data.Engine
         public int Save(Edata data)
         {
             ArgumentValidation.CheckNull(nameof(data), data);
-            return SaveImpl(data);
+            return SaveImpl(data, null);
+        }
+
+        /// <summary>
+        /// 保存一个数据到数据库中，并对指定字段强制采用版本检查
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合，仅在修改时生效</param>
+        public int Save(Edata data, IEnumerable<string> checkVersionFieldNames)
+        {
+            ArgumentValidation.CheckNull(nameof(data), data);
+
+            HashSet<string> names = null;
+            if (checkVersionFieldNames != null)
+            {
+                names = new HashSet<string>();
+                foreach (string fieldName in checkVersionFieldNames)
+                {
+                    // 只保留当前实体真实存在的字段，避免后续按“检查字段非空”误判 0 行冲突。
+                    if (!String.IsNullOrEmpty(fieldName) && data.Entity.Fields.Contains(fieldName))
+                    {
+                        names.Add(fieldName);
+                    }
+                }
+            }
+
+            return SaveImpl(data, names);
         }
 
         #endregion
@@ -579,6 +695,17 @@ namespace Ea.Data.Engine
         /// <param name="table"></param>
         public void Insert(EdataTable table)
         {
+            if (table.Entity.Tree != null && table.Count > 1)
+            {
+                List<Edata> sorted = table.Entity.Tree.SortForInsert(table);
+                EdataTable ordered = new EdataTable(table.Entity, table.Count);
+                foreach (Edata data in sorted)
+                {
+                    ordered.Add(data);
+                }
+                table = ordered;
+            }
+
             EntityPersister persister = GetEntityPersister(table.EntityName);
             persister.BatchInsert(this, table);
         }
@@ -595,7 +722,7 @@ namespace Ea.Data.Engine
         public int Update(Edata data)
         {
             ArgumentValidation.CheckNull(nameof(data), data);
-            return UpdateImpl(data, GetEntityPersister(data.EntityName));
+            return UpdateImpl(data, GetEntityPersister(data.EntityName), null);
         }
 
         /// <summary>
@@ -742,7 +869,7 @@ namespace Ea.Data.Engine
             }
 
             data.Status = DataStatus.Deleting;
-            return SaveImpl(data);
+            return SaveImpl(data, null);
         }
 
         #endregion
@@ -849,7 +976,7 @@ namespace Ea.Data.Engine
                 foreach (Edata data in BatchFind(criteriaImpl))
                 {
                     data.Status = DataStatus.Deleting;
-                    SaveImpl(data);
+                    SaveImpl(data, null);
                     number++;
                 }
             }
@@ -920,8 +1047,9 @@ namespace Ea.Data.Engine
         /// 保存一个数据到数据库中
         /// </summary>
         /// <param name="data"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合，仅在修改时生效</param>
         /// <returns></returns>
-        private int SaveImpl(Edata data)
+        private int SaveImpl(Edata data, ICollection<string> checkVersionFieldNames)
         {
             if (data.Entity.HasIdField && data.DataKey.IsEmpty)
             {
@@ -938,10 +1066,10 @@ namespace Ea.Data.Engine
                     return InsertImpl(data, persister);
 
                 case DataStatus.Existing:
-                    return UpdateImpl(data, persister);
+                    return UpdateImpl(data, persister, checkVersionFieldNames);
 
                 case DataStatus.Deleting:
-                    return DeleteImpl(data, persister);
+                    return DeleteImpl(data, persister, checkVersionFieldNames);
 
                 default:
                     throw new NotSupportedException();
@@ -1000,8 +1128,9 @@ namespace Ea.Data.Engine
         /// </summary>
         /// <param name="data"></param>
         /// <param name="persister"></param>
+        /// <param name="checkVersionFieldNames">需要强制版本检查的字段名集合</param>
         /// <returns></returns>
-        private int UpdateImpl(Edata data, EntityPersister persister)
+        private int UpdateImpl(Edata data, EntityPersister persister, ICollection<string> checkVersionFieldNames)
         {
             if (!persister.HasIdentifier)
             {
@@ -1026,7 +1155,20 @@ namespace Ea.Data.Engine
 
             object[] values = data.InternalGetValues();
             CheckNullable(persister, values);
-            int rowsCount = persister.Update(this, id, values, dirties, data);
+            int rowsCount = persister.Update(this, id, values, dirties, data, checkVersionFieldNames);
+            if (rowsCount == 0)
+            {
+                // 配置了版本检查的实体或本次强制检查的字段：0 行意味着旧值已与数据库不一致，
+                // 必须让调用方感知并重试，否则会静默丢失本次更新。
+                if (persister.Entity.IsUpdatingWithCheckVersion
+                    || (checkVersionFieldNames != null && checkVersionFieldNames.Count > 0))
+                {
+                    throw new ValidatingException($"更新{persister.Entity.Name}数据({id})时发生并发冲突：数据已被其他操作修改，请刷新后重试。");
+                }
+
+                Logger.Warn($"更新{persister.Entity.Name}数据({id})影响 0 行：数据可能已被删除，或更新条件不匹配。");
+            }
+
             data.Saved = true;
             if (options.EnableAudit && persister.Entity.IsEnableLogger(true))
             {
@@ -1046,7 +1188,7 @@ namespace Ea.Data.Engine
         /// <param name="data"></param>
         /// <param name="persister"></param>
         /// <returns></returns>
-        private int DeleteImpl(Edata data, EntityPersister persister)
+        private int DeleteImpl(Edata data, EntityPersister persister, ICollection<string> checkVersionFieldNames = null)
         {
             InterceptorEventArgs eventArgs = new InterceptorEventArgs(data);
             if (!interceptor.OnDeleting(this, eventArgs))
@@ -1054,10 +1196,17 @@ namespace Ea.Data.Engine
                 return 0;
             }
 
+            object[] values = data.InternalGetValues();
             int rowsCount;
             if (persister.HasIdentifier)
             {
-                rowsCount = persister.Delete(this, data.Id, null, data);
+                rowsCount = persister.Delete(this, data.Id, values, data, checkVersionFieldNames);
+                if (rowsCount == 0
+                    && checkVersionFieldNames != null
+                    && checkVersionFieldNames.Count > 0)
+                {
+                    throw new ValidatingException($"删除{persister.Entity.Name}数据({data.Id})时发生并发冲突：数据已被其他操作修改，请刷新后重试。");
+                }
                 if (options.EnableAudit && persister.Entity.IsEnableLogger(true))
                 {
                     DiagnoseAudit(nameof(DeleteImpl), data, persister);
@@ -1067,7 +1216,7 @@ namespace Ea.Data.Engine
             else
             {
                 // 以所有字段为标识来组装删除语句
-                rowsCount = persister.Delete(this, Comb.Empty, data.InternalGetValues(), data);
+                rowsCount = persister.Delete(this, Comb.Empty, values, data, checkVersionFieldNames);
             }
             data.Saved = true;
 
@@ -1337,6 +1486,17 @@ namespace Ea.Data.Engine
         {
             CriteriaLoader loader = new CriteriaLoader(factory, GetEntityPersister(criteria), criteria);
             return loader.Count(this, viewCriteriaCreated);
+        }
+
+        /// <summary>
+        /// 判断指定查询条件是否存在记录。
+        /// </summary>
+        /// <param name="criteria"></param>
+        /// <returns></returns>
+        internal bool Exists(CriteriaImpl criteria)
+        {
+            CriteriaLoader loader = new CriteriaLoader(factory, GetEntityPersister(criteria), criteria);
+            return loader.Exists(this);
         }
 
         /// <summary>

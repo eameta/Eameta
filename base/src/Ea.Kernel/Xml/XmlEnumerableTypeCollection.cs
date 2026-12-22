@@ -120,23 +120,27 @@ namespace Ea.Xml
         /// <returns></returns>
         private Type Get(string typeIdString, string typeName)
         {
+            Exception typeIdException = null;
             if (!String.IsNullOrEmpty(typeIdString))
             {
                 try
                 {
                     Comb typeId = Plain.DeserializeComb(typeIdString);
-                    return idDictionary[typeId];
-                }
-                catch (KeyNotFoundException ex)
-                {
-                    throw new XmlException(String.Format("找不到标识为“{0}”的类型。", typeIdString), ex);
+                    Type type;
+                    if (idDictionary.TryGetValue(typeId, out type))
+                    {
+                        return type;
+                    }
+
+                    typeIdException = new XmlException(String.Format("找不到标识为“{0}”的类型。", typeIdString));
                 }
                 catch (Exception ex)
                 {
-                    throw new XmlException(String.Format("通过类型标识“{0}”获取类型时发生异常。", typeIdString), ex);
+                    typeIdException = new XmlException(String.Format("通过类型标识“{0}”获取类型时发生异常。", typeIdString), ex);
                 }
             }
 
+            // type-id 缺失、格式非法或不在当前集合的候选范围内时，按元素名在候选集合内匹配
             if (!String.IsNullOrEmpty(typeName))
             {
                 try
@@ -145,8 +149,13 @@ namespace Ea.Xml
                 }
                 catch (KeyNotFoundException ex)
                 {
-                    throw new XmlException(String.Format("找不到名称为“{0}”的类型。", typeName), ex);
+                    throw new XmlException(String.Format("找不到名称为“{0}”的类型。", typeName), typeIdException ?? ex);
                 }
+            }
+
+            if (typeIdException != null)
+            {
+                throw typeIdException;
             }
 
             throw new XmlException("无法获取当前节点的数据类型。");

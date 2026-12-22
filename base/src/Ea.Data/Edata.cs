@@ -34,6 +34,11 @@ namespace Ea.Data
     [ProtoContract]
     public sealed class Edata : IXCloneable, IVariableSource
     {
+        /// <summary>
+        /// 单次查询最大记录数限制（超过此数量的记录需要分批处理）
+        /// </summary>
+        public const int MAX_RECORD_COUNT = 999;
+
         [ProtoMember(1)]
         private EdataInternal _internal;
         [ProtoMember(2)]

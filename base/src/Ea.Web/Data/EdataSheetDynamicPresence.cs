@@ -24,7 +24,7 @@ namespace Ea.Web.Data
     /// <summary>
     /// 
     /// </summary>
-    public abstract class EdataSheetDynamicPresence : AbstractDynamicPresence<Sheet>
+    public abstract class EdataSheetDynamicPresence : AbstractDynamicPresence<FormPanel>
     {
         /// <summary>
         /// 
@@ -43,7 +43,7 @@ namespace Ea.Web.Data
         /// <param name="designing"></param>
         /// <param name="parent"></param>
         /// <param name="root"></param>
-        protected override void Load(IRunningContext runningContext, bool designing, Control parent, Sheet root)
+        protected override void Load(IRunningContext runningContext, bool designing, Control parent, FormPanel root)
         {
             Kernel kernel = runningContext.Kernel;
             DataItemResource dataItemResource = root.DataResource.Items.Get<Edata>(String.Empty);
@@ -60,7 +60,7 @@ namespace Ea.Web.Data
         /// <param name="root"></param>
         /// <param name="bentityAppearanceSheet"></param>
         /// <param name="listener"></param>
-        public void LoadWithAppearance(IRunningContext runningContext, bool designing, Control parent, Sheet root, BentityAppearanceSheet bentityAppearanceSheet, IEdataSheetDynamicPresenceListener listener)
+        public void LoadWithAppearance(IRunningContext runningContext, bool designing, Control parent, FormPanel root, BentityAppearanceSheet bentityAppearanceSheet, IEdataSheetDynamicPresenceListener listener)
         {
             root.AddCss(SpacingCssName.MB2, LayoutCssName.Row, LayoutCssName.G2);
 
@@ -116,7 +116,7 @@ namespace Ea.Web.Data
         /// <param name="root"></param>
         /// <param name="bentityAppearance"></param>
         /// <returns></returns>
-        protected virtual BentityAppearanceSheet GetSheet(IRunningContext runningContext, Sheet root, BentityAppearance bentityAppearance)
+        protected virtual BentityAppearanceSheet GetSheet(IRunningContext runningContext, FormPanel root, BentityAppearance bentityAppearance)
         {
             return bentityAppearance.DefaultSheet;
         }

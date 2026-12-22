@@ -20,7 +20,7 @@ namespace Ea.FileStoring
     /// <summary>
     /// 存储器基类
     /// </summary>
-    public abstract class AbstractFileStorage<T> : IFileStorage where T: FileDiskCustom
+    public abstract class AbstractFileStorage<T> : IFileStorage, IFileLocalStreamAccess where T: FileDiskCustom
     {
         private string baseDirectory;
 
@@ -77,6 +77,14 @@ namespace Ea.FileStoring
             get;
         }
 
+        /// <summary>
+        /// 是否支持异步保存（外部存储需要重写为真并实现 EnsureAsync）
+        /// </summary>
+        public virtual bool IsAsyncSaveSupported
+        {
+            get { return false; }
+        }
+
         #region 保存文件
 
         /// <summary>
@@ -102,7 +110,17 @@ namespace Ea.FileStoring
             if (TryGet(runningContext, fileIndex, out existedFileIndex))
             {
                 // 相同内容的索引已存在，不执行任何动作，直接返回已存在的索引
+                // 外部存储尚未完成时补登记一个补传任务
+                EnqueueEnsureTaskIfPending(runningContext, existedFileIndex.Id);
                 return existedFileIndex;
+            }
+
+            // 外部存储且补传任务可用时，改为“先登记任务、把文件落到本地暂存区，提交后异步上传”；
+            // 登记失败（例如系统任务表未配置）时退回同步保存
+            bool asyncSave = false;
+            if (IsExternal && IsAsyncSaveSupported)
+            {
+                asyncSave = FileStorageEnsureSysTaskHandler.TryEnqueue(runningContext, fileIndex.Id, Disk);
             }
 
             Edata data = new Edata(Spec.Bentity.Entity);
@@ -113,11 +131,63 @@ namespace Ea.FileStoring
             data[Spec.SizeBfield.EntityFieldName] = fileIndex.Size;
             data[Spec.NameBfield.EntityFieldName] = fileIndex.Name;
             data[Spec.ExtensionBfield.EntityFieldName] = fileIndex.Extension;
+            if (asyncSave)
+            {
+                // 尚未完成外部存储，上传成功后由补传任务回写
+                data[Spec.IsExistsBfield.EntityFieldName] = false;
+            }
             runningContext.Actuator<IDao>().Save(data);
 
-            SaveFile(runningContext, fileIndex, data);
+            if (asyncSave)
+            {
+                // 临时文件搬到文件区的本地暂存目录（随事务回滚），暂存文件即上传源
+                StageFile(runningContext, fileIndex, data);
+            }
+            else
+            {
+                SaveFile(runningContext, fileIndex, data);
+            }
 
             return fileIndex;
+        }
+
+        /// <summary>
+        /// 把上传的临时文件搬到文件区的本地暂存目录，作为外部存储的上传源（随事务回滚）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileIndex"></param>
+        /// <param name="fileIndexData"></param>
+        private void StageFile(IRunningContext runningContext, FileIndex fileIndex, Edata fileIndexData)
+        {
+            string filePath = Path.Combine(BaseDirectory, GetRelativeFilePath(fileIndexData));
+            Util.EnsureDirectory(Path.GetDirectoryName(filePath), false);
+            runningContext.Execute(new FileMoveCommand(runningContext.Kernel.TempDir.GetFilePath(fileIndex.Id), filePath));
+        }
+
+        /// <summary>
+        /// 相同内容的索引已存在时，若外部存储尚未完成则补登记一个补传任务
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileIndexId"></param>
+        private void EnqueueEnsureTaskIfPending(IRunningContext runningContext, Comb fileIndexId)
+        {
+            if (!IsExternal || !IsAsyncSaveSupported)
+            {
+                return;
+            }
+
+            if (!TryGet(runningContext, fileIndexId, out Edata fileIndexData))
+            {
+                return;
+            }
+
+            // 只有明确标记为“未完成”的才补传（历史同步上传的记录可能没有标记）
+            if (fileIndexData.GetInt32(Spec.IsExistsBfield.EntityFieldName) != (int)NullableBoolean.False)
+            {
+                return;
+            }
+
+            FileStorageEnsureSysTaskHandler.TryEnqueue(runningContext, fileIndexId, Disk);
         }
 
         /// <summary>
@@ -156,7 +226,7 @@ namespace Ea.FileStoring
         /// <returns></returns>
         protected virtual async Task<bool> EnsureAsync(IRunningContext runningContext, Edata fileIndexData)
         {
-            return await new Task<bool>(() => false);
+            return await Task.FromResult(false);
         }
 
         #endregion
@@ -230,6 +300,35 @@ namespace Ea.FileStoring
 
         #endregion
 
+        #region 本地副本读取
+
+        /// <summary>
+        /// 尝试获取本地副本的读取流（外部存储尚未完成上传时供读取路径兜底）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fileIndexId"></param>
+        /// <param name="stream"></param>
+        /// <returns>本地没有副本时返回假</returns>
+        bool IFileLocalStreamAccess.TryGetLocalReadStream(IRunningContext runningContext, Comb fileIndexId, out Stream stream)
+        {
+            stream = null;
+            if (!TryGet(runningContext, fileIndexId, out Edata fileIndexData))
+            {
+                return false;
+            }
+
+            string filePath = Path.Combine(BaseDirectory, GetRelativeFilePath(fileIndexData));
+            if (!File.Exists(filePath))
+            {
+                return false;
+            }
+
+            stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            return true;
+        }
+
+        #endregion
+
         #region 确保本地文件已存在
 
         /// <summary>
@@ -262,7 +361,7 @@ namespace Ea.FileStoring
         /// <returns></returns>
         protected virtual async Task<bool> EnsureLocalAsync(IRunningContext runningContext, Edata fileIndexData)
         {
-            return await new Task<bool>(() => false);
+            return await Task.FromResult(false);
         }
 
         #endregion

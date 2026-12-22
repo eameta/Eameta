@@ -76,6 +76,46 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Div)]
         [EnumCssName(EnumCssType.Inbuilt, "offcanvas-body")]
-        OffcanvasBody
+        OffcanvasBody,
+        /// <summary>
+        /// 隐藏中
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "hiding")]
+        Hiding,
+        /// <summary>
+        /// 抽屉背景遮罩
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-backdrop")]
+        OffcanvasBackdrop,
+        /// <summary>
+        /// 抽屉（lg）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-lg")]
+        OffcanvasLg,
+        /// <summary>
+        /// 抽屉（md）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-md")]
+        OffcanvasMd,
+        /// <summary>
+        /// 抽屉（sm）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-sm")]
+        OffcanvasSm,
+        /// <summary>
+        /// 抽屉（xl）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-xl")]
+        OffcanvasXl,
+        /// <summary>
+        /// 抽屉（xxl）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offcanvas-xxl")]
+        OffcanvasXxl,
+        /// <summary>
+        /// 显示中
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "showing")]
+        Showing
     }
 }

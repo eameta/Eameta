@@ -11,6 +11,7 @@
 
 using Ea.Data;
 using Ea.Data.Triggering;
+using Ea.Data.Validating;
 using Ea.Expressive;
 using Ea.Workflowing.Persistent;
 using System;
@@ -48,6 +49,32 @@ namespace Ea.Workflowing.Runtime
                 // 小于等于0时不触发
                 return;
             }
+
+            // 重复发起校验：同一表单数据在同一流程族（OriginalId）下默认只允许一条流程链
+            Comb workflowId = data.GetComb(bentitySpec.WorkflowIdBfield.EntityFieldName);
+            Comb workflowOriginalId = data.GetComb(bentitySpec.WorkflowOriginalIdBfield.EntityFieldName);
+            if (workflowOriginalId.IsEmpty)
+            {
+                // 兼容未写入起源标识的旧数据，按当前版本标识判断
+                workflowOriginalId = workflowId;
+            }
+            DataKey dataKey = data.GetDataKey(bentitySpec.DataBfield.EntityBicite);
+
+            Comb previousInstanceId = Comb.Empty;
+            bool hasInstance = false;
+            if (!dataKey.IsEmpty)
+            {
+                hasInstance = bentitySpec.TryGetLatestInstance(runningContext, workflowOriginalId, dataKey, out previousInstanceId);
+                if (hasInstance
+                    && runningContext.Service<IWorkflowService>().TryGet(workflowId, out Workflow workflow)
+                    && !workflow.AllowRepeatStart)
+                {
+                    throw new ValidatingException("该表单数据已发起过流程，流程定义不允许重复发起。");
+                }
+            }
+
+            // 记录前一个流程实例（首次发起时为空），形成可追溯的流程链
+            data[bentitySpec.PreviousInstanceBfield.EntityFieldName] = hasInstance ? previousInstanceId : Comb.Empty;
 
             // 新增前处理，根据处理结果直接改变数据
             // 考虑如何在新增后处理连带数据

@@ -100,7 +100,8 @@ internal sealed class Oauth21TokenService : AbstractService, IOauth21TokenServic
                 Ea.Log.GetLogger(typeof(Oauth21TokenService)).Audit(Ea.Logging.AuditEntry.ForEvent(
                     Ea.Logging.AuditCategory.Login, Ea.Logging.AuditAction.Login, Ea.Logging.AuditResult.Failure,
                     Ea.Logging.AuditClient.OAuth, "OAuth21", 0,
-                    $"LoginName={request.LoginName}; LoginableId={result.LoginableId}; Reason={result.Reason}"));
+                    $"LoginName={request.LoginName}; LoginableId={result.LoginableId}; Reason={result.Reason}",
+                    "Session", result.LoginableId.ToString()));
             }
             catch
             {

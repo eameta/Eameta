@@ -12,18 +12,18 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
         }))
         .appendTo(ul);
 
-    var pane = $('<div class="tab-pane' + (isActived ? ' active' : '') + '" id="bentitytab">');
+    let pane = $('<div class="tab-pane' + (isActived ? ' active' : '') + '" id="bentitytab">');
 
-    var formPanel = $('<div class="mb-3">').appendTo(pane);
+    let formPanel = $('<div class="mb-3">').appendTo(pane);
 
     // 数据源前缀（表单）选择
-    var sourcePrefixSelect;
+    let sourcePrefixSelect;
     $('<div class="mb-3">')
         .append($('<label>', { 'class': 'form-label', text: '表单' }))
         .append(sourcePrefixSelect = $('<select>', {
             'class': 'form-select',
             change: function () {
-                var value = $.parseJSON($(this).val());
+                let value = $.parseJSON($(this).val());
                 refresh(value[0], value[1]);
             }
         }))
@@ -36,13 +36,13 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
     });
 
     // 关系前缀（关联）选择
-    var joinPrefixSelect;
+    let joinPrefixSelect;
     $('<div class="mb-3">')
         .append($('<label>', { 'class': 'form-label', text: '关联关系' }))
         .append(joinPrefixSelect = $('<select>', {
-            'class': 'form-select',
+            'data-live-search': true,
             change: function () {
-                var variableSource = $.parseJSON(sourcePrefixSelect.val());
+                let variableSource = $.parseJSON(sourcePrefixSelect.val());
                 refresh(variableSource[0], variableSource[1], joinPrefixSelect.val());
             }
         }))
@@ -50,19 +50,21 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
     function refreshJoins(joins) {
         //log.debug('refreshJoins');
         joinPrefixSelect.empty();
+        joinPrefixSelect.selectpicker('destroy');
         Ea.Select.add(joinPrefixSelect, '', '');
         if (joins)
             $.each(joins, function (i, join) {
                 Ea.Select.add(joinPrefixSelect, join.displayName, join.joinPrefix);
             });
+        joinPrefixSelect.selectpicker();
     }
 
     // 字段选择
-    var bfieldSelect, bfieldMap;
+    let bfieldSelect, bfieldMap;
     $('<div class="mb-3">')
         .append($('<label>', { 'class': 'form-label', text: '字段' }))
         .append(bfieldSelect = $('<select>', {
-            'class': 'form-select',
+            'data-live-search': true,
             change: function () {
                 refreshPatterns($(this).val());
             }
@@ -71,8 +73,9 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
     function refreshBfields(bfields) {
         //log.debug('refreshBfields');
         bfieldSelect.empty();
+        bfieldSelect.selectpicker('destroy');
         bfieldMap = {};
-        var defaultBfieldName = null;
+        let defaultBfieldName = null;
         if (!bfields) return;
 
         $.each(bfields, function (i, bfield) {
@@ -81,11 +84,12 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
             if (!defaultBfieldName) defaultBfieldName = bfield.name;
 
         });
+        bfieldSelect.selectpicker();
         refreshPatterns(defaultBfieldName);
     }
 
     // 模式选择
-    var patternSelect;
+    let patternSelect;
     $('<div class="mb-3">')
         .append($('<label>', { 'class': 'form-label', text: '模式' }))
         .append(patternSelect = $('<select class="form-select">'))
@@ -94,14 +98,14 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
     function refreshPatterns(bfieldName) {
         //log.debug('refreshPatterns');
         patternSelect.empty();
-        var patterns = bfieldMap[bfieldName].patterns;
+        let patterns = bfieldMap[bfieldName].patterns;
         if (!patterns) return;
         $.each(patterns, function (i, pattern) {
             Ea.Select.add(patternSelect, pattern.displayName, pattern.template);
         });
     }
 
-    var defaultInfo = expressionResource['default'];
+    let defaultInfo = expressionResource['default'];
     if (defaultInfo) {
         refreshJoins(defaultInfo.joins);
         refreshBfields(defaultInfo.bfields);
@@ -109,7 +113,7 @@ Ea.PatternedConditionEdit.BentityTab = function (ul, tabContent, isActived, expr
 
     // 刷新选择项
     function refresh(sourcePrefix, entityName, joinPrefix) {
-        var url = Ea.$.Expressive.logicalBentityInfoUrl;
+        let url = Ea.$.Expressive.logicalBentityInfoUrl;
         if (joinPrefix || joinPrefix === '') url += '?' + $.param({ 'SourcePrefix': sourcePrefix, 'Entity': entityName, 'JoinPrefix': joinPrefix });
         else url += '?' + $.param({ 'SourcePrefix': sourcePrefix, 'Entity': entityName });
         $.ajax({

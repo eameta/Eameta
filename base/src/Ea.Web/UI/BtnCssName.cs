@@ -164,8 +164,9 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "btn-close-white")]
         BtnCloseWhite,
+
         /// <summary>
-        /// 
+        /// 页头路径栈回退按钮
         /// </summary>
         [EnumCssName(EnumCssType.Meta, "0397be77cbc5de47b5e4c01b273084cf", FixedName = "ea-btn-back")] // 77be9703-c5cb-47de-b5e4-c01b273084cf
         BtnBack,
@@ -175,9 +176,21 @@ namespace Ea.Web.UI
         [EnumCssName(EnumCssType.Meta, "039da3445ffa8841bda19cb31772dc72", FixedName = "ea-btn-config")] // 44a39d03-fa5f-4188-bda1-9cb31772dc72
         BtnConfig,
         /// <summary>
-        /// 
+        /// 页头重载按钮
         /// </summary>
         [EnumCssName(EnumCssType.Meta, "039ba058014d744da113298c24a14ad5", FixedName = "ea-btn-reload")] // 58a09b03-4d01-4d74-a113-298c24a14ad5
-        BtnReload
+        BtnReload,
+
+        /// <summary>
+        /// 弹出页多选清空按钮
+        /// </summary>
+        [EnumCssName(EnumCssType.Meta, "03a4b41ca7223e46a3e7f97a72dae2e8", FixedName = "ea-btn-modal-multi-select")] // 1cb4a403-22a7-463e-a3e7-f97a72dae2e8
+        BtnModalMultiSelectClear,
+
+        /// <summary>
+        /// 弹出页关闭按钮
+        /// </summary>
+        [EnumCssName(EnumCssType.Meta, "03a4b41e7d29454fa0c3c9d634cd007b", FixedName = "ea-btn-modal-close")] // 1eb4a403-297d-4f45-a0c3-c9d634cd007b
+        BtnModalClose
     }
 }

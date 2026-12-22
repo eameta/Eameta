@@ -241,7 +241,7 @@ namespace Ea.Xml
 
                 try
                 {
-                    Type itemType = GetArrayItemType(kernel, reader);
+                    Type itemType = GetArrayItemType(kernel, reader, deserializer);
                     object enumerableItemInstance = kernel.CreateInstance(itemType);
                     deserializeStack.Push(propertyInstance);
                     XmlClass itemXmlClass = deserializer.ClassPool.Get(itemType);
@@ -430,10 +430,39 @@ namespace Ea.Xml
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="reader"></param>
+        /// <param name="deserializer"></param>
         /// <returns></returns>
-        private Type GetArrayItemType(Kernel kernel, XmlReader reader)
+        private Type GetArrayItemType(Kernel kernel, XmlReader reader, XmlDeserializer deserializer)
         {
-            return ItemType ?? ItemTypes.Get(kernel, reader);
+            if (ItemType == null)
+            {
+                return ItemTypes.Get(kernel, reader);
+            }
+
+            // 简单类型（可 Plain 序列化）不参与 type-id/名称解析
+            if (kernel.Plain.IsSerializable(ItemType))
+            {
+                return ItemType;
+            }
+
+            XmlClass itemXmlClass;
+            if (XmlTypeResolver.TryResolve(deserializer.ClassPool,
+                                           reader.GetAttribute(XmlClass.PROPERTY_TYPE_ID),
+                                           reader.Name,
+                                           ItemType,
+                                           !ItemType.IsSealed,
+                                           out itemXmlClass))
+            {
+                return itemXmlClass.Type;
+            }
+
+            // type-id 与元素名都无法在候选范围内定位时，退回声明类型（非抽象）
+            if (!ItemType.IsAbstract)
+            {
+                return ItemType;
+            }
+
+            throw new XmlException(String.Format("无法分析Xml标签{0}的反序列化类型", reader.Name));
         }
 
         /// <summary>

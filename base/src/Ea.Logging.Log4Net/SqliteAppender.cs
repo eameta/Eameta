@@ -39,6 +39,8 @@ namespace Ea.Logging.Log4Net
 
         private int maximumSize = 1000;
         private int maxSizeRollBackups = 5;
+        private int auditMaximumSize = 5000000;
+        private int auditMaxSizeRollBackups = 24;
 
         private List<string> exceptions = new List<string>();
 
@@ -58,6 +60,24 @@ namespace Ea.Logging.Log4Net
         {
             get { return maxSizeRollBackups; }
             set { maxSizeRollBackups = Math.Max(value, 0); }
+        }
+
+        /// <summary>
+        /// 审核日志最大数量（默认 500 万条，按容量满足不少于 6 个月留存）
+        /// </summary>
+        public int AuditMaximumSize
+        {
+            get { return auditMaximumSize; }
+            set { auditMaximumSize = Math.Max(value, MIN_SIZE); }
+        }
+
+        /// <summary>
+        /// 审核日志最大滚动备份数量（默认 24 份，按月归档）
+        /// </summary>
+        public int AuditMaxSizeRollBackups
+        {
+            get { return auditMaxSizeRollBackups; }
+            set { auditMaxSizeRollBackups = Math.Max(value, 0); }
         }
 
         /// <summary>
@@ -741,7 +761,7 @@ namespace Ea.Logging.Log4Net
 
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_ID, Comb.NewComb());
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_RUNNING_NUMBER, lastRunningNumber);
-                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_DATE, data.TimeStampUtc.ToLocalTime().Ticks);
+                        AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_DATE, data.TimeStampUtc.Ticks);
                         AbstractSqliteLogPersistence.SetValue(command, CommonPersistence.FIELD_THREAD, data.ThreadName);
                         int entity = GetProperty(properties, AuditPersistence.FIELD_ENTITY, 0);
                         int dataStatus = GetProperty(properties, AuditPersistence.FIELD_DATA_STATUS, -1);
@@ -751,6 +771,8 @@ namespace Ea.Logging.Log4Net
                         int result = GetProperty(properties, AuditPersistence.FIELD_RESULT, (int)AuditResult.Unknown);
                         int client = GetProperty(properties, AuditPersistence.FIELD_CLIENT, (int)AuditClient.Other);
                         string clientKey = GetProperty(properties, AuditPersistence.FIELD_CLIENT_KEY, String.Empty);
+                        string targetType = GetProperty(properties, AuditPersistence.FIELD_TARGET_TYPE, String.Empty);
+                        string targetId = GetProperty(properties, AuditPersistence.FIELD_TARGET_ID, String.Empty);
                         long duration = GetProperty(properties, AuditPersistence.FIELD_DURATION, 0L);
                         if (!properties.Contains(AuditPersistence.FIELD_ACTION)
                             || !properties.Contains(AuditPersistence.FIELD_QUANTITY)
@@ -770,6 +792,8 @@ namespace Ea.Logging.Log4Net
                         AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_RESULT, result);
                         AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_CLIENT, client);
                         AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_CLIENT_KEY, clientKey ?? String.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_TARGET_TYPE, targetType ?? String.Empty);
+                        AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_TARGET_ID, targetId ?? String.Empty);
                         AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_DURATION, duration);
                         AbstractSqliteLogPersistence.SetValue(command, AuditPersistence.FIELD_DETAIL, GetProperty(properties, AuditPersistence.FIELD_DETAIL, String.Empty));
 
@@ -804,10 +828,10 @@ namespace Ea.Logging.Log4Net
                     connection.Close();
                 }
 
-                // 日志满时，备份并清空
-                if (info.Counter > MaximumSize)
+                // 审核日志满时，备份并清空（按审核日志独立的容量/备份策略留存）
+                if (info.Counter > AuditMaximumSize)
                 {
-                    SqliteAuditPersistence.BackupAndClear(eaLogProperties.GetDirectoryFullPath(), lastRunningNumber, MaxSizeRollBackups);
+                    SqliteAuditPersistence.BackupAndClear(eaLogProperties.GetDirectoryFullPath(), lastRunningNumber, AuditMaxSizeRollBackups);
                 }
             }
         }

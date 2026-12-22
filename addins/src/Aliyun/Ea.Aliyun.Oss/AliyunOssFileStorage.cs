@@ -34,6 +34,11 @@ namespace Ea.Aliyun.Oss
         public override bool IsExternal => true;
 
         /// <summary>
+        /// 支持异步保存：保存时只落本地暂存区，由系统任务异步上传
+        /// </summary>
+        public override bool IsAsyncSaveSupported => true;
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -103,7 +108,7 @@ namespace Ea.Aliyun.Oss
             string filePath = Path.Combine(BaseDirectory, GetRelativeFilePath(fileIndexData));
             if (File.Exists(filePath))
             {
-                return await new Task<bool>(() => true);
+                return true;
             }
 
             try

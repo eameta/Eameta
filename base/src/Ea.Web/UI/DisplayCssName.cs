@@ -282,6 +282,141 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "d-xl-inline-flex")]
-        DXlInlineFlex
+        DXlInlineFlex,
+        /// <summary>
+        /// 显示-行内网格
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-inline-grid")]
+        DInlineGrid,
+        /// <summary>
+        /// 显示-行内网格（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-lg-inline-grid")]
+        DLgInlineGrid,
+        /// <summary>
+        /// 显示-行内网格（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-md-inline-grid")]
+        DMdInlineGrid,
+        /// <summary>
+        /// 打印时显示-块
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-block")]
+        DPrintBlock,
+        /// <summary>
+        /// 打印时显示-弹性
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-flex")]
+        DPrintFlex,
+        /// <summary>
+        /// 打印时显示-网格
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-grid")]
+        DPrintGrid,
+        /// <summary>
+        /// 打印时显示-行内
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-inline")]
+        DPrintInline,
+        /// <summary>
+        /// 打印时显示-行内块
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-inline-block")]
+        DPrintInlineBlock,
+        /// <summary>
+        /// 打印时显示-行内弹性
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-inline-flex")]
+        DPrintInlineFlex,
+        /// <summary>
+        /// 打印时显示-行内网格
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-inline-grid")]
+        DPrintInlineGrid,
+        /// <summary>
+        /// 打印时显示-隐藏
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-none")]
+        DPrintNone,
+        /// <summary>
+        /// 打印时显示-表格
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-table")]
+        DPrintTable,
+        /// <summary>
+        /// 打印时显示-表格单元格
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-table-cell")]
+        DPrintTableCell,
+        /// <summary>
+        /// 打印时显示-表格行
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-print-table-row")]
+        DPrintTableRow,
+        /// <summary>
+        /// 显示-行内网格（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-sm-inline-grid")]
+        DSmInlineGrid,
+        /// <summary>
+        /// 显示-行内网格（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xl-inline-grid")]
+        DXlInlineGrid,
+        /// <summary>
+        /// 显示-块（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-block")]
+        DXxlBlock,
+        /// <summary>
+        /// 显示-弹性（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-flex")]
+        DXxlFlex,
+        /// <summary>
+        /// 显示-网格（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-grid")]
+        DXxlGrid,
+        /// <summary>
+        /// 显示-行内（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-inline")]
+        DXxlInline,
+        /// <summary>
+        /// 显示-行内块（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-inline-block")]
+        DXxlInlineBlock,
+        /// <summary>
+        /// 显示-行内弹性（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-inline-flex")]
+        DXxlInlineFlex,
+        /// <summary>
+        /// 显示-行内网格（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-inline-grid")]
+        DXxlInlineGrid,
+        /// <summary>
+        /// 显示-隐藏（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-none")]
+        DXxlNone,
+        /// <summary>
+        /// 显示-表格（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-table")]
+        DXxlTable,
+        /// <summary>
+        /// 显示-表格单元格（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-table-cell")]
+        DXxlTableCell,
+        /// <summary>
+        /// 显示-表格行（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "d-xxl-table-row")]
+        DXxlTableRow
     }
 }

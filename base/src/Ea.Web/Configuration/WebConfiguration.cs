@@ -33,6 +33,11 @@ namespace Ea.Web.Configuration
         /// </summary>
         public const string SECTION_NAME = "Ea.Web";
 
+        /// <summary>
+        /// 页面加载超时秒数的默认值
+        /// </summary>
+        internal const int DEFAULT_PAGE_LOADING_TIMEOUT_SECONDS = 120;
+
         private string dataIslandParamName = DATA_ISLAND_PARAM_NAME;
         private string expectedHosts;
         private IList<string> expectedHostsList;
@@ -46,6 +51,11 @@ namespace Ea.Web.Configuration
             get { return dataIslandParamName; }
             set { dataIslandParamName = value; }
         }
+
+        /// <summary>
+        /// 页面加载超时秒数，0 表示不限制
+        /// </summary>
+        public int PageLoadingTimeoutSeconds { get; set; } = DEFAULT_PAGE_LOADING_TIMEOUT_SECONDS;
 
         /// <summary>
         /// 期望的Host，多个以逗号分割
@@ -119,6 +129,7 @@ namespace Ea.Web.Configuration
             {
                 DataIslandParamName = XmlUtil.ReadAttr(rootNode, nameof(DataIslandParamName), DATA_ISLAND_PARAM_NAME);
                 ExpectedHosts = XmlUtil.ReadAttr(rootNode, nameof(ExpectedHosts), null);
+                PageLoadingTimeoutSeconds = XmlUtil.ReadAttrInt32(rootNode, nameof(PageLoadingTimeoutSeconds), DEFAULT_PAGE_LOADING_TIMEOUT_SECONDS);
             }
             authentication = new WebConfigurationAuthentication(rootNode?.SelectSingleNode(WebConfigurationAuthentication.NODE_NAME));
         }
@@ -145,6 +156,10 @@ namespace Ea.Web.Configuration
             if (!string.IsNullOrEmpty(ExpectedHosts))
             {
                 XmlUtil.AddAttribute(rootNode, nameof(ExpectedHosts), ExpectedHosts);
+            }
+            if (PageLoadingTimeoutSeconds != DEFAULT_PAGE_LOADING_TIMEOUT_SECONDS)
+            {
+                XmlUtil.AddAttribute(rootNode, nameof(PageLoadingTimeoutSeconds), Plain.Serialize(PageLoadingTimeoutSeconds));
             }
         }
 

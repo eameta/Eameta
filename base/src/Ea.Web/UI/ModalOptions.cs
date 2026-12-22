@@ -25,7 +25,6 @@ namespace Ea.Web.UI
     public sealed class ModalOptions
     {
         private string invoker;
-        private ModalReturnAction returnAction;
 
         /// <summary>
         /// 
@@ -48,16 +47,19 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
-        /// 窗口按钮返回对应的处理动作
+        /// 窗口返回对应的处理动作。
+        /// 按钮返回（即“回退到尽头再回退”）时执行；此外，只要窗口中的页面发生过任何请求
+        /// （回发、刷新、跳转等），关闭窗口（X 按钮、ESC、页面主动调用 closeModal）也等同于
+        /// “回退到尽头再回退”，执行该动作。配置为 <see cref="ModalReturnAction.None"/> 时不执行任何动作。
         /// </summary>
         public ModalReturnAction ReturnAction
         {
-            get { return returnAction; }
-            set { returnAction = value; }
+            get;
+            set;
         }
 
         /// <summary>
-        /// 设置窗口按钮返回对应的处理动作
+        /// 设置窗口返回对应的处理动作（按钮返回、回退到尽头再回退、以及页面发生过请求后关闭窗口时执行）
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>

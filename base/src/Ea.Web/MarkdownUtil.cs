@@ -182,13 +182,28 @@ public static class MarkdownUtil
             // 获取语言（如 "bash", "csharp"）
             var language = obj.Info?.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
 
-            // 开始 <pre class="line-numbers">
-            renderer.Write("<pre class=\"line-numbers\">");
+            // pre 也必须带 language- 类：Prism 的 pre[class*=language-] 规则依赖它提供
+            // 内边距、底色与 overflow:auto。缺了这个类，长代码行既不换行也不滚动，
+            // 会溢出卡片/面板把页面撑宽。
+            if (!string.IsNullOrEmpty(language))
+            {
+                renderer.Write("<pre class=\"line-numbers language-");
+                renderer.WriteEscape(language);
+                renderer.Write("\">");
+            }
+            else
+            {
+                // 无语言的围栏代码块没有 Prism 样式可命中，由 prism.css 中
+                // pre.line-numbers 的兜底规则提供同样的代码框与横向滚动。
+                renderer.Write("<pre class=\"line-numbers\">");
+            }
 
             // 写入 <code class="language-xxx">
             if (!string.IsNullOrEmpty(language))
             {
-                renderer.Write($"<code class=\"language-{language}\">");
+                renderer.Write("<code class=\"language-");
+                renderer.WriteEscape(language);
+                renderer.Write("\">");
             }
             else
             {

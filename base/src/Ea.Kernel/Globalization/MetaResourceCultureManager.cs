@@ -46,6 +46,14 @@ namespace Ea.Globalization
         }
 
         /// <summary>
+        /// 清空当前文化的资源缓存，使后续读取重新从元数据加载。
+        /// </summary>
+        public void Clear()
+        {
+            providers.Clear();
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -133,7 +141,13 @@ namespace Ea.Globalization
             /// <returns></returns>
             public MetaResource Ensure(IRunningContext runningContext, string path)
             {
-                return dictionary.GetOrAdd(path, delegate { return new MetaResource(runningContext.Kernel.Properties.License.CurrentStoreType, path); });
+                MetaStoreType storeType = runningContext.Kernel.DesignStoreType;
+                if (storeType == MetaStoreType.None)
+                {
+                    // 设计不可用时仍按基础级读取既有资源，避免运行时资源读取失败
+                    storeType = MetaStoreType.Basic;
+                }
+                return dictionary.GetOrAdd(path, delegate { return new MetaResource(storeType, path); });
             }
         }
 

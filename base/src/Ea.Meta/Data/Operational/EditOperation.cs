@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Acting;
+using Ea.Authorization;
 using Ea.Data.Expressive;
 using Ea.Data.FileStoring;
 using Ea.Data.Island;
@@ -115,6 +116,9 @@ namespace Ea.Data.Operational
         /// <param name="targetIslandBatcher"></param>
         public void FilterTo(IRunningContext runningContext, IDataIsland sourceIsland, DataIslandBatcher targetIslandBatcher)
         {
+            // 剔除当前用户无写权限的字段（静默忽略，其余字段正常写入）
+            ExcludeUnwritableBfields(runningContext);
+
             bool hasFileHost = false;
             foreach (JoinEntityFieldBits joinEntityFieldBits in WritableFields)
             {
@@ -143,6 +147,41 @@ namespace Ea.Data.Operational
                         }
                         targetIslandBatcher.Modify(dataKey, attachment);
                     });
+            }
+        }
+
+        /// <summary>
+        /// 剔除当前用户无写权限的字段（静默忽略，不阻止其余字段写入）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        private void ExcludeUnwritableBfields(IRunningContext runningContext)
+        {
+            if (RightUsage == BfieldRightUsage.Query)
+            {
+                return;
+            }
+
+            IBentityService bentityService = runningContext.Service<IBentityService>();
+            foreach (JoinEntityFieldBits joinEntityFieldBits in WritableFields)
+            {
+                Bentity bentity;
+                if (!bentityService.TryGet(joinEntityFieldBits.Entity.Name, out bentity) || bentity == null || bentity.Fields == null)
+                {
+                    continue;
+                }
+
+                foreach (Bfield bfield in bentity.Fields)
+                {
+                    if (bfield.CheckPurview(runningContext, RightUsage) || bfield.EntityFields == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (EntityField entityField in bfield.EntityFields)
+                    {
+                        joinEntityFieldBits.Bits.Set(entityField, false);
+                    }
+                }
             }
         }
 
@@ -184,7 +223,7 @@ namespace Ea.Data.Operational
         /// <returns></returns>
         public BentityRuntimeAccess GetRuntimeWriteAccess(IRunningContext runningContext)
         {
-            BentityRuntimeAccess bentityRuntimeAccess = new BentityRuntimeAccess(Readables, Writables);
+            BentityRuntimeAccess bentityRuntimeAccess = new BentityRuntimeAccess(Readables, Writables, runningContext, RightUsage);
             return bentityRuntimeAccess;
         }
 

@@ -1,0 +1,5 @@
+/* 任意标签（用于非表单中的标签） */
+.$ {
+    color: var(--ea-text-subtle);
+    margin-right: 0.25rem;
+}

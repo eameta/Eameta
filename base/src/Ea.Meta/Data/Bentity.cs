@@ -608,7 +608,7 @@ namespace Ea.Data
             foreach (Bfield bfield in Fields)
             {
                 bfield.PostInitialize(runningContext, configurator);
-                if (bfield.EnableRight)
+                if (bfield.IsIndependentRight())
                 {
                     rightFieldCount++;
                 }

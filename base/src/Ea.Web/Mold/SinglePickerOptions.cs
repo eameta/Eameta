@@ -65,6 +65,10 @@ namespace Ea.Web.Mold
         /// 目标表筛选条件
         /// </summary>
         internal const string PARAM_TARGET_CONDITION = "tc";
+        /// <summary>
+        /// 新增页触发自动选中的查询参数名
+        /// </summary>
+        public const string PARAM_AUTO_SELECT = "asel";
 
         /// <summary>
         /// 单选列表选项信息
@@ -125,6 +129,15 @@ namespace Ea.Web.Mold
             set;
         }
 
+        /// <summary>
+        /// 新增数据保存后自动选中的回传函数名（为空表示不支持自动选中）
+        /// </summary>
+        public string AutoSelectCallback
+        {
+            get;
+            set;
+        }
+
         #region 引用单表或单表单选页
 
         /// <summary>
@@ -135,17 +148,17 @@ namespace Ea.Web.Mold
         /// <returns></returns>
         public static bool HasResponder(IRunningContext runningContext, AbstractSiciteBfield bfield)
         {
-            if (SiciteBfieldSinglePickerPopup.HasResponder(runningContext, bfield))
+            if (SiciteBfieldPickerPopup.HasResponder(runningContext, bfield))
             {
                 return true;
             }
 
-            if (BentitySinglePickerPopup.HasResponder(runningContext, bfield.EntitySicite.TargetEntityName))
+            if (Ea.Web.Mold.Entitic.SiciteSinglePickerPopup.HasResponder(runningContext, bfield.EntitySicite.TargetEntityName))
             {
                 return true;
             }
 
-            return SinglePickerPopup.HasResponder(runningContext, bfield.EntitySicite.TargetEntityName);
+            return Ea.Web.Mold.Data.SiciteSinglePickerPopup.HasResponder(runningContext, bfield.EntitySicite.TargetEntityName);
         }
 
         /// <summary>
@@ -158,19 +171,19 @@ namespace Ea.Web.Mold
         public static bool TryGetResponder(IRunningContext runningContext, AbstractSiciteBfield bfield, out Responder responder)
         {
             // 根据字段获取
-            if (SiciteBfieldSinglePickerPopup.TryGetResponder(runningContext, bfield, out responder))
+            if (SiciteBfieldPickerPopup.TryGetResponder(runningContext, bfield, out responder))
             {
                 return true;
             }
 
             // 根据表单获取
-            if (BentitySinglePickerPopup.TryGetResponder(runningContext, bfield.EntitySicite.TargetEntityName, out responder))
+            if (Ea.Web.Mold.Entitic.SiciteSinglePickerPopup.TryGetResponder(runningContext, bfield.EntitySicite.TargetEntityName, out responder))
             {
                 return true;
             }
 
             // 通用方式
-            return SinglePickerPopup.TryGetResponder(runningContext, bfield.EntitySicite.TargetEntityName, out responder);
+            return Ea.Web.Mold.Data.SiciteSinglePickerPopup.TryGetResponder(runningContext, bfield.EntitySicite.TargetEntityName, out responder);
         }
 
         /// <summary>
@@ -183,13 +196,13 @@ namespace Ea.Web.Mold
         public static bool TryGetResponder(IRunningContext runningContext, string targetEntityName, out Responder responder)
         {
             // 根据表单获取
-            if (BentitySinglePickerPopup.TryGetResponder(runningContext, targetEntityName, out responder))
+            if (Ea.Web.Mold.Entitic.SiciteSinglePickerPopup.TryGetResponder(runningContext, targetEntityName, out responder))
             {
                 return true;
             }
 
             // 通用方式
-            return SinglePickerPopup.TryGetResponder(runningContext, targetEntityName, out responder);
+            return Ea.Web.Mold.Data.SiciteSinglePickerPopup.TryGetResponder(runningContext, targetEntityName, out responder);
         }
 
         #endregion
@@ -204,12 +217,12 @@ namespace Ea.Web.Mold
         /// <returns></returns>
         public static bool HasResponder(IRunningContext runningContext, AbstractBiciteBfield bfield)
         {
-            if (BiciteBfieldSinglePickerPopup.HasResponder(runningContext, bfield))
+            if (BiciteBfieldPickerPopup.HasResponder(runningContext, bfield))
             {
                 return true;
             }
 
-            return MultipleSinglePickerPopup.HasResponder(runningContext, bfield);
+            return BiciteSinglePickerPopup.HasResponder(runningContext, bfield);
         }
 
         /// <summary>
@@ -222,13 +235,13 @@ namespace Ea.Web.Mold
         public static bool TryGetResponder(IRunningContext runningContext, AbstractBiciteBfield bfield, out Responder responder)
         {
             // 根据字段获取
-            if (BiciteBfieldSinglePickerPopup.TryGetResponder(runningContext, bfield, out responder))
+            if (BiciteBfieldPickerPopup.TryGetResponder(runningContext, bfield, out responder))
             {
                 return true;
             }
 
             // 通用方式
-            return MultipleSinglePickerPopup.TryGetResponder(runningContext, bfield, out responder);
+            return BiciteSinglePickerPopup.TryGetResponder(runningContext, bfield, out responder);
         }
 
         #endregion

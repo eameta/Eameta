@@ -69,6 +69,19 @@ namespace Ea.Data.Expressive.Patterned
         /// <param name="writer"></param>
         protected override void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer)
         {
+            WriteDisplay(runningContext, resource, flattenedExpression, writer, ExpressionDisplayOptions.Default);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="flattenedExpression"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        protected override void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer, ExpressionDisplayOptions options)
+        {
             RelationalExpression relational = (RelationalExpression)flattenedExpression.Expression;
             VariableExpression variable;
             Expression value;
@@ -90,7 +103,7 @@ namespace Ea.Data.Expressive.Patterned
                 {
                     if (Inquiry.TryGetToken(runningContext, entitySicite.TargetEntityName, combValue.Value, out string token))
                     {
-                        writer.Write(variable.GetDisplayPlain(runningContext, resource));
+                        writer.Write(variable.GetDisplayPlain(runningContext, resource, options));
                         writer.Write(runningContext.GetString(relational.GetRelationalOperator()));
                         writer.Write(token);
                         return;
@@ -98,9 +111,9 @@ namespace Ea.Data.Expressive.Patterned
                 }
             }
 
-            writer.Write(variable.GetDisplayPlain(runningContext, resource));
+            writer.Write(variable.GetDisplayPlain(runningContext, resource, options));
             writer.Write(runningContext.GetString(relational.GetRelationalOperator()));
-            writer.Write(value.GetDisplayPlain(runningContext, resource));
+            writer.Write(value.GetDisplayPlain(runningContext, resource, options));
         }
     }
 }

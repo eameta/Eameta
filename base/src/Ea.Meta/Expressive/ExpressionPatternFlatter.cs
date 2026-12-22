@@ -77,13 +77,15 @@ namespace Ea.Expressive
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionResource"></param>
+        /// <param name="displayOptions">显示选项，空引用时按默认选项处理</param>
         /// <returns></returns>
-        internal string GetDisplayHtml(IRunningContext runningContext, ExpressionResource expressionResource)
+        internal string GetDisplayHtml(IRunningContext runningContext, ExpressionResource expressionResource, ExpressionDisplayOptions displayOptions)
         {
+            displayOptions ??= ExpressionDisplayOptions.Default;
             Tree<FlattenedExpression> tree = Flatten(runningContext, expressionResource);
             EncodingStringWriter esw = new EncodingStringWriter(Encoding.UTF8);
             HtmlWriter writer = new HtmlWriter(esw);
-            ProcessDisplayHtml(runningContext, expressionResource, tree, writer, true);
+            ProcessDisplayHtml(runningContext, expressionResource, tree, writer, true, displayOptions);
             writer.Flush();
             esw.Flush();
             return esw.ToString();
@@ -97,7 +99,8 @@ namespace Ea.Expressive
         /// <param name="node"></param>
         /// <param name="writer"></param>
         /// <param name="firstLevel">第一层（用于减少不必要的括号）</param>
-        private void ProcessDisplayHtml(IRunningContext runningContext, ExpressionResource expressionResource, Tree<FlattenedExpression> node, HtmlWriter writer, bool firstLevel)
+        /// <param name="displayOptions">显示选项</param>
+        private void ProcessDisplayHtml(IRunningContext runningContext, ExpressionResource expressionResource, Tree<FlattenedExpression> node, HtmlWriter writer, bool firstLevel, ExpressionDisplayOptions displayOptions)
         {
             FlattenedExpression fe = node.Value;
             if (fe.Pattern == null)
@@ -106,7 +109,7 @@ namespace Ea.Expressive
                 {
                     LogicalOperator @operator = logicalExpression.OperatorDisplayText.Operator;
                     string seperator = $"<span class=\"{@operator}\">{runningContext.GetString(@operator)}</span>";
-                    ProcessDisplayHtml(runningContext, expressionResource, node.Children, writer, seperator, firstLevel);
+                    ProcessDisplayHtml(runningContext, expressionResource, node.Children, writer, seperator, firstLevel, displayOptions);
                     return;
                 }
                 // 这里考虑处理算术表达式
@@ -114,13 +117,13 @@ namespace Ea.Expressive
             else
             {
                 // 根据表达式模式写入友好文本
-                fe.Pattern.WriteDisplay(runningContext, expressionResource, fe, writer);
+                fe.Pattern.WriteDisplay(runningContext, expressionResource, fe, writer, displayOptions);
                 return;
             }
 
             // 默认方式
             writer.RenderBeginTag(HtmlTag.Span);
-            HttpUtil.HtmlEncode(ExpressionDisplayTextPlain.Get(runningContext, expressionResource, fe.Expression, ExpressionDisplayOptions.Default), writer);
+            HttpUtil.HtmlEncode(ExpressionDisplayTextPlain.Get(runningContext, expressionResource, fe.Expression, displayOptions), writer);
             writer.RenderEndTag();
         }
 
@@ -133,7 +136,8 @@ namespace Ea.Expressive
         /// <param name="builder"></param>
         /// <param name="seperator"></param>
         /// <param name="firstLevel"></param>
-        private void ProcessDisplayHtml(IRunningContext runningContext, ExpressionResource expressionResource, TreeCollection<FlattenedExpression> nodes, HtmlWriter builder, string seperator, bool firstLevel)
+        /// <param name="displayOptions">显示选项</param>
+        private void ProcessDisplayHtml(IRunningContext runningContext, ExpressionResource expressionResource, TreeCollection<FlattenedExpression> nodes, HtmlWriter builder, string seperator, bool firstLevel, ExpressionDisplayOptions displayOptions)
         {
             bool needBracket = !firstLevel && nodes.Count > 1;
 
@@ -157,7 +161,7 @@ namespace Ea.Expressive
                 {
                     builder.Write(seperator);
                 }
-                ProcessDisplayHtml(runningContext, expressionResource, node, builder, false);
+                ProcessDisplayHtml(runningContext, expressionResource, node, builder, false, displayOptions);
             }
 
             if (needBracket)
@@ -179,12 +183,14 @@ namespace Ea.Expressive
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="expressionResource"></param>
+        /// <param name="displayOptions">显示选项，空引用时按默认选项处理</param>
         /// <returns></returns>
-        internal string GetDisplayPlain(IRunningContext runningContext, ExpressionResource expressionResource)
+        internal string GetDisplayPlain(IRunningContext runningContext, ExpressionResource expressionResource, ExpressionDisplayOptions displayOptions)
         {
+            displayOptions ??= ExpressionDisplayOptions.Default;
             Tree<FlattenedExpression> tree = Flatten(runningContext, expressionResource);
             StringWriter builder = new StringWriter();
-            ProcessDisplayPlain(runningContext, expressionResource, tree, builder, true);
+            ProcessDisplayPlain(runningContext, expressionResource, tree, builder, true, displayOptions);
             return builder.ToString();
         }
 
@@ -196,7 +202,8 @@ namespace Ea.Expressive
         /// <param name="node"></param>
         /// <param name="writer"></param>
         /// <param name="firstLevel">第一层（用于减少不必要的括号）</param>
-        private void ProcessDisplayPlain(IRunningContext runningContext, ExpressionResource expressionResource, Tree<FlattenedExpression> node, StringWriter writer, bool firstLevel)
+        /// <param name="displayOptions">显示选项</param>
+        private void ProcessDisplayPlain(IRunningContext runningContext, ExpressionResource expressionResource, Tree<FlattenedExpression> node, StringWriter writer, bool firstLevel, ExpressionDisplayOptions displayOptions)
         {
             FlattenedExpression fe = node.Value;
             if (fe.Pattern == null)
@@ -205,20 +212,20 @@ namespace Ea.Expressive
                 {
                     LogicalOperator @operator = logicalExpression.OperatorDisplayText.Operator;
                     string seperator = runningContext.GetString(@operator);
-                    ProcessDisplayPlain(runningContext, expressionResource, node.Children, writer, seperator, firstLevel);
+                    ProcessDisplayPlain(runningContext, expressionResource, node.Children, writer, seperator, firstLevel, displayOptions);
                     return;
                 }
             }
             else
             {
                 // 根据表达式模式写入友好文本
-                fe.Pattern.WriteDisplay(runningContext, expressionResource, fe, writer);
+                fe.Pattern.WriteDisplay(runningContext, expressionResource, fe, writer, displayOptions);
                 return;
             }
 
             // 默认方式
             ExpressionDisplayTextPlain.GetInstance(runningContext.Kernel)
-                .Write(runningContext, expressionResource, fe.Expression, writer, ExpressionDisplayOptions.Default);
+                .Write(runningContext, expressionResource, fe.Expression, writer, displayOptions);
         }
 
         /// <summary>
@@ -230,7 +237,8 @@ namespace Ea.Expressive
         /// <param name="builder"></param>
         /// <param name="seperator"></param>
         /// <param name="firstLevel"></param>
-        private void ProcessDisplayPlain(IRunningContext runningContext, ExpressionResource expressionResource, TreeCollection<FlattenedExpression> nodes, StringWriter builder, string seperator, bool firstLevel)
+        /// <param name="displayOptions">显示选项</param>
+        private void ProcessDisplayPlain(IRunningContext runningContext, ExpressionResource expressionResource, TreeCollection<FlattenedExpression> nodes, StringWriter builder, string seperator, bool firstLevel, ExpressionDisplayOptions displayOptions)
         {
             bool needBracket = !firstLevel && nodes.Count > 1;
 
@@ -251,7 +259,7 @@ namespace Ea.Expressive
                 {
                     builder.Write(seperator);
                 }
-                ProcessDisplayPlain(runningContext, expressionResource, node, builder, false);
+                ProcessDisplayPlain(runningContext, expressionResource, node, builder, false, displayOptions);
             }
 
             if (needBracket)

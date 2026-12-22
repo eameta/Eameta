@@ -26,6 +26,42 @@ namespace Ea.Data
     public sealed class IdTokenArray: BatchDataArray<IdToken, Comb>
     {
         /// <summary>
+        /// 是否存在下一页
+        /// </summary>
+        public bool HasNext
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 本批次起始偏移（已加载条数）
+        /// </summary>
+        public int Offset
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 上一批次起始偏移（已加载条数）
+        /// </summary>
+        public int PreviousOffset
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 下一批次起始偏移（已加载条数）
+        /// </summary>
+        public int NextOffset
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public override IdToken[] Items

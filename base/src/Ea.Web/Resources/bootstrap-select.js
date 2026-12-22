@@ -3518,7 +3518,7 @@
 
       classNames.DIVIDER = 'dropdown-divider';
       classNames.SHOW = 'show';
-      classNames.BUTTONCLASS = 'btn-light';
+      classNames.BUTTONCLASS = 'btn-outline-secondary';
       classNames.POPOVERHEADER = 'popover-header';
       classNames.ICONBASE = '';
       classNames.TICKICON = 'bs-ok-default';

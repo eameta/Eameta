@@ -26,11 +26,6 @@ namespace Ea.Web.UI
     public enum HtmlPreCssName
     {
         /// <summary>
-        /// 可滚动
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "pre-scrollable")]
-        Scrollable,
-        /// <summary>
         /// 朴素格式
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "pre-wrapable")]

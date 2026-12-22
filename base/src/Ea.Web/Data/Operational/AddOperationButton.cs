@@ -18,6 +18,9 @@ using Ea.Data.Island;
 using Ea.Data.Operational;
 using Ea.Expressive;
 using Ea.Globalization;
+using Ea.Web.Mold;
+using Ea.Web.Mold.Field;
+using Ea.Web.Responsive;
 using Ea.Web.UI;
 using Ea.Xml;
 
@@ -122,6 +125,36 @@ namespace Ea.Web.Data.Operational
         {
             base.Initialize(runningContext);
             Filling?.EnsureInitialized(runningContext);
+        }
+
+        /// <summary>
+        /// 回发事件处理后（写响应前）：处于单表选择页（URL 带 asel）时，改为跳转到自动选中回传页
+        /// </summary>
+        /// <param name="eventArgument"></param>
+        protected override void OnPostBackEventRaised(string eventArgument)
+        {
+            base.OnPostBackEventRaised(eventArgument);
+
+            string autoSelectCallback;
+            if (!QueryString.TryGet(SinglePickerOptions.PARAM_AUTO_SELECT, out autoSelectCallback) || string.IsNullOrEmpty(autoSelectCallback))
+            {
+                return;
+            }
+
+            if (!DataContext.Contains<Edata>())
+            {
+                return;
+            }
+
+            Edata data = DataContext.Get<Edata>();
+            DataKey dataKey = new DataKey(Operation.Bentity.Entity.Sn, data.Id);
+
+            // 回传页会在 opener（选择器弹窗）执行自动选中并关闭弹窗
+            FollowupAction = ButtonFollowupAction.None;
+            UrlBuilder urlBuilder = UrlBuilder.Create<PickerAutoSelect>(Kernel)
+                .Add(PickerAutoSelect.PARAM_DATA_KEY, dataKey)
+                .Add(PickerAutoSelect.PARAM_CALLBACK, autoSelectCallback);
+            HttpContext.WriteJson4Redirect(RunningContext, urlBuilder);
         }
 
         /// <summary>

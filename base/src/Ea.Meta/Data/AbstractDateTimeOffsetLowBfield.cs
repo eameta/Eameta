@@ -86,7 +86,8 @@ namespace Ea.Data
             {
                 return dateTimeOffset.ToString(formatString);
             }
-            return Plain.Serialize(dateTimeOffset);
+
+            return dateTimeOffset.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
         }
 
         /// <summary>

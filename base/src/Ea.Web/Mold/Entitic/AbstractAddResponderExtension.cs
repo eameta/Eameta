@@ -86,7 +86,7 @@ namespace Ea.Web.Mold.Entitic
             }
             else
             {
-                DisplayName.AddCandidate(BentityOperation.FullDisplayName);
+                DisplayName.AddCandidate(BentityOperation.DisplayName);
             }
         }
     }

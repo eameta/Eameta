@@ -226,6 +226,12 @@ namespace Ea.Web.Expressive.Patterned
                 return false;
             }
 
+            // 有实体语义的参数（如当前用户、当前身份）必须与引用目标表匹配
+            if (parameter is IEdataParameter edataParameter)
+            {
+                return edataParameter.IsMatch(RunningContext, Service<IEntityService>().Configurator, Bfield.EntitySicite.TargetEntityName);
+            }
+
             return true;
         }
 

@@ -977,14 +977,43 @@ namespace Ea.Meta
             }
 
             List<Edata> dataList = criteria.List();
-            List<MetaItem> results = new List<MetaItem>(dataList.Count);
+            Dictionary<string, MetaItem> resources = new Dictionary<string, MetaItem>(StringComparer.OrdinalIgnoreCase);
             foreach (Edata data in dataList)
             {
                 MetaItem metaItem = new MetaItem(StoreType, data.GetString(FIELD_PATH), lcid);
                 metaItem.Content = data.GetString(FIELD_CONTENT);
-                results.Add(metaItem);
+                resources[metaItem.Path] = metaItem;
             }
-            return results;
+
+            // 暂存资源（修订中的多语言显示名等）优先于正式资源，保证设计期能立即看到新字段/新实体的名称
+            foreach (MetaItem stagedItem in GetActiveStagingItems())
+            {
+                if (stagedItem.Lcid != lcid || stagedItem.StagingOperation == MetaStagingOperation.Delete)
+                {
+                    continue;
+                }
+
+                bool matched;
+                if (searchDepth == MetaSearchDepth.Self)
+                {
+                    matched = String.Equals(stagedItem.Path, metaPath, StringComparison.OrdinalIgnoreCase);
+                }
+                else if (String.Equals(stagedItem.Path, metaPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    matched = !excludeSelf;
+                }
+                else
+                {
+                    matched = stagedItem.Path.StartsWith(metaPath + MetaUtil.PATH_SEPARATOR, StringComparison.OrdinalIgnoreCase);
+                }
+
+                if (matched)
+                {
+                    resources[stagedItem.Path] = stagedItem;
+                }
+            }
+
+            return new List<MetaItem>(resources.Values);
         }
 
         #endregion
@@ -1143,14 +1172,48 @@ namespace Ea.Meta
                 criteria.Add(VariableExpression.Eq(FIELD_LCID, lcid));
             }
 
-            foreach(Edata data in criteria.List())
+            List<Edata> dataList = criteria.List();
+            foreach(Edata data in dataList)
             {
                 data.SetStatus(DataStatus.Deleting);
                 dao.Save(data);
                 InnerDeleteToHistory(data);
             }
 
+            // 删除动作本身也要反映到最高版本上（否则删掉最新项后最高版本会回退或停滞）。
+            // 仅在实际删到主项（lcid == 0）时记录，删除附属资源不视为元数据删除。
+            if (dataList.Count > 0 && lcid == 0)
+            {
+                RecordLatestDeleted(path);
+            }
+
             ReleaseCache();
+        }
+
+        /// <summary>
+        /// 记录最近删除的元数据路径
+        /// </summary>
+        /// <param name="localPath">被删除元数据项的路径</param>
+        private void RecordLatestDeleted(string localPath)
+        {
+            if (String.IsNullOrEmpty(localPath) || localPath == MetaUtil.LATEST_DELETED_META_PATH)
+            {
+                // 删除标记项自身时不再重建，避免该项无法删除
+                return;
+            }
+
+            // 复用已有标记项的标识（存在时），写入时按标识定位，避免依赖缓存反查
+            Edata data = dao.CreateCriteria(EntityName, false)
+                .Add(VariableExpression.Eq(FIELD_PATH, MetaUtil.LATEST_DELETED_META_PATH))
+                .Add(VariableExpression.Eq(FIELD_LCID, 0))
+                .First();
+
+            MetaItem item = new MetaItem(StoreType, MetaUtil.LATEST_DELETED_META_PATH, data == null ? Comb.Empty : data.Id);
+            item.SetContent(localPath);
+            item.ContentType = MetaContentType.Plain;
+
+            // 作为内部维护动作写入：跳过占用检查，与删除动作处于同一事务
+            InnerSet(item, true);
         }
 
         #region 历史库
@@ -1261,9 +1324,10 @@ namespace Ea.Meta
             Edata data = new Edata(entityConfigurator.Get(versionEntityName));
             data.SetId(Comb.NewComb());
             data[FIELD_VERSION_VERSION] = transactionVersion;
-            if (!String.IsNullOrEmpty(dao.RunningContext.Comment))
+            string comment = String.IsNullOrEmpty(transactionComment) ? dao.RunningContext.Comment : transactionComment;
+            if (!String.IsNullOrEmpty(comment))
             {
-                data[FIELD_VERSION_COMMENT] = dao.RunningContext.Comment;
+                data[FIELD_VERSION_COMMENT] = comment;
             }
             data[FIELD_VERSION_AUTHOR] = Principal.Current?.Identity?.LoginName;
             data[FIELD_VERSION_DATETIME] = new DateTime(transactionVersion);

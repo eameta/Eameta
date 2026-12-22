@@ -54,6 +54,30 @@ namespace Ea.Globalization
         }
 
         /// <summary>
+        /// 清空全部文化的资源缓存。
+        /// </summary>
+        public void Clear()
+        {
+            foreach (MetaResourceCultureManager culture in cultures.Values)
+            {
+                culture.Clear();
+            }
+        }
+
+        /// <summary>
+        /// 清空指定文化的资源缓存。
+        /// </summary>
+        /// <param name="lcid"></param>
+        public void Clear(int lcid)
+        {
+            MetaResourceCultureManager culture;
+            if (cultures.TryGetValue(lcid, out culture))
+            {
+                culture.Clear();
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="kernel"></param>

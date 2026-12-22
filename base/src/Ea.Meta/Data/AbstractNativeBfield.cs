@@ -13,8 +13,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Ea.Data.Expressive;
+using Ea.Data.Validating;
 using Ea.Expressive;
 using Ea.Globalization;
+using Ea.Properties;
 using Ea.Text;
 using Ea.Xml;
 
@@ -32,6 +34,24 @@ namespace Ea.Data
         volatile JoinEntityFieldBits redundantSourceDependentFields;
         private BfieldChildAggregation childAggregation;
         private Expression editingDynamicCondition;
+        private MetaMultilingualText validationAlertMessage;
+
+        /// <summary>
+        /// 验证条件：为真时字段值才有效，为空时不验证
+        /// </summary>
+        public Expression ValidationCondition
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 验证提示信息
+        /// </summary>
+        public MetaMultilingualText ValidationAlertMessage
+        {
+            get { return validationAlertMessage ??= new MetaMultilingualText(this, nameof(ValidationAlertMessage)); }
+        }
 
         /// <summary>
         /// 
@@ -385,6 +405,80 @@ namespace Ea.Data
 
         #endregion
 
+        #region 验证
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="silence"></param>
+        /// <returns></returns>
+        protected override bool ValidateImpl(IRunningContext runningContext, Edata data, bool silence)
+        {
+            if (!base.ValidateImpl(runningContext, data, silence))
+            {
+                return false;
+            }
+
+            if (Expression.IsNullOrEmpty(ValidationCondition))
+            {
+                return true;
+            }
+
+            if (IsEmptiable && IsEmpty(data))
+            {
+                return true;
+            }
+
+            object value = GetValue(data);
+            if (BfieldValidation.IsValidated(runningContext, this, ValidationCondition, data, value, false))
+            {
+                return true;
+            }
+
+            if (silence)
+            {
+                return false;
+            }
+
+            string alertMessage = ValidationAlertMessage.Get(runningContext);
+            if (string.IsNullOrEmpty(alertMessage))
+            {
+                alertMessage = string.Format("值“{0}”不满足验证条件", Format(runningContext, value, null));
+            }
+            throw BentityValidatingException.Create(runningContext, alertMessage, data.DataKey, Name);
+        }
+
+        /// <summary>
+        /// 判断候选值是否满足验证条件（供编辑控件逐项过滤）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data">当前数据行</param>
+        /// <param name="value">候选值</param>
+        /// <returns></returns>
+        public bool IsValidatedValue(IRunningContext runningContext, Edata data, object value)
+        {
+            if (IsEmptiable && IsEmptyValue(value))
+            {
+                // 允许为空时，空值不参与条件判断
+                return true;
+            }
+            return BfieldValidation.IsValidated(runningContext, this, ValidationCondition, data, value, true);
+        }
+
+        /// <summary>
+        /// 判断候选值是否为空值
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        protected virtual bool IsEmptyValue(object value)
+        {
+            return value == null;
+        }
+
+        #endregion
+
         #region 冗余字段
 
         /// <summary>
@@ -416,7 +510,17 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 冗余关联字段
+        /// 冗余关联字段（引用单表或字典关联）
+        /// </summary>
+        [XmlIgnore]
+        public AbstractCiteBfield RedundantCiteBfield
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 冗余关联字段（引用单表；字典关联时请使用 RedundantCiteBfield）
         /// </summary>
         [XmlIgnore]
         public AbstractSiciteBfield RedundantSiciteBfield
@@ -453,7 +557,7 @@ namespace Ea.Data
             }
 
             fieldBits = new JoinEntityFieldBits(new JoinSequence(Parent.Entity));
-            fieldBits.Bits.Set(RedundantSiciteBfield.EntityFields, true);
+            fieldBits.Bits.Set(RedundantCiteBfield.EntityFields, true);
             return (redundantDependentFields = fieldBits);
         }
 
@@ -474,7 +578,11 @@ namespace Ea.Data
                 return fieldBits;
             }
 
-            fieldBits = new JoinEntityFieldBits(JoinSegment.Positive(RedundantSiciteBfield.EntitySicite).ToSequence());
+            // 引用单表按 EntitySicite 建片段，字典关联按 EntityIntCite 建片段
+            JoinSegment joinSegment = RedundantCiteBfield is AbstractSiciteBfield siciteBfield
+                ? JoinSegment.Positive(siciteBfield.EntitySicite)
+                : JoinSegment.Positive(((IntCiteBfield)RedundantCiteBfield).EntityIntCite);
+            fieldBits = new JoinEntityFieldBits(joinSegment.ToSequence());
             fieldBits.Bits.Set(BfieldOfRedundantSource.EntityFields, true);
             return (redundantSourceDependentFields = fieldBits);
         }
@@ -607,6 +715,17 @@ namespace Ea.Data
         #region 获取常用候选表达式
 
         /// <summary>
+        /// 获取值在设计器中的友好文本（如元枚举项的名称）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="value">字段的值</param>
+        /// <returns>无法翻译时返回 null，由调用方按原值显示</returns>
+        public virtual string GetValueDisplayText(IRunningContext runningContext, object value)
+        {
+            return null;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -633,7 +752,54 @@ namespace Ea.Data
                     AddMatchedBfieldsExpressions(runningContext, sourceDisplayName, sourcePrefix, bentity, entityJoin.JoinPrefix, results);
                 }
             }
+            return DistinctCandidates(results);
+        }
+
+        /// <summary>
+        /// 候选表达式去重：按表达式值（序列化文本）比较，保留首次出现的候选
+        /// </summary>
+        /// <remarks>
+        /// 先加入者优先，因此需要更高优先级的候选（如元枚举项）应先于通用候选（如 Int32 的 0/最大值/最小值）加入。
+        /// </remarks>
+        /// <param name="candidates"></param>
+        /// <returns></returns>
+        internal static ICollection<DisplayNamedExpressions> DistinctCandidates(IEnumerable<DisplayNamedExpressions> candidates)
+        {
+            List<DisplayNamedExpressions> results = new List<DisplayNamedExpressions>();
+            HashSet<string> keys = new HashSet<string>();
+            foreach (DisplayNamedExpressions candidate in candidates)
+            {
+                string key = GetCandidateKey(candidate);
+                if (key == null || keys.Add(key))
+                {
+                    results.Add(candidate);
+                }
+            }
             return results;
+        }
+
+        /// <summary>
+        /// 获取候选的去重键（表达式值的序列化文本）
+        /// </summary>
+        /// <param name="candidate"></param>
+        /// <returns>无法生成键时返回 null（保留该候选）</returns>
+        private static string GetCandidateKey(DisplayNamedExpressions candidate)
+        {
+            if (candidate?.Expressions == null || candidate.Expressions.Length == 0)
+            {
+                return null;
+            }
+
+            StringBuilder builder = new StringBuilder();
+            foreach (Expression expression in candidate.Expressions)
+            {
+                if (builder.Length > 0)
+                {
+                    builder.Append('\u0001');
+                }
+                builder.Append(expression?.ToString() ?? string.Empty);
+            }
+            return builder.ToString();
         }
 
         /// <summary>
@@ -743,8 +909,19 @@ namespace Ea.Data
                     }
                     else
                     {
-                        RedundantSiciteBfield = Parent.Fields.Get<AbstractSiciteBfield>(RedundantSiciteBfieldName);
-                        BfieldOfRedundantSource = RedundantSiciteBfield.TargetBentity.Fields.Get<AbstractNativeBfield>(BfieldNameOfRedundantSource);
+                        // 冗余关联字段支持引用单表与字典关联两类
+                        AbstractCiteBfield redundantCiteBfield = Parent.Fields.Get(RedundantSiciteBfieldName) as AbstractCiteBfield;
+                        if (!(redundantCiteBfield is AbstractSiciteBfield) && !(redundantCiteBfield is IntCiteBfield))
+                        {
+                            throw new EaException(Formatter.String(Resources.Ex_Ea_Data_AbstractNativeBfield_InvalidRedundantCiteBfield, GetFullName(), RedundantSiciteBfieldName));
+                        }
+
+                        RedundantCiteBfield = redundantCiteBfield;
+                        RedundantSiciteBfield = redundantCiteBfield as AbstractSiciteBfield;
+                        Bentity targetBentity = redundantCiteBfield is AbstractSiciteBfield siciteBfield
+                            ? siciteBfield.TargetBentity
+                            : ((IntCiteBfield)redundantCiteBfield).TargetBentity;
+                        BfieldOfRedundantSource = targetBentity.Fields.Get<AbstractNativeBfield>(BfieldNameOfRedundantSource);
                     }
                 }
             }

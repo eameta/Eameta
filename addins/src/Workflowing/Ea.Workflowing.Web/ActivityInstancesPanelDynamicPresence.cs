@@ -107,14 +107,14 @@ namespace Ea.Workflowing.Web
                 .AppendTo<HtmlSpan>(titlePanel.Controls);
             new BfieldText(bentitySpec.EntityName, bentitySpec.TimeconsumingBfieldName)
                 {
-                    VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildNe(null, null, new ParameterExpression(MaxDateTimeParameter.NAME))
+                    VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildNe(null, null, new ParameterExpression(MaxDateTimeOffsetHighParameter.NAME))
                 }
                 .AppendTo(timeconsumingPanel.Controls);
             new TimeconsumingView()
                 {
-                    VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildEq(null, null, new ParameterExpression(MaxDateTimeParameter.NAME)),
+                    VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildEq(null, null, new ParameterExpression(MaxDateTimeOffsetHighParameter.NAME)),
                     Start = bentitySpec.StartingAtBfield.EntityField.ToExpression(),
-                    End = new ParameterExpression(AbstractSystemParameter.BuildName<CurrentDateTimeParameter>())
+                    End = new ParameterExpression(AbstractSystemParameter.BuildName<CurrentDateTimeOffsetHighParameter>())
                 }
                 .AppendTo(timeconsumingPanel.Controls);
 
@@ -123,13 +123,13 @@ namespace Ea.Workflowing.Web
             // 结束时间
             new HtmlDiv()
                 .Append(new HtmlLabel().AddCss(FormCssName.AnyLabel).Append(new BfieldDisplayNameText(bentitySpec.EntityName, bentitySpec.StartingAtBfieldName)))
-                .Append(new DateTimeBfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.StartingAtBfieldName })
+                .Append(new BfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.StartingAtBfieldName })
                 .AppendTo(contentPanel.Controls);
 
             // 发起时间
             new HtmlDiv()
                 .Append(new HtmlLabel().AddCss(FormCssName.AnyLabel).Append(new BfieldDisplayNameText(bentitySpec.EntityName, bentitySpec.CompletedAtBfieldName)))
-                .Append(new DateTimeBfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.CompletedAtBfieldName })
+                .Append(new BfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.CompletedAtBfieldName })
                 .AppendTo(contentPanel.Controls);
 
             // 说明
@@ -249,14 +249,14 @@ namespace Ea.Workflowing.Web
                 .AppendTo<HtmlSpan>(titlePanel.Controls);
             new BfieldText(bentitySpec.EntityName, bentitySpec.TimeconsumingBfieldName)
             {
-                VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildNe(null, null, new ParameterExpression(MaxDateTimeParameter.NAME))
+                VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildNe(null, null, new ParameterExpression(MaxDateTimeOffsetHighParameter.NAME))
             }
                 .AppendTo(timeconsumingPanel.Controls);
             new TimeconsumingView()
             {
-                VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildEq(null, null, new ParameterExpression(MaxDateTimeParameter.NAME)),
+                VisibleCondition = bentitySpec.CompletedAtBfield.EntityField.BuildEq(null, null, new ParameterExpression(MaxDateTimeOffsetHighParameter.NAME)),
                 Start = bentitySpec.StartingAtBfield.EntityField.ToExpression(),
-                End = new ParameterExpression(AbstractSystemParameter.BuildName<CurrentDateTimeParameter>())
+                End = new ParameterExpression(AbstractSystemParameter.BuildName<CurrentDateTimeOffsetHighParameter>())
             }
                 .AppendTo(timeconsumingPanel.Controls);
 
@@ -269,13 +269,13 @@ namespace Ea.Workflowing.Web
             // 开始时间
             new HtmlSpan()
                 .Append(new HtmlLabel().AddCss(FormCssName.AnyLabel).Append(new BfieldDisplayNameText(bentitySpec.EntityName, bentitySpec.StartingAtBfieldName)))
-                .Append(new DateTimeBfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.StartingAtBfieldName })
+                .Append(new BfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.StartingAtBfieldName })
                 .AppendTo(startEndPanel.Controls);
             // 结束时间
             new HtmlSpan()
                 .AddCss(SpacingCssName.MS3)
                 .Append(new HtmlLabel().AddCss(FormCssName.AnyLabel).Append(new BfieldDisplayNameText(bentitySpec.EntityName, bentitySpec.CompletedAtBfieldName)))
-                .Append(new DateTimeBfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.CompletedAtBfieldName })
+                .Append(new BfieldText() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.CompletedAtBfieldName })
                 .AppendTo(startEndPanel.Controls);
 
             // 备注

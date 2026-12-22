@@ -40,6 +40,17 @@ namespace Ea.Data.Caching
         /// <param name="data"></param>
         public void Set(AdoTransaction transaction, Edata data)
         {
+            Set(transaction, data, null);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="transaction"></param>
+        /// <param name="data"></param>
+        /// <param name="readEpoch">读取时记录的清理纪元；为 null 表示不做校验</param>
+        public void Set(AdoTransaction transaction, Edata data, long? readEpoch)
+        {
 #if DEBUG
             Debug.AssertIsNotNull(data);
 #endif
@@ -47,7 +58,7 @@ namespace Ea.Data.Caching
             tags.Add(DataCache.BuildTagByDataKey(data.DataKey));
             tags.Add(DataCache.BuildTagByEntity(data.EntitySn, DataCacheEntityTagType.Special));
 
-            SetImpl(transaction, data.DataKey, data, tags);
+            SetImpl(transaction, data.DataKey, data, tags, readEpoch, Owner.CacheExpiration);
         }
     }
 }

@@ -76,6 +76,7 @@ namespace Ea
         private readonly ShadowCopyManager shadowCopyManager;
         private readonly string exceptionLogDirectory;
         private readonly TemporaryDirectoryManager tempDir;
+        private readonly Ea.Upload.ChunkedUploadManager chunkedUploadManager;
         private readonly ThumbManager thumbDir;
         private readonly ITaggedCache dataCache;
         private readonly Plain plain;
@@ -469,6 +470,7 @@ namespace Ea
             extensionManager = new ExtensionManager(this);
 
             tempDir = new TemporaryDirectoryManager(properties.TempDirectory);
+            chunkedUploadManager = new Ea.Upload.ChunkedUploadManager(properties.TempDirectory);
             thumbDir = new ThumbManager(properties.ThumbDirectory);
             concurrentObjectPool = new ConcurrentObjectPool();
             typeIdCache = new ConcurrentDictionary<Type, Comb>();
@@ -671,6 +673,38 @@ namespace Ea
         }
 
         /// <summary>
+        /// 设计等级（当前可写的元数据存储类型；None 表示设计功能不可用）
+        /// </summary>
+        public MetaStoreType DesignStoreType
+        {
+            get
+            {
+                // 内核构造早期配置管理器尚未创建，按不可设计处理
+                if (configurationManager == null)
+                {
+                    return MetaStoreType.None;
+                }
+                return KernelConfiguration.GetCurrent(this).GetDesignStoreType();
+            }
+        }
+
+        /// <summary>
+        /// 设计等级对应的元模型来源
+        /// </summary>
+        public MetaModelSource DesignModelSource
+        {
+            get { return MetaUtil.ToModelSource(DesignStoreType); }
+        }
+
+        /// <summary>
+        /// 设计功能是否可用（基本配置开启设计且存在可写设计等级）
+        /// </summary>
+        public bool DesignAvailable
+        {
+            get { return Designable && DesignStoreType != MetaStoreType.None; }
+        }
+
+        /// <summary>
         /// 插件管理器
         /// </summary>
         public AddinManager Addin
@@ -716,6 +750,14 @@ namespace Ea
         public TemporaryDirectoryManager TempDir
         {
             get { return tempDir; }
+        }
+
+        /// <summary>
+        /// 分片上传会话管理器
+        /// </summary>
+        public Ea.Upload.ChunkedUploadManager ChunkedUploads
+        {
+            get { return chunkedUploadManager; }
         }
 
         /// <summary>

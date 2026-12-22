@@ -83,6 +83,11 @@ namespace Ea.Web
 
             cellPanel.CreateFormGroup("文件类");
 
+            cellPanel.CreateFormTitle("大小限制说明");
+            cellPanel.CreateFormContent(new HtmlDiv()
+                .AddCss(FormCssName.FormText)
+                .Append(new HtmlText("“文件大小限制”是其他类型文件的默认上限；图片上限、视频上限是独立开关，可大于或小于该默认值；非正数按各自默认值处理。")));
+
             cellPanel.CreateFormTitle(GetPropertyString<ApplicationCustom>(nameof(ApplicationCustom.FileMaxSizeK)));
             cellPanel.CreateFormContent(HtmlText.Eval<ApplicationCustom>(nameof(ApplicationCustom.FileMaxSizeK)));
 

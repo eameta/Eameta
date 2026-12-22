@@ -117,7 +117,7 @@ namespace Ea.Web.Data.Computing
             public ComputingsPanel() : base(DataResourceCreatingType.InheritClearMulti)
             {
                 HtmlFieldset fieldset = new HtmlFieldset().AddCss(FieldsetCssName.Normal).As<HtmlFieldset>();
-                fieldset.AddTitle("来源计算模型");
+                fieldset.AddTitle("来源联动模型");
                 fieldset.Body.Add(new BentityComputingListView());
                 fieldset.AppendTo(Controls);
             }

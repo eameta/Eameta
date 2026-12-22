@@ -140,27 +140,75 @@ namespace Ea.Workflowing
         }
 
         /// <summary>
-        /// 表单上的状态字段（默认为表单上使用WorkflowSheetStatus枚举类型的枚举字段）
+        /// 是否自动绑定表单上的数据记录状态字段（枚举类型为 DataRecordStatus 且唯一的字段）
         /// </summary>
-        public string StatusBfieldName
+        public bool AutoBindDataRecordStatusBfield
+        {
+            get;
+            set;
+        } = true;
+
+        /// <summary>
+        /// 指定的数据记录状态字段（自动绑定关闭时有效）
+        /// </summary>
+        public string SpecifiedDataRecordStatusBfieldName
         {
             get;
             set;
         }
 
         /// <summary>
-        /// 表单上的状态字段
+        /// 表单上的数据记录状态字段
         /// </summary>
-        public EnumBfield StatusBfield
+        [XmlIgnore]
+        public EnumBfield DataRecordStatusBfield
         {
             get;
             private set;
+        }
+
+        /// <summary>
+        /// 获取表单上的数据记录状态字段（枚举类型为 DataRecordStatus），没有时返回空
+        /// </summary>
+        /// <returns></returns>
+        public EnumBfield GetDataRecordStatusBfield()
+        {
+            if (Bentity == null)
+            {
+                return null;
+            }
+
+            if (AutoBindDataRecordStatusBfield)
+            {
+                List<EnumBfield> fields = Bentity.GetFields<EnumBfield>()
+                    .Where(field => field.EnumType == typeof(DataRecordStatus))
+                    .ToList();
+                return fields.Count == 1 ? fields[0] : null;
+            }
+
+            if (string.IsNullOrEmpty(SpecifiedDataRecordStatusBfieldName))
+            {
+                return null;
+            }
+
+            EnumBfield specified = Bentity.GetFields<EnumBfield>()
+                .FirstOrDefault(field => field.Name == SpecifiedDataRecordStatusBfieldName);
+            return specified != null && specified.EnumType == typeof(DataRecordStatus) ? specified : null;
         }
         
         /// <summary>
         /// 启用执行用布局
         /// </summary>
         public bool EnableExecutingPresence
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 是否允许对同一表单数据重复发起流程（默认不允许，即同一流程族下存在流程实例后不能再发起）
+        /// </summary>
+        public bool AllowRepeatStart
         {
             get;
             set;
@@ -550,27 +598,8 @@ namespace Ea.Workflowing
                         .AddSpecs(Bentity.ToSpecs())
                         .AddDisplayName((rc) => rc.Kernel.Resource.GetPropertyString(GetType(), nameof(Data)));
 
-                if (!string.IsNullOrEmpty(StatusBfieldName))
-                {
-                    StatusBfield = Bentity.Get<EnumBfield>(StatusBfieldName);
-                }
-                else
-                {
-                    List<EnumBfield> fields = new List<EnumBfield>();
-                    foreach(EnumBfield bfield in Bentity.GetFields<EnumBfield>())
-                    {
-                        if (bfield.EnumType == typeof(WorkflowInstanceResult))
-                        {
-                            fields.Add(bfield);
-                        }
-                    }
-
-                    if (fields.Count == 1)
-                    {
-                        // 有且仅有一个符合要求的字段，就作为默认字段
-                        StatusBfield = fields.First();
-                    }
-                }
+                // 数据记录状态字段（枚举类型为 DataRecordStatus）
+                DataRecordStatusBfield = GetDataRecordStatusBfield();
 
                 Readables.Initialize(runningContext);
                 Writables.Initialize(runningContext);

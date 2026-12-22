@@ -29,6 +29,7 @@ namespace Ea.Authorization
     public sealed class UserRoleBentitySpec : BentitySpec
     {
         private UserRoleTransferenceCollection transferences;
+        private UserRoleExpansionCollection expansions;
 
         /// <summary>
         /// 
@@ -97,6 +98,14 @@ namespace Ea.Authorization
             get { return transferences ??= new UserRoleTransferenceCollection(); }
         }
 
+        /// <summary>
+        /// 用户角色膨胀配置集合
+        /// </summary>
+        public UserRoleExpansionCollection Expansions
+        {
+            get { return expansions ??= new UserRoleExpansionCollection(); }
+        }
+
         #region 初始化
 
         /// <summary>
@@ -115,6 +124,11 @@ namespace Ea.Authorization
             foreach (UserRoleTransference transference in Transferences)
             {
                 transference.Initialize(runningContext);
+            }
+
+            foreach (UserRoleExpansion expansion in Expansions)
+            {
+                expansion.Initialize(runningContext, this);
             }
         }
 

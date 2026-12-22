@@ -1,0 +1,9 @@
+/*
+    行内select
+*/
+
+.$ {
+    display: inline-block !important; /* 核心：改为行内块 */
+    width: auto !important; /* 宽度自适应，不占满整行 */
+    vertical-align: middle !important; /* 与其他行内元素垂直对齐 */
+}

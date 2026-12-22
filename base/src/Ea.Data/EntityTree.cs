@@ -11,8 +11,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using Ea.Data.Primitive;
+using Ea.Data.Properties;
 using Ea.Expressive;
 using Ea.Xml;
 
@@ -197,6 +199,120 @@ namespace Ea.Data
         #region 生成或重算Treecode
 
         /// <summary>
+        /// 校验树形数据的上级是否合法
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="node"></param>
+        public void ValidateParent(IDao dao, Edata node)
+        {
+            ArgumentValidation.CheckNull(nameof(dao), dao);
+            ArgumentValidation.CheckNull(nameof(node), node);
+
+            DataKey parentKey = node.GetDataKey(ParentSicite);
+            if (parentKey.IsEmpty)
+            {
+                return;
+            }
+
+            if (node.Status != DataStatus.New && parentKey.EntitySn == node.Entity.Sn && parentKey.Id == node.Id)
+            {
+                throw new ValidatingException(Resources.Ex_Ea_Data_EntityTree_ParentIsSelf);
+            }
+
+            if (!dao.TryLoad(parentKey, out Edata parent))
+            {
+                throw new ValidatingException(Resources.Ex_Ea_Data_EntityTree_ParentNotFound);
+            }
+
+            if (FilterSicite != null
+                && node.GetComb(FilterSicite.LocalIdFieldName) != parent.GetComb(FilterSicite.LocalIdFieldName))
+            {
+                throw new ValidatingException(Resources.Ex_Ea_Data_EntityTree_FilterMismatch);
+            }
+
+            string parentTreecode = parent.GetString(TreecodeFieldName);
+            string nodeTreecode = node.Status == DataStatus.Existing
+                ? node.GetOriginal().GetString(TreecodeFieldName)
+                : null;
+            if (!string.IsNullOrEmpty(parentTreecode)
+                && !string.IsNullOrEmpty(nodeTreecode)
+                && parentTreecode.StartsWith(nodeTreecode, StringComparison.Ordinal))
+            {
+                throw new ValidatingException(Resources.Ex_Ea_Data_EntityTree_ParentIsDescendant);
+            }
+
+            int level = (parentTreecode?.Length ?? 0) / TreecodeSectionSize + 1;
+            if (level > MaxLevel)
+            {
+                throw new ValidatingException(Formatter.String(Resources.Ex_Ea_Data_EntityTree_LevelExceeded, MaxLevel));
+            }
+        }
+
+        /// <summary>
+        /// 批量新增前按父子关系做稳定拓扑排序，父节点先于子节点；批内出现环时拒绝
+        /// </summary>
+        /// <param name="rows"></param>
+        /// <returns></returns>
+        public List<Edata> SortForInsert(IEnumerable<Edata> rows)
+        {
+            List<Edata> list = rows == null ? new List<Edata>() : rows.ToList();
+            if (list.Count <= 1)
+            {
+                return list;
+            }
+
+            Dictionary<Comb, Edata> byId = new Dictionary<Comb, Edata>();
+            foreach (Edata row in list)
+            {
+                if (row != null && row.Entity.HasIdField)
+                {
+                    byId[row.Id] = row;
+                }
+            }
+
+            Dictionary<Comb, int> states = new Dictionary<Comb, int>();
+            List<Edata> result = new List<Edata>(list.Count);
+            foreach (Edata row in list)
+            {
+                VisitForInsert(row, byId, states, result);
+            }
+            return result;
+        }
+
+        private void VisitForInsert(Edata row, Dictionary<Comb, Edata> byId, Dictionary<Comb, int> states, List<Edata> result)
+        {
+            if (row == null || !row.Entity.HasIdField)
+            {
+                result.Add(row);
+                return;
+            }
+
+            if (states.TryGetValue(row.Id, out int state))
+            {
+                if (state == 1)
+                {
+                    throw new ValidatingException(Formatter.String(Resources.Ex_Ea_Data_EntityTree_BatchCycle, row.DataKey));
+                }
+                if (state == 2)
+                {
+                    return;
+                }
+            }
+
+            states[row.Id] = 1;
+            DataKey parentKey = row.GetDataKey(ParentSicite);
+            if (!parentKey.IsEmpty
+                && parentKey.EntitySn == row.Entity.Sn
+                && byId.TryGetValue(parentKey.Id, out Edata parent)
+                && parent.Id != row.Id)
+            {
+                VisitForInsert(parent, byId, states, result);
+            }
+            states[row.Id] = 2;
+            result.Add(row);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
@@ -307,6 +423,13 @@ namespace Ea.Data
         public void ProcessSpreadsWhenAdded(IDao dao, Edata data)
         {
             List<Edata> ancestories = dao.CreateTree(Parent.Name).GetAncestories(data, false);
+            foreach (Edata ancestory in ancestories)
+            {
+                if (ancestory.Id == data.Id)
+                {
+                    throw new EaException(Formatter.String(Resources.Ex_Ea_Data_EntityTree_SpreadCycle, data.DataKey));
+                }
+            }
             ancestories.Add(data);
             EdataTable spreads = new EdataTable(dao.EntityConfigurator.Get(GetSpreadEntityName()));
             foreach (Edata ancestory in ancestories)
@@ -317,6 +440,78 @@ namespace Ea.Data
                 spreads.Add(spread);
             }
             dao.Insert(spreads);
+        }
+
+        /// <summary>
+        /// 修改上级后增量维护展开数据：删除旧祖先到原子树的外部关系，补新祖先到子树的关系
+        /// </summary>
+        /// <param name="dao"></param>
+        /// <param name="data"></param>
+        public void ProcessSpreadsWhenMoved(IDao dao, Edata data)
+        {
+            Edata original = data.GetOriginal();
+            string oldTreecode = original == null ? null : original.GetString(TreecodeFieldName);
+            string newTreecode = data.GetString(TreecodeFieldName);
+            if (string.IsNullOrEmpty(oldTreecode) || string.IsNullOrEmpty(newTreecode) || oldTreecode == newTreecode)
+            {
+                return;
+            }
+
+            // OnUpdated 执行时当前节点的 Treecode 已是新值、子节点仍是旧值，因此按旧 Treecode 查子树后要补回当前节点
+            List<Edata> descendants = dao.CreateCriteria(Parent.Name)
+                .Add(new LikeExpression(TreecodeField.ToExpression(), LikeMatchMode.Start, oldTreecode))
+                .List();
+            if (!descendants.Any(item => item.Id == data.Id))
+            {
+                descendants.Add(data);
+            }
+            if (descendants.Count == 0)
+            {
+                return;
+            }
+
+            Entity spreadEntity = dao.EntityConfigurator.Get(GetSpreadEntityName());
+            HashSet<Comb> descendantSet = new HashSet<Comb>(descendants.Select(item => item.Id));
+            object[] descendantIds = descendantSet.Cast<object>().ToArray();
+            Expression descendantCondition = VariableExpression.In(
+                spreadEntity.Fields[SPREAD_FIELD_DESCENDANT_ID].Name,
+                descendantIds);
+            Expression currentCondition = new NotExpression(VariableExpression.In(
+                spreadEntity.Fields[SPREAD_FIELD_CURRENT_ID].Name,
+                descendantIds));
+
+            // 先清掉旧祖先到子树的外部关系；子树内部关系保持不变
+            dao.Delete(dao.CreateCriteria(GetSpreadEntityName())
+                .Add(Expression.And(descendantCondition, currentCondition)));
+
+            List<Edata> ancestories = dao.CreateTree(Parent.Name).GetAncestories(data, false);
+            if (!ancestories.Any(item => item.Id == data.Id))
+            {
+                ancestories.Add(data);
+            }
+
+            EdataTable spreads = new EdataTable(spreadEntity);
+            foreach (Edata ancestory in ancestories)
+            {
+                if (descendantSet.Contains(ancestory.Id))
+                {
+                    // 子树内部关系已存在，不再重复插入
+                    continue;
+                }
+
+                foreach (Edata descendant in descendants)
+                {
+                    Edata spread = new Edata(spreadEntity);
+                    spread[SPREAD_FIELD_CURRENT_ID] = ancestory.Id;
+                    spread[SPREAD_FIELD_DESCENDANT_ID] = descendant.Id;
+                    spreads.Add(spread);
+                }
+            }
+
+            if (spreads.Count > 0)
+            {
+                dao.Insert(spreads);
+            }
         }
 
         /// <summary>
@@ -375,7 +570,7 @@ namespace Ea.Data
 
             if (processed.Contains(current.Value.Id))
             {
-                throw new EaException($"数据异常，处理数据{current.Value.DataKey}时检测到无限循环。");
+                throw new EaException(Formatter.String(Resources.Ex_Ea_Data_EntityTree_InfiniteLoop, current.Value.DataKey));
             }
             processed.Add(current.Value.Id);
 

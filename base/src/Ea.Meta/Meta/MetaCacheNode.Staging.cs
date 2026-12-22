@@ -89,8 +89,14 @@ namespace Ea.Meta
         /// <param name="content"></param>
         /// <param name="contentType"></param>
         /// <param name="deleted"></param>
-        internal void ApplyStaging(Comb transactionId, long baseVersion, long stagingVersion, string content, MetaContentType contentType, bool deleted)
+        internal void ApplyStaging(int itemLcid, Comb transactionId, long baseVersion, long stagingVersion, string content, MetaContentType contentType, bool deleted)
         {
+            if (itemLcid != 0)
+            {
+                // 资源项不叠加到数据项节点，避免资源 XML 覆盖数据项内容
+                return;
+            }
+
             this.transactionId = transactionId;
             this.baseVersion = baseVersion;
             this.stagingVersion = stagingVersion;

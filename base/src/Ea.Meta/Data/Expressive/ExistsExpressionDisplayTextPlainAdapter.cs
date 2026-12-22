@@ -31,6 +31,19 @@ sealed class ExistsExpressionDisplayTextPlainAdapter: AbstractExpressionDisplayT
     /// <param name="writer"></param>
     protected override void Write(IRunningContext runningContext, ExpressionResource resource, ExistsExpressionDisplayText displayText, StringBuilder writer)
     {
+        Write(runningContext, resource, displayText, writer, ExpressionDisplayOptions.Default);
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="runningContext"></param>
+    /// <param name="resource"></param>
+    /// <param name="displayText"></param>
+    /// <param name="writer"></param>
+    /// <param name="options"></param>
+    protected override void Write(IRunningContext runningContext, ExpressionResource resource, ExistsExpressionDisplayText displayText, StringBuilder writer, ExpressionDisplayOptions options)
+    {
         ExistsExpression expression = displayText.Expression;
 
         if (expression.IsNot is TrueExpression)
@@ -60,13 +73,13 @@ sealed class ExistsExpressionDisplayTextPlainAdapter: AbstractExpressionDisplayT
         VariableExpressionResourceProvider variableExpressionResourceProvider = ExistsExpression.CreateVariableExpressionResourceProvider(runningContext, targetEntityName, resource);
         newResource.Providers.Add(variableExpressionResourceProvider);
         newResource.Queriables.Set(variableExpressionResourceProvider.VariableSourceGlobalName);
-        writer.Append(expression.Condition?.GetDisplayPlain(runningContext, newResource));
+        writer.Append(expression.Condition?.GetDisplayPlain(runningContext, newResource, options));
 
         if (expression.IsNot is not TrueExpression && expression.IsNot is not FalseExpression)
         {
             writer.Append(Formatter.COMMA);
             // 
-            writer.Append(expression.IsNot?.GetDisplayPlain(runningContext, newResource));
+            writer.Append(expression.IsNot?.GetDisplayPlain(runningContext, newResource, options));
         }
 
         writer.Append(Formatter.RIGHT_BRACKET);

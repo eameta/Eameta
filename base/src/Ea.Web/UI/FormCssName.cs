@@ -25,17 +25,6 @@ namespace Ea.Web.UI
     public enum FormCssName
     {
         /// <summary>
-        /// 用于组合字段标题和字段内容
-        /// </summary>
-        [EnumCssTarget(HtmlTag.Div)]
-        [EnumCssName(EnumCssType.Inbuilt, "form-group")]
-        FormGroup,
-
-
-
-
-
-        /// <summary>
         /// 
         /// </summary>
         [EnumCssTarget(HtmlTag.Div)]
@@ -106,12 +95,15 @@ namespace Ea.Web.UI
         [EnumCssTarget(HtmlTag.Select)]
         [EnumCssName(EnumCssType.Inbuilt, "form-select-sm")]
         FormSelectSm,
+
+
         /// <summary>
         /// 
         /// </summary>
-        [EnumCssTarget(HtmlTag.Div)]
-        [EnumCssName(EnumCssType.Inbuilt, "needs-validation")]
-        NeedsValidation,
+        [EnumCssTarget(HtmlTag.Select)]
+        [EnumCssName(EnumCssType.Meta, "03a4d876671a774783f27c6a251fc408", FixedName = "ea-form-select-inline")]
+        FormSelectInline,
+
         /// <summary>
         /// 
         /// </summary>
@@ -230,18 +222,76 @@ namespace Ea.Web.UI
         [EnumCssName(EnumCssType.Meta, "03a32709fd23544fb5703ec851c97bea", FixedName = "ea-cite-null")]
         CiteNull,
         /// <summary>
+        /// 引用表输入框（选项表格式）
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Meta, "03a326fee6b85e4fba9e953971ae42e4", FixedName = "ea-cite-table")]
+        CiteTable,
+        /// <summary>
         /// 引用表下拉选择框（实际是在下拉层上的样式）
         /// </summary>
         //[EnumCssTarget(HtmlTag.Div)]
         [EnumCssName(EnumCssType.Meta, "03a326fee6b85e4fba9e953971ae42e3", FixedName = "ea-cite-dropdown")] 
         CiteDropdown,
 
+        /// <summary>
+        /// 用于组合字段标题和字段内容
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Meta, "03a46af8840f7e4fb313528e4b9e4b4f", FixedName = "ea-form-group")]
+        FormGroup,
+
+        /// <summary>
+        /// 用于标题内容组合面板
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Meta, "03a46b0fb03d69418a56bd312b97c991", FixedName = "ea-form-panel")]
+        FormPanel,
+
+        /// <summary>
+        /// 表单
+        /// </summary>
+        [EnumCssTarget(HtmlTag.Div)]
+        [EnumCssName(EnumCssType.Meta, "03a46b0f581bb64ea21f170c31afc0ee", FixedName = "ea-sheet")]
+        Sheet,
+
 
         /// <summary>
         /// 任意标签（用于非表单情况下的标签文字）
         /// </summary>
         [EnumCssTarget(HtmlTag.Label)]
-        [EnumCssName(EnumCssType.Inbuilt, "ea-any-label")]
-        AnyLabel
+        [EnumCssName(EnumCssType.Meta, "03a48ee983d5e04f90d2b90d733dbce0", FixedName = "ea-any-label")]
+        AnyLabel,
+
+        /// <summary>
+        /// 表单标签（大）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-form-label-lg")]
+        ColFormLabelLg,
+        /// <summary>
+        /// 表单标签（小）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-form-label-sm")]
+        ColFormLabelSm,
+        /// <summary>
+        /// 反向复选
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "form-check-reverse")]
+        FormCheckReverse,
+        /// <summary>
+        /// 颜色控件
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "form-control-color")]
+        FormControlColor,
+        /// <summary>
+        /// 表单标签
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "form-label")]
+        FormLabel,
+        /// <summary>
+        /// 校验通过状态
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "was-validated")]
+        WasValidated
     }
 }

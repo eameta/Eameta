@@ -2791,11 +2791,41 @@
 })));
 
 /*
-处理周首日问题
+处理周首日问题和弹层的位置
 */
 function flatpickr_ea(el, options) {
-    if (options && options.firstDayOfWeek !== undefined) {
+    options = options || {};
+
+    if (options.firstDayOfWeek !== undefined) {
         flatpickr.l10ns.default.firstDayOfWeek = options.firstDayOfWeek;
     }
+
+    function findEaPageMain(el) {
+        let target = null;
+
+        if (typeof el === 'string') {
+            target = document.querySelector(el);
+        } else if (el && el.nodeType === 1) {
+            target = el;                       // 单个 Element
+        } else if (el && typeof el.length === 'number' && el.length > 0) {
+            const first = el[0];               // NodeList / 数组，取第一个
+            target = first && first.nodeType === 1
+                ? first
+                : (typeof first === 'string' ? document.querySelector(first) : null);
+        }
+
+        if (!target || typeof target.closest !== 'function') return null;
+
+        return target.closest('main[ea-page]');
+    }
+
+    // 如果调用方没有显式指定 appendTo，就向上查找 main[ea-page]
+    if (!options.appendTo) {
+        const main = findEaPageMain(el);
+        if (main) {
+            options.appendTo = main;
+        }
+    }
+
     flatpickr(el, options);
-};
+}

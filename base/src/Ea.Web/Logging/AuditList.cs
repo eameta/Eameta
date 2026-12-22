@@ -45,6 +45,18 @@ namespace Ea.Web.Logging
         {
             base.CreateOtherQueries(container);
 
+            // 主体
+            new PropertyStringInput<AuditFiltercondition>(nameof(AuditFiltercondition.UserKey)) { EmptyInputEnable = true }
+                .SetPlaceHolder("主体")
+                .AddStyle(HtmlStyle.Width, 6)
+                .AppendTo(Create<HtmlDiv>().AddCss(LayoutCssName.ColAuto, PositionCssName.PositionRelative).AppendTo(container).Controls);
+
+            // 客体类型
+            new PropertyStringInput<AuditFiltercondition>(nameof(AuditFiltercondition.TargetType)) { EmptyInputEnable = true }
+                .SetPlaceHolder("客体类型")
+                .AddStyle(HtmlStyle.Width, 6)
+                .AppendTo(Create<HtmlDiv>().AddCss(LayoutCssName.ColAuto, PositionCssName.PositionRelative).AppendTo(container).Controls);
+
             // 类别
             new PropertyEnumSelect<AuditFiltercondition, AuditCategory>(nameof(AuditFiltercondition.Category)) { NonselectOptionEnable = true }
                 .AddStyle(HtmlStyle.Width, 6)
@@ -103,7 +115,17 @@ namespace Ea.Web.Logging
         protected override void OnTableCreated(Table table)
         {
             // Date
-            table.ColumnWith<LogDateView>(GetString(LogField.Date), null).AddAllCss(TextCssName.TextCenter);
+            table.ColumnWith<LogDateView>(GetString(LogField.Date), delegate (LogDateView view)
+            {
+                view.IsUtc = true;
+            }).AddAllCss(TextCssName.TextCenter);
+            // 主体
+            CreateColumn(table, GetString(LogField.UserKey), CommonPersistence.FIELD_USER_KEY).AddAllCss(TextCssName.TextCenter);
+            // 来源 IP
+            CreateIpColumn(table, GetString(LogField.IpAddress), RequestPersistence.FIELD_IP_ADDRESS).AddAllCss(TextCssName.TextCenter);
+            // 客体
+            CreateColumn(table, GetString(LogField.TargetType), AuditPersistence.FIELD_TARGET_TYPE).AddAllCss(TextCssName.TextCenter);
+            CreateColumn(table, GetString(LogField.TargetId), AuditPersistence.FIELD_TARGET_ID).AddAllCss(TextCssName.TextCenter);
             // Thread
             CreateColumn(table, GetString(LogField.Thread), CommonPersistence.FIELD_THREAD).AddAllCss(TextCssName.TextCenter);
             // RequestId
@@ -126,20 +148,20 @@ namespace Ea.Web.Logging
             CreateColumn(table, GetString(LogField.DataId), AuditPersistence.FIELD_DATA_ID, value => value.ToString());
             // Action
             // Category
-            CreateColumn(table, "类别", AuditPersistence.FIELD_CATEGORY, value => GetCategoryText((int)value))
+            CreateColumn(table, GetString(LogField.Category), AuditPersistence.FIELD_CATEGORY, value => GetCategoryText((int)value))
                 .AddAllCss(TextCssName.TextCenter);
             // Result
-            CreateColumn(table, "结果", AuditPersistence.FIELD_RESULT, value => GetResultText((int)value))
+            CreateColumn(table, GetString(LogField.Result), AuditPersistence.FIELD_RESULT, value => GetResultText((int)value))
                 .AddAllCss(TextCssName.TextCenter);
             // Client
-            CreateColumn(table, "客户端", AuditPersistence.FIELD_CLIENT, value => GetClientText((int)value))
+            CreateColumn(table, GetString(LogField.Client), AuditPersistence.FIELD_CLIENT, value => GetClientText((int)value))
                 .AddAllCss(TextCssName.TextCenter);
-            CreateColumn(table, "操作", AuditPersistence.FIELD_ACTION, value => GetActionText((int)value))
+            CreateColumn(table, GetString(LogField.Action), AuditPersistence.FIELD_ACTION, value => GetActionText((int)value))
                 .AddAllCss(TextCssName.TextCenter);
             // Quantity
-            CreateColumn(table, "数量", AuditPersistence.FIELD_QUANTITY).AddAllCss(TextCssName.TextCenter);
+            CreateColumn(table, GetString(LogField.Quantity), AuditPersistence.FIELD_QUANTITY).AddAllCss(TextCssName.TextCenter);
             // Duration
-            CreateColumn(table, "耗时(ms)", AuditPersistence.FIELD_DURATION).AddAllCss(TextCssName.TextCenter);
+            CreateColumn(table, GetString(LogField.Duration), AuditPersistence.FIELD_DURATION).AddAllCss(TextCssName.TextCenter);
             // DataStatus
             CreateColumn(table, GetString(LogField.DataStatus), AuditPersistence.FIELD_DATA_STATUS, value =>
             {

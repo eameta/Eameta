@@ -37,6 +37,8 @@ namespace Ea.Authorization
             {
                 Entity entity = runningContext.Service<IEntityService>().Get(entityName);
                 triggers.Add(new RoleAddingTrigger(entity));
+                triggers.Add(new RoleDeletingTrigger(entity));
+                triggers.Add(new RoleDeletedTrigger(entity));
             }
 
             RoleInheritBentitySpec bentitySpec = BentitySpec.Get<RoleInheritBentitySpec>(runningContext);

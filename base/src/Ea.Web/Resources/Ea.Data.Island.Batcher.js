@@ -16,6 +16,8 @@ Ea.Data.IslandBatcher = function (island) {
         // 3. 修改任务，以DataKey为键，值为变化字段索引名称字典
         unsyncInstructions = [],
         modifyInstructions = {},
+        // 本批次已入队的表达式估值指令标识（用于去重）
+        pendingCalcKeys = {},
         // 已加入同步指令
         syncAdded = false,
         // 正在同步
@@ -102,6 +104,15 @@ Ea.Data.IslandBatcher = function (island) {
     @param instruction {Object} 表达式估值计算指令
     */
     this.calcByClient = function (instruction) {
+        // 同一批次内按指令标识去重：用户直接编辑的字段与其响应回算可能命中同一表达式，
+        // 重复入队只会产生重复的 Calcs 指令。
+        var key = instruction && instruction.Key;
+        if (key) {
+            if (pendingCalcKeys[key]) {
+                return;
+            }
+            pendingCalcKeys[key] = true;
+        }
         unsyncInstructions.push(instruction);
         addSync();
     };
@@ -146,6 +157,7 @@ Ea.Data.IslandBatcher = function (island) {
             $calcInstructions = [];
         unsyncInstructions = [];
         modifyInstructions = {};
+        pendingCalcKeys = {};
 
         $.each($unsyncInstructions, function (i, unsyncInstruction) {
             switch (unsyncInstruction['type-id']) {

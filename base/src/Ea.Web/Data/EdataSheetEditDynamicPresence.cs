@@ -34,7 +34,7 @@ namespace Ea.Web.Data
         /// <param name="root"></param>
         /// <param name="bentityAppearance"></param>
         /// <returns></returns>
-        protected override BentityAppearanceSheet GetSheet(IRunningContext runningContext, Sheet root, BentityAppearance bentityAppearance)
+        protected override BentityAppearanceSheet GetSheet(IRunningContext runningContext, FormPanel root, BentityAppearance bentityAppearance)
         {
             return bentityAppearance.DefaultSheet;
         }

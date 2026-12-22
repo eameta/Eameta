@@ -913,7 +913,7 @@ namespace Ea.Data.Expressive
         {
             ArgumentValidation.CheckNull(nameof(dao), dao);
 
-            Prepare(dao.EntityConfigurator, start.EntityName);
+            //Prepare(dao.EntityConfigurator, start.EntityName);
 
             ICriteria criteria;
             if (IsNegative)

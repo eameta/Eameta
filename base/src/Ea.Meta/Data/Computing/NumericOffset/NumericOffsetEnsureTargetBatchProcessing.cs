@@ -47,6 +47,12 @@ namespace Ea.Data.Computing.NumericOffset
             Dictionary<ICriteria, NumericOffsetComputing> criteriaComputings = new Dictionary<ICriteria, NumericOffsetComputing>();
             foreach(NumericOffsetComputing computing in numericOffsetTarget.Computings)
             {
+                // 只有“自动添加”策略才允许代为生成缺失目标；
+                // “中断”策略下目标缺失应暴露错误，不能通过补齐任务静默创建目标。
+                if (computing.MissingTargetTreatment != NumericOffsetMissingTargetTreatment.New)
+                {
+                    continue;
+                }
                 ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(computing.SourceEntityName);
                 criterias.Add(criteria);
                 criteriaComputings.Add(criteria, computing);
@@ -74,7 +80,7 @@ namespace Ea.Data.Computing.NumericOffset
         /// <param name="taskItem"></param>
         protected override void DealWithItemImpl(IRunningContext runningContext, BatchProcessingItem taskItem)
         {
-            // 第一段是计算模型Id，之后是来源数据的Id
+            // 第一段是联动模型Id，之后是来源数据的Id
             string[] stringArray = taskItem.Content.Split(Formatter.COMMA_CHAR);
             NumericOffsetComputing computing = (NumericOffsetComputing)runningContext.Service<IBentityComputingService>().Get(Plain.DeserializeComb(stringArray[0]));
 
@@ -94,6 +100,12 @@ namespace Ea.Data.Computing.NumericOffset
         /// <param name="source"></param>
         private void EnsureTargets(IRunningContext runningContext, NumericOffsetComputing computing, Edata source)
         {
+            // 再次校验目标缺失策略，避免非“自动添加”的联动模型被补齐任务创建目标
+            if (computing.MissingTargetTreatment != NumericOffsetMissingTargetTreatment.New)
+            {
+                return;
+            }
+
             if (!computing.EvaluateSourceCondition(runningContext, source))
             {
                 return;

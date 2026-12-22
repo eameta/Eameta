@@ -137,6 +137,8 @@ namespace Ea.Data.Citing
         internal void OnDeleting(IDao dao, Edata data)
         {
             BentityDependant dependant;
+            // 无标识（无主键）表的引用在归类时已按 Cascading 处理（BentityRequirementCollection.GetDeletingMode），
+            // 不会出现在 None 中，因此这里只检查有标识表的“检查关系”引用。
             if (!dictionary.TryGetValue(data.EntityName, out dependant) || dependant.Requirements.NoneCount == 0)
             {
                 // 无任何引用，不需要处理

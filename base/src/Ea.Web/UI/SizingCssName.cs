@@ -84,168 +84,45 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mw-25")]
-        Mw25,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mw-50")]
-        Mw50,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mw-75")]
-        Mw75,
-        /// <summary>
-        /// 
-        /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "mw-100")]
         Mw100,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mw-auto")]
-        MwAuto
-,
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mh-25")]
-        Mh25,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mh-50")]
-        Mh50,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mh-75")]
-        Mh75,
         /// <summary>
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "mh-100")]
         Mh100,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "mh-auto")]
-        MhAuto,
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vw-25")]
-        MinVw25,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vw-50")]
-        MinVw50,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vw-75")]
-        MinVw75,
         /// <summary>
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "min-vw-100")]
         MinVw100,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vw-auto")]
-        MinVwAuto
-,
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vh-25")]
-        MinVh25,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vh-50")]
-        MinVh50,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vh-75")]
-        MinVh75,
         /// <summary>
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "min-vh-100")]
         MinVh100,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "min-vh-auto")]
-        MinVhAuto,
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vw-25")]
-        Vw25,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vw-50")]
-        Vw50,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vw-75")]
-        Vw75,
         /// <summary>
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "vw-100")]
         Vw100,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vw-auto")]
-        VwAuto
-,
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vh-25")]
-        Vh25,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vh-50")]
-        Vh50,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vh-75")]
-        Vh75,
         /// <summary>
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "vh-100")]
-        Vh100,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "vh-auto")]
-        VhAuto
+        Vh100
 
     }
 }

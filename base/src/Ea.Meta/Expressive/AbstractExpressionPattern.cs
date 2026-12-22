@@ -27,6 +27,14 @@ namespace Ea.Expressive
         /// <summary>
         /// 
         /// </summary>
+        int IExpressionPattern.Priority
+        {
+            get { return Priority; }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         IEnumerable<Type> IExpressionPattern.SupportTypes
         {
             get { return supportTypes ??= GetSupportTypes(); }
@@ -48,6 +56,18 @@ namespace Ea.Expressive
         /// </summary>
         /// <param name="types"></param>
         protected abstract void AddSupportTypes(List<Type> types);
+
+        /// <summary>
+        /// 优先级（数值越大越优先），默认为 0
+        /// </summary>
+        /// <remarks>
+        /// 同一表达式类型下有多个模式同时匹配时，取优先级最高者；优先级相同的模式保持扩展扫描顺序。
+        /// 通用/兜底性质的模式应显式声明为较低优先级，避免抢占更具体的模式。
+        /// </remarks>
+        protected virtual int Priority
+        {
+            get { return 0; }
+        }
 
         /// <summary>
         /// 
@@ -113,10 +133,63 @@ namespace Ea.Expressive
         /// <param name="resource"></param>
         /// <param name="flattenedExpression"></param>
         /// <param name="writer"></param>
+        /// <param name="options"></param>
+        void IExpressionPattern.WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, HtmlWriter writer, ExpressionDisplayOptions options)
+        {
+            WriteDisplay(runningContext, resource, flattenedExpression, writer, options);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="flattenedExpression"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        protected virtual void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, HtmlWriter writer, ExpressionDisplayOptions options)
+        {
+            WriteDisplay(runningContext, resource, flattenedExpression, (TextWriter)writer, options);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="flattenedExpression"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        void IExpressionPattern.WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, StringWriter writer, ExpressionDisplayOptions options)
+        {
+            WriteDisplay(runningContext, resource, flattenedExpression, (TextWriter)writer, options);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="flattenedExpression"></param>
+        /// <param name="writer"></param>
         protected virtual void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer)
         {
             ExpressionDisplayTextPlain.GetInstance(runningContext.Kernel)
                 .Write(runningContext, resource, flattenedExpression.Expression, writer, ExpressionDisplayOptions.Default);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="flattenedExpression"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        protected virtual void WriteDisplay(IRunningContext runningContext, ExpressionResource resource, FlattenedExpression flattenedExpression, TextWriter writer, ExpressionDisplayOptions options)
+        {
+            ExpressionDisplayTextPlain.GetInstance(runningContext.Kernel)
+                .Write(runningContext, resource, flattenedExpression.Expression, writer, options ?? ExpressionDisplayOptions.Default);
         }
     }
 }

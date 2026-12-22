@@ -89,6 +89,12 @@ namespace Ea.Data.Citing
                 return;
             }
 
+            // 无标识（无主键）表的引用已按级联删除处理，不参与删除检查
+            if (!Bentity.Entity.HasIdField)
+            {
+                return;
+            }
+
             ICriteria criteria = dao.CreateCriteria(EntityName);
             ProcessCriteria(criteria, requireData, None);
             criteria.SetMaxResults(1);
@@ -108,7 +114,7 @@ namespace Ea.Data.Citing
             string bentity1DisplayName = bentityService.Get(requireData.EntityName).DisplayName.Get(runningContext) ?? requireData.EntityName;
             string token2 = dependantData.GetToken(kernel);
             string bentity2DisplayName = Bentity.DisplayName.Get(runningContext) ?? EntityName;
-            throw new EaException(Formatter.String(Resources.Ex_Ea_Data_Citing_CiteRequirement_CannotDeleting,
+            throw new ValidatingException(Formatter.String(Resources.Ex_Ea_Data_Citing_CiteRequirement_CannotDeleting,
                                                                 token1,
                                                                 bentity1DisplayName,
                                                                 token2,
@@ -219,11 +225,14 @@ namespace Ea.Data.Citing
             }
             criteria.Add(or);
 
-            // 排除所有将要删除的数据
-            ICollection<Comb> deletingIds = criteria.Dao.GetAllDeletings(EntityName);
-            if (deletingIds.Count > 0)
+            // 排除所有将要删除的数据（无标识表没有标识列，无法按标识排除）
+            if (Bentity.Entity.HasIdField)
             {
-                criteria.Add(new NotExpression(new InExpression(Bentity.Entity.IdField.ToExpression(), deletingIds)));
+                ICollection<Comb> deletingIds = criteria.Dao.GetAllDeletings(EntityName);
+                if (deletingIds.Count > 0)
+                {
+                    criteria.Add(new NotExpression(new InExpression(Bentity.Entity.IdField.ToExpression(), deletingIds)));
+                }
             }
         }
     }

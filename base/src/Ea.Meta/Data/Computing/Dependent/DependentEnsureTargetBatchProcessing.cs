@@ -75,7 +75,7 @@ namespace Ea.Data.Computing.NumericOffset
         /// <param name="taskItem"></param>
         protected override void DealWithItemImpl(IRunningContext runningContext, BatchProcessingItem taskItem)
         {
-            // 第一段是计算模型Id，之后是来源数据的Id
+            // 第一段是联动模型Id，之后是来源数据的Id
             string[] stringArray = taskItem.Content.Split(Formatter.COMMA_CHAR);
             DependentComputing computing = (DependentComputing)runningContext.Service<IBentityComputingService>().Get(Plain.DeserializeComb(stringArray[0]));
             runningContext.EnsureDataIsland();

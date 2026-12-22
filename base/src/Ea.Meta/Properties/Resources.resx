@@ -225,6 +225,15 @@
   <data name="Enum_Ea_Data_BfieldCategory_Other" xml:space="preserve">
     <value>其它</value>
   </data>
+  <data name="Enum_Ea_Data_BfieldRightMode_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldRightMode_Independent" xml:space="preserve">
+    <value>独立授权</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldRightMode_Conditional" xml:space="preserve">
+    <value>条件授权</value>
+  </data>
   <data name="Enum_Ea_Data_BfieldUsings_Edit" xml:space="preserve">
     <value>编辑</value>
   </data>
@@ -266,9 +275,6 @@
   </data>
   <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Abort" xml:space="preserve">
     <value>中断</value>
-  </data>
-  <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Ignore" xml:space="preserve">
-    <value>忽略</value>
   </data>
   <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_New" xml:space="preserve">
     <value>自动添加</value>
@@ -418,7 +424,7 @@
     <value>表</value>
   </data>
   <data name="Enum_Ea_UsualMetaModel_BentityComputing" xml:space="preserve">
-    <value>表间计算</value>
+    <value>表间联动</value>
   </data>
   <data name="Enum_Ea_UsualMetaModel_Bfield" xml:space="preserve">
     <value>字段</value>
@@ -462,6 +468,9 @@
   <data name="Ex_Ea_Data_AbstractFieldBfield_NullEntityFieldName" xml:space="preserve">
     <value>字段({0})未指定实体字段名称。</value>
   </data>
+  <data name="Ex_Ea_Data_AbstractNativeBfield_InvalidRedundantCiteBfield" xml:space="preserve">
+    <value>字段“{0}”配置为冗余字段，但冗余关联字段“{1}”不是引用单表或字典关联字段。</value>
+  </data>
   <data name="Ex_Ea_Data_BentityConfigurator_NotFoundByName" xml:space="preserve">
     <value>找不到名称为“{0}”的表。</value>
   </data>
@@ -473,6 +482,18 @@
   </data>
   <data name="Ex_Ea_Data_Citing_CiteRequirement_CannotDeleting" xml:space="preserve">
     <value>不能删除数据“{0}”（{1}），因为已被数据“{2}”({3})引用。</value>
+  </data>
+  <data name="Ex_Ea_Data_Command_EdataDeleteCommand_Conflict" xml:space="preserve">
+    <value>删除{0}数据({1})时发生并发冲突：数据不存在或已被其他操作删除，请刷新后重试。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_OffsetPrecisionLost" xml:space="preserve">
+    <value>数值偏移结果“{0}”无法精确写入目标字段“{1}”，请检查偏移表达式与目标字段的数据类型/精度是否匹配。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceConditionOnlySourceEntity" xml:space="preserve">
+    <value>数值偏移联动的来源条件只能引用来源表“{0}”的本表字段，不能引用字段“{1}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields" xml:space="preserve">
+    <value>数据侦听器的触发条件只能引用本表“{0}”的字段，不能引用字段“{1}”。</value>
   </data>
   <data name="Ex_Ea_Data_Filling_BentityFillingKeyPlainSerializer_BadFormat" xml:space="preserve">
     <value>装填标识格式错误：{0}。</value>
@@ -993,6 +1014,21 @@
   <data name="Property_Ea_Authorization_RoleInheritBentitySpec_ToBfield" xml:space="preserve">
     <value>传递关系目标</value>
   </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_KeyBfield" xml:space="preserve">
+    <value>状态键</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_VersionBfield" xml:space="preserve">
+    <value>版本号</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_LockOwnerBfield" xml:space="preserve">
+    <value>锁定者</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_LockTimeBfield" xml:space="preserve">
+    <value>锁定时间</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_UpdatedTimeBfield" xml:space="preserve">
+    <value>更新时间</value>
+  </data>
   <data name="Property_Ea_Authorization_RoleInheritItem_Entity" xml:space="preserve">
     <value>关系来源表</value>
   </data>
@@ -1046,6 +1082,15 @@
   </data>
   <data name="Property_Ea_Authorization_UserRoleTransference_UserItem" xml:space="preserve">
     <value>用户字段</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleExpansion_EntityName" xml:space="preserve">
+    <value>膨胀表</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleExpansion_RoleJoinPrefix" xml:space="preserve">
+    <value>膨胀关系</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleExpansion_RoleJoinSequence" xml:space="preserve">
+    <value>膨胀关系</value>
   </data>
   <data name="Property_Ea_Authorization_UserSystemRoleBentitySpec_SystemRoleBfield" xml:space="preserve">
     <value>系统角色</value>
@@ -1251,6 +1296,12 @@
   <data name="Property_Ea_Data_AbstractNativeBfield_UniqueMessage" xml:space="preserve">
     <value>唯一约束提示文字</value>
   </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_ValidationCondition" xml:space="preserve">
+    <value>验证条件</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_ValidationAlertMessage" xml:space="preserve">
+    <value>验证提示信息</value>
+  </data>
   <data name="Property_Ea_Data_AbstractNumericBfield_IncludeLowerLimit" xml:space="preserve">
     <value>包含下限</value>
   </data>
@@ -1416,8 +1467,17 @@
   <data name="Property_Ea_Data_Bfield_EnableQueryShortcut" xml:space="preserve">
     <value>快捷查询</value>
   </data>
-  <data name="Property_Ea_Data_Bfield_EnableRight" xml:space="preserve">
-    <value>启用独立授权</value>
+  <data name="Property_Ea_Data_Bfield_RightMode" xml:space="preserve">
+    <value>授权模式</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_QueryRightCondition" xml:space="preserve">
+    <value>查询授权条件</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_AddRightCondition" xml:space="preserve">
+    <value>新增授权条件</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_ModifyRightCondition" xml:space="preserve">
+    <value>修改授权条件</value>
   </data>
   <data name="Property_Ea_Data_Bfield_GetIsInputable" xml:space="preserve">
     <value>可输入</value>
@@ -1906,10 +1966,7 @@
     <value>触发时机</value>
   </data>
   <data name="Property_Ea_Data_MetaEnumBfield_Items" xml:space="preserve">
-    <value>枚举项</value>
-  </data>
-  <data name="Property_Ea_Data_MetaEnumBfield_MetaEnumItems" xml:space="preserve">
-    <value>元枚举项集</value>
+    <value>枚举项集</value>
   </data>
   <data name="Property_Ea_Data_MetaEnumItems_Items" xml:space="preserve">
     <value>项集</value>
@@ -1918,10 +1975,7 @@
     <value>输入内容后按回车键</value>
   </data>
   <data name="Property_Ea_Data_MetaTextEnumBfield_Items" xml:space="preserve">
-    <value>枚举项</value>
-  </data>
-  <data name="Property_Ea_Data_MetaTextEnumBfield_MetaTextEnumItems" xml:space="preserve">
-    <value>文本元枚举项集</value>
+    <value>枚举项集</value>
   </data>
   <data name="Property_Ea_Data_MetaTextEnumItems_Items" xml:space="preserve">
     <value>项集</value>
@@ -2499,6 +2553,9 @@
   <data name="Property_Ea_SysTasking_SysTaskBentitySpec_StatusBfield" xml:space="preserve">
     <value>状态</value>
   </data>
+  <data name="Property_Ea_SysTasking_SysTaskBentitySpec_TypeBfield" xml:space="preserve">
+    <value>任务类型</value>
+  </data>
   <data name="Property_Ea_SysTasking_SysTaskBentitySpec_UserBfield" xml:space="preserve">
     <value>用户</value>
   </data>
@@ -2802,10 +2859,10 @@
     <value>禁止编辑</value>
   </data>
   <data name="TypeRes_Ea_Data_Computing_BentityComputing_SourceSourcePrefix" xml:space="preserve">
-    <value>表计算来源表</value>
+    <value>表间联动来源表</value>
   </data>
   <data name="TypeRes_Ea_Data_Computing_BentityComputing_TargetSourcePrefix" xml:space="preserve">
-    <value>表计算目标表</value>
+    <value>表间联动目标表</value>
   </data>
   <data name="TypeRes_Ea_Data_Expressive_ExistsExpression_IsNot_false" xml:space="preserve">
     <value>表单记录存在</value>
@@ -3128,6 +3185,9 @@
   <data name="Type_Ea_Authorization_RoleInheritBentitySpec" xml:space="preserve">
     <value>角色继承</value>
   </data>
+  <data name="Type_Ea_Authorization_RoleInheritStateBentitySpec" xml:space="preserve">
+    <value>角色继承状态</value>
+  </data>
   <data name="Type_Ea_Authorization_RoleInheritCalculatingAction" xml:space="preserve">
     <value>角色继承重算</value>
   </data>
@@ -3157,6 +3217,45 @@
   </data>
   <data name="Type_Ea_Authorization_UserRoleTransference" xml:space="preserve">
     <value>用户角色关系</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleExpansion" xml:space="preserve">
+    <value>膨胀表</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_EntityNameEmpty" xml:space="preserve">
+    <value>膨胀表实体名不能为空。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_SameAsUserRole" xml:space="preserve">
+    <value>膨胀目标实体不能与用户角色实体“{0}”相同。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_DuplicateEntityName" xml:space="preserve">
+    <value>膨胀目标实体“{0}”被重复配置，同一用户角色规格下每张膨胀表只能配置一次。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_NotFound" xml:space="preserve">
+    <value>找不到膨胀目标实体“{0}”。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_MustBeNoId" xml:space="preserve">
+    <value>膨胀目标实体“{0}”必须是无主键实体。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_UserRoleFieldMissing" xml:space="preserve">
+    <value>用户角色规格缺少用户字段或角色字段，无法校验膨胀目标。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_FieldMissing" xml:space="preserve">
+    <value>膨胀目标实体“{0}”缺少{1}字段“{2}”。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_FieldTypeMismatch" xml:space="preserve">
+    <value>膨胀目标实体“{0}”的{1}字段“{2}”类型与用户角色表不一致。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinNotConfigured" xml:space="preserve">
+    <value>膨胀目标实体“{0}”未配置膨胀关系。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinParseFailed" xml:space="preserve">
+    <value>膨胀目标实体“{0}”的膨胀关系无法解析。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEmpty" xml:space="preserve">
+    <value>膨胀目标实体“{0}”的膨胀关系不能为空。</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEndNotRole" xml:space="preserve">
+    <value>膨胀目标实体“{0}”的膨胀关系终点必须是角色实体。</value>
   </data>
   <data name="Type_Ea_Authorization_UserRoleUserAddTrigger" xml:space="preserve">
     <value>用户角色来源新增触发器</value>
@@ -3276,16 +3375,16 @@
     <value>保存修改数据命令</value>
   </data>
   <data name="Type_Ea_Data_Computing_BentityComputing" xml:space="preserve">
-    <value>表间计算</value>
+    <value>表间联动</value>
   </data>
   <data name="Type_Ea_Data_Computing_Dependent_DependentComputing" xml:space="preserve">
-    <value>依存计算</value>
+    <value>依存联动</value>
   </data>
   <data name="Type_Ea_Data_Computing_Dependent_DependentTarget" xml:space="preserve">
     <value>依存目标模型</value>
   </data>
   <data name="Type_Ea_Data_Computing_Extreme_ExtremumComputing" xml:space="preserve">
-    <value>极值计算</value>
+    <value>极值联动</value>
   </data>
   <data name="Type_Ea_Data_Computing_Extreme_ExtremumItem" xml:space="preserve">
     <value>极值项</value>
@@ -3297,16 +3396,16 @@
     <value>极值目标模型</value>
   </data>
   <data name="Type_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing" xml:space="preserve">
-    <value>特征采集计算</value>
+    <value>特征采集联动</value>
   </data>
   <data name="Type_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint" xml:space="preserve">
     <value>特征采集点</value>
   </data>
   <data name="Type_Ea_Data_Computing_IBentityComputingService" xml:space="preserve">
-    <value>表间计算服务</value>
+    <value>表间联动服务</value>
   </data>
   <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetComputing" xml:space="preserve">
-    <value>数值偏移计算</value>
+    <value>数值偏移联动</value>
   </data>
   <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetItem" xml:space="preserve">
     <value>数值偏移项</value>
@@ -3318,7 +3417,7 @@
     <value>数值偏移目标模型</value>
   </data>
   <data name="Type_Ea_Data_Computing_SingleValue_SingleValueComputing" xml:space="preserve">
-    <value>单值计算</value>
+    <value>单值联动</value>
   </data>
   <data name="Type_Ea_Data_CreateTimeBfield" xml:space="preserve">
     <value>创建时间</value>
@@ -3430,6 +3529,9 @@
   </data>
   <data name="Type_Ea_Data_Expressive_Patterned_FieldBfieldIsNullExpressionPattern" xml:space="preserve">
     <value>是否空引用</value>
+  </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_FileListBfieldExpressionPattern" xml:space="preserve">
+    <value>(不)等于/大小于</value>
   </data>
   <data name="Type_Ea_Data_Expressive_Patterned_Int32BfieldExpressionPattern" xml:space="preserve">
     <value>(不)等于/大小于</value>
@@ -4050,7 +4152,7 @@
     <value>特殊文本片段</value>
   </data>
   <data name="Type_Ea_Data_Expressive_Patterned_EnumBfieldExpressionPattern" xml:space="preserve">
-    <value>等于/不等于</value>
+    <value>等于/不等于/包含</value>
   </data>
   <data name="Type_Ea_Deployment_ApplicationSpecification" xml:space="preserve">
     <value>应用配置</value>
@@ -4237,8 +4339,17 @@
   <data name="Property_Ea_Data_Bfield_EditingDynamicCondition_Schema" xml:space="preserve">
     <value>可编辑性动态条件：编辑界面随数据变化动态估值，决定该字段能否编辑。</value>
   </data>
-  <data name="Property_Ea_Data_Bfield_EnableRight_Schema" xml:space="preserve">
-    <value>省略即 false；为 true 时该字段可单独授权，否则随模块权限。</value>
+  <data name="Property_Ea_Data_Bfield_RightMode_Schema" xml:space="preserve">
+    <value>字段授权模式：无（不限制）、独立授权（按角色单独勾选读、新增、修改）、条件授权（按查询、新增、修改三个静态条件判断）。</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_QueryRightCondition_Schema" xml:space="preserve">
+    <value>条件授权下控制字段能否被查询（列表、详情、引用弹窗）；为空表示允许，可使用 CheckPurviewPoint 等表达式。</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_AddRightCondition_Schema" xml:space="preserve">
+    <value>条件授权下控制字段在新增时能否编辑；为空表示允许，可使用 CheckPurviewPoint 等表达式。</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_ModifyRightCondition_Schema" xml:space="preserve">
+    <value>条件授权下控制字段在修改时能否编辑；为空表示允许，可使用 CheckPurviewPoint 等表达式。</value>
   </data>
   <data name="Property_Ea_Data_Bfield_IsEmptiable_Schema" xml:space="preserve">
     <value>省略即 false；为 false 时该字段必填。</value>
@@ -4271,10 +4382,10 @@
     <value>省略即 false；为 true 时该字段是冗余字段，值随来源字段变化。</value>
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_RedundantSiciteBfieldName_Schema" xml:space="preserve">
-    <value>冗余关联字段名：冗余数据所在的关联字段，指向冗余目标表。</value>
+    <value>冗余关联字段名：冗余数据所在的关联字段（引用单表或字典关联字段），指向冗余目标表。</value>
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_BfieldNameOfRedundantSource_Schema" xml:space="preserve">
-    <value>冗余来源字段名：该冗余字段的值取自来源表的这个字段。</value>
+    <value>冗余来源字段名：该冗余字段的值取自来源表（引用单表或字典关联的目标表）的该字段。</value>
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_SameAsParentBfieldName_Schema" xml:space="preserve">
     <value>与主表同步字段名：主表上参与同步的同名字段。</value>
@@ -4287,6 +4398,9 @@
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_UniqueMessage_Schema" xml:space="preserve">
     <value>唯一约束消息文字：唯一性校验失败时提示用户的文字，与实体字段上的唯一配置配合。</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_ValidationCondition_Schema" xml:space="preserve">
+    <value>验证条件：为真时字段值才有效，同时决定编辑时可选的枚举项。</value>
   </data>
   <data name="Property_Ea_Data_AbstractNumericBfield_LowerLimit_Schema" xml:space="preserve">
     <value>下限值表达式：字段取值的下界，运行时估值。</value>
@@ -4833,5 +4947,47 @@
   </data>
   <data name="Property_Ea_Confluences_Conversions_ExpressionToBfield_Expression" xml:space="preserve">
     <value>表达式</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActSequenceStage_BeforeMain" xml:space="preserve">
+    <value>主动作前</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActSequenceStage_Main" xml:space="preserve">
+    <value>主动作</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActSequenceStage_AfterMain" xml:space="preserve">
+    <value>主动作后</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNumericBfield_RangeValidationAlertMessage" xml:space="preserve">
+    <value>范围验证提示信息</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractDateBfield_RangeValidationAlertMessage" xml:space="preserve">
+    <value>范围验证提示信息</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractDateTimeBfield_RangeValidationAlertMessage" xml:space="preserve">
+    <value>范围验证提示信息</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_InApproval" xml:space="preserve">
+    <value>审批中</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Returned" xml:space="preserve">
+    <value>已退回</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Rejected" xml:space="preserve">
+    <value>已否决</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Withdrawn" xml:space="preserve">
+    <value>已撤销</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Approved" xml:space="preserve">
+    <value>已批准</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Invalidated" xml:space="preserve">
+    <value>已作废</value>
+  </data>
+  <data name="Type_Ea_Data_DataRecordStatus" xml:space="preserve">
+    <value>数据记录状态</value>
   </data>
 </root>

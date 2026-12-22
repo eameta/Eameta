@@ -168,8 +168,10 @@ namespace Ea.Authorization
         /// </summary>
         private sealed class Cache
         {
+            // 多实例部署的兜底：缓存最多保留 30 秒；正式多实例可升级为授权版本号/失效广播。
+            private static readonly TimeSpan Ttl = TimeSpan.FromSeconds(30);
             private readonly InquireHandler handler;
-            private readonly Dictionary<DataKey, UserRoles> dictionary = new Dictionary<DataKey, UserRoles>();
+            private readonly Dictionary<DataKey, CacheEntry> dictionary = new Dictionary<DataKey, CacheEntry>();
             private readonly ReaderWriterLock locker = new ReaderWriterLock();
 
             /// <summary>
@@ -211,9 +213,9 @@ namespace Ea.Authorization
                 locker.AcquireReaderLock(Timeout.Infinite);
                 try
                 {
-                    if (dictionary.TryGetValue(dataKey, out results))
+                    if (dictionary.TryGetValue(dataKey, out CacheEntry cached) && !IsExpired(cached.LoadedAt))
                     {
-                        return results;
+                        return cached.Roles;
                     }
                 }
                 finally
@@ -224,19 +226,43 @@ namespace Ea.Authorization
                 locker.AcquireWriterLock(Timeout.Infinite);
                 try
                 {
-                    if (dictionary.ContainsKey(dataKey))
+                    if (dictionary.TryGetValue(dataKey, out CacheEntry existing))
                     {
-                        return dictionary[dataKey];
+                        if (!IsExpired(existing.LoadedAt))
+                        {
+                            return existing.Roles;
+                        }
+                        dictionary.Remove(dataKey);
                     }
 
                     results = handler(runningContext, dataKey);
-                    dictionary.Add(dataKey, results);
+                    dictionary.Add(dataKey, new CacheEntry { Roles = results, LoadedAt = DateTimeOffset.UtcNow });
                     return results;
                 }
                 finally
                 {
                     locker.ReleaseWriterLock();
                 }
+            }
+
+            /// <summary>
+            /// 缓存项是否已过期
+            /// </summary>
+            /// <param name="loadedAt"></param>
+            /// <returns></returns>
+            private static bool IsExpired(DateTimeOffset loadedAt)
+            {
+                return DateTimeOffset.UtcNow - loadedAt >= Ttl;
+            }
+
+            /// <summary>
+            /// 缓存项
+            /// </summary>
+            private sealed class CacheEntry
+            {
+                public UserRoles Roles { get; set; }
+
+                public DateTimeOffset LoadedAt { get; set; }
             }
         }
 

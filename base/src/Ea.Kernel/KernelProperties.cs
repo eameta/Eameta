@@ -134,19 +134,30 @@ namespace Ea
         /// <param name="current"></param>
         private void ClearEach(DateTimeOffset current)
         {
-            foreach(string directoryName in Directory.GetDirectories(Path.Combine(runDirectory, "each")))
+            foreach(string directoryPath in Directory.GetDirectories(eachDirectoryRoot))
             {
-                int index = directoryName.LastIndexOf('#');
+                // 目录名格式为 yyyyMMdd.HHmmss.Ticks（兼容历史 # 分隔格式）
+                string directoryName = Path.GetFileName(directoryPath);
+                int index = Math.Max(directoryName.LastIndexOf('#'), directoryName.LastIndexOf('.'));
                 if (index < 0)
                 {
                     continue;
                 }
 
-                long ticks = long.Parse(directoryName.Substring(index + 1));
+                if (!long.TryParse(directoryName.Substring(index + 1), out long ticks))
+                {
+                    continue;
+                }
+
+                if (ticks < DateTime.MinValue.Ticks || ticks > DateTime.MaxValue.Ticks)
+                {
+                    continue;
+                }
+
                 DateTime dateTime = new DateTime(ticks);
                 if (dateTime.AddHours(1) < current)
                 {
-                    DeleteIgnoreIoException(directoryName);
+                    DeleteIgnoreIoException(directoryPath);
                 }
             }
         }
@@ -645,18 +656,31 @@ namespace Ea
                 Logger.InfoFormat("Deleting Directory: {0}", directoryPath);
                 Directory.Delete(directoryPath, true);
                 Logger.InfoFormat("Deleted Directory: {0}", directoryPath);
+                // 目录已成功删除，移除之前可能残留的删除失败登记标记
+                ClearDeleteDirectoryLog(directoryPath);
             }
-            catch(IOException)
+            catch(DirectoryNotFoundException)
             {
+                // 目录已经不存在，视为清理成功
+                Logger.InfoFormat("Deleted Directory (Already Not Exists): {0}", directoryPath);
+                ClearDeleteDirectoryLog(directoryPath);
+            }
+            catch(UnauthorizedAccessException ex)
+            {
+                // 权限不足，记录警告并登记废弃目录，等待后续重试
+                Logger.Warn(string.Format("Fail To Delete Directory (Unauthorized): {0}", directoryPath), ex);
                 LogDeleteDirectory(directoryPath);
             }
-            catch(UnauthorizedAccessException)
+            catch(IOException ex)
             {
+                // 目录被占用或只读，记录警告并登记废弃目录，等待后续重试
+                Logger.Warn(string.Format("Fail To Delete Directory: {0}", directoryPath), ex);
                 LogDeleteDirectory(directoryPath);
             }
             catch(Exception ex)
             {
-                Logger.Error(string.Format("Fail To Delete Directory: {0}", directoryPath), ex);
+                // 清理目录失败不算严重错误，记录警告并登记废弃目录，等待后续重试
+                Logger.Warn(string.Format("Fail To Delete Directory: {0}", directoryPath), ex);
                 LogDeleteDirectory(directoryPath);
             }
         }
@@ -669,6 +693,12 @@ namespace Ea
         {
             try
             {
+                if (!Directory.Exists(directoryPath))
+                {
+                    // 目录已经不存在，无需登记
+                    return;
+                }
+
                 DirectoryInfo directoryInfo = new DirectoryInfo(directoryPath);
                 DirectoryInfo parentInfo = directoryInfo.Parent;
                 if (parentInfo == null)
@@ -682,7 +712,51 @@ namespace Ea
             }
             catch(Exception ex)
             {
-                Logger.Error(string.Format("Fail To Log Delete Failure Directory: {0}", directoryPath), ex);
+                Logger.Warn(string.Format("Fail To Log Delete Failure Directory: {0}", directoryPath), ex);
+            }
+        }
+
+        /// <summary>
+        /// 清除删除失败目录的登记标记
+        /// </summary>
+        /// <param name="directoryPath"></param>
+        private static void ClearDeleteDirectoryLog(string directoryPath)
+        {
+            try
+            {
+                DirectoryInfo directoryInfo = new DirectoryInfo(directoryPath);
+                DirectoryInfo parentInfo = directoryInfo.Parent;
+                if (parentInfo == null)
+                {
+                    return;
+                }
+
+                string fileName = string.Concat(FAIL_DELETE_DIRECTORY_LOG_PREFIX, directoryInfo.Name);
+                string filePath = Path.Combine(parentInfo.FullName, fileName);
+                if (File.Exists(filePath))
+                {
+                    File.Delete(filePath);
+                }
+            }
+            catch(Exception ex)
+            {
+                Logger.Warn(string.Format("Fail To Clear Delete Failure Directory Log: {0}", directoryPath), ex);
+            }
+        }
+
+        /// <summary>
+        /// 移除废弃目录的登记标记
+        /// </summary>
+        /// <param name="filePath"></param>
+        private static void RemoveFailureLog(string filePath)
+        {
+            try
+            {
+                File.Delete(filePath);
+            }
+            catch(Exception ex)
+            {
+                Logger.Warn(string.Format("Fail To Remove Failure Log: {0}", filePath), ex);
             }
         }
 
@@ -704,15 +778,29 @@ namespace Ea
                 string directoryPath = Path.Combine(rootPath, fileName.Substring(FAIL_DELETE_DIRECTORY_LOG_PREFIX.Length));
                 try
                 {
+                    if (!Directory.Exists(directoryPath))
+                    {
+                        // 目录已经不存在（可能已被其它清理流程删除），移除登记标记即可
+                        RemoveFailureLog(filePath);
+                        Logger.InfoFormat("Redeleted Directory (Already Not Exists): {0}", directoryPath);
+                        continue;
+                    }
+
                     Logger.InfoFormat("Redeleting Directory: {0}", directoryPath);
                     Directory.Delete(directoryPath, true);
-                    File.Delete(filePath);
+                    RemoveFailureLog(filePath);
                     Logger.InfoFormat("Redeleted Directory: {0}", directoryPath);
+                }
+                catch(DirectoryNotFoundException)
+                {
+                    // 并发清理时目录可能已经被其它流程删除，移除登记标记即可
+                    RemoveFailureLog(filePath);
+                    Logger.InfoFormat("Redeleted Directory (Already Not Exists): {0}", directoryPath);
                 }
                 catch(Exception ex)
                 {
-                    // 忽略任何错误
-                    Logger.Error(String.Format("Fail To Redelete Directory : {0}", directoryPath), ex);
+                    // 废弃目录清理失败不算严重错误，仅记录警告并保留登记标记，等待下次重试
+                    Logger.Warn(String.Format("Fail To Redelete Directory : {0}", directoryPath), ex);
                 }
             }
         }

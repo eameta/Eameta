@@ -243,6 +243,52 @@ namespace Ea.Authorization
         #region 初始化
 
         /// <summary>
+        /// 保存前校验排它关系：排它项必须有排它容器上级，排它容器的下级必须全部是排它项。
+        /// </summary>
+        /// <param name="runningContext"></param>
+        protected override void OnSetting(IRunningContext runningContext)
+        {
+            base.OnSetting(runningContext);
+
+            IPurviewPointService service = runningContext.Service<IPurviewPointService>();
+            PurviewPoint parent = Parent;
+            if (parent == null && !ParentId.IsEmpty)
+            {
+                service.TryGet(ParentId, out parent);
+            }
+
+            if (IsExclusive && (parent == null || !parent.IsExclusiveContainer))
+            {
+                throw new ValidatingException("排它项的上级必须是排它容器。");
+            }
+
+            if (parent != null && parent.IsExclusiveContainer && !IsExclusive)
+            {
+                throw new ValidatingException("排它容器的下级必须是排它项。");
+            }
+
+            foreach (PurviewPoint child in service.Points)
+            {
+                if (child.Id == Id || child.ParentId != Id)
+                {
+                    continue;
+                }
+
+                if (IsExclusiveContainer && !child.IsExclusive)
+                {
+                    throw new ValidatingException(
+                        String.Format("排它容器的下级“{0}”必须是排它项。", child.GetDesigningDisplayName(runningContext)));
+                }
+
+                if (!IsExclusiveContainer && child.IsExclusive)
+                {
+                    throw new ValidatingException(
+                        String.Format("排它项“{0}”的上级必须是排它容器。", child.GetDesigningDisplayName(runningContext)));
+                }
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>

@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Ea.Authentication;
 using Ea.Data;
 using Ea.Data.Expressive;
@@ -80,7 +81,10 @@ namespace Ea.Authorization
             // 系统角色-表类角色
             InsertSystemRoleUsers(dao, userRoleSpec, srao.GetDataKey(entity.Sn), entity, userKey);
 
+            new UserRoleExpansionCalculator().Calculate(runningContext, userKey);
+
             runningContext.Service<IUserRoleService>().ReleaseCache(userKey);
+            runningContext.TranscationEnd(new ReleaseUserRoleCacheCommand(new[] { userKey }));
         }
 
         #endregion
@@ -158,7 +162,10 @@ namespace Ea.Authorization
                 InsertSystemRoleUsers(dao, userRoleSpec, srao.GetDataKey(entity.Sn), entity, DataKey.Empty);
 
                 runningContext.Service<IUserRoleService>().ReleaseCache();
+                runningContext.TranscationEnd(new ReleaseUserRoleCacheCommand());
             }
+
+            new UserRoleExpansionCalculator().Calculate(runningContext);
         }
 
         #endregion
@@ -183,7 +190,9 @@ namespace Ea.Authorization
             runningContext.Actuator<IDao>().CreateCriteria(userRoleSpec.EntityName)
                 .Add(userRoleSpec.UserBfield.EntityBicite.BuildEq(userKey))
                 .Delete();
+            new UserRoleExpansionCalculator().ReleaseByUser(runningContext, userKey);
             runningContext.Service<IUserRoleService>().ReleaseCache(userKey);
+            runningContext.TranscationEnd(new ReleaseUserRoleCacheCommand(new[] { userKey }));
         }
 
         #endregion
@@ -214,6 +223,7 @@ namespace Ea.Authorization
                 return;
             }
 
+            List<DataKey> affectedUsers = new List<DataKey>();
             foreach(Edata userKeyData in userKeys)
             {
                 DataKey userKey = userKeyData.GetDataKey(userRoleSpec.UserBfield.EntityBicite);
@@ -221,7 +231,115 @@ namespace Ea.Authorization
                     .Add(userRoleSpec.UserBfield.EntityBicite.BuildEq(userKey))
                     .Delete();
                 runningContext.Service<IUserRoleService>().ReleaseCache(userKey);
+                affectedUsers.Add(userKey);
             }
+
+            new UserRoleExpansionCalculator().ReleaseByUsers(runningContext, affectedUsers);
+            runningContext.TranscationEnd(new ReleaseUserRoleCacheCommand(affectedUsers));
+        }
+
+        #endregion
+
+        #region 按角色集合重置用户角色关系
+
+        /// <summary>
+        /// 统计拥有指定角色的用户数（用户角色表已展开，直接反查即可）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="roleKeys"></param>
+        /// <returns></returns>
+        public int CountUsersByRoles(IRunningContext runningContext, IEnumerable<DataKey> roleKeys)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+
+            UserRoleBentitySpec userRoleSpec = runningContext.Service<IBentitySpecService>().GetValid<UserRoleBentitySpec>();
+            List<DataKey> keys = NormalizeRoleKeys(roleKeys);
+            if (keys.Count == 0)
+            {
+                return 0;
+            }
+
+            List<Edata> userKeys = CreateRoleCriteria(runningContext, userRoleSpec, keys)
+                .AddSelect(userRoleSpec.UserBfield.EntityBicite.LocalIdField.ToExpression())
+                .AddSelect(userRoleSpec.UserBfield.EntityBicite.LocalTargetField.ToExpression())
+                .Distinct()
+                .List();
+            return userKeys.Count;
+        }
+
+        /// <summary>
+        /// 按角色集合重置用户角色关系：只删除拥有这些角色的用户，并清其缓存
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="roleKeys"></param>
+        public void ReleaseByRoles(IRunningContext runningContext, IEnumerable<DataKey> roleKeys)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+
+            UserRoleBentitySpec userRoleSpec = runningContext.Service<IBentitySpecService>().GetValid<UserRoleBentitySpec>();
+            List<DataKey> keys = NormalizeRoleKeys(roleKeys);
+            if (keys.Count == 0)
+            {
+                return;
+            }
+
+            List<Edata> userKeys = CreateRoleCriteria(runningContext, userRoleSpec, keys)
+                .AddSelect(userRoleSpec.UserBfield.EntityBicite.LocalIdField.ToExpression())
+                .AddSelect(userRoleSpec.UserBfield.EntityBicite.LocalTargetField.ToExpression())
+                .Distinct()
+                .List();
+            if (userKeys.Count == 0)
+            {
+                return;
+            }
+
+            List<DataKey> affectedUsers = new List<DataKey>();
+            foreach (Edata userKeyData in userKeys)
+            {
+                DataKey userKey = userKeyData.GetDataKey(userRoleSpec.UserBfield.EntityBicite);
+                runningContext.Actuator<IDao>().CreateCriteria(userRoleSpec.EntityName)
+                    .Add(userRoleSpec.UserBfield.EntityBicite.BuildEq(userKey))
+                    .Delete();
+                runningContext.Service<IUserRoleService>().ReleaseCache(userKey);
+                affectedUsers.Add(userKey);
+            }
+
+            new UserRoleExpansionCalculator().ReleaseByUsers(runningContext, affectedUsers);
+            runningContext.TranscationEnd(new ReleaseUserRoleCacheCommand(affectedUsers));
+        }
+
+        /// <summary>
+        /// 规范化角色集合：去空、去重
+        /// </summary>
+        /// <param name="roleKeys"></param>
+        /// <returns></returns>
+        private static List<DataKey> NormalizeRoleKeys(IEnumerable<DataKey> roleKeys)
+        {
+            return roleKeys?
+                .Where(item => !item.IsEmpty)
+                .Distinct()
+                .ToList() ?? new List<DataKey>();
+        }
+
+        /// <summary>
+        /// 构造“角色属于指定集合”的查询条件
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="userRoleSpec"></param>
+        /// <param name="roleKeys"></param>
+        /// <returns></returns>
+        private static ICriteria CreateRoleCriteria(IRunningContext runningContext, UserRoleBentitySpec userRoleSpec, IReadOnlyList<DataKey> roleKeys)
+        {
+            ICriteria criteria = runningContext.Actuator<IDao>().CreateCriteria(userRoleSpec.EntityName);
+            if (roleKeys.Count == 1)
+            {
+                criteria.Add(userRoleSpec.RoleBfield.EntityBicite.BuildEq(roleKeys[0]));
+            }
+            else
+            {
+                criteria.Add(Expression.Or(roleKeys.Select(item => userRoleSpec.RoleBfield.EntityBicite.BuildEq(item))));
+            }
+            return criteria;
         }
 
         #endregion
@@ -237,7 +355,9 @@ namespace Ea.Authorization
             UserRoleBentitySpec userRoleSpec = runningContext.Service<IBentitySpecService>().GetValid<UserRoleBentitySpec>();
 
             runningContext.Actuator<IDao>().ClearUp(userRoleSpec.EntityName);
+            new UserRoleExpansionCalculator().ReleaseAll(runningContext);
             runningContext.Service<IUserRoleService>().ReleaseCache();
+            runningContext.TranscationEnd(new ReleaseUserRoleCacheCommand());
         }
 
         #endregion

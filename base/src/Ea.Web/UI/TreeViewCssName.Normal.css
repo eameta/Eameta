@@ -19,7 +19,7 @@
     padding: 0;
 }
 .$ .trc:hover {
-    background-color: #f4f4f4;
+    background-color: var(--ea-surface-subtle);
 }
 .$ .trc input[type="checkbox"] {
     margin: 0px;

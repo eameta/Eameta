@@ -66,7 +66,7 @@ sealed class SysTaskJobExecutor : IPollingJobExecutor
                     // 加更新锁 且 跳过已锁定记录
                     .SetLockOptions(new LockOptions(LockType.Update, LockConflictSolution.Skip))
                     // 限定为两类：新建、失败重试
-                    .Add(VariableExpression.In(taskBentitySpec.StatusBfield.EntityFieldName, (int)SysTaskStatus.Created, (int)SysTaskStatus.FailedRetrying))
+                    .Add(VariableExpression.In(taskBentitySpec.StatusBfield.EntityFieldName, (int)SysTaskStatus.Created, (int)SysTaskStatus.Scheduled, (int)SysTaskStatus.FailedRetrying))
                     // 细化限制：新建 或 当前已到下次可执行时间
                     .Add(Expression.Or(
                         VariableExpression.Eq(taskBentitySpec.StatusBfield.EntityFieldName, (int)SysTaskStatus.Created),
@@ -118,10 +118,41 @@ sealed class SysTaskJobExecutor : IPollingJobExecutor
         {
             using (IRunningContext runningContext = Kernel.CreateRunningContext())
             {
-                SysTaskExecutor taskExecutor = new SysTaskExecutor(runningContext);
                 Comb taskId = row.Get<Comb>(tasks.Define.GetField(0).Name);
-                await taskExecutor.ExecuteAsync(runningContext, taskId, true);
+                Ea.Logging.LogContext.Current.UserKey = $"Job:{taskId}";
+                SysTaskExecutor taskExecutor = new SysTaskExecutor(runningContext);
+                try
+                {
+                    await taskExecutor.ExecuteAsync(runningContext, taskId, true);
+                    WriteJobAudit(taskId, Ea.Logging.AuditResult.Success, null);
+                }
+                catch (Exception ex)
+                {
+                    WriteJobAudit(taskId, Ea.Logging.AuditResult.Failure, ex);
+                    throw;
+                }
             }
+        }
+    }
+
+    /// <summary>
+    /// 写系统任务执行审核日志
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <param name="result"></param>
+    /// <param name="error"></param>
+    private static void WriteJobAudit(Comb taskId, Ea.Logging.AuditResult result, Exception error)
+    {
+        try
+        {
+            string detail = $"TaskId={taskId}" + (error == null ? String.Empty : $"; Error={error.Message}");
+            Ea.Log.GetLogger(typeof(SysTaskJobExecutor)).Audit(Ea.Logging.AuditEntry.ForEvent(
+                Ea.Logging.AuditCategory.Other, Ea.Logging.AuditAction.Other, result,
+                Ea.Logging.AuditClient.Job, $"Job:{taskId}", 0, detail, "Job", taskId.ToString()));
+        }
+        catch
+        {
+            // 审核日志写入失败不影响任务执行
         }
     }
 

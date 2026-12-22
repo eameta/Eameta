@@ -62,7 +62,7 @@ namespace Ea.Authorization
         /// <param name="dao"></param>
         /// <param name="reachability"></param>
         /// <param name="rii"></param>
-        private void AddTo(IDao dao, Reachability<DataKey> reachability, RoleInheritItem rii)
+        internal static void AddTo(IDao dao, Reachability<DataKey> reachability, RoleInheritItem rii)
         {
             ICriteria criteria = dao.CreateCriteria(rii.EntityName);
             AddCiteSelects(criteria, rii.Entity, rii.FromJoinSequence);

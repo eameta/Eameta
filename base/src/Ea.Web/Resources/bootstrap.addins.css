@@ -51,7 +51,7 @@ div[ea-root]:has(main.height-100), main.height-100, main.height-100 form {
 }
 
 a.disabled {
-    color: #999;
+    color: var(--ea-text-subtle);
 }
 
 /* 标签面板，提供间隔 */
@@ -62,13 +62,13 @@ a.disabled {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 7" width="7" height="7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><path d="M3 1 L0 1 0 7 7 7 7 5 M4 0 L7 0 7 3 M7 0 L2 5"></path></svg>
 */
 a {
-    color: #1182FB;
+    color: var(--ea-link);
     text-decoration: none;
 }
 a:hover {
     text-decoration: underline;
 }
-/* 显示外链标记 */
+/* 显示外链标记（SVG 以 data URI 内嵌，颜色为固定灰，无法引用 CSS 变量） */
 .a-blank::after, .a-mdi::after, .a-modal::after {
     content: "";
     padding: 0 9px 0 0;
@@ -87,14 +87,14 @@ a:hover {
 }
 
 
-/* 选区样式 */
+/* 选区样式：固定品牌红，深浅主题下都保持可见 */
 ::-moz-selection {
-    background: #FF5252;
-    color: #fff;
+    background: var(--ea-selection-bg);
+    color: var(--bs-white);
 }
 ::selection {
-    background: #FF5252;
-    color: #fff;
+    background: var(--ea-selection-bg);
+    color: var(--bs-white);
 }
 
 /* 轻提示 */
@@ -113,30 +113,109 @@ a:hover {
 }
 
 /* 风格 */
+/*
+    平台样式变量
+
+    约定：
+    - 自有样式（bootstrap.addins*.css、内嵌枚举样式 *.css）不再直接书写 #hex / rgb() / rgba()；
+      优先使用 bootstrap 的语义变量（--bs-body-bg、--bs-border-color 等）。
+    - bootstrap 没有覆盖的平台专有颜色，统一在本段定义 --ea-* 变量后再引用。
+    - 禁止用 --bs-light / --bs-gray-100..900 作为需要随主题翻转的背景或文字：
+      这些色阶在深色主题下保持不变，会把浅色底/深色字带进 dark 界面。
+    - --bs-primary 继续沿用平台品牌覆盖（light #409eff / dark #66b1ff），
+      dark 下与 --bs-light 等固定色阶无关。
+    - 深色主题只需在下方 [data-bs-theme=dark] 覆盖本段中无法自动跟随的变量。
+*/
 :root {
     --bs-blue: #409eff;
     --bs-primary: #409eff;
+    /* 与品牌主色同步，供 rgba(var(--bs-primary-rgb), a) 使用 */
+    --bs-primary-rgb: 64, 158, 255;
     --bs-body-color: #5e6d82;
+    /* ---------- 文字层级 ---------- */
+    --ea-text: var(--bs-body-color);
+    --ea-text-strong: var(--bs-emphasis-color);
+    --ea-text-secondary: var(--bs-secondary-color);
+    --ea-text-subtle: var(--bs-tertiary-color);
+    /* ---------- 表面层级 ---------- */
+    --ea-surface: var(--bs-body-bg);
+    --ea-surface-subtle: var(--bs-tertiary-bg);
+    --ea-surface-muted: var(--bs-secondary-bg);
+    --ea-surface-hover: var(--bs-tertiary-bg);
+    /* ---------- 边框 / 阴影 / 焦点 ---------- */
+    --ea-border: var(--bs-border-color);
+    --ea-border-strong: var(--bs-border-color);
+    --ea-border-translucent: var(--bs-border-color-translucent);
+    --ea-shadow-color: rgba(0, 0, 0, 0.125);
+    --ea-shadow-sm: 0 0.125rem 0.25rem var(--ea-shadow-color);
+    --ea-shadow: 0 0.5rem 1rem var(--ea-shadow-color);
+    --ea-focus-ring: var(--bs-focus-ring-color);
+    /* ---------- 平台专有语义 ---------- */
+    /* 链接：平台品牌蓝 */
+    --ea-link: #1182FB;
+    /* 文本选区：品牌红，深浅主题下均保持可见 */
+    --ea-selection-bg: #FF5252;
+    /* 高亮/聚焦：浅黄底与描边，深色主题覆盖为低饱和深黄 */
+    --ea-highlight-bg: #ffffcc;
+    --ea-highlight-border: #ffcc66;
+    --ea-highlight-surface: #f8f8f4;
+    --ea-input-focus-bg: #ffffe0;
+    /* 只读控件底色：浅色用淡绿提示不可编辑，深色用深绿灰 */
+    --ea-readonly-bg: #f3fff9;
+    /* 角标底色：固定品牌红，深浅主题下均保持可见 */
+    --ea-subscript-bg: #FB5050;
+    /* 表脚/汇总行底色：浅色淡绿，深色深绿灰 */
+    --ea-table-foot-bg: #f7fbf9;
+    /* 条件编辑树节点：正常/满足/警告三态，深色下用低饱和深色 */
+    --ea-condition-normal-bg: #99ccff;
+    --ea-condition-normal-border: #99ccff;
+    --ea-condition-success-bg: #ccff99;
+    --ea-condition-success-border: #ccff99;
+    --ea-condition-warning-bg: #ff99cc;
+    --ea-condition-warning-border: #ff99cc;
+    /* 设计器外壳与蒙版：固定工具色，不随主题切换 */
+    --ea-designer-shell-bg: #2c2c2c;
+    --ea-designer-shell-text: #ffffff;
+    --ea-designer-shell-text-muted: #cccccc;
+    --ea-designer-shell-accent: #ffffcc;
+    --ea-designer-panel-bg: #d6d6d6;
+    --ea-designer-panel-header-bg: #dddddd;
+    --ea-designer-border: #aaaaaa;
+    --ea-designer-selection-bg: #0000ff;
+    --ea-designer-mask-normal: #ff0000;
+    --ea-designer-mask-target: #008800;
+    --ea-designer-mask-demo: #ff6600;
+    /* 设计器内固定文字阴影，不随主题切换 */
+    --ea-designer-shadow-color: rgba(0, 0, 0, 0.25);
+    /* 局部/整页加载遮罩，深色主题改为深底半透明 */
+    --ea-overlay-bg: rgba(250, 250, 250, 0.5);
+    --ea-overlay-bg-strong: rgba(240, 240, 240, 0.6);
+    /* 工具栏与固定浅色浮层背景 */
+    --ea-toolbar-bg: var(--bs-body-bg);
+    /* 大屏仪表盘固定深色背景，不随主题切换 */
+    --ea-dashboard-bg: #0A192F;
     /* 顶栏高度 */
     --ea-topbar-height: 3rem;
-    /* 顶栏背景色 */
-    --ea-topbar-bgcolor: #409eff;
+    /* 顶栏背景色：浅色用品牌主色，深色用深蓝灰（见 dark 段） */
+    --ea-topbar-bgcolor: var(--bs-primary);
     /* 左菜单栏宽度 */
     --ea-leftmenu-width: 15rem;
     /* 左菜单栏宽度（收缩时） */
     --ea-leftmenu-width-collapsed: 3rem;
-    /* 左菜单栏背景色 */
-    --ea-leftmenu-bgcolor: #fff;
-    /* 多窗口标签背景色 */
-    --ea-mditabs-bgcolor: #e9ecef;
-    /* 多窗口标签Home标签颜色(高亮) */
-    --ea-mditabs-home-color-active: #409eff;
+    /* 左菜单栏背景色：浅色用页面底色，深色用深灰（见 dark 段） */
+    --ea-leftmenu-bgcolor: var(--bs-body-bg);
+    /* 多窗口标签背景色：浅色用次级背景，深色用稍浅的深灰（见 dark 段） */
+    --ea-mditabs-bgcolor: var(--bs-secondary-bg);
+    /* 多窗口标签Home标签颜色(高亮)：跟随品牌主色，深色自动切到浅蓝 */
+    --ea-mditabs-home-color-active: var(--bs-primary);
 }
 
 [data-bs-theme=dark] {
     /* 主色 / 蓝色 */
     --bs-blue: #66b1ff;
     --bs-primary: #66b1ff;
+    /* 深色品牌主色对应的 RGB 分量 */
+    --bs-primary-rgb: 102, 177, 255;
     /* 正文文字颜色：暗色下用浅灰，保证可读性 */
     --bs-body-color: #cfd3dc;
     /* 顶栏背景色：深蓝灰，保留品牌感 */
@@ -145,6 +224,29 @@ a:hover {
     --ea-leftmenu-bgcolor: #1f1f1f;
     /* 多窗口标签背景色：稍浅一点的深灰 */
     --ea-mditabs-bgcolor: #2b2b2b;
-    /* 多窗口标签 Home 标签高亮色 */
-    --ea-mditabs-home-color-active: #66b1ff;
+    /* 多窗口标签 Home 标签颜色跟随 dark 段的 --bs-primary，无需单独覆盖 */
+    /* ---------- 深色覆盖：仅覆盖无法由 --bs-* 自动跟随的固定色 ---------- */
+    /* 阴影在深色背景上需要更高不透明度才可见 */
+    --ea-shadow-color: rgba(0, 0, 0, 0.5);
+    /* 链接沿用品牌浅蓝 */
+    --ea-link: #66b1ff;
+    /* 高亮/聚焦背景改用深色低饱和黄，避免刺眼 */
+    --ea-highlight-bg: #332701;
+    --ea-highlight-border: #665c1e;
+    --ea-highlight-surface: #2b3035;
+    --ea-input-focus-bg: #3d3418;
+    /* 只读控件底色：深色下用深绿灰 */
+    --ea-readonly-bg: #223229;
+    /* 表脚/汇总行底色：深色下用深绿灰 */
+    --ea-table-foot-bg: #1f2b25;
+    /* 条件编辑树节点：低饱和深色，保证文字可读 */
+    --ea-condition-normal-bg: #1b3a5c;
+    --ea-condition-normal-border: #2f5f8f;
+    --ea-condition-success-bg: #1e3a1e;
+    --ea-condition-success-border: #2f6b2f;
+    --ea-condition-warning-bg: #3d2a1a;
+    --ea-condition-warning-border: #7a5230;
+    /* 加载遮罩在深色下改为深底半透明 */
+    --ea-overlay-bg: rgba(33, 37, 41, 0.55);
+    --ea-overlay-bg-strong: rgba(33, 37, 41, 0.7);
 }

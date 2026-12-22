@@ -27,10 +27,6 @@ namespace Ea.Data.Computing.NumericOffset
         /// <summary>
         /// 新增
         /// </summary>
-        New,
-        /// <summary>
-        /// 忽略
-        /// </summary>
-        Ignore
+        New
     }
 }

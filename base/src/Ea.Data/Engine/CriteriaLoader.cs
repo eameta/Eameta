@@ -244,9 +244,8 @@ namespace Ea.Data.Engine
             // 预先判断有没有False表达式，这样可以提高查询效率
             if (falseExpressionEntryInCondition != null)
             {
-                Expression expression = criteria.ReduceEvaluated ? falseExpressionEntryInCondition.ReduceEvaluated : falseExpressionEntryInCondition.Expression;
-                builder.Add(ExpressionSqlAdapterManager.ToSqlString(factory, falseExpressionEntryInCondition.Criteria, sqlOptionsForCondition, expression));
-                condition = builder.ToSqlString();
+                // 恒假条件必须生成合法的恒假谓词，不能输出布尔参数（SQL Server 会把作为条件的参数判为非布尔类型）
+                condition = new SqlString("1=0");
                 return;
             }
 
@@ -500,6 +499,44 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
+        /// 是否存在记录（只取一行，且不生成排序子句）
+        /// </summary>
+        /// <param name="daoImpl"></param>
+        /// <returns></returns>
+        public bool Exists(DaoImpl daoImpl)
+        {
+            Expression selectExpression = new Int32Expression(1);
+            SqlString selectClauseOfExists = ExpressionSqlAdapterManager.ToSqlString(
+                daoImpl.Factory, criteria, SqlOptions.Empty, selectExpression);
+
+            RenderStatement(
+                daoImpl,
+                selectClauseOfExists,
+                afterFrom,
+                condition,
+                joinFragment,
+                groupBy,
+                null,
+                null,
+                criteria.IsDistinct,
+                sqlOptionsForCondition,
+                false,
+                null);
+
+            ParameterOptions options = new ParameterOptions();
+            options.IncludeOrderBy = false;
+            options.IncludeRowSelection = true;
+            options.IncludeSelectList = true;
+
+            QueryParameters queryParameters = CreateQueryParameters(
+                daoImpl, options, null, new Expression[] { selectExpression });
+            CacheHelper cacheHelper = criteria.IsRandomOrder
+                ? null
+                : new CacheHelper(criteria, SqlString, queryParameters);
+            return DoExecuteScalar(daoImpl, cacheHelper, queryParameters) != null;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="daoImpl"></param>
@@ -579,7 +616,7 @@ namespace Ea.Data.Engine
                                  false,
                                  null);
             // 这里应考虑 expression 的参数问题，同值的参数应作为一个参数处理
-            QueryParameters queryParameters = CreateQueryParameters(daoImpl, false);
+            QueryParameters queryParameters = CreateQueryParameters(daoImpl, false, null, new Expression[] { expression });
             return DoExecuteScalar(daoImpl, criteria.IsRandomOrder ? null : new CacheHelper(criteria, SqlString, queryParameters), queryParameters);
         }
 
@@ -598,19 +635,27 @@ namespace Ea.Data.Engine
 #endif
 
             bool hasAggregation = false;
-            SqlStringBuilder selectBuilder = new SqlStringBuilder();
-            foreach (Expression expression in expressions)
+            SqlString[] selectClauses = new SqlString[expressions.Length];
+            for (int i = 0; i < expressions.Length; i++)
             {
-                selectBuilder.Add(ExpressionSqlAdapterManager.ToSqlString(daoImpl.Factory, criteria, null, expression));
+                Expression expression = expressions[i];
+                // 必须传与单表达式版本一致的 SqlOptions：变量转 SQL 时会读 DisableTableAlias，
+                // 传 null 会在“按查询量处理”的分支直接 NullReferenceException。
+                selectClauses[i] = ExpressionSqlAdapterManager.ToSqlString(daoImpl.Factory, criteria, sqlOptionsForValue, expression);
                 if (!hasAggregation && DataExpression.CheckAggregation(expression))
                 {
                     hasAggregation = true;
                 }
             }
 
+            // 多个标量是同一 SELECT 的多列，列之间必须用逗号分隔（SqlStringBuilder.Add 不会自动加分隔符）
+            SqlString selectClause = new SqlStringBuilder()
+                .Add(selectClauses, null, ",", null, false)
+                .ToSqlString();
+
             // 聚合表达式不应该有OrderBy子句
             RenderStatement(daoImpl,
-                                 selectBuilder.ToSqlString(),
+                                 selectClause,
                                  condition,
                                  joinFragment,
                                  groupBy,
@@ -621,7 +666,8 @@ namespace Ea.Data.Engine
                                  null);
 
             // 这里应考虑 expression 的参数问题，同值的参数应作为一个参数处理
-            QueryParameters queryParameters = CreateQueryParameters(daoImpl, false);
+            QueryParameters queryParameters = CreateQueryParameters(daoImpl, false, null, expressions);
+            // 与单表达式 ExecuteScalar 一样缓存；多值缓存由 CacheHelper.SetScalars/GetScalars 处理。
             return DoExecuteScalarArray(daoImpl, criteria.IsRandomOrder ? null : new CacheHelper(criteria, SqlString, queryParameters), queryParameters);
         }
 
@@ -646,15 +692,16 @@ namespace Ea.Data.Engine
         /// <param name="daoImpl"></param>
         /// <param name="includeRowSelection">是否包含行选择</param>
         /// <param name="viewCriteriaCreated"></param>
+        /// <param name="valueExpressions">标量查询的临时表达式（替代选择列表参与参数收集）</param>
         /// <returns></returns>
-        internal QueryParameters CreateQueryParameters(DaoImpl daoImpl, bool includeRowSelection, Action<IDao, ICriteria> viewCriteriaCreated)
+        internal QueryParameters CreateQueryParameters(DaoImpl daoImpl, bool includeRowSelection, Action<IDao, ICriteria> viewCriteriaCreated = null, IList<Expression> valueExpressions = null)
         {
             ParameterOptions options = new ParameterOptions();
             options.IncludeOrderBy = true;
             options.IncludeRowSelection = includeRowSelection;
             options.IncludeSelectList = true;
 
-            return CreateQueryParameters(daoImpl, options, viewCriteriaCreated);
+            return CreateQueryParameters(daoImpl, options, viewCriteriaCreated, valueExpressions);
         }
 
         /// <summary>
@@ -663,8 +710,9 @@ namespace Ea.Data.Engine
         /// <param name="daoImpl"></param>
         /// <param name="options">是否包含行选择</param>
         /// <param name="viewCriteriaCreated"></param>
+        /// <param name="valueExpressions">标量查询的临时表达式（替代选择列表参与参数收集）</param>
         /// <returns></returns>
-        private QueryParameters CreateQueryParameters(DaoImpl daoImpl, ParameterOptions options, Action<IDao, ICriteria> viewCriteriaCreated)
+        private QueryParameters CreateQueryParameters(DaoImpl daoImpl, ParameterOptions options, Action<IDao, ICriteria> viewCriteriaCreated, IList<Expression> valueExpressions = null)
         {
 #if DEBUG
             Debug.AssertIsNotNull(options);
@@ -678,13 +726,30 @@ namespace Ea.Data.Engine
             // SelectList
             if (options.IncludeSelectList)
             {
-                foreach (ExpressionEntry expressionEntry in criteria.SelectList)
+                if (valueExpressions != null)
                 {
-                    ICollection<TypedValue> tvs = ExpressionSqlAdapterManager.GetTypedValues(daoImpl.Factory, expressionEntry.Criteria, SqlOptions.Empty, criteria.ReduceEvaluated ? expressionEntry.ReduceEvaluated : expressionEntry.Expression);
-                    foreach (TypedValue tv in tvs)
+                    // 标量查询用临时表达式替代选择列表，参数必须从这些表达式本身收集：
+                    // 否则表达式里的常量（如 sum(Size) / 1.13）生成 @p0 后没有对应参数值。
+                    foreach (Expression expression in valueExpressions)
                     {
-                        types.Add(tv.Type);
-                        values.Add(tv.Value);
+                        ICollection<TypedValue> tvs = ExpressionSqlAdapterManager.GetTypedValues(daoImpl.Factory, criteria, SqlOptions.Empty, expression);
+                        foreach (TypedValue tv in tvs)
+                        {
+                            types.Add(tv.Type);
+                            values.Add(tv.Value);
+                        }
+                    }
+                }
+                else
+                {
+                    foreach (ExpressionEntry expressionEntry in criteria.SelectList)
+                    {
+                        ICollection<TypedValue> tvs = ExpressionSqlAdapterManager.GetTypedValues(daoImpl.Factory, expressionEntry.Criteria, SqlOptions.Empty, criteria.ReduceEvaluated ? expressionEntry.ReduceEvaluated : expressionEntry.Expression);
+                        foreach (TypedValue tv in tvs)
+                        {
+                            types.Add(tv.Type);
+                            values.Add(tv.Value);
+                        }
                     }
                 }
             }
@@ -736,17 +801,7 @@ namespace Ea.Data.Engine
             }
 
             // Where
-            if (falseExpressionEntryInCondition != null)
-            {
-                Expression expression = criteria.ReduceEvaluated ? falseExpressionEntryInCondition.ReduceEvaluated : falseExpressionEntryInCondition.Expression;
-                // 处理空查询的情况
-                foreach (TypedValue tv in ExpressionSqlAdapterManager.GetTypedValues(daoImpl.Factory, falseExpressionEntryInCondition.Criteria, SqlOptions.Empty, expression))
-                {
-                    types.Add(tv.Type);
-                    values.Add(tv.Value);
-                }
-            }
-            else
+            if (falseExpressionEntryInCondition == null)
             {
                 foreach (ExpressionEntry expressionEntry in criteria.Expressions)
                 {
@@ -763,6 +818,7 @@ namespace Ea.Data.Engine
                     }
                 }
             }
+            // 恒假条件使用 1=0 且不产生参数，其他条件表达式也不会出现在 SQL 中，无需收集参数
 
             // Group By
             foreach (ExpressionEntry expressionEntry in criteria.GroupBys)
@@ -814,6 +870,9 @@ namespace Ea.Data.Engine
             private readonly CriteriaImpl criteria;
             private readonly string sqlString;
             private readonly string cacheKey;
+            private long epochEdatas;
+            private long epochScalars;
+            private long epochScalar;
 
             /// <summary>
             /// 
@@ -846,7 +905,7 @@ namespace Ea.Data.Engine
             public List<Edata> GetEdatas()
             {
                 List<Edata> value;
-                if (dataCache.Criteria.TryGet(cacheKey, out value))
+                if (dataCache.Criteria.TryGet(cacheKey, out value, out epochEdatas))
                 {
                     Logger.DebugFormat("Hit criteria cache: {0}.", sqlString);
                     return value;
@@ -861,7 +920,7 @@ namespace Ea.Data.Engine
             public object[] GetScalars()
             {
                 object[] value;
-                if (dataCache.Scalars.TryGet(cacheKey, out value))
+                if (dataCache.Scalars.TryGet(cacheKey, out value, out epochScalars))
                 {
                     Logger.DebugFormat("Hit Scalars cache: {0}.", sqlString);
                     return value;
@@ -876,7 +935,7 @@ namespace Ea.Data.Engine
             public object GetScalar()
             {
                 object value;
-                if (dataCache.Scalar.TryGet(cacheKey, out value))
+                if (dataCache.Scalar.TryGet(cacheKey, out value, out epochScalar))
                 {
                     Logger.DebugFormat("Hit Scalar cache: {0}.", sqlString);
                     return value;
@@ -890,7 +949,7 @@ namespace Ea.Data.Engine
             /// <param name="value"></param>
             public void SetEdatas(List<Edata> value)
             {
-                dataCache.Criteria.Set(criteria.DaoImpl.Transaction, cacheKey, value, criteria.GetEntitySns());
+                dataCache.Criteria.Set(criteria.DaoImpl.Transaction, cacheKey, value, criteria.GetEntitySns(), epochEdatas);
             }
 
             /// <summary>
@@ -899,7 +958,7 @@ namespace Ea.Data.Engine
             /// <param name="value"></param>
             public void SetScalars(object[] value)
             {
-                dataCache.Scalars.Set(criteria.DaoImpl.Transaction, cacheKey, value, criteria.GetEntitySns());
+                dataCache.Scalars.Set(criteria.DaoImpl.Transaction, cacheKey, value, criteria.GetEntitySns(), epochScalars);
             }
 
             /// <summary>
@@ -908,7 +967,7 @@ namespace Ea.Data.Engine
             /// <param name="value"></param>
             public void SetScalars<T>(T[] value)
             {
-                dataCache.Scalars.Set(criteria.DaoImpl.Transaction, cacheKey, CUtil.Convert(value, item => (object)item).ToArray(), criteria.GetEntitySns());
+                dataCache.Scalars.Set(criteria.DaoImpl.Transaction, cacheKey, CUtil.Convert(value, item => (object)item).ToArray(), criteria.GetEntitySns(), epochScalars);
             }
 
             /// <summary>
@@ -917,7 +976,7 @@ namespace Ea.Data.Engine
             /// <param name="value"></param>
             public void SetScalar(object value)
             {
-                dataCache.Scalar.Set(criteria.DaoImpl.Transaction, cacheKey, value, criteria.GetEntitySns());
+                dataCache.Scalar.Set(criteria.DaoImpl.Transaction, cacheKey, value, criteria.GetEntitySns(), epochScalar);
             }
 
             /// <summary>

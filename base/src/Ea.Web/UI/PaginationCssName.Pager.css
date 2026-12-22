@@ -13,9 +13,9 @@
         }
 
     .$ .page-text .page-link {
-        color: #6c757d;
+        color: var(--ea-text-secondary);
         pointer-events: none;
         cursor: auto;
-        background-color: #fff;
-        border-color: #dee2e6;
+        background-color: var(--ea-surface);
+        border-color: var(--ea-border);
     }

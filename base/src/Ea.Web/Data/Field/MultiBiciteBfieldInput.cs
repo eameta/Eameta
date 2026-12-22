@@ -11,6 +11,7 @@
 
 using Ea.Data;
 using Ea.Json;
+using Ea.Web.Mold.Data;
 using Ea.Web.Mold.Field;
 using Ea.Web.Responsive;
 using Ea.Xml;
@@ -93,10 +94,12 @@ public sealed class MultiBiciteBfieldInput: AbstractBfieldHtmlElementControl<Mul
         }
         valueInput.InitialValue = initialJson.ToJsonString();
 
-        if (MultiBiciteBfieldMultiplePickerPopup.TryGetResponder(RunningContext, Bfield, out Responder responder))
+        if (!MultiBiciteBfieldPickerPopup.TryGetResponder(RunningContext, Bfield, out Responder responder))
         {
-            AddAttribute(HtmlAttribute.DataPopup, new UrlBuilder(responder).ToAbsoluteUrl(RunningContext, Request));
+            // 字段专用页面不存在时回退到通用多表多选页
+            responder = Responder.Get<BiciteMultiplePickerPopup>(RunningContext);
         }
+        AddAttribute(HtmlAttribute.DataPopup, new UrlBuilder(responder).ToAbsoluteUrl(RunningContext, Request));
 
         Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".MultiBiciteBfieldInput();"));
     }

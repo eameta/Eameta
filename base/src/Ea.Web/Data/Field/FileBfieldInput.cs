@@ -13,6 +13,7 @@ using System;
 using System.Runtime.InteropServices;
 using Ea.Data;
 using Ea.Data.FileStoring;
+using Ea.Upload;
 using Ea.Web.UI;
 using Ea.Web.Data.File;
 using Ea.Xml;
@@ -66,6 +67,18 @@ namespace Ea.Web.Data.Field
             clientOptions.Accept = CUtil.Join(Bfield.GetAccepts(RunningContext), Formatter.COMMA);
             clientOptions.Current = GetInitialValue();
             clientOptions.AppearanceStyle = Bfield.AppearanceStyle;
+
+            ApplicationCustom applicationCustom = ApplicationCustom.Get(RunningContext);
+            clientOptions.MaxFileSize = applicationCustom.GetFileMaxSize();
+            clientOptions.ImageMaxSize = applicationCustom.GetImageMaxSize();
+            clientOptions.VideoMaxSize = applicationCustom.GetVideoMaxSize();
+            clientOptions.ImageTypes = string.Join(",", applicationCustom.GetImageTypes());
+            clientOptions.VideoTypes = string.Join(",", applicationCustom.GetVideoTypes());
+
+            UploadConfiguration uploadConfiguration = UploadConfiguration.GetCurrent();
+            clientOptions.ChunkSize = uploadConfiguration.ChunkSize;
+            clientOptions.ChunkThreshold = uploadConfiguration.ChunkThreshold;
+            clientOptions.ChunkRetry = uploadConfiguration.ChunkRetry;
 
             Script.RegisterAfterJs(new JavascriptBuilder().Append("Ea.Data.FileBfield(")
                                               .Append(JsonUtil.Serialize(Kernel, clientOptions))

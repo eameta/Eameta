@@ -131,8 +131,23 @@ namespace Ea.Web.Data.Field
                 falseRadio.AddAttribute(HtmlAttribute.Disabled, HtmlAttributeValue.ON);
             }
 
+            // 输出数据岛联动所需的属性，并以真值单选框作为客户端脚本的入口
+            trueRadio.IsShowClientId = true;
+            falseRadio.IsShowClientId = true;
+            HtmlInputRadio[] radios = new HtmlInputRadio[] { trueRadio, falseRadio };
+            foreach (HtmlInputRadio radio in radios)
+            {
+                radio.AddAttribute(HtmlAttribute.DataEntity, Plain.Serialize(data.EntitySn));
+                radio.AddAttribute(HtmlAttribute.DataId, Plain.Serialize(data.Id));
+                radio.AddAttribute(HtmlAttribute.DataField, Bfield.EntityFieldName);
+                radio.AddAttribute(HtmlAttribute.DataBfield, Bfield.Name);
+            }
+
             trueRadio.Value = Plain.Serialize(true);
             falseRadio.Value = Plain.Serialize(false);
+
+            // 注册客户端数据岛联动
+            Script.RegisterAfterJs(new JavascriptBuilder().JQuery(trueRadio).Append(".BooleanBfieldRadioList();"));
         }
 
         /// <summary>

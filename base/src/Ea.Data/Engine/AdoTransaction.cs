@@ -57,6 +57,37 @@ namespace Ea.Data.Engine
         }
 
         /// <summary>
+        /// 清除本次事务内读取数据时写入的缓存。
+        /// </summary>
+        /// <remarks>
+        /// 事务内读取会立即写缓存（不等提交），因此未提交、提交失败、隐式回滚的情况下
+        /// 必须把这些缓存项清掉，避免未提交数据残留在进程缓存中。
+        /// </remarks>
+        private void ClearRegisteredCaches()
+        {
+            if (cacheTags.Count == 0)
+            {
+                return;
+            }
+
+            try
+            {
+                foreach (string cacheTag in cacheTags)
+                {
+                    dao.Cache.RemoveByTag(cacheTag);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn("Clear registered caches fail.", ex);
+            }
+            finally
+            {
+                cacheTags.Clear();
+            }
+        }
+
+        /// <summary>
         /// 使用指定的隔离级别开始进行事务处理
         /// </summary>
         /// <param name="isolationLevel"></param>
@@ -108,6 +139,7 @@ namespace Ea.Data.Engine
             {
                 Logger.Error("Commit database transaction fail.", ex);
                 commitFailed = true;
+                ClearRegisteredCaches();
 
                 // 提交阶段也可能撞上死锁，同样降级为并发冲突提示
                 if (dao.Driver.IsDeadlock(ex))
@@ -121,6 +153,7 @@ namespace Ea.Data.Engine
             {
                 Logger.Error("Commit database transaction fail.", ex);
                 commitFailed = true;
+                ClearRegisteredCaches();
                 throw new TransactionException(Resources.Ex_Ea_Data_Engine_AdoTransaction_CommitFailed, ex);
             }
         }
@@ -142,10 +175,7 @@ namespace Ea.Data.Engine
                     rollbacked = true;
 
                     // 清除缓存
-                    foreach(string cacheTag in cacheTags)
-                    {
-                        dao.Cache.RemoveByTag(cacheTag);
-                    }
+                    ClearRegisteredCaches();
 
                     Dispose();
                 }
@@ -214,6 +244,12 @@ namespace Ea.Data.Engine
 
             if (disposing)
             {
+                // 未提交（using 隐式回滚、提交失败、异常退出）时清理事务内读取写下的缓存
+                if (!committed)
+                {
+                    ClearRegisteredCaches();
+                }
+
                 if (dbTransaction != null)
                 {
                     dbTransaction.Dispose();

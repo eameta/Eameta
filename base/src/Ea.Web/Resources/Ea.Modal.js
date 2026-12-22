@@ -25,10 +25,57 @@ $.extend(Ea, {
             }
         }
 
+        // 对话框中的页面（含嵌套帧）打开以来是否发生过页面级请求（回发、刷新、跳转等）
+        function pageRequested(win) {
+            try {
+                if (win.Ea && win.Ea.Pages && typeof win.Ea.Pages.hasRequested === 'function' && win.Ea.Pages.hasRequested()) {
+                    return true;
+                }
+            }
+            catch (e) {
+                // 无法读取（如跨域）时忽略
+            }
+            try {
+                for (let i = 0; i < win.frames.length; i++) {
+                    if (pageRequested(win.frames[i])) return true;
+                }
+            }
+            catch (e) {
+                // 无法读取（如跨域）时忽略
+            }
+            return false;
+        }
+
+        // 创建对话框请求判定：首次加载不算，二次及以后的加载视为对话框内发生过原生跳转
+        function createRequestChecker(iframe) {
+            let loadCount = 0;
+            return {
+                // 登记一次 iframe 加载
+                loaded: function () { loadCount++; },
+                // 对话框打开以来是否发生过请求（原生跳转或页面级请求）
+                isRequested: function () {
+                    if (loadCount > 1) return true;
+                    try {
+                        let win = iframe.get(0).contentWindow;
+                        return !!win && pageRequested(win);
+                    }
+                    catch (e) {
+                        return false;
+                    }
+                }
+            };
+        }
+
         let close = function (name, result) {
             let modal = modals[name];
             if (modal) {
                 let options = modal.data('modalOptions');
+
+                // 未显式指定结果时，只要对话框中的页面发生过请求（回发、刷新、跳转等），
+                // 关闭对话框就等同“回退到尽头再回退”
+                if (options && !result && typeof options.isRequested === 'function' && options.isRequested()) {
+                    result = 'Return';
+                }
 
                 // 容错处理，屏蔽可能的错误
                 try {
@@ -43,6 +90,8 @@ $.extend(Ea, {
                 // 先关闭对话框再执行结果动作，避免结果动作直接刷新页面导致对话框关闭时找不到目标而出错
                 // hide后的销毁通过setTimetou延时了155ms,所以这里动作结果也需要延时执行
                 if (options && result) {
+                    // 已结算返回动作，hidden事件不再重复执行
+                    options.returnHandled = true;
                     setTimeout(function () { invokeResultFn(options, result); }, 300);
                 }
 
@@ -158,7 +207,10 @@ $.extend(Ea, {
                 }))
                 .appendTo(modalBody);
 
+            // 对话框打开以来是否发生过请求（原生跳转或页面级请求）
+            let requestChecker = createRequestChecker(iframe);
             iframe.on('load', function () {
+                requestChecker.loaded();
                 iframeLoading.hide();
             });
 
@@ -221,6 +273,7 @@ $.extend(Ea, {
             // 启动窗口
             $('main[ea-page]').append(modal);
             options.titleEl = titleEl;
+            options.isRequested = requestChecker.isRequested;
             modals[name] = modal.data('modalOptions', options);
             let el = modal.get(0);
 
@@ -291,6 +344,11 @@ $.extend(Ea, {
 
 
             el.addEventListener('hidden.bs.modal', function () {
+                // 在清空 iframe 前取状态：用户关闭（X、Esc等）时若对话框中的页面发生过请求，
+                // 关闭对话框等同“回退到尽头再回退”，执行返回动作
+                let returnResult = (!options.returnHandled && !options.skipReturn && options.isRequested()) ? 'Return' : null;
+                if (returnResult) options.returnHandled = true;
+
                 // 移除绑定的拖拽事件，防止内存泄漏
                 $(document).off('mousemove.drag').off('mouseup.drag');
                 header.off('mousedown.drag');
@@ -300,13 +358,15 @@ $.extend(Ea, {
 
                 iframe.src = 'about:blank';
                 modal.remove();
+
+                if (returnResult) invokeResultFn(options, returnResult);
             });
             new bootstrap.Modal(el, { backdrop: 'static' }).show();
         };
 
         // 开启滑出式对话框
         let openOffcanvas = function (invokeWindow, url, size, options) {
-            options = $.extend({}, options);
+            options = $.extend({}, defaultOptions, options);
             let name = (invokeWindow === top ? '' : (invokeWindow.name + '.')) + Ea.uniqueId();
 
             let offcanvasCss = 'offcanvas offcanvas-iframe ';
@@ -345,13 +405,24 @@ $.extend(Ea, {
 
             // 启动滑出
             $('main[ea-page]').append(offcanvas);
+            let requestChecker = createRequestChecker(iframe);
+            iframe.on('load', function () {
+                requestChecker.loaded();
+            });
             options.titleEl = titleEl;
+            options.isRequested = requestChecker.isRequested;
             modals[name] = offcanvas.data('modalOptions', options);
             let el = offcanvas.get(0);
             el.addEventListener('hidden.bs.offcanvas', function () {
+                // 在清空 iframe 前取状态：关闭时若对话框中的页面发生过请求，等同“回退到尽头再回退”
+                let returnResult = (!options.returnHandled && !options.skipReturn && options.isRequested()) ? 'Return' : null;
+                if (returnResult) options.returnHandled = true;
+
                 // 触发页面的window.onunload事件
                 iframe.src = 'about:blank';
                 offcanvas.remove();
+
+                if (returnResult) invokeResultFn(options, returnResult);
             });
             new bootstrap.Offcanvas(el).show();
         };

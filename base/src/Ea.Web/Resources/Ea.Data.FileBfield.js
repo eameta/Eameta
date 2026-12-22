@@ -18,6 +18,14 @@ Ea.Data.FileBfield = function (options) {
         container: uploaderContainer,
         uploadUrl: options.UploadUrl,
         accept: options.Accept,
+        maxFileSize: options.MaxFileSize,
+        imageMaxSize: options.ImageMaxSize,
+        videoMaxSize: options.VideoMaxSize,
+        imageTypes: options.ImageTypes,
+        videoTypes: options.VideoTypes,
+        chunkSize: options.ChunkSize,
+        chunkThreshold: options.ChunkThreshold,
+        chunkRetry: options.ChunkRetry,
         // 上传失败
         error: function (message) {
             Ea.alert(message);

@@ -140,8 +140,22 @@ namespace Ea.Web.Expressive.Normal
                 {
                     AbstractSiciteBfield siciteBfield = QueryItemBfield.Bfield.As<AbstractSiciteBfield>();
                     string joinPrefix = $"{QueryItemBfield.JoinPrefix}{siciteBfield.EntitySicite.CreatePositiveJoinSegment()}";
-                    EntityField keywordField = siciteBfield.TargetBentity.TokenBfield.EntityFields[0];
-                    return new LikeExpression(keywordField.ToExpression(null, joinPrefix), LikeMatchMode.Any, keyword);
+                    Bentity targetBentity = siciteBfield.TargetBentity;
+
+                    // 与 GetIdTokens 口径一致：标志字段 OR 各补充标志字段
+                    List<Expression> conditions = new List<Expression>();
+                    if (targetBentity.Entity.HasTokenField)
+                    {
+                        conditions.Add(new LikeExpression(targetBentity.Entity.TokenField.ToExpression(null, joinPrefix), LikeMatchMode.Any, keyword));
+                    }
+                    if (targetBentity.Entity.HasExtraTokenFields)
+                    {
+                        foreach (EntityField field in targetBentity.Entity.ExtraTokenFields)
+                        {
+                            conditions.Add(new LikeExpression(field.ToExpression(null, joinPrefix), LikeMatchMode.Any, keyword));
+                        }
+                    }
+                    return Expression.Or(conditions);
                 }
             }
 

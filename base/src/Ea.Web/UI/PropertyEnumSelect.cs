@@ -30,6 +30,7 @@ namespace Ea.Web.UI
         {
             PropertyName = propertyName;
             SortEnable = false;
+            EnhancePluginEnable = false;
         }
 
         /// <summary>

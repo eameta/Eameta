@@ -22,7 +22,7 @@
 
         .$ .cell-row .cell-title {
             text-align: left;
-            color: #999;
+            color: var(--ea-text-subtle);
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -36,7 +36,7 @@
 
         .$ .cell-row .cell-group {
             text-align: left;
-            color: #555;
+            color: var(--ea-text-secondary);
             border-left: 2px solid var(--bs-primary);
         }
 

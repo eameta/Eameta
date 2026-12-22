@@ -75,7 +75,7 @@ public class ModuleBfieldPurviewAuthorAnalysis : Control
         }
         else
         {
-            span.AddCss(ColorCssName.TextBlack50);
+            span.AddCss(ColorCssName.TextSecondary);
         }
     }
 }

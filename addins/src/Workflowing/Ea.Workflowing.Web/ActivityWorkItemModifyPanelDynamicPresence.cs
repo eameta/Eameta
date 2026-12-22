@@ -54,8 +54,8 @@ namespace Ea.Workflowing.Web
                 .AddCss(FieldsetCssName.Normal)
                 .AppendTo<HtmlFieldset>(root.Controls);
 
-            Sheet sheet = new Sheet()
-                .AppendTo<Sheet>(fieldset.Body);
+            FormPanel sheet = new FormPanel()
+                .AppendTo<FormPanel>(fieldset.Body);
 
             BfieldFormGroup noteFormGroup = new BfieldFormGroup() { EntityName = bentitySpec.EntityName, BfieldName = bentitySpec.NoteBfieldName }
                 .SetColspanXl(12)

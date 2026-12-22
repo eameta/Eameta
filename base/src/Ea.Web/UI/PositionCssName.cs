@@ -139,6 +139,61 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "sticky-top")]
-        StickyTop
+        StickyTop,
+        /// <summary>
+        /// 粘性 底部
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-bottom")]
+        StickyBottom,
+        /// <summary>
+        /// 粘性 底部（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-lg-bottom")]
+        StickyLgBottom,
+        /// <summary>
+        /// 粘性 顶部（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-lg-top")]
+        StickyLgTop,
+        /// <summary>
+        /// 粘性 底部（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-md-bottom")]
+        StickyMdBottom,
+        /// <summary>
+        /// 粘性 顶部（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-md-top")]
+        StickyMdTop,
+        /// <summary>
+        /// 粘性 底部（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-sm-bottom")]
+        StickySmBottom,
+        /// <summary>
+        /// 粘性 顶部（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-sm-top")]
+        StickySmTop,
+        /// <summary>
+        /// 粘性 底部（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-xl-bottom")]
+        StickyXlBottom,
+        /// <summary>
+        /// 粘性 顶部（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-xl-top")]
+        StickyXlTop,
+        /// <summary>
+        /// 粘性 底部（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-xxl-bottom")]
+        StickyXxlBottom,
+        /// <summary>
+        /// 粘性 顶部（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "sticky-xxl-top")]
+        StickyXxlTop
     }
 }

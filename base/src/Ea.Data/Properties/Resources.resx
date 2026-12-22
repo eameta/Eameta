@@ -231,6 +231,30 @@
   <data name="Ex_Ea_Data_EntityItem_NameEmpty" xml:space="preserve">
     <value>{0}实体项数据格式错误，实体项名称不允许为空。</value>
   </data>
+  <data name="Ex_Ea_Data_EntityTree_BatchCycle" xml:space="preserve">
+    <value>树形数据{0}存在循环引用，无法批量新增。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_FilterMismatch" xml:space="preserve">
+    <value>树形数据与其上级的筛选值不一致。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_InfiniteLoop" xml:space="preserve">
+    <value>数据异常，处理数据{0}时检测到无限循环。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_LevelExceeded" xml:space="preserve">
+    <value>树形数据层级超过上限{0}。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_ParentIsDescendant" xml:space="preserve">
+    <value>不能把树形数据挂到自己的下级。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_ParentIsSelf" xml:space="preserve">
+    <value>树形数据的上级不能是自己。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_ParentNotFound" xml:space="preserve">
+    <value>树形数据的上级不存在，请先保存上级数据。</value>
+  </data>
+  <data name="Ex_Ea_Data_EntityTree_SpreadCycle" xml:space="preserve">
+    <value>树形数据{0}存在循环引用，拒绝写入展开数据。</value>
+  </data>
   <data name="Ex_Ea_Data_Entity_FailOnInitializing" xml:space="preserve">
     <value>初始化实体表“{0}”时发生异常。</value>
   </data>
@@ -442,6 +466,12 @@
   </data>
   <data name="Property_Ea_Data_Entity_TokenFieldName" xml:space="preserve">
     <value>标志字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ExtraTokenFieldNames" xml:space="preserve">
+    <value>补充标志字段</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ExtraTokenFieldNames_" xml:space="preserve">
+    <value>仅在引用单表控件的下拉/查询按关键字检索时使用；只能选短文本字段，配置多个字段会增加查询开销。</value>
   </data>
   <data name="Property_Ea_Data_Entity_ViewPrimaryCondition" xml:space="preserve">
     <value>视图主表条件</value>
@@ -676,6 +706,9 @@
   </data>
   <data name="Property_Ea_Data_Entity_TokenFieldName_Schema" xml:space="preserve">
     <value>标志字段名（体现数据版本的字段），与 IsUpdatingWithCheckVersion 配合用于更新时的并发校验。</value>
+  </data>
+  <data name="Property_Ea_Data_Entity_ExtraTokenFieldNames_Schema" xml:space="preserve">
+    <value>补充标志字段名集合：引用单表控件下拉/查询按关键字检索时，除标志字段外再在这些字段上做模糊匹配（仅短文本字段）。</value>
   </data>
   <data name="Property_Ea_Data_Entity_RunningNumberFieldName_Schema" xml:space="preserve">
     <value>流水号字段名，承载自动增长的流水号，最大流水号由平台维护。</value>

@@ -35,6 +35,7 @@ namespace Ea.Data.FileStoring
             {
                 triggers.Add(new BentityFileAddingTrigger(specification));
                 triggers.Add(new BentityFileModifyingTrigger(specification));
+                triggers.Add(new BentityFileDeletingTrigger(specification));
             }
 
             return triggers;

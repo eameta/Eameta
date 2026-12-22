@@ -69,8 +69,11 @@ namespace Ea.Data.Inner
             IList<EntityField> sourceFields = Bfield.BfieldOfRedundantSource.EntityFields;
             IList<EntityField> targetFields = Bfield.EntityFields;
 
-            DataKey redundantSourceKey = data.GetDataKey(Bfield.RedundantSiciteBfield.EntitySicite);
-            if (redundantSourceKey.IsEmpty)
+            Edata redundantSourceData = Bfield.RedundantCiteBfield is IntCiteBfield intCiteBfield
+                ? GetIntCiteSourceData(runningContext, data, intCiteBfield)
+                : GetSiciteSourceData(runningContext, data);
+
+            if (redundantSourceData == null)
             {
                 // 清空数据
                 for (int i = 0; i < targetFields.Count; i++)
@@ -80,13 +83,74 @@ namespace Ea.Data.Inner
             }
             else
             {
-                Edata redundantSourceData = new DataIslandInquiry(runningContext).Get(runningContext, redundantSourceKey);
                 for (int i = 0; i < sourceFields.Count; i++)
                 {
                     data[targetFields[i].Name] = redundantSourceData[sourceFields[i].Name];
                 }
             }
             runningContext.GetDataIsland().Set(data.DataKey, data.Diff());
+        }
+
+        /// <summary>
+        /// 获取引用单表来源数据
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        private Edata GetSiciteSourceData(IRunningContext runningContext, Edata data)
+        {
+            DataKey redundantSourceKey = data.GetDataKey(Bfield.RedundantSiciteBfield.EntitySicite);
+            if (redundantSourceKey.IsEmpty)
+            {
+                return null;
+            }
+            return new DataIslandInquiry(runningContext).Get(runningContext, redundantSourceKey);
+        }
+
+        /// <summary>
+        /// 获取字典关联来源数据
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="intCiteBfield"></param>
+        /// <returns></returns>
+        private Edata GetIntCiteSourceData(IRunningContext runningContext, Edata data, IntCiteBfield intCiteBfield)
+        {
+            EntityIntCite entityIntCite = intCiteBfield.EntityIntCite;
+            Bentity targetBentity = intCiteBfield.TargetBentity;
+            int intId = data.GetInt32(entityIntCite.LocalIdFieldName);
+            if (intId == targetBentity.Entity.IntIdEmpty)
+            {
+                return null;
+            }
+
+            // 来源字段是长数据时，查询字典数据必须一并加载，否则复制到冗余字段后值为空
+            if (IsIncludeLob())
+            {
+                return runningContext.Actuator<IDao>()
+                    .CreateCriteria(targetBentity.EntityName, true)
+                    .Add(targetBentity.Entity.IntIdField.BuildEq(null, null, intId))
+                    .UniqueResult();
+            }
+
+            DataIntKey dataIntKey = new DataIntKey(targetBentity.Entity.Sn, intId);
+            return Inquiry.TryGet(runningContext, dataIntKey, out Edata redundantSourceData) ? redundantSourceData : null;
+        }
+
+        /// <summary>
+        /// 冗余来源字段是否包含长数据
+        /// </summary>
+        /// <returns></returns>
+        private bool IsIncludeLob()
+        {
+            foreach (EntityField field in Bfield.BfieldOfRedundantSource.EntityFields)
+            {
+                if (field.IsLob)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }

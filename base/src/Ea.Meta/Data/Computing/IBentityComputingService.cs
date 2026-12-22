@@ -17,31 +17,31 @@ using Ea.Meta;
 namespace Ea.Data.Computing
 {
     /// <summary>
-    /// 表计算模型
+    /// 表间联动模型
     /// </summary>
     public interface IBentityComputingService: IService, IPrimaryMetaModelService
     {
         /// <summary>
-        /// 获取全部表计算模型
+        /// 获取全部表间联动模型
         /// </summary>
         ICollection<BentityComputing> All { get; }
 
         /// <summary>
-        /// 获取全部指定类型的计算模型
+        /// 获取全部指定类型的联动模型
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
         IEnumerable<T> GetAll<T>();
 
         /// <summary>
-        /// 获取指定实体的全部表计算模型
+        /// 获取指定实体的全部表间联动模型
         /// </summary>
         /// <param name="entityName"></param>
         /// <returns></returns>
         ICollection<BentityComputing> GetAllByEntity(string entityName);
 
         /// <summary>
-        /// 获取指定实体的全部表计算模型
+        /// 获取指定实体的全部表间联动模型
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entityName"></param>
@@ -49,7 +49,7 @@ namespace Ea.Data.Computing
         IEnumerable<T> GetAllByEntity<T>(string entityName) where T: BentityComputing;
 
         /// <summary>
-        /// 尝试获取指定标识的表计算模型
+        /// 尝试获取指定标识的表间联动模型
         /// </summary>
         /// <param name="id"></param>
         /// <param name="computing"></param>
@@ -73,7 +73,7 @@ namespace Ea.Data.Computing
         ICollection<BentityComputingTarget> GetTarges(string entityName);
 
         /// <summary>
-        /// 获取指定标识的表计算模型
+        /// 获取指定标识的表间联动模型
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>

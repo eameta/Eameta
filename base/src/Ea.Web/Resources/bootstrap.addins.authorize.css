@@ -2,14 +2,14 @@
     角色授权界面样式
 */
 .ea-authorize-purviewpoint.active, .ea-authorize-purviewpoint-detail, .ea-authorize-operation.active, .ea-authorize-operation-detail {
-    border: 1px solid #ddd;
+    border: 1px solid var(--ea-border);
     border-radius: 4px;
 }
 
 .ea-authorize-purviewpoint.active, .ea-authorize-operation.active {
-    background-image: linear-gradient(to top, #f8f8f4, #ffe);
+    background-image: linear-gradient(to top, var(--ea-highlight-surface), var(--ea-input-focus-bg));
     padding: 1px 6px;
-    border-bottom: 1px solid #f8f8f4;
+    border-bottom: 1px solid var(--ea-highlight-surface);
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     margin-bottom: -1px;
@@ -21,14 +21,14 @@
     }
 
 .ea-authorize-purviewpoint-detail, .ea-authorize-operation-detail {
-    background-color: #f8f8f4;
+    background-color: var(--ea-highlight-surface);
     border-top-left-radius: 0;
     padding: 0 0.5rem;
     margin-bottom: 0.2rem;
 }
 
 .ea-authorize-data-purview, .ea-authorize-purviewpoint-operations {
-    border-top: 1px dashed #ddd;
+    border-top: 1px dashed var(--ea-border);
     padding: 0.5rem 0;
 }
 
@@ -38,12 +38,12 @@
 
 .ea-authorize-bentity {
     border: 0;
-    border-top: 1px dotted #666;
+    border-top: 1px dotted var(--ea-border-strong);
 }
 
     .ea-authorize-bentity legend {
         font-size: 1rem;
-        color: #666;
+        color: var(--ea-text-secondary);
         display: inline-block;
         margin: 0 0 0.2rem 2rem;
         padding: 0 0.3rem;
@@ -56,7 +56,7 @@
 
 .ea-authorize-bfield > .form-check-label {
     margin-right: 0.4rem;
-    color: #666;
+    color: var(--ea-text-secondary);
 }
 
 .ea-authorize-bfield > .form-check-inline {

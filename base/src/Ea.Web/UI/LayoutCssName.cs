@@ -202,15 +202,6 @@ namespace Ea.Web.UI
         [EnumCssName(EnumCssType.Inbuilt, "col-xl-12")]
         ColXl12,
 
-        /// <summary>
-        /// 无间隔
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "no-gutters")]
-        NoGutters,
-
-
-        [EnumCssName(EnumCssType.Inbuilt, "offset-0")]
-        Offset0,
         [EnumCssName(EnumCssType.Inbuilt, "offset-1")]
         Offset1,
         [EnumCssName(EnumCssType.Inbuilt, "offset-2")]
@@ -233,8 +224,6 @@ namespace Ea.Web.UI
         Offset10,
         [EnumCssName(EnumCssType.Inbuilt, "offset-11")]
         Offset11,
-        [EnumCssName(EnumCssType.Inbuilt, "offset-12")]
-        Offset12,
         [EnumCssName(EnumCssType.Inbuilt, "offset-sm-0")]
         OffsetSm0,
         [EnumCssName(EnumCssType.Inbuilt, "offset-sm-1")]
@@ -259,8 +248,6 @@ namespace Ea.Web.UI
         OffsetSm10,
         [EnumCssName(EnumCssType.Inbuilt, "offset-sm-11")]
         OffsetSm11,
-        [EnumCssName(EnumCssType.Inbuilt, "offset-sm-12")]
-        OffsetSm12,
         [EnumCssName(EnumCssType.Inbuilt, "offset-md-0")]
         OffsetMd0,
         [EnumCssName(EnumCssType.Inbuilt, "offset-md-1")]
@@ -285,8 +272,6 @@ namespace Ea.Web.UI
         OffsetMd10,
         [EnumCssName(EnumCssType.Inbuilt, "offset-md-11")]
         OffsetMd11,
-        [EnumCssName(EnumCssType.Inbuilt, "offset-md-12")]
-        OffsetMd12,
         [EnumCssName(EnumCssType.Inbuilt, "offset-lg-0")]
         OffsetLg0,
         [EnumCssName(EnumCssType.Inbuilt, "offset-lg-1")]
@@ -311,8 +296,6 @@ namespace Ea.Web.UI
         OffsetLg10,
         [EnumCssName(EnumCssType.Inbuilt, "offset-lg-11")]
         OffsetLg11,
-        [EnumCssName(EnumCssType.Inbuilt, "offset-lg-12")]
-        OffsetLg12,
         [EnumCssName(EnumCssType.Inbuilt, "offset-xl-0")]
         OffsetXl0,
         [EnumCssName(EnumCssType.Inbuilt, "offset-xl-1")]
@@ -337,8 +320,6 @@ namespace Ea.Web.UI
         OffsetXl10,
         [EnumCssName(EnumCssType.Inbuilt, "offset-xl-11")]
         OffsetXl11,
-        [EnumCssName(EnumCssType.Inbuilt, "offset-xl-12")]
-        OffsetXl12,
 
 
         [EnumCssName(EnumCssType.Inbuilt, "order-first")]
@@ -355,20 +336,6 @@ namespace Ea.Web.UI
         Order4,
         [EnumCssName(EnumCssType.Inbuilt, "order-5")]
         Order5,
-        [EnumCssName(EnumCssType.Inbuilt, "order-6")]
-        Order6,
-        [EnumCssName(EnumCssType.Inbuilt, "order-7")]
-        Order7,
-        [EnumCssName(EnumCssType.Inbuilt, "order-8")]
-        Order8,
-        [EnumCssName(EnumCssType.Inbuilt, "order-9")]
-        Order9,
-        [EnumCssName(EnumCssType.Inbuilt, "order-10")]
-        Order10,
-        [EnumCssName(EnumCssType.Inbuilt, "order-11")]
-        Order11,
-        [EnumCssName(EnumCssType.Inbuilt, "order-12")]
-        Order12,
         [EnumCssName(EnumCssType.Inbuilt, "order-last")]
         OrderLast,
 
@@ -443,6 +410,1286 @@ namespace Ea.Web.UI
         [EnumCssName(EnumCssType.Inbuilt, "row-cols-md-5")]
         RowColsMd5,
         [EnumCssName(EnumCssType.Inbuilt, "row-cols-md-6")]
-        RowColsMd6
+        RowColsMd6,
+        /// <summary>
+        /// 等分列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl")]
+        ColXxl,
+        /// <summary>
+        /// 列宽 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-1")]
+        ColXxl1,
+        /// <summary>
+        /// 列宽 10（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-10")]
+        ColXxl10,
+        /// <summary>
+        /// 列宽 11（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-11")]
+        ColXxl11,
+        /// <summary>
+        /// 列宽 12（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-12")]
+        ColXxl12,
+        /// <summary>
+        /// 列宽 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-2")]
+        ColXxl2,
+        /// <summary>
+        /// 列宽 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-3")]
+        ColXxl3,
+        /// <summary>
+        /// 列宽 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-4")]
+        ColXxl4,
+        /// <summary>
+        /// 列宽 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-5")]
+        ColXxl5,
+        /// <summary>
+        /// 列宽 6（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-6")]
+        ColXxl6,
+        /// <summary>
+        /// 列宽 7（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-7")]
+        ColXxl7,
+        /// <summary>
+        /// 列宽 8（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-8")]
+        ColXxl8,
+        /// <summary>
+        /// 列宽 9（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-9")]
+        ColXxl9,
+        /// <summary>
+        /// 列宽自动（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "col-xxl-auto")]
+        ColXxlAuto,
+        /// <summary>
+        /// 列间距 0
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-0")]
+        ColumnGap0,
+        /// <summary>
+        /// 列间距 1
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-1")]
+        ColumnGap1,
+        /// <summary>
+        /// 列间距 2
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-2")]
+        ColumnGap2,
+        /// <summary>
+        /// 列间距 3
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-3")]
+        ColumnGap3,
+        /// <summary>
+        /// 列间距 4
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-4")]
+        ColumnGap4,
+        /// <summary>
+        /// 列间距 5
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-5")]
+        ColumnGap5,
+        /// <summary>
+        /// 列间距 0（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-lg-0")]
+        ColumnGapLg0,
+        /// <summary>
+        /// 列间距 1（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-lg-1")]
+        ColumnGapLg1,
+        /// <summary>
+        /// 列间距 2（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-lg-2")]
+        ColumnGapLg2,
+        /// <summary>
+        /// 列间距 3（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-lg-3")]
+        ColumnGapLg3,
+        /// <summary>
+        /// 列间距 4（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-lg-4")]
+        ColumnGapLg4,
+        /// <summary>
+        /// 列间距 5（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-lg-5")]
+        ColumnGapLg5,
+        /// <summary>
+        /// 列间距 0（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-md-0")]
+        ColumnGapMd0,
+        /// <summary>
+        /// 列间距 1（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-md-1")]
+        ColumnGapMd1,
+        /// <summary>
+        /// 列间距 2（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-md-2")]
+        ColumnGapMd2,
+        /// <summary>
+        /// 列间距 3（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-md-3")]
+        ColumnGapMd3,
+        /// <summary>
+        /// 列间距 4（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-md-4")]
+        ColumnGapMd4,
+        /// <summary>
+        /// 列间距 5（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-md-5")]
+        ColumnGapMd5,
+        /// <summary>
+        /// 列间距 0（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-sm-0")]
+        ColumnGapSm0,
+        /// <summary>
+        /// 列间距 1（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-sm-1")]
+        ColumnGapSm1,
+        /// <summary>
+        /// 列间距 2（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-sm-2")]
+        ColumnGapSm2,
+        /// <summary>
+        /// 列间距 3（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-sm-3")]
+        ColumnGapSm3,
+        /// <summary>
+        /// 列间距 4（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-sm-4")]
+        ColumnGapSm4,
+        /// <summary>
+        /// 列间距 5（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-sm-5")]
+        ColumnGapSm5,
+        /// <summary>
+        /// 列间距 0（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xl-0")]
+        ColumnGapXl0,
+        /// <summary>
+        /// 列间距 1（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xl-1")]
+        ColumnGapXl1,
+        /// <summary>
+        /// 列间距 2（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xl-2")]
+        ColumnGapXl2,
+        /// <summary>
+        /// 列间距 3（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xl-3")]
+        ColumnGapXl3,
+        /// <summary>
+        /// 列间距 4（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xl-4")]
+        ColumnGapXl4,
+        /// <summary>
+        /// 列间距 5（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xl-5")]
+        ColumnGapXl5,
+        /// <summary>
+        /// 列间距 0（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xxl-0")]
+        ColumnGapXxl0,
+        /// <summary>
+        /// 列间距 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xxl-1")]
+        ColumnGapXxl1,
+        /// <summary>
+        /// 列间距 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xxl-2")]
+        ColumnGapXxl2,
+        /// <summary>
+        /// 列间距 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xxl-3")]
+        ColumnGapXxl3,
+        /// <summary>
+        /// 列间距 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xxl-4")]
+        ColumnGapXxl4,
+        /// <summary>
+        /// 列间距 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "column-gap-xxl-5")]
+        ColumnGapXxl5,
+        /// <summary>
+        /// 网格间距 0（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-lg-0")]
+        GLg0,
+        /// <summary>
+        /// 网格间距 1（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-lg-1")]
+        GLg1,
+        /// <summary>
+        /// 网格间距 2（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-lg-2")]
+        GLg2,
+        /// <summary>
+        /// 网格间距 3（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-lg-3")]
+        GLg3,
+        /// <summary>
+        /// 网格间距 4（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-lg-4")]
+        GLg4,
+        /// <summary>
+        /// 网格间距 5（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-lg-5")]
+        GLg5,
+        /// <summary>
+        /// 网格间距 0（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-md-0")]
+        GMd0,
+        /// <summary>
+        /// 网格间距 1（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-md-1")]
+        GMd1,
+        /// <summary>
+        /// 网格间距 2（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-md-2")]
+        GMd2,
+        /// <summary>
+        /// 网格间距 3（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-md-3")]
+        GMd3,
+        /// <summary>
+        /// 网格间距 4（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-md-4")]
+        GMd4,
+        /// <summary>
+        /// 网格间距 5（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-md-5")]
+        GMd5,
+        /// <summary>
+        /// 网格间距 0（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-sm-0")]
+        GSm0,
+        /// <summary>
+        /// 网格间距 1（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-sm-1")]
+        GSm1,
+        /// <summary>
+        /// 网格间距 2（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-sm-2")]
+        GSm2,
+        /// <summary>
+        /// 网格间距 3（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-sm-3")]
+        GSm3,
+        /// <summary>
+        /// 网格间距 4（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-sm-4")]
+        GSm4,
+        /// <summary>
+        /// 网格间距 5（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-sm-5")]
+        GSm5,
+        /// <summary>
+        /// 网格间距 0（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xl-0")]
+        GXl0,
+        /// <summary>
+        /// 网格间距 1（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xl-1")]
+        GXl1,
+        /// <summary>
+        /// 网格间距 2（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xl-2")]
+        GXl2,
+        /// <summary>
+        /// 网格间距 3（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xl-3")]
+        GXl3,
+        /// <summary>
+        /// 网格间距 4（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xl-4")]
+        GXl4,
+        /// <summary>
+        /// 网格间距 5（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xl-5")]
+        GXl5,
+        /// <summary>
+        /// 网格间距 0（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xxl-0")]
+        G_Xxl0,
+        /// <summary>
+        /// 网格间距 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xxl-1")]
+        G_Xxl1,
+        /// <summary>
+        /// 网格间距 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xxl-2")]
+        G_Xxl2,
+        /// <summary>
+        /// 网格间距 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xxl-3")]
+        G_Xxl3,
+        /// <summary>
+        /// 网格间距 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xxl-4")]
+        G_Xxl4,
+        /// <summary>
+        /// 网格间距 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "g-xxl-5")]
+        G_Xxl5,
+        /// <summary>
+        /// 水平网格间距 0（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-lg-0")]
+        GXLg0,
+        /// <summary>
+        /// 水平网格间距 1（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-lg-1")]
+        GXLg1,
+        /// <summary>
+        /// 水平网格间距 2（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-lg-2")]
+        GXLg2,
+        /// <summary>
+        /// 水平网格间距 3（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-lg-3")]
+        GXLg3,
+        /// <summary>
+        /// 水平网格间距 4（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-lg-4")]
+        GXLg4,
+        /// <summary>
+        /// 水平网格间距 5（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-lg-5")]
+        GXLg5,
+        /// <summary>
+        /// 水平网格间距 0（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-md-0")]
+        GXMd0,
+        /// <summary>
+        /// 水平网格间距 1（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-md-1")]
+        GXMd1,
+        /// <summary>
+        /// 水平网格间距 2（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-md-2")]
+        GXMd2,
+        /// <summary>
+        /// 水平网格间距 3（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-md-3")]
+        GXMd3,
+        /// <summary>
+        /// 水平网格间距 4（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-md-4")]
+        GXMd4,
+        /// <summary>
+        /// 水平网格间距 5（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-md-5")]
+        GXMd5,
+        /// <summary>
+        /// 水平网格间距 0（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-sm-0")]
+        GXSm0,
+        /// <summary>
+        /// 水平网格间距 1（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-sm-1")]
+        GXSm1,
+        /// <summary>
+        /// 水平网格间距 2（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-sm-2")]
+        GXSm2,
+        /// <summary>
+        /// 水平网格间距 3（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-sm-3")]
+        GXSm3,
+        /// <summary>
+        /// 水平网格间距 4（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-sm-4")]
+        GXSm4,
+        /// <summary>
+        /// 水平网格间距 5（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-sm-5")]
+        GXSm5,
+        /// <summary>
+        /// 水平网格间距 0（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xl-0")]
+        GXXl0,
+        /// <summary>
+        /// 水平网格间距 1（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xl-1")]
+        GXXl1,
+        /// <summary>
+        /// 水平网格间距 2（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xl-2")]
+        GXXl2,
+        /// <summary>
+        /// 水平网格间距 3（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xl-3")]
+        GXXl3,
+        /// <summary>
+        /// 水平网格间距 4（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xl-4")]
+        GXXl4,
+        /// <summary>
+        /// 水平网格间距 5（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xl-5")]
+        GXXl5,
+        /// <summary>
+        /// 水平网格间距 0（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xxl-0")]
+        GXXxl0,
+        /// <summary>
+        /// 水平网格间距 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xxl-1")]
+        GXXxl1,
+        /// <summary>
+        /// 水平网格间距 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xxl-2")]
+        GXXxl2,
+        /// <summary>
+        /// 水平网格间距 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xxl-3")]
+        GXXxl3,
+        /// <summary>
+        /// 水平网格间距 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xxl-4")]
+        GXXxl4,
+        /// <summary>
+        /// 水平网格间距 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gx-xxl-5")]
+        GXXxl5,
+        /// <summary>
+        /// 垂直网格间距 0（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-lg-0")]
+        GYLg0,
+        /// <summary>
+        /// 垂直网格间距 1（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-lg-1")]
+        GYLg1,
+        /// <summary>
+        /// 垂直网格间距 2（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-lg-2")]
+        GYLg2,
+        /// <summary>
+        /// 垂直网格间距 3（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-lg-3")]
+        GYLg3,
+        /// <summary>
+        /// 垂直网格间距 4（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-lg-4")]
+        GYLg4,
+        /// <summary>
+        /// 垂直网格间距 5（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-lg-5")]
+        GYLg5,
+        /// <summary>
+        /// 垂直网格间距 0（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-md-0")]
+        GYMd0,
+        /// <summary>
+        /// 垂直网格间距 1（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-md-1")]
+        GYMd1,
+        /// <summary>
+        /// 垂直网格间距 2（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-md-2")]
+        GYMd2,
+        /// <summary>
+        /// 垂直网格间距 3（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-md-3")]
+        GYMd3,
+        /// <summary>
+        /// 垂直网格间距 4（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-md-4")]
+        GYMd4,
+        /// <summary>
+        /// 垂直网格间距 5（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-md-5")]
+        GYMd5,
+        /// <summary>
+        /// 垂直网格间距 0（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-sm-0")]
+        GYSm0,
+        /// <summary>
+        /// 垂直网格间距 1（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-sm-1")]
+        GYSm1,
+        /// <summary>
+        /// 垂直网格间距 2（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-sm-2")]
+        GYSm2,
+        /// <summary>
+        /// 垂直网格间距 3（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-sm-3")]
+        GYSm3,
+        /// <summary>
+        /// 垂直网格间距 4（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-sm-4")]
+        GYSm4,
+        /// <summary>
+        /// 垂直网格间距 5（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-sm-5")]
+        GYSm5,
+        /// <summary>
+        /// 垂直网格间距 0（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xl-0")]
+        GYXl0,
+        /// <summary>
+        /// 垂直网格间距 1（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xl-1")]
+        GYXl1,
+        /// <summary>
+        /// 垂直网格间距 2（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xl-2")]
+        GYXl2,
+        /// <summary>
+        /// 垂直网格间距 3（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xl-3")]
+        GYXl3,
+        /// <summary>
+        /// 垂直网格间距 4（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xl-4")]
+        GYXl4,
+        /// <summary>
+        /// 垂直网格间距 5（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xl-5")]
+        GYXl5,
+        /// <summary>
+        /// 垂直网格间距 0（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xxl-0")]
+        GYXxl0,
+        /// <summary>
+        /// 垂直网格间距 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xxl-1")]
+        GYXxl1,
+        /// <summary>
+        /// 垂直网格间距 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xxl-2")]
+        GYXxl2,
+        /// <summary>
+        /// 垂直网格间距 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xxl-3")]
+        GYXxl3,
+        /// <summary>
+        /// 垂直网格间距 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xxl-4")]
+        GYXxl4,
+        /// <summary>
+        /// 垂直网格间距 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "gy-xxl-5")]
+        GYXxl5,
+        /// <summary>
+        /// 偏移 0（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-0")]
+        OffsetXxl0,
+        /// <summary>
+        /// 偏移 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-1")]
+        OffsetXxl1,
+        /// <summary>
+        /// 偏移 10（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-10")]
+        OffsetXxl10,
+        /// <summary>
+        /// 偏移 11（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-11")]
+        OffsetXxl11,
+        /// <summary>
+        /// 偏移 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-2")]
+        OffsetXxl2,
+        /// <summary>
+        /// 偏移 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-3")]
+        OffsetXxl3,
+        /// <summary>
+        /// 偏移 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-4")]
+        OffsetXxl4,
+        /// <summary>
+        /// 偏移 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-5")]
+        OffsetXxl5,
+        /// <summary>
+        /// 偏移 6（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-6")]
+        OffsetXxl6,
+        /// <summary>
+        /// 偏移 7（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-7")]
+        OffsetXxl7,
+        /// <summary>
+        /// 偏移 8（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-8")]
+        OffsetXxl8,
+        /// <summary>
+        /// 偏移 9（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "offset-xxl-9")]
+        OffsetXxl9,
+        /// <summary>
+        /// 排序 0（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-0")]
+        OrderLg0,
+        /// <summary>
+        /// 排序 1（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-1")]
+        OrderLg1,
+        /// <summary>
+        /// 排序 2（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-2")]
+        OrderLg2,
+        /// <summary>
+        /// 排序 3（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-3")]
+        OrderLg3,
+        /// <summary>
+        /// 排序 4（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-4")]
+        OrderLg4,
+        /// <summary>
+        /// 排序 5（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-5")]
+        OrderLg5,
+        /// <summary>
+        /// 排序最前（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-first")]
+        OrderLgFirst,
+        /// <summary>
+        /// 排序最后（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-lg-last")]
+        OrderLgLast,
+        /// <summary>
+        /// 排序 0（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-0")]
+        OrderMd0,
+        /// <summary>
+        /// 排序 1（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-1")]
+        OrderMd1,
+        /// <summary>
+        /// 排序 2（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-2")]
+        OrderMd2,
+        /// <summary>
+        /// 排序 3（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-3")]
+        OrderMd3,
+        /// <summary>
+        /// 排序 4（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-4")]
+        OrderMd4,
+        /// <summary>
+        /// 排序 5（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-5")]
+        OrderMd5,
+        /// <summary>
+        /// 排序最前（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-first")]
+        OrderMdFirst,
+        /// <summary>
+        /// 排序最后（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-md-last")]
+        OrderMdLast,
+        /// <summary>
+        /// 排序 0（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-0")]
+        OrderSm0,
+        /// <summary>
+        /// 排序 1（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-1")]
+        OrderSm1,
+        /// <summary>
+        /// 排序 2（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-2")]
+        OrderSm2,
+        /// <summary>
+        /// 排序 3（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-3")]
+        OrderSm3,
+        /// <summary>
+        /// 排序 4（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-4")]
+        OrderSm4,
+        /// <summary>
+        /// 排序 5（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-5")]
+        OrderSm5,
+        /// <summary>
+        /// 排序最前（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-first")]
+        OrderSmFirst,
+        /// <summary>
+        /// 排序最后（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-sm-last")]
+        OrderSmLast,
+        /// <summary>
+        /// 排序 0（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-0")]
+        OrderXl0,
+        /// <summary>
+        /// 排序 1（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-1")]
+        OrderXl1,
+        /// <summary>
+        /// 排序 2（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-2")]
+        OrderXl2,
+        /// <summary>
+        /// 排序 3（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-3")]
+        OrderXl3,
+        /// <summary>
+        /// 排序 4（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-4")]
+        OrderXl4,
+        /// <summary>
+        /// 排序 5（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-5")]
+        OrderXl5,
+        /// <summary>
+        /// 排序最前（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-first")]
+        OrderXlFirst,
+        /// <summary>
+        /// 排序最后（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xl-last")]
+        OrderXlLast,
+        /// <summary>
+        /// 排序 0（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-0")]
+        OrderXxl0,
+        /// <summary>
+        /// 排序 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-1")]
+        OrderXxl1,
+        /// <summary>
+        /// 排序 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-2")]
+        OrderXxl2,
+        /// <summary>
+        /// 排序 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-3")]
+        OrderXxl3,
+        /// <summary>
+        /// 排序 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-4")]
+        OrderXxl4,
+        /// <summary>
+        /// 排序 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-5")]
+        OrderXxl5,
+        /// <summary>
+        /// 排序最前（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-first")]
+        OrderXxlFirst,
+        /// <summary>
+        /// 排序最后（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "order-xxl-last")]
+        OrderXxlLast,
+        /// <summary>
+        /// 每行 1 列（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-lg-1")]
+        RowColsLg1,
+        /// <summary>
+        /// 每行 2 列（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-lg-2")]
+        RowColsLg2,
+        /// <summary>
+        /// 每行 3 列（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-lg-3")]
+        RowColsLg3,
+        /// <summary>
+        /// 每行 4 列（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-lg-4")]
+        RowColsLg4,
+        /// <summary>
+        /// 每行 5 列（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-lg-5")]
+        RowColsLg5,
+        /// <summary>
+        /// 每行 6 列（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-lg-6")]
+        RowColsLg6,
+        /// <summary>
+        /// 每行自动列（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-lg-auto")]
+        RowColsLgAuto,
+        /// <summary>
+        /// 每行 1 列（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-sm-1")]
+        RowColsSm1,
+        /// <summary>
+        /// 每行 2 列（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-sm-2")]
+        RowColsSm2,
+        /// <summary>
+        /// 每行 3 列（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-sm-3")]
+        RowColsSm3,
+        /// <summary>
+        /// 每行 4 列（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-sm-4")]
+        RowColsSm4,
+        /// <summary>
+        /// 每行 5 列（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-sm-5")]
+        RowColsSm5,
+        /// <summary>
+        /// 每行 6 列（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-sm-6")]
+        RowColsSm6,
+        /// <summary>
+        /// 每行自动列（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-sm-auto")]
+        RowColsSmAuto,
+        /// <summary>
+        /// 每行 1 列（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xl-1")]
+        RowColsXl1,
+        /// <summary>
+        /// 每行 2 列（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xl-2")]
+        RowColsXl2,
+        /// <summary>
+        /// 每行 3 列（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xl-3")]
+        RowColsXl3,
+        /// <summary>
+        /// 每行 4 列（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xl-4")]
+        RowColsXl4,
+        /// <summary>
+        /// 每行 5 列（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xl-5")]
+        RowColsXl5,
+        /// <summary>
+        /// 每行 6 列（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xl-6")]
+        RowColsXl6,
+        /// <summary>
+        /// 每行自动列（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xl-auto")]
+        RowColsXlAuto,
+        /// <summary>
+        /// 每行 1 列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xxl-1")]
+        RowColsXxl1,
+        /// <summary>
+        /// 每行 2 列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xxl-2")]
+        RowColsXxl2,
+        /// <summary>
+        /// 每行 3 列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xxl-3")]
+        RowColsXxl3,
+        /// <summary>
+        /// 每行 4 列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xxl-4")]
+        RowColsXxl4,
+        /// <summary>
+        /// 每行 5 列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xxl-5")]
+        RowColsXxl5,
+        /// <summary>
+        /// 每行 6 列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xxl-6")]
+        RowColsXxl6,
+        /// <summary>
+        /// 每行自动列（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-cols-xxl-auto")]
+        RowColsXxlAuto,
+        /// <summary>
+        /// 行间距 0
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-0")]
+        RowGap0,
+        /// <summary>
+        /// 行间距 1
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-1")]
+        RowGap1,
+        /// <summary>
+        /// 行间距 2
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-2")]
+        RowGap2,
+        /// <summary>
+        /// 行间距 3
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-3")]
+        RowGap3,
+        /// <summary>
+        /// 行间距 4
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-4")]
+        RowGap4,
+        /// <summary>
+        /// 行间距 5
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-5")]
+        RowGap5,
+        /// <summary>
+        /// 行间距 0（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-lg-0")]
+        RowGapLg0,
+        /// <summary>
+        /// 行间距 1（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-lg-1")]
+        RowGapLg1,
+        /// <summary>
+        /// 行间距 2（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-lg-2")]
+        RowGapLg2,
+        /// <summary>
+        /// 行间距 3（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-lg-3")]
+        RowGapLg3,
+        /// <summary>
+        /// 行间距 4（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-lg-4")]
+        RowGapLg4,
+        /// <summary>
+        /// 行间距 5（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-lg-5")]
+        RowGapLg5,
+        /// <summary>
+        /// 行间距 0（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-md-0")]
+        RowGapMd0,
+        /// <summary>
+        /// 行间距 1（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-md-1")]
+        RowGapMd1,
+        /// <summary>
+        /// 行间距 2（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-md-2")]
+        RowGapMd2,
+        /// <summary>
+        /// 行间距 3（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-md-3")]
+        RowGapMd3,
+        /// <summary>
+        /// 行间距 4（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-md-4")]
+        RowGapMd4,
+        /// <summary>
+        /// 行间距 5（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-md-5")]
+        RowGapMd5,
+        /// <summary>
+        /// 行间距 0（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-sm-0")]
+        RowGapSm0,
+        /// <summary>
+        /// 行间距 1（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-sm-1")]
+        RowGapSm1,
+        /// <summary>
+        /// 行间距 2（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-sm-2")]
+        RowGapSm2,
+        /// <summary>
+        /// 行间距 3（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-sm-3")]
+        RowGapSm3,
+        /// <summary>
+        /// 行间距 4（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-sm-4")]
+        RowGapSm4,
+        /// <summary>
+        /// 行间距 5（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-sm-5")]
+        RowGapSm5,
+        /// <summary>
+        /// 行间距 0（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xl-0")]
+        RowGapXl0,
+        /// <summary>
+        /// 行间距 1（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xl-1")]
+        RowGapXl1,
+        /// <summary>
+        /// 行间距 2（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xl-2")]
+        RowGapXl2,
+        /// <summary>
+        /// 行间距 3（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xl-3")]
+        RowGapXl3,
+        /// <summary>
+        /// 行间距 4（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xl-4")]
+        RowGapXl4,
+        /// <summary>
+        /// 行间距 5（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xl-5")]
+        RowGapXl5,
+        /// <summary>
+        /// 行间距 0（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xxl-0")]
+        RowGapXxl0,
+        /// <summary>
+        /// 行间距 1（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xxl-1")]
+        RowGapXxl1,
+        /// <summary>
+        /// 行间距 2（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xxl-2")]
+        RowGapXxl2,
+        /// <summary>
+        /// 行间距 3（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xxl-3")]
+        RowGapXxl3,
+        /// <summary>
+        /// 行间距 4（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xxl-4")]
+        RowGapXxl4,
+        /// <summary>
+        /// 行间距 5（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "row-gap-xxl-5")]
+        RowGapXxl5
     }
 }

@@ -49,7 +49,7 @@ namespace Ea.Web.Data.Operational
         /// <summary>
         /// 
         /// </summary>
-        public override string TargetSourcePrefix => Parent.PrefillingTargetSourcePrefix;
+        public override string TargetSourcePrefix => Parent.FillingTargetSourcePrefix;
 
         /// <summary>
         /// 

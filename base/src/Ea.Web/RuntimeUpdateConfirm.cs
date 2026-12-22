@@ -170,7 +170,7 @@ namespace Ea.Web
             Version toVersion = DataContext.Get<Version>();
             int processId = QueryString.Get<int>(PARAM_PROCESS);
             string site = DataContext.Get<string>(PARAM_SITE);
-            string htmlSuffix = $"<div class=\"text-black-50 small\">下载包站点：{site}</div>";
+            string htmlSuffix = $"<div class=\"text-secondary small\">下载包站点：{site}</div>";
 
             if (Kernel.ProcessId == processId)
             {
@@ -260,7 +260,16 @@ namespace Ea.Web
             if (!_continue)
             {
                 EaConfigurationSection ecs = Kernel.Properties.ConfigurationSection;
-                Program.Update(Kernel, ecs.Beta, ecs.Debug, DataContext.Get<Version>(), site: DataContext.Get<string>(PARAM_SITE));
+                try
+                {
+                    Program.Update(Kernel, ecs.Beta, ecs.Debug, DataContext.Get<Version>(), site: DataContext.Get<string>(PARAM_SITE));
+                    WritePublishAudit(DataContext.Get<Version>(), DataContext.Get<string>(PARAM_SITE), Ea.Logging.AuditResult.Success, null);
+                }
+                catch (Exception ex)
+                {
+                    WritePublishAudit(DataContext.Get<Version>(), DataContext.Get<string>(PARAM_SITE), Ea.Logging.AuditResult.Failure, ex);
+                    throw;
+                }
             }
 
             Script.RegisterAfterJs(new JavascriptBuilder(JS).Append("(")
@@ -278,6 +287,28 @@ namespace Ea.Web
                     .Add("rnd", Comb.NewComb().ToString())
                     .ToAbsoluteUrl(RunningContext, Request))
                 .Append(");"));
+        }
+        /// <summary>
+        /// 写发布审核日志
+        /// </summary>
+        /// <param name="version"></param>
+        /// <param name="site"></param>
+        /// <param name="result"></param>
+        /// <param name="error"></param>
+        private void WritePublishAudit(Version version, string site, Ea.Logging.AuditResult result, Exception error)
+        {
+            try
+            {
+                string detail = $"Version={version}; Site={site}" + (error == null ? String.Empty : $"; Error={error.Message}");
+                Log.GetLogger(typeof(RuntimeUpdateConfirm)).Audit(Ea.Logging.AuditEntry.ForEvent(
+                    Ea.Logging.AuditCategory.Other, Ea.Logging.AuditAction.Publish, result,
+                    Ea.Logging.AuditClient.Web, string.Empty, 0, detail,
+                    "Application", version == null ? String.Empty : version.ToString()));
+            }
+            catch
+            {
+                // 审核日志写入失败不影响升级
+            }
         }
     }
 }

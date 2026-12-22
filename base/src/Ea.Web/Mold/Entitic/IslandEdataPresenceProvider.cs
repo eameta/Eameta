@@ -52,9 +52,9 @@ namespace Ea.Web.Mold.Entitic
             HtmlDiv body = ControlAnatomy.Create<HtmlDiv>(runningContext).AddCss(MdiPartCssName.Body).AppendTo(root.Controls).As<HtmlDiv>();
             HtmlDiv bodySheet = ControlAnatomy.Create<HtmlDiv>(runningContext).AddCss(MdiPartCssName.BodySheet).AppendTo<HtmlDiv>(body.Controls);
 
-            ControlAnatomy.Create<Sheet>(runningContext)
+            ControlAnatomy.Create<FormPanel>(runningContext)
                 .SetDynamicPresence(kernel.GetTypeId<EdataSheetViewDynamicPresence>())
-                .AppendTo<Sheet>(bodySheet.Controls);
+                .AppendTo<FormPanel>(bodySheet.Controls);
         }
     }
 }

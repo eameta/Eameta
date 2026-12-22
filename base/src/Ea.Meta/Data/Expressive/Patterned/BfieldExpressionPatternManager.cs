@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Ea.Expressive;
 using Ea.Globalization;
@@ -61,8 +62,25 @@ namespace Ea.Data.Expressive.Patterned
                 }
             }
             ResourceManager rm = runningContext.Kernel.Resource;
-            results.Sort((d1, d2) => String.Compare( rm.GetString(d1.One.GetType()), rm.GetString(d2.One.GetType())));
-            return results;
+            return Sort(results, rm);
+        }
+
+        /// <summary>
+        /// 按模板优先级降序、显示名升序稳定排序
+        /// </summary>
+        /// <param name="results"></param>
+        /// <param name="resourceManager"></param>
+        /// <returns></returns>
+        internal static List<Duality<IBfieldExpressionPattern, Expression>> Sort(List<Duality<IBfieldExpressionPattern, Expression>> results, ResourceManager resourceManager)
+        {
+            ArgumentValidation.CheckNull(nameof(results), results);
+            ArgumentValidation.CheckNull(nameof(resourceManager), resourceManager);
+
+            // OrderByDescending + ThenBy 为稳定排序：同优先级、同显示名的样板保持扩展扫描顺序。
+            return results
+                .OrderByDescending(item => item.One.TemplatePriority)
+                .ThenBy(item => resourceManager.GetString(item.One.GetType()), StringComparer.CurrentCulture)
+                .ToList();
         }
 
         /// <summary>

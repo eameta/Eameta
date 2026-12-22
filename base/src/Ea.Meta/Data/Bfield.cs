@@ -9,6 +9,8 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
+using Ea.Authorization.Field;
 using Ea.Collections;
 using Ea.Data.Expressive;
 using Ea.Data.Expressive.Normal;
@@ -253,13 +255,70 @@ namespace Ea.Data
         }
 
         /// <summary>
-        /// 启用独立授权
+        /// 字段授权模式
         /// </summary>
-        [XmlIgnoreValue(false)]
-        public virtual bool EnableRight
+        [XmlIgnoreValue(BfieldRightMode.None)]
+        public virtual BfieldRightMode RightMode
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// 查询授权条件（仅在条件授权模式下使用，为空表示允许）
+        /// </summary>
+        public Expression QueryRightCondition
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 新增授权条件（仅在条件授权模式下使用，为空表示允许）
+        /// </summary>
+        public Expression AddRightCondition
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 修改授权条件（仅在条件授权模式下使用，为空表示允许）
+        /// </summary>
+        public Expression ModifyRightCondition
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 获取当前用户对该字段的权限集合
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public BfieldPurviewTypes GetPurviewTypes(IRunningContext runningContext)
+        {
+            return BfieldPurviewEvaluator.GetPurviewTypes(this, runningContext);
+        }
+
+        /// <summary>
+        /// 检查当前用户是否拥有该字段在指定场景下的权限
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="usage"></param>
+        /// <returns></returns>
+        public bool CheckPurview(IRunningContext runningContext, BfieldRightUsage usage)
+        {
+            return BfieldPurviewEvaluator.CheckPurview(this, runningContext, usage);
+        }
+
+        /// <summary>
+        /// 是否启用独立授权
+        /// </summary>
+        /// <returns></returns>
+        public bool IsIndependentRight()
+        {
+            return RightMode == BfieldRightMode.Independent;
         }
 
         #region 判断数据的可编辑性

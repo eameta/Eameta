@@ -114,13 +114,48 @@ namespace Ea.Xml
         /// <param name="instance"></param>
         internal override void Deserialize(Kernel kernel, XmlDeserializer deserializer, XmlReader reader, Stack<object> deserializeStack, object instance)
         {
+            // type-id 能解析时仍以它为准；缺失、格式非法或未注册时按声明类型回退
+            XmlClass propertyXmlClass = null;
+            Exception typeIdException = null;
             string propertyTypeIdString = reader.GetAttribute(XmlClass.PROPERTY_TYPE_ID);
-            if (propertyTypeIdString == null)
+            try
             {
-                throw new XmlException(Resources.Ex_Ea_Xml_XmlDeserializer_TypeIdIsNull);
+                if (propertyTypeIdString == null)
+                {
+                    throw new XmlException(Resources.Ex_Ea_Xml_XmlDeserializer_TypeIdIsNull);
+                }
+                Comb propertyTypeId = Plain.DeserializeComb(propertyTypeIdString);
+                propertyXmlClass = deserializer.ClassPool.Get(propertyTypeId);
             }
-            Comb propertyTypeId = Plain.DeserializeComb(propertyTypeIdString);
-            XmlClass propertyXmlClass = deserializer.ClassPool.Get(propertyTypeId);
+            catch (Exception ex)
+            {
+                typeIdException = ex;
+            }
+
+            if (propertyXmlClass == null)
+            {
+                // 声明类型已注册且非抽象时直接使用
+                XmlClass declaredXmlClass;
+                if (!DataType.IsAbstract && deserializer.ClassPool.TryGet(DataType, out declaredXmlClass))
+                {
+                    propertyXmlClass = declaredXmlClass;
+                }
+                else
+                {
+                    // 复杂属性的元素名是属性名，只在声明类型的派生范围内按元素名唯一匹配，不做全池匹配
+                    XmlClass namedXmlClass;
+                    if (deserializer.ClassPool.TryGetByName(reader.Name, DataType, out namedXmlClass))
+                    {
+                        propertyXmlClass = namedXmlClass;
+                    }
+                }
+            }
+
+            if (propertyXmlClass == null)
+            {
+                throw new XmlException(String.Format("无法分析Xml标签{0}的反序列化类型", reader.Name), typeIdException);
+            }
+
             IXmlDeserializingListener listener = deserializer.Listener;
 
             object propertyInstance = kernel.CreateInstance(propertyXmlClass.Type);

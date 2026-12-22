@@ -26,6 +26,41 @@ Ea.UI.Uploader = function (options) {
         uploadUrl += (uploadUrl.indexOf('?') >= 0 ? '&' : '?') + $Ea.islandParamName + '=' + Ea.Island.id;
     }
 
+    // 文件大小上限：图片/视频走各自开关，其余走默认上限
+    var imageExtensions = parseExtensions(options.imageTypes);
+    var videoExtensions = parseExtensions(options.videoTypes);
+
+    function parseExtensions(text) {
+        var result = [];
+        if (!text) return result;
+        $.each(text.split(','), function () {
+            var extension = $.trim(this).toLowerCase();
+            if (!extension) return;
+            if (extension.charAt(0) !== '.') extension = '.' + extension;
+            if (result.indexOf(extension) < 0) result.push(extension);
+        });
+        return result;
+    }
+
+    function normalizeExtension(fileName) {
+        var index = (fileName || '').lastIndexOf('.');
+        return index >= 0 ? fileName.substring(index).toLowerCase() : '';
+    }
+
+    function resolveMaxFileSize(file) {
+        var extension = normalizeExtension(file.name);
+        if (imageExtensions.indexOf(extension) >= 0) return options.imageMaxSize || 0;
+        if (videoExtensions.indexOf(extension) >= 0) return options.videoMaxSize || 0;
+        return options.maxFileSize || 0;
+    }
+
+    function formatSize(bytes) {
+        if (!bytes || bytes <= 0) return '';
+        if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+        if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return bytes + ' B';
+    }
+
     // 上传结束后的收尾处理：恢复文件选择控件
     function resetInput() {
         progressBar.hide().attr('value', 0);
@@ -33,75 +68,261 @@ Ea.UI.Uploader = function (options) {
         createInputFile();
     }
 
-    // 执行上传（原生 XMLHttpRequest + FormData 直接发送，支持上传进度）
+    // 追加查询参数
+    function buildUrl(params) {
+        var parts = [];
+        for (var key in params) {
+            if (params.hasOwnProperty(key) && params[key] !== undefined && params[key] !== null) {
+                parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(params[key]));
+            }
+        }
+        return uploadUrl + (uploadUrl.indexOf('?') >= 0 ? '&' : '?') + parts.join('&');
+    }
+
+    function parseJson(text) {
+        if (!text) return null;
+        try { return JSON.parse(text); } catch (e) { return null; }
+    }
+
+    function resolveErrorMessage(xhr, fallback) {
+        var text = xhr.responseText;
+        if (!text) return fallback;
+        var json = parseJson(text);
+        if (json && json.message) return json.message;
+        if (text.length <= 200 && text.indexOf('<') < 0) return text;
+        return fallback;
+    }
+
+    function updateProgress(loaded, total) {
+        var percent = total > 0 ? Math.round(loaded / total * 100) : 0;
+        progressBar.attr('value', percent);
+        if (options.uploading) options.uploading(loaded, total, percent);
+    }
+
+    // 登记本次上传，供页面提交前等待上传完成
+    function createPendingUpload() {
+        var doneUpload;
+        var pendingUpload = new Promise(function (resolve) { doneUpload = resolve; });
+        Ea.UI.Uploader.pendingUploads.push(pendingUpload);
+
+        return {
+            done: function () {
+                var index = Ea.UI.Uploader.pendingUploads.indexOf(pendingUpload);
+                if (index >= 0) Ea.UI.Uploader.pendingUploads.splice(index, 1);
+                doneUpload();
+            }
+        };
+    }
+
+    // 整文件上传（单个或批量）
+    function uploadWholeFiles(files) {
+        return new Promise(function (resolve, reject) {
+            var formData = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                formData.append('file', files[i]);
+            }
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', uploadUrl, true);
+            if (xhr.upload) {
+                xhr.upload.onprogress = function (e) {
+                    if (e.lengthComputable && e.total > 0) updateProgress(e.loaded, e.total);
+                };
+            }
+            xhr.onload = function () {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    resolve(parseJson(xhr.responseText) || []);
+                } else {
+                    reject(resolveErrorMessage(xhr, '上传失败（HTTP ' + xhr.status + '）。'));
+                }
+            };
+            xhr.onerror = function () { reject('上传失败，请检查网络连接。'); };
+            xhr.send(formData);
+        });
+    }
+
+    // 分片上传单个文件（init -> part... -> complete）
+    function uploadChunkedFile(file) {
+        return new Promise(function (resolve, reject) {
+            var chunkSize = parseInt(options.chunkSize, 10) || (5 * 1024 * 1024);
+            var chunkRetry = parseInt(options.chunkRetry, 10);
+            if (isNaN(chunkRetry) || chunkRetry < 0) chunkRetry = 2;
+
+            var uploadId = null;
+            var partSize = chunkSize;
+            var partCount = 0;
+            var receivedBytes = 0;
+
+            function fail(message) { reject(message); }
+
+            function complete() {
+                var xhr = new XMLHttpRequest();
+                xhr.open('POST', buildUrl({ action: 'complete', uploadId: uploadId }), true);
+                xhr.onload = function () {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        resolve(parseJson(xhr.responseText) || []);
+                    } else {
+                        fail(resolveErrorMessage(xhr, '上传完成失败（HTTP ' + xhr.status + '）。'));
+                    }
+                };
+                xhr.onerror = function () { fail('上传完成失败，请检查网络连接。'); };
+                xhr.send(null);
+            }
+
+            function nextPart() {
+                // 最后一片可能小于 partSize：已接收量达到文件大小时必须直接完成，
+                // 不能再用 floor(receivedBytes / partSize) 计算下一片，否则会反复重传最后一片。
+                if (receivedBytes >= file.size) {
+                    complete();
+                    return;
+                }
+
+                var index = Math.floor(receivedBytes / partSize);
+                if (index >= partCount) {
+                    complete();
+                    return;
+                }
+                sendPart(index, 0);
+            }
+
+            function sendPart(index, attempt) {
+                var start = index * partSize;
+                var end = Math.min(start + partSize, file.size);
+                var blob = file.slice(start, end);
+
+                var xhr = new XMLHttpRequest();
+                xhr.open('POST', buildUrl({ action: 'part', uploadId: uploadId, index: index }), true);
+                if (xhr.upload) {
+                    xhr.upload.onprogress = function (e) {
+                        if (e.lengthComputable) updateProgress(start + Math.min(e.loaded, end - start), file.size);
+                    };
+                }
+                xhr.onload = function () {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        var result = parseJson(xhr.responseText);
+                        receivedBytes = result && typeof result.receivedBytes === 'number' ? result.receivedBytes : end;
+                        updateProgress(receivedBytes, file.size);
+                        nextPart();
+                        return;
+                    }
+
+                    if (xhr.status === 409) {
+                        var conflict = parseJson(xhr.responseText);
+                        if (conflict && typeof conflict.receivedBytes === 'number') {
+                            receivedBytes = conflict.receivedBytes;
+                            nextPart();
+                            return;
+                        }
+                    }
+
+                    if (attempt < chunkRetry) {
+                        sendPart(index, attempt + 1);
+                        return;
+                    }
+                    fail(resolveErrorMessage(xhr, '分片上传失败（HTTP ' + xhr.status + '）。'));
+                };
+                xhr.onerror = function () {
+                    if (attempt < chunkRetry) {
+                        sendPart(index, attempt + 1);
+                        return;
+                    }
+                    fail('分片上传失败，请检查网络连接。');
+                };
+                var formData = new FormData();
+                formData.append('file', blob, file.name);
+                xhr.send(formData);
+            }
+
+            var initXhr = new XMLHttpRequest();
+            initXhr.open('POST', buildUrl({
+                action: 'init',
+                fileName: file.name,
+                fileSize: file.size,
+                mimeType: file.type || 'application/octet-stream',
+                partSize: chunkSize
+            }), true);
+            initXhr.onload = function () {
+                if (initXhr.status >= 200 && initXhr.status < 300) {
+                    var init = parseJson(initXhr.responseText);
+                    if (!init || !init.uploadId) {
+                        fail('分片上传初始化失败。');
+                        return;
+                    }
+                    uploadId = init.uploadId;
+                    partSize = init.partSize || chunkSize;
+                    partCount = init.partCount || Math.ceil(file.size / partSize);
+                    receivedBytes = init.receivedBytes || 0;
+                    updateProgress(receivedBytes, file.size);
+                    nextPart();
+                } else {
+                    fail(resolveErrorMessage(initXhr, '分片上传初始化失败（HTTP ' + initXhr.status + '）。'));
+                }
+            };
+            initXhr.onerror = function () { fail('分片上传初始化失败，请检查网络连接。'); };
+            initXhr.send(null);
+        });
+    }
+
+    // 执行上传（小文件整文件直传；大文件按分片上传）
     function upload(inputFile) {
         var fileList = inputFile.get(0).files;
         if (!fileList || fileList.length === 0) return;
 
-        var formData = new FormData();
+        var files = [];
         for (var i = 0; i < fileList.length; i++) {
-            formData.append('file', fileList[i]);
+            var maxFileSize = resolveMaxFileSize(fileList[i]);
+            if (maxFileSize > 0 && fileList[i].size > maxFileSize) {
+                if (options.error) options.error('文件“' + fileList[i].name + '”大小超过上限（' + formatSize(maxFileSize) + '）。');
+                resetInput();
+                return;
+            }
+            files.push(fileList[i]);
         }
 
         // 进入上传状态
         inputContainer.hide();
         progressBar.attr('value', 0).show();
 
-        // 登记本次上传，供页面提交前等待上传完成
-        var doneUpload;
-        var pendingUpload = new Promise(function (resolve) { doneUpload = resolve; });
-        Ea.UI.Uploader.pendingUploads.push(pendingUpload);
-        function finishUpload() {
-            var index = Ea.UI.Uploader.pendingUploads.indexOf(pendingUpload);
-            if (index >= 0) Ea.UI.Uploader.pendingUploads.splice(index, 1);
-            doneUpload();
+        var pending = createPendingUpload();
+        var chunkThreshold = parseInt(options.chunkThreshold, 10) || parseInt(options.chunkSize, 10) || (5 * 1024 * 1024);
+        var needsChunk = false;
+        for (var i = 0; i < files.length; i++) {
+            if (files[i].size > chunkThreshold) {
+                needsChunk = true;
+                break;
+            }
         }
 
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', uploadUrl, true);
-
-        // 上传进度
-        if (xhr.upload) {
-            xhr.upload.onprogress = function (e) {
-                var percent = 0;
-                if (e.lengthComputable && e.total > 0) {
-                    percent = Math.round(e.loaded / e.total * 100);
-                }
-                progressBar.attr('value', percent);
-                if (options.uploading) options.uploading(e.loaded, e.total, percent);
-            };
+        var uploadPromise;
+        if (!needsChunk) {
+            uploadPromise = uploadWholeFiles(files);
+        } else {
+            var collected = [];
+            uploadPromise = Promise.resolve();
+            for (var i = 0; i < files.length; i++) {
+                (function (file) {
+                    uploadPromise = uploadPromise.then(function () {
+                        var one = file.size > chunkThreshold ? uploadChunkedFile(file) : uploadWholeFiles([file]);
+                        return one.then(function (newFiles) {
+                            collected = collected.concat(newFiles || []);
+                        });
+                    });
+                })(files[i]);
+            }
+            uploadPromise = uploadPromise.then(function () { return collected; });
         }
 
-        // 上传完成（服务端返回新文件信息的 JSON 数组）
-        xhr.onload = function () {
+        uploadPromise.then(function (newFiles) {
             resetInput();
-            try {
-                if (xhr.status >= 200 && xhr.status < 300) {
-                    var newFiles = [];
-                    try { newFiles = JSON.parse(xhr.responseText) || []; } catch (e) { }
-                    if (options.uploaded) options.uploaded(newFiles);
-                }
-                else if (options.error) {
-                    options.error('上传失败（HTTP ' + xhr.status + '）。');
-                }
-            }
-            finally {
-                finishUpload();
-            }
-        };
-
-        // 上传出错
-        xhr.onerror = function () {
+            if (options.uploaded) options.uploaded(newFiles || []);
+        }, function (message) {
             resetInput();
-            try {
-                if (options.error) options.error('上传失败，请检查网络连接。');
-            }
-            finally {
-                finishUpload();
-            }
-        };
-
-        xhr.send(formData);
+            if (options.error) options.error(message || '上传失败。');
+        }).then(function () {
+            pending.done();
+        }, function () {
+            pending.done();
+        });
     }
 
     // 创建<input type="file" />控件，并加入
@@ -407,6 +628,14 @@ Ea.UI.FileInput = function (options) {
         multiple: options.CountUpperLimit > 1,
         uploadUrl: options.UploadUrl,
         accept: options.Accept,
+        maxFileSize: options.MaxFileSize,
+        imageMaxSize: options.ImageMaxSize,
+        videoMaxSize: options.VideoMaxSize,
+        imageTypes: options.ImageTypes,
+        videoTypes: options.VideoTypes,
+        chunkSize: options.ChunkSize,
+        chunkThreshold: options.ChunkThreshold,
+        chunkRetry: options.ChunkRetry,
         // 上传失败
         error: function (message) {
             Ea.alert(message);

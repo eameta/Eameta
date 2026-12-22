@@ -85,7 +85,7 @@ namespace Ea.Data.Computing.NumericOffset
             }
 
             // 保存所有目标
-            targets.Save(runningContext);
+            targets.Save(runningContext, computing.GetCheckVersionFieldNames());
         }
 
         /// <summary>
@@ -135,11 +135,7 @@ namespace Ea.Data.Computing.NumericOffset
             // 找不到目标时调用目标缺失处理
             if (!targets.HasLatest())
             {
-                // 如果目标缺失处理返回假，表明没有目标，且不需要继续处理
-                if (!ProcessMissingTarget(runningContext, source, targets))
-                {
-                    return;
-                }
+                ProcessMissingTarget(runningContext, source, targets);
             }
             Offset(EvaluateOffsets(runningContext, source, false), targets.Latest);
         }
@@ -178,11 +174,8 @@ namespace Ea.Data.Computing.NumericOffset
                     }
                 }
 
-                // 如果目标缺失处理返回假，表明没有目标，且不需要继续处理
-                if (!ProcessMissingTarget(runningContext, source, targets))
-                {
-                    return;
-                }
+                // 目标缺失处理
+                ProcessMissingTarget(runningContext, source, targets);
             }
 
             Offset(EvaluateOffsets(runningContext, source, true), targets.Latest);
@@ -212,10 +205,7 @@ namespace Ea.Data.Computing.NumericOffset
             if (!targets.HasLatest())
             {
                 // 目标缺失处理
-                if (!ProcessMissingTarget(runningContext, source, targets))
-                {
-                    return;
-                }
+                ProcessMissingTarget(runningContext, source, targets);
             }
 
             if (targets.HasLatest())
@@ -284,9 +274,7 @@ namespace Ea.Data.Computing.NumericOffset
                 decimal offset = offsets[offsetItem.TargetBfield.EntityFieldName];
                 foreach (Edata target in targets)
                 {
-                    Decimal current = Convert.ToDecimal(target[targetItemName]);
-                    Decimal result = Decimal.Add(current, offset);
-                    target[targetItemName] = Convert.ChangeType(result, target.Entity.Fields[targetItemName].DataType.NetType);
+                    NumericOffsetComputing.ApplyOffset(target, target.Entity.Fields[targetItemName], offset);
                 }
             }
         }
@@ -299,18 +287,18 @@ namespace Ea.Data.Computing.NumericOffset
         /// <param name="runningContext"></param>
         /// <param name="source"></param>
         /// <param name="targets"></param>
-        private bool ProcessMissingTarget(IRunningContext runningContext, Edata source, Targets targets )
+        private void ProcessMissingTarget(IRunningContext runningContext, Edata source, Targets targets )
         {
-            // 忽略
-            if ( computing.MissingTargetTreatment == NumericOffsetMissingTargetTreatment.Ignore )
+            switch (computing.MissingTargetTreatment)
             {
-                return false;
-            }
-
-            // 中断
-            if (computing.MissingTargetTreatment == NumericOffsetMissingTargetTreatment.Abort)
-            {
-                throw new EaException("找不到偏移目标。");
+                // 中断
+                case NumericOffsetMissingTargetTreatment.Abort:
+                    throw new EaException("找不到偏移目标。");
+                // 自动添加
+                case NumericOffsetMissingTargetTreatment.New:
+                    break;
+                default:
+                    throw new EaException($"不支持的目标缺失处理方式：{computing.MissingTargetTreatment}。");
             }
 
             // 自动添加
@@ -327,7 +315,6 @@ namespace Ea.Data.Computing.NumericOffset
             {
                 throw new EaException( "自动添加偏移目标失败，添加后仍然找不到偏移目标。" );
             }
-            return true;
         }
 
         #endregion
@@ -385,11 +372,12 @@ namespace Ea.Data.Computing.NumericOffset
             /// 
             /// </summary>
             /// <param name="runningContext"></param>
-            public void Save(IRunningContext runningContext)
+            /// <param name="checkVersionFieldNames">需要强制版本检查的偏移目标字段名集合</param>
+            public void Save(IRunningContext runningContext, IEnumerable<string> checkVersionFieldNames)
             {
                 foreach (Edata data in dictionary.Values)
                 {
-                    EdataCommand.Execute(runningContext, data);
+                    EdataCommand.Execute(runningContext, data, checkVersionFieldNames);
                 }
             }
         }

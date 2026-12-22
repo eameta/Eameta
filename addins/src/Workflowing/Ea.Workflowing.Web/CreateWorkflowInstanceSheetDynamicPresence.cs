@@ -27,7 +27,7 @@ namespace Ea.Workflowing.Web
     /// 发起流程实例基础表单
     /// </summary>
     [GuidAttribute("37c28903-7559-4b96-8368-26f787ce7147")] //0389c2375975964b836826f787ce7147
-    sealed class CreateWorkflowInstanceSheetDynamicPresence : AbstractDynamicPresence<Sheet>
+    sealed class CreateWorkflowInstanceSheetDynamicPresence : AbstractDynamicPresence<FormPanel>
     {
         /// <summary>
         /// 
@@ -36,7 +36,7 @@ namespace Ea.Workflowing.Web
         /// <param name="designing"></param>
         /// <param name="parent"></param>
         /// <param name="root"></param>
-        protected override void Load(IRunningContext runningContext, bool designing, Control parent, Sheet root)
+        protected override void Load(IRunningContext runningContext, bool designing, Control parent, FormPanel root)
         {
             Kernel kernel = runningContext.Kernel;
             root.AddCss(SpacingCssName.MB2, LayoutCssName.Row, LayoutCssName.G2);

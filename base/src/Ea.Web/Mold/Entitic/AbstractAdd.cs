@@ -9,19 +9,21 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
-using System;
-using System.CodeDom;
-using System.Runtime.InteropServices;
 using Ea.Acting;
 using Ea.Data;
 using Ea.Data.Island;
 using Ea.Data.Operational;
 using Ea.Expressive;
+using Ea.Globalization;
 using Ea.Web.Data.Operational;
+using Ea.Web.Mold.Field;
 using Ea.Web.Responsive;
 using Ea.Web.UI;
 using Ea.Web.UI.Presentation;
 using Ea.Xml;
+using System;
+using System.CodeDom;
+using System.Runtime.InteropServices;
 
 namespace Ea.Web.Mold.Entitic
 {
@@ -30,12 +32,18 @@ namespace Ea.Web.Mold.Entitic
     /// </summary>
     [QueryString(PARAM_PREFILLING, typeof(DataPrefilling), false)]
     [QueryString(PARAM_FILLING_IMMEDIATELY, typeof(string), false)]
+    [QueryString(PARAM_AUTO_SELECT, typeof(string), false)]
     public abstract class AbstractAdd<T> : AbstractDesignablePageControl<T> where T : AbstractAddResponderExtension
     {
         /// <summary>
         /// 
         /// </summary>
         public const string PARAM_PREFILLING = "pfil";
+
+        /// <summary>
+        /// 选择器弹窗新增数据后的回传函数名（带此参数时保存成功后跳转到回传页）
+        /// </summary>
+        public const string PARAM_AUTO_SELECT = "asel";
 
         /// <summary>
         /// 
@@ -156,7 +164,10 @@ namespace Ea.Web.Mold.Entitic
         {
             base.DataResourceInitialize(parent, current);
             AddOperation addOperation = GetResponderExtension().AddOperation;
-            current.Add<Edata>(addOperation.ToSpecs()).Add<BentityRuntimeAccess>();
+            current.Items.Add<Edata>(string.Empty, string.Empty)
+                .AddDisplayName(new PlainMultilingualText("页面新增数据"))
+                .AddSpecs(addOperation.ToSpecs());
+            current.Add<BentityRuntimeAccess>();
         }
 
         /// <summary>

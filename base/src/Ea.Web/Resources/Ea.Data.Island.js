@@ -101,6 +101,15 @@ Ea.Data.Island = function (islandId) {
                 data.set(edataModify.Changes.Json);
                 $.each(edataModify.Changes.Json, function (fieldName) {
                     edataEventsPool.invoke(edataModify.EntitySn, edataModify.DataId, fieldName);
+
+                    // 服务端计算或联动产生的字段变化同样需要触发表达式估值（如动态可见条件），
+                    // 否则只有用户直接编辑的字段才会重算。type-id/Id 是指令自身的元数据，不是数据字段。
+                    if (fieldName === 'type-id' || fieldName === 'Id') {
+                        return;
+                    }
+                    $.each(expressionPool.get(edataModify.EntitySn, edataModify.DataId, fieldName), function () {
+                        batcher.calcByClient(this);
+                    });
                 });
             });
         }

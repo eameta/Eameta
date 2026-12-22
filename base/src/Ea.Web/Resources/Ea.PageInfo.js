@@ -26,6 +26,11 @@ Ea.PageInfo = function (id) {
    **/
    this.detail = null;
    /**
+   历史页面路径（由早到晚，含当前页面），用于标签悬停提示
+   @property pathStack {Array}
+   **/
+   this.pathStack = [];
+   /**
    帧窗口名称，用于回退时回发到正确的帧窗口
    @property frameName {String}
    **/

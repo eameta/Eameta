@@ -53,6 +53,17 @@ namespace Ea.Meta
         /// </summary>
         protected void RestartModelServices()
         {
+            Ea.RunningContext stagingContext = Ea.RunningContext.UnwrapRunningContext(this.RunningContext);
+            if (stagingContext != null && stagingContext.IsStagingRestartDeferred)
+            {
+                // 暂存作用域内延迟重启：登记受影响的服务，由作用域结束时统一重启一次
+                foreach (Type serviceType in modelServiceTypes)
+                {
+                    stagingContext.AddStagingServiceType(serviceType);
+                }
+                return;
+            }
+
             // 以原子重启方式执行：重启期间其它线程对相关服务的获取会等待，避免与元数据变更事务互等
             Kernel.Services.Restart(RunningContext, modelServiceTypes);
         }

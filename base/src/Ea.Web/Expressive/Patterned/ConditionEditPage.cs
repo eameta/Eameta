@@ -537,8 +537,9 @@ Ea.pb(expressionInput);
             int[] selectCoordinates = DataContext.Get<int[]>();
             coordinatesInput.InitialValue = Plain.Serialize(selectCoordinates);
 
+            // 清空要同时清掉显示文本（displayPlain/displayHtml），与提交回调的三个参数保持一致
             clearButton.AddAttribute(HtmlAttribute.Onclick, new StringBuilder()
-                                                                                .Append("Ea.getOpener().").Append(callback).Append(".val('','');")
+                                                                                .Append("Ea.getOpener().").Append(callback).Append(".val('','','');")
                                                                                 .Append("Ea.closeModal();")
                                                                                 .ToString());
             cancelButton.AddAttribute(HtmlAttribute.Onclick, "Ea.closeModal();");
@@ -679,13 +680,13 @@ Ea.pb(expressionInput);
             // 参考
             viewExpressionResourceButton = new HtmlA();
             viewExpressionResourceButton.SetContent(GetString(UsualText.Ref))
-                .AddCss(BtnCssName.Btn, BtnCssName.BtnLight)
+                .AddCss(BtnCssName.Btn, BtnCssName.BtnInfo)
                 .AppendTo(head.Right);
             // 获取表达式
             viewExpressionButton = new HtmlClientButton();
             viewExpressionButton.SetContent("获取表达式", HtmlContentPosition.SpaceEnd)
                 .SetIcon(Iconic.Icons.Eye)
-                .AddCss(BtnCssName.Btn, BtnCssName.BtnLight)
+                .AddCss(BtnCssName.Btn, BtnCssName.BtnInfo)
                 .AppendTo(head.Right);
             // 确定按钮
             new HtmlButton()

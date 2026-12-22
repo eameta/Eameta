@@ -44,6 +44,11 @@ namespace Ea.Meta
         /// </summary>
         protected override void Execute()
         {
+            if (RunningContext.Kernel.DesignStoreType == MetaStoreType.None)
+            {
+                throw new MetaException("当前未配置可写的设计等级（DesignStoreType），设计功能不可用。");
+            }
+
             // 设计态元数据变更期间持有写锁；事务场景由 OnTransactionEnd 释放，非事务场景由本方法释放
             IDisposable metaWrite = RunningContext.EnterMetaWrite();
             try

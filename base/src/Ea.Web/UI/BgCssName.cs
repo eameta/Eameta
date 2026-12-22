@@ -201,6 +201,11 @@ namespace Ea.Web.UI
         /// 
         /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "text-bg-dark")]
-        TextBgDark
+        TextBgDark,
+        /// <summary>
+        /// 背景不透明度 100
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "bg-opacity-100")]
+        BgOpacity100
     }
 }

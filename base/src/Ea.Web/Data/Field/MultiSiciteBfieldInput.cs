@@ -11,6 +11,7 @@
 
 using Ea.Data;
 using Ea.Json;
+using Ea.Web.Mold;
 using Ea.Web.Mold.Field;
 using Ea.Web.Responsive;
 using Ea.Xml;
@@ -91,7 +92,7 @@ public sealed class MultiSiciteBfieldInput: AbstractBfieldHtmlElementControl<Mul
         }
         valueInput.InitialValue = initialJson.ToJsonString();
 
-        if (MultiSiciteBfieldMultiplePickerPopup.TryGetResponder(RunningContext, Bfield, out Responder responder))
+        if (MultiplePickerOptions.TryGetResponder(RunningContext, Bfield, out Responder responder))
         {
             AddAttribute(HtmlAttribute.DataPopup, new UrlBuilder(responder).ToAbsoluteUrl(RunningContext, Request));
         }

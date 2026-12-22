@@ -38,19 +38,44 @@ namespace Ea.Authorization
         /// </summary>
         protected override void Execute()
         {
-            RoleRightBentitySpec specification = Service<IBentitySpecService>().GetValid<RoleRightBentitySpec>();
-            RunningContext.Actuator<IDao>().CreateCriteria(specification.EntityName)
-                .Add(specification.RoleBfield.EntityBicite.BuildEq(roleKey))
-                .Delete();
-            Service<IRightService>().RefreshRoleRight(roleKey);
-
+            RoleRightBentitySpec specification = null;
             try
             {
+                specification = Service<IBentitySpecService>().GetValid<RoleRightBentitySpec>();
+                RunningContext.Actuator<IDao>().CreateCriteria(specification.EntityName)
+                    .Add(specification.RoleBfield.EntityBicite.BuildEq(roleKey))
+                    .Delete();
+                Service<IRightService>().RefreshRoleRight(roleKey);
+                RunningContext.TranscationEnd(new ReleaseRoleRightCacheCommand(roleKey));
+
+                WriteAudit(specification, Ea.Logging.AuditResult.Success, null);
+            }
+            catch (Exception ex)
+            {
+                WriteAudit(specification, Ea.Logging.AuditResult.Failure, ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 写权限变更审核日志
+        /// </summary>
+        /// <param name="specification"></param>
+        /// <param name="result"></param>
+        /// <param name="error"></param>
+        private void WriteAudit(RoleRightBentitySpec specification, Ea.Logging.AuditResult result, Exception error)
+        {
+            try
+            {
+                int entitySn = specification == null ? 0 : specification.Bentity.Entity.Sn;
                 Ea.Logging.AuditEntry entry = Ea.Logging.AuditEntry.ForData(
-                    new DataKey(specification.Bentity.Entity.Sn, Comb.Empty), Ea.Logging.AuditAction.PermissionChange, null, 1,
-                    $"RoleKey={roleKey}");
+                    new DataKey(entitySn, Comb.Empty), Ea.Logging.AuditAction.PermissionChange, null, 1,
+                    $"RoleKey={roleKey}" + (error == null ? String.Empty : $"; Error={error.Message}"));
                 entry.Category = Ea.Logging.AuditCategory.Permission;
                 entry.Client = Ea.Logging.AuditClient.Web;
+                entry.Result = result;
+                entry.TargetType = "RoleRight";
+                entry.TargetId = roleKey.ToString();
                 Log.GetLogger(typeof(RoleRightDeleteCommand)).Audit(entry);
             }
             catch

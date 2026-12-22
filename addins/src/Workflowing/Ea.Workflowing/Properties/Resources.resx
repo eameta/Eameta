@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -267,6 +267,9 @@
   <data name="Property_Ea_Workflowing_Persistent_WorkflowBentitySpec_DataBfield" xml:space="preserve">
     <value>数据</value>
   </data>
+  <data name="Property_Ea_Workflowing_Persistent_WorkflowBentitySpec_PreviousInstanceBfield" xml:space="preserve">
+    <value>前一个流程实例</value>
+  </data>
   <data name="Property_Ea_Workflowing_Persistent_WorkflowBentitySpec_RunningNumberBfield" xml:space="preserve">
     <value>流水号</value>
   </data>
@@ -360,6 +363,15 @@
   <data name="Property_Ea_Workflowing_Transition_ToActivity" xml:space="preserve">
     <value>目标节点</value>
   </data>
+  <data name="Property_Ea_Workflowing_Workflow_AllowRepeatStart" xml:space="preserve">
+    <value>允许重复发起</value>
+  </data>
+  <data name="Property_Ea_Workflowing_Workflow_AutoBindDataRecordStatusBfield" xml:space="preserve">
+    <value>自动绑定数据记录状态字段</value>
+  </data>
+  <data name="Property_Ea_Workflowing_Workflow_SpecifiedDataRecordStatusBfieldName" xml:space="preserve">
+    <value>指定数据记录状态字段</value>
+  </data>
   <data name="Property_Ea_Workflowing_Workflow_Activities" xml:space="preserve">
     <value>节点</value>
   </data>
@@ -452,6 +464,9 @@
   </data>
   <data name="Type_Ea_Workflowing_Persistent_WorkflowBentitySpec" xml:space="preserve">
     <value>流程</value>
+  </data>
+  <data name="Type_Ea_Workflowing_Persistent_WorkflowInstanceBfield" xml:space="preserve">
+    <value>流程实例</value>
   </data>
   <data name="Type_Ea_Workflowing_Persistent_WorkflowWorkItemBentitySpec" xml:space="preserve">
     <value>流程工作项</value>
@@ -812,5 +827,20 @@
   </data>
   <data name="Property_Ea_Workflowing_Persistent_WorkflowBentitySpec_SponsorNameBfield" xml:space="preserve">
     <value>发起人名</value>
+  </data>
+  <data name="Enum_Ea_Workflowing_WorkflowUsualText_CreateWorkflow" xml:space="preserve">
+    <value>送审</value>
+  </data>
+  <data name="Enum_Ea_Workflowing_WorkflowUsualText_ViewWorkflow0_1" xml:space="preserve">
+    <value>查看流程{0}-{1}</value>
+  </data>
+  <data name="Enum_Ea_Workflowing_WorkflowUsualText_ActivityCc0" xml:space="preserve">
+    <value>流程{0}:抄送</value>
+  </data>
+  <data name="Enum_Ea_Workflowing_WorkflowUsualText_ActivityExecute0" xml:space="preserve">
+    <value>流程{0}:审批</value>
+  </data>
+  <data name="Enum_Ea_Workflowing_WorkflowUsualText_ActivityAllocate0" xml:space="preserve">
+    <value>流程{0}:分派</value>
   </data>
 </root>

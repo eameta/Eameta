@@ -101,12 +101,23 @@ namespace Ea.Web.Expressive.Normal
             if (!LabelIsHidden)
             {
                 writer.AddAttribute(HtmlAttribute.Class, "query-label");
+
+                string labelText = null;
+                if (LabelText != null)
+                {
+                    labelText = LabelText.Get(RunningContext);
+                    RenderLabelTextBeforeTag(writer, labelText);
+                }
+                else
+                {
+                    BeforeRenderLabel(writer);
+                }
                 writer.RenderBeginTag(HtmlTag.Label);
                 try
                 {
-                    if (LabelText != null)
+                    if (labelText != null)
                     {
-                        HttpUtil.HtmlEncode(LabelText.Get(RunningContext), writer);
+                        HttpUtil.HtmlEncode(labelText, writer);
                     }
                     else if (Label.Count > 0)
                     {
@@ -135,6 +146,24 @@ namespace Ea.Web.Expressive.Normal
                 control.RenderControl(writer);
             }
             writer.RenderEndTag();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        /// <param name="labelText"></param>
+        protected virtual void RenderLabelTextBeforeTag(HtmlWriter writer, string labelText)
+        {
+            writer.AddAttribute(HtmlAttribute.Title, labelText);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="writer"></param>
+        protected virtual void BeforeRenderLabel(HtmlWriter writer)
+        {
         }
 
         /// <summary>

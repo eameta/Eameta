@@ -401,6 +401,12 @@ namespace Ea
             List<T> results = new List<T>(metaItems.Count);
             foreach(MetaItem metaItem in metaItems)
             {
+                if (metaItem.Lcid != 0)
+                {
+                    // 资源项（多语言显示名）不是主元模型数据，跳过反序列化
+                    continue;
+                }
+
                 try
                 {
                     results.Add(metaItem.Deserialize<T>(kernel));
@@ -606,6 +612,24 @@ namespace Ea
 
         #endregion
 
+        /// <summary>
+        /// 进入元数据暂存作用域（作用域内通过 <see cref="CreateSetCommand(IRunningContext, MetaItem)"/> 等入口写入的元数据进入暂存区）
+        /// </summary>
+        /// <param name="runningContext">运行上下文</param>
+        /// <param name="transactionId">变更事务标识</param>
+        /// <param name="deferRestart">是否延迟到作用域结束时统一重启相关服务</param>
+        /// <returns>作用域</returns>
+        public static IDisposable EnterStaging(IRunningContext runningContext, Comb transactionId, bool deferRestart = true)
+        {
+            ArgumentValidation.CheckNull("runningContext", runningContext);
+            Ea.RunningContext context = Ea.RunningContext.UnwrapRunningContext(runningContext);
+            if (context == null)
+            {
+                throw new ArgumentException("运行上下文不支持暂存作用域。", nameof(runningContext));
+            }
+            return context.EnterStaging(transactionId, deferRestart);
+        }
+
         #region 创建元数据持久化命令
 
         /// <summary>
@@ -618,7 +642,19 @@ namespace Ea
         {
             ArgumentValidation.CheckNull("runningContext", runningContext);
             ArgumentValidation.CheckNull("metaItem", metaItem);
-            return MetaStorageManager.GetManager(runningContext.Kernel).Get(metaItem.StoreType).CreateSetCommand(metaItem);
+            IMetaStorage storage = MetaStorageManager.GetManager(runningContext.Kernel).Get(metaItem.StoreType);
+            Comb stagingTransactionId = runningContext.StagingTransactionId;
+            if (!stagingTransactionId.IsEmpty)
+            {
+                // 暂存作用域内：写入暂存区，不改变正式版本
+                Ea.RunningContext stagingContext = Ea.RunningContext.UnwrapRunningContext(runningContext);
+                if (stagingContext != null)
+                {
+                    stagingContext.AddStagingServiceTypeByPath(metaItem.Path);
+                }
+                return storage.CreateSetTransactionCommand(metaItem, stagingTransactionId);
+            }
+            return storage.CreateSetCommand(metaItem);
         }
 
         /// <summary>
@@ -631,7 +667,19 @@ namespace Ea
         {
             ArgumentValidation.CheckNull("runningContext", runningContext);
             ArgumentValidation.CheckNull("metaItem", metaItem);
-            return MetaStorageManager.GetManager(runningContext.Kernel).Get(metaItem.StoreType).CreateDeleteCommand(metaItem);
+            IMetaStorage storage = MetaStorageManager.GetManager(runningContext.Kernel).Get(metaItem.StoreType);
+            Comb stagingTransactionId = runningContext.StagingTransactionId;
+            if (!stagingTransactionId.IsEmpty)
+            {
+                // 暂存作用域内：保存为暂存的删除操作，不改变正式版本
+                Ea.RunningContext stagingContext = Ea.RunningContext.UnwrapRunningContext(runningContext);
+                if (stagingContext != null)
+                {
+                    stagingContext.AddStagingServiceTypeByPath(metaItem.Path);
+                }
+                return storage.CreateDeleteTransactionCommand(metaItem, stagingTransactionId);
+            }
+            return storage.CreateDeleteCommand(metaItem);
         }
 
         #endregion
@@ -680,6 +728,15 @@ namespace Ea
         /// 设计中标志，置于路径开始，用于表示该元模型正处于设计中
         /// </summary>
         public const string PATH_DESIGNING_SYMBOL = "!";
+
+        /// <summary>
+        /// 最近删除的元数据项路径（元数据存储的内部标记项）。
+        /// 每次删除元数据时把被删除项的路径写入该项，使该项的版本跟上删除动作，
+        /// 保证存储的最高版本（GetMaxVersion）不会因删除而回退或不变。
+        /// 该项作为普通元数据项随应用包一起导出/导入，因此导入后目标站点的最高版本与包版本一致；
+        /// 它也会出现在设计器的元数据项列表中，并使导出包记录的元数据数量（Count）加一。
+        /// </summary>
+        public const string LATEST_DELETED_META_PATH = "__LATEST_DELETED__";
 
         /// <summary>
         /// 

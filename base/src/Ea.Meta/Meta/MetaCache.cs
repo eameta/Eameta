@@ -130,7 +130,7 @@ namespace Ea.Meta
             foreach (KeyTree<string, MetaCacheNode> child in current.Children)
             {
                 builder.AppendLine(RecursiveCalculateFullHash(child));
-                if (!child.Value.IsDirectory)
+                if (child.Value == null || !child.Value.IsDirectory)
                 {
                     childItemCount++;
                 }
@@ -146,7 +146,7 @@ namespace Ea.Meta
         /// <returns></returns>
         public int GetTotal()
         {
-            return root.Children.GetTotal(delegate(KeyTree<string, MetaCacheNode> treeNode) { return !treeNode.Value.IsDirectory; });
+            return root.Children.GetTotal(delegate(KeyTree<string, MetaCacheNode> treeNode) { return treeNode.Value != null && !treeNode.Value.IsDirectory; });
         }
 
         #region 获取符合条件的所有元数据项，并支持分页

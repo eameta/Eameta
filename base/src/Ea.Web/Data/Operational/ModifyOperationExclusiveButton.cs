@@ -239,15 +239,15 @@ public sealed class ModifyOperationExclusiveButton: ActButton, IBentityOperation
     /// <returns></returns>
     private ModifyOperation GetOperation(Edata data)
     {
-        if (Operation1.CheckDataRange(RunningContext, Principal.Current, data, true))
+        if (Operation1 != null && Operation1.CheckDataRange(RunningContext, Principal.Current, data, true))
         {
             return Operation1;
         }
-        else if (Operation2.CheckDataRange(RunningContext, Principal.Current, data, true))
+        else if (Operation2 != null && Operation2.CheckDataRange(RunningContext, Principal.Current, data, true))
         {
             return Operation2;
         }
-        else if (Operation3.CheckDataRange(RunningContext, Principal.Current, data, true))
+        else if (Operation3 != null && Operation3.CheckDataRange(RunningContext, Principal.Current, data, true))
         {
             return Operation3;
         }

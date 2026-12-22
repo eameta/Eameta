@@ -78,6 +78,7 @@ namespace Ea.Web
                 .AddValue("getIdTokensUrl", UrlBuilder.Create<GetIdTokens>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
                 .AddValue("islandSyncUrl", UrlBuilder.Create<IslandSync>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
                 .AddValue("islandParamName", WebConfiguration.GetCurrent(kernel).DataIslandParamName)
+                .AddValue("pageLoadingTimeout", WebConfiguration.GetCurrent(kernel).PageLoadingTimeoutSeconds)
                 .AddValue("patternedConditionEditUrl", UrlBuilder.Create<ConditionEditPage>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
                 .AddValue("ordersEditUrl", UrlBuilder.Create<OrdersEditPage>(kernel).ToAbsoluteUrl(runningContext, httpRequest))
                 .AddValue("spaceGif", WebUtil.SPACE_GIF)

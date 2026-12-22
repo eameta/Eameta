@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using System.Diagnostics;
+using Ea.Globalization;
 
 namespace Ea.Meta
 {
@@ -41,6 +42,10 @@ namespace Ea.Meta
         protected override void Execute()
         {
             GetMao().SetInTransaction(metaItem, transactionId);
+            if (metaItem.Lcid != 0)
+            {
+                MetaResourceManager.GetManager(Kernel).Clear(metaItem.Lcid);
+            }
         }
     }
 
@@ -73,6 +78,10 @@ namespace Ea.Meta
         protected override void Execute()
         {
             GetMao().RemoveInTransaction(localPath, lcid, transactionId);
+            if (lcid != 0)
+            {
+                MetaResourceManager.GetManager(Kernel).Clear(lcid);
+            }
         }
     }
 }

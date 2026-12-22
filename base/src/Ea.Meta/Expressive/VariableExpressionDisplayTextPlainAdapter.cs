@@ -31,5 +31,18 @@ namespace Ea.Expressive
         {
             writer.Append("$").Append(VariableExpressionDisplayTextUtil.Get(runningContext, resource, displayText.Name));
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="resource"></param>
+        /// <param name="displayText"></param>
+        /// <param name="writer"></param>
+        /// <param name="options"></param>
+        protected override void Write(IRunningContext runningContext, ExpressionResource resource, VariableExpressionDisplayText displayText, StringBuilder writer, ExpressionDisplayOptions options)
+        {
+            writer.Append("$").Append(VariableExpressionDisplayTextUtil.Get(runningContext, resource, displayText.Name, options));
+        }
     }
 }

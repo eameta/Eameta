@@ -70,11 +70,11 @@ namespace Ea.Deployment
         /// <param name="applicationPackage"></param>
         public void Execute(IRunningContext runningContext, ApplicationPackage applicationPackage)
         {
+            Kernel kernel = runningContext.Kernel;
+
             try
             {
                 Progress.EnqueueLog("开始导入");
-
-                Kernel kernel = runningContext.Kernel;
 
                 // 存放进度文件
                 MetaPersistence persistence = new MetaPersistence(runningContext, applicationPackage.BaseDirectory);
@@ -121,9 +121,6 @@ namespace Ea.Deployment
                     AddInitial(runningContext, persistence, entitySn);
                 }
 
-                // 重启平台
-                kernel.Release(true);
-
                 Progress.IsSuccess = true;
             }
             catch(Exception ex)
@@ -134,7 +131,29 @@ namespace Ea.Deployment
             {
                 Progress.EnqueueLog("导入结束");
                 Progress.IsCompleted = true;
-                Progress.WriteToFile(runningContext.Kernel, ImportId);
+
+                // 先把进度写入文件，再释放内核：内核释放后临时目录会被清理，
+                // 进度文件写不进去时，后续轮询会一直读不到“已完成”状态。
+                try
+                {
+                    Progress.WriteToFile(kernel, ImportId);
+                }
+                catch(Exception ex)
+                {
+                    Logger.Error($"Write import progress \"{ImportId}\" error.", ex);
+                }
+                finally
+                {
+                    // 重启平台：整个导入流程只在这里释放一次内核，且必须在进度落盘之后
+                    try
+                    {
+                        kernel.Release(true);
+                    }
+                    catch(Exception ex)
+                    {
+                        Logger.Error("Release kernel after import error.", ex);
+                    }
+                }
             }
         }
 

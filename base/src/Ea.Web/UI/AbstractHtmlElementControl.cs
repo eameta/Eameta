@@ -26,13 +26,16 @@ namespace Ea.Web.UI
     [MetaCss]
     public abstract class AbstractHtmlElementControl : Control
     {
+        // 注意：CALC_JS / CALC_JS_MIN 必须是"函数表达式"（以 }) 结尾，不能带结尾分号），
+        // 调用方会在其后面拼接实参构成立即调用，例如 (function(...){...})(element, fields, instruction);
+        // 若这里多写一个分号，生成的就是"函数表达式语句 + 逗号表达式"，注册代码永远不会执行。
         const string CALC_JS = @"(function(element, dataKeyFields, instruction){
-  if (!Ea.Island) return;
+  if (!Ea.Island) {if (window.console) console.warn('Ea.Island is not initialized, dynamic visible condition skipped.');return;}
   function toggle(value) {if (value) $(element).show(); else $(element).hide();}
   $.each(dataKeyFields, function(){ Ea.Island.calc(this.entitySn, this.dataId, this.fields, instruction, toggle);});
 })";
-        // 采用https://www.htool.com/dev/js.html的Yui压缩
-        const string CALC_JS_MIN = "(function(b,a,c){if(!Ea.Island){return}function d(e){if(e){$(b).show()}else{$(b).hide()}}$.each(a,function(){Ea.Island.calc(this.entitySn,this.dataId,this.fields,c,d)})});";
+        // 采用https://www.htool.com/dev/js.html的Yui压缩，注意去掉最后加的分号！！！
+        const string CALC_JS_MIN = "(function(b,a,c){if(!Ea.Island){if(window.console){console.warn('Ea.Island is not initialized, dynamic visible condition skipped.')}return}function d(e){if(e){$(b).show()}else{$(b).hide()}}$.each(a,function(){Ea.Island.calc(this.entitySn,this.dataId,this.fields,c,d)})})";
 
         const string STYLE_JS = @"(function(s) {
     // 获取当前正在执行的 script 标签（引用不会改变，用 const）
@@ -52,7 +55,7 @@ namespace Ea.Web.UI
         currentScript.parentNode.insertBefore(style, currentScript.nextSibling);
     }
 })";
-        // 采用https://www.htool.com/dev/js.html的UglifyJS压缩
+        // 采用https://www.htool.com/dev/js.html的UglifyJS压缩，注意去掉最后加的分号！！！
         internal const string STYLE_JS_MIN = "(function(n){const t=currentScript||document.currentScript,i=document.createElement(\"style\");t.nonce&&(i.nonce=t.nonce);i.textContent=n;t.parentNode&&t.parentNode.insertBefore(i,t.nextSibling)})";
 
         private HtmlAttributes attributes;
@@ -189,24 +192,54 @@ namespace Ea.Web.UI
         }
 
         /// <summary>
+        /// 当前文本对齐方式
+        /// </summary>
+        [XmlIgnoreValue(TextAlign.Auto)]
+        public TextAlign TextAlign
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 设置文本对齐方式
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
         public AbstractHtmlElementControl SetTextAlign(TextAlign value)
         {
+            TextAlign = value;
+            return this;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected virtual TextAlign GetTextAlign()
+        {
+            return TextAlign;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static TextCssName? TextAlignToCssName(TextAlign value)
+        {
             switch (value)
             {
-                case TextAlign.Center:
-                    return AddCss(TextCssName.TextCenter);
-
                 case TextAlign.Left:
-                    return AddCss(TextCssName.TextStart);
+                    return TextCssName.TextStart;
+
+                case TextAlign.Center:
+                    return TextCssName.TextCenter;
 
                 case TextAlign.Right:
-                    return AddCss(TextCssName.TextEnd);
+                    return TextCssName.TextEnd;
             }
-            return this;
+            return null;
         }
 
         /// <summary>
@@ -521,11 +554,9 @@ namespace Ea.Web.UI
                             .Add("fields", new JsonArray().AddRange(pair.Value)));
                     }
 
-                    Script.RegisterAfterJs(new JavascriptBuilder(CALC_JS_MIN).Append("(")
-                        .JQuery(this)
-                        .Comma(dataKeyFieldsJson)
-                        .Comma(JsonUtil.Serialize(Kernel, islandCalcInstruction))
-                        .Append(");"));
+                    // 客户端脚本需要按控件标识选中元素
+                    IsShowClientId = true;
+                    Script.RegisterAfterJs(BuildDynamicVisibleScript(ClientId, dataKeyFieldsJson, JsonUtil.Serialize(Kernel, islandCalcInstruction)));
                 }
             }
 
@@ -549,6 +580,30 @@ namespace Ea.Web.UI
             {
                 Script.RegisterAfterJs(AfterJs);
             }
+        }
+
+        /// <summary>
+        /// 构建动态可见条件的客户端注册脚本
+        /// </summary>
+        /// <remarks>
+        /// <see cref="CALC_JS_MIN"/> 是函数表达式（不含结尾分号），本方法在其后拼接实参形成立即调用。
+        /// </remarks>
+        /// <param name="clientId">控件的客户端标识</param>
+        /// <param name="dataKeyFields">涉及的数据标识与字段集合</param>
+        /// <param name="instruction">表达式估值指令</param>
+        /// <returns>可直接注册的脚本语句</returns>
+        internal static string BuildDynamicVisibleScript(string clientId, JsonArray dataKeyFields, JsonNode instruction)
+        {
+            ArgumentValidation.CheckEmpty(nameof(clientId), clientId);
+            ArgumentValidation.CheckNull(nameof(dataKeyFields), dataKeyFields);
+            ArgumentValidation.CheckNull(nameof(instruction), instruction);
+
+            return new JavascriptBuilder(CALC_JS_MIN)
+                .Append("($('#").Append(clientId).Append("')")
+                .Comma(dataKeyFields)
+                .Comma(instruction)
+                .Append(");")
+                .ToString();
         }
 
         /// <summary>
@@ -581,6 +636,16 @@ namespace Ea.Web.UI
 
             // 处理class（样式名称）
             string _cssName = ExecuteCssName();
+            // 特殊处理文本对齐样式，用于快速默认对齐方式，比如：在字段上定义的默认对齐方式
+            TextAlign textAlign = GetTextAlign();
+            if (textAlign != TextAlign.Auto)
+            {
+                var textAlignCssName = TextAlignToCssName(textAlign);
+                if (textAlignCssName.HasValue)
+                {
+                    _cssName = CssUtil.JoinName(_cssName, CssName.ToString(RunningContext, textAlignCssName.Value));
+                }
+            }
             if (!string.IsNullOrEmpty(_cssName))
             {
                 writer.AddAttribute(HtmlAttribute.Class, _cssName);
@@ -689,6 +754,16 @@ namespace Ea.Web.UI
 
             // 处理class（样式名称）
             string _cssName = ExecuteCssName();
+            // 特殊处理文本对齐样式，用于快速默认对齐方式，比如：在字段上定义的默认对齐方式
+            TextAlign textAlign = GetTextAlign();
+            if (textAlign != TextAlign.Auto)
+            {
+                var textAlignCssName = TextAlignToCssName(textAlign);
+                if (textAlignCssName.HasValue)
+                {
+                    _cssName = CssUtil.JoinName(_cssName, CssName.ToString(RunningContext, textAlignCssName.Value));
+                }
+            }
             if (!string.IsNullOrEmpty(_cssName))
             {
                 writer.AddAttribute(HtmlAttribute.Class, _cssName);

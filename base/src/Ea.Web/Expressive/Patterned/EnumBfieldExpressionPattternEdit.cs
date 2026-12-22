@@ -27,10 +27,24 @@ namespace Ea.Web.Expressive.Patterned
     [Product(typeof(EnumBfieldExpressionPattern))]
     sealed class EnumBfieldExpressionPattternEdit : AbstractExpressionPatternEdit<EnumBfieldExpressionPattern>
     {
+        const string JS = @"(function(select, otherEl, inEl){
+select.on('change', function(){
+    if (select.val() == 'In'){
+        otherEl.hide();
+        inEl.show();
+    }else{
+        otherEl.show();
+        inEl.hide();
+    }
+});
+})";
         private Literal leftExpressionView;
         private HtmlInputString leftExpressionInput;
         private HtmlSelect<RelationalOperator> operatorSelect;
         private EnumBfieldExpressionShortcutSelect rightExpressionSelect;
+
+        private EnumBfieldMultipleEdit rightInEdit;
+        private AbstractHtmlElementControl rightInContainer;
 
         /// <summary>
         /// 
@@ -41,11 +55,28 @@ namespace Ea.Web.Expressive.Patterned
 
             EnsureChildControls();
 
-            RelationalExpression relational = (RelationalExpression)Expression;
-            RelationalOperator @operator = relational is EqExpression ? RelationalOperator.Eq : RelationalOperator.Ne;
-            Expression left = relational.Left;
-            Expression right = relational.Right;
-            VariableExpression.EnsureLeftVariable(ref left, ref right);
+            Expression left;
+            Expression right;
+            RelationalOperator @operator;
+            if (Expression is RelationalExpression relational)
+            {
+                @operator = relational.GetRelationalOperator();
+                left = relational.Left;
+                right = relational.Right;
+                VariableExpression.EnsureLeftVariable(ref left, ref right);
+            }
+            else if (Expression is InExpression inExpression)
+            {
+                @operator = RelationalOperator.In;
+                left = inExpression.Left;
+                right = null;
+                rightInEdit.InitialCheckedValues = inExpression.GetInt32Args();
+            }
+            else
+            {
+                Visible = false;
+                return;
+            }
 
             // 左变量表达式
             leftExpressionInput.InitialValue = left.ToString();
@@ -56,17 +87,34 @@ namespace Ea.Web.Expressive.Patterned
             Bfield bfield;
             if (bentity.Fields.TryGetByEntityItem(field.Name, out bfield))
             {
-                rightExpressionSelect.Bfield = (EnumBfield) bfield;
+                rightExpressionSelect.Bfield = (EnumBfield)bfield;
+                rightInEdit.Bfield = (EnumBfield)bfield;
             }
 
             // 运算符
             operatorSelect.Options.Add(new ControlDataItem<RelationalOperator>(GetString(RelationalOperator.Eq), RelationalOperator.Eq));
             operatorSelect.Options.Add(new ControlDataItem<RelationalOperator>(GetString(RelationalOperator.Ne), RelationalOperator.Ne));
+            operatorSelect.Options.Add(new ControlDataItem<RelationalOperator>(GetString(RelationalOperator.In), RelationalOperator.In));
             operatorSelect.InitialValue = @operator;
+
+            Script.RegisterAfterJs(new JavascriptBuilder(JS).Append("(")
+                .JQuery(operatorSelect)
+                .Comma().JQuery(rightExpressionSelect)
+                .Comma().JQuery(rightInContainer)
+                .Append(");").ToString());
 
             // 右表达式
             rightExpressionSelect.EditExpressionResource = EditExpressionResource;
-            rightExpressionSelect.InitialValue = right;
+
+            if (operatorSelect.GetCurrentValue() == RelationalOperator.In)
+            {
+                rightExpressionSelect.AddStyle(HtmlStyle.Display, HtmlStyleValue.NONE);
+            }
+            else
+            {
+                rightInContainer.AddStyle(HtmlStyle.Display, HtmlStyleValue.NONE);
+                rightExpressionSelect.InitialValue = right;
+            }
         }
 
         /// <summary>
@@ -83,9 +131,14 @@ namespace Ea.Web.Expressive.Patterned
             operatorSelect.NonselectOptionEnable = false;
             operatorSelect.PostBackValueEnable = false;
             operatorSelect.AddCss(FormCssName.FormSelect, ConditionEditPageCssName.Operator);
+            operatorSelect.IsShowClientId = true;
             operatorSelect.EnhancePluginEnable = false;
 
             container.Add(rightExpressionSelect = new EnumBfieldExpressionShortcutSelect());
+            rightExpressionSelect.IsShowClientId = true;
+
+            container.Add(rightInContainer = Create<HtmlDiv>(rightInEdit = new EnumBfieldMultipleEdit() { Inline = true }).AddCss(LayoutCssName.ColAuto));
+            rightInContainer.IsShowClientId = true;
         }
 
         /// <summary>
@@ -104,16 +157,25 @@ namespace Ea.Web.Expressive.Patterned
 
             Expression left = Kernel.Plain.Deserialize<Expression>(leftString);
             RelationalOperator @operator = operatorSelect.GetPostBackValue();
-            Expression right = rightExpressionSelect.GetPostBackValue();
 
-            if (right == null)
+            if (@operator == RelationalOperator.In)
             {
-                expression = null;
-                return false;
+                int[] values = rightInEdit.GetPostBackValue();
+                expression = new InExpression(left, values);
+                return true;
             }
+            else
+            {
+                Expression right = rightExpressionSelect.GetPostBackValue();
+                if (right == null)
+                {
+                    expression = null;
+                    return false;
+                }
 
-            expression = (@operator == RelationalOperator.Eq ? (Expression)new EqExpression(left, right) : new NeExpression(left, right));
-            return true;
+                expression = RelationalExpression.Create(@operator, left, right);
+                return true;
+            }
         }
     }
 }

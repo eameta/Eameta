@@ -14,6 +14,7 @@ using Ea.Data.Validating;
 using Ea.Expressive;
 using Ea.Web;
 using Ea.Web.UI;
+using Ea.Workflowing.Persistent;
 using Ea.Workflowing.Runtime;
 using System;
 using System.Collections.Generic;
@@ -31,7 +32,8 @@ namespace Ea.Workflowing.Web
     [GuidAttribute("54be8903-e5b4-4bbb-8098-f7696d861cf8")] //0389be54b4e5bb4b8098f7696d861cf8
     public sealed class CreateWorkflowInstanceSelect: AbstractPageControl
     {
-        HtmlSelect<Comb> workflowSelect;
+        private HtmlSelect<Comb> workflowSelect;
+        private DataKey dataKey;
 
         /// <summary>
         /// 
@@ -41,7 +43,7 @@ namespace Ea.Workflowing.Web
         protected override void DataContextInitialize(DataContext parent, DataContext current)
         {
             base.DataContextInitialize(parent, current);
-            current.Set(QueryString.Get<DataKey>(WebParms.DATA_KEY));
+            current.Set(dataKey = QueryString.Get<DataKey>(WebParms.DATA_KEY));
         }
 
         /// <summary>
@@ -64,7 +66,7 @@ namespace Ea.Workflowing.Web
 
             HtmlDiv body = CreateBody(Controls);
 
-            Sheet sheet = new Sheet();
+            FormPanel sheet = new FormPanel();
             body.Controls.Add(sheet.AddCss(LayoutCssName.Row, LayoutCssName.G2));
             
             FormGroup sheetItem = new FormGroup();
@@ -73,6 +75,23 @@ namespace Ea.Workflowing.Web
             workflowSelect.NonselectOptionEnable = true;
             workflowSelect.NonselectValueHandler = () => Comb.Empty;
             sheet.Controls.Add(sheetItem);
+
+            // 填充可发起的流程（数据先决条件 + 重复发起限制）
+            if (!dataKey.IsEmpty)
+            {
+                Edata data = Inquiry.Get(RunningContext, dataKey);
+                if (data != null)
+                {
+                    WorkflowBentitySpec bentitySpec = BentitySpec.Get<WorkflowBentitySpec>(RunningContext);
+                    foreach (Workflow workflow in Service<IWorkflowService>().GetAll(WorkflowPublishingStatus.Released))
+                    {
+                        if (bentitySpec.CanStart(RunningContext, workflow, data))
+                        {
+                            workflowSelect.AddOption(workflow.DisplayName.Get(RunningContext), workflow.Id);
+                        }
+                    }
+                }
+            }
 
             ButtonsBar bottom = CreateFoot(Controls);
 

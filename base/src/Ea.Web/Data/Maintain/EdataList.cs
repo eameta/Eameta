@@ -155,7 +155,7 @@ namespace Ea.Web.Data.Maintain
                     .AppendTo(head.Right);
             }
 
-            // 依存计算
+            // 依存联动
             if (Service<IBentityComputingService>().TryGetTarget<DependentTarget>(Bentity.EntityName, out _))
             {
                 HtmlA.Create<DependentTargetPage>(RunningContext, GetString<DependentTarget>())
@@ -176,8 +176,8 @@ namespace Ea.Web.Data.Maintain
             // 查看表信息
             HtmlA.Create<TableInfoView>(RunningContext, GetString<TableInfo>())
                 .AddParameter(PARAM_ENTITY, Bentity.EntityName)
-                //.SetUsualTarget(AnchorTarget.Modal)
-                //.SetModal(ModalSize.Middle, ModalReturnAction.None)
+                .SetUsualTarget(AnchorTarget.Modal)
+                .SetModal(ModalSize.Middle, ModalReturnAction.None)
                 .AddCss(BtnCssName.Btn, BtnCssName.BtnOutlineInfo)
                 .AppendTo(head.Right);
 

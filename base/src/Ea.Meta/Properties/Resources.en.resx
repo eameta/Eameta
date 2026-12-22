@@ -225,6 +225,15 @@
   <data name="Enum_Ea_Data_BfieldCategory_Other" xml:space="preserve">
     <value>Other</value>
   </data>
+  <data name="Enum_Ea_Data_BfieldRightMode_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldRightMode_Independent" xml:space="preserve">
+    <value>Independent</value>
+  </data>
+  <data name="Enum_Ea_Data_BfieldRightMode_Conditional" xml:space="preserve">
+    <value>Conditional</value>
+  </data>
   <data name="Enum_Ea_Data_BfieldUsings_Edit" xml:space="preserve">
     <value>Edit</value>
   </data>
@@ -266,9 +275,6 @@
   </data>
   <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Abort" xml:space="preserve">
     <value>Abort</value>
-  </data>
-  <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_Ignore" xml:space="preserve">
-    <value>Ignore</value>
   </data>
   <data name="Enum_Ea_Data_Computing_NumericOffset_NumericOffsetMissingTargetTreatment_New" xml:space="preserve">
     <value>Add Automatically</value>
@@ -418,7 +424,7 @@
     <value>Table</value>
   </data>
   <data name="Enum_Ea_UsualMetaModel_BentityComputing" xml:space="preserve">
-    <value>Inter-table Computation</value>
+    <value>Inter-table Linkage</value>
   </data>
   <data name="Enum_Ea_UsualMetaModel_Bfield" xml:space="preserve">
     <value>Field</value>
@@ -462,6 +468,9 @@
   <data name="Ex_Ea_Data_AbstractFieldBfield_NullEntityFieldName" xml:space="preserve">
     <value>Field ({0}) does not specify the entity field name.</value>
   </data>
+  <data name="Ex_Ea_Data_AbstractNativeBfield_InvalidRedundantCiteBfield" xml:space="preserve">
+    <value>Field "{0}" is configured as a redundant field, but its redundant relation field "{1}" is neither a single-table reference field nor a dictionary field.</value>
+  </data>
   <data name="Ex_Ea_Data_BentityConfigurator_NotFoundByName" xml:space="preserve">
     <value>No table named "{0}" was found.</value>
   </data>
@@ -473,6 +482,18 @@
   </data>
   <data name="Ex_Ea_Data_Citing_CiteRequirement_CannotDeleting" xml:space="preserve">
     <value>Data "{0}" ({1}) cannot be deleted because it is referenced by data "{2}" ({3}).</value>
+  </data>
+  <data name="Ex_Ea_Data_Command_EdataDeleteCommand_Conflict" xml:space="preserve">
+    <value>Concurrent conflict while deleting {0} data ({1}): the data does not exist or has been deleted by another operation. Please refresh and try again.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_OffsetPrecisionLost" xml:space="preserve">
+    <value>The numeric offset result "{0}" cannot be written exactly to target field "{1}". Check that the offset expression matches the target field's data type and precision.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceConditionOnlySourceEntity" xml:space="preserve">
+    <value>The source condition of the numeric offset computing can only reference fields of source entity "{0}"; field "{1}" is not allowed.</value>
+  </data>
+  <data name="Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields" xml:space="preserve">
+    <value>The trigger condition of the DataListening model can only reference fields of entity "{0}"; field "{1}" is not allowed.</value>
   </data>
   <data name="Ex_Ea_Data_Filling_BentityFillingKeyPlainSerializer_BadFormat" xml:space="preserve">
     <value>Invalid filling ID format: {0}.</value>
@@ -993,6 +1014,21 @@
   <data name="Property_Ea_Authorization_RoleInheritBentitySpec_ToBfield" xml:space="preserve">
     <value>Inheritance Relation Target</value>
   </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_KeyBfield" xml:space="preserve">
+    <value>State Key</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_VersionBfield" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_LockOwnerBfield" xml:space="preserve">
+    <value>Lock Owner</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_LockTimeBfield" xml:space="preserve">
+    <value>Lock Time</value>
+  </data>
+  <data name="Property_Ea_Authorization_RoleInheritStateBentitySpec_UpdatedTimeBfield" xml:space="preserve">
+    <value>Updated Time</value>
+  </data>
   <data name="Property_Ea_Authorization_RoleInheritItem_Entity" xml:space="preserve">
     <value>Relation Source Table</value>
   </data>
@@ -1046,6 +1082,15 @@
   </data>
   <data name="Property_Ea_Authorization_UserRoleTransference_UserItem" xml:space="preserve">
     <value>User Field</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleExpansion_EntityName" xml:space="preserve">
+    <value>Expansion Table</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleExpansion_RoleJoinPrefix" xml:space="preserve">
+    <value>Expansion Relation</value>
+  </data>
+  <data name="Property_Ea_Authorization_UserRoleExpansion_RoleJoinSequence" xml:space="preserve">
+    <value>Expansion Relation</value>
   </data>
   <data name="Property_Ea_Authorization_UserSystemRoleBentitySpec_SystemRoleBfield" xml:space="preserve">
     <value>System Role</value>
@@ -1251,6 +1296,12 @@
   <data name="Property_Ea_Data_AbstractNativeBfield_UniqueMessage" xml:space="preserve">
     <value>Unique Constraint Message</value>
   </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_ValidationCondition" xml:space="preserve">
+    <value>Validation Condition</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_ValidationAlertMessage" xml:space="preserve">
+    <value>Validation Alert Message</value>
+  </data>
   <data name="Property_Ea_Data_AbstractNumericBfield_IncludeLowerLimit" xml:space="preserve">
     <value>Include Lower Limit</value>
   </data>
@@ -1416,8 +1467,17 @@
   <data name="Property_Ea_Data_Bfield_EnableQueryShortcut" xml:space="preserve">
     <value>Quick Query</value>
   </data>
-  <data name="Property_Ea_Data_Bfield_EnableRight" xml:space="preserve">
-    <value>Enable Independent Authorization</value>
+  <data name="Property_Ea_Data_Bfield_RightMode" xml:space="preserve">
+    <value>Authorization Mode</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_QueryRightCondition" xml:space="preserve">
+    <value>Query Authorization Condition</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_AddRightCondition" xml:space="preserve">
+    <value>Add Authorization Condition</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_ModifyRightCondition" xml:space="preserve">
+    <value>Modify Authorization Condition</value>
   </data>
   <data name="Property_Ea_Data_Bfield_GetIsInputable" xml:space="preserve">
     <value>Inputtable</value>
@@ -1908,9 +1968,6 @@
   <data name="Property_Ea_Data_MetaEnumBfield_Items" xml:space="preserve">
     <value>Enumeration Items</value>
   </data>
-  <data name="Property_Ea_Data_MetaEnumBfield_MetaEnumItems" xml:space="preserve">
-    <value>Meta Enumeration Item Set</value>
-  </data>
   <data name="Property_Ea_Data_MetaEnumItems_Items" xml:space="preserve">
     <value>Item Set</value>
   </data>
@@ -1919,9 +1976,6 @@
   </data>
   <data name="Property_Ea_Data_MetaTextEnumBfield_Items" xml:space="preserve">
     <value>Enumeration Items</value>
-  </data>
-  <data name="Property_Ea_Data_MetaTextEnumBfield_MetaTextEnumItems" xml:space="preserve">
-    <value>Text Meta Enumeration Item Set</value>
   </data>
   <data name="Property_Ea_Data_MetaTextEnumItems_Items" xml:space="preserve">
     <value>Item Set</value>
@@ -2499,6 +2553,9 @@
   <data name="Property_Ea_SysTasking_SysTaskBentitySpec_StatusBfield" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Property_Ea_SysTasking_SysTaskBentitySpec_TypeBfield" xml:space="preserve">
+    <value>Task Type</value>
+  </data>
   <data name="Property_Ea_SysTasking_SysTaskBentitySpec_UserBfield" xml:space="preserve">
     <value>User</value>
   </data>
@@ -2802,10 +2859,10 @@ Checks whether the current user has execution permission for the specified opera
     <value>Disable Editing</value>
   </data>
   <data name="TypeRes_Ea_Data_Computing_BentityComputing_SourceSourcePrefix" xml:space="preserve">
-    <value>Table Computation Source Table</value>
+    <value>Inter-table Linkage Source Table</value>
   </data>
   <data name="TypeRes_Ea_Data_Computing_BentityComputing_TargetSourcePrefix" xml:space="preserve">
-    <value>Table Computation Target Table</value>
+    <value>Inter-table Linkage Target Table</value>
   </data>
   <data name="TypeRes_Ea_Data_Expressive_ExistsExpression_IsNot_false" xml:space="preserve">
     <value>Form Record Exists</value>
@@ -3128,6 +3185,9 @@ Checks whether the current user has execution permission for the specified opera
   <data name="Type_Ea_Authorization_RoleInheritBentitySpec" xml:space="preserve">
     <value>Role Inheritance</value>
   </data>
+  <data name="Type_Ea_Authorization_RoleInheritStateBentitySpec" xml:space="preserve">
+    <value>Role Inheritance State</value>
+  </data>
   <data name="Type_Ea_Authorization_RoleInheritCalculatingAction" xml:space="preserve">
     <value>Role Inheritance Recalculation</value>
   </data>
@@ -3157,6 +3217,45 @@ Checks whether the current user has execution permission for the specified opera
   </data>
   <data name="Type_Ea_Authorization_UserRoleTransference" xml:space="preserve">
     <value>User Role Relation</value>
+  </data>
+  <data name="Type_Ea_Authorization_UserRoleExpansion" xml:space="preserve">
+    <value>Expansion Table</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_EntityNameEmpty" xml:space="preserve">
+    <value>The expansion table entity name cannot be empty.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_SameAsUserRole" xml:space="preserve">
+    <value>The expansion target entity cannot be the same as the user role entity &quot;{0}&quot;.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_DuplicateEntityName" xml:space="preserve">
+    <value>The expansion target entity &quot;{0}&quot; is configured more than once; each expansion table can be configured only once in the same user role specification.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_NotFound" xml:space="preserve">
+    <value>The expansion target entity &quot;{0}&quot; was not found.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_MustBeNoId" xml:space="preserve">
+    <value>The expansion target entity &quot;{0}&quot; must be an entity without an identifier.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_UserRoleFieldMissing" xml:space="preserve">
+    <value>The user role specification is missing the user field or role field, so the expansion target cannot be validated.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_FieldMissing" xml:space="preserve">
+    <value>The expansion target entity &quot;{0}&quot; is missing the {1} field &quot;{2}&quot;.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_FieldTypeMismatch" xml:space="preserve">
+    <value>The {1} field &quot;{2}&quot; of expansion target entity &quot;{0}&quot; has a type different from that in the user role table.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinNotConfigured" xml:space="preserve">
+    <value>The expansion target entity &quot;{0}&quot; has no expansion relation configured.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinParseFailed" xml:space="preserve">
+    <value>The expansion relation of expansion target entity &quot;{0}&quot; cannot be parsed.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEmpty" xml:space="preserve">
+    <value>The expansion relation of expansion target entity &quot;{0}&quot; cannot be empty.</value>
+  </data>
+  <data name="Ex_Ea_Authorization_UserRoleExpansion_RoleJoinEndNotRole" xml:space="preserve">
+    <value>The expansion relation of expansion target entity &quot;{0}&quot; must end at a role entity.</value>
   </data>
   <data name="Type_Ea_Authorization_UserRoleUserAddTrigger" xml:space="preserve">
     <value>User Role Source Add Trigger</value>
@@ -3276,16 +3375,16 @@ Checks whether the current user has execution permission for the specified opera
     <value>Save Modify Data Command</value>
   </data>
   <data name="Type_Ea_Data_Computing_BentityComputing" xml:space="preserve">
-    <value>Inter-table Computation</value>
+    <value>Inter-table Linkage</value>
   </data>
   <data name="Type_Ea_Data_Computing_Dependent_DependentComputing" xml:space="preserve">
-    <value>Dependency Computation</value>
+    <value>Dependency Linkage</value>
   </data>
   <data name="Type_Ea_Data_Computing_Dependent_DependentTarget" xml:space="preserve">
     <value>Dependency Target Model</value>
   </data>
   <data name="Type_Ea_Data_Computing_Extreme_ExtremumComputing" xml:space="preserve">
-    <value>Extremum Computation</value>
+    <value>Extremum Linkage</value>
   </data>
   <data name="Type_Ea_Data_Computing_Extreme_ExtremumItem" xml:space="preserve">
     <value>Extremum Item</value>
@@ -3297,16 +3396,16 @@ Checks whether the current user has execution permission for the specified opera
     <value>Extremum Target Model</value>
   </data>
   <data name="Type_Ea_Data_Computing_FeatureExtract_FeatureExtractComputing" xml:space="preserve">
-    <value>Feature Extraction Computation</value>
+    <value>Feature Extraction Linkage</value>
   </data>
   <data name="Type_Ea_Data_Computing_FeatureExtract_FeatureExtractPoint" xml:space="preserve">
     <value>Feature Extraction Point</value>
   </data>
   <data name="Type_Ea_Data_Computing_IBentityComputingService" xml:space="preserve">
-    <value>Inter-table Computation Service</value>
+    <value>Inter-table Linkage Service</value>
   </data>
   <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetComputing" xml:space="preserve">
-    <value>Numeric Offset Computation</value>
+    <value>Numeric Offset Linkage</value>
   </data>
   <data name="Type_Ea_Data_Computing_NumericOffset_NumericOffsetItem" xml:space="preserve">
     <value>Numeric Offset Item</value>
@@ -3318,7 +3417,7 @@ Checks whether the current user has execution permission for the specified opera
     <value>Numeric Offset Target Model</value>
   </data>
   <data name="Type_Ea_Data_Computing_SingleValue_SingleValueComputing" xml:space="preserve">
-    <value>Single Value Computation</value>
+    <value>Single Value Linkage</value>
   </data>
   <data name="Type_Ea_Data_CreateTimeBfield" xml:space="preserve">
     <value>Creation Time</value>
@@ -3431,6 +3530,9 @@ Checks whether the current user has execution permission for the specified opera
   <data name="Type_Ea_Data_Expressive_Patterned_FieldBfieldIsNullExpressionPattern" xml:space="preserve">
     <value>Whether Null Reference</value>
   </data>
+  <data name="Type_Ea_Data_Expressive_Patterned_FileListBfieldExpressionPattern" xml:space="preserve">
+    <value>(Not) Equal/Greater or Less Than</value>
+  </data>
   <data name="Type_Ea_Data_Expressive_Patterned_Int32BfieldExpressionPattern" xml:space="preserve">
     <value>(Not) Equal/Greater or Less Than</value>
   </data>
@@ -3441,7 +3543,7 @@ Checks whether the current user has execution permission for the specified opera
     <value>Equal/Not Equal</value>
   </data>
   <data name="Type_Ea_Data_Expressive_Patterned_MetaEnumBfieldExpressionPattern" xml:space="preserve">
-    <value>Equal/Not Equal</value>
+    <value>Equal/Not Equal/In</value>
   </data>
   <data name="Type_Ea_Data_Expressive_Patterned_ParameterRelationalExpressionPattern" xml:space="preserve">
     <value>Parameter Relation</value>
@@ -4050,7 +4152,7 @@ Checks whether the current user has execution permission for the specified opera
     <value>Special Text Segment</value>
   </data>
   <data name="Type_Ea_Data_Expressive_Patterned_EnumBfieldExpressionPattern" xml:space="preserve">
-    <value>Equal/Not Equal</value>
+    <value>Equal/Not Equal/In</value>
   </data>
   <data name="Type_Ea_Deployment_ApplicationSpecification" xml:space="preserve">
     <value>Application Configuration</value>
@@ -4237,8 +4339,17 @@ A table points at an entity (Entity) through EntityName, and table fields corres
   <data name="Property_Ea_Data_Bfield_EditingDynamicCondition_Schema" xml:space="preserve">
     <value>Dynamic editability condition: evaluated as the data changes on the editing page and decides whether the field can be edited.</value>
   </data>
-  <data name="Property_Ea_Data_Bfield_EnableRight_Schema" xml:space="preserve">
-    <value>Omitted means false. When true the field can be authorised on its own, otherwise it follows the module permission.</value>
+  <data name="Property_Ea_Data_Bfield_RightMode_Schema" xml:space="preserve">
+    <value>Field authorization mode: None (unrestricted), Independent (the role grants read, add and modify per field), Conditional (judged by the query, add and modify static conditions).</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_QueryRightCondition_Schema" xml:space="preserve">
+    <value>Under conditional authorization, controls whether the field can be queried (list, detail, picker). Empty means allowed; expressions such as CheckPurviewPoint may be used.</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_AddRightCondition_Schema" xml:space="preserve">
+    <value>Under conditional authorization, controls whether the field can be edited when adding. Empty means allowed; expressions such as CheckPurviewPoint may be used.</value>
+  </data>
+  <data name="Property_Ea_Data_Bfield_ModifyRightCondition_Schema" xml:space="preserve">
+    <value>Under conditional authorization, controls whether the field can be edited when modifying. Empty means allowed; expressions such as CheckPurviewPoint may be used.</value>
   </data>
   <data name="Property_Ea_Data_Bfield_IsEmptiable_Schema" xml:space="preserve">
     <value>Omitted means false. When false the field is required.</value>
@@ -4271,10 +4382,10 @@ A table points at an entity (Entity) through EntityName, and table fields corres
     <value>Omitted means false. When true the field is a redundant field whose value follows the source field.</value>
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_RedundantSiciteBfieldName_Schema" xml:space="preserve">
-    <value>Name of the redundant citation field: the citation field through which redundant data is reached, pointing at the redundant target table.</value>
+    <value>Name of the redundant citation field: the citation field (single-table reference or dictionary field) through which redundant data is reached, pointing at the redundant target table.</value>
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_BfieldNameOfRedundantSource_Schema" xml:space="preserve">
-    <value>Name of the redundant source field: the redundant value is taken from this field of the source table.</value>
+    <value>Name of the redundant source field: the redundant value is taken from this field of the source table (the target table of the single-table reference or dictionary field).</value>
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_SameAsParentBfieldName_Schema" xml:space="preserve">
     <value>Name of the synchronised field on the parent table: the field on the host table that takes part in the synchronisation.</value>
@@ -4287,6 +4398,9 @@ A table points at an entity (Entity) through EntityName, and table fields corres
   </data>
   <data name="Property_Ea_Data_AbstractNativeBfield_UniqueMessage_Schema" xml:space="preserve">
     <value>Unique constraint message: the text shown to the user when the uniqueness check fails; works with the unique settings of the entity field.</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNativeBfield_ValidationCondition_Schema" xml:space="preserve">
+    <value>Validation condition: the field value is valid only when it is true; it also determines the selectable enumeration items.</value>
   </data>
   <data name="Property_Ea_Data_AbstractNumericBfield_LowerLimit_Schema" xml:space="preserve">
     <value>Lower limit expression: the lower bound of the field value, evaluated at runtime.</value>
@@ -4616,7 +4730,7 @@ A table points at an entity (Entity) through EntityName, and table fields corres
     <value>All</value>
   </data>
   <data name="Type_Ea_Data_Expressive_Patterned_MetaTextEnumBfieldExpressionPattern" xml:space="preserve">
-    <value>Equal/Not Equal</value>
+    <value>Equal/Not Equal/In</value>
   </data>
   <data name="Property_Ea_Acting_EdataAddingAction_IdExpression" xml:space="preserve">
     <value>ID Expression</value>
@@ -4833,5 +4947,47 @@ A table points at an entity (Entity) through EntityName, and table fields corres
   </data>
   <data name="Property_Ea_Confluences_Conversions_ExpressionToBfield_Expression" xml:space="preserve">
     <value>Expression</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActSequenceStage_BeforeMain" xml:space="preserve">
+    <value>Before Main</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActSequenceStage_Main" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="Enum_Ea_Acting_ActSequenceStage_AfterMain" xml:space="preserve">
+    <value>After Main</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractNumericBfield_RangeValidationAlertMessage" xml:space="preserve">
+    <value>Range Validation Alert Message</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractDateBfield_RangeValidationAlertMessage" xml:space="preserve">
+    <value>Range Validation Alert Message</value>
+  </data>
+  <data name="Property_Ea_Data_AbstractDateTimeBfield_RangeValidationAlertMessage" xml:space="preserve">
+    <value>Range Validation Alert Message</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_InApproval" xml:space="preserve">
+    <value>In Approval</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Returned" xml:space="preserve">
+    <value>Returned</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Withdrawn" xml:space="preserve">
+    <value>Withdrawn</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Enum_Ea_Data_DataRecordStatus_Invalidated" xml:space="preserve">
+    <value>Invalidated</value>
+  </data>
+  <data name="Type_Ea_Data_DataRecordStatus" xml:space="preserve">
+    <value>Data Record Status</value>
   </data>
 </root>

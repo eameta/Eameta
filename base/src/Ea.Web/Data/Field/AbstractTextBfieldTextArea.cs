@@ -44,7 +44,18 @@ namespace Ea.Web.Data.Field
         {
             base.PreRender();
 
-            InitialValue = GetEdata(DataContext).GetString(Bfield.EntityFieldName);
+            Edata data = GetEdata(DataContext);
+            IsShowClientId = true;
+            // 输出数据岛联动所需的属性
+            Attributes.Add(HtmlAttribute.DataEntity, Plain.Serialize(data.EntitySn));
+            Attributes.Add(HtmlAttribute.DataId, Plain.Serialize(data.Id));
+            Attributes.Add(HtmlAttribute.DataBfield, Bfield.Name);
+            Attributes.Add(HtmlAttribute.DataField, Bfield.EntityFieldName);
+
+            InitialValue = data.GetString(Bfield.EntityFieldName);
+
+            // 复用文本输入控件的客户端数据岛联动
+            Script.RegisterAfterJs(new JavascriptBuilder().JQuery(this).Append(".TextBfieldInput();"));
         }
 
         /// <summary>

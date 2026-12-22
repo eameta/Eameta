@@ -93,7 +93,7 @@ namespace Ea.FileStoring
         /// <returns></returns>
         protected override async Task<bool> EnsureAsync(IRunningContext runningContext, Edata fileIndexData)
         {
-            return await new Task<bool>(() => false);
+            return await Task.FromResult(false);
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace Ea.FileStoring
         /// <returns></returns>
         protected override async Task<bool> EnsureLocalAsync(IRunningContext runningContext, Edata fileIndexData)
         {
-            return await new Task<bool>(() => true);
+            return await Task.FromResult(true);
         }
 
         /// <summary>

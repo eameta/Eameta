@@ -16,8 +16,59 @@ Ea.Mdi = {
         if (el.parents(".navbar-collapsed").length === 0 || el.parents(".level2").length === 0) return;
         // 找到一级菜单项并激活
         el.parents(".level2").parent("li.dir").children("a").click();
+    },
+
+    /**
+     * 收起收缩状态下已展开的一级导航菜单（直接操作样式，不触发点击，避免改变当前激活项）
+     * @param {any} scope 限定范围，省略时为整个文档
+     */
+    collapseNavMenu: function (scope) {
+        var selector = '.navbar-collapsed ul.ea-nav-normal > li.open';
+        var opened = scope ? $(scope).find(selector) : $(selector);
+        opened.each(function () {
+            var li = $(this);
+            var ul = li.children('ul');
+            li.removeClass('open').addClass('close');
+            ul.removeClass('show collapsing').addClass('collapse')
+                .css({ height: '', maxHeight: '' });
+            if (ul.length) ul[0].style.removeProperty('--ea-popup-shift');
+        });
     }
 };
+
+(function () {
+    // 父文档收不到 iframe 内容区内的 click，给同源 iframe 补 mousedown 监听
+    function bindFrameClicks() {
+        $('iframe').each(function () {
+            try {
+                var doc = this.contentDocument;
+                if (!doc || doc.__eaCollapseNavBound) return;
+                doc.__eaCollapseNavBound = true;
+                $(doc).on('mousedown', function () { Ea.Mdi.collapseNavMenu(); });
+            } catch (e) {
+                // 跨域 iframe 无法访问，忽略
+            }
+        });
+    }
+
+    $(function () { bindFrameClicks(); });
+
+    // 收缩状态下点击导航菜单以外的区域（含右侧内容区、标签栏、顶部导航）时收起浮层；
+    // 不阻止这次点击，标签切换等原有行为不受影响
+    $(document).on('click', function (event) {
+        // 动态创建的 iframe 在本次点击前补绑
+        bindFrameClicks();
+        if ($(event.target).closest('ul.ea-nav-normal').length > 0) return;
+        Ea.Mdi.collapseNavMenu();
+    });
+
+    // 点击进入 iframe 内容区时父文档收不到 click，用失焦兜底
+    $(window).on('blur', function () {
+        setTimeout(function () {
+            if (!document.hasFocus()) Ea.Mdi.collapseNavMenu();
+        }, 0);
+    });
+})();
 
 /**
 MDI页面中央控制器

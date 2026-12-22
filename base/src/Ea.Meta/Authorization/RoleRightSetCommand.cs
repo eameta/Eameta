@@ -38,29 +38,57 @@ namespace Ea.Authorization
         /// </summary>
         protected override void Execute()
         {
-            RoleRightBentitySpec specification = Service<IBentitySpecService>().GetValid<RoleRightBentitySpec>();
-
-            Edata data = RunningContext.Actuator<IDao>().CreateCriteria(specification.EntityName, true)
-                .Add(specification.RoleBfield.EntityBicite.BuildEq(roleRight.RoleKey))
-                .UniqueResult();
-            if (data == null)
-            {
-                data = new Edata(specification.Bentity.Entity);
-                data.SetId(Comb.NewComb());
-                data.SetDataKey(specification.RoleBfield.EntityBicite, roleRight.RoleKey);
-            }
-
-            data[specification.ContentBfield.EntityFieldName] = XmlUtil.Serialize(Kernel, roleRight);
-            RunningContext.Actuator<IDao>().Save(data);
-            Service<IRightService>().RefreshRoleRight(roleRight.RoleKey);
-
+            RoleRightBentitySpec specification = null;
+            Edata data = null;
             try
             {
+                specification = Service<IBentitySpecService>().GetValid<RoleRightBentitySpec>();
+
+                data = RunningContext.Actuator<IDao>().CreateCriteria(specification.EntityName, true)
+                    .Add(specification.RoleBfield.EntityBicite.BuildEq(roleRight.RoleKey))
+                    .UniqueResult();
+                if (data == null)
+                {
+                    data = new Edata(specification.Bentity.Entity);
+                    data.SetId(Comb.NewComb());
+                    data.SetDataKey(specification.RoleBfield.EntityBicite, roleRight.RoleKey);
+                }
+
+                data[specification.ContentBfield.EntityFieldName] = XmlUtil.Serialize(Kernel, roleRight);
+                RunningContext.Actuator<IDao>().Save(data);
+                Service<IRightService>().RefreshRoleRight(roleRight.RoleKey);
+                RunningContext.TranscationEnd(new ReleaseRoleRightCacheCommand(roleRight.RoleKey));
+
+                WriteAudit(specification, data, Ea.Logging.AuditResult.Success, null);
+            }
+            catch (Exception ex)
+            {
+                WriteAudit(specification, data, Ea.Logging.AuditResult.Failure, ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 写权限变更审核日志
+        /// </summary>
+        /// <param name="specification"></param>
+        /// <param name="data"></param>
+        /// <param name="result"></param>
+        /// <param name="error"></param>
+        private void WriteAudit(RoleRightBentitySpec specification, Edata data, Ea.Logging.AuditResult result, Exception error)
+        {
+            try
+            {
+                int entitySn = specification == null ? 0 : specification.Bentity.Entity.Sn;
                 Ea.Logging.AuditEntry entry = Ea.Logging.AuditEntry.ForData(
-                    new DataKey(specification.Bentity.Entity.Sn, data.Id), Ea.Logging.AuditAction.PermissionChange, data.Status, 1,
-                    $"RoleKey={roleRight.RoleKey}");
+                    new DataKey(entitySn, data == null ? Comb.Empty : data.Id), Ea.Logging.AuditAction.PermissionChange,
+                    data == null ? (DataStatus?)null : data.Status, 1,
+                    $"RoleKey={roleRight.RoleKey}" + (error == null ? String.Empty : $"; Error={error.Message}"));
                 entry.Category = Ea.Logging.AuditCategory.Permission;
                 entry.Client = Ea.Logging.AuditClient.Web;
+                entry.Result = result;
+                entry.TargetType = "RoleRight";
+                entry.TargetId = roleRight.RoleKey.ToString();
                 Log.GetLogger(typeof(RoleRightSetCommand)).Audit(entry);
             }
             catch

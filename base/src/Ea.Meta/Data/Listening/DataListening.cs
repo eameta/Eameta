@@ -333,6 +333,23 @@ namespace Ea.Data.Listening
             expressionResource.Providers.Add(CreateMetaModelExpressionResourceProvider(runningContext));
             InitializeExpressionResource(runningContext);
 
+            try
+            {
+                ValidateCondition(runningContext);
+            }
+            catch (Exception ex)
+            {
+                if (runningContext.Kernel.SkipMetaError)
+                {
+                    Logger.Error(this, "Fail to validate condition.", ex);
+                    HasError = true;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
             if (ActionSet != null)
             {
                 ActionSet.Initialize(runningContext);
@@ -352,6 +369,83 @@ namespace Ea.Data.Listening
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// 校验触发条件只能引用本表字段（允许当前数据与变更前数据），不能引用关联表或其它数据源字段
+        /// </summary>
+        private void ValidateCondition(IRunningContext runningContext)
+        {
+            if (Expression.IsNullOrEmpty(Condition))
+            {
+                return;
+            }
+
+            VariableExpression invalidVariable = FindInvalidConditionVariable(runningContext, ExpressionResource, bentity, Condition);
+            if (invalidVariable != null)
+            {
+                throw new EaException(Formatter.String(
+                    Resources.Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields,
+                    EntityName, invalidVariable.VariableName.FullName));
+            }
+        }
+
+        /// <summary>
+        /// 找出条件中引用了非本表字段的变量（没有则返回 null）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="bentity">被侦听表</param>
+        /// <param name="condition">触发条件</param>
+        /// <returns></returns>
+        internal static VariableExpression FindInvalidConditionVariable(IRunningContext runningContext, ExpressionResource expressionResource, Bentity bentity, Expression condition)
+        {
+            if (Expression.IsNullOrEmpty(condition))
+            {
+                return null;
+            }
+
+            // 必须按运行时的表达式资源解析变量前缀（Expression.Recurse 会带上下文转换）：
+            // Exists、RecordCount、RecordSum 等表达式会为其内部条件创建一个指向目标表的数据源，
+            // 在该上下文内裸变量（如 ${StatCusId}）实际指向目标表，而不是外层的默认数据源。
+            VariableExpression invalidVariable = null;
+            condition.Recurse(runningContext, expressionResource, (rc, er, item) =>
+            {
+                if (item is VariableExpression variable && !IsListenedEntityVariable(er, bentity, variable.VariableName))
+                {
+                    invalidVariable = variable;
+                    return false;
+                }
+                return true;
+            });
+            return invalidVariable;
+        }
+
+        /// <summary>
+        /// 判断变量在指定的表达式资源下是否引用了被侦听表的字段
+        /// </summary>
+        /// <param name="expressionResource"></param>
+        /// <param name="variableName"></param>
+        /// <returns></returns>
+        private static bool IsListenedEntityVariable(ExpressionResource expressionResource, Bentity bentity, VariableName variableName)
+        {
+            // 关联前缀表示引用的是关联表字段，不是本表字段
+            if (bentity == null
+                || !String.IsNullOrEmpty(variableName.JoinPrefix)
+                || !bentity.Entity.Fields.Contains(variableName.FieldName))
+            {
+                return false;
+            }
+
+            // 按当前表达式资源解析变量前缀：Listened/ListenedOriginal 的全局名与别名都指向本表，
+            // Exists 等表达式内部转换后的裸变量也只有在目标表就是本表时才算本表字段。
+            if (!expressionResource.Variables.TryGet(variableName.SourcePrefix, out DataItemResource dataItemResource)
+                || !dataItemResource.TryGetSpec<Entity>(out Entity entity))
+            {
+                return false;
+            }
+
+            return entity.Name == bentity.Entity.Name;
         }
 
         #endregion

@@ -36,6 +36,15 @@ namespace Ea.Web.Nav
         /// <summary>
         /// 
         /// </summary>
+        public string DisplayShortName
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public IconKey IconKey
         {
             get;

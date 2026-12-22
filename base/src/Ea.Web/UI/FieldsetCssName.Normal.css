@@ -10,11 +10,11 @@
     }
 
         .$ > legend > .title {
-            color: #666;
+            color: var(--ea-text-secondary);
             font-size: 1.1rem;
         }
 
-            /* 按钮展开时样式 */
+            /* 按钮展开时样式（SVG 内嵌折线颜色为固定 #999，无法引用变量） */
             .$ > legend > .title > button {
                 border: 0;
                 width: 1rem;
@@ -32,7 +32,7 @@
                 }
 
         .$ > legend > .subtitle {
-            color: #999;
+            color: var(--ea-text-subtle);
             font-size: 0.8em;
             margin-left: 0.5rem;
             padding-top: 0.4em;
@@ -49,4 +49,5 @@
 
     .$ > .fieldset-body {
         padding: 0.5rem;
+        background-color: var(--bs-body-bg);
     }

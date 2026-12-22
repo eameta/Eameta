@@ -47,6 +47,11 @@ namespace Ea.Web.UI
         /// </summary>
         [EnumCssTarget(HtmlTag.Div)]
         [EnumCssName(EnumCssType.Inbuilt, "progress-bar-animated")]
-        ProgressBarAnimated
+        ProgressBarAnimated,
+        /// <summary>
+        /// 堆叠进度条
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "progress-stacked")]
+        ProgressStacked
     }
 }

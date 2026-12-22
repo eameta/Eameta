@@ -55,6 +55,87 @@ namespace Ea
         }
 
         /// <summary>
+        /// 临时目录根路径
+        /// </summary>
+        public string RootPath
+        {
+            get { return rootDirInfo.FullName; }
+        }
+
+        /// <summary>
+        /// 枚举临时目录下的时段目录
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerable<DirectoryInfo> GetHourDirectories()
+        {
+            if (!rootDirInfo.Exists)
+            {
+                yield break;
+            }
+
+            foreach (DirectoryInfo directory in rootDirInfo.GetDirectories())
+            {
+                yield return directory;
+            }
+        }
+
+        /// <summary>
+        /// 判断路径是否位于临时目录根下（不含根目录本身）
+        /// </summary>
+        /// <param name="path"></param>
+        /// <returns></returns>
+        public bool IsUnderRoot(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return false;
+            }
+
+            string fullPath = Path.GetFullPath(path);
+            string rootPrefix = rootDirInfo.FullName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            StringComparison comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+            return fullPath.StartsWith(rootPrefix, comparison);
+        }
+
+        /// <summary>
+        /// 删除临时目录根下的文件（越界路径直接忽略）
+        /// </summary>
+        /// <param name="path"></param>
+        /// <returns></returns>
+        public bool TryDeleteFile(string path)
+        {
+            if (!IsUnderRoot(path))
+            {
+                return false;
+            }
+
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 删除临时目录根下的目录（越界路径直接忽略）
+        /// </summary>
+        /// <param name="path"></param>
+        /// <returns></returns>
+        public bool TryDeleteDirectory(string path)
+        {
+            if (!IsUnderRoot(path))
+            {
+                return false;
+            }
+
+            if (Directory.Exists(path))
+            {
+                Directory.Delete(path, true);
+            }
+            return true;
+        }
+
+        /// <summary>
         /// 创建目录，并返回目录路径
         /// </summary>
         /// <param name="id"></param>

@@ -17,9 +17,9 @@
         }
 
         .$ .uploader > span:hover {
-            color: #444;
-            background: #eee;
-            border-color: #ccc;
+            color: var(--ea-text);
+            background: var(--ea-surface-muted);
+            border-color: var(--ea-border);
             text-decoration: none
         }
 
@@ -29,9 +29,9 @@
         line-height: 16px;
         position: relative;
         cursor: pointer;
-        color: #888;
-        background: #fafafa;
-        border: 1px solid #ddd;
+        color: var(--ea-text-subtle);
+        background: var(--ea-surface-subtle);
+        border: 1px solid var(--ea-border);
         border-radius: 4px;
         overflow: hidden;
         display: inline-block;
@@ -57,22 +57,22 @@
             display: inline-block;
             vertical-align: middle;
             margin-right: 0.5rem;
-            color: #888;
+            color: var(--ea-text-subtle);
         }
 
         .$ .list-view li > .file-name{
-            color: #333;
+            color: var(--ea-text-strong);
         }
 
         .$ .list-view .file-type-icon {
             margin-right: 0.3rem;
             width: 1em;
             height: 1em;
-            stroke: #555;
+            stroke: var(--ea-text-secondary);
         }
 
         .$ .list-view a {
-            color: #888;
+            color: var(--ea-text-subtle);
         }
 
         .$ .list-view a:hover {

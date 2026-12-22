@@ -283,6 +283,10 @@ namespace Ea.Web.UI
         void IRepeatableControl.SetCloningHandlers(IRepeatableControl target)
         {
             target.RegisterCloningHandler(nameof(Control.Controls), cloningHandler);
+            if (target is IRepeatableAdvancedControl advancedTarget)
+            {
+                advancedTarget.SetBeforeAfterAction(beforeHandler, afterHandler);
+            }
         }
 
         #endregion

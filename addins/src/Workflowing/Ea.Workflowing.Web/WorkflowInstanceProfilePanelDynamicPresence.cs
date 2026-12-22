@@ -47,9 +47,9 @@ namespace Ea.Workflowing.Web
                 .AddCss(FieldsetCssName.Normal)
                 .AppendTo<HtmlFieldset>(root.Controls);
 
-            ControlAnatomy.Create<Sheet>(runningContext)
+            ControlAnatomy.Create<FormPanel>(runningContext)
                 .SetDynamicPresence(runningContext.Kernel.GetTypeId<EdataSheetViewDynamicPresence>())
-                .AppendTo<Sheet>(fieldset.Body);
+                .AppendTo<FormPanel>(fieldset.Body);
         }
     }
 }

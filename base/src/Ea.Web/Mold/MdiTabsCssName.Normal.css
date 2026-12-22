@@ -1,6 +1,25 @@
 /*
     标签高度及边框颜色
 */
+/*
+    标签页配色：
+    - 浅色保持原来的灰阶；
+    - 深色切换为深灰，避免 dark 主题下出现浅色标签块。
+*/
+.$ {
+    --ea-mditabs-tab-bg: var(--bs-gray-300);
+    --ea-mditabs-tab-active-bg: var(--bs-white);
+    --ea-mditabs-tab-hover-bg: var(--bs-light);
+    --ea-mditabs-tab-text: var(--bs-secondary-color);
+    --ea-mditabs-tab-text-active: var(--bs-emphasis-color);
+}
+
+[data-bs-theme=dark] .$ {
+    --ea-mditabs-tab-bg: #343a40;
+    --ea-mditabs-tab-active-bg: #212529;
+    --ea-mditabs-tab-hover-bg: #2b3035;
+}
+
 .$, .$ .tab {
     height: calc(1.8rem + 0.10rem);
 }
@@ -8,11 +27,11 @@
     .$ .tab a {
         border: 0.1rem solid transparent;
         border-bottom: 0;
-        background-color: var(--bs-gray-300);
+        background-color: var(--ea-mditabs-tab-bg);
         display: block;
         overflow: hidden;
         height: 1.8rem;
-        color: #999;
+        color: var(--ea-mditabs-tab-text);
         padding: 0 0 0 0.3rem;
         margin-bottom: 0.1rem;
         white-space: nowrap;
@@ -29,15 +48,15 @@
     .$, .$ .tab.active a {
         height: calc(1.8rem + 0.1rem);
         padding-bottom: 0;
-        border: 0.1rem solid #fff;
+        border: 0.1rem solid var(--ea-mditabs-tab-active-bg);
     }
 
         /*
             当前活动标签
         */
         .$ .tab.active a {
-            color: #333;
-            background-color: var(--bs-white);
+            color: var(--ea-mditabs-tab-text-active);
+            background-color: var(--ea-mditabs-tab-active-bg);
             border-bottom: 0;
         }
 
@@ -59,7 +78,7 @@
                     display: block;
                     width: 20px;
                     height: 20px;
-                    color: #999;
+                    color: var(--ea-mditabs-tab-text);
                 }
 
         /* 显示加载中图标 */
@@ -67,7 +86,7 @@
             display: inline-block;
             width: 1rem;
             height: 1rem;
-            color: #999;
+            color: var(--ea-mditabs-tab-text);
             vertical-align: text-bottom;
             border: .15em solid currentColor;
             border-right-color: transparent;
@@ -84,7 +103,7 @@
             width: 1rem;
             padding: 0;
             margin-left: 3px;
-            color: #777;
+            color: var(--ea-mditabs-tab-text);
             background-color: transparent;
             opacity: .5;
             border: 0;
@@ -104,7 +123,7 @@
             /* 关闭图标的悬停样式 */
             .$ .tab button.delete:hover {
                 visibility: visible;
-                color: #fff;
+                color: var(--bs-white);
                 background-color: var(--bs-danger);
             }
 
@@ -114,8 +133,8 @@
         }
 
         .$ .tab a:hover {
-            color: #333;
-            background-color: var(--bs-light);
+            color: var(--ea-mditabs-tab-text-active);
+            background-color: var(--ea-mditabs-tab-hover-bg);
         }
 
         .$ .tab li.active a .delete {
@@ -123,25 +142,25 @@
         }
 
         .$ .tab li.active a:hover {
-            color: #333;
-            background-color: var(--bs-light);
+            color: var(--ea-mditabs-tab-text-active);
+            background-color: var(--ea-mditabs-tab-hover-bg);
         }
 
         /*
             平铺模式下，鼠标悬停在对应卡片上时标签的悬停外观
         */
         .$ .tab a.ea-mditabs-card-hover {
-            color: #333;
-            background-color: var(--bs-light);
+            color: var(--ea-mditabs-tab-text-active);
+            background-color: var(--ea-mditabs-tab-hover-bg);
         }
 
         .$ .tab li.active a.ea-mditabs-card-hover {
-            color: #333;
-            background-color: var(--bs-light);
+            color: var(--ea-mditabs-tab-text-active);
+            background-color: var(--ea-mditabs-tab-hover-bg);
         }
 
         .$ .tab a.partial_hover {
-            color: #333;
+            color: var(--ea-mditabs-tab-text-active);
         }
 
             .$ .tab a.partial_hover .delete {
@@ -153,7 +172,7 @@
             }
 
         .$ .tab li.active a.partial_hover {
-            color: #fff;
+            color: var(--ea-mditabs-tab-text-active);
             cursor: default;
         }
 
@@ -193,7 +212,7 @@
             }
 
                 .$ .control-left .icon:hover {
-                    background-color: #eee;
+                    background-color: var(--ea-mditabs-tab-hover-bg);
                     opacity: 1;
                     filter: alpha(opacity=100);
                 }
@@ -228,7 +247,7 @@
             }
 
                 .$ .control-right .icon:hover {
-                    background-color: #eee;
+                    background-color: var(--ea-mditabs-tab-hover-bg);
                     opacity: 1;
                     filter: alpha(opacity=100);
                 }
@@ -266,7 +285,7 @@
             }
 
                 .$ .toolbar .icon:hover {
-                    background-color: #eee;
+                    background-color: var(--ea-mditabs-tab-hover-bg);
                     opacity: 1;
                     filter: alpha(opacity=100);
                 }

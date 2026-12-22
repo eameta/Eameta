@@ -46,7 +46,7 @@ namespace Ea.Web.Expressive.Normal
                 .AppendTo<HtmlDiv>(Body);
 
             inputGroup.Controls.Add(input = new HtmlInputComb() { EmptyInputEnable = true, EmptyInputValue = Null, InitialValue = Null });
-            inputGroup.Controls.Add(emptyBtn = new HtmlClientButton().AddCss(BtnCssName.Btn, BtnCssName.BtnLight).As<HtmlClientButton>());
+            inputGroup.Controls.Add(emptyBtn = new HtmlClientButton().AddCss(BtnCssName.Btn, BtnCssName.BtnSecondary).As<HtmlClientButton>());
         }
 
         /// <summary>

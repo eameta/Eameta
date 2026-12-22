@@ -28,6 +28,7 @@ namespace Ea.Xml
 
         private readonly IXmlEnumerableIgnoreDynamicPredict ignoreDynamicPredict;
         private readonly Type enumerableItemType;
+        private readonly bool itemTypeAllowDerived;
         private readonly XmlEnumerableTypeCollection enumerableItemTypes;
 
         /// <summary>
@@ -37,10 +38,12 @@ namespace Ea.Xml
         /// <param name="propertyInfo"></param>
         /// <param name="enumerableItemType"></param>
         /// <param name="ignoreDynamicPredict"></param>
-        internal XmlEnumerableProperty(XmlClass xmlClass, PropertyInfo propertyInfo, Type enumerableItemType, IXmlEnumerableIgnoreDynamicPredict ignoreDynamicPredict)
+        /// <param name="itemTypeAllowDerived">成员类型是否允许派生类型（XmlEnumerableAttribute 的 Inherit=false 时为 false，List&lt;T&gt; 时为 true）</param>
+        internal XmlEnumerableProperty(XmlClass xmlClass, PropertyInfo propertyInfo, Type enumerableItemType, IXmlEnumerableIgnoreDynamicPredict ignoreDynamicPredict, bool itemTypeAllowDerived)
             : base(xmlClass, propertyInfo, false)
         {
             this.enumerableItemType = enumerableItemType;
+            this.itemTypeAllowDerived = itemTypeAllowDerived;
             this.ignoreDynamicPredict = ignoreDynamicPredict;
         }
 
@@ -252,7 +255,7 @@ namespace Ea.Xml
 
                 try
                 {
-                    Type itemType = GetEnumerableItemType(kernel, reader);
+                    Type itemType = GetEnumerableItemType(kernel, reader, deserializer);
                     XmlClass itemXmlClass;
                     if (deserializer.ClassPool.TryGet(itemType, out itemXmlClass))
                     {
@@ -467,10 +470,39 @@ namespace Ea.Xml
         /// </summary>
         /// <param name="kernel"></param>
         /// <param name="reader"></param>
+        /// <param name="deserializer"></param>
         /// <returns></returns>
-        private Type GetEnumerableItemType(Kernel kernel, XmlReader reader)
+        private Type GetEnumerableItemType(Kernel kernel, XmlReader reader, XmlDeserializer deserializer)
         {
-            return enumerableItemType ?? enumerableItemTypes.Get(kernel, reader);
+            if (enumerableItemType == null)
+            {
+                return enumerableItemTypes.Get(kernel, reader);
+            }
+
+            // 简单类型（可 Plain 序列化）不参与 type-id/名称解析
+            if (kernel.Plain.IsSerializable(enumerableItemType))
+            {
+                return enumerableItemType;
+            }
+
+            XmlClass itemXmlClass;
+            if (XmlTypeResolver.TryResolve(deserializer.ClassPool,
+                                           reader.GetAttribute(XmlClass.PROPERTY_TYPE_ID),
+                                           reader.Name,
+                                           enumerableItemType,
+                                           itemTypeAllowDerived,
+                                           out itemXmlClass))
+            {
+                return itemXmlClass.Type;
+            }
+
+            // type-id 与元素名都无法在候选范围内定位时，退回声明类型（非抽象）
+            if (!enumerableItemType.IsAbstract)
+            {
+                return enumerableItemType;
+            }
+
+            throw new XmlException(String.Format("无法分析Xml标签{0}的反序列化类型", reader.Name));
         }
 
         /// <summary>

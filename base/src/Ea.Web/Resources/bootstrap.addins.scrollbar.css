@@ -12,36 +12,37 @@
 }
 
 ::-webkit-scrollbar-track-piece {
-    background: #fff;
+    background: var(--ea-surface);
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: #ccc;
+    background-color: var(--ea-border-strong);
     border-radius: 2em;
 }
 
     ::-webkit-scrollbar-thumb:hover {
-        background-color: #aaa;
+        background-color: var(--ea-text-secondary);
     }
 
 ::-webkit-scrollbar-corner {
-    background: #ccc;
+    background: var(--ea-surface-muted);
     border-radius: 2em;
 }
 
+/* Firefox 旧式滚动条：-moz-appearance:none 后应保持透明，箭头按钮已隐藏 */
 scrollbar {
     -moz-appearance: none !important;
-    background: rgb(0,255,0) !important;
+    background: transparent !important;
 }
 
 scrollbarbutton {
     -moz-appearance: none !important;
-    background-color: rgb(0,0,255) !important;
+    background-color: transparent !important;
 }
 
     scrollbarbutton:hover {
         -moz-appearance: none !important;
-        background-color: rgb(255,0,0) !important;
+        background-color: transparent !important;
     }
 /* 隐藏上下箭头 */
 scrollbarbutton {

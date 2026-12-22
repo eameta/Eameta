@@ -105,9 +105,11 @@ using Ea.Web.Script;
         "BentityScalar",
         "BiciteBfieldInput",
         "BooleanBfieldCheckBox",
+        "BooleanBfieldRadioList",
         "CiteDropdown",
         "DataIdInput",
         "DateTimeBfieldInput",
+        "DateTimeBfieldRollInput",
         "DecimalBfieldInput",
         // 可编辑表格
         "DynamicTable",
@@ -125,12 +127,14 @@ using Ea.Web.Script;
 
         // IEdataChoice数据收集器，用于批量选择数据
         "EdataChoiceCollector",
+        "EnumBfieldSelect",
 
         "FileBfield",
         "FileListBfield",
         "Int32BfieldInput",
         "Int64BfieldInput",
         "IntCiteBfieldSelect",
+        "IntCiteBfieldRadioList",
         "Island",
         "Island.ExpressionPool",
         "Island.Events",
@@ -203,6 +207,10 @@ using Ea.Web.Script;
 [assembly: ScriptResource("Ea.Web.Resources.ueditor.ueditor.config.js", ScriptType.Module)]
 [assembly: ScriptResource("Ea.Web.Resources.ueditor.ueditor.all.js", ScriptType.Module)]
 [assembly: ScriptResource("Ea.Web.Resources.ueditor.ueditor.parse.js", ScriptType.Module)]
+// 主题切换控件
+[assembly: ScriptResource("Ea.Web.Resources.Ea.UI.ThemeSwitch.js", ScriptType.Module)]
+// 鼠标拖动滚动控件
+[assembly: ScriptResource("Ea.Web.Resources.Ea.UI.enableDragScroll.js", ScriptType.Module)]
 
 
 

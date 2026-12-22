@@ -38,6 +38,8 @@ namespace Ea.Data.Citing
                 }
                 if (dependant.Requirements.CascadingCount > 0)
                 {
+                    // 无标识（无主键）表的引用也归入 Cascading（见 BentityRequirementCollection.GetDeletingMode），
+                    // 由 DependantDeleteTrigger 在目标数据删除前按引用条件整行删除。
                     triggers.Add(new DependantDeleteTrigger(dependant));
                 }
             }

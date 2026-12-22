@@ -12,6 +12,8 @@
 using Ea.Data;
 using Ea.Web.UI;
 using Ea.Xml;
+using System;
+using System.Reflection;
 
 namespace Ea.Web.Data.Field
 {
@@ -21,6 +23,8 @@ namespace Ea.Web.Data.Field
     public abstract class AbstractBfieldControl<T> : Control, IEdataBfieldControl
         where T: Bfield
     {
+        private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         private T bfield;
 
         /// <summary>

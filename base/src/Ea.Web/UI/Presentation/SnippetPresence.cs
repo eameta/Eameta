@@ -65,6 +65,104 @@ namespace Ea.Web.UI.Presentation
         }
 
         /// <summary>
+        /// 获取布局内容的实际根控件类型
+        /// <para>优先取已加载的根实例；未加载时解析布局内容根节点的类型标识；均无法确定时返回 RootControlType。</para>
+        /// </summary>
+        /// <param name="kernel"></param>
+        /// <returns></returns>
+        public Type GetContentRootType(Kernel kernel)
+        {
+            ArgumentValidation.CheckNull(nameof(kernel), kernel);
+
+            if (Content == null)
+            {
+                return RootControlType;
+            }
+
+            Control root = Content.Root;
+            if (root != null)
+            {
+                return root.GetType();
+            }
+
+            string rootXml = Content.RootXml;
+            if (!String.IsNullOrEmpty(rootXml))
+            {
+                try
+                {
+                    using System.Xml.XmlReader reader = System.Xml.XmlReader.Create(new System.IO.StringReader(rootXml));
+                    while (reader.Read())
+                    {
+                        if (reader.NodeType != System.Xml.XmlNodeType.Element)
+                        {
+                            continue;
+                        }
+
+                        string typeIdString = reader.GetAttribute(XmlClass.PROPERTY_TYPE_ID);
+                        if (!String.IsNullOrEmpty(typeIdString))
+                        {
+                            Comb typeId = Plain.DeserializeComb(typeIdString);
+                            return XmlClass.GetPool(kernel).Get(typeId).Type;
+                        }
+                        break;
+                    }
+                }
+                catch (Exception)
+                {
+                    // 解析失败时退回声明的根类型
+                }
+            }
+
+            return RootControlType;
+        }
+
+        /// <summary>
+        /// 判断布局片段的根控件是否为指定类型
+        /// <para>表单布局存在历史类型：旧表单根为 FormPanel，新表单根为 Sheet；按 Sheet 查询时一并命中旧表单。</para>
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetType"></param>
+        /// <returns></returns>
+        public bool IsRootControlType(IRunningContext runningContext, Type targetType)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(targetType), targetType);
+
+            if (RootControlType == targetType)
+            {
+                return true;
+            }
+
+            Type rootType = GetContentRootType(runningContext.Kernel);
+            if (rootType == targetType)
+            {
+                return true;
+            }
+
+            // 历史兼容：旧表单根是 FormPanel，按 Sheet 查询时一并命中
+            return targetType == typeof(Sheet) && rootType == typeof(FormPanel);
+        }
+
+        /// <summary>
+        /// 判断布局片段的实际根控件类型是否与指定类型严格一致（不做新旧表单的历史兼容）
+        /// <para>
+        /// 控件引用布局时，设计期与运行期都会把片段内容直接反序列化到引用方控件上，
+        /// 根类型必须与引用方控件类型完全一致，新 Sheet 控件不能引用旧 FormPanel 根的片段。
+        /// </para>
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="targetType"></param>
+        /// <returns></returns>
+        public bool IsExactRootControlType(IRunningContext runningContext, Type targetType)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(targetType), targetType);
+
+            // 以实际内容根类型为准：旧数据的 RootControlType 可能按类名解析到改名后的新类型，与内容根不一致
+            return GetContentRootType(runningContext.Kernel) == targetType;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>
@@ -152,7 +250,9 @@ namespace Ea.Web.UI.Presentation
         protected override Control InternalCreateRoot(IRunningContext runningContext)
         {
             Kernel kernel = runningContext.Kernel;
-            Control control = kernel.CreateInstance<Control>(RootControlType);
+            // 优先按布局内容的实际根类型创建实例（旧数据的 RootControlType 可能按类名解析到改名后的新类型，
+            // 与实际内容根不一致）；仅在内容为空（新建）时使用声明的根类型，且不改写 RootControlType。
+            Control control = kernel.CreateInstance<Control>(GetContentRootType(kernel));
             control.DesignId = SnippetPresenceKey.Id;
             control.DeclearingSnippetPresenceKey = SnippetPresenceKey;
             return control;
@@ -250,7 +350,7 @@ namespace Ea.Web.UI.Presentation
             foreach (SnippetPresenceKey snippetPresenceKey in runningContext.Service<IPresenceKeyService>().GetAll<SnippetPresenceKey>())
             {
                 SnippetPresence snippetPresence = (SnippetPresence)snippetPresenceKey.Get(runningContext);
-                if (snippetPresence.RootControlType == typeof(T) && handler(runningContext, snippetPresence))
+                if (snippetPresence.IsRootControlType(runningContext, typeof(T)) && handler(runningContext, snippetPresence))
                 {
                     yield return snippetPresence;
                 }
@@ -273,7 +373,7 @@ namespace Ea.Web.UI.Presentation
                 try
                 {
                     SnippetPresence snippetPresence = (SnippetPresence)snippetPresenceKey.Get(runningContext);
-                    if (snippetPresence.RootControlType == typeof(T) && handler(runningContext, snippetPresence))
+                    if (snippetPresence.IsRootControlType(runningContext, typeof(T)) && handler(runningContext, snippetPresence))
                     {
                         return snippetPresence;
                     }

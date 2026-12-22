@@ -21,8 +21,24 @@ namespace Ea.Data.Expressive.Patterned
     /// <summary>
     /// 参数的关系表达式
     /// </summary>
+    /// <remarks>
+    /// 匹配条件保持“参数可位于关系表达式任意一侧”，不在此处排除“变量 == 参数”等更具体的形态；
+    /// 与字段类模式的竞争统一由 <see cref="Priority"/> 裁决，避免改变本模式的可达范围。
+    /// </remarks>
     public sealed class ParameterRelationalExpressionPattern : AbstractSpecialExpressionPattern
     {
+        /// <summary>
+        /// 优先级（低于字段类模式）
+        /// </summary>
+        /// <remarks>
+        /// 字段/引用字段参与的关系表达式（如“引用字段 == 参数”）应优先命中字段类模式，
+        /// 参数关系模式只在没有更具体的模式匹配时兜底，因此显式声明为低优先级。
+        /// </remarks>
+        protected override int Priority
+        {
+            get { return -1; }
+        }
+
         /// <summary>
         /// 
         /// </summary>

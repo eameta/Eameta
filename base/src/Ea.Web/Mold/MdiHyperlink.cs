@@ -31,7 +31,7 @@ namespace Ea.Web.Mold
     [ControlTag(ControlTag.Scaffolding)]
     [XmlSerializable]
     [GuidAttribute("d9807f03-b654-4032-a92d-9e9b0c07e5f2")] //037f80d954b63240a92d9e9b0c07e5f2
-    public sealed class MdiHyperlink : AbstractHtmlContainerElementControl
+    public sealed class MdiHyperlink : AbstractHtmlContainerElementControl, IResponderKeyControl
     {
         /// <summary>
         /// 

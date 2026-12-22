@@ -17,7 +17,7 @@
     }
 
         .$ figcaption a {
-            color: #888;
+            color: var(--ea-text-subtle);
         }
 
             .$ figcaption a:hover {

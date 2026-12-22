@@ -22,6 +22,16 @@ namespace Ea.Data.Expressive.Patterned
     public interface IBfieldExpressionPattern: IExpressionPattern
     {
         /// <summary>
+        /// 模板优先级（数值越大越优先），默认为 0
+        /// </summary>
+        /// <remarks>
+        /// 仅用于决定同一业务元素下多个表达式样板的展示顺序，不影响表达式匹配裁决；
+        /// 表达式匹配裁决使用 <see cref="IExpressionPattern.Priority"/>。
+        /// 字段类型专属的常用模式保持默认 0，通用/兜底模板应显式声明为较低优先级。
+        /// </remarks>
+        int TemplatePriority => 0;
+
+        /// <summary>
         /// 尝试用给定业务元素来匹配当前模式。匹配时返回真值，并创建表达式样板；否则返回假。
         /// </summary>
         /// <param name="runningContext"></param>

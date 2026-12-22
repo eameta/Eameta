@@ -45,7 +45,13 @@ namespace Ea.Data.Computing.FeatureExtract
         protected override void Execute()
         {
             IDao dao = RunningContext.Actuator<IDao>();
-            Edata source = dao.Load(sourceKey);
+            if (!dao.TryLoad(sourceKey, out Edata source))
+            {
+                // 来源数据已不存在（如主数据删除过程中子表删除触发了本联动，
+                // 而本命令要等根命令执行完才运行），无需再进行特征采集联动。
+                // 目标数据由目标线索字段的引用删除规则一并处理。
+                return;
+            }
 
             ICriteria criteria = dao.CreateCriteria(computing.TargetEntityName, false)
                 .Add(computing.TargetIdCiteBfield.EntityIdCite.BuildEq(null, null, source.DataKey));

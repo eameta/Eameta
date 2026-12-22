@@ -46,31 +46,11 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-sm-left")]
-        FloatSmLeft,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-sm-right")]
-        FloatSmRight,
-        /// <summary>
-        /// 
-        /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "float-sm-none")]
         FloatSmNone,
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-md-left")]
-        FloatMdLeft,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-md-right")]
-        FloatMdRight,
         /// <summary>
         /// 
         /// </summary>
@@ -82,16 +62,6 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-lg-left")]
-        FloatLgLeft,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-lg-right")]
-        FloatLgRight,
-        /// <summary>
-        /// 
-        /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "float-lg-none")]
         FloatLgNone,
 
@@ -100,17 +70,62 @@ namespace Ea.Web.UI
         /// <summary>
         /// 
         /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-xl-left")]
-        FloatXlLeft,
-        /// <summary>
-        /// 
-        /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "float-xl-right")]
-        FloatXlRight,
-        /// <summary>
-        /// 
-        /// </summary>
         [EnumCssName(EnumCssType.Inbuilt, "float-xl-none")]
-        FloatXlNone
+        FloatXlNone,
+        /// <summary>
+        /// 浮动-结束（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-lg-end")]
+        FloatLgEnd,
+        /// <summary>
+        /// 浮动-起始（lg 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-lg-start")]
+        FloatLgStart,
+        /// <summary>
+        /// 浮动-结束（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-md-end")]
+        FloatMdEnd,
+        /// <summary>
+        /// 浮动-起始（md 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-md-start")]
+        FloatMdStart,
+        /// <summary>
+        /// 浮动-结束（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-sm-end")]
+        FloatSmEnd,
+        /// <summary>
+        /// 浮动-起始（sm 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-sm-start")]
+        FloatSmStart,
+        /// <summary>
+        /// 浮动-结束（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-xl-end")]
+        FloatXlEnd,
+        /// <summary>
+        /// 浮动-起始（xl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-xl-start")]
+        FloatXlStart,
+        /// <summary>
+        /// 浮动-结束（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-xxl-end")]
+        FloatXxlEnd,
+        /// <summary>
+        /// 浮动-不浮动（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-xxl-none")]
+        FloatXxlNone,
+        /// <summary>
+        /// 浮动-起始（xxl 及以上）
+        /// </summary>
+        [EnumCssName(EnumCssType.Inbuilt, "float-xxl-start")]
+        FloatXxlStart
     }
 }

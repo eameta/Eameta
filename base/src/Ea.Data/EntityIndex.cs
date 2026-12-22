@@ -74,6 +74,20 @@ namespace Ea.Data
         }
 
         /// <summary>
+        /// 来源模型路径（MetaUtil.BuildKey(model).WithoutDesigning().ToString()）
+        /// <para>
+        /// 常规索引记录触发它的模型（如数据源、装填项、联动模型等），便于追溯；
+        /// 多个来源时只记录第一个。自动索引仍使用 <see cref="SourceKey"/>，不写本字段。
+        /// </para>
+        /// </summary>
+        [XmlIgnoreValue("")]
+        public string SourceMetaPath
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 实体名
         /// </summary>
         public string EntityName

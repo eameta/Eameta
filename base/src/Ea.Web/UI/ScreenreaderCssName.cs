@@ -26,14 +26,14 @@ namespace Ea.Web.UI
     public enum ScreenreaderCssName
     {
         /// <summary>
-        /// 
+        /// 视觉隐藏
         /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "sr-only")]
-        SrOnly,
+        [EnumCssName(EnumCssType.Inbuilt, "visually-hidden")]
+        VisuallyHidden,
         /// <summary>
-        /// 
+        /// 视觉隐藏（可聚焦）
         /// </summary>
-        [EnumCssName(EnumCssType.Inbuilt, "sr-only-focusable")]
-        SrOnlyFocusable
+        [EnumCssName(EnumCssType.Inbuilt, "visually-hidden-focusable")]
+        VisuallyHiddenFocusable
     }
 }

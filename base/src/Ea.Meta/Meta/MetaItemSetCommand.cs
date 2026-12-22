@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
+using Ea.Globalization;
 
 namespace Ea.Meta
 {
@@ -41,6 +42,10 @@ namespace Ea.Meta
         protected override void Execute()
         {
             GetMao().Set(metaItem);
+            if (metaItem.Lcid != 0)
+            {
+                MetaResourceManager.GetManager(Kernel).Clear(metaItem.Lcid);
+            }
         }
     }
 }

@@ -12,6 +12,7 @@
 using Ea.Sqlite;
 using System;
 using System.Data.SQLite;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -28,6 +29,8 @@ internal sealed class MetaItemContentCache: IDisposable
     Data    TEXT,
     Version INTEGER NOT NULL
 );";
+
+    private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
     readonly SqliteCacheDatabase database;
 
@@ -116,18 +119,23 @@ internal sealed class MetaItemContentCache: IDisposable
 
         string key = BuildPath(path, lcid);
 
-        // Upsert：存在则更新，不存在则插入（单条语句原子完成）
-        database.Execute(connection =>
+        // Upsert：存在则更新，不存在则插入（单条语句原子完成）。
+        // 缓存可重建：结构缺失时自愈重建表并重试一次，仍失败则降级（写缓存失败不应影响业务）。
+        ExecuteWithSelfHealing(nameof(Save), () =>
         {
-            using SQLiteCommand command = connection.CreateCommand();
-            command.CommandText = @"INSERT INTO Data (Path, Lcid, Data, Version) VALUES (@path, @lcid, @data, @version)
+            database.Execute(connection =>
+            {
+                using SQLiteCommand command = connection.CreateCommand();
+                command.CommandText = @"INSERT INTO Data (Path, Lcid, Data, Version) VALUES (@path, @lcid, @data, @version)
 ON CONFLICT(Path) DO UPDATE SET Lcid = excluded.Lcid, Data = excluded.Data, Version = excluded.Version;";
-            SqliteCacheDatabase.AddParameter(command, "@path", key);
-            SqliteCacheDatabase.AddParameter(command, "@lcid", lcid);
-            SqliteCacheDatabase.AddParameter(command, "@data", data);
-            SqliteCacheDatabase.AddParameter(command, "@version", version);
-            command.ExecuteNonQuery();
-        });
+                SqliteCacheDatabase.AddParameter(command, "@path", key);
+                SqliteCacheDatabase.AddParameter(command, "@lcid", lcid);
+                SqliteCacheDatabase.AddParameter(command, "@data", data);
+                SqliteCacheDatabase.AddParameter(command, "@version", version);
+                command.ExecuteNonQuery();
+            });
+            return true;
+        }, false);
     }
 
     /// <summary>
@@ -154,13 +162,17 @@ ON CONFLICT(Path) DO UPDATE SET Lcid = excluded.Lcid, Data = excluded.Data, Vers
 
         string key = BuildPath(path, lcid);
 
-        database.Execute(connection =>
+        ExecuteWithSelfHealing(nameof(Delete), () =>
         {
-            using SQLiteCommand command = connection.CreateCommand();
-            command.CommandText = "DELETE FROM Data WHERE Path = @path;";
-            SqliteCacheDatabase.AddParameter(command, "@path", key);
-            command.ExecuteNonQuery();
-        });
+            database.Execute(connection =>
+            {
+                using SQLiteCommand command = connection.CreateCommand();
+                command.CommandText = "DELETE FROM Data WHERE Path = @path;";
+                SqliteCacheDatabase.AddParameter(command, "@path", key);
+                command.ExecuteNonQuery();
+            });
+            return true;
+        }, false);
     }
 
     /// <summary>
@@ -185,7 +197,7 @@ ON CONFLICT(Path) DO UPDATE SET Lcid = excluded.Lcid, Data = excluded.Data, Vers
     {
         string key = BuildPath(path, lcid);
 
-        return database.Execute(connection =>
+        return ExecuteWithSelfHealing(nameof(FindData), () => database.Execute(connection =>
         {
             using SQLiteCommand command = connection.CreateCommand();
             command.CommandText = "SELECT Data, Version FROM Data WHERE Path = @path;";
@@ -200,7 +212,89 @@ ON CONFLICT(Path) DO UPDATE SET Lcid = excluded.Lcid, Data = excluded.Data, Vers
             string data = reader.IsDBNull(0) ? null : reader.GetString(0);
             long actualVersion = reader.IsDBNull(1) ? 0 : reader.GetInt64(1);
             return data != null && version == actualVersion ? data : null;
-        });
+        }), null);
+    }
+
+    /// <summary>
+    /// 执行缓存操作：缓存库结构缺失/损坏时重建表并重试一次；仍失败则降级返回 failureValue（不向业务抛出）
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="operation">操作名称（用于日志）</param>
+    /// <param name="action">缓存操作</param>
+    /// <param name="failureValue">降级时返回的值</param>
+    /// <returns></returns>
+    private T ExecuteWithSelfHealing<T>(string operation, Func<T> action, T failureValue)
+    {
+        try
+        {
+            return action();
+        }
+        catch (SQLiteException ex) when (IsSchemaMissingOrDamaged(ex))
+        {
+            // 缓存库文件被删除/替换（如纪元目录清理）后，重新打开会得到空库；此时补建表再重试一次
+            Logger.Warn($"Meta item content cache schema missing or damaged, try to rebuild. Database: {database.FilePath}.", ex);
+
+            try
+            {
+                database.EnsureSchema(CreateTableSql);
+            }
+            catch (Exception rebuildException)
+            {
+                Logger.Warn($"Fail to rebuild meta item content cache schema, bypass cache. Operation: {operation}. Database: {database.FilePath}.", rebuildException);
+                return failureValue;
+            }
+
+            try
+            {
+                return action();
+            }
+            catch (Exception retryException)
+            {
+                Logger.Warn($"Fail to access meta item content cache after rebuilding schema, bypass cache. Operation: {operation}. Database: {database.FilePath}.", retryException);
+                return failureValue;
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn($"Fail to access meta item content cache, bypass cache. Operation: {operation}. Database: {database.FilePath}.", ex);
+            return failureValue;
+        }
+    }
+
+    /// <summary>
+    /// 是否为“缓存库结构缺失或损坏”类异常（可重建表后重试一次）
+    /// </summary>
+    /// <param name="exception"></param>
+    /// <returns></returns>
+    private static bool IsSchemaMissingOrDamaged(SQLiteException exception)
+    {
+        if (exception == null)
+        {
+            return false;
+        }
+
+        switch (exception.ResultCode)
+        {
+            case SQLiteErrorCode.Corrupt:
+            case SQLiteErrorCode.NotADb:
+            case SQLiteErrorCode.Schema:
+            case SQLiteErrorCode.Format:
+                return true;
+        }
+
+        // 部分环境会把扩展错误码放进 ResultCode，这里按基础错误码（低 8 位）兜底
+        switch (exception.ErrorCode & 0xFF)
+        {
+            case 11: // SQLITE_CORRUPT
+            case 17: // SQLITE_SCHEMA
+            case 24: // SQLITE_FORMAT
+            case 26: // SQLITE_NOTADB
+                return true;
+        }
+
+        // “no such table: Data” 的 ResultCode 是 SQLiteErrorCode.Error（SQL logic error），只能按消息识别
+        return exception.Message != null
+            && exception.Message.IndexOf("no such table", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     /// <summary>

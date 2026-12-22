@@ -2,6 +2,6 @@
     position: relative;
     width: 100vw;
     height: 100vh;
-    background-color: #0A192F;
+    background-color: var(--ea-dashboard-bg);
     overflow: hidden;
 }

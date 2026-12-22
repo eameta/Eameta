@@ -5,7 +5,7 @@
     z-index: 1;
     min-width: var(--ea-leftmenu-width);
     background-color: var(--ea-leftmenu-bgcolor);
-    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 15%);
+    box-shadow: 0 0.5rem 1rem var(--ea-shadow-color);
 }
 
     .$ .collapsed-toggler {
@@ -30,16 +30,27 @@
         background: url("data:image/svg+xml;charset=utf-8,%3Csvg fill='currentColor' class='bi bi-arrow-bar-right' viewBox='0 0 16 16' id='arrow-bar-right' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' d='M6 8a.5.5 0 0 0 .5.5h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L12.293 7.5H6.5A.5.5 0 0 0 6 8Zm-2.5 7a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5Z'%3E%3C/path%3E%3C/svg%3E") 50% no-repeat;
     }
 
+/*
+    dark 主题：背景 SVG 的 currentColor 不会继承页面 color，
+    改用浅色填充，避免深色左菜单上的折叠图标看不见。
+*/
+[data-bs-theme=dark] .$ .collapsed-toggler a {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg fill='%23cfd3dc' class='bi bi-arrow-bar-left' viewBox='0 0 16 16' id='arrow-bar-left' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' d='M12.5 15a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5ZM10 8a.5.5 0 0 1-.5.5H3.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L3.707 7.5H9.5a.5.5 0 0 1 .5.5Z'%3E%3C/path%3E%3C/svg%3E");
+}
+[data-bs-theme=dark] .navbar-collapsed .$ .collapsed-toggler a {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg fill='%23cfd3dc' class='bi bi-arrow-bar-right' viewBox='0 0 16 16' id='arrow-bar-right' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' d='M6 8a.5.5 0 0 0 .5.5h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L12.293 7.5H6.5A.5.5 0 0 0 6 8Zm-2.5 7a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5Z'%3E%3C/path%3E%3C/svg%3E");
+}
+
 .$ > div::-webkit-scrollbar {
     width: 3px;
     height: 3px;
 }
 
 .$ > div::-webkit-scrollbar-thumb {
-    background-color: #ddd;
+    background-color: var(--ea-border-strong);
     border-radius: 2em;
 }
 
     .$ > div::-webkit-scrollbar-thumb:hover {
-        background-color: #bbb;
+        background-color: var(--ea-text-secondary);
     }
