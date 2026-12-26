@@ -145,6 +145,9 @@
   <data name="Ex_Ea_Data_DataContext_MultiItemNotFound" xml:space="preserve">
     <value>找不到键值为“{0}”的多数据项。</value>
   </data>
+  <data name="Ex_Ea_Data_DataIsland_NotCreator" xml:space="preserve">
+    <value>当前用户不是数据岛“{0}”的创建人，无权访问。</value>
+  </data>
   <data name="Ex_Ea_DataKey_InvalidFormat" xml:space="preserve">
     <value>“{0}”不是正确的数据标识格式。</value>
   </data>

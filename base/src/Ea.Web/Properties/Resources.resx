@@ -10622,4 +10622,10 @@
   <data name="Property_Ea_Web_UI_ThemeSwitch_MenuEnd" xml:space="preserve">
     <value>下拉菜单右对齐</value>
   </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_IncludeLob" xml:space="preserve">
+    <value>包含长字段</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_IncludeLob" xml:space="preserve">
+    <value>包含长字段</value>
+  </data>
 </root>

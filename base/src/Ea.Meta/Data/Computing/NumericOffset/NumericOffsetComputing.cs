@@ -384,6 +384,8 @@ namespace Ea.Data.Computing.NumericOffset
         /// <param name="target"></param>
         internal void Offset(IRunningContext runningContext, Edata target)
         {
+            EnsureInTransaction(runningContext, Resources.Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_TransactionRequired);
+
             ExpressionContext expressionContext = ExpressionContext.Create(runningContext, ExpressionResource);
             expressionContext.VariableSources.Set(TargetSourcePrefix, target);
             ExpressionResource.Queriables.Set(SourceSourcePrefix);

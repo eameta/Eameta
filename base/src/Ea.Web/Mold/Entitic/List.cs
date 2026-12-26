@@ -120,6 +120,16 @@ namespace Ea.Web.Mold.Entitic
         }
 
         /// <summary>
+        /// 包含大字段
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool IncludeLob
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
@@ -127,6 +137,8 @@ namespace Ea.Web.Mold.Entitic
         {
             return GetResponderExtension().BentityOperation;
         }
+
+        #region 数据上下文
 
         /// <summary>
         /// 
@@ -193,7 +205,7 @@ namespace Ea.Web.Mold.Entitic
 
             ExpressionContext expressionContext = ExpressionContext.Create(RunningContext, CreateQueryExpressionResource(RunningContext));
             expressionContext.Providers.Add(current.CreateExpressionContextProvider());
-            ICriteria criteria = RunningContext.Actuator<IDao>().CreateCriteria(expressionContext, false);
+            ICriteria criteria = RunningContext.Actuator<IDao>().CreateCriteria(expressionContext, IncludeLob);
             criteria.DistinctIfRadiant(true);
 
             if (queriable)
@@ -303,6 +315,10 @@ namespace Ea.Web.Mold.Entitic
             }
         }
 
+        #endregion
+
+        #region 数据资源
+
         /// <summary>
         /// 
         /// </summary>
@@ -361,6 +377,8 @@ namespace Ea.Web.Mold.Entitic
             // 页面级聚合值（由聚合控件登记、主查询后统一求值）
             current.Add<ConvergeScalars>(String.Empty, new PlainMultilingualText("页面聚合值"));
         }
+
+        #endregion
 
         /// <summary>
         /// 

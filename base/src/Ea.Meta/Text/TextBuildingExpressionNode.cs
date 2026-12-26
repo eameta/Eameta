@@ -10,7 +10,9 @@
 // See the Mulan PSL v2 for more details.
 
 using Ea.Data;
+using Ea.Data.Expressive;
 using Ea.Expressive;
+using Ea.Meta;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -57,6 +59,19 @@ namespace Ea.Text
         {
             ExpressionResource expressionResource = ExpressionResource;
             return $"{Prefix}{Expression?.GetDisplayPlain(runningContext, expressionResource)}{Suffix}";
+        }
+
+        /// <summary>
+        /// 收集表达式节点引用的来源字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceFieldBits"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        public override void CollectSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix)
+        {
+            base.CollectSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix);
+            MergeExpressionSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix, Expression);
         }
 
         /// <summary>

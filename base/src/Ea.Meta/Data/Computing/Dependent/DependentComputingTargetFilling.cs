@@ -52,6 +52,15 @@ namespace Ea.Data.Computing.Dependent
         public override string TargetSourcePrefix => Parent.TargetSourcePrefix;
 
         /// <summary>
+        /// 依存联动装填不支持子表装填项
+        /// </summary>
+        [XmlIgnore]
+        public override bool SupportChildBfield
+        {
+            get { return false; }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public override string DefaultSourceSourcePrefix

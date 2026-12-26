@@ -9,7 +9,9 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data.Expressive;
 using Ea.Expressive;
+using Ea.Meta;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -39,6 +41,19 @@ namespace Ea.Json
         {
             get;
             set;
+        }
+
+        /// <summary>
+        /// 收集值节点表达式引用的来源字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceFieldBits"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        public override void CollectSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix)
+        {
+            base.CollectSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix);
+            MergeExpressionSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix, ExpressionValue);
         }
 
         /// <summary>

@@ -13,6 +13,7 @@ using Ea.Data.Expressive;
 using Ea.Data.Island;
 using Ea.Expressive;
 using Ea.Meta;
+using Ea.Properties;
 using Ea.Xml;
 using System;
 using System.Collections.Generic;
@@ -103,12 +104,37 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
+        /// 是否支持子表装填项；基类默认支持，具体填充类型可覆写禁用
+        /// </summary>
+        [XmlIgnore]
+        public virtual bool SupportChildBfield
+        {
+            get { return true; }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         [XmlIgnore]
         public JoinFieldBits DefaultSourceFieldBits
         {
             get { return defaultSourceFieldBits; }
+        }
+
+        /// <summary>
+        /// 收集全部装填项目标字段版本检查字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <returns></returns>
+        public List<string> GetTargetCheckVersionFieldNames(IRunningContext runningContext)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            List<string> fieldNames = new List<string>();
+            foreach (BentityFillingItem fillingItem in Items)
+            {
+                fillingItem.InternalCollectTargetCheckVersionFieldNames(runningContext, fieldNames);
+            }
+            return fieldNames;
         }
 
         /// <summary>
@@ -168,6 +194,13 @@ namespace Ea.Data.Filling
             List<Comb> errorItemIdList = new List<Comb>();
             foreach(BentityFillingItem fillingItem in Items)
             {
+                if (!SupportChildBfield && fillingItem is IChildBfieldFillingItem)
+                {
+                    errorItemIdList.Add(fillingItem.Id);
+                    MetaModelException unsupported = new MetaModelException(fillingItem, String.Format(Resources.Ex_Ea_Data_Filling_BentityFilling_ChildBfieldNotSupported, fillingItem.Id), new NotSupportedException("Child bfield filling item is not supported by current filling."));
+                    Logger.Error(unsupported);
+                    continue;
+                }
                 try
                 {
                     fillingItem.InternalInitialize(runningContext);
@@ -298,11 +331,14 @@ namespace Ea.Data.Filling
         {
             EnsureInitialized(runningContext);
 
+            // 本次装填写入过数据岛的字段名：装填把字段改回原值时，Diff() 不再包含该字段，
+            // 需要据此撤回此前逐项写入的中间值
+            HashSet<string> writtenFieldNames = null;
             foreach(BentityFillingItem fillingItem in Items)
             {
                 if (!fillingItem.EvaluatePrecondition(runningContext, expressionContext))
                 {
-                    // 不符先决条件，跳过
+                    // 不符先决条件，跳过装填；目标字段保留旧值（不清空），依存联动沿用此约定
                     continue;
                 }
                 fillingItem.InternalFill(runningContext, expressionContext, TargetSourcePrefix, settings);
@@ -312,7 +348,65 @@ namespace Ea.Data.Filling
                 if (settings.FillingIsland)
                 {
                     Edata target = expressionContext.VariableSources.Get<Edata>(runningContext, TargetSourcePrefix);
-                    runningContext.EnsureDataIsland().Set(target.DataKey, target.Diff());
+                    writtenFieldNames ??= new HashSet<string>();
+                    SyncDataIsland(runningContext, target, writtenFieldNames);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 将目标数据的改动同步到数据岛。
+        /// <para>
+        /// Edata 把字段设回原值时会清空该字段的原始值记录，导致 Diff() 不再包含该字段；
+        /// 若此前已逐项把中间值写入数据岛，则此处必须撤回：
+        /// 已存在数据从数据岛移除该字段（读取时回退数据库原值），新增数据写回当前值（新增数据只在数据岛中承载，不能删除）。
+        /// </para>
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="target"></param>
+        /// <param name="writtenFieldNames">本次装填写入过数据岛的字段名集合</param>
+        private static void SyncDataIsland(IRunningContext runningContext, Edata target, HashSet<string> writtenFieldNames)
+        {
+            PlainDictionary diff = target.Diff();
+
+            // 收集本轮 Diff() 中的字段，并记为本次装填写入过数据岛
+            HashSet<string> diffFieldNames = new HashSet<string>();
+            foreach (KeyValuePair<string, object> pair in diff)
+            {
+                diffFieldNames.Add(pair.Key);
+                writtenFieldNames.Add(pair.Key);
+            }
+
+            if (diff.Count > 0)
+            {
+                // Diff() 中的字段照旧写入数据岛；无数据岛时自动创建
+                runningContext.EnsureDataIsland().Set(target.DataKey, diff);
+            }
+
+            if (!runningContext.HasDataIsland())
+            {
+                return;
+            }
+
+            // 曾写入数据岛、但现已不在 Diff() 中的字段：说明装填把它改回了原值，需撤回此前写入的中间值
+            IDataIsland dataIsland = runningContext.GetDataIsland();
+            bool isNewData = target.Status == DataStatus.New;
+            foreach (string fieldName in writtenFieldNames)
+            {
+                if (diffFieldNames.Contains(fieldName))
+                {
+                    continue;
+                }
+
+                if (isNewData)
+                {
+                    // 新增数据完全由数据岛承载，写回当前值避免丢失
+                    dataIsland.Set(target.DataKey, fieldName, target[fieldName]);
+                }
+                else
+                {
+                    // 已存在数据：移除数据岛中的该字段，读取时回退数据库原值
+                    dataIsland.Set(target.DataKey, fieldName, null);
                 }
             }
         }

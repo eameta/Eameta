@@ -1411,6 +1411,240 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 数值偏移联动的触发、重算等操作必须在事务中执行。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_TransactionRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_TransactionRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表“{0}”的数值偏移批处理任务正在运行，请等待其完成后再试。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_NumericOffset_NumericOffsetBatchProcessing_TaskRunning {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_NumericOffset_NumericOffsetBatchProcessing_TaskRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段缺少所属的依存联动模型或目标表。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_ParentRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_ParentRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段的目标字段不能为空。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表“{0}”中不存在目标线索字段“{1}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldInvalid {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标字段“{0}”的类型“{1}”不支持作为补充线索字段。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldNotSupported {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldNotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段“{0}”与目标线索字段“{1}”冲突。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldConflict {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段“{0}”与“{1}”使用了重复的目标字段“{2}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldDuplicate {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段的来源表达式不能为空。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段的来源表达式只能引用来源表“{0}”的本表字段或字面量，不能引用“{1}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionOnlySourceEntity {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionOnlySourceEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段的来源表达式只能引用来源表字段或字面量，不能使用“{0}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionUnsupported {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段“{0}”的来源表达式结果类型“{1}”不受支持。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetValueTypeUnsupported {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetValueTypeUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源条件只能引用来源表“{0}”的本表字段或字面量，不能引用“{1}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionOnlySourceEntity {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionOnlySourceEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源条件只能引用来源表本表字段或字面量，不能使用“{0}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionUnsupported {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 依存联动缺少目标表配置。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetEntityRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetEntityRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 依存联动缺少目标线索字段配置。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表“{0}”中不存在目标线索字段“{1}”。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldInvalid {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表“{0}”的字段“{1}”未配置正确的唯一约束；依存联动需要该唯一约束，请重新保存依存联动模型以自动补设，并重启使唯一约束生效。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetUniqueRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetUniqueRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 并发保存依存目标“{0}”时发生冲突，请重试。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputingTrigger_ConcurrentTargetConflict {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputingTrigger_ConcurrentTargetConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表“{0}”的依存目标补齐任务正在运行，请等待其完成后再试。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentEnsureTargetBatchProcessing_TaskRunning {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentEnsureTargetBatchProcessing_TaskRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 依存联动存在循环依赖：{0}。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_BentityComputingService_DependentCycle {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_BentityComputingService_DependentCycle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 依存目标重算必须在事务中执行。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentTarget_TransactionRequired {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentTarget_TransactionRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 未找到 Id 为“{0}”的依存联动模型。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentTarget_ComputingNotFound {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentTarget_ComputingNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 依存目标重算的来源数据不存在或已被删除。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentTarget_SourceNotFound {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentTarget_SourceNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 清理依存目标重复数据失败（主目标“{0}”，重复目标“{1}”）：{2} 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentComputing_DuplicateTargetDeleteFailed {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentComputing_DuplicateTargetDeleteFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标表“{0}”的依存目标重复数据清理任务正在运行，请等待其完成后再试。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Computing_Dependent_DependentCleanDuplicateBatchProcessing_TaskRunning {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Computing_Dependent_DependentCleanDuplicateBatchProcessing_TaskRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 数据侦听器的触发条件只能引用本表“{0}”的字段，不能引用字段“{1}”。 的本地化字符串。
         /// </summary>
         internal static string Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields {
@@ -5482,6 +5716,33 @@ namespace Ea.Properties {
         internal static string Property_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldName {
             get {
                 return ResourceManager.GetString("Property_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 补充线索字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Computing_Dependent_DependentComputing_ClueItems {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Computing_Dependent_DependentComputing_ClueItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 来源表达式 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpression {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 目标字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldName {
+            get {
+                return ResourceManager.GetString("Property_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldName", resourceCulture);
             }
         }
         
@@ -10922,6 +11183,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 依存补充线索字段 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Data_Computing_Dependent_DependentClueItem {
+            get {
+                return ResourceManager.GetString("Type_Ea_Data_Computing_Dependent_DependentClueItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 极值联动 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Data_Computing_Extreme_ExtremumComputing {
@@ -14418,6 +14688,15 @@ namespace Ea.Properties {
         internal static string TypeRes_Ea_Storage_FileIndexSpecification_Size {
             get {
                 return ResourceManager.GetString("TypeRes_Ea_Storage_FileIndexSpecification_Size", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 当前装填容器不支持子表装填项，已忽略装填项（Id：{0}）。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_Filling_BentityFilling_ChildBfieldNotSupported {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_Filling_BentityFilling_ChildBfieldNotSupported", resourceCulture);
             }
         }
     }

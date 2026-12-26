@@ -741,6 +741,24 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 清空 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Mold_PickerPopupFunction_Clear {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Mold_PickerPopupFunction_Clear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 关闭 的本地化字符串。
+        /// </summary>
+        internal static string Enum_Ea_Web_Mold_PickerPopupFunction_Close {
+            get {
+                return ResourceManager.GetString("Enum_Ea_Web_Mold_PickerPopupFunction_Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 激活 的本地化字符串。
         /// </summary>
         internal static string Enum_Ea_Web_Nav_MdiOpenMethod_Active {
@@ -22241,6 +22259,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 包含长字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_IncludeLob {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_IncludeLob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 初始排序 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_InitialOrders {
@@ -22753,6 +22780,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 包含长字段 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Mold_Entitic_List_IncludeLob {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Mold_Entitic_List_IncludeLob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 初始排序 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_Mold_Entitic_List_InitialOrders {
@@ -22821,6 +22857,15 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_Mold_MdiHyperlink_ResponderKey {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_Mold_MdiHyperlink_ResponderKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 功能 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_Mold_PickerPopupFunctionButton_Function {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_Mold_PickerPopupFunctionButton_Function", resourceCulture);
             }
         }
         
@@ -24958,6 +25003,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 链接页面 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_IResponderKeyControl_ResponderKey {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_IResponderKeyControl_ResponderKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 左区 的本地化字符串。
         /// </summary>
         internal static string Property_Ea_Web_UI_JustifyfullPanel_Left {
@@ -25395,6 +25449,33 @@ namespace Ea.Web.Properties {
         internal static string Property_Ea_Web_UI_TabPage_Head {
             get {
                 return ResourceManager.GetString("Property_Ea_Web_UI_TabPage_Head", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 下拉菜单右对齐 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_ThemeSwitch_MenuEnd {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_ThemeSwitch_MenuEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 显示文字 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_ThemeSwitch_ShowText {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_ThemeSwitch_ShowText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 按钮文字 的本地化字符串。
+        /// </summary>
+        internal static string Property_Ea_Web_UI_ThemeSwitch_Text {
+            get {
+                return ResourceManager.GetString("Property_Ea_Web_UI_ThemeSwitch_Text", resourceCulture);
             }
         }
         
@@ -28900,6 +28981,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 选择弹窗功能按钮 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_Mold_PickerPopupFunctionButton {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_Mold_PickerPopupFunctionButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 设计 hiprint 打印模板 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_Mold_Printing_HiPrint_HiPrintTemplatePageProvider {
@@ -30358,6 +30448,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 链接页面控件接口 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_IResponderKeyControl {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_IResponderKeyControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 左右对齐面板 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_JustifyfullPanel {
@@ -31024,6 +31123,15 @@ namespace Ea.Web.Properties {
         }
         
         /// <summary>
+        ///   查找类似 主题切换 的本地化字符串。
+        /// </summary>
+        internal static string Type_Ea_Web_UI_ThemeSwitch {
+            get {
+                return ResourceManager.GetString("Type_Ea_Web_UI_ThemeSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 轻量弹框 的本地化字符串。
         /// </summary>
         internal static string Type_Ea_Web_UI_ToastCssName {
@@ -31421,6 +31529,42 @@ namespace Ea.Web.Properties {
         internal static string TypeRes_Ea_Web_UI_TableIndividuality_Msg {
             get {
                 return ResourceManager.GetString("TypeRes_Ea_Web_UI_TableIndividuality_Msg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 自动 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Web_UI_ThemeSwitch_Auto {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Web_UI_ThemeSwitch_Auto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 夜晚 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Web_UI_ThemeSwitch_Dark {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Web_UI_ThemeSwitch_Dark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 白天 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Web_UI_ThemeSwitch_Light {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Web_UI_ThemeSwitch_Light", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 切换主题 的本地化字符串。
+        /// </summary>
+        internal static string TypeRes_Ea_Web_UI_ThemeSwitch_SwitchTheme {
+            get {
+                return ResourceManager.GetString("TypeRes_Ea_Web_UI_ThemeSwitch_SwitchTheme", resourceCulture);
             }
         }
     }

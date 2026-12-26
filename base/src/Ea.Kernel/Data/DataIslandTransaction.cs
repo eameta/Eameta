@@ -43,6 +43,11 @@ namespace Ea.Data
         public Comb Id => parent.Id;
 
         /// <summary>
+        /// 创建人
+        /// </summary>
+        public DataKey Creator => parent.Creator;
+
+        /// <summary>
         /// 
         /// </summary>
         public IDataIsland Parent => parent;

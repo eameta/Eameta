@@ -13,8 +13,10 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using Ea.Data.Expressive;
 using Ea.Expressive;
 using Ea.Json;
+using Ea.Meta;
 using Ea.Xml;
 
 namespace Ea.Data.Filling
@@ -61,6 +63,31 @@ namespace Ea.Data.Filling
         protected override void Initialize(IRunningContext runningContext)
         {
             base.Initialize(runningContext);
+        }
+
+        /// <summary>
+        /// 精确收集 Json 构建引用的来源字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceFieldBits"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        protected override void MergeSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix)
+        {
+            JsonBuilding.RootNode.CollectSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix);
+        }
+
+        /// <summary>
+        /// 精确收集 Json 构建读取的目标字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        protected override void CollectTargetReadFieldNames(IRunningContext runningContext, ICollection<string> fieldNames)
+        {
+            MergeTargetFieldBits(runningContext, fieldNames, delegate(JoinFieldBits bits)
+            {
+                JsonBuilding.RootNode.CollectSourceFieldBits(runningContext, bits, ExpressionResource, Parent.TargetSourcePrefix);
+            });
         }
 
         /// <summary>

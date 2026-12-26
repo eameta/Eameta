@@ -9,6 +9,8 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Authorization;
+using Ea.Properties;
 using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.IO;
@@ -40,7 +42,7 @@ namespace Ea.Data
         /// <returns></returns>
         public IDataIsland Create(IRunningContext runningContext)
         {
-            IDataIsland dataIsland = new DataIsland(Comb.NewComb());
+            IDataIsland dataIsland = new DataIsland(Comb.NewComb(), GetCurrentUserKey());
             cache.Set(dataIsland.Id, dataIsland, CreateEntryOptions(dataIsland));
             return dataIsland;
         }
@@ -57,14 +59,17 @@ namespace Ea.Data
             ArgumentValidation.CheckEmpty(nameof(id), id);
 
             IDataIsland dataIsland;
+            DataKey currentUserKey = GetCurrentUserKey();
 
             if (cache.TryGetValue(id, out dataIsland))
             {
+                EnsureCreator(dataIsland, currentUserKey);
                 return dataIsland;
             }
 
             if (persistence.TryGet(runningContext, id, out dataIsland))
             {
+                EnsureCreator(dataIsland, currentUserKey);
                 cache.Set(dataIsland.Id, dataIsland, CreateEntryOptions(dataIsland));
                 return dataIsland;
             }
@@ -84,22 +89,59 @@ namespace Ea.Data
             ArgumentValidation.CheckEmpty(nameof(id), id);
 
             IDataIsland dataIsland;
+            DataKey currentUserKey = GetCurrentUserKey();
 
             if (cache.TryGetValue(id, out dataIsland))
             {
+                EnsureCreator(dataIsland, currentUserKey);
                 return dataIsland;
             }
 
             if (persistence.TryGet(runningContext, id, out dataIsland))
             {
+                EnsureCreator(dataIsland, currentUserKey);
                 cache.Set(dataIsland.Id, dataIsland, CreateEntryOptions(dataIsland));
                 return dataIsland;
             }
 
-            dataIsland = new DataIsland(id);
+            dataIsland = new DataIsland(id, currentUserKey);
             persistence.Save(runningContext, dataIsland);
             cache.Set(id, dataIsland, TimeSpan.FromDays(1));
             return dataIsland;
+        }
+
+        /// <summary>
+        /// 获取当前用户标识（作为数据岛创建人）
+        /// </summary>
+        /// <returns></returns>
+        internal static DataKey GetCurrentUserKey()
+        {
+            return Principal.Current.Identity.UserKey;
+        }
+
+        /// <summary>
+        /// 判断当前用户是否为数据岛创建人
+        /// </summary>
+        /// <param name="dataIsland"></param>
+        /// <param name="currentUserKey"></param>
+        /// <returns></returns>
+        internal static bool IsCreator(IDataIsland dataIsland, DataKey currentUserKey)
+        {
+            ArgumentValidation.CheckNull(nameof(dataIsland), dataIsland);
+            return dataIsland.Creator == currentUserKey;
+        }
+
+        /// <summary>
+        /// 确保当前用户为数据岛创建人，否则抛出未授权异常
+        /// </summary>
+        /// <param name="dataIsland"></param>
+        /// <param name="currentUserKey"></param>
+        internal static void EnsureCreator(IDataIsland dataIsland, DataKey currentUserKey)
+        {
+            if (!IsCreator(dataIsland, currentUserKey))
+            {
+                throw new UnauthorizedException(Formatter.String(Resources.Ex_Ea_Data_DataIsland_NotCreator, dataIsland.Id));
+            }
         }
 
         /// <summary>
@@ -123,7 +165,14 @@ namespace Ea.Data
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckEmpty(nameof(id), id);
-            return cache.TryGetValue(id, out island);
+
+            if (cache.TryGetValue(id, out island) && IsCreator(island, GetCurrentUserKey()))
+            {
+                return true;
+            }
+
+            island = null;
+            return false;
         }
 
         /// <summary>
@@ -135,6 +184,7 @@ namespace Ea.Data
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(dataIsland), dataIsland);
+            EnsureCreator(dataIsland, GetCurrentUserKey());
             persistence.Save(runningContext, dataIsland);
         }
 
@@ -147,6 +197,7 @@ namespace Ea.Data
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(dataIsland), dataIsland);
+            EnsureCreator(dataIsland, GetCurrentUserKey());
             await persistence.SaveAsync(runningContext, dataIsland);
         }
 

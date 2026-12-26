@@ -12,9 +12,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using Ea.Data.Computing.Dependent;
 using Ea.Extensive;
 using Ea.Meta;
+using Ea.Properties;
 
 namespace Ea.Data.Computing
 {
@@ -202,6 +205,23 @@ namespace Ea.Data.Computing
                 CUtil.EnsureList<string, BentityComputing>(entityComputings, computing.SourceEntityName).Add(computing);
             }
 
+            try
+            {
+                ValidateDependentCycles(dictionary.Values.OfType<DependentComputing>());
+            }
+            catch (Exception ex)
+            {
+                if (kernel.SkipMetaError)
+                {
+                    result = ex.Message;
+                    Logger.Error(ex);
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
             foreach (List<BentityComputing> list in entityComputings.Values)
             {
                 list.Sort(BentityComputing.CreateComparer(runningContext));
@@ -236,6 +256,82 @@ namespace Ea.Data.Computing
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 校验依存联动模型的来源表→目标表关系是否存在循环依赖（含同表自联动）
+        /// </summary>
+        /// <param name="computings"></param>
+        internal static void ValidateDependentCycles(IEnumerable<DependentComputing> computings)
+        {
+            ArgumentValidation.CheckNull(nameof(computings), computings);
+
+            Dictionary<string, List<DependentComputing>> edges = new Dictionary<string, List<DependentComputing>>(StringComparer.OrdinalIgnoreCase);
+            foreach (DependentComputing computing in computings)
+            {
+                if (computing == null || String.IsNullOrEmpty(computing.SourceEntityName) || String.IsNullOrEmpty(computing.TargetEntityName))
+                {
+                    continue;
+                }
+                if (String.Equals(computing.SourceEntityName, computing.TargetEntityName, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new EaException(Formatter.String(Resources.Ex_Ea_Data_Computing_BentityComputingService_DependentCycle, computing.SourceEntityName));
+                }
+                List<DependentComputing> list;
+                if (!edges.TryGetValue(computing.SourceEntityName, out list))
+                {
+                    list = new List<DependentComputing>();
+                    edges.Add(computing.SourceEntityName, list);
+                }
+                list.Add(computing);
+            }
+
+            HashSet<string> visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            HashSet<string> visiting = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            List<string> path = new List<string>();
+            foreach (string entityName in edges.Keys)
+            {
+                if (!visited.Contains(entityName))
+                {
+                    VisitDependentEntity(entityName, edges, visiting, visited, path);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 深度优先遍历依存联动实体图，发现回路时抛出异常
+        /// </summary>
+        /// <param name="entityName"></param>
+        /// <param name="edges"></param>
+        /// <param name="visiting"></param>
+        /// <param name="visited"></param>
+        /// <param name="path"></param>
+        private static void VisitDependentEntity(string entityName, Dictionary<string, List<DependentComputing>> edges, HashSet<string> visiting, HashSet<string> visited, List<string> path)
+        {
+            visiting.Add(entityName);
+            path.Add(entityName);
+            List<DependentComputing> list;
+            if (edges.TryGetValue(entityName, out list))
+            {
+                foreach (DependentComputing computing in list)
+                {
+                    string targetEntityName = computing.TargetEntityName;
+                    if (visiting.Contains(targetEntityName))
+                    {
+                        int index = path.FindIndex(item => String.Equals(item, targetEntityName, StringComparison.OrdinalIgnoreCase));
+                        List<string> cycle = path.GetRange(index, path.Count - index);
+                        cycle.Add(targetEntityName);
+                        throw new EaException(Formatter.String(Resources.Ex_Ea_Data_Computing_BentityComputingService_DependentCycle, String.Join(" → ", cycle)));
+                    }
+                    if (!visited.Contains(targetEntityName))
+                    {
+                        VisitDependentEntity(targetEntityName, edges, visiting, visited, path);
+                    }
+                }
+            }
+            path.RemoveAt(path.Count - 1);
+            visiting.Remove(entityName);
+            visited.Add(entityName);
         }
     }
 }

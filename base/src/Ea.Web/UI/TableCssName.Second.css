@@ -1,4 +1,4 @@
-﻿.$ {
+.$ {
 }
     .$ th, .$ td {
         white-space: nowrap;
@@ -21,6 +21,7 @@
     .$ > tbody > tr > td.row-counter {
         background-color: var(--ea-surface-subtle);
         text-align: center;
+        vertical-align: middle;
         color: var(--bs-secondary);
         padding-left: 0.5rem;
         width: 2.25rem;

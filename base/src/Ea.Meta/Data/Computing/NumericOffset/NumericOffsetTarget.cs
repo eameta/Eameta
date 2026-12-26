@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Ea.Properties;
 
 namespace Ea.Data.Computing.NumericOffset
 {
@@ -60,6 +61,16 @@ namespace Ea.Data.Computing.NumericOffset
         }
 
         /// <summary>
+        /// 获取数值偏移目标批处理任务共享的数据库锁资源名（按目标实体区分）
+        /// </summary>
+        /// <param name="targetEntityName"></param>
+        /// <returns></returns>
+        internal static string GetBatchProcessingLockResourceName(string targetEntityName)
+        {
+            return "NumericOffsetBatchProcessing:" + (targetEntityName ?? String.Empty);
+        }
+
+        /// <summary>
         /// 获取需要强制版本检查的偏移目标字段名集合
         /// </summary>
         /// <returns>没有偏移项时返回空引用</returns>
@@ -91,6 +102,7 @@ namespace Ea.Data.Computing.NumericOffset
         {
             ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
             ArgumentValidation.CheckNull(nameof(data), data);
+            NumericOffsetComputing.EnsureInTransaction(runningContext, Resources.Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_TransactionRequired);
 
             // 清空重算涉及到的所有字段
             foreach(EntityField targetField in targetFieldBits.GetFields())

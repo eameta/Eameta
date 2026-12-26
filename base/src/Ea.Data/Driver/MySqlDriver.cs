@@ -24,8 +24,21 @@ namespace Ea.Data.Driver
     /// <summary>
     /// MySql 数据库
     /// </summary>
-    internal sealed class MySqlDriver : AbstractReflectionBasedDriver
+    internal sealed class MySqlDriver : AbstractReflectionBasedDriver, Ea.Data.IDatabaseLockDriver
     {
+        /// <summary>
+        /// 使用 MySQL GET_LOCK/RELEASE_LOCK 获取数据库级排他锁
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="dao"></param>
+        /// <param name="resourceName"></param>
+        /// <param name="timeout"></param>
+        /// <returns></returns>
+        public Ea.Data.IDatabaseLockHandle TryAcquireDatabaseLock(IRunningContext runningContext, IDao dao, string resourceName, TimeSpan timeout)
+        {
+            return Ea.Data.DatabaseLockService.TryAcquireMySql(dao, resourceName, timeout);
+        }
+
         #region 初始化MySql数据库类型
 
         /// <summary>

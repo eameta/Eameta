@@ -575,6 +575,8 @@ namespace Ea
                     default:
                         if (value is byte[] bytes)
                         {
+                            // BaseType.Other 目前仅用于 byte[]：写入 4 字节长度 + 内容，供 ReadBytes 精确还原
+                            ms.Write(BitConverter.GetBytes(bytes.Length));
                             ms.Write(bytes);
                             break;
                         }
@@ -719,6 +721,16 @@ namespace Ea
                     case BaseType.DataKey:
                         result = DataKey.FromByteArray(bytes, index);
                         index += 20;
+                        break;
+
+                    case BaseType.Other:
+                        // 与 WriteBytes 的 default 分支对应：byte[] 带 4 字节长度前缀
+                        int byteLength = BitConverter.ToInt32(bytes, index);
+                        index += 4;
+                        byte[] byteBuffer = new byte[byteLength];
+                        Array.Copy(bytes, index, byteBuffer, 0, byteLength);
+                        index += byteLength;
+                        result = byteBuffer;
                         break;
 
                     default:

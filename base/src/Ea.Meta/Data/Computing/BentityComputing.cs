@@ -29,6 +29,20 @@ namespace Ea.Data.Computing
     public abstract class BentityComputing: PrimaryMetaModelWithCombIdentified, IByModule
     {
         /// <summary>
+        /// 确保 computing 的触发、重算等联动操作处于事务中；不在事务中属于调用方误用，直接中断
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="message"></param>
+        protected internal static void EnsureInTransaction(IRunningContext runningContext, string message)
+        {
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            if (!runningContext.IsInTransaction)
+            {
+                throw new EaException(message);
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public const string DIR_SOURCE = "Source";

@@ -5353,6 +5353,15 @@ namespace Ea.Properties {
         }
         
         /// <summary>
+        ///   查找类似 当前用户不是数据岛“{0}”的创建人，无权访问。 的本地化字符串。
+        /// </summary>
+        internal static string Ex_Ea_Data_DataIsland_NotCreator {
+            get {
+                return ResourceManager.GetString("Ex_Ea_Data_DataIsland_NotCreator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 标识“{0}”的格式不正确，应该以数字或字母组成。 的本地化字符串。
         /// </summary>
         internal static string Ex_Ea_Data_DataItemResource_KeyInvalidFormat {

@@ -189,6 +189,26 @@ namespace Ea.Data.Engine
             }
         }
 
+        /// <summary>
+        /// 执行返回标量的 SQL 语句（仅供内部基础设施如数据库锁使用）
+        /// </summary>
+        /// <param name="sql"></param>
+        /// <returns></returns>
+        internal object ExecuteScalarSql(string sql)
+        {
+            ArgumentValidation.CheckNull(nameof(sql), sql);
+            IDbCommand command = Batcher.PrepareCommand(sql);
+            try
+            {
+                command.CommandType = CommandType.Text;
+                return batcher.ExecuteScalar(command);
+            }
+            finally
+            {
+                batcher.CloseCommand(command);
+            }
+        }
+
         #endregion
 
         #region 数据操作

@@ -96,7 +96,7 @@ namespace Ea.Authentication
         /// <param name="loginableId"></param>
         /// <param name="client"></param>
         /// <param name="appendixKey"></param>
-        /// <param name="forceNew">强制新登录（冲突时删除旧登录）</param>
+        /// <param name="forceNew">强制新登录（冲突时删除旧登录；若登录账号/用户配置了允许多会话则不删除）</param>
         /// <param name="ip"></param>
         /// <param name="isLocal"></param>
         /// <returns></returns>
@@ -143,8 +143,18 @@ namespace Ea.Authentication
             }
             else
             {
-                // 强制新登录前删除已有重复会话
-                LogoutExistedIdentities(runningContext, loginableId, userKey, client, appendixKey);
+                if (AuthenticationConfiguration.GetCurrent(runningContext.Kernel).LoginableSpecialization.GetSessionSharing(loginableId, userKey))
+                {
+                    // 允许会话共享（即同一用户同时多次登录）：保留已有会话，不删除旧会话。
+                    // 会话表对（登录账号、用户、客户端、补充键）有唯一约束，故为新会话生成唯一的补充键以避免与旧会话冲突；
+                    // 旧的网页会话本来就不依赖补充键恢复（按会话标识查找），不受影响。
+                    appendixKey = Comb.NewComb().ToString();
+                }
+                else
+                {
+                    // 强制新登录前删除已有重复会话
+                    LogoutExistedIdentities(runningContext, loginableId, userKey, client, appendixKey);
+                }
             }
 
             // 登录

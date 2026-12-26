@@ -26,6 +26,11 @@ namespace Ea.Data
         Comb Id { get; }
 
         /// <summary>
+        /// 创建人
+        /// </summary>
+        DataKey Creator { get; }
+
+        /// <summary>
         /// 获取指定标识的数据岛数据，找不到时抛出异常
         /// </summary>
         /// <param name="dataKey"></param>

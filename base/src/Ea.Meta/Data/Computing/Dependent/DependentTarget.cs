@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Ea.Properties;
 
 namespace Ea.Data.Computing.Dependent
 {
@@ -37,12 +38,38 @@ namespace Ea.Data.Computing.Dependent
         /// <param name="source"></param>
         public void Recompute(IRunningContext runningContext, Comb computingId, Edata source)
         {
-            ArgumentValidation.CheckNull("runningContext", runningContext);
-            ArgumentValidation.CheckNull("data", source);
+            ArgumentValidation.CheckNull(nameof(runningContext), runningContext);
+            ArgumentValidation.CheckNull(nameof(source), source);
+            if (!runningContext.IsInTransaction)
+            {
+                throw new EaException(Resources.Ex_Ea_Data_Computing_Dependent_DependentTarget_TransactionRequired);
+            }
 
-            // 清空重算涉及到的所有字段
-            DependentComputing computing = GetComputing(computingId);
-            DependentComputingTrigger.EnsureExistingOrDeleting(runningContext, computing, source);
+            DependentComputing computing;
+            try
+            {
+                computing = GetComputing(computingId);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                throw new EaException(Formatter.String(Resources.Ex_Ea_Data_Computing_Dependent_DependentTarget_ComputingNotFound, computingId), ex);
+            }
+
+            Edata lockedSource = DependentComputingTrigger.LockSourceRow(runningContext, computing, source);
+            if (lockedSource == null)
+            {
+                if (source.Entity != null && source.Entity.HasIdField && !source.DataKey.IsEmpty)
+                {
+                    throw new EaException(Formatter.String(Resources.Ex_Ea_Data_Computing_Dependent_DependentTarget_SourceNotFound, source.DataKey));
+                }
+            }
+            else
+            {
+                source = lockedSource;
+            }
+
+            // 按锁定并刷新后的当前来源重新确保依存目标存在并按线索表达式同步线索字段
+            DependentComputingTrigger.EnsureExistingOrDeletingLocked(runningContext, computing, source, null);
         }
     }
 }

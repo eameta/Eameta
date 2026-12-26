@@ -927,7 +927,7 @@ namespace Ea
                 else
                 {
                     // 转换当前数据岛为事务型数据岛
-                    DataIslandTransaction ndit = new DataIslandTransaction(new DataIsland(dataIsland.Id));
+                    DataIslandTransaction ndit = new DataIslandTransaction(new DataIsland(dataIsland.Id, dataIsland.Creator));
                     ((DataIsland)dataIsland).RecurseOriginal(did =>
                     {
                         ndit.InsertInternal(did);

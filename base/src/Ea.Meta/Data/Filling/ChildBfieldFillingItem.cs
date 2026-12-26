@@ -31,7 +31,7 @@ namespace Ea.Data.Filling;
 [MetaModelRequires(typeof(Bentity))]
 [XmlSerializable]
 [GuidAttribute("f3018703-7607-4466-9c7c-7d0c51b1bae3")] //038701f3077666449c7c7d0c51b1bae3
-public sealed class ChildBfieldFillingItem : AbstractAnyToBfieldFillingItem
+public sealed class ChildBfieldFillingItem : AbstractAnyToBfieldFillingItem, IChildBfieldFillingItem
 {
     ChildBfieldFillingItemDataSources dataSources;
     ChildBfieldFillingItemFilling filling;

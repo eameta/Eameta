@@ -26,8 +26,21 @@ namespace Ea.Data.Driver
     /// <summary>
     /// 
     /// </summary>
-    public class MsSqlDriver : AbstractDriver
+    public class MsSqlDriver : AbstractDriver, Ea.Data.IDatabaseLockDriver
     {
+        /// <summary>
+        /// 使用 SQL Server sp_getapplock 获取数据库级排他锁
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="dao"></param>
+        /// <param name="resourceName"></param>
+        /// <param name="timeout"></param>
+        /// <returns></returns>
+        public Ea.Data.IDatabaseLockHandle TryAcquireDatabaseLock(IRunningContext runningContext, IDao dao, string resourceName, TimeSpan timeout)
+        {
+            return Ea.Data.DatabaseLockService.TryAcquireMsSql(runningContext, dao, resourceName, timeout);
+        }
+
         /// <summary>
         /// 
         /// </summary>

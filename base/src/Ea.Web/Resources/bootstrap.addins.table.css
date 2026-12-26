@@ -130,7 +130,7 @@ table[ea-individuality] > thead > tr:first-child > td:first-child::before {
     top: 0;
     width: 0;
     height: 0;
-    border-top: 0.6rem solid var(--bs-secondary);
+    border-top: 0.6rem solid var(--bs-primary);
     border-right: 0.6rem solid transparent;
     opacity: 0.35;
     pointer-events: none;

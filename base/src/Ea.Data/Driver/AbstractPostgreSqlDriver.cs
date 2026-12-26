@@ -27,8 +27,21 @@ namespace Ea.Data.Driver
     /// <summary>
     /// PostgreSQL系列数据库基类
     /// </summary>
-    abstract class AbstractPostgreSqlDriver : AbstractReflectionBasedDriver
+    abstract class AbstractPostgreSqlDriver : AbstractReflectionBasedDriver, Ea.Data.IDatabaseLockDriver
     {
+        /// <summary>
+        /// 使用 PostgreSQL/OpenGauss advisory lock 获取数据库级排他锁
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="dao"></param>
+        /// <param name="resourceName"></param>
+        /// <param name="timeout"></param>
+        /// <returns></returns>
+        public Ea.Data.IDatabaseLockHandle TryAcquireDatabaseLock(IRunningContext runningContext, IDao dao, string resourceName, TimeSpan timeout)
+        {
+            return Ea.Data.DatabaseLockService.TryAcquirePostgreSql(runningContext, dao, resourceName, timeout);
+        }
+
         private static readonly ILogger Logger = Log.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>

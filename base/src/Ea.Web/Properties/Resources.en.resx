@@ -6893,224 +6893,41 @@ A presence belongs to a module and is located by its Key.</value>
   <data name="Type_Ea_Web_Data_File_BentityFileVideoViewDynamicPresence" xml:space="preserve">
     <value>File Video View</value>
   </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PEAuto" xml:space="preserve">
-    <value>End Padding (Auto)</value>
+  <data name="Type_Ea_Web_UI_AccordionCssName" xml:space="preserve">
+    <value>Accordion</value>
   </data>
-  <data name="Type_Ea_Web_UI_JumbotronCssName" xml:space="preserve">
-    <value>Jumbotron</value>
+  <data name="Type_Ea_Web_UI_PlaceholderCssName" xml:space="preserve">
+    <value>Placeholder</value>
   </data>
-  <data name="Enum_Ea_Web_UI_CardCssName_CardColumns" xml:space="preserve">
-    <value>Card Columns</value>
+  <data name="Type_Ea_Web_UI_PopoverCssName" xml:space="preserve">
+    <value>Popover</value>
   </data>
-  <data name="Enum_Ea_Web_UI_CardCssName_CardDeck" xml:space="preserve">
-    <value>Card Deck (With Gaps)</value>
+  <data name="Type_Ea_Web_UI_TooltipCssName" xml:space="preserve">
+    <value>Tooltip</value>
   </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive16by9" xml:space="preserve">
-    <value>Embed Ratio (16:9)</value>
+  <data name="Type_Ea_Web_UI_ObjectFitCssName" xml:space="preserve">
+    <value>Object fit</value>
   </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive1by1" xml:space="preserve">
-    <value>Embed Ratio (1:1)</value>
+  <data name="Type_Ea_Web_UI_GapCssName" xml:space="preserve">
+    <value>Gap</value>
   </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive21by9" xml:space="preserve">
-    <value>Embed Ratio (21:9)</value>
+  <data name="Type_Ea_Web_UI_OpacityCssName" xml:space="preserve">
+    <value>Opacity</value>
   </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive4by3" xml:space="preserve">
-    <value>Embed Ratio (4:3)</value>
+  <data name="Type_Ea_Web_UI_ZIndexCssName" xml:space="preserve">
+    <value>Z-index</value>
   </data>
-  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsiveItem" xml:space="preserve">
-    <value>Embedded Content</value>
+  <data name="Type_Ea_Web_UI_UserSelectCssName" xml:space="preserve">
+    <value>User select</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgLeft" xml:space="preserve">
-    <value>Float Left (Large Screen)</value>
+  <data name="Type_Ea_Web_UI_FocusRingCssName" xml:space="preserve">
+    <value>Focus ring</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgRight" xml:space="preserve">
-    <value>Float Right (Large Screen)</value>
+  <data name="Type_Ea_Web_UI_RatioCssName" xml:space="preserve">
+    <value>Ratio</value>
   </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdLeft" xml:space="preserve">
-    <value>Float Left (Medium Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdRight" xml:space="preserve">
-    <value>Float Right (Medium Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmLeft" xml:space="preserve">
-    <value>Float Left (Small Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmRight" xml:space="preserve">
-    <value>Float Right (Small Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlLeft" xml:space="preserve">
-    <value>Float Left (Extra Large Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlRight" xml:space="preserve">
-    <value>Float Right (Extra Large Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_FormCssName_NeedsValidation" xml:space="preserve">
-    <value>Needs Validation</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_HtmlPreCssName_Scrollable" xml:space="preserve">
-    <value>Scrollable</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupAppend" xml:space="preserve">
-    <value>Input Group Append</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupPrepend" xml:space="preserve">
-    <value>Input Group Prepend</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_JumbotronCssName_Jumbotron" xml:space="preserve">
-    <value>Jumbotron</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_JumbotronCssName_JumbotronFluid" xml:space="preserve">
-    <value>Jumbotron (Full Width)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_NoGutters" xml:space="preserve">
-    <value>No Gutter</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset0" xml:space="preserve">
-    <value>Offset 0</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset12" xml:space="preserve">
-    <value>Offset 12</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg12" xml:space="preserve">
-    <value>Offset 12 (Large Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd12" xml:space="preserve">
-    <value>Offset 12 (Medium Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm12" xml:space="preserve">
-    <value>Offset 12 (Small Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl12" xml:space="preserve">
-    <value>Offset 12 (Extra Large Screen)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order10" xml:space="preserve">
-    <value>Order (10)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order11" xml:space="preserve">
-    <value>Order (11)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order12" xml:space="preserve">
-    <value>Order (12)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order6" xml:space="preserve">
-    <value>Order (6)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order7" xml:space="preserve">
-    <value>Order (7)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order8" xml:space="preserve">
-    <value>Order (8)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_LayoutCssName_Order9" xml:space="preserve">
-    <value>Order (9)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnly" xml:space="preserve">
-    <value>Screen Reader Only</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnlyFocusable" xml:space="preserve">
-    <value>Screen Reader Only (Focusable)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mh25" xml:space="preserve">
-    <value>Max Height 25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mh50" xml:space="preserve">
-    <value>Max Height 50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mh75" xml:space="preserve">
-    <value>Max Height 75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MhAuto" xml:space="preserve">
-    <value>Max Height (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh25" xml:space="preserve">
-    <value>Min Viewport Height 25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh50" xml:space="preserve">
-    <value>Min Viewport Height 50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh75" xml:space="preserve">
-    <value>Min Viewport Height 75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVhAuto" xml:space="preserve">
-    <value>Min Viewport Height (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw25" xml:space="preserve">
-    <value>Min Viewport Width 25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw50" xml:space="preserve">
-    <value>Min Viewport Width 50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw75" xml:space="preserve">
-    <value>Min Viewport Width 75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MinVwAuto" xml:space="preserve">
-    <value>Min Viewport Width (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mw25" xml:space="preserve">
-    <value>Max Width 25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mw50" xml:space="preserve">
-    <value>Max Width 50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Mw75" xml:space="preserve">
-    <value>Max Width 75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_MwAuto" xml:space="preserve">
-    <value>Max Width (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vh25" xml:space="preserve">
-    <value>Viewport Height 25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vh50" xml:space="preserve">
-    <value>Viewport Height 50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vh75" xml:space="preserve">
-    <value>Viewport Height 75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_VhAuto" xml:space="preserve">
-    <value>Viewport Height (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vw25" xml:space="preserve">
-    <value>Viewport Width 25%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vw50" xml:space="preserve">
-    <value>Viewport Width 50%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_Vw75" xml:space="preserve">
-    <value>Viewport Width 75%</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SizingCssName_VwAuto" xml:space="preserve">
-    <value>Viewport Width (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PAuto" xml:space="preserve">
-    <value>Padding (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PBAuto" xml:space="preserve">
-    <value>Bottom Padding (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PSAuto" xml:space="preserve">
-    <value>Start Padding (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PTAuto" xml:space="preserve">
-    <value>Top Padding (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PXAuto" xml:space="preserve">
-    <value>Left and Right Padding (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_SpacingCssName_PYAuto" xml:space="preserve">
-    <value>Top and Bottom Padding (Auto)</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_UsualCssName_Close" xml:space="preserve">
-    <value>Close Button</value>
-  </data>
-  <data name="Enum_Ea_Web_UI_UsualCssName_TextHide" xml:space="preserve">
-    <value>Hidden Text</value>
-  </data>
-  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_TextAlign" xml:space="preserve">
-    <value>Text Align</value>
-  </data>
-  <data name="Property_Ea_Web_UI_TableColumn_TextAlign" xml:space="preserve">
-    <value>Text Align</value>
+  <data name="Type_Ea_Web_UI_StackCssName" xml:space="preserve">
+    <value>Stack</value>
   </data>
   <data name="Enum_Ea_Web_UI_AccordionCssName_Accordion" xml:space="preserve">
     <value>Accordion</value>
@@ -10772,41 +10589,14 @@ A presence belongs to a module and is located by its Key.</value>
   <data name="Enum_Ea_Web_UI_ZIndexCssName_ZN1" xml:space="preserve">
     <value>Z-index -1</value>
   </data>
-  <data name="Type_Ea_Web_UI_AccordionCssName" xml:space="preserve">
-    <value>Accordion</value>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PEAuto" xml:space="preserve">
+    <value>End Padding (Auto)</value>
   </data>
-  <data name="Type_Ea_Web_UI_PlaceholderCssName" xml:space="preserve">
-    <value>Placeholder</value>
+  <data name="Property_Ea_Web_UI_AbstractHtmlElementControl_TextAlign" xml:space="preserve">
+    <value>Text Align</value>
   </data>
-  <data name="Type_Ea_Web_UI_PopoverCssName" xml:space="preserve">
-    <value>Popover</value>
-  </data>
-  <data name="Type_Ea_Web_UI_TooltipCssName" xml:space="preserve">
-    <value>Tooltip</value>
-  </data>
-  <data name="Type_Ea_Web_UI_ObjectFitCssName" xml:space="preserve">
-    <value>Object fit</value>
-  </data>
-  <data name="Type_Ea_Web_UI_GapCssName" xml:space="preserve">
-    <value>Gap</value>
-  </data>
-  <data name="Type_Ea_Web_UI_OpacityCssName" xml:space="preserve">
-    <value>Opacity</value>
-  </data>
-  <data name="Type_Ea_Web_UI_ZIndexCssName" xml:space="preserve">
-    <value>Z-index</value>
-  </data>
-  <data name="Type_Ea_Web_UI_UserSelectCssName" xml:space="preserve">
-    <value>User select</value>
-  </data>
-  <data name="Type_Ea_Web_UI_FocusRingCssName" xml:space="preserve">
-    <value>Focus ring</value>
-  </data>
-  <data name="Type_Ea_Web_UI_RatioCssName" xml:space="preserve">
-    <value>Ratio</value>
-  </data>
-  <data name="Type_Ea_Web_UI_StackCssName" xml:space="preserve">
-    <value>Stack</value>
+  <data name="Property_Ea_Web_UI_TableColumn_TextAlign" xml:space="preserve">
+    <value>Text Align</value>
   </data>
   <data name="Type_Ea_Web_UI_ThemeSwitch" xml:space="preserve">
     <value>Theme switch</value>
@@ -10831,5 +10621,221 @@ A presence belongs to a module and is located by its Key.</value>
   </data>
   <data name="Property_Ea_Web_UI_ThemeSwitch_MenuEnd" xml:space="preserve">
     <value>Align menu to end</value>
+  </data>
+  <data name="Type_Ea_Web_UI_JumbotronCssName" xml:space="preserve">
+    <value>Jumbotron</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardColumns" xml:space="preserve">
+    <value>Card Columns</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_CardCssName_CardDeck" xml:space="preserve">
+    <value>Card Deck (With Gaps)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive16by9" xml:space="preserve">
+    <value>Embed Ratio (16:9)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive1by1" xml:space="preserve">
+    <value>Embed Ratio (1:1)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive21by9" xml:space="preserve">
+    <value>Embed Ratio (21:9)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsive4by3" xml:space="preserve">
+    <value>Embed Ratio (4:3)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_EmbedCssName_EmbedResponsiveItem" xml:space="preserve">
+    <value>Embedded Content</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgLeft" xml:space="preserve">
+    <value>Float Left (Large Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatLgRight" xml:space="preserve">
+    <value>Float Right (Large Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdLeft" xml:space="preserve">
+    <value>Float Left (Medium Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatMdRight" xml:space="preserve">
+    <value>Float Right (Medium Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmLeft" xml:space="preserve">
+    <value>Float Left (Small Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatSmRight" xml:space="preserve">
+    <value>Float Right (Small Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlLeft" xml:space="preserve">
+    <value>Float Left (Extra Large Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FloatCssName_FloatXlRight" xml:space="preserve">
+    <value>Float Right (Extra Large Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_FormCssName_NeedsValidation" xml:space="preserve">
+    <value>Needs Validation</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_HtmlPreCssName_Scrollable" xml:space="preserve">
+    <value>Scrollable</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupAppend" xml:space="preserve">
+    <value>Input Group Append</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_InputGroupCssName_InputGroupPrepend" xml:space="preserve">
+    <value>Input Group Prepend</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_JumbotronCssName_Jumbotron" xml:space="preserve">
+    <value>Jumbotron</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_JumbotronCssName_JumbotronFluid" xml:space="preserve">
+    <value>Jumbotron (Full Width)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_NoGutters" xml:space="preserve">
+    <value>No Gutter</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset0" xml:space="preserve">
+    <value>Offset 0</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Offset12" xml:space="preserve">
+    <value>Offset 12</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetLg12" xml:space="preserve">
+    <value>Offset 12 (Large Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetMd12" xml:space="preserve">
+    <value>Offset 12 (Medium Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetSm12" xml:space="preserve">
+    <value>Offset 12 (Small Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_OffsetXl12" xml:space="preserve">
+    <value>Offset 12 (Extra Large Screen)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order10" xml:space="preserve">
+    <value>Order (10)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order11" xml:space="preserve">
+    <value>Order (11)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order12" xml:space="preserve">
+    <value>Order (12)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order6" xml:space="preserve">
+    <value>Order (6)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order7" xml:space="preserve">
+    <value>Order (7)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order8" xml:space="preserve">
+    <value>Order (8)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_LayoutCssName_Order9" xml:space="preserve">
+    <value>Order (9)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnly" xml:space="preserve">
+    <value>Screen Reader Only</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_ScreenreaderCssName_SrOnlyFocusable" xml:space="preserve">
+    <value>Screen Reader Only (Focusable)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mh25" xml:space="preserve">
+    <value>Max Height 25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mh50" xml:space="preserve">
+    <value>Max Height 50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mh75" xml:space="preserve">
+    <value>Max Height 75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MhAuto" xml:space="preserve">
+    <value>Max Height (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh25" xml:space="preserve">
+    <value>Min Viewport Height 25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh50" xml:space="preserve">
+    <value>Min Viewport Height 50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVh75" xml:space="preserve">
+    <value>Min Viewport Height 75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVhAuto" xml:space="preserve">
+    <value>Min Viewport Height (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw25" xml:space="preserve">
+    <value>Min Viewport Width 25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw50" xml:space="preserve">
+    <value>Min Viewport Width 50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVw75" xml:space="preserve">
+    <value>Min Viewport Width 75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MinVwAuto" xml:space="preserve">
+    <value>Min Viewport Width (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mw25" xml:space="preserve">
+    <value>Max Width 25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mw50" xml:space="preserve">
+    <value>Max Width 50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Mw75" xml:space="preserve">
+    <value>Max Width 75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_MwAuto" xml:space="preserve">
+    <value>Max Width (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vh25" xml:space="preserve">
+    <value>Viewport Height 25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vh50" xml:space="preserve">
+    <value>Viewport Height 50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vh75" xml:space="preserve">
+    <value>Viewport Height 75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_VhAuto" xml:space="preserve">
+    <value>Viewport Height (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vw25" xml:space="preserve">
+    <value>Viewport Width 25%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vw50" xml:space="preserve">
+    <value>Viewport Width 50%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_Vw75" xml:space="preserve">
+    <value>Viewport Width 75%</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SizingCssName_VwAuto" xml:space="preserve">
+    <value>Viewport Width (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PAuto" xml:space="preserve">
+    <value>Padding (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PBAuto" xml:space="preserve">
+    <value>Bottom Padding (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PSAuto" xml:space="preserve">
+    <value>Start Padding (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PTAuto" xml:space="preserve">
+    <value>Top Padding (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PXAuto" xml:space="preserve">
+    <value>Left and Right Padding (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_SpacingCssName_PYAuto" xml:space="preserve">
+    <value>Top and Bottom Padding (Auto)</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_Close" xml:space="preserve">
+    <value>Close Button</value>
+  </data>
+  <data name="Enum_Ea_Web_UI_UsualCssName_TextHide" xml:space="preserve">
+    <value>Hidden Text</value>
+  </data>
+  <data name="Property_Ea_Web_Mold_Entitic_List_IncludeLob" xml:space="preserve">
+    <value>Include LOB</value>
+  </data>
+  <data name="Property_Ea_Web_Data_Operational_BentityOperationMultiEdataPanel_IncludeLob" xml:space="preserve">
+    <value>Include LOB</value>
   </data>
 </root>

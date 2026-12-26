@@ -76,6 +76,42 @@ namespace Ea.Authentication.Configuration
         }
 
         /// <summary>
+        /// 查找匹配的用户特殊配置（先按登录账号查找，再按用户查找）
+        /// </summary>
+        /// <param name="loginableId"></param>
+        /// <param name="userKey"></param>
+        /// <returns></returns>
+        private LoginableSpecializationItem FindItem(Comb loginableId, DataKey userKey)
+        {
+            LoginableSpecializationItem item = null;
+
+            // 先按登录账号查找
+            if (!loginableId.IsEmpty)
+            {
+                Items.TryGet(loginableId, out item);
+            }
+
+            // 继续按用户查找
+            if (item == null && !userKey.IsEmpty)
+            {
+                Items.TryGet(userKey, out item);
+            }
+
+            return item;
+        }
+
+        /// <summary>
+        /// 是否允许会话共享（即同一用户同时多次登录）
+        /// </summary>
+        /// <param name="loginableId"></param>
+        /// <param name="userKey"></param>
+        /// <returns></returns>
+        public bool GetSessionSharing(Comb loginableId, DataKey userKey)
+        {
+            return FindItem(loginableId, userKey)?.SessionSharing ?? false;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="identity"></param>
@@ -84,19 +120,7 @@ namespace Ea.Authentication.Configuration
         {
             SystemRoles roles = SystemRoles.None;
 
-            LoginableSpecializationItem item = null;
-
-            // 先按登录账号查找
-            if (!identity.LoginableId.IsEmpty)
-            {
-                Items.TryGet(identity.LoginableId, out item);
-            }
-            
-            // 继续按用户查找
-            if (item == null && !identity.UserKey.IsEmpty)
-            {
-                Items.TryGet(identity.UserKey, out item);
-            }
+            LoginableSpecializationItem item = FindItem(identity.LoginableId, identity.UserKey);
 
             if (item != null)
             {

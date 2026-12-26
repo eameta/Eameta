@@ -15,6 +15,7 @@ using System.Text;
 using Ea.Data.Command;
 using Ea.Data.Expressive;
 using Ea.Data.Triggering;
+using Ea.Properties;
 
 namespace Ea.Data.Computing.NumericOffset
 {
@@ -58,6 +59,8 @@ namespace Ea.Data.Computing.NumericOffset
         /// <param name="listened"></param>
         protected override void Trigger(IRunningContext runningContext, Edata listened)
         {
+            NumericOffsetComputing.EnsureInTransaction(runningContext, Resources.Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_TransactionRequired);
+
             Targets targets = new Targets();
             switch (listened.Status)
             {

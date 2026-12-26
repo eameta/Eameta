@@ -219,6 +219,18 @@ namespace Ea.Web.Data.Operational
         }
 
         /// <summary>
+        /// 包含大字段
+        /// </summary>
+        [XmlIgnoreValue(false)]
+        public bool IncludeLob
+        {
+            get;
+            set;
+        }
+
+        #region 数据上下文
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="parent"></param>
@@ -243,7 +255,7 @@ namespace Ea.Web.Data.Operational
             ExpressionContext expressionContext = ExpressionContext.Create(RunningContext, CreateQueryExpressionResource(RunningContext));
             expressionContext.Providers.Add(current.CreateExpressionContextProvider());
 
-            ICriteria criteria = RunningContext.Actuator<IDao>().CreateCriteria(expressionContext, false);
+            ICriteria criteria = RunningContext.Actuator<IDao>().CreateCriteria(expressionContext, IncludeLob);
             criteria.DistinctIfRadiant(true);
 
             ProcessFilterCondition(current, criteria);
@@ -366,6 +378,10 @@ namespace Ea.Web.Data.Operational
             }
         }
 
+        #endregion
+
+        #region 数据资源
+
         /// <summary>
         /// 
         /// </summary>
@@ -433,6 +449,8 @@ namespace Ea.Web.Data.Operational
                     DataItemUpward.Instance, Operation.ToSpecs());
             }
         }
+
+        #endregion
 
         /// <summary>
         /// 

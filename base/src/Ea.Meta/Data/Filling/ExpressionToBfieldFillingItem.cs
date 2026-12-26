@@ -37,6 +37,16 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
+        /// 精确收集表达式读取的目标字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        protected override void CollectTargetReadFieldNames(IRunningContext runningContext, ICollection<string> fieldNames)
+        {
+            MergeTargetExpressionFieldNames(runningContext, fieldNames, Expression);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>

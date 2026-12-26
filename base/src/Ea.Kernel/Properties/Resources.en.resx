@@ -145,6 +145,9 @@
   <data name="Ex_Ea_Data_DataContext_MultiItemNotFound" xml:space="preserve">
     <value>No multi data item with key "{0}" was found.</value>
   </data>
+  <data name="Ex_Ea_Data_DataIsland_NotCreator" xml:space="preserve">
+    <value>The current user is not the creator of DataIsland "{0}" and has no permission to access it.</value>
+  </data>
   <data name="Ex_Ea_DataKey_InvalidFormat" xml:space="preserve">
     <value>"{0}" is not a valid data key format.</value>
   </data>

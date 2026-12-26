@@ -9,6 +9,8 @@
 // NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 // See the Mulan PSL v2 for more details.
 
+using Ea.Data;
+using Ea.Data.Expressive;
 using Ea.Expressive;
 using Ea.Meta;
 using Ea.Text;
@@ -139,6 +141,68 @@ namespace Ea.Json
         public JsonBuildingNodeCollection Children
         {
             get { return children ??= new JsonBuildingNodeCollection(this); }
+        }
+
+        /// <summary>
+        /// 收集节点引用的来源字段；子类覆写以补充自身字段引用，并应调用基类处理先决条件与子节点
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceFieldBits"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        public virtual void CollectSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix)
+        {
+            if (sourceFieldBits == null)
+            {
+                return;
+            }
+            MergeExpressionSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix, Precondition, ExpressionProperty);
+            if (!DataSources.IsEmpty)
+            {
+                // 已确认长期接受保守全字段策略：DataSources 内嵌套数据源引用无法静态精确枚举，统一合并全部来源字段，避免漏监听与漏加载 LOB
+                MergeAllSourceFieldBits(sourceFieldBits);
+            }
+            foreach (JsonBuildingNode child in Children)
+            {
+                child.CollectSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix);
+            }
+        }
+
+        /// <summary>
+        /// 保守合并全部来源字段
+        /// </summary>
+        /// <param name="sourceFieldBits"></param>
+        protected void MergeAllSourceFieldBits(JoinFieldBits sourceFieldBits)
+        {
+            if (sourceFieldBits == null || sourceFieldBits.Entity == null)
+            {
+                return;
+            }
+            sourceFieldBits.AddRange(new JoinSequence(sourceFieldBits.Entity), sourceFieldBits.Entity.Fields);
+        }
+
+        /// <summary>
+        /// 合并表达式引用的来源字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceFieldBits"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        /// <param name="expressions"></param>
+        protected void MergeExpressionSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix, params Expression[] expressions)
+        {
+            if (sourceFieldBits == null || expressions == null || expressions.Length == 0)
+            {
+                return;
+            }
+            IEntityService entityService = runningContext.Service<IEntityService>();
+            foreach (Expression expression in expressions)
+            {
+                if (!Expression.IsNullOrEmpty(expression))
+                {
+                    sourceFieldBits.Merge(EntityVariable.GetFieldBits(entityService.Configurator, expressionResource, sourcePrefix, expression));
+                }
+            }
         }
 
         #region 数据资源

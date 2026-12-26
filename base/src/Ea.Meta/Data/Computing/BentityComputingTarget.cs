@@ -59,6 +59,7 @@ namespace Ea.Data.Computing
         {
             computings.Add(computing);
             innerComputings.Add(computing);
+            idComputings[computing.Id] = computing;
             OnAdded(runningContext, computing);
         }
 

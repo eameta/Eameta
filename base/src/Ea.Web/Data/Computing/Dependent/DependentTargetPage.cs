@@ -57,6 +57,14 @@ namespace Ea.Web.Data.Computing.Dependent
             });
             ensureTargetButton.Append(new HtmlText("确保生成依存目标"));
             bottom.Right.Append(ensureTargetButton);
+
+            DependentCleanDuplicateBatchProcessingButton cleanDuplicateButton = new DependentCleanDuplicateBatchProcessingButton();
+            cleanDuplicateButton.AddDataBinding(delegate (Control control, DependentTarget dt)
+            {
+                control.As<DependentCleanDuplicateBatchProcessingButton>().EntityName = dt.TargetEntityName;
+            });
+            cleanDuplicateButton.Append(new HtmlText("清理重复依存目标"));
+            bottom.Right.Append(cleanDuplicateButton);
         }
     }
 }

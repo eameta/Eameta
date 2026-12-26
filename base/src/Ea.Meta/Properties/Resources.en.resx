@@ -492,6 +492,84 @@
   <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceConditionOnlySourceEntity" xml:space="preserve">
     <value>The source condition of the numeric offset computing can only reference fields of source entity "{0}"; field "{1}" is not allowed.</value>
   </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_TransactionRequired" xml:space="preserve">
+    <value>Numeric offset computing trigger and recompute operations must be executed within a transaction.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetBatchProcessing_TaskRunning" xml:space="preserve">
+    <value>A numeric offset batch processing task for target entity "{0}" is already running. Please wait for it to complete and try again.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_ParentRequired" xml:space="preserve">
+    <value>The dependent clue item is missing its parent dependency linkage model or target entity.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldRequired" xml:space="preserve">
+    <value>The target field of the dependent clue item cannot be empty.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldInvalid" xml:space="preserve">
+    <value>Target clue field "{1}" does not exist in target entity "{0}".</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldNotSupported" xml:space="preserve">
+    <value>Target field "{0}" of type "{1}" is not supported as a dependent clue field.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldConflict" xml:space="preserve">
+    <value>Dependent clue field "{0}" conflicts with target clue field "{1}".</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldDuplicate" xml:space="preserve">
+    <value>Dependent clue fields "{0}" and "{1}" use the same target field "{2}".</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionRequired" xml:space="preserve">
+    <value>The source expression of the dependent clue item cannot be empty.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionOnlySourceEntity" xml:space="preserve">
+    <value>The source expression of the dependent clue item can only reference fields of source entity "{0}" or literals; "{1}" is not allowed.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionUnsupported" xml:space="preserve">
+    <value>The source expression of the dependent clue item can only reference fields of the source entity or literals; "{0}" is not allowed.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetValueTypeUnsupported" xml:space="preserve">
+    <value>The source expression result type "{1}" of dependent clue field "{0}" is not supported.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionOnlySourceEntity" xml:space="preserve">
+    <value>The source condition can only reference fields of source entity "{0}" or literals; "{1}" is not allowed.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionUnsupported" xml:space="preserve">
+    <value>The source condition can only reference fields of the source entity or literals; "{0}" is not allowed.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetEntityRequired" xml:space="preserve">
+    <value>The dependency linkage is missing a target entity configuration.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldRequired" xml:space="preserve">
+    <value>The dependency linkage is missing a target clue field configuration.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldInvalid" xml:space="preserve">
+    <value>Target clue field "{1}" does not exist in target entity "{0}".</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetUniqueRequired" xml:space="preserve">
+    <value>Field "{1}" of target entity "{0}" does not have the required unique constraint. Resave the dependency linkage model to set it automatically and restart the platform so that the unique constraint takes effect.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputingTrigger_ConcurrentTargetConflict" xml:space="preserve">
+    <value>Concurrent conflict while saving dependent target "{0}". Please try again.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentEnsureTargetBatchProcessing_TaskRunning" xml:space="preserve">
+    <value>The dependent target ensure task for target entity "{0}" is already running. Please wait for it to finish.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_BentityComputingService_DependentCycle" xml:space="preserve">
+    <value>Dependent linkages contain a cycle: {0}.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentTarget_TransactionRequired" xml:space="preserve">
+    <value>Dependent target recompute must be executed within a transaction.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentTarget_ComputingNotFound" xml:space="preserve">
+    <value>Dependent computing model with Id "{0}" was not found.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentTarget_SourceNotFound" xml:space="preserve">
+    <value>The source data for dependent target recompute does not exist or has been deleted.</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_DuplicateTargetDeleteFailed" xml:space="preserve">
+    <value>Failed to clean up duplicate dependent targets (primary "{0}", duplicate "{1}"): {2}</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentCleanDuplicateBatchProcessing_TaskRunning" xml:space="preserve">
+    <value>The dependent target duplicate cleanup task for target entity "{0}" is already running. Please wait for it to finish.</value>
+  </data>
   <data name="Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields" xml:space="preserve">
     <value>The trigger condition of the DataListening model can only reference fields of entity "{0}"; field "{1}" is not allowed.</value>
   </data>
@@ -1550,6 +1628,15 @@
   </data>
   <data name="Property_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldName" xml:space="preserve">
     <value>Target Clue Field</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentComputing_ClueItems" xml:space="preserve">
+    <value>Supplementary Clue Fields</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpression" xml:space="preserve">
+    <value>Source Expression</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldName" xml:space="preserve">
+    <value>Target Field</value>
   </data>
   <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_Items" xml:space="preserve">
     <value>Extremum Items</value>
@@ -3383,6 +3470,9 @@ Checks whether the current user has execution permission for the specified opera
   <data name="Type_Ea_Data_Computing_Dependent_DependentTarget" xml:space="preserve">
     <value>Dependency Target Model</value>
   </data>
+  <data name="Type_Ea_Data_Computing_Dependent_DependentClueItem" xml:space="preserve">
+    <value>Dependency Clue Field</value>
+  </data>
   <data name="Type_Ea_Data_Computing_Extreme_ExtremumComputing" xml:space="preserve">
     <value>Extremum Linkage</value>
   </data>
@@ -4989,5 +5079,8 @@ A table points at an entity (Entity) through EntityName, and table fields corres
   </data>
   <data name="Type_Ea_Data_DataRecordStatus" xml:space="preserve">
     <value>Data Record Status</value>
+  </data>
+  <data name="Ex_Ea_Data_Filling_BentityFilling_ChildBfieldNotSupported" xml:space="preserve">
+    <value>The current filling container does not support child bfield filling items; the item was ignored (Id: {0}).</value>
   </data>
 </root>

@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using System;
+using System.Collections.Generic;
 using Ea.Data.Expressive;
 using Ea.Expressive;
 using Ea.Meta;
@@ -17,6 +18,13 @@ using Ea.Xml;
 
 namespace Ea.Data.Filling
 {
+    /// <summary>
+    /// 子表装填项能力标记接口：要求填充容器支持子表装填
+    /// </summary>
+    public interface IChildBfieldFillingItem
+    {
+    }
+
     /// <summary>
     /// 
     /// </summary>
@@ -113,7 +121,7 @@ namespace Ea.Data.Filling
         }
 
         /// <summary>
-        /// 对指定来源数据表分析依赖的字段
+        /// 对指定来源数据表分析依赖的字段；基类默认保守合并来源表全部字段，精确类型覆写收窄
         /// </summary>
         /// <param name="runningContext"></param>
         /// <param name="sourceFieldBits"></param>
@@ -121,6 +129,177 @@ namespace Ea.Data.Filling
         /// <param name="sourcePrefix"></param>
         protected virtual void MergeSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix)
         {
+            MergeAllSourceFieldBits(sourceFieldBits);
+        }
+
+        /// <summary>
+        /// 合并表达式引用的来源字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceFieldBits"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        /// <param name="expressions"></param>
+        protected void MergeExpressionSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix, params Expression[] expressions)
+        {
+            if (sourceFieldBits == null || expressions == null || expressions.Length == 0)
+            {
+                return;
+            }
+            IEntityService entityService = runningContext.Service<IEntityService>();
+            foreach (Expression expression in expressions)
+            {
+                if (!Expression.IsNullOrEmpty(expression))
+                {
+                    sourceFieldBits.Merge(EntityVariable.GetFieldBits(entityService.Configurator, expressionResource, sourcePrefix, expression));
+                }
+            }
+        }
+
+        /// <summary>
+        /// 保守合并来源表全部根字段（无法静态确定来源范围的装填项使用）
+        /// </summary>
+        /// <param name="sourceFieldBits"></param>
+        protected void MergeAllSourceFieldBits(JoinFieldBits sourceFieldBits)
+        {
+            if (sourceFieldBits == null || sourceFieldBits.Entity == null)
+            {
+                return;
+            }
+            sourceFieldBits.AddRange(new JoinSequence(sourceFieldBits.Entity), sourceFieldBits.Entity.Fields);
+        }
+
+        /// <summary>
+        /// 保守合并目标表全部非标识、非 LOB 字段作为版本检查字段
+        /// </summary>
+        /// <param name="fieldNames"></param>
+        protected void MergeAllTargetFieldBits(ICollection<string> fieldNames)
+        {
+            Bentity targetBentity = Parent == null ? null : Parent.TargetBentity;
+            if (fieldNames == null || targetBentity == null || targetBentity.Entity == null)
+            {
+                return;
+            }
+            foreach (EntityField field in targetBentity.Entity.Fields)
+            {
+                if (field == targetBentity.Entity.IdField || field.IsLob)
+                {
+                    continue;
+                }
+                if (!fieldNames.Contains(field.Name))
+                {
+                    fieldNames.Add(field.Name);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 收集目标字段版本检查字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        internal void InternalCollectTargetCheckVersionFieldNames(IRunningContext runningContext, ICollection<string> fieldNames)
+        {
+            CollectTargetCheckVersionFieldNames(runningContext, fieldNames);
+            MergeTargetExpressionFieldNames(runningContext, fieldNames, Precondition);
+        }
+
+        /// <summary>
+        /// 收集目标读取字段；基类保守合并目标表全部非标识、非 LOB 字段，精确类型覆写收窄
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        protected virtual void CollectTargetReadFieldNames(IRunningContext runningContext, ICollection<string> fieldNames)
+        {
+            MergeAllTargetFieldBits(fieldNames);
+        }
+
+        /// <summary>
+        /// 收集目标读取字段（内部入口）
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        internal void InternalCollectTargetReadFieldNames(IRunningContext runningContext, ICollection<string> fieldNames)
+        {
+            CollectTargetReadFieldNames(runningContext, fieldNames);
+        }
+
+        /// <summary>
+        /// 将目标表达式引用的目标根字段合并到版本检查字段集合
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        /// <param name="expressions"></param>
+        protected void MergeTargetExpressionFieldNames(IRunningContext runningContext, ICollection<string> fieldNames, params Expression[] expressions)
+        {
+            if (Parent == null || Parent.TargetBentity == null || fieldNames == null || runningContext == null || expressions == null || expressions.Length == 0)
+            {
+                return;
+            }
+            JoinFieldBits bits = new JoinFieldBits(Parent.TargetBentity.Entity);
+            IEntityService entityService = runningContext.Service<IEntityService>();
+            foreach (Expression expression in expressions)
+            {
+                if (!Expression.IsNullOrEmpty(expression))
+                {
+                    bits.Merge(EntityVariable.GetFieldBits(entityService.Configurator, ExpressionResource, Parent.TargetSourcePrefix, expression));
+                }
+            }
+            MergeJoinFieldRootNames(bits, fieldNames);
+        }
+
+        /// <summary>
+        /// 使用自定义收集逻辑将目标根字段合并到版本检查字段集合
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        /// <param name="collect"></param>
+        protected void MergeTargetFieldBits(IRunningContext runningContext, ICollection<string> fieldNames, Action<JoinFieldBits> collect)
+        {
+            if (Parent == null || Parent.TargetBentity == null || fieldNames == null || collect == null)
+            {
+                return;
+            }
+            JoinFieldBits bits = new JoinFieldBits(Parent.TargetBentity.Entity);
+            collect(bits);
+            MergeJoinFieldRootNames(bits, fieldNames);
+        }
+
+        /// <summary>
+        /// 合并 JoinFieldBits 中的根实体字段名
+        /// </summary>
+        /// <param name="bits"></param>
+        /// <param name="fieldNames"></param>
+        protected static void MergeJoinFieldRootNames(JoinFieldBits bits, ICollection<string> fieldNames)
+        {
+            if (bits == null || fieldNames == null)
+            {
+                return;
+            }
+            foreach (JoinEntityFieldBits joinEntityFieldBits in bits)
+            {
+                if (!joinEntityFieldBits.JoinSequence.IsEmpty)
+                {
+                    continue;
+                }
+                foreach (EntityField field in joinEntityFieldBits.Bits.GetFields())
+                {
+                    if (!field.IsLob && !fieldNames.Contains(field.Name))
+                    {
+                        fieldNames.Add(field.Name);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 收集目标字段版本检查字段；基类默认保守返回目标表全部非标识、非 LOB 字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        protected virtual void CollectTargetCheckVersionFieldNames(IRunningContext runningContext, ICollection<string> fieldNames)
+        {
+            MergeAllTargetFieldBits(fieldNames);
         }
 
         #endregion

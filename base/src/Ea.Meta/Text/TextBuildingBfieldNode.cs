@@ -105,6 +105,33 @@ namespace Ea.Text
         }
 
         /// <summary>
+        /// 收集字段节点引用的来源字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="sourceFieldBits"></param>
+        /// <param name="expressionResource"></param>
+        /// <param name="sourcePrefix"></param>
+        public override void CollectSourceFieldBits(IRunningContext runningContext, JoinFieldBits sourceFieldBits, ExpressionResource expressionResource, string sourcePrefix)
+        {
+            base.CollectSourceFieldBits(runningContext, sourceFieldBits, expressionResource, sourcePrefix);
+            if (sourceFieldBits == null || sourceFieldBits.Entity == null || String.IsNullOrEmpty(BfieldName) || !String.IsNullOrEmpty(JoinPrefix))
+            {
+                return;
+            }
+            DataItemResource nodeResource = expressionResource == null ? null : expressionResource.GetBySourcePrefix(SourcePrefix);
+            DataItemResource sourceResource = expressionResource == null ? null : expressionResource.GetBySourcePrefix(sourcePrefix);
+            if (nodeResource == null || sourceResource == null || nodeResource.GlobalName != sourceResource.GlobalName)
+            {
+                return;
+            }
+            EntityField field;
+            if (sourceFieldBits.Entity.Fields.TryGet(BfieldName, out field))
+            {
+                sourceFieldBits.AddRange(new JoinSequence(sourceFieldBits.Entity), new[] { field });
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="runningContext"></param>

@@ -761,6 +761,10 @@ namespace Ea.Data
         /// <param name="initials">存放初始值的数据岛</param>
         public void FillInitialValue(IRunningContext runningContext, Edata data, IDataIsland initials = null)
         {
+            // 继承输入数据岛中同一条数据的不可输入字段（如联动模型目标引用字段）：
+            // AddOperation 新建数据岛时只按操作可写范围从输入岛复制，不可输入字段若不在此处继承会退回默认值（如引用全空）
+            CopyUninputableInitialValues(runningContext, data, initials);
+
             ExpressionContext expressionContext = ExpressionContext.Create(runningContext, GetDynamicExpressionResource(runningContext));
             expressionContext.VariableSources.Set(SourcePrefix, data);
 
@@ -772,6 +776,47 @@ namespace Ea.Data
             foreach (Bfield bfield in Fields)
             {
                 bfield.FillInitialValueInternal(runningContext, expressionContext, data, initials);
+            }
+        }
+
+        /// <summary>
+        /// 从输入数据岛继承不可输入字段的初始值
+        /// <para>
+        /// 仅处理标记为不可输入的平台托管字段（如联动模型目标引用、线索目标、公式/冗余/与主表同步等），
+        /// 可输入字段仍由编辑操作按可写字段范围从输入岛筛选复制，避免绕开操作的字段边界。
+        /// </para>
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="data"></param>
+        /// <param name="initials">存放初始值的数据岛</param>
+        private void CopyUninputableInitialValues(IRunningContext runningContext, Edata data, IDataIsland initials)
+        {
+            if (initials == null || !Entity.HasIdField || data.Id.IsEmpty)
+            {
+                return;
+            }
+
+            DataIslandData initialData;
+            if (!initials.TryGet(data.DataKey, out initialData))
+            {
+                return;
+            }
+
+            foreach (Bfield bfield in Fields)
+            {
+                if (bfield.GetIsInputable(runningContext) || bfield.EntityFields == null)
+                {
+                    continue;
+                }
+
+                foreach (EntityField entityField in bfield.EntityFields)
+                {
+                    object value = initialData[entityField.Name];
+                    if (value != null)
+                    {
+                        data[entityField.Name] = value;
+                    }
+                }
             }
         }
 

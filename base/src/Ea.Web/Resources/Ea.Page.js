@@ -128,16 +128,27 @@ Ea.Pages = (function () {
                     currentForm[key] = obj[key];
                 }
             }
+            ensureCsrf(currentForm);
             return this;
         }
 
         // name + value单字段赋值
         currentForm[name] = value;
         // 确保csrf（不从表单获取，因为不一定有表单）
-        if (!currentForm['CSRF__TOKEN']) {
-            currentForm['CSRF__TOKEN'] = $('main[ea-page]').attr('ea-csrf-token');
-        }
+        ensureCsrf(currentForm);
         return this;
+    }
+
+    /**
+     * 补齐CSRF令牌
+     * 表单回发由页面表单内的隐藏域携带；通过数据post跳转（如服务端返回Redirect带data）时没有表单，需从当前页面补上
+     * @param {Object} data
+     */
+    function ensureCsrf(data) {
+        if (data && typeof data === 'object' && !data['CSRF__TOKEN']) {
+            const token = $('main[ea-page]').attr('ea-csrf-token');
+            if (token) data['CSRF__TOKEN'] = token;
+        }
     }
 
     /**
@@ -800,6 +811,8 @@ Ea.Pages = (function () {
         markRequested();
         let urls = parseUrl(url, null, (options && options.pageLevel !== undefined) ? !!options.pageLevel : undefined);
         const container = showLoading();
+        // 数据未携带CSRF令牌时从当前页面补齐，否则回发会被服务端的CSRF校验拒绝
+        ensureCsrf(data);
         const xhr = $.ajax({
             url: urls.with,
             type: 'POST',

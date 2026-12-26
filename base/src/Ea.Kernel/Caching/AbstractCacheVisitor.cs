@@ -84,10 +84,19 @@ namespace Ea.Caching
                 value = default(V);
                 return false;
             }
-            else
+
+            try
             {
                 value = Deserialize(cacheValue);
                 return value != null;
+            }
+            catch (Exception ex)
+            {
+                // 缓存数据损坏或编码不兼容：移除坏项并按未命中处理，避免命中缓存时直接抛异常
+                Log.GetLogger(typeof(AbstractCacheVisitor)).Warn($"Deserialize cache item failed, remove key \"{cacheKey}\".", ex);
+                Cache?.Remove(cacheKey);
+                value = default(V);
+                return false;
             }
         }
 

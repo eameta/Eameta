@@ -10,6 +10,7 @@
 // See the Mulan PSL v2 for more details.
 
 using System;
+using System.Collections.Generic;
 using Ea.Expressive;
 using Ea.Meta;
 using Ea.Xml;
@@ -48,6 +49,29 @@ namespace Ea.Data.Filling
         {
             base.Initialize(runningContext);
             TargetBfield = Parent.TargetBentity.Get(TargetBfieldName);
+        }
+
+        /// <summary>
+        /// 收集目标字段版本检查字段
+        /// </summary>
+        /// <param name="runningContext"></param>
+        /// <param name="fieldNames"></param>
+        protected override void CollectTargetCheckVersionFieldNames(IRunningContext runningContext, ICollection<string> fieldNames)
+        {
+            Bfield targetBfield = TargetBfield;
+            if (targetBfield == null)
+            {
+                base.CollectTargetCheckVersionFieldNames(runningContext, fieldNames);
+                return;
+            }
+            foreach (EntityField field in targetBfield.EntityFields)
+            {
+                if (!field.IsLob && !fieldNames.Contains(field.Name))
+                {
+                    fieldNames.Add(field.Name);
+                }
+            }
+            CollectTargetReadFieldNames(runningContext, fieldNames);
         }
 
         /// <summary>

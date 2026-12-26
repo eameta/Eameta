@@ -492,6 +492,84 @@
   <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_SourceConditionOnlySourceEntity" xml:space="preserve">
     <value>数值偏移联动的来源条件只能引用来源表“{0}”的本表字段，不能引用字段“{1}”。</value>
   </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetComputing_TransactionRequired" xml:space="preserve">
+    <value>数值偏移联动的触发、重算等操作必须在事务中执行。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_NumericOffset_NumericOffsetBatchProcessing_TaskRunning" xml:space="preserve">
+    <value>目标表“{0}”的数值偏移批处理任务正在运行，请等待其完成后再试。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_ParentRequired" xml:space="preserve">
+    <value>补充线索字段缺少所属的依存联动模型或目标表。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldRequired" xml:space="preserve">
+    <value>补充线索字段的目标字段不能为空。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldInvalid" xml:space="preserve">
+    <value>目标表“{0}”中不存在目标线索字段“{1}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldNotSupported" xml:space="preserve">
+    <value>目标字段“{0}”的类型“{1}”不支持作为补充线索字段。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldConflict" xml:space="preserve">
+    <value>补充线索字段“{0}”与目标线索字段“{1}”冲突。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldDuplicate" xml:space="preserve">
+    <value>补充线索字段“{0}”与“{1}”使用了重复的目标字段“{2}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionRequired" xml:space="preserve">
+    <value>补充线索字段的来源表达式不能为空。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionOnlySourceEntity" xml:space="preserve">
+    <value>补充线索字段的来源表达式只能引用来源表“{0}”的本表字段或字面量，不能引用“{1}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpressionUnsupported" xml:space="preserve">
+    <value>补充线索字段的来源表达式只能引用来源表字段或字面量，不能使用“{0}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentClueItem_TargetValueTypeUnsupported" xml:space="preserve">
+    <value>补充线索字段“{0}”的来源表达式结果类型“{1}”不受支持。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionOnlySourceEntity" xml:space="preserve">
+    <value>来源条件只能引用来源表“{0}”的本表字段或字面量，不能引用“{1}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_SourceConditionUnsupported" xml:space="preserve">
+    <value>来源条件只能引用来源表本表字段或字面量，不能使用“{0}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetEntityRequired" xml:space="preserve">
+    <value>依存联动缺少目标表配置。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldRequired" xml:space="preserve">
+    <value>依存联动缺少目标线索字段配置。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldInvalid" xml:space="preserve">
+    <value>目标表“{0}”中不存在目标线索字段“{1}”。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_TargetUniqueRequired" xml:space="preserve">
+    <value>目标表“{0}”的字段“{1}”未配置正确的唯一约束；依存联动需要该唯一约束，请重新保存依存联动模型以自动补设，并重启使唯一约束生效。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputingTrigger_ConcurrentTargetConflict" xml:space="preserve">
+    <value>并发保存依存目标“{0}”时发生冲突，请重试。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentEnsureTargetBatchProcessing_TaskRunning" xml:space="preserve">
+    <value>目标表“{0}”的依存目标补齐任务正在运行，请等待其完成后再试。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_BentityComputingService_DependentCycle" xml:space="preserve">
+    <value>依存联动存在循环依赖：{0}。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentTarget_TransactionRequired" xml:space="preserve">
+    <value>依存目标重算必须在事务中执行。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentTarget_ComputingNotFound" xml:space="preserve">
+    <value>未找到 Id 为“{0}”的依存联动模型。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentTarget_SourceNotFound" xml:space="preserve">
+    <value>依存目标重算的来源数据不存在或已被删除。</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentComputing_DuplicateTargetDeleteFailed" xml:space="preserve">
+    <value>清理依存目标重复数据失败（主目标“{0}”，重复目标“{1}”）：{2}</value>
+  </data>
+  <data name="Ex_Ea_Data_Computing_Dependent_DependentCleanDuplicateBatchProcessing_TaskRunning" xml:space="preserve">
+    <value>目标表“{0}”的依存目标重复数据清理任务正在运行，请等待其完成后再试。</value>
+  </data>
   <data name="Ex_Ea_Data_Listening_DataListening_ConditionOnlyEntityFields" xml:space="preserve">
     <value>数据侦听器的触发条件只能引用本表“{0}”的字段，不能引用字段“{1}”。</value>
   </data>
@@ -1550,6 +1628,15 @@
   </data>
   <data name="Property_Ea_Data_Computing_Dependent_DependentComputing_TargetIdCiteBfieldName" xml:space="preserve">
     <value>目标线索字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentComputing_ClueItems" xml:space="preserve">
+    <value>补充线索字段</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentClueItem_SourceExpression" xml:space="preserve">
+    <value>来源表达式</value>
+  </data>
+  <data name="Property_Ea_Data_Computing_Dependent_DependentClueItem_TargetBfieldName" xml:space="preserve">
+    <value>目标字段</value>
   </data>
   <data name="Property_Ea_Data_Computing_Extreme_ExtremumComputing_Items" xml:space="preserve">
     <value>极值项</value>
@@ -3383,6 +3470,9 @@
   <data name="Type_Ea_Data_Computing_Dependent_DependentTarget" xml:space="preserve">
     <value>依存目标模型</value>
   </data>
+  <data name="Type_Ea_Data_Computing_Dependent_DependentClueItem" xml:space="preserve">
+    <value>依存补充线索字段</value>
+  </data>
   <data name="Type_Ea_Data_Computing_Extreme_ExtremumComputing" xml:space="preserve">
     <value>极值联动</value>
   </data>
@@ -4989,5 +5079,8 @@
   </data>
   <data name="Type_Ea_Data_DataRecordStatus" xml:space="preserve">
     <value>数据记录状态</value>
+  </data>
+  <data name="Ex_Ea_Data_Filling_BentityFilling_ChildBfieldNotSupported" xml:space="preserve">
+    <value>当前装填容器不支持子表装填项，已忽略装填项（Id：{0}）。</value>
   </data>
 </root>

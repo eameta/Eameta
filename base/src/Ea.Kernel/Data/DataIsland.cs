@@ -45,10 +45,12 @@ namespace Ea.Data
         /// 存放处理过程中的变更数据，可用于UI、命令、流程等存放正在处理并尚未保持的数据。
         /// </summary>
         /// <param name="id"></param>
-        internal DataIsland(Comb id)
+        /// <param name="creator"></param>
+        internal DataIsland(Comb id, DataKey creator)
         {
             ArgumentValidation.CheckEmpty(nameof(id), id);
             Id = id;
+            Creator = creator;
         }
 
         /// <summary>
@@ -56,6 +58,16 @@ namespace Ea.Data
         /// </summary>
         [ProtoMember(1)]
         public Comb Id
+        {
+            get;
+            private set;
+        }
+
+        /// <summary>
+        /// 创建人
+        /// </summary>
+        [ProtoMember(3)]
+        public DataKey Creator
         {
             get;
             private set;
@@ -466,6 +478,12 @@ namespace Ea.Data
         /// <param name="indent"></param>
         internal void InspectImpl(StringBuilder builder, int indent)
         {
+            if (indent > 0)
+            {
+                builder.Append(new String(' ', indent));
+            }
+            builder.AppendFormat("Creator = {0}", Creator).AppendLine();
+
             foreach(KeyValuePair<int, DataIslandDataDictionary> keyValuePair in dictionaries)
             {
                 if (indent > 0)
