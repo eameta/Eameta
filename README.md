@@ -1,5 +1,7 @@
 # Eameta易元中间件平台
 
+**简体中文** | [English](README.en.md)
+
 Eameta易元中间件平台（以下简称：Eameta易元平台）是一套可本地部署的零代码软件平台，设计理念是：“用简单的方式表达所有需求”。
 
 > Eameta是Easy Meta的缩写，读音/iːˈmɛtə/（谐音近似：伊-麦-塔）
